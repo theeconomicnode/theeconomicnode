@@ -42,3 +42,20 @@ Only after the fixes below. The translation blurs the distinction between paying
 ## Could not verify
 
 - Segment 16: The linked page was not supplied, so the specific referent of “sizes” could not be checked.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [17, 31, 37] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The translation changes the scope of the privacy pledge and needs corrections to the heading and the statement about what never influences the strength of a conclusion.
+
+- **F16** (major, segment 17): “赞助与资助” turns “Sponsors” into the activity of sponsoring and leaves two near-synonyms. The English distinguishes the sponsors from the funding.  
+  Proposed fix: 赞助者与经费资助
+- **F17** (major, segment 31): “在政治上方便” reads as practical convenience rather than political expediency.  
+  Proposed fix: Replace “在政治上方便” with “在政治上有利”.
+- **F18** (critical, segment 31): “很可能引起关注” reads as “very likely to draw attention.” That raises the likelihood threshold in a pledge that also applies when attention is simply likely.  
+  Proposed fix: Replace “很可能引起关注” with “有较大可能引起关注”.
+- **F19** (critical, segment 37): “私营公司” describes private ownership, whereas “上市公司” describes listing status. The pair does not preserve the English distinction between private and public companies, changing which companies the pledge protects and which may be named.  
+  Proposed fix: Replace “私营公司” with “非公众公司” and “上市公司可以依据其自身的公开披露被点名” with “我们可以依据公众公司自行公开披露的信息提及其名称”.
+- **F20** (critical, segment 37): “识别私人个人、私营公司或任何人未公开的地址” reads as a promise not to recognize or detect them, rather than a promise not to disclose identities or unpublished addresses. “私人个人” also obscures the reference to individuals.  
+  Proposed fix: 我们从不披露个人或非公众公司的身份，也不披露任何人未公开的区块链地址。

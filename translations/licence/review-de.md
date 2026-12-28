@@ -30,3 +30,12 @@ Only after the fixes below. The German needs to state the reuse permissions and 
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 4, 10, 17, 23] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. The German should make clear that the licenses do not grant permission to use the name or site design as part of the reader’s own branding, not just as their own mark.
+
+- **F10** (major, segment 23): “als Ihre eigene Marke” can be read as referring only to use as the reader’s own mark. “As your own branding” also covers using the name or design as part of the reader’s own visual or brand identity.  
+  Proposed fix: <b>Unser Name.</b> „The Economic Node“ und das Design der Website kennzeichnen uns; die Lizenzen geben Ihnen nicht das Recht, den Namen oder das Design als Teil Ihres eigenen Markenauftritts zu verwenden.

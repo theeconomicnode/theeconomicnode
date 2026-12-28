@@ -42,23 +42,23 @@ GAP_ERAS = ['2017-19', '2020-22', '2023-25']
 GAP_SIZES = [('<0.01', 'Tiny coins (under 0.01 bitcoin)', 'grey'), ('0.1-1', 'Mid-sized coins (0.1 to 1 bitcoin)', 'e2')]
 GAP_FILL = {'file': {'grey': ('#9aa3ad', 1), 'e2': ('#c2571a', 1)},
             'page': {'grey': ('currentColor', 0.38), 'e2': ('var(--c0, #c2571a)', 1)}}
-GAP_T = ('Mid-sized coins showed several-key locks over 4 times as often as tiny coins',
-         'Out of every 100 coins, how many had a lock naming several keys, tiny against mid-sized')
-GAP_CAP = 'Bitcoin coins that showed a lock naming several keys, as a share of coins spent on their own: tiny coins against mid-sized coins in three periods from 2017 to 2025. A newer format may hide some.'
+GAP_T = ('Few tiny Bitcoin coins spent alone showed a lock naming several keys',
+         'Percent of Bitcoin coins spent alone that showed a lock naming several keys, by coin size')
+GAP_CAP = 'Among Bitcoin coins spent alone, tiny ones rarely showed a lock naming several keys. Mid-sized ones did over four times as often, from 2017 to 2025. A newer format may hide some locks.'
 GAP_N = ('2023–25 ends December 17, 2025; a newer format may hide some locks then. This counts coins, not people or wealth. '
          + SRC)
 GAP_FLAG = 'locks may be hidden'
 
-BANDS_T = ('Bitcoin coins worth 0.1 to 10 bitcoin most often showed several-key locks',
-           "Percent of coins that had a lock naming several keys, by coin size")
+BANDS_T = ('From 2017 to 2025, tiny Bitcoin coins spent alone showed a lock naming several keys least often',
+           "Percent of Bitcoin coins spent alone that showed a lock naming several keys, by coin size")
 BANDS_CAP = 'One line for each of four periods between 2013 and 2025: the share of Bitcoin coins showing a lock naming several keys, by coin size. Coins spent together with others are left out.'
 BANDS_N = '2013–16 (dashed) was set aside in advance as deciding nothing. A lock counts only if spending showed it. ' + SRC
 TAP_T = ('A newer format could hide several-key locks on small Bitcoin coins in 2023–25',
-         "Seen share of coins needing several keys, and the highest it could be")
-TAP_CAP = 'A newer format can hide that a coin showed a lock naming several keys. Two lines for 2023 to 2025, by coin size: the share we saw, and the most it could be.'
-TAP_N = 'What-if (dashed): not an estimate of how many locks were hidden. 2023–25 ends December 17, 2025. ' + SRC
-USD_T = ('Higher-dollar Bitcoin coins more often showed a lock naming several keys',
-         "Percent of coins that had a lock naming several keys, by dollar value")
+         "Percent of Bitcoin coins spent alone that showed a lock naming several keys, by coin size")
+TAP_CAP = 'A newer Bitcoin format can hide a lock naming several keys. One line shows the share of coins where we saw such a lock, 2023 to 2025. The other is a what-if: the share if the newer format always hid one.'
+TAP_N = 'What-if (dashed): the share if every one-key spend in the newer format had hidden such a lock; not an estimate. 2023–25 ends December 17, 2025. ' + SRC
+USD_T = ('Up to $100,000, Bitcoin coins worth more dollars more often showed several-key locks in 2020–25',
+         "Of every 100 Bitcoin coins spent alone, how many showed a lock naming several keys, by the coin's dollar value")
 USD_CAP = "In 2020 to 2025, Bitcoin coins worth more dollars more often showed a lock naming several keys, up to tens of thousands of dollars. Dollars use the day's closing price."
 USD_N = '2013–16 (dashed) was set aside in advance as deciding nothing. Dollar values at each day\'s close (Bitview). ' + SRC
 

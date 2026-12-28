@@ -28,3 +28,12 @@ Only after the fixes below. The translation needs to state the privacy guarantee
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [11, 28] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. Segment 28 should make clear that readers are to verify important claims on the study page linked by the AI tool.
+
+- **F9** (major, segment 28): “उस अध्ययन पन्ने से मिलाएँ जिससे वह जुड़ता है” can read as referring to the study page the claim is associated with. The English directs readers to the page the AI tool links to and asks them to verify the claim there.  
+  Proposed fix: इसलिए हर अहम दावे को उस अध्ययन के पन्ने पर जाँचें जिसका लिंक AI टूल देता है, और असिस्टेंट का नहीं, अध्ययन का हवाला दें।

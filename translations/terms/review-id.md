@@ -28,3 +28,11 @@ Only after the fixes below. The translation blurs the attribution condition, str
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [10, 12, 20] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Yes. Segments 10, 12, and 20 are faithful enough to publish as a labelled translation. No critical or major fixes are needed.
+
+None.

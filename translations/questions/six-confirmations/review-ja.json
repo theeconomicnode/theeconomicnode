@@ -1,8 +1,8 @@
 {
  "page": "/questions/six-confirmations/",
  "lang": "ja",
- "translation_sha256": "3ea65f2c1b76217cf1a046c4afd0f81d101050a27ab7ae3f0189a9229a2e7609",
- "source_sha256": "87dbfaae76c651fe7c87069f8e76188e9bf80a49f3b4911fdecea2ce7dcb8965",
+ "translation_sha256": "922d0b31509b04a16a6b067d9fb8abd1a9bdf8b8c4b26f9d9d1c449c62dec941",
+ "source_sha256": "1cc568135c606465e07d91377707a6fe4f3a6ecd4a91b8e3218b652cf27a2759",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -85,6 +85,110 @@
    "segment": 13,
    "problem": "「[和訳]」 is a placeholder, not the required Japanese translation of the cited study title.",
    "fix": "2026年12月21日付の研究 <a href=\"/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/\">After an hour, was bitcoin spent more often than usual?</a> [ビットコインは一時間後に通常よりも頻繁に使われましたか。] に基づいています。"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 2,
+   "problem": "Read on its own, 「使われたビットコインのコイン」 leaves the counting unit unclear and can sound as though the study counted coins used for purchases. It counted separate pieces of bitcoin that moved on the blockchain.",
+   "fix": "2015年から2018年には、ビットコインのコイン（ビットコインの個々の断片）のうち、届いてから約一時間後（六〜七ブロック後）に使われた（ブロックチェーン上で移動した）ものは、その直前や直後に使われたものより数が多く、その傾向はおおむね薄れました。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 8,
+   "problem": "「その直前や直後より多くなっていました」 can suggest that the count had risen over time. The English compares counts at different intervals after arrival within the same study period.",
+   "fix": "2015年から2018年には、届いてから約一時間後（六〜七ブロック後）に使われたコインの数は、その直前や直後に使われたコインの数を上回っていました。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "「ほとんど薄れていました」 can imply that the excess had nearly disappeared. “Mostly faded” says it had diminished for the most part, without that stronger implication.",
+   "fix": "2022年から2025年には、約一時間後に使われたコインがその前後より多いという傾向は、おおむね薄れていました。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 9,
+   "problem": "「確立できない」 says the study cannot establish something. The English says what this study does not establish, without claiming that it could not.",
+   "fix": "この研究で明らかになっていないこと",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 13,
+   "problem": "「確かめたいですか」 reads as asking whether readers want to check for themselves. “Want this tested” asks whether they want the same question tested for them.",
+   "fix": "別の期間や、データの別の切り口でも、同じ問いの検証をご希望ですか？",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 14,
+   "problem": "「公開ブロックチェーンについて」 presents the blockchain as the subject of every analysis. The English identifies the public Bitcoin blockchain as the data source for the analyses.",
+   "fix": "ビットコインの公開ブロックチェーンのデータを使い、一つの問いに絞った分析を行っています。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 14,
+   "problem": "「方法メモ」 suggests an informal memo rather than the methods note supplied with the analysis. The glossary term is 「方法ノート」.",
+   "fix": "短い方法ノート、データ、コードを添えてお届けします。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 16,
+   "problem": "「研究…から書いています」 reads as an ongoing act of writing rather than a source credit for the finished page.",
+   "fix": "このページは、研究 <a href=\"/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/\">After an hour, was bitcoin spent more often than usual?</a> [一時間後、ビットコインは通常より頻繁に使われたのでしょうか]（2026年12月21日）に基づいて作成しました。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In this standalone description, 「届いてから…使われたコイン」 can be read as money someone received and spent on a purchase. Naming Bitcoin earlier in the sentence does not explain that the study counts separate pieces of bitcoin whose movement is recorded.",
+   "fix": "2015年から2018年には、ビットコインの個別の断片（コイン）のうち、ブロックチェーンに新たに記録されてから約一時間後（六〜七ブロック後）に使われた（ブロックチェーン上で移動した）ものの数は、その直前や直後に使われたものの数を上回っていました。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 2,
+   "problem": "「その余分の大部分がなくなっていました」 leaves it unclear whether coins disappeared or the difference between the counts shrank. The English refers to the difference.",
+   "fix": "数年後には、その数の差の大部分がなくなっていました。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 8,
+   "problem": "「届いてから…使われた」 can suggest receipt followed by a purchase. The finding measures time between events recorded on the blockchain, not whether anyone received a payment or bought something.",
+   "fix": "2015年から2018年には、ブロックチェーンに新たに記録されてから約一時間後（六〜七ブロック後）に使われた（ブロックチェーン上で移動した）コインの数は、その直前や直後に使われたコインの数を上回っていました。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 8,
+   "problem": "「その余分の大部分がなくなっていました」 does not clearly identify what diminished in 2022–2025: the difference between the coin counts, not the coins themselves.",
+   "fix": "2022年から2025年には、その数の差の大部分がなくなっていました。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 16,
+   "problem": "「作成しましたから書いています」 adds a broken causal phrase rather than simply stating that the page was written from the cited study.",
+   "fix": "このページは、研究 <a href=\"/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/\">After an hour, was bitcoin spent more often than usual?</a> [一時間後、ビットコインは通常より頻繁に使われたのでしょうか]（2026年12月21日）に基づいて作成しました。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -99,7 +203,20 @@
   "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F7": "rejected: 誰がどれだけ待ったか and 研究では言えません follow 'how long anyone waited' and 'It does not say'; meaning preserved",
-  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F12": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F13": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F14": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F15": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F16": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F9": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
+  "F10": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
+  "F11": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
+  "F17": "fixed: segment 2, 届いてから…使われた (read as a purchase) replaced by coins recorded on the chain and moved about an hour later, with 使われた explained as moving.",
+  "F18": "fixed: segment 2, the second sentence now says the difference between the counts mostly disappeared, not the coins.",
+  "F19": "fixed: segment 8, 届いてから replaced by being recorded, with 使われた glossed as moving on the blockchain, so it is not receipt followed by a purchase.",
+  "F20": "fixed: segment 8, same rewrite as F19: in 2022 to 2025 it is the difference between the coin counts that mostly disappeared.",
+  "F21": "fixed: segment 16, removed the broken ending から書いています so the page states it was written from the cited study."
  },
  "carried_over": [
   {
@@ -111,7 +228,8 @@
     9,
     13
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "8341fe2551cf4224a104385dbb9a3e3460e667f903c19d6d4869f206a7e6ad4d",
@@ -120,7 +238,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "cc3ad0b1642093cecd30eb2c1e0f9abcdd887a4c5629e5cafc10b518cc2f881c",
@@ -129,7 +248,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1216: complete-sentence description"
+   "reason": "English fix PR 1216: complete-sentence description",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "e805a194842b584119476305c580f36a3220f5a14d002b1540c3352f1511c72b",
@@ -140,7 +260,95 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "3ea65f2c1b76217cf1a046c4afd0f81d101050a27ab7ae3f0189a9229a2e7609",
+   "date": "2026-12-28",
+   "segments": 6,
+   "delta": [
+    2,
+    8,
+    9,
+    13,
+    14,
+    16
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  }
+ ],
+ "read_segments": [
+  "27c033062ae7",
+  "272abc845b7e",
+  "07674c4c87b2",
+  "831a0d1022af",
+  "6a2108f56d92",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "959d5678517c",
+  "4ef529c93f7d",
+  "08fedda0e84e",
+  "645a29a2ee0b",
+  "07cff402b534",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "3682dc1bd0fd",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    9,
+    13,
+    14,
+    15,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12416,
+   "tokens_out": 3533,
+   "cost_usd": 0.0301,
+   "verdict": "Only after the fixes below. The standalone description needs to make clear what was counted, and the answer needs to preserve the timing comparison and the limits of the evidence.",
+   "findings": [
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    9,
+    13,
+    14,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12395,
+   "tokens_out": 3289,
+   "cost_usd": 0.0288,
+   "verdict": "Only after the fixes below. The description and answer should distinguish recorded coin movements from receipts or payments and make clear what diminished in the later period. The source credit also needs repair.",
+   "findings": [
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21"
+   ]
   }
  ]
 }

@@ -1,0 +1,43 @@
+{
+ "post": "2026-12-28-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-bank-bitcoin-side",
+ "post_sha256": "442149e968cd68011bdf8fdb8093b8662651ba8e480aeced34d0402a862e98f8",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-28",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "af86f543174b76a5d7c8e483153fc8218c84a280d7020ecbd749f3fa08435140",
+ "source_sent": true,
+ "reviewed_with": 8,
+ "cost_usd": 0.0048,
+ "usage": {
+  "prompt_tokens": 33536,
+  "completion_tokens": 8649,
+  "total_tokens": 42185,
+  "prompt_tokens_details": {
+   "cached_tokens": 9583,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6089,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The figures are supported. The Bluesky and Nostr versions need a limit alongside the finding.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky and Nostr part 1",
+   "problem": "The finding has no sentence saying what an unchanged bitcoin amount does not show. An amount can remain unchanged because a setting was not touched.",
+   "fix": "Add “Some matched because nothing changed them.”"
+  }
+ ],
+ "could_not_verify": [
+  "The shared chart's visible source line and labels were not provided; only its alt text was supplied."
+ ],
+ "responses": {}
+}

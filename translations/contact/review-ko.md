@@ -24,3 +24,25 @@ Only after the fixes below. The translation needs to clarify which data readers 
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [18] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Only after the fix below. The Korean text leaves the commissioned-research page label in English without the Korean wording used elsewhere on the contact page.
+
+- **F7** (major, segment 18): The link label “Work With Us” omits the Korean label “함께 일하기” used in segment 17. The glossary requires references to the site's own pages to retain the English title and add the translation in square brackets.  
+  Proposed fix: <a href="/work-with-us/">Work With Us [함께 일하기]</a>
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 18] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The description should distinguish published research from material merely made public and preserve the full scope of research funding. The link in segment 18 should use the Korean label already used on the page.
+
+- **F8** (major, segment 2): “공개된 연구” means research made public, not necessarily published research. Segment 12 already uses “발표된 연구” for “a published study.”  
+  Proposed fix: 발표된 연구나 해당 연구의 데이터
+- **F9** (major, segment 2): “연구 후원” can be read as sponsorship or patronage, whereas “research funding” also covers grants and other forms of financial support.  
+  Proposed fix: 연구비 지원
+- **F10** (major, segment 18): The link text “Work With Us” is left in English even though the same label appears as “함께 일하기” in segment 17. Korean readers may not recognize that the two labels refer to the same offering.  
+  Proposed fix: <a href="/work-with-us/">함께 일하기</a>

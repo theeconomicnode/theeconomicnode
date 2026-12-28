@@ -28,3 +28,12 @@ Only after the fixes below. The translation needs to distinguish where a file ca
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [5, 12] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. Segment 12 should state that the older signature verifies against the previous key, not just direct readers to use that key.
+
+- **F9** (major, segment 12): 「以前の鍵で確認します」 tells readers which key to use but does not state the result conveyed by “checks against the previous key”: the older signature verifies against that key.  
+  Proposed fix: その日付より前に署名されたコピー（Zenodoに保管されたものなど）は、以前の鍵で署名の検証が通ります。

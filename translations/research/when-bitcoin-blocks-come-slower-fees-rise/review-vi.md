@@ -72,3 +72,72 @@ Only after the fixes below. The description drops part of an unresolved question
 ## Could not verify
 
 - The supplied segments do not define the exact statistic named “relative-fullness” in segment 136, so its technical rendering could not be verified beyond the wording provided.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 3, 10, 13, 14, 15, 17, 21, 23, 24, 26, 27, 28, 31, 32, 33, 35, 38, 40, 44, 48, 53, 68, 79, 87, 117, 118, 119, 120, 121, 122, 123, 124, 125, 133, 143, 166, 174, 214, 230, 232, 239, 241, 243, 249, 250, 251, 257, 278, 283, 284] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.06.
+
+Only after the fixes below. In the changed segments, some translations alter what was measured or compared, and several chart labels and alt texts are unclear when read on their own.
+
+- **F30** (major, segment 2): In the standalone description, “khối ra chậm hơn” is an opaque shorthand for Bitcoin blocks being produced more slowly.  
+  Proposed fix: Từ 2016 đến 2024, phí Bitcoin có xu hướng cao hơn khi các khối giao dịch được tạo chậm hơn, và các mức phí thấp tăng nhiều nhất tính theo phần trăm. Chưa xác định được liệu các khối đầy hay các nhóm thợ đào lớn có ảnh hưởng hay không.
+- **F31** (critical, segment 14): “Ở đầu đắt là 16%” can read as a fee level of 16%, rather than a fee that was 16% higher. “Đầu rẻ” and “đầu đắt” also obscure which fee levels are being compared.  
+  Proposed fix: <b>Tính theo phần trăm, các mức phí thấp tăng nhiều nhất.</b> Khi số khối mỗi ngày ít hơn một phần mười, mức phí ở ngưỡng thấp cao hơn khoảng 79%; ở ngưỡng cao, chênh lệch là 16%.
+- **F32** (critical, segment 15): “Nhiều khối hơn đến từ một vài nhóm thợ đào lớn” can mean a larger absolute number of blocks, rather than a larger share of the blocks from those groups.  
+  Proposed fix: Hay khi một vài nhóm thợ đào lớn tạo ra tỷ trọng cao hơn trong tổng số khối?
+- **F33** (major, segment 17): “Phí ở đầu rẻ” is an opaque calque in a signpost that has not yet explained the fee range.  
+  Proposed fix: Bên dưới: vì sao các mức phí thấp có thể đã thay đổi nhiều nhất tính theo phần trăm, và những gì dữ liệu không thể cho biết.
+- **F34** (major, segment 21): “Đầu rẻ thay đổi nhiều nhất” makes an undefined ‘end’ the thing that changed, rather than identifying the low fee rates.  
+  Proposed fix: và tính theo phần trăm, các tỷ lệ phí thấp thay đổi nhiều nhất.
+- **F35** (major, segment 23): “Mức phí ở giữa của Bitcoin” does not clearly identify the typical fee in the standalone chart title.  
+  Proposed fix: Mức phí điển hình của Bitcoin cao hơn khoảng 36% khi số lô giao dịch mỗi ngày ít hơn 10%
+- **F36** (major, segment 26): “Đầu rẻ” is an opaque chart label and does not name the low fee cutoff.  
+  Proposed fix: Ngưỡng phí thấp (mốc 10%)
+- **F37** (major, segment 28): “Đầu đắt” is an opaque chart label and does not name the high fee cutoff.  
+  Proposed fix: Ngưỡng phí cao (mốc 90%)
+- **F38** (major, segment 31): “Đầu rẻ” is an opaque chart label and does not name the low fee cutoff.  
+  Proposed fix: Ngưỡng phí thấp (mốc 10%)
+- **F39** (major, segment 33): “Đầu đắt” is an opaque chart label and does not name the high fee cutoff.  
+  Proposed fix: Ngưỡng phí cao (mốc 90%)
+- **F40** (major, segment 35): “Một phần mười rẻ nhất ... của dung lượng một khối” makes block space itself sound cheap or expensive, rather than explaining that the cutoffs are set by the fee rates of the transactions using that space.  
+  Proposed fix: Ở ngưỡng phí thấp, tỷ lệ phí cao hơn khoảng 79%; ở ngưỡng phí cao, cao hơn khoảng 16%. Hai ngưỡng này là các tỷ lệ phí phân định hai phần dung lượng khối: phần do các giao dịch có tỷ lệ phí thấp nhất sử dụng và phần do các giao dịch có tỷ lệ phí cao nhất sử dụng, mỗi phần chiếm một phần mười dung lượng khối.
+- **F41** (major, segment 40): “Đầu rẻ” is an opaque chart label and does not name the low fee cutoff.  
+  Proposed fix: Ngưỡng phí thấp (mốc 10%)
+- **F42** (major, segment 44): “Đầu đắt” is an opaque chart label and does not name the high fee cutoff.  
+  Proposed fix: Ngưỡng phí cao (mốc 90%)
+- **F43** (major, segment 48): “Thị trường phí không phải một mức giá duy nhất” equates a market with a price, and “mỗi đơn vị chỗ” does not clearly identify what the fee is priced per unit of.  
+  Proposed fix: Không có một mức giá duy nhất trên thị trường phí. Một số giao dịch đề nghị mức phí thấp trên mỗi đơn vị dung lượng khối; số khác đề nghị mức phí cao.
+- **F44** (major, segment 48): “Một phần mười rẻ nhất của dung lượng một khối ... lấy giá trị điển hình qua các khối” obscures what is ranked and what is summarized: the cutoff is found within each block, then the typical cutoff across blocks is used.  
+  Proposed fix: Ngưỡng phí thấp ở đây là tỷ lệ phí phân định phần dung lượng khối mà các giao dịch có tỷ lệ phí thấp nhất sử dụng, chiếm một phần mười dung lượng khối. Đây là một ngưỡng, không phải mức trung bình; chúng tôi lấy giá trị điển hình của ngưỡng này trên các khối.
+- **F45** (major, segment 53): In the alt text, “trên mỗi đơn vị không gian” does not anchor the unit to block space, and “các chu kỳ càng chậm” leaves unclear what slows down.  
+  Proposed fix: Trong số 124 chu kỳ hai tuần từ 2016 đến 2024 mà Bitcoin tạo ít khối (lô giao dịch) hơn mỗi ngày, có 78 chu kỳ mà mức phí điển hình trên mỗi đơn vị dung lượng khối tăng. Chấm càng về bên phải thì nhịp tạo khối trong chu kỳ đó càng chậm.
+- **F46** (major, segment 68): In the alt text, “trên mỗi đơn vị không gian” does not anchor the unit to block space, and “các chu kỳ càng chậm” leaves unclear what slows down.  
+  Proposed fix: Trong số 124 chu kỳ hai tuần từ 2016 đến 2024 mà Bitcoin tạo ít khối (lô giao dịch) hơn mỗi ngày, có 78 chu kỳ mà mức phí điển hình trên mỗi đơn vị dung lượng khối tăng. Chấm càng về bên phải thì nhịp tạo khối trong chu kỳ đó càng chậm.
+- **F47** (major, segment 87): “Việc đặt giá” can mean setting a price, rather than bidding by offering a fee for space in a block.  
+  Proposed fix: Việc đề nghị mức phí để có chỗ trong khối, việc chọn giao dịch nào được đưa vào khối và việc giữ lại chỗ trong khối đều là những cơ chế có thể xảy ra ở đây; không cơ chế nào được quan sát thấy.
+- **F48** (critical, segment 120): “Coin nhỏ gánh phí nhiều hơn hẳn so với giá trị” can say that small coins incur fees exceeding their own value. The cited finding compares their share of fees with their share of value.  
+  Proposed fix: [Trên Bitcoin, tỷ trọng phí của các coin nhỏ cao hơn nhiều so với tỷ trọng giá trị của chúng]
+- **F49** (critical, segment 124): “Mức phí ở gần thấp nhất” substitutes the fee amount for the fee rate that defines the comparison.  
+  Proposed fix: Trong giai đoạn 2023–25, khi tỷ lệ phí gần mức thấp nhất, các coin nhỏ nhất có di chuyển thường xuyên hơn so với lúc phí cao hơn không?
+- **F50** (critical, segment 124): The bracketed Vietnamese title omits “In 2014–25,” even though the dates remain in the English link. “Được chi tiêu nhiều hơn” can also read as a greater amount spent, rather than more frequent movement.  
+  Proposed fix: [Trong giai đoạn 2014–25, các coin chứa nhiều bitcoin được chi tiêu thường xuyên hơn, nhưng gần đây chênh lệch về tần suất đã thu hẹp]
+- **F51** (critical, segment 125): “Các coin dưới 0,01 BTC” and “tuổi của coin” replace transaction outputs with coins. “Mức phí thấp nhất” also replaces the fee rate with the fee amount, changing which periods qualify.  
+  Proposed fix: Sau khi tính đến tuổi của các đầu ra (output), những đầu ra dưới 0,01 BTC có được chi tiêu thường xuyên hơn trong các chu kỳ hai tuần có tỷ lệ phí thấp nhất không?
+- **F52** (major, segment 230): “144 khối ... ổn định” attaches stability to the blocks rather than the production pace, and “các chu kỳ ... chạy cao hơn nhiều và thấp hơn nhiều” does not tell a standalone reader what the line measures.  
+  Proposed fix: Các quy tắc của Bitcoin đặt mục tiêu duy trì nhịp tạo 144 khối (lô giao dịch) mỗi ngày. Đường trên biểu đồ cho thấy trong các chu kỳ hai tuần từ 2016 đến 2024, số khối thực tế mỗi ngày có lúc cao hơn nhiều, có lúc thấp hơn nhiều so với mục tiêu đó.
+- **F53** (major, segment 232): “144 khối ... ổn định” attaches stability to the blocks rather than the production pace, and “các chu kỳ ... chạy cao hơn nhiều và thấp hơn nhiều” does not tell a standalone reader what the line measures.  
+  Proposed fix: Các quy tắc của Bitcoin đặt mục tiêu duy trì nhịp tạo 144 khối (lô giao dịch) mỗi ngày. Đường trên biểu đồ cho thấy trong các chu kỳ hai tuần từ 2016 đến 2024, số khối thực tế mỗi ngày có lúc cao hơn nhiều, có lúc thấp hơn nhiều so với mục tiêu đó.
+- **F54** (major, segment 241): “Đầu rẻ thay đổi nhiều nhất” leaves the subject of the heading unclear: the thing that changed was the low fee rate.  
+  Proposed fix: Các tỷ lệ phí thấp thay đổi nhiều nhất tính theo phần trăm
+- **F55** (critical, segment 249): “Các nhóm khai thác (pool) lớn chiếm tỷ trọng khối lớn hơn” changes the title’s comparison from bigger mining groups to a larger block share for groups already described as large.  
+  Proposed fix: Không thấy rõ phí Bitcoin tăng nhiều hơn khi các khối đầy hơn hoặc khi các nhóm khai thác lớn hơn
+- **F56** (critical, segment 251): “Tạo ra nhiều khối hơn trong số đó” can be read as a higher block count rather than a higher share of blocks. In this standalone alt text, “Bitcoin chạy chậm” also leaves the reader to guess what slowed down.  
+  Proposed fix: Các chấm kèm khoảng giá trị mà dữ liệu chưa loại trừ, từ 2016 đến 2024: khi Bitcoin tạo khối chậm, không thấy rõ phí tăng nhiều hơn nếu các khối (lô giao dịch) đầy hơn hoặc nếu một vài nhóm khai thác lớn tạo ra tỷ trọng cao hơn trong tổng số khối.
+- **F57** (critical, segment 257): “Tạo ra nhiều khối hơn trong số đó” can be read as a higher block count rather than a higher share of blocks. In this standalone alt text, “Bitcoin chạy chậm” also leaves the reader to guess what slowed down.  
+  Proposed fix: Các chấm kèm khoảng giá trị mà dữ liệu chưa loại trừ, từ 2016 đến 2024: khi Bitcoin tạo khối chậm, không thấy rõ phí tăng nhiều hơn nếu các khối (lô giao dịch) đầy hơn hoặc nếu một vài nhóm khai thác lớn tạo ra tỷ trọng cao hơn trong tổng số khối.
+- **F58** (major, segment 278): “Tỷ lệ phí ở đầu rẻ bằng không” drops the distinction between the recorded measure and an unqualified claim that the fee rate was zero. “Mức sàn đã có tác dụng ràng buộc” also obscures the limitation: the counts do not show that a floor prevented rates from going lower.  
+  Proposed fix: Phần lớn các cặp của năm 2026 bị loại vì tỷ lệ phí ở ngưỡng thấp được ghi nhận là bằng không trong một hoặc cả hai giai đoạn. Không con số nào trong hai con số này cho thấy mức sàn đã ngăn tỷ lệ phí xuống thấp hơn.
+- **F59** (major, segment 283): “Việc đặt giá” can mean setting a price, rather than bidding by offering a fee for space in a block.  
+  Proposed fix: Việc đề nghị mức phí để có chỗ trong khối, việc chọn giao dịch nào được đưa vào khối và việc giữ lại chỗ trong khối đều là những cơ chế có thể xảy ra ở đây; không cơ chế nào được quan sát thấy.
+- **F60** (major, segment 284): “Đánh vào các giao dịch rẻ nhất” suggests deliberately targeting those transactions. The English describes which transactions could be affected first, not which ones miners would intend to target. Bare “pool” also breaks with the established “nhóm khai thác.”  
+  Proposed fix: Nếu thợ đào hoặc nhóm khai thác giữ lại chỗ trong khối, điều đó cũng có thể làm phí tăng và ảnh hưởng trước hết đến các giao dịch có mức phí thấp nhất.

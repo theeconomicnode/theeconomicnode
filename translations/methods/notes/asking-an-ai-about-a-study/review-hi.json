@@ -92,6 +92,30 @@
    "segment": 58,
    "problem": "“इसे आज़माने के लिए अच्छा है” leaves “इसे” pointing to the study itself. The English recommends using this study to try the method described in the guide.",
    "fix": "हम इस अध्ययन को सबसे पहले पढ़ने का सुझाव देते हैं। AI से किसी अध्ययन के बारे में सवाल पूछने का तरीका आज़माने के लिए भी यह एक अच्छा विकल्प है।"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“गोल संख्याएँ” is a literal rendering of “round numbers” that readers may not recognize as a description of dollar amounts.",
+   "fix": "\"इससे क्या फ़र्क पड़ता है कि डॉलर में व्यक्त करने पर राशियाँ राउंड फ़िगर हैं या नहीं?\"",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 45,
+   "problem": "“अध्ययन किन सवालों का जवाब नहीं देता” can include any question the study does not address. “Leaves open” asks specifically what remains unresolved, as in segment 28.",
+   "fix": "अध्ययन किन सवालों को खुला छोड़ता है",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 45,
+   "problem": "“किस तरह का डेटा” asks only what kind of data would help. “What data would answer it?” also allows the answer to identify specific data that would resolve the questions.",
+   "fix": "और कौन-सा डेटा मिलने पर उनके जवाब मिलते?",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -106,7 +130,10 @@
   "F8": "rejected: wording preference; the translation keeps the English numbers, limits, hedges and result claims, and the finding does not change any of them. One review round per version (README).",
   "F9": "rejected: wording preference; the translation keeps the English numbers, limits, hedges and result claims, and the finding does not change any of them. One review round per version (README).",
   "F1": "fixed: text edited 2026-12-23; the edited segments go to the next minimal-diff review",
-  "F7": "fixed: text edited 2026-12-23; the edited segments go to the next minimal-diff review"
+  "F7": "fixed: text edited 2026-12-23; the edited segments go to the next minimal-diff review",
+  "F10": "fixed: segment 17: 'गोल संख्याएँ' replaced by 'राउंड फ़िगर', the term the sibling note uses for round amounts",
+  "F11": "fixed: segment 45: 'किन सवालों का जवाब नहीं देता' replaced by 'किन सवालों को खुला छोड़ता है' (what stays unresolved)",
+  "F12": "fixed: segment 45: 'किस तरह का डेटा' replaced by 'कौन-सा डेटा', so it asks which data would answer the questions"
  },
  "carried_over": [
   {
@@ -117,7 +144,102 @@
     17,
     45
    ],
-   "reason": "round-1 fixes: hedges, evidence wording, number references"
+   "reason": "round-1 fixes: hedges, evidence wording, number references",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "dc9fc2508ec5",
+  "e31d1856e1ab",
+  "fa1f75b2845f",
+  "b907c12fc3d8",
+  "95439b8baff9",
+  "0c18b9f70351",
+  "f992e606b7b9",
+  "a53c7be12d4a",
+  "68d0a663b154",
+  "90d4a057801d",
+  "c1e66d5e5d8a",
+  "f43089908988",
+  "f960802ea15b",
+  "cd9701da658c",
+  "302b9ebb871e",
+  "15f5c4dc7a86",
+  "73f6aee55291",
+  "3bb060599373",
+  "0c20f8693ccc",
+  "9ce60f9c321a",
+  "019240e29e01",
+  "2b0eca00f1ed",
+  "9d5c6247a8e1",
+  "68faf5317025",
+  "41b2558db212",
+  "1d2e2886f084",
+  "988bf56b64f6",
+  "901c256d33b3",
+  "2b20d3361a4c",
+  "2859a76b072f",
+  "281af1ca432d",
+  "61ff816a70c0",
+  "f24336550d7a",
+  "7c1d9fd01d37",
+  "69e4dd24c202",
+  "7bec950d5fb2",
+  "9a20a2abe720",
+  "1f852ca42a53",
+  "d3121d2f2aac",
+  "4b1a96dac2db",
+  "964053dc68d6",
+  "35309af0a3c3",
+  "b2413d2083d6",
+  "2c9f11c92da6",
+  "c53b885353ff",
+  "6158d224b465",
+  "6044955b0c11",
+  "93db637e37b6",
+  "43ff4e9787fe",
+  "d076f10ab5ce",
+  "01476116e628",
+  "14583e47d002",
+  "488eefa18252",
+  "847aaf3ef5ff",
+  "e80178f8fe85",
+  "9c9aba95c567",
+  "7086da491b6f",
+  "b2b6738fdd73",
+  "25739e73c84d",
+  "505930d64460",
+  "988f7c0ebed8",
+  "a41f44efdace",
+  "49bc5b54e6be",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "4fe8b646739e"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    17,
+    45
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12231,
+   "tokens_out": 1244,
+   "cost_usd": 0.0185,
+   "verdict": "Only after the fixes below. The Hindi should use a recognizable term for round numbers and preserve the distinction between questions the study leaves unresolved and questions it simply does not answer.",
+   "findings": [
+    "F10",
+    "F11",
+    "F12"
+   ]
   }
  ]
 }

@@ -54,3 +54,26 @@ Only after the fixes below. The Japanese changes several comparisons and limitat
 ## Could not verify
 
 - Segment 17 leaves the denomination after “100” implicit. The context points to 100 BTC per coin, but the linked study's definition was not supplied for verification.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [17, 37, 44, 45, 55, 56] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The fee-model summary needs to distinguish the fee rate from the total fee and the bitcoin contained in each coin from its market value. The questions and scope labels also need clarification.
+
+- **F22** (major, segment 37): 「中程度の大きさのコイン」 can be read as referring to the coin’s data size. The English compares coins by the amount of bitcoin they contain, as the translation already makes clear for the other group with 「ごく少額のコイン」.  
+  Proposed fix: 中程度の金額のコイン
+- **F23** (major, segment 44): 「高すぎて使えなくなりますか」 does not say what would cost too much and can suggest that the coins would become technically unusable. The question is whether the fees to spend them would be too high.  
+  Proposed fix: <a href="/questions/new-signatures-small-coins/">量子コンピューターに備えてビットコインをアップグレードすると、少額のコインを使うための手数料が高くなりすぎますか。</a>
+- **F24** (major, segment 45): 「より大きな署名が検討されています」 says larger signatures are being considered. The English says drafts are already being prepared.  
+  Proposed fix: データ量がより大きい署名の案が作成されています。
+- **F25** (critical, segment 45): 「手数料の価格を固定した」 can be read as fixing the total fee. The model fixes the fee rate; the fee can still vary with signature size.  
+  Proposed fix: 手数料率（データ量当たりの手数料）を固定したモデルでは
+- **F26** (critical, segment 45): 「手数料がそのコインの持つ価値を上回ります」 can make the comparison sound like one against market value. The English compares the fee needed to spend each coin with the amount of bitcoin it contains. Nearly half refers to the number of coins.  
+  Proposed fix: データ量が最も小さい署名を使うと、ビットコインのコインの半数近く（いずれもごく少額）で、使うための手数料がそのコインに含まれるビットコインの量を上回ります。
+- **F27** (major, segment 55): 「FRBの利下げでビットコインは上がりますか」 leaves a standalone reader to identify the institution from an unexplained acronym and infer that 「上がる」 refers to the price.  
+  Proposed fix: <span>米国の中央銀行による利下げで、ビットコインの価格は上がりますか。</span>
+- **F28** (major, segment 55): 「当サイトは扱いません」 says the site does not cover the topic. The English says the question is outside the project’s research scope.  
+  Proposed fix: <span class="qst qst-out-of-scope">この問いは研究対象外です</span>
+- **F29** (major, segment 56): 「当サイトは扱いません」 says the site does not cover the topic. The English says the question is outside the project’s research scope.  
+  Proposed fix: <span class="qst qst-out-of-scope">この問いは研究対象外です</span>

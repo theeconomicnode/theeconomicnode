@@ -10,7 +10,7 @@
   {
    "kind": "description",
    "en": "Free CC0 Bitcoin economics datasets for economics and statistics classes: each with its question, every column explained, and Python and R code.",
-   "tr": "Set data Bitcoin ekonomi CC0 gratis untuk kelas ekonomi dan statistika: masing-masing dengan pertanyaannya, setiap kolom dijelaskan, dan kode Python dan R."
+   "tr": "Set data CC0 gratis tentang ekonomi Bitcoin untuk kelas ekonomi dan statistika. Tiap set memuat pertanyaannya, penjelasan tiap kolom, serta kode Python dan R."
   },
   {
    "kind": "text",
@@ -44,23 +44,303 @@
   },
   {
    "kind": "text",
+   "en": "<a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a>",
+   "tr": "<a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a> [Satu alamat menerima bitcoin dua kali: apakah nilai dolar AS-nya cocok?]"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> When bitcoin&#x27;s price swings, do repeated bitcoin amounts keep their dollar value or their bitcoin amount?",
+   "tr": "<strong>Pertanyaannya.</strong> Ketika harga bitcoin berubah tajam, apakah jumlah bitcoin yang berulang mempertahankan nilai dolar AS-nya atau jumlah bitcoinnya?"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> recurring receiving-script output series (4 to 500 counted outputs at least seven days apart); move pairs of consecutive counted outputs with a daily-close BTC/USD rise of 20% or more or fall of a sixth (16.67%) or more; excess over a stratified permutation baseline, in percentage points of move pairs",
+   "tr": "<strong>Yang diukur.</strong> Rangkaian output berulang ke skrip penerima yang sama (4 sampai 500 output yang dihitung, berjarak sedikitnya tujuh hari); pasangan perubahan, yaitu pasangan output berurutan yang dihitung dengan harga penutupan harian BTC/USD di antaranya naik 20% atau lebih atau turun seperenam (16,67%) atau lebih; kelebihan di atas acuan permutasi berstrata, dalam poin persentase dari pasangan perubahan"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> 2011 to 2026-12 (2026 partial, to December 15)",
+   "tr": "<strong>Periode.</strong> 2011 sampai 2026-12 (2026 sebagian, sampai 15 Desember)"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/data/dist.csv\"><code>dist.csv</code></a>, 85 rows, 10 columns",
+   "tr": "<a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/data/dist.csv\"><code>dist.csv</code></a>, 85 baris, 10 kolom"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "Kolom"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "Kolom"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "Arti"
+  },
+  {
+   "kind": "text",
+   "en": "<code>variant</code>",
+   "tr": "<code>variant</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Lihat README data."
+  },
+  {
+   "kind": "text",
+   "en": "<code>year</code>",
+   "tr": "<code>year</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Lihat README data."
+  },
+  {
+   "kind": "text",
+   "en": "<code>pl_sats_mean</code>",
+   "tr": "<code>pl_sats_mean</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Lihat README data."
+  },
+  {
+   "kind": "text",
+   "en": "<code>pl_sats_sd</code>",
+   "tr": "<code>pl_sats_sd</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Lihat README data."
+  },
+  {
+   "kind": "text",
+   "en": "<code>pl_sats_q025</code>",
+   "tr": "<code>pl_sats_q025</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Lihat README data."
+  },
+  {
+   "kind": "text",
+   "en": "<code>pl_sats_q975</code>",
+   "tr": "<code>pl_sats_q975</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Lihat README data."
+  },
+  {
+   "kind": "text",
+   "en": "<code>pl_dollars_mean</code>",
+   "tr": "<code>pl_dollars_mean</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Lihat README data."
+  },
+  {
+   "kind": "text",
+   "en": "<code>pl_dollars_sd</code>",
+   "tr": "<code>pl_dollars_sd</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Lihat README data."
+  },
+  {
+   "kind": "text",
+   "en": "<code>pl_dollars_q025</code>",
+   "tr": "<code>pl_dollars_q025</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Lihat README data."
+  },
+  {
+   "kind": "text",
+   "en": "<code>pl_dollars_q975</code>",
+   "tr": "<code>pl_dollars_q975</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Lihat README data."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/data/boot.csv\"><code>boot.csv</code></a>, 20 rows, 10 columns",
+   "tr": "<a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/data/boot.csv\"><code>boot.csv</code></a>, 20 baris, 10 kolom"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "Kolom"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "Kolom"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "Arti"
+  },
+  {
+   "kind": "text",
+   "en": "<code>variant</code>",
+   "tr": "<code>variant</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Lihat README data."
+  },
+  {
+   "kind": "text",
+   "en": "<code>period</code>",
+   "tr": "<code>period</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Lihat README data."
+  },
+  {
+   "kind": "text",
+   "en": "<code>n_series</code>",
+   "tr": "<code>n_series</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Lihat README data."
+  },
+  {
+   "kind": "text",
+   "en": "<code>n_move</code>",
+   "tr": "<code>n_move</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Lihat README data."
+  },
+  {
+   "kind": "text",
+   "en": "<code>excess_sats</code>",
+   "tr": "<code>excess_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Lihat README data."
+  },
+  {
+   "kind": "text",
+   "en": "<code>sats_lo</code>",
+   "tr": "<code>sats_lo</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Lihat README data."
+  },
+  {
+   "kind": "text",
+   "en": "<code>sats_hi</code>",
+   "tr": "<code>sats_hi</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Lihat README data."
+  },
+  {
+   "kind": "text",
+   "en": "<code>excess_dollars</code>",
+   "tr": "<code>excess_dollars</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Lihat README data."
+  },
+  {
+   "kind": "text",
+   "en": "<code>dollars_lo</code>",
+   "tr": "<code>dollars_lo</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Lihat README data."
+  },
+  {
+   "kind": "text",
+   "en": "<code>dollars_hi</code>",
+   "tr": "<code>dollars_hi</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Lihat README data."
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>Pertanyaan terbuka dari studi</strong>, untuk dikembangkan lebih lanjut oleh mahasiswa:"
+  },
+  {
+   "kind": "text",
+   "en": "Which repeated amounts carry the rise in dollar-keeping: newer kinds of addresses, larger amounts, or longer-running series?",
+   "tr": "Jumlah berulang mana yang membawa kenaikan dalam mempertahankan nilai dolar AS: jenis alamat yang lebih baru, jumlah yang lebih besar, atau rangkaian yang berjalan lebih lama?"
+  },
+  {
+   "kind": "text",
+   "en": "After a very large price swing, how long do repeated amounts take to settle at a new level, and does that differ when the price rises or falls?",
+   "tr": "Setelah perubahan harga yang sangat besar, berapa lama jumlah berulang sampai menetap di tingkat baru, dan apakah itu berbeda ketika harga naik atau turun?"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-repeated-bitcoin-amounts-keep-their\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-repeated-bitcoin-amounts-keep-their\">Hugging Face</a>. Column notes: <a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/data/README.md\">data README</a>. All files: <a href=\"/data/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/v1/index.json\">data API</a>.",
+   "tr": "Juga di <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-repeated-bitcoin-amounts-keep-their\">Kaggle</a> (dengan notebook yang mereproduksi bagan studi) dan <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-repeated-bitcoin-amounts-keep-their\">Hugging Face</a>. Catatan kolom: <a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/data/README.md\">README data</a>. Semua berkas: <a href=\"/data/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/v1/index.json\">API data</a>."
+  },
+  {
+   "kind": "text",
    "en": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>",
-   "tr": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Apakah tanda tangan Bitcoin baru akan lebih mahal daripada isi koin-koin kecil?</a>"
+   "tr": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a> [Jika tanda tangan baru dipakai di Bitcoin, apakah biayanya akan melebihi nilai koin bitcoin yang sangat kecil?]"
   },
   {
    "kind": "text",
    "en": "<strong>The question.</strong> Would new Bitcoin signatures make a small coin cost more to add to a transaction than it holds?",
-   "tr": "<strong>Pertanyaannya.</strong> Apakah tanda tangan Bitcoin baru akan membuat menambahkan sebuah koin kecil ke transaksi lebih mahal daripada nilai yang dikandung koin itu?"
+   "tr": "<strong>Pertanyaannya.</strong> Seandainya tanda tangan Bitcoin baru dipakai, apakah menambahkan sebuah koin kecil ke transaksi akan lebih mahal daripada nilai yang dikandung koin itu?"
   },
   {
    "kind": "text",
    "en": "<strong>What is measured.</strong> Coins (unspent transaction outputs) by output type and value band, each priced at a fixed fee for one more input; recorded output amounts by shape and band",
-   "tr": "<strong>Yang diukur.</strong> Koin (output transaksi yang belum dibelanjakan) menurut jenis output dan pita nilai, masing-masing dihargai dengan biaya tetap untuk satu input tambahan; jumlah output yang tercatat menurut bentuk dan pita"
+   "tr": "<strong>Yang diukur.</strong> Koin (output transaksi yang belum dibelanjakan) menurut jenis output dan pita nilai, dengan biaya tetap untuk menambahkan tiap koin sebagai satu input tambahan; jumlah bitcoin yang tercatat pada output, menurut bentuk output dan pita"
   },
   {
    "kind": "text",
-   "en": "<strong>Period.</strong> December 10, 2025 to December 10, 2026 (recorded amounts); coin set on December 10, 2026",
-   "tr": "<strong>Periode.</strong> 10 Desember 2025 sampai 10 Desember 2026 (jumlah yang tercatat); kumpulan koin pada 10 Desember 2026"
+   "en": "<strong>Period.</strong> December 8, 2025 to December 10, 2026 (recorded amounts); coin set on December 10, 2026",
+   "tr": "<strong>Periode.</strong> 8 Desember 2025 sampai 10 Desember 2026 (jumlah bitcoin yang tercatat pada output); kumpulan koin pada 10 Desember 2026"
   },
   {
    "kind": "text",
@@ -340,12 +620,12 @@
   {
    "kind": "text",
    "en": "If transactions carried bigger signatures, how would fees and the way transactions are built respond?",
-   "tr": "Jika transaksi membawa tanda tangan yang lebih besar, bagaimana biaya dan cara transaksi disusun akan bereaksi?"
+   "tr": "Jika transaksi memuat tanda tangan yang lebih besar, bagaimana biaya dan cara penyusunan transaksi akan berubah?"
   },
   {
    "kind": "text",
    "en": "What would moving old coins into new signatures cost, coin by coin, as a one-time cost?",
-   "tr": "Berapa biaya memindahkan koin-koin lama ke tanda tangan baru, koin demi koin, sebagai biaya sekali bayar?"
+   "tr": "Jika koin-koin lama dipindahkan ke tanda tangan baru, berapa biaya satu kali untuk tiap koin?"
   },
   {
    "kind": "text",
@@ -635,7 +915,7 @@
   {
    "kind": "text",
    "en": "How much of the size pattern in Bitcoin multisig locks comes from exchanges and other services that hold coins for many people?",
-   "tr": "Berapa bagian dari pola ukuran pada kunci multisig Bitcoin yang berasal dari bursa dan layanan lain yang mengelola koin untuk banyak orang?"
+   "tr": "Berapa bagian dari pola ukuran pada kunci multisig Bitcoin yang berasal dari bursa dan layanan lain yang memegang koin untuk banyak orang?"
   },
   {
    "kind": "text",
@@ -645,7 +925,7 @@
   {
    "kind": "text",
    "en": "<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>",
-   "tr": "<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Penambang Bitcoin bisa melambat bersama. Apakah itu terjadi?</a>"
+   "tr": "<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a> [Para penambang Bitcoin bisa bersama-sama memperlambat pembuatan blok Bitcoin. Apakah mereka melakukannya?]"
   },
   {
    "kind": "text",
@@ -769,13 +1049,13 @@
   },
   {
    "kind": "text",
-   "en": "<strong>The question.</strong> When Bitcoin makes blocks (batches of transactions) less often, do the fees people pay go up?",
-   "tr": "<strong>Pertanyaannya.</strong> Ketika Bitcoin membuat blok (kumpulan transaksi) lebih jarang, apakah biaya yang dibayar orang naik?"
+   "en": "<strong>The question.</strong> When Bitcoin makes blocks (batches of transactions) less often, do its fees go up?",
+   "tr": "<strong>Pertanyaannya.</strong> Ketika Bitcoin membuat blok (kumpulan transaksi) lebih jarang, apakah biaya transaksinya naik?"
   },
   {
    "kind": "text",
-   "en": "<strong>What is measured.</strong> complete 2,016-block difficulty periods; blocks per day; period median of each block&#x27;s 10th, 50th and 90th percentile fee rate (sats per virtual byte, all transactions); consecutive-period log changes",
-   "tr": "<strong>Yang diukur.</strong> periode kesulitan lengkap 2.016 blok; blok per hari; median periode dari tarif biaya persentil ke-10, ke-50, dan ke-90 setiap blok (sat per virtual byte, semua transaksi); perubahan log antarperiode berurutan"
+   "en": "<strong>What is measured.</strong> complete 2,016-block difficulty periods; blocks per day; period median of each block&#x27;s 10th, 50th and 90th percentile fee rate (sats per virtual byte, percentiles taken over block weight, coinbase transaction excluded); consecutive-period log changes",
+   "tr": "<strong>Yang diukur.</strong> periode kesulitan lengkap yang masing-masing terdiri atas 2.016 blok; blok per hari; untuk masing-masing persentil ke-10, ke-50, dan ke-90 dari tarif biaya per blok, median nilainya di seluruh blok dalam satu periode (sats per virtual byte; persentil tarif dihitung berdasarkan bobot blok; transaksi coinbase tidak diikutkan); perubahan log antarperiode berurutan"
   },
   {
    "kind": "text",
@@ -939,8 +1219,8 @@
   },
   {
    "kind": "text",
-   "en": "<strong>The question.</strong> Were large bitcoin coins spent more often than small ones for twelve years, and still are?",
-   "tr": "<strong>Pertanyaannya.</strong> Apakah koin bitcoin besar dibelanjakan lebih sering daripada yang kecil selama dua belas tahun, dan apakah masih demikian?"
+   "en": "<strong>The question.</strong> Were large bitcoin coins spent more often than small ones, and did the difference last?",
+   "tr": "<strong>Pertanyaannya.</strong> Apakah koin bitcoin besar dibelanjakan lebih sering daripada yang kecil, dan apakah perbedaannya bertahan?"
   },
   {
    "kind": "text",
@@ -1049,8 +1329,8 @@
   },
   {
    "kind": "text",
-   "en": "Why did so much more bitcoin settle into coins of 0.001 to 1 BTC after 2020?",
-   "tr": "Mengapa jauh lebih banyak bitcoin menetap dalam koin 0,001 sampai 1 BTC setelah 2020?"
+   "en": "Why did the amount held in coins of 0.001 to 1 BTC grow so much between 2016 and 2025?",
+   "tr": "Mengapa jumlah bitcoin dalam koin yang masing-masing berisi 0,001 sampai 1 BTC tumbuh begitu banyak antara 2016 dan 2025?"
   },
   {
    "kind": "text",
@@ -1069,8 +1349,8 @@
   },
   {
    "kind": "text",
-   "en": "<strong>The question.</strong> Why is less bitcoin spent each year, when small coins are spent more often?",
-   "tr": "<strong>Pertanyaannya.</strong> Mengapa lebih sedikit bitcoin yang dibelanjakan setiap tahun, padahal koin kecil dibelanjakan lebih sering?"
+   "en": "<strong>The question.</strong> Less existing bitcoin is spent than before. So why are small coins spent more often for their age?",
+   "tr": "<strong>Pertanyaannya.</strong> Dari bitcoin yang sudah ada, lebih sedikit yang dibelanjakan dibandingkan sebelumnya. Lalu mengapa koin kecil lebih sering dibelanjakan setelah usianya diperhitungkan?"
   },
   {
    "kind": "text",
@@ -1334,8 +1614,8 @@
   },
   {
    "kind": "text",
-   "en": "<strong>The question.</strong> Did small coins in 2025 look priced in dollars, like $20.00, or in bitcoin?",
-   "tr": "<strong>Pertanyaannya.</strong> Apakah koin kecil pada 2025 tampak dihargai dalam dolar AS, seperti $20,00, atau dalam bitcoin?"
+   "en": "<strong>The question.</strong> Did small amounts in 2025 look priced in dollars, like $20.00, or in bitcoin?",
+   "tr": "<strong>Pertanyaannya.</strong> Apakah jumlah bitcoin yang kecil pada 2025 tampak ditetapkan dalam dolar AS, seperti $20,00, atau dalam bitcoin?"
   },
   {
    "kind": "text",

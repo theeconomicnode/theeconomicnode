@@ -29,3 +29,18 @@ Only after the fixes below. The Vietnamese description can be read as saying the
 
 - The two OpenTimestamps commands introduced in segment 26 were not supplied, so their text could not be checked.
 - Segment 11 does not establish whether “output size” means the amount of bitcoin in an output or the output’s serialized size. The Vietnamese “độ lớn của đầu ra” leaves the same distinction open.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 19, 39, 42] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The description needs to distinguish writing down the planned tests from running them and make clear that the shortcomings were the authors’ own. The update should identify whose public protocol ledger it was and, if this is the first use on the page, explain what “chi tiêu” means in the cited title.
+
+- **F9** (major, segment 2): “ghi kiểm định mỗi nghiên cứu trước lần chạy xác nhận” does not clearly say that the authors write down which tests each study will use. “Lần chạy xác nhận” also reads as unexplained workflow jargon in a standalone description.  
+  Proposed fix: Vì sao chúng tôi ghi rõ các kiểm định sẽ dùng trong mỗi nghiên cứu trước khi thực hiện lượt phân tích để xác nhận các quan sát ban đầu, và vì sao chúng tôi đóng dấu thời gian cho bản ghi đó trên Bitcoin
+- **F10** (critical, segment 2): “điều đó chứng minh gì và thiếu sót ở đâu” can read as asking where timestamping falls short. The English says the authors themselves fell short.  
+  Proposed fix: dấu thời gian đó chứng minh được gì và chúng tôi đã có những thiếu sót nào.
+- **F11** (major, segment 39): “sổ cái giao thức công khai” omits “our.” The English distinguishes the authors’ own public record of protocols and dates from the timestamp evidence recorded on Bitcoin.  
+  Proposed fix: vào sổ cái giao thức công khai của chúng tôi
+- **F12** (major, segment 39): “Bitcoin được chi tiêu” can be read as spending on purchases. If this is the first use of “chi tiêu” on the page, it needs the glossary’s explanation that it means movement, not necessarily payment.  
+  Proposed fix: If this is the first use, add after the bracketed title: (ở đây, “chi tiêu” nghĩa là bitcoin được di chuyển, không nhất thiết là được dùng để thanh toán)

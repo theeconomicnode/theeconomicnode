@@ -36,3 +36,28 @@ Only after the fixes below. The Hindi obscures the distinction between how often
 ## Could not verify
 
 - Segment 2: the English description is cut off after “was”. The missing predicate and any following qualification or comparison cannot be checked against the material supplied.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 12, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The description needs to identify Bitcoin and distinguish coins moving from payments, and both summaries need to make clear that 2013 to 2016 is the earlier spending period. The finding's limited scope and the terms of the analysis offer also need correction.
+
+- **F13** (critical, segment 2): “2013 से 2016 के उसी उम्र के छोटे सिक्कों” can read as small coins dating from 2013 to 2016. The years refer to when spending was measured, and the comparison is between coins of the same age.  
+  Proposed fix: समान उम्र के छोटे सिक्कों की तुलना करने पर, वे हाल में 2013 से 2016 के मुकाबले थोड़ा ज़्यादा बार खर्च हुए।
+- **F14** (major, segment 2): Read on its own, “छोटे सिक्के” can mean ordinary small change, and “खर्च हुए” can imply purchases. The description does not identify Bitcoin or explain what counts as spent.  
+  Proposed fix: In the revised description, use “छोटे बिटकॉइन सिक्कों (बिटकॉइन के अलग-अलग हिस्सों)” at first mention and “खर्च हुए (यानी उनका स्थानांतरण दर्ज हुआ, ज़रूरी नहीं कि भुगतान हुआ हो)” at the end.
+- **F15** (critical, segment 8): “2013 से 2016 के उसी उम्र के छोटे सिक्कों” makes the earlier dates sound like the dates of the coins themselves rather than the period in which their spending was measured.  
+  Proposed fix: समान उम्र के छोटे सिक्कों की तुलना करने पर, वे 2023 से 2025 के दौरान 2013 से 2016 के मुकाबले थोड़ा ज़्यादा बार खर्च हुए।
+- **F16** (critical, segment 8): “कम अंतर वाला नतीजा” says the numerical gap was small. “A narrow result” qualifies the scope of the finding; the small size of the difference is already conveyed by “a little more often.”  
+  Proposed fix: After the revised comparison, add: “यह एक सीमित निष्कर्ष है।”
+- **F17** (major, segment 12): “मौजूद आपूर्ति का कितना हिस्सा चला” can suggest how much of the supply was in use rather than what share moved. The distinction matters because the sentence explicitly warns against reading movement as a count of users.  
+  Proposed fix: इस आँकड़े से यह समझें कि हर साल उस समय मौजूद बिटकॉइन का कितना हिस्सा स्थानांतरित हुआ, न कि यह कि Bitcoin इस्तेमाल करने वाले लोगों की संख्या घटी।
+- **F18** (major, segment 13): “डेटा को किसी और तरह बाँटकर” limits the offer to partitioning the data differently. A “different cut of the data” can instead be a different selection of records.  
+  Proposed fix: क्या आप चाहेंगे कि हम इसे किसी दूसरी अवधि के लिए या डेटा के किसी दूसरे हिस्से पर परखें?
+- **F19** (major, segment 14): “पद्धति पर एक छोटा नोट” replaces the fixed label for the promised methods deliverable, “पद्धति नोट,” with a generic description.  
+  Proposed fix: “पद्धति पर एक छोटा नोट” → “एक छोटा पद्धति नोट”
+- **F20** (major, segment 15): “अंतिम दायरा और शुल्क लिखित में तय किए जाते हैं” says the scope and fee are set in writing but leaves out that they are agreed.  
+  Proposed fix: काम के अंतिम दायरे और शुल्क पर लिखित सहमति होती है।
+- **F21** (major, segment 15): “आकार” can be read as physical dimensions. In this link, “sizes” means the available scopes of commissioned work.  
+  Proposed fix: <a href="/work-with-us/">काम के दायरे के विकल्प और प्रश्नों के उदाहरण देखें</a>

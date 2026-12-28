@@ -49,3 +49,59 @@ Only after the fixes below. The translation needs to preserve the limits of the 
 
 - Whether the first use of “chuỗi” on the page is glossed, since the preceding segments were not supplied.
 - Whether “block times” in segment 215 refers specifically to recorded timestamps or to intervals between blocks; the English does not specify.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [27, 33, 104, 105, 106, 118] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The two chart descriptions should make clear that the measured slowdown was in the rate of block creation, and the related-research entry should distinguish that slowdown from shifts in recorded timestamps.
+
+- **F18** (major, segment 27): “Các khối … chậm lại” can read as the payment batches themselves taking longer to process, and “ngày 14 chậm hơn bình thường 1,4%” does not make clear on its own that the percentage refers to the rate at which new blocks were created.  
+  Proposed fix: Nhịp tạo khối của Bitcoin (mỗi khối là một lô thanh toán) chậm lại đôi chút vào cuối mỗi chu kỳ hai tuần: tính trung bình, nhịp tạo khối vào ngày 14 chậm hơn bình thường 1,4%, chậm nhất trong 14 ngày. Đường nét đứt chỉ giúp hình dung mức chậm lại.
+- **F19** (major, segment 33): “Các khối … chậm lại” can read as the payment batches themselves taking longer to process, and “ngày 14 chậm hơn bình thường 1,4%” does not make clear on its own that the percentage refers to the rate at which new blocks were created.  
+  Proposed fix: Nhịp tạo khối của Bitcoin (mỗi khối là một lô thanh toán) chậm lại đôi chút vào cuối mỗi chu kỳ hai tuần: tính trung bình, nhịp tạo khối vào ngày 14 chậm hơn bình thường 1,4%, chậm nhất trong 14 ngày. Đường nét đứt chỉ giúp hình dung mức chậm lại.
+- **F20** (major, segment 106): “Cùng những khối đó, cùng các chu kỳ độ khó hai tuần, ở đây được kiểm tra xem có chậm lại và lệch dấu thời gian” blurs the data reused and the two things tested. The study checked whether the rate of block creation slowed and whether recorded timestamps shifted at the difficulty reset; “lệch dấu thời gian” can instead suggest that the timestamps were incorrect.  
+  Proposed fix: Dùng lại bảng khối đã thu thập lần đầu cho nghiên cứu về phí và nguồn cung khối: lần này, chúng tôi dùng cùng các khối và cùng các chu kỳ độ khó hai tuần để kiểm tra xem vào lúc đặt lại độ khó, nhịp tạo khối có chậm lại hay không và dấu thời gian trên các khối có dịch chuyển hay không.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [1, 2, 3, 4, 15, 16, 27, 33, 44, 46, 48, 49, 50, 61, 72, 124, 176, 211, 218, 229, 232, 269, 276] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.06.
+
+Only after the fixes below. The changed segments need to distinguish more clearly between block production and recorded timestamps, observed results and hypothetical thresholds, and a timing proxy and a direct measurement.
+
+- **F21** (major, segment 1): “Thợ đào có thể cùng làm chậm Bitcoin” leaves the kind of slowdown unclear in a standalone title. “Họ có làm vậy không?” can also be read as asking what miners do generally, rather than what they did.  
+  Proposed fix: Thợ đào Bitcoin có thể cùng làm chậm nhịp tạo khối. Họ đã làm vậy hay không?
+- **F22** (critical, segment 2): In “không thấy khối chậm lại hay ghi giờ muộn đáng kể,” “đáng kể” can attach only to the late timestamps. That reading rules out any average slowdown, rather than a slowdown large enough to matter. “Ghi giờ muộn” can also mean the act of recording happened late.  
+  Proposed fix: Trong 235 chu kỳ hai tuần của Bitcoin, 2009-2026, xét trung bình, chúng tôi không thấy nhịp tạo khối chậm lại đến mức có ý nghĩa, cũng không thấy thời gian ghi trên khối muộn hơn đến mức có ý nghĩa. Không thể loại trừ các tác động nhỏ hoặc riêng lẻ.
+- **F23** (major, segment 4): “Họ có làm vậy không?” can ask about miners’ general behavior; “Did they?” asks whether they actually did it.  
+  Proposed fix: Thợ đào Bitcoin có thể cùng làm chậm nhịp tạo khối. Họ đã làm vậy hay không?
+- **F24** (critical, segment 15): “Mức 5% mới là đáng kể” turns “5% would have mattered” into a categorical statement and can be read as a claim about statistical significance.  
+  Proposed fix: Nếu mức chậm lại là 5% thì mức đó đã đủ lớn để có ý nghĩa.
+- **F25** (critical, segment 16): “600 giây mới có ý nghĩa” drops the hypothetical force of “600 seconds would matter” and adds the exclusive emphasis of “mới.”  
+  Proposed fix: trong khi trước đó chúng tôi đã nói rằng nếu thời gian ghi trên khối muộn hơn dự kiến 600 giây thì mức chênh lệch đó sẽ đủ lớn để có ý nghĩa.
+- **F26** (major, segment 27): “Các khối của Bitcoin (các lô giao dịch) chậm hơn” can make a reader of the standalone alt text think the transactions were slower to process. The percentage describes the pace of block production.  
+  Proposed fix: Tính trung bình trong các chu kỳ hai tuần chúng tôi kiểm tra, nhịp tạo khối của Bitcoin (mỗi khối là một lô giao dịch) chậm hơn bình thường 1,4% vào ngày 14, ngày chậm nhất trong 14 ngày. Đường đứt nét chỉ giúp hình dung độ lớn của mức chênh lệch.
+- **F27** (major, segment 33): “Các khối của Bitcoin (các lô giao dịch) chậm hơn” can make a reader of the standalone alt text think the transactions were slower to process. The percentage describes the pace of block production.  
+  Proposed fix: Tính trung bình trong các chu kỳ hai tuần chúng tôi kiểm tra, nhịp tạo khối của Bitcoin (mỗi khối là một lô giao dịch) chậm hơn bình thường 1,4% vào ngày 14, ngày chậm nhất trong 14 ngày. Đường đứt nét chỉ giúp hình dung độ lớn của mức chênh lệch.
+- **F28** (major, segment 46): “Đường xu hướng” omits that the line used for the comparison is straight. A generic trend line could be a different benchmark.  
+  Proposed fix: Nếu nhịp tạo khối chậm lại trước lần đặt lại, điểm của ngày cuối sẽ có xu hướng cao hơn, nhưng đường xu hướng thẳng cũng được tính từ số liệu của ngày cuối nên chênh lệch thể hiện trên biểu đồ chỉ phản ánh một phần mức tăng đó.
+- **F29** (major, segment 48): “Khối cuối của Bitcoin ghi thời gian hơi muộn” can mean that the timestamp was recorded late, rather than that the time written on the block was later than expected.  
+  Proposed fix: Trong các chu kỳ hai tuần của Bitcoin được kiểm tra, thời gian ghi trên khối cuối mỗi chu kỳ trung bình muộn hơn dự kiến một chút
+- **F30** (major, segment 49): “Số giây muộn hơn dự kiến ... của khối kết thúc mỗi hai tuần” does not give the chart reader a clear quantity: it can refer to when the block arrived. The English subtitle is elliptical; the adjoining title and alt text identify the quantity as the time written on the block.  
+  Proposed fix: Số giây mà thời gian ghi trên khối cuối mỗi chu kỳ hai tuần muộn hơn dự kiến, tính trung bình theo nhóm năm trong các chu kỳ chúng tôi kiểm tra
+- **F31** (major, segment 50): “Khối đóng mỗi hai tuần có thời điểm ghi muộn hơn dự kiến” can be read as saying the block was recorded late. The values are differences between the timestamp written on the final block and the expected timestamp.  
+  Proposed fix: Biểu đồ cột. Tính trung bình, thời gian ghi trên khối cuối mỗi chu kỳ hai tuần của Bitcoin muộn hơn dự kiến: 35 giây đến năm 2012, 73 giây từ năm 2013 đến năm 2017, 32 giây từ năm 2018 đến năm 2021 và 131 giây từ năm 2022 đến năm 2026 (các mốc năm là xấp xỉ).
+- **F32** (critical, segment 50): “Mức sẽ đáng kể” uses an unconditioned future for the hypothetical threshold “what would matter” and can suggest statistical significance.  
+  Proposed fix: Đường đứt nét đánh dấu mức 600 giây: nếu độ chênh đạt mức này thì nó sẽ đủ lớn để có ý nghĩa.
+- **F33** (major, segment 61): “Khối đóng mỗi hai tuần có thời điểm ghi muộn hơn dự kiến” can be read as saying the block was recorded late. The values are differences between the timestamp written on the final block and the expected timestamp.  
+  Proposed fix: Biểu đồ cột. Tính trung bình, thời gian ghi trên khối cuối mỗi chu kỳ hai tuần của Bitcoin muộn hơn dự kiến: 35 giây đến năm 2012, 73 giây từ năm 2013 đến năm 2017, 32 giây từ năm 2018 đến năm 2021 và 131 giây từ năm 2022 đến năm 2026 (các mốc năm là xấp xỉ).
+- **F34** (critical, segment 61): “Mức sẽ đáng kể” uses an unconditioned future for the hypothetical threshold “what would matter” and can suggest statistical significance.  
+  Proposed fix: Đường đứt nét đánh dấu mức 600 giây: nếu độ chênh đạt mức này thì nó sẽ đủ lớn để có ý nghĩa.
+- **F35** (critical, segment 124): “Một đại lượng thay thế ... không phải một thay đổi đồng hồ đo được” obscures the measurement limitation. “Thay đổi đồng hồ” can mean changing the clock itself rather than a shift in its reading.  
+  Proposed fix: S là một chỉ số gián tiếp tính bằng giây, không phải số đo trực tiếp mức dịch chuyển của giờ trên đồng hồ:
+- **F36** (critical, segment 218): “Khi nào có thể xuất hiện” weakens “when ... would appear” to when gaps might appear. The English describes the conditions under which the model yields gaps.  
+  Proposed fix: <a href="https://arxiv.org/abs/2610.22451">Kılıç và Akar</a> dùng mô hình để xác định trong những điều kiện nào khoảng trống khai thác phụ thuộc vào phí sẽ xuất hiện. Mô hình không cho thấy khoảng trống nào trong các điều kiện của năm 2026; khoảng trống chỉ xuất hiện sau thêm vài lần halving.
+- **F37** (major, segment 229): “Vốn là mức dịch thông thường” adds a claim that two hours is a customary magnitude. The English says that an ordinary shift of one block by two hours would still be allowed, not that two-hour shifts are typical.  
+  Proposed fix: Nếu thay đổi này được áp dụng, việc chỉ dịch dấu thời gian của một khối muộn thêm hai giờ vẫn sẽ được phép.
+- **F38** (major, segment 276): “Mỗi chấm là một ngày ... thời gian chúng mất” leaves the plotted quantity unclear: “chúng” has no clear referent. The dots show how long each day’s 144 blocks took, using recorded times, compared with the trend line.  
+  Proposed fix: Mỗi chấm biểu thị thời gian để tạo 144 khối trong một ngày của chu kỳ, tính theo thời gian ghi trên các khối, so với đường xu hướng thẳng khớp với số liệu của cả mười bốn ngày (để tính đến khả năng sức mạnh tính toán tăng trong chu kỳ).

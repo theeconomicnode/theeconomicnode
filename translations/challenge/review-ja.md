@@ -20,3 +20,12 @@ Only after the fixes below. The translation needs to make clear that unsuccessfu
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Only after the fix below. The translation should make clear which submissions receive a published response.
+
+- **F5** (major, segment 15): 「内容のある異議」 can be read as any objection that provides some detail, whereas “substantive challenges” means submissions that raise a substantive issue. It also drops the glossary term 「異議申し立て」 used elsewhere on the page.  
+  Proposed fix: 実質的な論点を含む異議申し立てには、回答を公開します。

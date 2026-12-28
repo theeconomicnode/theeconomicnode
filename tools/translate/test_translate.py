@@ -443,6 +443,14 @@ class TestChangedStringsOnly(Base):
         self.review(); self.git.clear(); t = self.change(5, 'A new first item', 'Un primer elemento nuevo')
         self.assertIsNone(self.R.changed_scope('/research/t/', 'es', t)[0])
 
+    def test_answers_merged_before_the_change_are_not_sent_again(self):
+        """A finding was answered on the reviewed English and merged without `delta`; the English changes later."""
+        self.review([{'id': 'F1', 'severity': 'major', 'segment': 9}, {'id': 'F2', 'severity': 'major', 'segment': 6}]); t1 = self.copy.deepcopy(self.old); t1['segments'][8]['tr'] = 'Una gráfica'; self.git.insert(0, t1)
+        t2 = self.copy.deepcopy(t1); t2['segments'][4].update(en='A new first item', tr='Un primer elemento nuevo')
+        self.assertEqual(self.R.changed_scope('/research/t/', 'es', t2), ([5], None))
+        self.R.write_delta_review('/research/t/', 'es', t2, self.answer(), 1, [5], english=True)
+        self.assertEqual(list(T.load(T.rfile('/research/t/', 'es'))['responses']), ['F1'])     # answered; F2 stays open
+
     def test_translation_edited_with_the_change_goes_too(self):
         self.review(); t = self.change(5, 'A new first item', 'Un primer elemento nuevo'); t['segments'][8]['tr'] = 'Una gráfica'
         self.assertEqual(self.R.changed_scope('/research/t/', 'es', t)[0], [5, 9])
@@ -885,6 +893,39 @@ class TestSettleRule(unittest.TestCase):
         saved = subprocess.run; subprocess.run = fake
         try: self.assertEqual(R.english_change_times('/p/', 'es'), [200, 100])
         finally: subprocess.run = saved
+
+
+class StaleOnBase(unittest.TestCase):
+    """Dec 28, 2026: translations that went out of date on main must not turn every other pull request red."""
+    def test_touched_files(self):
+        import subprocess, tempfile
+        import translate as X
+        saved = X.T.ROOT
+        with tempfile.TemporaryDirectory() as d:
+            def git(*a): subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', *a], cwd=d, check=True, capture_output=True)
+            def put(name, text):
+                os.makedirs(os.path.join(d, 'translations', 'p'), exist_ok=True)
+                with open(os.path.join(d, 'translations', 'p', name), 'w') as f: f.write(text)
+            git('init', '-q', '-b', 'main'); put('es.json', 'a'); put('de.json', 'a'); git('add', '-A'); git('commit', '-qm', '1')
+            git('checkout', '-qb', 'work'); put('es.json', 'b'); git('commit', '-qam', '2')
+            git('checkout', '-q', 'main'); put('de.json', 'c'); git('commit', '-qam', '3'); git('checkout', '-q', 'work')
+            X.T.ROOT = d
+            try:
+                self.assertEqual(X.touched_files('main'), {'translations/p/es.json'})   # main's own later edit is not ours
+                self.assertIsNone(X.touched_files('no-such-ref'))                       # git cannot say: nothing is excused
+            finally: X.T.ROOT = saved
+    def test_incomplete_at(self):
+        import tempfile
+        import translate as X
+        def run(script):
+            with tempfile.TemporaryDirectory() as d:
+                os.makedirs(os.path.join(d, 'tools', 'translate'))
+                with open(os.path.join(d, 'tools', 'translate', 'translate.py'), 'w') as f: f.write(script)
+                return X.incomplete_at(d)
+        out = "print('PASS /es/a/: ready'); print('FAIL /es/data/: incomplete'); print('FAIL /de/b/: failing')\n"
+        self.assertEqual(run(out + "raise SystemExit(1)"), {'/es/data/'})
+        self.assertIsNone(run(out + "raise ValueError"))      # the base's own check broke: nothing is excused
+        self.assertIsNone(run("raise SystemExit(1)"))
 
 
 if __name__ == '__main__':

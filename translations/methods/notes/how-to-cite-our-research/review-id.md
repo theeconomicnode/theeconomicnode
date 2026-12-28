@@ -29,3 +29,14 @@ Only after the fixes below. The Indonesian title collapses the distinction betwe
 
 - The official Indonesian title of the linked study and the exact wording of its citation-section heading were not supplied.
 - The BibTeX, dataset citation, and Python examples introduced in segments 18, 22, and 28–29 were not included, so their preservation could not be checked.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [9, 19] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Publish as a labelled translation only after the fixes below. Both are in segment 9; segment 19 needs no material changes.
+
+- **F9** (critical, segment 9): “Keterangan yang sama tentang cakupan dan tingkat kepastian klaimnya” narrows “the same qualifications” to scope and certainty. The English also covers other caveats, such as conditions on how a finding can be interpreted.  
+  Proposed fix: versi yang sama, angka yang sama, serta batasan dan catatan kehati-hatian yang sama.
+- **F10** (major, segment 9): “Dihargai dalam bitcoin” can mean valued in bitcoin rather than having a price set in bitcoin, and “semuanya dolar” does not clearly say that the alternative is prices set in dollars.  
+  Proposed fix: <a href="/research/does-anyone-price-in-bitcoin/">Is anything priced in bitcoin, or is it all dollars?</a> [Adakah yang harganya ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]

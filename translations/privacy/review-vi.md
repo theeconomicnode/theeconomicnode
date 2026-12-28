@@ -28,3 +28,14 @@ Only after the fixes below. The Vietnamese is not yet faithful enough to publish
 ## Could not verify
 
 - Segment 20: The supplied text does not establish whether “private individuals” means people who are not public figures or people acting in a private capacity. The proposed wording uses the first reading.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [8, 20, 24] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The translation needs to preserve whom the research privacy policy covers and distinguish the app not signing visitors in from the app preventing them from signing in.
+
+- **F9** (critical, segment 20): “Cá nhân riêng tư” can suggest people who are personally discreet, rather than private individuals. “Công ty tư nhân” can mean private-sector companies, a category that can include public companies. Both phrases obscure the scope of the non-identification promise and its exception.  
+  Proposed fix: Chúng tôi không bao giờ xác định danh tính của những cá nhân không phải là người của công chúng hay của các công ty không đại chúng, cũng không xác định địa chỉ chưa được công bố của bất kỳ ai; các công ty đại chúng có thể được nêu tên dựa trên thông tin do chính họ công bố công khai.
+- **F10** (major, segment 24): “Nó không cho khách truy cập đăng nhập” says the app does not let visitors sign in. The English says the app does not sign visitors in, not that it prevents them from doing so.  
+  Proposed fix: Ứng dụng không thực hiện việc đăng nhập cho khách truy cập và không thu thập, lưu trữ hay chia sẻ dữ liệu về bất kỳ người dùng YouTube hay Google nào.

@@ -1,0 +1,43 @@
+{
+ "post": "2026-12-28-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-bank-nine-in-a-hundred",
+ "post_sha256": "a8be55d8e9e5da0bd79b26672a2fa800b178a24cbe3fc06e80b179d47d5adf0a",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-28",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "af86f543174b76a5d7c8e483153fc8218c84a280d7020ecbd749f3fa08435140",
+ "source_sent": true,
+ "reviewed_with": 8,
+ "cost_usd": 0.0048,
+ "usage": {
+  "prompt_tokens": 33536,
+  "completion_tokens": 8649,
+  "total_tokens": 42185,
+  "prompt_tokens_details": {
+   "cached_tokens": 9583,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6089,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The finding and figures are supported. Explain the address for a newcomer.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“An address used again and again gets bitcoin twice” assumes the reader knows what a Bitcoin address is.",
+   "fix": "Say “Bitcoin is sent twice to the same code, with a big price swing between.”"
+  }
+ ],
+ "could_not_verify": [
+  "The shared chart's visible source line and labels were not provided; only its alt text was supplied."
+ ],
+ "responses": {}
+}

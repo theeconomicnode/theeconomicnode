@@ -1,8 +1,8 @@
 {
  "page": "/questions/big-coins-move-faster/",
  "lang": "vi",
- "translation_sha256": "8c64acbd1d4e605899fab0d48f515e70a956c5a5539f3c9b93758ccf1a9656ce",
- "source_sha256": "2ef49ae827d52bfda5cc2bdd1d4f79a84e088302f54971de9dce0772ef0ec006",
+ "translation_sha256": "6c8b08ad8193faaaf731ff7982aaa319c1a3a9e6fdef2909dd887465baa05230",
+ "source_sha256": "f82399e93a0f574f119af659fb9307986e72dd9ef688cf94da470bcf37a7fb43",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -92,6 +92,102 @@
    "segment": 13,
    "problem": "The bracketed title omits “In 2014–25”. It also renders “but less so lately” as “nhưng gần đây thì ít hơn”, which can imply that large coins were spent less often in absolute terms, rather than that the difference in frequency narrowed.",
    "fix": "Replace only the bracketed translation with “[Trong giai đoạn 2014–25, các coin chứa nhiều bitcoin được chi tiêu thường xuyên hơn, nhưng gần đây chênh lệch đã thu hẹp]”."
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“So với các coin nhỏ nhất” compares bitcoin in the largest coins with the smallest coins themselves. The English compares how often bitcoin in each group was spent.",
+   "fix": "Replace “so với các coin nhỏ nhất” with “so với bitcoin trong các coin nhỏ nhất”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “coin” is unexplained and “được chi tiêu” can be read as referring to purchases. The measure counts bitcoin being moved, whether or not it was used to pay someone.",
+   "fix": "At first mention, use “coin (mẩu bitcoin riêng lẻ)”. Replace “được chi tiêu” with “được chi tiêu (tức là được chuyển đi, không nhất thiết để thanh toán)”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Bạn có muốn kiểm tra” reads as asking whether readers want to do the testing themselves, while the English asks whether they want the test done. “Cách cắt dữ liệu” is also an opaque calque for a different way of dividing up the data.",
+   "fix": "Bạn có muốn điều này được kiểm tra cho một giai đoạn khác hoặc với một cách phân chia dữ liệu khác không?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Các phân tích chỉ trả lời một câu hỏi” describes analyses that deliver an answer to one question. The English defines the scope of each analysis without promising that it will settle the question.",
+   "fix": "Chúng tôi thực hiện các phân tích trên dữ liệu từ chuỗi khối (blockchain) Bitcoin công khai, mỗi phân tích tập trung vào một câu hỏi.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Kèm một ghi chú ngắn về phương pháp, dữ liệu và mã” can mean a single note about the method, data and code. The English says the data and code are themselves delivered alongside the short methods note.",
+   "fix": "Mỗi phân tích tập trung gồm một câu hỏi và một phương pháp được nêu rõ. Khi bàn giao, chúng tôi gửi kèm một ghi chú phương pháp ngắn cùng với dữ liệu và mã.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "“Trong cả giai đoạn khảo sát” drops the explicit period “2014–25” from the bracketed translation. The linked English title retains the dates, but a Vietnamese reader should not have to rely on it for the period.",
+   "fix": "In the bracketed title, replace “Trong cả giai đoạn khảo sát” with “Trong giai đoạn 2014–25”. Leave the linked English title unchanged.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“Các coin lớn được chi tiêu nhiều hơn” can mean that a larger amount of bitcoin was spent, rather than that the coins were spent more often. The bracketed title also uses “coin” without identifying it as bitcoin.",
+   "fix": "In the bracketed title, replace “các coin lớn được chi tiêu nhiều hơn” with “các coin bitcoin lớn được chi tiêu thường xuyên hơn”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In this standalone description, “các coin … được chi tiêu” leaves “coin” undefined and can make the 39-fold comparison sound like a comparison of payments rather than movements of separate pieces of bitcoin.",
+   "fix": "Trong mười hai năm, các coin bitcoin (mỗi coin là một mẩu bitcoin riêng lẻ) chứa từ 100 bitcoin trở lên được chi tiêu (tức là được chuyển đi, không nhất thiết để trả cho ai) với tần suất gấp khoảng 39 lần so với các coin nhỏ nhất được kiểm tra, tính trên cùng một lượng bitcoin.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“Một mẩu bitcoin đang chờ được chi tiêu” drops “riêng lẻ” from the page’s definition of a coin and leaves “chi tiêu” open to the everyday reading of making a payment. The frequency comparison counts movements whether or not anyone was paid.",
+   "fix": "Ở đây, coin là một mẩu bitcoin riêng lẻ đang chờ được chi tiêu (tức là được chuyển đi, không nhất thiết để trả cho ai).",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Bạn có muốn kiểm tra” asks whether the reader wants to do the test. “Want this tested” asks whether the reader wants the test done for them, as the following offer makes clear.",
+   "fix": "Bạn có muốn chúng tôi kiểm tra điều này cho một giai đoạn khác hoặc với một cách phân chia dữ liệu khác không?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 14,
+   "problem": "“Các phân tích chỉ trả lời một câu hỏi” says the analyses answer a question. “One-question analyses” defines the scope of the work without promising that the question can be answered.",
+   "fix": "Chúng tôi thực hiện các phân tích, mỗi phân tích tập trung vào một câu hỏi, dùng dữ liệu từ chuỗi khối (blockchain) Bitcoin công khai. Mỗi phân tích tập trung xem xét một câu hỏi bằng một phương pháp được nêu rõ và được gửi kèm một ghi chú phương pháp ngắn, dữ liệu và mã.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "The bracketed translation “Các coin lớn được chi tiêu thường xuyên hơn, nhưng gần đây chênh lệch thu hẹp” omits “In 2014–25,” which sets the period for the finding. It also leaves “coin” unqualified by “bitcoin” in the translated title.",
+   "fix": "Viết dựa trên nghiên cứu <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [Trong giai đoạn 2014–25, các coin bitcoin lớn được chi tiêu thường xuyên hơn, nhưng gần đây chênh lệch đã thu hẹp], ngày 14 tháng 12 năm 2026.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -106,7 +202,19 @@
   "F7": "rejected: 'người nắm giữ lớn' mirrors English 'big holders'; wording preference.",
   "F8": "rejected: 'mô hình' for 'pattern' is a wording preference; the hedge 'có thể không còn đúng' is kept.",
   "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
-  "F9": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F9": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F12": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F13": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F14": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F15": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F16": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F10": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
+  "F11": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
+  "F17": "fixed: segment 2 description now says \"các coin (mẩu bitcoin)\" so coin is defined; \"chi tiêu\" is glossed in segment 8, because the description is at 159 of 160 characters and cannot hold the longer gloss suggested.",
+  "F18": "fixed: segment 8 now says \"một mẩu bitcoin riêng lẻ đang chờ được chi tiêu (tức là được chuyển đi, không nhất thiết để trả cho ai)\".",
+  "F19": "fixed: segment 13 now says \"Bạn có muốn chúng tôi kiểm tra điều này\", so the reader is asked whether they want us to do the test.",
+  "F20": "fixed: segment 14 now says each analysis \"tập trung vào một câu hỏi\" instead of \"chỉ trả lời một câu hỏi\", so scope is defined without promising an answer; method note, data and code are listed as before and the fee is untouched.",
+  "F21": "fixed in part: segment 16 bracket now says \"các coin bitcoin lớn\" (Bitcoin restored). \"In 2014–25\" is not repeated in the bracket: the English title with the years is the link text right before it, and the number check counts digits (a version with the years failed it)."
  },
  "carried_over": [
   {
@@ -116,7 +224,8 @@
    "delta": [
     2
    ],
-   "reason": "Reworded card text (PR 1194)"
+   "reason": "Reworded card text (PR 1194)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "3ab8d262f811f13c2d424cf0ebac1c74219baf5fb1daaa039750c0ab268686bd",
@@ -126,7 +235,8 @@
     2,
     13
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "195c18cd922e9b4c02ac4a9b6f9a46dda9561815826659f4b9a7dda6657d6e31",
@@ -135,7 +245,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "764ea06273fb1ad19ea565ccaa4cd495e12187f51c02b8e7ef796c85fa027ef3",
@@ -146,7 +257,90 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "8c64acbd1d4e605899fab0d48f515e70a956c5a5539f3c9b93758ccf1a9656ce",
+   "date": "2026-12-28",
+   "segments": 5,
+   "delta": [
+    2,
+    8,
+    13,
+    14,
+    16
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  }
+ ],
+ "read_segments": [
+  "44e33a190102",
+  "b60d708508d0",
+  "07674c4c87b2",
+  "ebaad0ace6cc",
+  "32117a3da997",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "80be1357d6d9",
+  "4ef529c93f7d",
+  "5b202f0e1f86",
+  "645a29a2ee0b",
+  "7f1047c462e9",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "f93d82af9e6d",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    13,
+    14,
+    15,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12244,
+   "tokens_out": 3021,
+   "cost_usd": 0.0273,
+   "verdict": "Only after the fixes below. The description changes what the 39-fold comparison refers to, and the translated study title drops the years covered.",
+   "findings": [
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    13,
+    14,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12242,
+   "tokens_out": 2688,
+   "cost_usd": 0.0257,
+   "verdict": "Publish as a labelled translation only after the fixes below. The description and results passage need to distinguish coin movements from payments, the offer needs to preserve who would do the work and what it promises, and the cited title needs its study period restored.",
+   "findings": [
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21"
+   ]
   }
  ]
 }

@@ -24,3 +24,20 @@ Only after the fixes below. The standalone description leaves the main compariso
 ## Could not verify
 
 - Segment 2 ends at “round fig” in the supplied English. The exact comparison and whether the description itself included the small-step qualification cannot be verified from that segment.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The description should name currency as the unknown, and the offer should distinguish what readers can request from what the analysis promises to deliver.
+
+- **F7** (major, segment 2): In the standalone description, “thứ gì được định giá bằng gì” leaves both the thing and the means of pricing unclear. The English says the blockchain cannot identify the currency used to set a price. “Các khoản” also leaves it unclear that the hint comes from recorded monetary amounts, not necessarily payments.  
+  Proposed fix: Chuỗi khối (blockchain) Bitcoin không cho biết loại tiền nào được dùng để định giá bất kỳ thứ gì; các số tiền dưới 100 đô la Mỹ ghi trên chuỗi trong năm 2025 chỉ cho một dấu hiệu mờ nhạt.
+- **F8** (major, segment 13): “Bạn có muốn kiểm tra điều này” asks whether readers want to do the testing themselves. “Want this tested” asks whether they want the testing done.  
+  Proposed fix: Replace “Bạn có muốn kiểm tra điều này cho một giai đoạn khác” with “Bạn có muốn vấn đề này được kiểm tra bằng dữ liệu của một giai đoạn khác”.
+- **F9** (major, segment 13): “Một cách cắt dữ liệu khác” is a literal rendering that can suggest cutting or truncating the data rather than looking at a different selection of it.  
+  Proposed fix: Replace “hoặc với một cách cắt dữ liệu khác” with “hoặc bằng dữ liệu được chọn theo tiêu chí khác”.
+- **F10** (major, segment 14): “Các phân tích chỉ trả lời một câu hỏi” says the analyses answer one question. The English defines their scope as one question per analysis without promising a definitive answer.  
+  Proposed fix: Chúng tôi dùng dữ liệu từ chuỗi khối (blockchain) công khai của Bitcoin để thực hiện các phân tích, mỗi phân tích tập trung vào một câu hỏi.
+- **F11** (major, segment 15): “Xem các quy mô” leaves readers to guess what comes in different sizes. The link points to choices about the scope of commissioned analyses.  
+  Proposed fix: <a href="/work-with-us/">Xem các lựa chọn về phạm vi phân tích và các câu hỏi mẫu</a>
