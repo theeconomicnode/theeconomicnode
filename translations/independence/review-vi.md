@@ -66,3 +66,28 @@ Only after the fixes below. The translation changes several parts of the policy,
 ## Could not verify
 
 - The linked Work With Us page was not supplied, so I could not verify its official Vietnamese title or whether all the samples it offers are reports.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [12, 13, 27, 28, 31, 37] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The translation needs to state the publication, access and privacy commitments unambiguously, and preserve the strength of the English in segment 31.
+
+- **F28** (major, segment 12): “Mức 6 tháng” describes the six months as a level rather than a fixed period, and “thay đổi nó” leaves the object of the restriction unnecessarily vague.  
+  Proposed fix: Thời hạn 6 tháng áp dụng như nhau cho mọi khách hàng và mọi loại công việc, và được ấn định trước khi công việc bắt đầu. Khách hàng không thể thay đổi thời hạn này, cũng không thể thay đổi, trì hoãn hay phủ quyết một phát hiện.
+- **F29** (critical, segment 12): In “công khai trích dẫn hoặc dùng kết quả sớm hơn,” “công khai” can be read as qualifying only citation. The English requires either early citation or early use to be public before it triggers immediate publication.  
+  Proposed fix: Nếu khách hàng trích dẫn hoặc sử dụng kết quả một cách công khai trước khi hết thời hạn này, chúng tôi công bố ngay.
+- **F30** (major, segment 13): “Ghi lại trường hợp nào áp dụng trong phạm vi công việc bằng văn bản” can mean recording which case applies within the scope of the work, rather than specifying the applicable publication route in the written scope itself.  
+  Proposed fix: Trước khi tiếp nhận bất kỳ dữ liệu nào, chúng tôi ghi rõ trong văn bản xác định phạm vi công việc phương án nào được áp dụng. Khách hàng không thể thay đổi phương án đó sau khi xem các phát hiện.
+- **F31** (major, segment 13): “Nghiên cứu dữ liệu công khai của riêng mình” can be read as studying the project's own public data. In the English, the study is the project's own; the data need only be public.  
+  Proposed fix: Chúng tôi vẫn được tự do tự thực hiện một nghiên cứu về cùng câu hỏi bằng dữ liệu công khai, không sử dụng thông tin của khách hàng.
+- **F32** (major, segment 27): “Phán quyết” suggests a judicial or adjudicative ruling, not the study's verdict.  
+  Proposed fix: Lợi ích cá nhân không bao giờ làm thay đổi phương pháp, kết quả đánh giá hay kết luận.
+- **F33** (major, segment 28): “Các hợp đồng tư vấn” collapses advisory and consulting work into one label and narrows engagements to formal contracts. “Xung đột của chúng” can mean disputes involving those contracts rather than conflicts of interest.  
+  Proposed fix: Các công việc cố vấn và tư vấn tách biệt với chương trình nghiên cứu công khai và không bao giờ được giới thiệu là nghiên cứu đã công bố; phạm vi công việc, các yêu cầu về bảo mật và các vấn đề về xung đột lợi ích được thống nhất trước khi công việc bắt đầu.
+- **F34** (critical, segment 28): “Khách hàng tư vấn không bao giờ xem” describes what clients do not look at, rather than making clear that the project never lets advisory clients see unpublished findings or the data behind them.  
+  Proposed fix: Khách hàng thuê chúng tôi cố vấn không bao giờ được xem các phát hiện chưa công bố hay dữ liệu làm cơ sở cho các phát hiện đó
+- **F35** (critical, segment 31): “Có khả năng thu hút chú ý” says a conclusion could attract attention. The English says it is likely to attract attention.  
+  Proposed fix: Chúng tôi không bao giờ đưa ra kết luận mạnh hơn vì kết luận đó hấp dẫn về mặt thương mại, thuận lợi về mặt chính trị hay có nhiều khả năng thu hút sự chú ý.
+- **F36** (critical, segment 37): “Nhận diện” can mean identifying someone internally rather than disclosing their identity. “Cá nhân riêng tư” does not clearly name the protected group, and “công ty tư nhân” can include private-sector public companies or suggest a specific legal form. The English distinguishes non-public from public companies.  
+  Proposed fix: Chúng tôi không bao giờ tiết lộ danh tính của cá nhân không phải là nhân vật công chúng hoặc của công ty không phải là công ty đại chúng, cũng không bao giờ tiết lộ địa chỉ chưa được công bố của bất kỳ ai.

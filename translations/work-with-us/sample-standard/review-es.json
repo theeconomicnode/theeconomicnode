@@ -1,0 +1,377 @@
+{
+ "page": "/work-with-us/sample-standard/",
+ "lang": "es",
+ "translation_sha256": "b76284ddfa0fbd5501dc56cc8769841b78003df06b8aa8d4e2450c001cbf5153",
+ "source_sha256": "c44bb54890c461c08f01402a727533ffd22d968dda1d69cc9aaf751e212a9e64",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-28",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 76924,
+ "tokens_in": 18812,
+ "tokens_out": 9117,
+ "cost_usd": 0.0644,
+ "usage": {
+  "prompt_tokens": 18812,
+  "completion_tokens": 9117,
+  "total_tokens": 27929,
+  "prompt_tokens_details": {
+   "cached_tokens": 10943,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5897,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Solo después de aplicar las correcciones indicadas. La traducción omite parte de la procedencia de la evidencia y, en varios rótulos y pasajes técnicos, puede llevar al lector a interpretar mal qué se midió, a qué grupo corresponde una cifra o qué permite concluir el estudio.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "«Muestra estándar» presenta la muestra como estándar, no la investigación. «Monedas de bitcoin grandes y varias claves» pierde la comparación de tamaños y no dice que las claves se especifican en los bloqueos.",
+   "fix": "Muestra de una investigación estándar: monedas de bitcoin de mayor tamaño y bloqueos de varias claves"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "«Informe de muestra estándar» no identifica la investigación estándar como el tipo de encargo. «Nuestro estudio publicado» omite que el estudio examinó la cadena de bloques pública.",
+   "fix": "Informe de muestra de una investigación estándar: un cliente pregunta cómo se bloquean las monedas de bitcoin según su tamaño. La evidencia procede de nuestro propio estudio publicado sobre la cadena de bloques pública."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "«Las monedas de bitcoin más grandes usen bloqueos» presenta a las monedas como las que usan el bloqueo, en lugar de preguntar qué tipo de bloqueo tienen.",
+   "fix": "¿Es más probable que las monedas de bitcoin de mayor tamaño tengan bloqueos de varias claves?"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 7,
+   "problem": "«No promete que nada sea seguro o correcto» puede leerse como que no se promete que todo sea inseguro o incorrecto, en vez de como la ausencia de cualquier promesa de seguridad o corrección.",
+   "fix": "No es una auditoría, una certificación ni una calificación, y no ofrece garantía alguna de seguridad ni de corrección."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 9,
+   "problem": "«Tamaños de investigación» puede entenderse como una referencia al tamaño de las muestras. El enlace lleva a las opciones de alcance de los encargos.",
+   "fix": "<a href=\"/work-with-us/#sizes\">Consulte las opciones de alcance de la investigación</a>"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 10,
+   "problem": "«Cliente ilustrativo» no deja claro que se trata del cliente ficticio del ejemplo.",
+   "fix": "Preparado por The Economic Node para un cliente ficticio · Fecha del informe: 24 de diciembre de 2026"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "«Los tres periodos analizados» borra la distinción entre los tres periodos en que se hicieron las pruebas y los cuatro periodos que abarca el análisis.",
+   "fix": "En cada uno de los tres periodos en que se realizaron las pruebas, las monedas de 0.1 a 1 bitcoin mostraron un bloqueo de varias claves con más frecuencia que las monedas de menos de 0.01 bitcoin."
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 14,
+   "problem": "«Un nuevo aumento» puede leerse como un repunte en el tiempo, no como un aumento adicional al pasar a monedas mayores. «Ambos resultados» desplaza la salvedad final: el estudio no elige entre las dos formas de medir el tamaño.",
+   "fix": "<strong>3. El patrón depende de cómo se mida el tamaño de la moneda.</strong> Al medir el tamaño en bitcoin, no se observó un aumento adicional claro de la proporción por encima de 1 bitcoin. Al medirlo en dólares, la proporción más alta se observó en el grupo de $10 000–$100 000 tanto en 2020–22 como en 2023–25 (cifras en la sección 3). El estudio presenta los resultados de ambas formas de medir el tamaño y no elige entre ellas."
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 20,
+   "problem": "«Un bloqueo con varias claves» no conserva el criterio observado: el bloqueo especificaba varias claves. No se midió cuántas claves se usaron.",
+   "fix": "En Bitcoin, las monedas de tamaño medio mostraron con más frecuencia que las diminutas un bloqueo que especificaba varias claves, en los tres periodos"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 21,
+   "problem": "Leído por separado, «De cada 100 monedas» no identifica que son monedas de bitcoin. «Un bloqueo con varias claves» tampoco explicita que se cuenta lo que el bloqueo especifica.",
+   "fix": "De cada 100 monedas de bitcoin, cuántas tenían un bloqueo que especificaba varias claves: monedas diminutas frente a monedas de tamaño medio"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 26,
+   "problem": "«Un bloqueo con varias claves» pierde la distinción entre las claves que el bloqueo especifica y las que se usaron.",
+   "fix": "Las monedas diminutas de bitcoin rara vez mostraron un bloqueo que especificara varias claves. Las de tamaño medio mostraron ese tipo de bloqueo con más frecuencia, de 2017 a 2025."
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 29,
+   "problem": "«Usen disposiciones de claves» atribuye el uso a las monedas y puede hacer pensar en reglas sobre las claves, en lugar de en cómo están configuradas.",
+   "fix": "“¿Es más probable que las monedas de bitcoin de mayor tamaño tengan configuraciones de claves más complejas, y cómo está cambiando esa relación con el tiempo?”"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 33,
+   "problem": "«La blockchain pública de Bitcoin, leída por nuestro propio estudio» no expresa con claridad que el estudio examinó los datos de esa cadena.",
+   "fix": "La cadena de bloques pública de Bitcoin, que examinamos en nuestro propio estudio publicado (22 de diciembre de 2026)"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 50,
+   "problem": "«Mayores proporciones de bloqueos» puede leerse como una proporción calculada sobre los bloqueos, no sobre las monedas. El encabezado tampoco identifica las monedas como monedas de bitcoin.",
+   "fix": "Las monedas de bitcoin de tamaño medio mostraron bloqueos de varias claves con más frecuencia"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 51,
+   "problem": "«La primera prueba del estudio se cumplió» puede confundirse con que se realizó la prueba. Lo que se cumplió fue su criterio.",
+   "fix": "El criterio de la primera prueba del estudio se cumplió en cada uno de los tres periodos."
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 52,
+   "problem": "El rótulo «Proporción de monedas gastadas por separado» no identifica, por sí solo, de qué monedas se trata.",
+   "fix": "Proporción de monedas de bitcoin gastadas por separado que mostraron un bloqueo de varias claves, según el tamaño de la moneda y el periodo"
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 58,
+   "problem": "«Un aumento posterior consistente» puede leerse como un aumento en un periodo posterior. La limitación se refiere a si la proporción seguía aumentando de forma consistente en los grupos de mayor tamaño.",
+   "fix": "Los resultados no establecen que la proporción siguiera aumentando de manera consistente a medida que aumentaba el tamaño de las monedas."
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 62,
+   "problem": "«Ese día» no identifica el día del gasto. «Por encima de ese valor» trata el intervalo de $10 000–$100 000 como un solo valor y deja incierto a partir de qué grupo se observó una proporción menor.",
+   "fix": "Al agrupar las monedas por su valor en dólares el día en que se gastaron, la proporción también aumentó con el valor de la moneda. En 2020–22 y en 2023–25 fue más alta en el grupo de $10 000–$100 000 y más baja en los grupos de mayor valor. El estudio presenta ambas agrupaciones y no elige entre ellas."
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 63,
+   "problem": "Como rótulo independiente, «el valor en dólares de la moneda ese día» no especifica qué día se usa para la valoración ni identifica las monedas como monedas de bitcoin.",
+   "fix": "Proporción de monedas de bitcoin gastadas por separado que mostraron un bloqueo de varias claves, según su valor en dólares el día en que se gastaron"
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 72,
+   "problem": "«4.2 veces más a menudo» puede interpretarse como 4.2 veces adicionales sobre la proporción de referencia. Las cifras son razones directas entre dos proporciones.",
+   "fix": "La proporción de monedas de tamaño medio que mostraron un bloqueo de varias claves fue 4.2 veces la de las monedas diminutas en 2017–19 (intervalo del 95 %: 3.4 a 5.0), 5.8 veces en 2020–22 (5.2 a 6.3) y 23.7 veces en 2023–25 (20.0 a 28.4)."
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 75,
+   "problem": "«Esa última cifra» parece señalar 0.79, el último valor de la lista. El intervalo corresponde a 0.30, la cifra de 2020–22 para el último grupo de tamaño.",
+   "fix": "En el grupo de 100 bitcoin o más, la razón de 2020–22 fue de 0.30, con un intervalo de 0.21 a 0.42."
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
+   "segment": 76,
+   "problem": "«No establece una inversión» no dice qué podría haberse invertido y puede leerse en sentido financiero. La salvedad es que el escenario no establece que se haya invertido el patrón.",
+   "fix": "Este escenario es una prueba de sensibilidad de cota superior, no una estimación de cuántos bloqueos quedaron ocultos, y no establece que el patrón se haya invertido."
+  },
+  {
+   "id": "F23",
+   "severity": "critical",
+   "segment": 78,
+   "problem": "«Gastar monedas de muchas personas» atribuye la propiedad de las monedas a esas personas. El inglés solo dice que el servicio puede gastarlas por cuenta de ellas. «Monederos» tampoco es el término fijado para «wallet».",
+   "fix": "Un propietario puede tener muchas monedas, y una plataforma de intercambio o un servicio de billetera puede gastar monedas por cuenta de muchas personas."
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 80,
+   "problem": "«Disposiciones de firma» puede entenderse como normas o cláusulas sobre la firma. Aquí se trata de cómo está configurada la firma.",
+   "fix": "<strong>Seguridad real o configuración de firma.</strong>"
+  },
+  {
+   "id": "F25",
+   "severity": "critical",
+   "segment": 81,
+   "problem": "«Todo el bitcoin existente» cambia el referente de la limitación: el inglés habla de todo el bitcoin en manos de sus tenedores, no de todo el bitcoin existente.",
+   "fix": "Solo se cuentan las monedas gastadas, por lo que estas proporciones no se refieren a todo el bitcoin en manos de sus tenedores."
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 84,
+   "problem": "«Asociado con intercambios» puede referirse a operaciones de intercambio. El inglés se refiere a las plataformas y a otros servicios que custodian monedas por cuenta de muchas personas.",
+   "fix": "Una investigación adicional podría examinar en qué medida el patrón observado según el tamaño de las monedas está asociado con plataformas de intercambio y otros servicios que custodian monedas por cuenta de muchas personas."
+  },
+  {
+   "id": "F27",
+   "severity": "critical",
+   "segment": 87,
+   "problem": "«Proporción diminuta» describe la proporción como pequeña en vez de identificar el grupo de monedas diminutas. «Un aumento […] sobre las monedas de tamaño medio» tampoco identifica con claridad que el 50 % se calcula respecto de la proporción de ese grupo.",
+   "fix": "La proporción del grupo de monedas de tamaño medio debe ser al menos el doble de la del grupo de monedas diminutas, con intervalos por encima del valor que indica que no hay diferencia. Ningún grupo de monedas de más de 1 bitcoin puede mostrar una proporción un 50 % o más superior a la del grupo de tamaño medio."
+  },
+  {
+   "id": "F28",
+   "severity": "major",
+   "segment": 90,
+   "problem": "«La lista de sumas de verificación pasó, 36 de 36 líneas» no expresa con claridad que la comprobación fue satisfactoria en cada una de las 36 líneas.",
+   "fix": "Las 36 de 36 líneas de la lista de sumas de verificación superaron la comprobación, y el SHA-256 del archivo de resultados coincide con el registrado en los metadatos del estudio."
+  },
+  {
+   "id": "F29",
+   "severity": "major",
+   "segment": 93,
+   "problem": "«Los resultados informados son la nueva ejecución» confunde los resultados publicados con la ejecución que los produjo.",
+   "fix": "Los resultados presentados proceden de la segunda ejecución del estudio, realizada con la semilla aleatoria del protocolo."
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 98,
+   "problem": "«Vea los tamaños» no indica qué se ofrece en el enlace y puede confundirse con los tamaños de las monedas analizadas.",
+   "fix": "<a href=\"/work-with-us/\">Consulte las opciones de alcance y cómo funciona un encargo</a>"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: the suggested title is 100 characters; the Spanish title limit is 62",
+  "F5": "rejected: «tamaños de investigación» matches the English «investigation sizes» and the Work With Us page's own term; the link target is that page's sizes section",
+  "F6": "rejected: «ilustrativo» follows the English «illustrative»; the page says in the box above that the client is fictional",
+  "F7": "rejected: the English says «three tested periods», and the translation says the same; the sentence does not mention a fourth period",
+  "F15": "rejected: «se cumplió» is the glossary term for «held»; the sentence says what held, the test's result",
+  "F28": "rejected: wording preference; «pasó» says each line passed and the numbers are unchanged",
+  "F30": "rejected: same link text as F5 («tamaños»); the fix also drops the not-advice sentence",
+  "F2": "fixed: applied to the Spanish text (round 1)",
+  "F3": "fixed: applied to the Spanish text (round 1)",
+  "F4": "fixed: applied to the Spanish text (round 1)",
+  "F8": "fixed: applied to the Spanish text (round 1)",
+  "F9": "fixed: applied to the Spanish text (round 1)",
+  "F10": "fixed: applied to the Spanish text (round 1)",
+  "F11": "fixed: applied to the Spanish text (round 1)",
+  "F12": "fixed: applied to the Spanish text (round 1)",
+  "F13": "fixed: applied to the Spanish text (round 1)",
+  "F14": "fixed: applied to the Spanish text (round 1)",
+  "F16": "fixed: applied to the Spanish text (round 1)",
+  "F17": "fixed: applied to the Spanish text (round 1)",
+  "F18": "fixed: applied to the Spanish text (round 1)",
+  "F19": "fixed: applied to the Spanish text (round 1)",
+  "F20": "fixed: applied to the Spanish text (round 1)",
+  "F21": "fixed: applied to the Spanish text (round 1)",
+  "F22": "fixed: applied to the Spanish text (round 1)",
+  "F23": "fixed: applied to the Spanish text (round 1)",
+  "F24": "fixed: applied to the Spanish text (round 1)",
+  "F25": "fixed: applied to the Spanish text (round 1)",
+  "F26": "fixed: applied to the Spanish text (round 1)",
+  "F27": "fixed: applied to the Spanish text (round 1)",
+  "F29": "fixed: applied to the Spanish text (round 1)"
+ },
+ "read_segments": [
+  "2e3e820e033d",
+  "c6f8f98c53f2",
+  "1075c41feaa1",
+  "dc52fbff1893",
+  "b39f55e09b8f",
+  "d2d8214064d1",
+  "cf11ae66cbdc",
+  "a2c088f4381b",
+  "2998563d0cb5",
+  "75f9fe164856",
+  "223a4a12d614",
+  "a4514489d17b",
+  "138055004941",
+  "99986ad99fdd",
+  "dd0bb2db4ce2",
+  "8318ef6c7fc2",
+  "016f72a7dea1",
+  "676d210b81b4",
+  "83097d04144c",
+  "0d64a78b2c32",
+  "820c95d9efa2",
+  "5dddd29221c4",
+  "5d0db9e13187",
+  "cde30e762269",
+  "d575fd519ba3",
+  "6a8c18cdc5a0",
+  "5a09982090bc",
+  "6adc82b4b4df",
+  "c501462d30dc",
+  "4c419f050aac",
+  "2df2337a6ec7",
+  "8bc10a8788ca",
+  "2832c37c1388",
+  "8318ef6c7fc2",
+  "756e1edaaaf4",
+  "545529762e9c",
+  "41e87f33ab2d",
+  "0204f788f51b",
+  "4a8b4d1c7cbb",
+  "82faab0314a8",
+  "6db405e833a1",
+  "cb59288d49aa",
+  "dc4c03cff027",
+  "de28cbbfa491",
+  "5eb57e48a591",
+  "ddea4d5c627c",
+  "1bba92b669c8",
+  "aeaa1441e8d1",
+  "39d97db3e67b",
+  "492ced5aa69d",
+  "c9aa86848a15",
+  "275a8a08a560",
+  "279a18f72d49",
+  "bfef7744de12",
+  "c7d4ba92680c",
+  "a89c952d3702",
+  "bd77779795df",
+  "c331e6c9e16d",
+  "28d17437c7a0",
+  "6534326ff7d2",
+  "bbc16a55b4a5",
+  "b683024b58f2",
+  "4391efd6b132",
+  "f6981c878deb",
+  "c3ed528cc55b",
+  "71739e747de2",
+  "471d38c7070e",
+  "93d01c13ab10",
+  "b2296f317966",
+  "a56284ff5c1b",
+  "392ebda41758",
+  "912a9be70735",
+  "85dbfc29e07a",
+  "c8cf685d822b",
+  "8dd257fc37b4",
+  "b2e6e7c2f020",
+  "8db963e76d4c",
+  "c425cb506b23",
+  "cf70de46c474",
+  "6bffc8ec1cba",
+  "24f3677b194e",
+  "a7ca0334112c",
+  "df1b9e8aff92",
+  "e638ddf32fd4",
+  "13a07375cab4",
+  "8e669c2d7fe5",
+  "3cd341ebb8fa",
+  "b4b0bb35357e",
+  "be9d3f7e53b0",
+  "c838015995b2",
+  "5f0dd3e3140f",
+  "14a35de121d8",
+  "8b5cd6d4f6f4",
+  "f3411458481a",
+  "4ea23ef01047",
+  "a11cf9429cb4",
+  "09c14b465bc2",
+  "816bfc2578c7"
+ ]
+}

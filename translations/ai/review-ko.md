@@ -39,3 +39,12 @@ Only after the fixes below. The title and heading can be read as instructions to
 
 - Whether the Korean study pages use “Ask your AI” as the displayed button label in segment 5.
 - Whether “calm day” already has an established Korean label on the measures or study pages referenced by segment 17.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [24] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Only after the fix below. The translation should make clear that free reuse under CC0 applies to the open data as a whole, including the rows.
+
+- **F14** (major, segment 24): Placing “(무료로 재사용 가능, CC0)” after “모든 열” makes the notice appear to apply only to the columns. In the English, it modifies “open data,” so it covers the rows as well.  
+  Proposed fix: <b>데이터</b>: 각 연구의 <a href="/data/">공개 데이터</a>(무료로 재사용 가능, CC0)에 포함된 모든 열을 제공하며, 행 자체도 한 번에 200개씩 제공합니다.

@@ -181,3 +181,155 @@ Only after the fixes below. The translation changes several measurement definiti
 
 - The exact published Indonesian titles of the linked studies and wording of quoted headings or protocol labels, including “Metode dan hasil lengkap”; the destination pages and protocols were not supplied.
 - Whether the deployed page uses the separately translated accessibility labels and whether its jump-to-letter index is rebuilt for the Indonesian headings.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [11, 193, 194, 195, 196, 198, 200, 202, 204, 206, 312, 313, 314, 315, 317, 319, 321, 323, 325, 326, 327, 328, 329, 331, 333, 335, 339, 393, 394, 395, 396, 398, 400, 402, 404, 406, 410, 419, 420, 421, 422, 424, 426, 428, 430, 432, 445, 446, 447, 448, 450, 452, 454, 458, 527, 533] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.07.
+
+Only after the fixes below. The changed segments blur several distinctions the glossary is meant to preserve: an allocated share of fees versus a coin’s own value, a locking rule versus a key, and moving a coin versus making a payment. Some limitations and comparison thresholds also need correction, and three inline formulas need to be restored verbatim.
+
+- **F85** (major, segment 193): “Porsi yang dimuat” does not say what the denominator is. The heading also says “koin” without identifying them as bitcoin coins.  
+  Proposed fix: Replace the heading text before the link with “Rasio porsi biaya terhadap porsi dari seluruh bitcoin, menurut ukuran koin”.
+- **F86** (major, segment 194): “Porsi yang dimuat” leaves the denominator unclear in the accessible link label.  
+  Proposed fix: Tautan ke Rasio porsi biaya terhadap porsi dari seluruh bitcoin, menurut ukuran koin
+- **F87** (critical, segment 196): “Kelompok koin memegang” casts coins as holders, while “1 dari setiap 100 biaya” can be read as one fee event out of 100 rather than a share of the total fee amount.  
+  Proposed fix: Jika suatu kelompok koin memuat 1 dari setiap 100 bitcoin, Anda mungkin memperkirakan bahwa 1 dari setiap 100 bagian total biaya juga akan dialokasikan ke kelompok itu. Angka ini menunjukkan berapa kali lipat porsi biaya yang benar-benar dialokasikan dibandingkan dengan perkiraan itu: 100 berarti porsi biaya tersebut 100 kali lipat dari perkiraan.
+- **F88** (critical, segment 198): “Seluruh bitcoin yang dimuat” and “nilai yang dimuat” obscure what is counted in the denominator and what is measured at each block end: bitcoin value in coins that remain unspent.  
+  Proposed fix: Untuk setiap tahun kalender: porsi biaya transaksi tahun itu yang dialokasikan ke koin bernilai di bawah 0,01 bitcoin, dibagi dengan porsi koin tersebut dari total nilai bitcoin dalam koin yang belum dibelanjakan. Biaya setiap transaksi dialokasikan ke koin yang dibelanjakan dalam transaksi itu, sebanding dengan nilai masing-masing koin. Nilai bitcoin dalam koin yang belum dibelanjakan dihitung pada akhir setiap blok dan dirata-ratakan sepanjang tahun.
+- **F89** (major, segment 200): “0,01 BTC” changes both literals inside protected inline code. The prose number convention does not apply inside this formula.  
+  Proposed fix: <code class="f">R = (fees assigned to coins under 0.01 BTC ÷ all fees) ÷ (time-weighted value held in coins under 0.01 BTC ÷ all value held)</code>
+- **F90** (critical, segment 202): “Pembelanjaan” suggests purchases, and “sisi yang dimuat menghitung koin yang diam” suggests a count of inactive coins rather than the bitcoin value in unspent coins. This obscures why the ratio is not a bill per person.  
+  Proposed fix: Koin bukan pemilik, dan biaya melekat pada transaksi. Sisi biaya menghitung pemindahan koin, sedangkan sisi nilai menghitung bitcoin dalam koin yang belum dibelanjakan. Jadi, rasio ini bukan tagihan biaya per orang.
+- **F91** (critical, segment 204): “Koin kecil menanggung biaya jauh lebih banyak daripada nilainya” reads as a claim that fees borne by small coins exceed their value. The study compares two shares, not fees with face value. The internal citation also omits the exact English title.  
+  Proposed fix: <a href="/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/">On Bitcoin, small coins carry far more fees than value [Di Bitcoin, porsi biaya yang dialokasikan ke koin kecil jauh melebihi porsi koin tersebut dari seluruh bitcoin]</a>
+- **F92** (major, segment 312): “Porsi multisig yang terungkap” can mean the fraction of all multisig cases that were revealed. The measure instead classifies coins by what their revealed locking rules show. The heading also omits “bitcoin” alongside “koin”.  
+  Proposed fix: Replace the heading text before the link with “Porsi koin bitcoin dengan aturan penguncian yang terungkap sebagai multisig, menurut ukuran koin”.
+- **F93** (major, segment 313): “Porsi multisig yang terungkap” gives the accessible link label the same misleading denominator as the heading.  
+  Proposed fix: Tautan ke Porsi koin bitcoin dengan aturan penguncian yang terungkap sebagai multisig, menurut ukuran koin
+- **F94** (major, segment 314): “Pengeluaran” labels this as an expenditure category, although the measure concerns movements of coins, not necessarily payments.  
+  Proposed fix: Replace “Pengeluaran” with “Pemindahan koin”.
+- **F95** (major, segment 315): “Kuncinya menyebut beberapa kunci” and “Kunci adalah aturan” use “kunci” for both the locking rule and the keys named by that rule.  
+  Proposed fix: Dari koin dalam satu kelompok ukuran yang dibelanjakan sebagai satu-satunya input dalam transaksi, yang dihitung adalah porsi koin yang aturan pengunciannya mencantumkan beberapa kunci. Aturan penguncian menetapkan syarat yang harus dipenuhi agar koin dapat dibelanjakan.
+- **F96** (critical, segment 317): “Pembelanjaan satu koin yang kuncinya ... digolongkan sebagai multisig” makes a key, rather than the revealed locking rule, the object of classification. “Pengklasifikasi beku” can also sound like a stalled classifier rather than one kept fixed.  
+  Proposed fix: Untuk setiap periode dan rentang ukuran: dari semua koin yang dibelanjakan sebagai satu-satunya input dalam transaksi, dihitung porsi koin yang aturan pengunciannya, setelah terungkap, digolongkan sebagai multisig (2-dari-2, 2-dari-3, atau pola m-dari-n lain) oleh pengklasifikasi studi yang telah dibekukan. Rentang berdasarkan nilai koin dalam bitcoin: di bawah 0,01, 0,01 hingga 0,1, 0,1 hingga 1, 1 hingga 10, 10 hingga 100, dan 100 atau lebih. Setiap pemindahan tersebut dihitung satu kali.
+- **F97** (critical, segment 321): “Kunci yang tertulis” loses the distinction between the written locking rule and the keys actually used to sign. “Pembelanjaan multisig” suggests purchases, and “koin bukan kepemilikan” makes the limitation sound like a statement about legal ownership rather than the distinction between a coin and a holding.  
+  Proposed fix: Replace the first sentence with “Ukuran ini membaca aturan penguncian yang tertulis, bukan menghitung berapa kunci yang digunakan untuk menandatangani transaksi.” Replace “pembelanjaan multisig” with “pemindahan koin dengan multisig” and the last sentence with “Satu koin tidak sama dengan saldo bitcoin yang dimiliki, dan hanya koin yang sudah dibelanjakan yang terlihat.”
+- **F98** (major, segment 323): “Kunci dengan lebih banyak kunci” conflates the locking rule with the keys it names. The internal citation also omits the exact English title.  
+  Proposed fix: <a href="/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/">Do bigger Bitcoin coins have locks with more keys? [Apakah koin bitcoin yang lebih besar memiliki aturan penguncian yang mencantumkan lebih banyak kunci?]</a>
+- **F99** (major, segment 326): “Proporsi yang lolos” introduces an unexplained pass/fail test into the heading. The adjustment subtracts the share expected to be near a round value by chance.  
+  Proposed fix: Replace the heading text before the link with “Nilai bulat dalam suatu mata uang (setelah dikurangi porsi yang diperkirakan muncul karena kebetulan)”.
+- **F100** (major, segment 327): “Proporsi yang lolos” makes the accessible link label depend on an unspecified test.  
+  Proposed fix: Tautan ke Nilai bulat dalam suatu mata uang (setelah dikurangi porsi yang diperkirakan muncul karena kebetulan)
+- **F101** (critical, segment 335): “Angka yang menyerupai dolar” does not identify what is excluded: coins whose dollar values are near round figures. “Taksiran kebetulan” also makes it unclear how the estimate corrects for the part of the value window removed.  
+  Proposed fix: Yang dihitung adalah koin, bukan pembayaran. Hasilnya adalah selisih bersih di atas jumlah yang diperkirakan muncul secara kebetulan, bukan jumlah koin tertentu yang kami identifikasi. Menyisihkan koin yang nilainya mendekati angka bulat dalam dolar AS menghilangkan sebagian rentang nilai di sekitar angka bulat untuk tiap mata uang; taksiran jumlah yang muncul secara kebetulan memperhitungkan bagian rentang yang dihilangkan itu.
+- **F102** (major, segment 393): “Bagian koin” can mean part of a coin rather than a proportion of coins. The heading also does not identify the coins as bitcoin coins.  
+  Proposed fix: Replace the heading text before the link with “Proporsi koin bitcoin yang biaya penambahannya ke transaksi melebihi nilainya”.
+- **F103** (major, segment 394): “Bagian koin” leaves the accessible link label open to a part-of-a-coin reading rather than a proportion-of-coins reading.  
+  Proposed fix: Tautan ke Proporsi koin bitcoin yang biaya penambahannya ke transaksi melebihi nilainya
+- **F104** (critical, segment 396): “Setiap koin dihargai” suggests revaluing the coins, rather than estimating their input cost at a fixed fee rate. “Bagian yang baru melewati batas” does not identify which side of the threshold newly qualifies and can suggest that coin value rises above the fee.  
+  Proposed fix: Untuk setiap jenis tanda tangan dan tarif biaya: proporsi koin yang nilainya tidak melebihi biaya penambahan satu input jenis itu ke transaksi (tarif biaya dikalikan ukuran virtual input). Proporsi itu dihitung dari kumpulan output yang belum dibelanjakan pada satu blok, dengan biaya untuk setiap koin dihitung menggunakan satu tarif biaya tetap. Dihitung pula porsi dari seluruh bitcoin yang termuat dalam koin-koin itu, serta proporsi koin yang baru memenuhi syarat nilai tidak melebihi biaya, dibandingkan dengan skenario ketika biaya untuk setiap koin dihitung seolah-olah koin itu berjenis Taproot atau berdasarkan jenisnya sendiri saat ini.
+- **F105** (critical, segment 398): “Dihargai” again presents the calculation as coin valuation rather than input-cost estimation, and “baru melewati batas” leaves the direction of the threshold unclear.  
+  Proposed fix: Untuk setiap jenis tanda tangan dan tarif biaya: proporsi koin yang nilainya tidak melebihi biaya penambahan satu input jenis itu ke transaksi (tarif biaya dikalikan ukuran virtual input). Proporsi itu dihitung dari kumpulan output yang belum dibelanjakan pada satu blok, dengan biaya untuk setiap koin dihitung menggunakan satu tarif biaya tetap. Dihitung pula porsi dari seluruh bitcoin yang termuat dalam koin-koin itu, serta proporsi koin yang baru memenuhi syarat nilai tidak melebihi biaya, dibandingkan dengan skenario ketika biaya untuk setiap koin dihitung seolah-olah koin itu berjenis Taproot atau berdasarkan jenisnya sendiri saat ini.
+- **F106** (major, segment 400): “Bagian(skema, tarif biaya)” and the rest of the translated formula replace protected inline code, including its identifiers and count notation.  
+  Proposed fix: <code class="f">share(scheme, fee rate) = #coins with value &lt;= fee rate x input virtual size / #coins at the snapshot (coins inside a value band placed evenly on a log scale)</code>
+- **F107** (critical, segment 402): “Satu harga biaya tetap” suggests a flat fee rather than one fixed fee rate. “Tata letak pembelanjaan” obscures that the assumed layout is the structure of the spending transaction.  
+  Proposed fix: Biaya marginal untuk menambahkan satu input, bukan biaya membelanjakan satu koin sebagai satu-satunya input dalam transaksi; satu tarif biaya tetap; ukuran tanda tangan berdasarkan draf dan susunan transaksi yang diasumsikan; koin bukan pemilik.
+- **F108** (critical, segment 404): “Akan lebih mahal” without an explicit condition reads as a future cost question rather than the hypothetical comparison in “would”. The internal citation also omits the exact English title.  
+  Proposed fix: <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold? [Jika tanda tangan baru digunakan di Bitcoin, apakah biayanya akan melebihi nilai koin yang sangat kecil?]</a>
+- **F109** (major, segment 410): “Angka jumlah bulat utama kami” can be read as the authors’ main rounded figures. It refers to their main calculations about amounts with round values.  
+  Proposed fix: Replace the second sentence with “Perhitungan utama kami atas jumlah bernilai bulat menggunakan transaksi seperti ini.”
+- **F110** (major, segment 421): “Pengeluaran” labels the measure as expenditure, but it counts movements of coins, not necessarily payments.  
+  Proposed fix: Replace “Pengeluaran” with “Pemindahan koin”.
+- **F111** (major, segment 422): “Usia di kedua sisinya” is an opaque literal rendering that leaves the comparison ages unclear. The estimate comes from spending counts at ages immediately before and after the six-to-seven-block interval.  
+  Proposed fix: Dalam poin persentase, seberapa besar kelebihan jumlah koin yang dibelanjakan enam atau tujuh blok setelah dibuat dibandingkan dengan perkiraan berdasarkan jumlah koin yang dibelanjakan tepat sebelum dan sesudah rentang usia tersebut?
+- **F112** (major, segment 424): “Kelebihan pembelanjaan” can be read as extra expenditure rather than an excess count of coin movements. “Usia yang ... mengalami penumpukan” also makes the ages themselves sound like what builds up.  
+  Proposed fix: Untuk setiap tahun atau bulan: kelebihan jumlah pemindahan koin pada usia enam dan tujuh blok dibandingkan dengan jumlah yang diperkirakan berdasarkan pemindahan pada usia lima dan delapan blok, dikurangi kelebihan yang dihitung dengan cara yang sama pada usia plasebo 4, 9, 10, dan 11 blok. Usia plasebo adalah usia ketika pemindahan koin tidak diperkirakan terkonsentrasi.
+- **F113** (critical, segment 428): “Pembelanjaan” suggests purchases, and “pembelanja otomatis berukuran besar” makes the alternative explanation sound like an automated spender of large physical size. The limitation is that one source moving many coins automatically can create the pattern.  
+  Proposed fix: Yang dihitung adalah pemindahan koin, bukan keputusan. Hasilnya bergantung pada acuan pembanding: dengan acuan kedua, hasilnya 3 hingga 4 poin persentase lebih rendah pada 2022 hingga 2025. Satu sistem otomatis yang memindahkan banyak koin dapat membuat pemindahan terkonsentrasi pada usia tertentu, dan nilai koin bukan nilai pembayaran.
+- **F114** (major, segment 430): The link gives only “Setelah satu jam, apakah bitcoin lebih sering dibelanjakan daripada biasanya?” and omits the exact English title required for an internal citation.  
+  Proposed fix: <a href="/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/">After an hour, was bitcoin spent more often than usual? [Setelah satu jam, apakah bitcoin lebih sering dibelanjakan daripada biasanya?]</a>
+- **F115** (major, segment 452): “3.000”, “10.000” and “30.000” localize the separators inside an otherwise English inline formula. Its cutoff notation must be preserved verbatim.  
+  Proposed fix: <code class="f">round amount × close_usd, binned &lt;3,000; 3,000–10,000; 10,000–30,000; ≥30,000 dollars</code>
+- **F116** (major, segment 527): “Di ujung yang murah, di tengah, atau di ujung yang mahal” is a literal rendering that can suggest positions within the block. The comparison is between low, middle and high prices for block space.  
+  Proposed fix: Dalam periode dua minggu, berapa biaya yang lazim untuk ruang blok Bitcoin pada tingkat harga rendah, menengah, atau tinggi?
+- **F117** (major, segment 533): “Batas yang dihitung atas ruang blok” can read as a limit on block capacity. The cutoffs are fee rates determined by weighting transactions according to the space they occupy.  
+  Proposed fix: Yang ditampilkan adalah tarif yang ditawarkan untuk ruang blok, bukan total biaya yang dibayar oleh pengguna mana pun. Batas tarif rendah dan tinggi ditentukan dengan memperhitungkan ruang blok yang ditempati setiap transaksi, sehingga transaksi besar mendapat bobot lebih besar daripada transaksi kecil.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [8, 25, 26, 27, 28, 30, 43, 155, 193, 194, 196, 198, 202, 204, 261, 262, 266, 275, 312, 313, 314, 317, 321, 323, 335, 393, 394, 396, 398, 402, 404, 421, 422, 428, 430, 435, 459, 471, 472, 473, 485, 486, 487, 499, 500, 504, 506, 529, 533, 541] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.06.
+
+Only after the fixes below. Several entries change what a measure counts, what it compares, or what the evidence rules out. The spending labels also need to distinguish movements of bitcoin coins from purchases.
+
+- **F118** (major, segment 8): The filter label “Pembelanjaan” reads as spending on purchases. This category also covers coins moved without a payment.  
+  Proposed fix: Replace the button text “Pembelanjaan” with “Pemindahan koin bitcoin”.
+- **F119** (major, segment 25): “Laju pembelanjaan terstandar usia” sounds like an expenditure rate and does not clearly say what is kept constant.  
+  Proposed fix: Replace the heading text with “Laju pemindahan koin bitcoin dengan komposisi usia tetap”.
+- **F120** (major, segment 26): “Laju pembelanjaan terstandar usia” gives the accessible link the same misleading expenditure label as the heading.  
+  Proposed fix: Tautan ke Laju pemindahan koin bitcoin dengan komposisi usia tetap
+- **F121** (major, segment 27): The category label “Pembelanjaan” suggests purchases rather than coin movements and should match the topic filter.  
+  Proposed fix: Replace “Pembelanjaan” with “Pemindahan koin bitcoin”.
+- **F122** (major, segment 28): “Membandingkan pembelanjaan antartahun” and “pembelanjaan yang lebih sedikit” suggest a comparison of expenditures, not of coin movements.  
+  Proposed fix: Cara untuk membandingkan laju pemindahan koin antartahun secara adil. Proporsi koin berusia lebih lama dan lebih singkat dibuat tetap, agar bertambahnya koin berusia lebih lama tidak memberi kesan bahwa laju pemindahan menurun.
+- **F123** (major, segment 30): “Pita usia”, “Hanya-penuaan”, and “Campuran-tetap adalah laju yang sebenarnya” obscure the two calculations: one fixes the rates within age groups, while the other fixes the proportions of those groups.  
+  Proposed fix: Kami mengelompokkan koin menurut rentang usia dan menggunakan 2013–16 sebagai acuan. Ukuran yang hanya mencerminkan perubahan komposisi usia menunjukkan laju pemindahan yang akan terlihat jika laju di setiap rentang tetap sama seperti pada 2013–16, sementara komposisi usia berubah. Ukuran dengan komposisi usia tetap menggunakan laju yang teramati di setiap rentang dan komposisi usia 2013–16. Sisanya adalah residu.
+- **F124** (major, segment 43): In “usia koin yang pertama dipakai studi pembelanjaan kami”, the relative clause can attach to the coins rather than to the shortcut. The shortcut was what the study first used and then replaced.  
+  Proposed fix: Studi kami tentang pemindahan koin mula-mula memakai jalan pintas ini untuk menentukan usia koin, lalu kami mengganti cara tersebut.
+- **F125** (major, segment 155): The category label “Pembelanjaan” suggests purchases rather than coin movements and should match the topic filter.  
+  Proposed fix: Replace “Pembelanjaan” with “Pemindahan koin bitcoin”.
+- **F126** (critical, segment 193): “Porsi yang dimuat” does not identify the denominator: the size group's share of all bitcoin held.  
+  Proposed fix: Replace the heading text with “Rasio porsi biaya terhadap porsi dari seluruh bitcoin, menurut ukuran koin bitcoin”.
+- **F127** (major, segment 194): The accessible label “Rasio porsi biaya terhadap porsi dari seluruh bitcoin, menurut ukuran koin” identifies the denominator but does not match the visible heading.  
+  Proposed fix: Tautan ke Rasio porsi biaya terhadap porsi dari seluruh bitcoin, menurut ukuran koin bitcoin
+- **F128** (major, segment 202): “Sisi biaya menghitung pemindahan koin” sounds as if the numerator counts movements. It accounts for fees associated with coins when spent.  
+  Proposed fix: Replace “Sisi biaya menghitung pemindahan koin, sedangkan sisi nilai menghitung bitcoin dalam koin yang belum dibelanjakan” with “Sisi biaya memperhitungkan biaya yang dialokasikan saat koin dibelanjakan, sedangkan sisi nilai memperhitungkan bitcoin dalam koin yang belum dibelanjakan”.
+- **F129** (major, segment 261): “Nihil (null) dengan laju yang dicocokkan” suggests null results and a speed or pace. These are placebo comparisons constructed from exchange rates.  
+  Proposed fix: Replace the heading text with “Pembanding dengan kurs yang dipadankan (mata uang plasebo)”.
+- **F130** (major, segment 262): “Nihil (null) dengan laju yang dicocokkan” carries the same misleading result and rate labels into the accessible link.  
+  Proposed fix: Tautan ke Pembanding dengan kurs yang dipadankan (mata uang plasebo)
+- **F131** (critical, segment 266): “Laju mata uang” does not mean the currency's exchange rate here, and “16 nihil (null)” names the 16 comparators as if they were null outcomes. “Kelebihan jumlah bulat” can also be read as a statement about the size of the amounts rather than how often round amounts occur.  
+  Proposed fix: Dari protokol: &quot;16 pembanding dengan kurs yang dipadankan untuk mata uang itu (kurs mata uang itu sendiri × konstanta tetap yang dipilih agar tidak ada angka bulat yang terpetakan ke nilai yang mendekati angka bulat lain)&quot;. Kelebihan kemunculan nominal bulat dalam suatu mata uang dibandingkan dengan ukuran yang sama untuk masing-masing dari 16 pembandingnya.
+- **F132** (major, segment 275): The category label “Pembelanjaan” suggests purchases rather than coin movements and should match the topic filter.  
+  Proposed fix: Replace “Pembelanjaan” with “Pemindahan koin bitcoin”.
+- **F133** (critical, segment 312): “Porsi multisig yang terungkap” reads as the fraction of multisig that was revealed. The measure is the share of spends whose revealed lock is classified as multisig.  
+  Proposed fix: Replace the heading text with “Porsi pemindahan koin bitcoin yang mengungkap aturan penguncian multisig, menurut ukuran koin”.
+- **F134** (critical, segment 313): “Porsi koin bitcoin dengan aturan penguncian yang terungkap sebagai multisig” can be read as a share of all coins in the size group, rather than a share of spends.  
+  Proposed fix: Tautan ke Porsi pemindahan koin bitcoin yang mengungkap aturan penguncian multisig, menurut ukuran koin
+- **F135** (major, segment 314): The category label “Pembelanjaan” suggests purchases rather than coin movements and should match the topic filter.  
+  Proposed fix: Replace “Pembelanjaan” with “Pemindahan koin bitcoin”.
+- **F136** (critical, segment 317): “Sebagai satu-satunya input dalam transaksi” makes the sample restriction explicitly transaction-wide. The English says “single-coin spends”; the excerpt does not establish that this excludes every input from a transaction with multiple inputs.  
+  Proposed fix: Replace the first sentence with “Untuk setiap periode dan rentang ukuran: porsi pemindahan satu koin yang aturan pengunciannya, setelah terungkap, digolongkan sebagai multisig (2-dari-2, 2-dari-3, atau pola m-dari-n lain) oleh pengklasifikasi studi yang telah dibekukan.”
+- **F137** (major, segment 393): “Bagian koin yang lebih mahal ditambahkan” can mean part of a coin and does not tell a reader seeing the heading alone that the comparison is with the cost of adding a coin to a Bitcoin transaction.  
+  Proposed fix: Replace the heading text with “Porsi koin bitcoin yang biaya penambahannya ke transaksi melebihi nilainya”.
+- **F138** (critical, segment 398): “Setiap koin dihargai pada satu tarif biaya tetap” and “dihargai sebagai Taproot” suggest that the method prices the coin itself. It calculates the fee for adding the coin as an input and compares that fee with the coin's value.  
+  Proposed fix: Untuk setiap jenis tanda tangan dan tarif biaya: porsi koin yang nilainya tidak melebihi biaya penambahan satu input jenis itu ke transaksi (tarif biaya dikalikan ukuran virtual input). Porsi itu dihitung dari kumpulan output yang belum dibelanjakan pada satu blok, dengan biaya untuk setiap koin dihitung menggunakan satu tarif biaya tetap. Dihitung pula porsi dari seluruh bitcoin yang termuat dalam koin-koin itu, serta porsi koin yang baru memenuhi syarat nilai tidak melebihi biaya, dibandingkan dengan skenario ketika biaya untuk setiap koin dihitung seolah-olah koin itu berjenis Taproot atau berdasarkan jenisnya sendiri saat ini.
+- **F139** (major, segment 421): The category label “Pembelanjaan” suggests purchases rather than coin movements and should match the topic filter.  
+  Proposed fix: Replace “Pembelanjaan” with “Pemindahan koin bitcoin”.
+- **F140** (critical, segment 422): “Tepat sebelum dan sesudah” restricts the comparison to ages immediately adjacent to the six-to-seven-block range. The English says only that the estimate uses ages on either side.  
+  Proposed fix: Replace “tepat sebelum dan sesudah rentang usia tersebut” with “pada usia-usia di kedua sisi rentang tersebut”.
+- **F141** (critical, segment 428): “Dengan acuan kedua, hasilnya 3 hingga 4 poin persentase lebih rendah” assigns the difference to the result obtained using the second baseline. The English assigns it to the second baseline.  
+  Proposed fix: Hasilnya bergantung pada acuan pembanding: acuan kedua berada 3 hingga 4 poin persentase lebih rendah pada 2022 hingga 2025.
+- **F142** (major, segment 435): The label “Pembelanjaan” suggests purchases rather than coin movements and should match the topic filter.  
+  Proposed fix: Pemindahan koin bitcoin · Didefinisikan dalam teks studi
+- **F143** (major, segment 471): “Laju pembelanjaan berdasarkan jumlah koin” can be read as a purchasing measure. The heading also leaves “koin” unanchored to Bitcoin when read by itself.  
+  Proposed fix: Replace the heading text with “Laju pemindahan berdasarkan hitungan koin bitcoin yang sudah ada”.
+- **F144** (major, segment 472): “Laju pembelanjaan berdasarkan jumlah koin” repeats the misleading purchasing label in the accessible link and does not identify Bitcoin.  
+  Proposed fix: Tautan ke Laju pemindahan berdasarkan hitungan koin bitcoin yang sudah ada
+- **F145** (major, segment 473): The category label “Pembelanjaan” suggests purchases rather than coin movements and should match the topic filter.  
+  Proposed fix: Replace “Pembelanjaan” with “Pemindahan koin bitcoin”.
+- **F146** (major, segment 485): “Laju pembelanjaan menurut nilai” can be read as a purchasing measure. The heading also leaves “koin” unanchored to Bitcoin when read by itself.  
+  Proposed fix: Replace the heading text with “Laju pemindahan berdasarkan nilai koin bitcoin yang sudah ada”.
+- **F147** (major, segment 486): “Laju pembelanjaan menurut nilai” repeats the misleading purchasing label in the accessible link and does not identify Bitcoin.  
+  Proposed fix: Tautan ke Laju pemindahan berdasarkan nilai koin bitcoin yang sudah ada
+- **F148** (major, segment 487): The category label “Pembelanjaan” suggests purchases rather than coin movements and should match the topic filter.  
+  Proposed fix: Replace “Pembelanjaan” with “Pemindahan koin bitcoin”.
+- **F149** (critical, segment 499): “Dikesampingkan” can mean set aside or disregarded. “Ruled out” is an evidentiary outcome, distinct from leaving the question unresolved.  
+  Proposed fix: Replace the heading text with “Didukung, belum terjawab, dan disingkirkan oleh data”.
+- **F150** (critical, segment 500): “Dikesampingkan” repeats the weaker, potentially discretionary result label in the accessible link.  
+  Proposed fix: Tautan ke Didukung, belum terjawab, dan disingkirkan oleh data
+- **F151** (critical, segment 504): “Data tidak memberikan jawaban yang pasti” can suggest that the data nevertheless gave a tentative answer; the English says they could not settle it. “Dikesampingkan” also weakens the separate outcome of ruling out an effect large enough to matter.  
+  Proposed fix: Didukung: hasilnya memenuhi aturan yang kami tuliskan sebelum pengujian dijalankan. Belum terjawab: rentangnya terlalu lebar atau melintasi ambang, sehingga data tidak dapat menjawab pertanyaan itu. Disingkirkan oleh data: seluruh rentang tetap di bawah efek terkecil yang berarti.
+- **F152** (critical, segment 506): “Tidak dapat memastikannya” can mean that the authors had an answer but could not confirm it with certainty. “We could not tell” says they could not determine the answer.  
+  Proposed fix: Belum terjawab tidak sama dengan tidak ada efek. Artinya, kami tidak dapat menentukan jawabannya dari data yang ada.
+- **F153** (major, segment 541): The category label “Pembelanjaan” suggests purchases rather than coin movements and should match the topic filter.  
+  Proposed fix: Replace “Pembelanjaan” with “Pemindahan koin bitcoin”.

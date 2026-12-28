@@ -258,10 +258,10 @@
       "id": "fee-rate-percentile",
       "term": "Typical fee rate in a period",
       "topic": "mining",
-      "plain": "What the cheapest tenth, the middle, or the dearest tenth of transactions paid for space in a block, for a two-week period.",
+      "plain": "What space in a Bitcoin block typically cost over two weeks, at the cheap end, the middle or the dear end.",
       "how": "For a difficulty period and a percentile (10th, 50th or 90th): the middle value, over the period's blocks with at least two transactions, of each block's fee rate at that percentile. Fee rates are in sats per virtual byte, a unit of block space.",
       "formula": "median_blocks( feerate_percentile_q(block) )",
-      "limits": "It shows the rates offered for space, not what any user paid in total. Percentiles count transactions, not their size.",
+      "limits": "It shows the rates offered for space, not what any user paid in total. The cheap and dear ends are cutoffs over block space, so a large transaction counts for more than a small one.",
       "measure": "period-fee-rate-percentile",
       "registry_version": "1"
     },

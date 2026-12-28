@@ -49,3 +49,96 @@ Only after the fixes below. The Hindi translation drops the study period from on
 
 - Whether the linked study titles match the exact current titles on their destination pages, or whether any quoted section labels match the headings on those pages.
 - Whether the separately supplied Hindi tooltip strings in segments 13–15 replace the English title attributes in segment 12 on the rendered page.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [12, 15, 21, 29, 32, 33, 34, 35, 42, 44, 49, 50, 51, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 73, 85] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The changed Hindi text strengthens some claims, turns a modeled result into a prediction, and blurs the distinction between fees assigned to coins and fees actually borne by people.
+
+- **F19** (critical, segment 15): “तय करते हैं” asks whether rewards and rules determine what happens. “Shape” asks whether they influence it.  
+  Proposed fix: क्या इनाम और नियम इस बात पर असर डालते हैं कि बिटकॉइन पर क्या होता है?
+- **F20** (major, segment 21): “क़दम-आकार” and “बारीक क़दम” do not tell a standalone reader that the comparison uses different gaps between amounts counted as round.  
+  Proposed fix: 2025 में, गोल राशियों के बीच एक तय अंतर रखने पर डॉलर में गोल राशियाँ बिटकॉइन में गोल राशियों से ज़्यादा आम थीं। उससे छोटा अंतर रखने पर डॉलर में गोल राशियाँ बिटकॉइन में गोल राशियों से कम आम थीं।
+- **F21** (major, segment 29): “छोटे सिक्के … खर्च हुए” can read as small-denomination money being used for purchases. The finding is about separate pieces of bitcoin moving on the chain, not necessarily being used to pay someone.  
+  Proposed fix: 2023–25 में कम राशि वाले बिटकॉइन सिक्के 2013–16 के उतनी ही उम्र वाले सिक्कों से ज़्यादा बार खर्च हुए (यानी चेन पर आगे भेजे गए, ज़रूरी नहीं कि भुगतान के लिए)। वहीं पहले से मौजूद बिटकॉइन का कम हिस्सा खर्च हुआ। इसका कारण तय नहीं है।
+- **F22** (critical, segment 33): “चार गुना से अधिक बार कई चाबियाँ दर्ज थीं” obscures what was over four times as frequent: seeing a lock that names several keys. “अकेले खर्च हुए” does not clearly identify transactions in which only one coin was spent, and “छोटे” loses the narrower “tiny” comparison group.  
+  Proposed fix: 2017–25 में जिन बिटकॉइन लेनदेनों में एक ही सिक्का खर्च हुआ, उनमें कई चाबियाँ दर्ज करने वाला ताला मध्यम राशि वाले सिक्कों पर बहुत कम राशि वाले सिक्कों की तुलना में चार गुना से ज़्यादा बार दिखा।
+- **F23** (critical, segment 33): “कुछ छिपी हो सकती हैं” makes the keys the things that may be hidden. The limitation concerns whether the locks that name several keys are visible.  
+  Proposed fix: ऐसे कुछ ताले छिपे हो सकते हैं।
+- **F24** (major, segment 34): “ताले में कई चाबियाँ ज़्यादा बार दर्ज होती हैं” puts the frequency on keys being recorded. The question asks how often bigger coins have a lock of that kind.  
+  Proposed fix: <b>यह इस रास्ते में क्यों है:</b> यह इस सवाल को परखता है: क्या बड़े बिटकॉइन सिक्कों पर कई चाबियाँ दर्ज करने वाले ताले ज़्यादा बार मिलते हैं?
+- **F25** (critical, segment 35): “सिक्के का आकार किसी की संपत्ति नहीं है” can be read as a claim about ownership instead of a limit on what coin size tells us about wealth. “वह कितना सुरक्षित था” can also refer to the lock rather than the coin.  
+  Proposed fix: <b>यह क्या नहीं दिखाता:</b> किसी सिक्के की राशि से किसी व्यक्ति की कुल संपत्ति का पता नहीं चलता, और उसका ताला इस बात का माप नहीं है कि वह सिक्का कितना सुरक्षित था।
+- **F26** (critical, segment 42): “अतिरिक्त राशियाँ कहीं कम थीं” can mean that the amounts were smaller in value. The finding is that the excess frequency at round figures, compared with nearby amounts, was much smaller for the other currencies.  
+  Proposed fix: 2020 से नवंबर 2026 तक, $10,000 से कम की बिटकॉइन राशियाँ डॉलर में आस-पास की राशियों की तुलना में गोल संख्याओं पर ज़्यादा बार दर्ज हुईं। यूरो, येन, पाउंड और युआन में आस-पास की राशियों के मुकाबले गोल संख्याएँ मिलने की यह बढ़त कहीं कम थी।
+- **F27** (major, segment 49): “लेनदेन के अपने जत्थे ज़्यादा धीरे जोड़े” is an opaque calque in a standalone summary. “जत्थे” usually refers to groups of people and does not plainly identify the groups of transactions Bitcoin added.  
+  Proposed fix: 2016 से 2024 तक, जब बिटकॉइन में लेनदेन के समूह कम रफ़्तार से जोड़े गए, तब शुल्क ज़्यादा होने का रुझान था। प्रतिशत के हिसाब से सबसे बड़ी बढ़त कम शुल्कों में थी।
+- **F28** (major, segment 50): “सस्ते सिरे पर” is a literal rendering that does not clearly identify the lower fee rates as the group with the largest percentage rise.  
+  Proposed fix: और प्रतिशत के हिसाब से सबसे बड़ी बढ़त कम शुल्क दरों में थी।
+- **F29** (critical, segment 51): “तो ये कुल आँकड़े उसे न दिखाते” reads as ‘the totals would not show it.’ The English says that they might not show it. “जगह” also leaves unclear that the space is in a block.  
+  Proposed fix: <b>यह क्या नहीं दिखाता:</b> हम यह नहीं दिखा सकते कि कोई भी माइनर ब्लॉक में जगह रोककर नहीं रखता। अगर किसी एक समूह ने ऐसा किया होता, तो हो सकता है कि इन कुल आँकड़ों में यह न दिखता।
+- **F30** (critical, segment 56): “अपेक्षा से ज़्यादा सिक्के आने के लगभग एक घंटे बाद” can put the excess on the number of coins arriving. The count above expectation was the number spent about an hour after arrival.  
+  Proposed fix: 2015 से शुरू हुए चार वर्षों में, बिटकॉइन पर आने के लगभग एक घंटे बाद खर्च हुए सिक्कों की संख्या अपेक्षा से ज़्यादा थी। 2025 तक इस अतिरिक्त संख्या का केवल एक छोटा हिस्सा बचा था।
+- **F31** (major, segment 57): “लेनदेनों को अंतिम होने” is unclear in Hindi: ‘अंतिम’ can mean last in a sequence rather than finalized.  
+  Proposed fix: <b>यह इस रास्ते में क्यों है:</b> यह इस सवाल को परखता है: क्या किसी बिटकॉइन लेनदेन को अंतिम मानने के लिए अब भी 6 पुष्टियों की ज़रूरत है?
+- **F32** (critical, segment 59): “अपने मूल्य से कहीं ज़्यादा शुल्क उठाते हैं” reads as saying coins bear fees that exceed their own value. The finding compares two shares: the share of fees assigned to small coins and their share of total bitcoin.  
+  Proposed fix: [बिटकॉइन में छोटे सिक्कों को आवंटित शुल्क का हिस्सा कुल बिटकॉइन में उनके हिस्से से कहीं बड़ा है]
+- **F33** (critical, segment 60): “उनके रखे गए बिटकॉइन के हिस्से” makes the comparison sound as though the coins themselves hold bitcoin. The denominator is the share of total bitcoin represented by those coins.  
+  Proposed fix: बिटकॉइन पर 2018–25 के बीच जाँचे गए पाँच वर्षों में, कुल शुल्क में से 0.01 बिटकॉइन से कम राशि वाले सिक्कों को आवंटित हिस्सा कुल बिटकॉइन में उन सिक्कों के हिस्से का लगभग 60 से 140 गुना था।
+- **F34** (major, segment 61): “सिक्के अपने हिस्से से ज़्यादा शुल्क उठाते हैं” makes the coins sound like the parties that bear the fees and does not identify the comparison share.  
+  Proposed fix: <b>यह इस रास्ते में क्यों है:</b> यह इस सवाल को परखता है: क्या 0.01 बिटकॉइन से कम राशि वाले सिक्कों को आवंटित शुल्क का हिस्सा कुल बिटकॉइन में उनके हिस्से से ज़्यादा है?
+- **F35** (critical, segment 63): “महँगे पड़ेंगे” turns the hypothetical question into a future prediction. “छोटे” also loses the distinction between ‘small’ and ‘tiny.’  
+  Proposed fix: [अगर बिटकॉइन में नए हस्ताक्षर इस्तेमाल होते, तो क्या उन पर लगने वाला शुल्क बहुत छोटे सिक्कों में मौजूद मूल्य से ज़्यादा होता?]
+- **F36** (critical, segment 64): “ज़्यादा कर देगा” predicts a future result rather than stating what would happen under the model’s fixed fee rate. “सबसे हल्का” also leaves a standalone reader guessing what makes the signature light.  
+  Proposed fix: शुल्क की एक ही दर वाले मॉडल में, अगर सबसे कम जगह लेने वाला नया हस्ताक्षर इस्तेमाल होता, तो बिटकॉइन के आधे से थोड़े कम सिक्कों को लेनदेन में जोड़ने का शुल्क उनमें मौजूद मूल्य से ज़्यादा होता। इस समूह के सभी सिक्के बहुत कम राशि वाले हैं।
+- **F37** (critical, segment 65): “महँगा बना देंगे” turns ‘would’ into ‘will.’ The study tests a hypothetical comparison, not a forecast.  
+  Proposed fix: <b>यह इस रास्ते में क्यों है:</b> यह इस सवाल को परखता है: अगर बिटकॉइन में नए हस्ताक्षर इस्तेमाल होते, तो क्या किसी छोटे सिक्के को लेनदेन में जोड़ने का शुल्क उसमें मौजूद मूल्य से ज़्यादा होता?
+- **F38** (critical, segment 66): “कोई क्या करेगा” and “शुल्क कैसे प्रतिक्रिया देंगे” recast limits on what the model can show under a hypothetical scenario as limits on predicting the actual future.  
+  Proposed fix: <b>यह क्या नहीं दिखाता:</b> नए हस्ताक्षरों के इस्तेमाल की स्थिति में लोग क्या करते, सिक्कों के मालिक कौन हैं, या उस स्थिति में शुल्क कैसे बदलते।
+- **F39** (critical, segment 67): “तय करते हैं” asks whether rewards and rules determine outcomes, which is stronger than asking whether they shape outcomes.  
+  Proposed fix: क्या इनाम और नियम इस बात पर असर डालते हैं कि बिटकॉइन पर क्या होता है?
+- **F40** (major, segment 73): “उस आकार से छोटे हैं जिसे हमने पहले से तय किया था कि वह मायने रखता” obscures the limitation: the study cannot rule out effects below the size set in advance as meaningful.  
+  Proposed fix: <b>यह क्या नहीं दिखाता:</b> यह किसी एक माइनर या माइनरों के किसी एक समूह के अकेले काम करने की संभावना को खारिज नहीं कर सकता। हमने पहले से तय किया था कि मायने रखने के लिए कोई प्रभाव कितना बड़ा होना चाहिए। यह उससे छोटे प्रभावों की संभावना को भी खारिज नहीं कर सकता।
+
+## Minimal-diff review, 2026-12-28
+
+Segments [15, 33, 34, 35, 42, 50, 51, 56, 57, 59, 60, 61, 63, 64, 65, 66, 67, 73] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The translation needs to preserve the difference between rates and counts, observed dollar values and recorded denominations, and influence and determination.
+
+- **F41** (critical, segment 33): “चार गुना से ज़्यादा बार दिखा” can be read as a comparison of raw counts. The English compares how often the lock appeared within each coin-size group.  
+  Proposed fix: 2017–25 में बिटकॉइन पर जिन लेनदेनों में एक ही सिक्का खर्च हुआ, उनमें कई चाबियाँ दर्ज करने वाला ताला दिखने की दर मध्यम राशि वाले सिक्कों के लिए बहुत कम राशि वाले सिक्कों की दर के चार गुने से ज़्यादा थी। ऐसे कुछ ताले छिपे हो सकते हैं।
+- **F42** (major, segment 42): “डॉलर में … दर्ज हुईं” can suggest that Bitcoin amounts were recorded in dollars. The finding is about how often their dollar equivalents matched round figures rather than nearby values.  
+  Proposed fix: 2020 से नवंबर 2026 तक, $10,000 से कम मूल्य वाली बिटकॉइन राशियों का डॉलर में मूल्य आस-पास की डॉलर राशियों की तुलना में गोल डॉलर राशियों से ज़्यादा बार मेल खाता था। यूरो, येन, पाउंड और युआन में आस-पास की राशियों के मुकाबले गोल राशियों की यह बढ़त कहीं कम थी।
+- **F43** (major, segment 57): “बिटकॉइन आने के एक घंटे बाद” can mean one hour after Bitcoin itself appeared or launched. The question is about the time elapsed after an amount of bitcoin arrived. “क्या यह बना रहा” should refer clearly to the spending pattern.  
+  Proposed fix: <b>यह इस रास्ते में क्यों है:</b> यह इस सवाल को परखता है: क्या बिटकॉइन की राशियाँ लेनदेन के रिकॉर्ड में दर्ज होने के एक घंटे बाद असामान्य रूप से ज़्यादा बार खर्च होती थीं, और क्या यह रुझान बना रहा?
+- **F44** (critical, segment 60): “कुल बिटकॉइन में” can be read as referring to the entire bitcoin supply. The English gives the denominator as the amount of bitcoin held.  
+  Proposed fix: बिटकॉइन पर 2018–25 के बीच जाँचे गए पाँच वर्षों में, कुल शुल्क में से 0.01 बिटकॉइन से कम राशि वाले सिक्कों को आवंटित हिस्सा, सिक्कों में मौजूद बिटकॉइन की कुल मात्रा में उन सिक्कों के हिस्से का लगभग 60 से 140 गुना था।
+- **F45** (critical, segment 67): “तय करते हैं” means “determine,” which is stronger than “shape.” Segment 15 translates the identical English question without making that stronger claim.  
+  Proposed fix: क्या इनाम और नियम इस बात पर असर डालते हैं कि बिटकॉइन पर क्या होता है?
+
+## Minimal-diff review, 2026-12-28
+
+Segments [15, 20, 21, 24, 29, 33, 34, 35, 38, 41, 42, 49, 50, 51, 56, 57, 59, 60, 61, 63, 64, 65, 66, 73, 85] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Publish as a labelled translation only after the fixes below. The Hindi titles omit a study period and a concrete example, and several passages obscure what was priced, counted, or compared.
+
+- **F46** (major, segment 20): “क्या कुछ भी बिटकॉइन में तय होता है” leaves out what is being set: prices. On its own, the Hindi could be asking about decisions generally.  
+  Proposed fix: [क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सारी कीमतें डॉलर में तय होती हैं?]
+- **F47** (major, segment 21): “क़दम-आकार” and “बारीक क़दम” do not tell readers that the comparison uses two different spacings between the amounts counted as round.  
+  Proposed fix: 2025 में, गोल मानी जाने वाली राशियों के बीच एक तय अंतर लेने पर डॉलर में गोल राशियाँ बिटकॉइन में गोल राशियों से ज़्यादा आम थीं। उससे छोटा अंतर लेने पर डॉलर में गोल राशियाँ बिटकॉइन में गोल राशियों से कम आम थीं।
+- **F48** (critical, segment 24): The bracketed Hindi title omits “2014–25,” and “ज़्यादा खर्च हुए” can mean that a greater amount of bitcoin was spent rather than that the coins were spent more often.  
+  Proposed fix: [2014–25 में बिटकॉइन के बड़े सिक्के ज़्यादा बार खर्च हुए, लेकिन हाल में यह अंतर घटा]
+- **F49** (major, segment 38): “क्या कुछ भी बिटकॉइन में तय होता है” leaves out what is being set: prices. On its own, the Hindi could be asking about decisions generally.  
+  Proposed fix: [क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सारी कीमतें डॉलर में तय होती हैं?]
+- **F50** (major, segment 41): The Hindi title omits “like $50,” the example that explains what “गोल डॉलर आँकड़ों” means to a reader seeing the title on its own.  
+  Proposed fix: [क्या बिटकॉइन की राशियाँ डॉलर में $50 जैसी गोल संख्याओं से मेल खाती हैं?]
+- **F51** (major, segment 49): “लेनदेन के अपने जत्थे ज़्यादा धीरे जोड़े” is a literal rendering that obscures what slowed: the addition of successive groups of transactions.  
+  Proposed fix: 2016 से 2024 तक, जब बिटकॉइन पर लेनदेन के समूह ज़्यादा लंबे अंतराल पर जुड़े, तब शुल्क ज़्यादा रहने का रुझान था, और प्रतिशत के हिसाब से कम शुल्क सबसे ज़्यादा बढ़े।
+- **F52** (critical, segment 60): “2018–25 के बीच जाँचे गए पाँच वर्षों” can make 2018–25 sound like the period when the tests were run. It is the span from which the five tested years came.  
+  Proposed fix: बिटकॉइन पर 2018–25 की अवधि में से जिन पाँच वर्षों की जाँच की गई, उनमें कुल शुल्क में से 0.01 बिटकॉइन से कम राशि वाले सिक्कों को आवंटित हिस्सा, सिक्कों में मौजूद कुल बिटकॉइन में उन सिक्कों के हिस्से का लगभग 60 से 140 गुना था।
+- **F53** (major, segment 63): “उन पर लगने वाला शुल्क” reads as a fee levied on the signatures themselves. The question is whether using the new signatures would make adding a tiny coin to a transaction cost more than the coin contains.  
+  Proposed fix: [अगर बिटकॉइन में नए हस्ताक्षर इस्तेमाल होते, तो क्या बहुत कम राशि वाले किसी सिक्के को लेनदेन में जोड़ने का शुल्क उस सिक्के में मौजूद राशि से ज़्यादा होता?]
+- **F54** (major, segment 85): “हम पते कभी नहीं बेचते” can be read as a promise about postal addresses. The newsletter disclosure concerns subscribers’ email addresses.  
+  Proposed fix: हम ईमेल पते कभी नहीं बेचते।

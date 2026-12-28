@@ -27,3 +27,12 @@ Publish as a labelled translation only after the fixes below. The fee headline b
 
 - Whether segment 19’s headline refers to spending frequency or the amount of bitcoin spent. The link path suggests frequency, but the study text was not provided.
 - Whether the podcast’s link labels match the canonical English titles of the linked studies. The linked pages were not provided.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [12, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. The title in segment 12 needs to make clear that “tiny” refers to the amount of bitcoin in each coin. Segment 16 has no critical or major issues.
+
+- **F8** (major, segment 12): “winzige Coins” leaves a standalone reader to guess what is tiny. “Bitcoin” modifies “Signaturen,” but the title does not explain that the coins are separate pieces of bitcoin containing very small amounts.  
+  Proposed fix: Replace the linked title with “Würden neue Bitcoin-Signaturen mehr kosten, als in Coins (einzelnen Stücken Bitcoin) mit sehr kleinem Betrag steckt?”

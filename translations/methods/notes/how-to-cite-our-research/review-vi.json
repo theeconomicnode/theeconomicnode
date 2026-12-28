@@ -1,7 +1,7 @@
 {
  "page": "/methods/notes/how-to-cite-our-research/",
  "lang": "vi",
- "translation_sha256": "0b5fedf3dea96a36db5440377af52a15224583385278503a603d5163d83518cd",
+ "translation_sha256": "6213f25cb6a20f42126b59acdc9f93e7daf7ee2ad6484acc1500117ac2a58646",
  "source_sha256": "c5bc46c01d4f29c0ff1311fed8a9b9fc1136487ca5e2ca460bf2a1816efd4bc0",
  "round": 1,
  "reviewer": "openai",
@@ -113,6 +113,46 @@
    "segment": 55,
    "problem": "The bracketed Vietnamese title again merges “quote or cite” into “trích dẫn.” It should match the corrected page title.",
    "fix": "[Làm thế nào để trích nguyên văn từ một nghiên cứu của chúng tôi hoặc dẫn nguồn nghiên cứu đó?]"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 19,
+   "problem": "“Số nghiên cứu” can mean the number of studies. The 1 in the citation key is the identifier of this particular study, not a count.",
+   "fix": "Khóa trích dẫn gồm số hiệu của nghiên cứu và mã phiên bản (1 và v15 cho phiên bản 1.5), nên phiên bản sau có khóa khác và trích dẫn cũ không tự động dẫn đến những con số mới.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 35,
+   "problem": "In “Nghiên cứu thấy rằng các đầu ra (output) nhỏ, tỷ lệ…”, the clause before the comma can be read as a separate claim that the outputs are small. The English limits both rate comparisons to outputs with small amounts.",
+   "fix": "Nghiên cứu cho thấy rằng trong số các đầu ra (output) có số tiền nhỏ, tỷ lệ có giá trị tròn theo đô la cao hơn tỷ lệ có giá trị là bội số của 10.000 sats (mỗi sat là một phần trăm triệu của một bitcoin), nhưng không cao hơn tỷ lệ có giá trị là bội số của 1.000 sats.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 35,
+   "problem": "“Chỉ trích nửa đầu” reads as “criticizing the first half,” not “quoting only the first half.”",
+   "fix": "Nếu chỉ trích dẫn nửa đầu, người đọc sẽ hiểu ngược một phần kết quả.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 37,
+   "problem": "“Các khoản chuyển gộp” can suggest that several transfers were merged into a single transfer. The English refers to outputs for separate transfers carried out together in one transaction.",
+   "fix": "Các thước đo của chúng tôi đếm đầu ra của giao dịch, kể cả đầu ra trả lại tiền thừa và đầu ra tương ứng với các khoản chuyển được thực hiện chung trong một giao dịch.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 39,
+   "problem": "“Các đính chính … được sửa” says that the corrections themselves are fixed. The English says that errors in how the project can be cited are corrected like other errors.",
+   "fix": "Nếu một tệp trích dẫn có lỗi hoặc thiếu thông tin, <a href=\"/contact/\">hãy cho chúng tôi biết</a>: lỗi về cách trích dẫn chúng tôi được sửa như bất kỳ lỗi nào khác.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -127,7 +167,15 @@
   "F6": "rejected: wording preference; the translation keeps the English meaning, strength and numbers, and the fix would add or restructure text, so it is not applied.",
   "F7": "rejected: wording preference; the translation keeps the English meaning, strength and numbers, and the fix would add or restructure text, so it is not applied.",
   "F8": "rejected: wording preference; the translation keeps the English meaning, strength and numbers, and the fix would add or restructure text, so it is not applied.",
-  "F12": "rejected: wording preference; the translation keeps the English meaning, strength and numbers, and the fix would add or restructure text, so it is not applied."
+  "F12": "rejected: wording preference; the translation keeps the English meaning, strength and numbers, and the fix would add or restructure text, so it is not applied.",
+  "F13": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F14": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F15": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F16": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F17": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F9": "rejected: the quoted text no longer matches the translation (earlier fixes), or the current wording already follows the English: \"sats\", \"tiền thừa\" and the commitment to fix citation errors are kept",
+  "F10": "rejected: the quoted text no longer matches the translation (earlier fixes), or the current wording already follows the English: \"sats\", \"tiền thừa\" and the commitment to fix citation errors are kept",
+  "F11": "rejected: the quoted text no longer matches the translation (earlier fixes), or the current wording already follows the English: \"sats\", \"tiền thừa\" and the commitment to fix citation errors are kept"
  },
  "carried_over": [
   {
@@ -137,7 +185,101 @@
    "delta": [
     19
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "0b5fedf3dea96a36db5440377af52a15224583385278503a603d5163d83518cd",
+   "date": "2026-12-28",
+   "segments": 4,
+   "delta": [
+    19,
+    35,
+    37,
+    39
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "c4cd15bb50b0",
+  "722cea16bfdb",
+  "fa1f75b2845f",
+  "108c1c3ccb6d",
+  "ef8a2ded60f8",
+  "15d361ad6679",
+  "f992e606b7b9",
+  "a53c7be12d4a",
+  "8f04ccd9099d",
+  "fb7316dd4cc1",
+  "d2adabcb272d",
+  "60bc954442ef",
+  "39ff4687f593",
+  "46a19a4be7c2",
+  "5e5bf5598749",
+  "9b9c84b01e8c",
+  "c96af0901174",
+  "c9fb0dc19043",
+  "a0c23898d28b",
+  "945b74bca577",
+  "d161a6de96e4",
+  "e9cbbb64abbc",
+  "990ed0c7bcfd",
+  "0bdc981088de",
+  "9a0ad84bcc41",
+  "491d3cf1fb82",
+  "82f4fdd89f34",
+  "c2892501dd86",
+  "23badadf8148",
+  "51bd8ba73392",
+  "ca5d49606815",
+  "40423beae830",
+  "e07bd06d1b5e",
+  "1859db9270c0",
+  "ebec085515c3",
+  "4b3f327afd57",
+  "c934c4ac5198",
+  "9c9aba95c567",
+  "019e1f3a1e51",
+  "12ad58fa9d1b",
+  "25739e73c84d",
+  "505930d64460",
+  "988f7c0ebed8",
+  "a41f44efdace",
+  "49bc5b54e6be",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "271636c12797"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    19,
+    35,
+    37,
+    39
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13065,
+   "tokens_out": 1950,
+   "cost_usd": 0.0228,
+   "verdict": "Only after the fixes below. The translation needs to distinguish the study identifier from a study count, make clear which outputs the result applies to, and clarify the guidance on quoting, batched transfers, and citation corrections.",
+   "findings": [
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17"
+   ]
   }
  ]
 }

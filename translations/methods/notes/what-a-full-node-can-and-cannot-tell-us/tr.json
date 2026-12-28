@@ -25,7 +25,7 @@
   {
    "kind": "text",
    "en": "Bitcoin's public record tells us how much bitcoin moved, what fee was paid, and about when. It does not tell us who moved it or why. So we write about coins and transactions, not people.",
-   "tr": "Bitcoin'in herkese açık kaydı bize ne kadar bitcoin'in hareket ettiğini, ne kadar ücret ödendiğini ve yaklaşık ne zaman olduğunu söyler. Bitcoin'i kimin hareket ettirdiğini ya da nedenini söylemez. Bu yüzden coin'ler (bitcoin'in ayrı birer parçaları) ve işlemler hakkında yazarız, kişiler hakkında değil."
+   "tr": "Bitcoin'in herkese açık kaydı bize ne kadar bitcoin'in hareket ettiğini, ne kadar ücret ödendiğini ve yaklaşık ne zaman olduğunu söyler. Bitcoin'i kimin hareket ettirdiğini ya da nedenini söylemez. Bu yüzden kişiler hakkında değil, coin'ler (her biri ayrı bir bitcoin parçası) ve işlemler hakkında yazarız, kişiler hakkında değil."
   },
   {
    "kind": "text",
@@ -80,7 +80,7 @@
   {
    "kind": "text",
    "en": "From these, some quantities can be rebuilt exactly. The clearest is the stock of coins: every output ever created, minus every output ever spent, gives the full set of unspent coins at any block, with the age and size of each. Our study <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a>, does exactly this. Before any of its tests ran, it checked that the rebuilt stock matched the bitcoin issued by the protocol, and at block 979,414 it came to 99.9996% of the bitcoin issued. A check like this is possible only because the record is complete.",
-   "tr": "Bunlardan bazı nicelikler tam olarak yeniden kurulabilir. En açık örnek, coin stokudur: herhangi bir blok itibarıyla, o ana kadar oluşturulmuş çıktılar kümesinden o ana kadar harcanmış çıktıları çıkarmak, her birinin yaşı ve büyüklüğüyle birlikte harcanmamış coinlerin tam kümesini verir. <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> [Bitcoin'de büyük coinler daha hızlı hareket eder, ama aradaki fark daraldı] çalışmamız tam olarak bunu yapar. Testlerinin hiçbiri çalıştırılmadan önce, yeniden kurulan stokun protokolün ihraç ettiği bitcoin ile eşleştiğini denetledi; 979.414. blokta bu, ihraç edilen bitcoin'in %99,9996'sına denk geldi. Böyle bir denetim yalnızca kayıt eksiksiz olduğu için mümkündür."
+   "tr": "Bunlardan bazı nicelikler tam olarak yeniden kurulabilir. En açık örnek, coin stokudur: herhangi bir blok itibarıyla, o ana kadar oluşturulmuş çıktılar kümesinden o ana kadar harcanmış çıktıları çıkarmak, her birinin yaşı ve büyüklüğüyle birlikte harcanmamış coinlerin tam kümesini verir. <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> [Bitcoin'de yüksek tutarlı coin'ler daha hızlı hareket eder, ama aradaki fark daraldı] çalışmamız tam olarak bunu yapar. Testlerinin hiçbiri çalıştırılmadan önce, yeniden kurulan stokun protokolün ihraç ettiği bitcoin ile eşleştiğini denetledi; 979.414. blokta bu, ihraç edilen bitcoin'in %99,9996'sına denk geldi. Böyle bir denetim yalnızca kayıt eksiksiz olduğu için mümkündür."
   },
   {
    "kind": "text",
@@ -135,7 +135,7 @@
   {
    "kind": "text",
    "en": "Some questions cannot be answered from the node at all. The chain has no prices: to know whether an amount was round in dollars, our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>, values every output at a daily closing price from an outside source. That price is an <b>external dataset</b>, and the study says so, including the limits it brings: a daily close misses some dollar-round amounts on days when the price moves a lot.",
-   "tr": "Bazı sorular düğümden hiç yanıtlanamaz. Zincirde fiyat yoktur: bir tutarın dolar cinsinden yuvarlak olup olmadığını bilmek için <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa her şey dolar mı?] çalışmamız her çıktıyı, dış bir kaynaktan alınan günlük kapanış fiyatıyla değerler. Bu fiyat bir <b>harici veri seti</b> niteliğindedir ve çalışma bunu, getirdiği sınırlarla birlikte belirtir: günlük kapanış, fiyatın çok oynadığı günlerde dolar cinsinden yuvarlak bazı tutarları gözden kaçırır."
+   "tr": "Bazı sorular düğümden hiç yanıtlanamaz. Zincirde fiyat yoktur: bir tutarın dolar cinsinden yuvarlak olup olmadığını bilmek için <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlanıyor?] çalışmamız her çıktıyı, dış bir kaynaktan alınan günlük kapanış fiyatıyla değerler. Bu fiyat verisi bir <b>harici veri setidir</b>. Çalışma bunu ve veri setinin getirdiği sınırlılığı belirtir: fiyatın çok değiştiği günlerde günlük kapanış fiyatı, dolar cinsinden yuvarlak olan bazı tutarları belirlemeye yetmez."
   },
   {
    "kind": "text",
@@ -175,7 +175,7 @@
   {
    "kind": "text",
    "en": "Our data releases are aggregates only: counts and sums per day, size class or transaction shape. They contain no addresses, no transaction identifiers and no individual amounts. The daily table of <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>, for example, has one row per UTC day, transaction shape and dollar size class, and its <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> describes every column. Anyone with their own full node can rebuild the same aggregates from the same blocks, which is why we give block ranges, not just dates.",
-   "tr": "Veri yayınlarımız yalnızca toplulaştırılmış verilerdir: gün, büyüklük sınıfı ya da işlem yapısı başına sayımlar ve toplamlar. Adres, işlem tanımlayıcısı ya da tek tek tutarlar içermezler. Örneğin <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa her şey dolar mı?] çalışmasının günlük tablosunda her UTC günü, işlem yapısı ve dolar büyüklük sınıfı için bir satır vardır ve <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> her sütunu açıklar. Kendi tam düğümü olan herkes aynı bloklardan aynı toplulaştırılmış verileri yeniden kurabilir; bu yüzden yalnızca tarih değil, blok aralıkları da veririz."
+   "tr": "Veri yayınlarımız yalnızca toplulaştırılmış verilerdir: gün, büyüklük sınıfı ya da işlem yapısı başına sayımlar ve toplamlar. Adres, işlem tanımlayıcısı ya da tek tek tutarlar içermezler. Örneğin <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlanıyor?] çalışmasının günlük tablosunda UTC günü, işlem yapısı ve dolar cinsinden tutar sınıfının her birleşimi için bir satır vardır ve <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> her sütunu açıklar. Kendi tam düğümü olan herkes aynı bloklardan aynı toplulaştırılmış verileri yeniden kurabilir; bu yüzden yalnızca tarih değil, blok aralıkları da veririz."
   },
   {
    "kind": "text",
@@ -190,7 +190,7 @@
   {
    "kind": "text",
    "en": "<b>Read this next:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> It rebuilt every unspent amount of bitcoin from this record, and says what the record could not tell it.",
-   "tr": "<b>Sırada bunu okuyun:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> [Bitcoin'de büyük coinler daha hızlı hareket eder, ama aradaki fark daraldı] Bu çalışma, harcanmamış her bitcoin tutarını bu kayıttan yeniden kurmuştur ve kaydın ona neyi söyleyemediğini belirtir."
+   "tr": "<b>Sırada bunu okuyun:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> [Bitcoin'de yüksek tutarlı coin'ler daha hızlı hareket eder, ama aradaki fark daraldı] Bu çalışma, harcanmamış her bitcoin tutarını bu kayıttan yeniden kurmuştur ve kaydın ona neyi söyleyemediğini belirtir."
   },
   {
    "kind": "text",

@@ -33,3 +33,18 @@ Only after the fixes below. The translation conveys the guide’s main procedure
 
 - Whether the supplied link labels match the official titles and established Turkish title translations on the destination pages.
 - The script and terminal output introduced in segments 20 and 21 were not included.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [29] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 29 needs to distinguish the automatic check from the reader’s option, identify what the check compares, and preserve the one-week detection claim as a standing conditional.
+
+- **F11** (major, segment 29): “Bu yalnızca okurun seçebileceği bir şey değildir” reads as though the point is who can choose to run the check. The English contrasts the reader’s optional check with the automatic check that runs regardless.  
+  Proposed fix: Bu kontrol, okurun isterse yapabileceği bir işlemden ibaret değildir.
+- **F12** (major, segment 29): “Boş bir klasörde” says the folder is empty but does not say a fresh folder is used for each run.  
+  Proposed fix: Kontrol, her çalıştırmada yeni oluşturulan bir klasörde ve ağ erişimi olmadan çalışır.
+- **F13** (major, segment 29): “Çıktı klasörlerinin tüm içeriğini” can suggest several distinct output folders. The English refers to the entire output folder, compared in both directions between its published and rebuilt versions.  
+  Proposed fix: Çıktı klasörünün yayımlanmış ve yeniden oluşturulmuş sürümlerini, tüm içeriklerini kapsayacak biçimde iki yönde karşılaştırır:
+- **F14** (critical, segment 29): “Yeniden oluşturulması durmuş yayımlanmış bir grafik bir hafta içinde yakalanırdı” can read as a past hypothetical about catching a chart. The English says that under the current checks, if a published chart stopped rebuilding, the problem would be detected within a week.  
+  Proposed fix: Böylece, yayımlanmış bir grafik artık yeniden oluşturulamaz hâle gelirse bu durum bir hafta içinde saptanır.

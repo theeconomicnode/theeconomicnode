@@ -24,3 +24,11 @@ Only after the fixes below. The German description loses the economic focus of t
 ## Could not verify
 
 - Segment 5: The supplied material does not show whether the study page displays “Ask your AI” or a localized German button label.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [10] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 10 is faithful enough to publish as a labelled translation. “Höchstens einen” conveys the one-connector limit implied by the English in this context.
+
+None.

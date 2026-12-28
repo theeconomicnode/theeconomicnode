@@ -99,6 +99,38 @@
    "segment": 49,
    "problem": "The citation replaces “How can you check our numbers yourself?” with the Turkish title. The citation rule requires the exact English title followed by the Turkish title in square brackets.",
    "fix": "The Economic Node (2026). How can you check our numbers yourself? [Sayılarımızı kendiniz nasıl kontrol edebilirsiniz?]. Rehber. https://theeconomicnode.com/methods/notes/how-to-reproduce-a-study/"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“Bu yalnızca okurun seçebileceği bir şey değildir” reads as though the point is who can choose to run the check. The English contrasts the reader’s optional check with the automatic check that runs regardless.",
+   "fix": "Bu kontrol, okurun isterse yapabileceği bir işlemden ibaret değildir.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“Boş bir klasörde” says the folder is empty but does not say a fresh folder is used for each run.",
+   "fix": "Kontrol, her çalıştırmada yeni oluşturulan bir klasörde ve ağ erişimi olmadan çalışır.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“Çıktı klasörlerinin tüm içeriğini” can suggest several distinct output folders. The English refers to the entire output folder, compared in both directions between its published and rebuilt versions.",
+   "fix": "Çıktı klasörünün yayımlanmış ve yeniden oluşturulmuş sürümlerini, tüm içeriklerini kapsayacak biçimde iki yönde karşılaştırır:",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "“Yeniden oluşturulması durmuş yayımlanmış bir grafik bir hafta içinde yakalanırdı” can read as a past hypothetical about catching a chart. The English says that under the current checks, if a published chart stopped rebuilding, the problem would be detected within a week.",
+   "fix": "Böylece, yayımlanmış bir grafik artık yeniden oluşturulamaz hâle gelirse bu durum bir hafta içinde saptanır.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -115,7 +147,11 @@
   "F7": "rejected: wording preference; the links sit in the materials section of each study page as the English says",
   "F9": "rejected: meaning preserved; same as F3",
   "F10": "rejected: wording preference; citation title kept in Turkish, not a number, hedge or result claim, one-round policy Dec 23 2026",
-  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F11": "rejected: segment 29 'Bu yalnızca okurun seçebileceği bir şey değildir' is a direct rendering of 'This is not only a reader's option', and the next sentence introduces the automatic check, so the contrast the reviewer wants is already there.",
+  "F12": "fixed: segment 29 now says the check runs 'her çalıştırmada yeni açılan bir klasörde' (in a fresh folder each run) instead of 'boş bir klasörde' (an empty folder).",
+  "F13": "fixed: segment 29 now says 'Çıktı klasörünün' (singular, the output folder) instead of the plural 'klasörlerinin'. Rest of the sentence kept; the reviewer's restructure of the published/rebuilt comparison was not used because the English compares the folder in both directions, which the segment already says.",
+  "F14": "fixed: segment 29 now says a published chart that stopped rebuilding 'bir hafta içinde yakalanır' (is caught within a week), present tense instead of the past conditional."
  },
  "carried_over": [
   {
@@ -125,7 +161,78 @@
    "delta": [
     29
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "4d16325df52a",
+  "c26f13eafaf5",
+  "fa1f75b2845f",
+  "edddc5215cbd",
+  "6f72503543f7",
+  "127e054c4617",
+  "f992e606b7b9",
+  "a53c7be12d4a",
+  "c05f5319c8a9",
+  "44d5cfd8d39e",
+  "cd67ce9fc322",
+  "28b8df6ecee0",
+  "b7ff10d51b86",
+  "68d39b191207",
+  "b277f989e83b",
+  "a3a41999b868",
+  "aea438e08ae9",
+  "c2ba41baddb8",
+  "241615bcc2ac",
+  "78ff0984497a",
+  "6df627f4ed15",
+  "8925e1c42ee7",
+  "b0c03989db1d",
+  "b6ded3344c18",
+  "ab42df5fe550",
+  "7fdaf83ae9c4",
+  "58ebb0184339",
+  "960674de158d",
+  "310dee59b9bd",
+  "889ae9e9f977",
+  "17d43b9e3825",
+  "9c9aba95c567",
+  "c9c0cd4450c2",
+  "ea7961a27ad5",
+  "25739e73c84d",
+  "505930d64460",
+  "988f7c0ebed8",
+  "a41f44efdace",
+  "49bc5b54e6be",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "e758fae5d573"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    29
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12946,
+   "tokens_out": 1854,
+   "cost_usd": 0.0222,
+   "verdict": "Only after the fixes below. Segment 29 needs to distinguish the automatic check from the reader’s option, identify what the check compares, and preserve the one-week detection claim as a standing conditional.",
+   "findings": [
+    "F11",
+    "F12",
+    "F13",
+    "F14"
+   ]
   }
  ]
 }

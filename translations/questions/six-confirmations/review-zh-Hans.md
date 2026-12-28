@@ -26,3 +26,29 @@ Only after the fixes below and verification against the complete English descrip
 ## Could not verify
 
 - Segment 2: the English ends mid-phrase at “than just before o”. The remainder of the comparison and the translated statements “而且这种情况大多后来消退了。这统计的是币，不是人。” cannot be verified against the English description provided. Segment 8 contains similar statements but does not establish what the description said.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 6, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The description needs to distinguish the number of coins moved from the amount of bitcoin or the number of payments, and the offer should describe what can be tested without implying that the analysis will necessarily answer the question.
+
+- **F8** (major, segment 2): In the standalone description, “比特币的币……被花费的……更多” does not clearly say that individual pieces of bitcoin were counted, and “被花费” can be read as money spent on purchases. “这种情况” also leaves unclear that what mostly faded was the difference in counts.  
+  Proposed fix: 2015 年至 2018 年，按一份份独立的比特币计数，到账约一小时（六至七个区块）后被花费（即在区块链上转移，不一定是支付）的币，比稍早或稍晚被花费的币都多。这一差异后来大体消退。
+- **F9** (major, segment 13): “检验这个问题” can point to the headline question of whether people waited, which the page says the blockchain cannot answer. The offer is to check whether the observed pattern also appears in a different period or a different selection of the data. “数据的另一种切分” is also narrower than the English if read as repartitioning the same data.  
+  Proposed fix: 想换一个时期，或换一种方式选取数据，看看是否也有这种现象吗？
+- **F10** (major, segment 14): “只回答一个问题” can be read as a promise to answer the question. “One-question analyses” limits the scope to one question; it does not guarantee an answer.  
+  Proposed fix: 我们利用比特币公开区块链上的数据开展分析，每项分析只研究一个问题。每项“聚焦分析”围绕一个问题，采用一种明确说明的方法，交付时附上简短的方法说明、数据和代码。
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 13, 14] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The description and answer should distinguish coins appearing on the blockchain from funds being credited to an account, and the offer should describe the scope of the analysis without implying a guaranteed answer.
+
+- **F11** (major, segment 2): “比特币的币到账” sounds like funds being credited to an account. On its own, the description also leaves readers to infer that “币” are separately counted pieces of bitcoin and that “被花费” means moved, not necessarily paid to someone. “刚好之前或之后” does not clearly anchor the comparison to the one-hour mark.  
+  Proposed fix: 2015 年至 2018 年，从币（每枚是一份独立的比特币）在区块链上出现算起，约一小时后（相隔六至七个区块）被花费（即被转移，不一定是支付）的币，枚数比略早或略晚被花费的更多。多年后，这一时点比前后多出的部分大多已消失。
+- **F12** (major, segment 8): “币到账” implies an account credit rather than a coin appearing in the blockchain record. The construction “被花费的币，比刚好之前或刚好之后更多” also leaves the timing comparison unclear: the study compares counts of coins moved at about one hour with counts moved slightly earlier or later.  
+  Proposed fix: 2015 年至 2018 年，从币在区块链上出现算起，约一小时后（相隔六至七个区块）被花费的币，枚数比略早或略晚被花费的更多。
+- **F13** (major, segment 14): “每次只回答一个问题” can be read as promising an answer. “One-question analyses” specifies that each analysis addresses one question, not that it necessarily resolves it.  
+  Proposed fix: 我们利用比特币公开区块链上的数据做分析，每次只针对一个问题。
