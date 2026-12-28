@@ -34,6 +34,11 @@
   },
   {
    "kind": "text",
+   "en": "<code>collect013_odd.py</code> · <a href=\"/research/extraction/collect013_odd.py\" download>Download</a><br><span class=\"muted\">SHA-256 <code>9e26f2d30167cc66b3cb4db06868e23822c150e3a4f636b77a2c1262e5c96158</code></span><br>Used by: <a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/materials/\">An address gets bitcoin twice: do the dollar values match?</a>",
+   "tr": ""
+  },
+  {
+   "kind": "text",
    "en": "<code>econ_scan.py</code> · <a href=\"/research/extraction/econ_scan.py\" download>Download</a><br><span class=\"muted\">SHA-256 <code>3d5fcd97db580d206071066a20e30e5fec1d6d344fb11d81d93679ec48ba0a5e</code></span><br>Used by: <a href=\"/research/does-anyone-price-in-bitcoin/materials/\">Is anything priced in bitcoin, or is it all dollars?</a>, <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/\">In 2014–25, big coins were spent more, but less so lately</a>",
    "tr": "<code>econ_scan.py</code> · <a href=\"/research/extraction/econ_scan.py\" download>下载</a><br><span class=\"muted\">SHA-256 <code>3d5fcd97db580d206071066a20e30e5fec1d6d344fb11d81d93679ec48ba0a5e</code></span><br>使用者：<a href=\"/research/does-anyone-price-in-bitcoin/materials/\">Is anything priced in bitcoin, or is it all dollars?</a>［有任何东西是用比特币定价的吗，还是所有东西都用美元定价？］、<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/\">In 2014–25, big coins were spent more, but less so lately</a>［比特币大额币被花费（即移动）得更频繁，但近来差距缩小了］"
   },
@@ -131,6 +136,21 @@
    "kind": "text",
    "en": "The study&#x27;s <code>code/study006.py</code> bins those daily histograms by currency, and <code>code/p006-export.py</code> writes the two published tables from them (<code>data/daily006_x.csv.gz</code> and <code>data/daily006_n.csv.gz</code>); <code>code/rebuild.py</code> turns those tables into every published result. The export step also needs the daily exchange-rate file, which the study names with its fingerprint in <code>study.json</code> (<code>fx_file</code>). The study&#x27;s data note was written before this program was published and still says it is not; that sentence is corrected with the study&#x27;s next version.",
    "tr": "研究的 <code>code/study006.py</code> 把这些每日直方图按货币分档，<code>code/p006-export.py</code> 据此写出两张已发布的表（<code>data/daily006_x.csv.gz</code> 和 <code>data/daily006_n.csv.gz</code>）；<code>code/rebuild.py</code> 把这些表变成每一项已发布的结果。导出这一步还需要每日汇率文件，研究在 <code>study.json</code>（<code>fx_file</code>）中给出了它的名称和指纹。研究的数据说明写于这个程序发布之前，仍然说它没有发布；这句话会在研究的下一个版本中更正。"
+  },
+  {
+   "kind": "text",
+   "en": "collect013_odd.py (study: Do repeated bitcoin amounts now keep their dollar value?)",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "The held-out collector. It reads every block&#x27;s outputs and keeps, for receiving scripts in the held-out half only (plain SHA-256 of the script with an odd first byte), one short binary record per counted output under a run-only keyed hash of the script, so no script or address is stored. The study&#x27;s protocol manifest lists its fingerprint.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Its records are deleted after the series are built and are never published. The series code and the analysis script that turned them into the study&#x27;s <code>data/results.json</code> are frozen and not published, because their usage notes name internal machine settings; their fingerprints are in the study&#x27;s protocol manifest. The study&#x27;s <code>code/rebuild.py</code> turns <code>results.json</code> into every published table and chart.",
+   "tr": ""
   },
   {
    "kind": "text",
