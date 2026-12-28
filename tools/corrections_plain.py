@@ -59,8 +59,8 @@ HAND = {
   'Labels that did not match what the study measures were corrected. A label inside the month-by-month chart called November 2018 the "biggest single step down". It is where splitting the months into two levels fits best; '
   'three other months fell more. The main chart and the short summary gave about 26 and 4 more coins "for every 100 expected"; those figures are percentage points, measured against other nearby ages, and now say so. '
   'The month-by-month chart\'s title said the pattern "faded", though our test that it had faded in every year from 2022 to 2025 failed; it now says the pattern shrank. One methods note about the code was wrong and was corrected, '
-  'a sentence that read as if the six-confirmation habit caused the pattern now says the record cannot show that, and the question shown with the study now asks what was measured.',
-  'Wording, labels and chart text. No number, test result, finding or conclusion changed.'),
+  'a sentence that read as if the six-confirmation habit caused the pattern now says the record cannot show that, and the question shown with the study now asks what was measured. Two sentences gave the bump in 2019 to 2021 as about 10 points and now say about 11, as the yearly values show.',
+  'Wording, labels, chart text and one rounded figure in the text. No measured value, test result, finding or conclusion changed.'),
  ('does-anyone-price-in-bitcoin', 'last'): (
   'One sentence was removed from the article: the general remark that the study "says nothing about bitcoin as an investment". The four chart titles now match the titles on the chart images. '
   'Method detail was added on how each measure is worked out and how two pairs of figures that round alike fit together, and a citation that gave the wrong date for an earlier revision '
