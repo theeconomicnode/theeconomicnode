@@ -1,0 +1,151 @@
+{
+ "lang": "zh-Hans",
+ "source": "/ai/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Use our research in your AI tool",
+   "tr": "在你的 AI 工具中使用我们的研究"
+  },
+  {
+   "kind": "description",
+   "en": "Connect Claude, ChatGPT or a coding assistant to our Bitcoin economics research to search studies, quote findings with their limits and cite them.",
+   "tr": "把 Claude、ChatGPT 或编程助手连接到我们的比特币经济学研究，以搜索研究、引用发现及其局限，并注明出处。"
+  },
+  {
+   "kind": "text",
+   "en": "Use our research in your AI tool",
+   "tr": "在你的 AI 工具中使用我们的研究"
+  },
+  {
+   "kind": "text",
+   "en": "Ask ChatGPT, Claude or another AI about our Bitcoin research. Follow the steps here and it can look up our studies and answer from them.",
+   "tr": "向 ChatGPT、Claude 或其他 AI 询问我们的比特币研究。按这里的步骤操作，它就可以查找我们的研究并依据它们作答。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Just want to ask an AI about one study?</b> You don't need this page. Open any study, tap \"Ask your AI\" and paste what it gives you into the assistant you already use. <a href=\"/methods/notes/asking-an-ai-about-a-study/\">How that works</a>. The rest of this page is the set-up for people who want their AI tool connected to all our studies.",
+   "tr": "<b>只想向 AI 询问某一项研究？</b>你不需要这一页。打开任何一项研究，点按“Ask your AI”，把它给出的内容粘贴到你已经在用的助手中。<a href=\"/methods/notes/asking-an-ai-about-a-study/\">这是如何运作的</a>。本页其余部分是为那些想把自己的 AI 工具连接到我们所有研究的人准备的设置说明。"
+  },
+  {
+   "kind": "text",
+   "en": "The address",
+   "tr": "地址"
+  },
+  {
+   "kind": "text",
+   "en": "<code>https://ten-research-mcp.theeconomicnode.workers.dev/mcp</code>",
+   "tr": "<code>https://ten-research-mcp.theeconomicnode.workers.dev/mcp</code>"
+  },
+  {
+   "kind": "text",
+   "en": "It is a free, read-only connection that uses the Model Context Protocol (MCP), an open standard many AI tools support for connecting to outside sources. No account, sign-in or key is needed.",
+   "tr": "这是一个免费的只读连接，使用模型上下文协议（MCP），这是许多 AI 工具支持的、用于连接外部来源的开放标准。不需要账户、登录或密钥。"
+  },
+  {
+   "kind": "text",
+   "en": "How to connect",
+   "tr": "如何连接"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Claude</b> (web and desktop): open <b>Customize</b>, then <b>Connectors</b>, choose <b>Add custom connector</b>, paste the address and choose <b>No sign-in</b> if asked. Free accounts can add one custom connector. <a href=\"https://claude.com/docs/connectors/custom/add-unlisted\">Claude's instructions</a>.",
+   "tr": "<b>Claude</b>（网页版和桌面版）：打开 <b>Customize</b>，然后打开 <b>Connectors</b>，选择 <b>Add custom connector</b>，粘贴上面的地址，如果被询问，选择 <b>No sign-in</b>。免费账户可以添加一个自定义连接器。<a href=\"https://claude.com/docs/connectors/custom/add-unlisted\">Claude 的说明</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>ChatGPT</b> (web, on plans that allow custom connections): add a custom MCP server, paste the address and choose no authentication. <a href=\"https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt\">ChatGPT's instructions</a>.",
+   "tr": "<b>ChatGPT</b>（网页版，限允许自定义连接的套餐）：添加一个自定义 MCP 服务器，粘贴上面的地址，并选择无需认证。<a href=\"https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt\">ChatGPT 的说明</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Claude Code</b>: run <code>claude mcp add --transport http economic-node https://ten-research-mcp.theeconomicnode.workers.dev/mcp</code>",
+   "tr": "<b>Claude Code</b>：运行 <code>claude mcp add --transport http economic-node https://ten-research-mcp.theeconomicnode.workers.dev/mcp</code>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Cursor, VS Code and other tools</b> that read an MCP settings file: add a server with the type <code>http</code> and the address above. For example:",
+   "tr": "<b>Cursor、VS Code 以及其他</b>读取 MCP 设置文件的工具：添加一个类型为 <code>http</code>、地址为上面的地址的服务器。例如："
+  },
+  {
+   "kind": "text",
+   "en": "Menus change often. If yours look different, search your tool's help for \"custom connector\" or \"remote MCP server\".",
+   "tr": "菜单经常变动。如果你的菜单看起来不同，请在你所用工具的帮助中搜索“custom connector”或“remote MCP server”。"
+  },
+  {
+   "kind": "text",
+   "en": "What you can ask",
+   "tr": "你可以问什么"
+  },
+  {
+   "kind": "text",
+   "en": "\"What has The Economic Node found about Bitcoin fees? Include what each study does not show.\"",
+   "tr": "“The Economic Node 对比特币手续费有什么发现？请包括每项研究没有显示什么。”"
+  },
+  {
+   "kind": "text",
+   "en": "\"How do they define a calm day, and which studies use that measure?\"",
+   "tr": "“他们如何定义平静的一天，哪些研究使用这一度量？”"
+  },
+  {
+   "kind": "text",
+   "en": "\"Show me the 2025 rows of the data behind the small-coins study.\"",
+   "tr": "“给我看小额币研究背后数据中 2025 年的行。”"
+  },
+  {
+   "kind": "text",
+   "en": "\"Give me a BibTeX citation for the study on slower blocks and fees.\"",
+   "tr": "“给我关于区块变慢与手续费那项研究的 BibTeX 引用。”"
+  },
+  {
+   "kind": "text",
+   "en": "\"Which outside papers on mining have they read, and how do their studies respond?\"",
+   "tr": "“他们读过哪些关于挖矿的外部论文，他们的研究如何回应？”"
+  },
+  {
+   "kind": "text",
+   "en": "What it gives your assistant",
+   "tr": "它给你的助手提供什么"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Studies and findings</b>: each study's question, one-sentence finding, every individual finding with how it was tested (set in advance, or exploratory), what it does not show, and its limits.",
+   "tr": "<b>研究与发现</b>：每项研究的问题、一句话的发现、每一项具体发现及其检验方式（事先设定的，或探索性的）、它没有显示什么，以及它的局限。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Measures</b>: the exact definition behind each published number, from our <a href=\"/methods/measures/\">measures page</a>.",
+   "tr": "<b>度量</b>：每个已发表数字背后的确切定义，来自我们的<a href=\"/methods/measures/\">度量页面</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Data</b>: every column of each study's <a href=\"/data/\">open data</a> (free to reuse, CC0), and the rows themselves, 200 at a time.",
+   "tr": "<b>数据</b>：每项研究的<a href=\"/data/\">开放数据</a>的每一列（可自由重复使用，CC0），以及数据行本身，每次 200 行。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Citations</b>: plain text, BibTeX and RIS, with the DOI.",
+   "tr": "<b>引用</b>：纯文本、BibTeX 和 RIS，附 DOI。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Outside research</b>: our <a href=\"/research-index/\">Bitcoin economics research index</a>, with notes on works we have read in full.",
+   "tr": "<b>外部研究</b>：我们的<a href=\"/research-index/\">比特币经济学研究索引</a>，附有我们已通读的作品的说明。"
+  },
+  {
+   "kind": "text",
+   "en": "What it cannot do",
+   "tr": "它不能做什么"
+  },
+  {
+   "kind": "text",
+   "en": "It only shows what is already published on this site, and it changes nothing. It stores nothing you send it. An AI tool can still misread or overstate a result, so check any claim that matters against the study page it links to, and cite the study, not the assistant.",
+   "tr": "它只显示本网站上已经发表的内容，并且不改变任何东西。它不存储你发给它的任何内容。AI 工具仍可能误读或夸大某个结果，所以对任何重要的说法，请对照它所链接的研究页面核实，并引用研究，而不是助手。"
+  },
+  {
+   "kind": "text",
+   "en": "If you would rather work with files, the same material is on our <a href=\"/data/\">data page</a>, in the <a href=\"/research/catalogue.json\">research catalog</a> and in <a href=\"/llms-full.txt\">one plain-text file</a>.",
+   "tr": "如果你更愿意使用文件，同样的材料在我们的<a href=\"/data/\">数据页面</a>、<a href=\"/research/catalogue.json\">研究目录</a>和<a href=\"/llms-full.txt\">一个纯文本文件</a>中。"
+  }
+ ]
+}

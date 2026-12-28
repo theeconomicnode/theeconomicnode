@@ -116,7 +116,7 @@ class ReaderTests(unittest.TestCase):
         L = '\n'.join(R.return_and_signup({'pages': [('guess-a-1', 5), ('/research/a/', 9), ('guess-a-2', 3)]},
                                           {'new_pages': {'/research/a/#mid': 2}, 'returning': 1, 'active': 4},
                                           [{'date': '2027-01-04', 'deliveries': 10, 'opens': 5, 'clicks': 1}]))
-        self.assertIn('box inside a study article 2, box at the end of a study article 0, other pages 0', L)
+        self.assertIn('box inside a study article (removed December 26, 2026, counts only older sign-ups) 2, box at the end of a study article 0, other pages 0', L)
         self.assertIn('guess-a-1 5; guess-a-2 3', L)
         self.assertIn('Email of 2027-01-04: delivered 10, opened 5 (50%), clicked 1 (10%)', L)
         self.assertIn('not connected (Buttondown)', '\n'.join(R.return_and_signup(None, None, None)))

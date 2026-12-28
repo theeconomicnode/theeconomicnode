@@ -114,6 +114,20 @@ test('list_findings filters by evidence and study', async () => {
   assert.ok(one.findings.every((f) => f.studyUrl === studies[0].url));
 });
 
+test('list_questions serves published questions with answers and statuses', async () => {
+  const all = (await call('list_questions', {})).structuredContent;
+  assert.equal(all.total, studies.length);
+  for (const q of all.questions) {
+    assert.ok(['answered', 'partly', 'null', 'record_cannot_say'].includes(q.status), q.id);
+    assert.ok(q.shortAnswer && q.doesNotShow && q.study.url.startsWith('https://theeconomicnode.com/research/'), q.id);
+  }
+  const nul = (await call('list_questions', { status: 'null' })).structuredContent;
+  assert.ok(nul.questions.every((q) => q.status === 'null'));
+  const fees = (await call('list_questions', { query: 'fees' })).structuredContent;
+  assert.ok(fees.total >= 1);
+  assert.ok(all.notAnsweredYet.every((n) => n.id.startsWith('n-')));
+});
+
 test('get_measure only serves measures of published studies', async () => {
   const list = (await call('get_measure', {})).structuredContent;
   const used = new Set(studies.flatMap((s) => (s.measures || []).map((u) => u.split('#')[1])));
@@ -206,7 +220,7 @@ test('only the public site is ever read', async () => {
   const seen = [];
   const spy = { ...env, fetch: (u, i) => { seen.push(u); return env.fetch(u, i); } };
   clearCache();
-  for (const name of ['search_research', 'get_measure', 'search_research_index']) {
+  for (const name of ['search_research', 'get_measure', 'list_questions', 'search_research_index']) {
     await handleRequest(new Request('https://x/mcp', { method: 'POST', body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: {} } }) }), spy);
   }
   assert.ok(seen.length && seen.every((u) => u.startsWith('https://theeconomicnode.com/')));

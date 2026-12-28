@@ -1,35 +1,48 @@
 {
  "page": "/_home/",
  "lang": "ja",
- "translation_sha256": "770af601ed53b62376d5494163e4d653546d9ad1fbb46636fdf24f8a4802d32b",
- "source_sha256": "17bf7be0dfbb9c793c9dc742036921c7addd446ca0d253d52e0b5db3edd5d5ae",
- "round": 2,
+ "translation_sha256": "2f437e43e6d6f8ed5866505394606e7aafcdace41ead8e48275cf05f3cf8305f",
+ "source_sha256": "b12dbab1768da5bded421f144728cd27054b0a227dc2dff5f64427a26bb6caa1",
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 13954,
- "tokens_in": 3383,
- "tokens_out": 559,
- "cost_usd": 0.0062,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 48382,
+ "tokens_in": 11157,
+ "tokens_out": 1352,
+ "cost_usd": 0.0358,
  "usage": {
-  "prompt_tokens": 3383,
-  "completion_tokens": 559,
-  "total_tokens": 3942,
+  "prompt_tokens": 11157,
+  "completion_tokens": 1352,
+  "total_tokens": 12509,
   "prompt_tokens_details": {
-   "cached_tokens": 2546,
+   "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 512,
+   "reasoning_tokens": 1132,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Yes. The Japanese is faithful enough to publish as a labelled translation.",
- "findings": [],
- "could_not_verify": [],
- "responses": {}
+ "verdict": "Only after the fix below. Segment 4 shifts the question from which unit people use to reckon amounts to how they express those amounts.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 4,
+   "problem": "「金額をビットコインで表すのでしょうか、それともドルで表すのでしょうか」 asks how people express amounts. “Do people count in bitcoin or in dollars?” asks which unit they use to reckon amounts, even if they later express them in another unit.",
+   "fix": "人々は、ビットコインとドルのどちらを単位にして金額を計算するのでしょうか。"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the gloss for 「使われる」 appears at its first use on the page, because the preceding segments were not supplied."
+ ],
+ "responses": {},
+ "scope_segments": [
+  4
+ ]
 }

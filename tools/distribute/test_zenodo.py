@@ -61,6 +61,27 @@ class ZenodoTests(unittest.TestCase):
                 make_root(root, **kw)
                 self.assertEqual(Z.todo(root, state), [])
 
+    def test_new_version_with_an_older_doi_is_deposited_and_the_old_doi_moves_to_supersedes(self):
+        class Rec:
+            def __init__(self, version): self.v = version
+            def call(self, method, url, body=None, raw=None):
+                return {'metadata': {'version': self.v}}
+        with tempfile.TemporaryDirectory() as root, tempfile.TemporaryDirectory() as state:
+            make_root(root, doi='10.5281/zenodo.5')
+            Z.save(state, 'a', '0.9', {'slug': 'a', 'version': '0.9', 'doi': '10.5281/zenodo.5'})
+            self.assertEqual(Z.todo(root, state), [])                       # no client: unchanged behaviour
+            self.assertEqual(Z.todo(root, state, Rec('1.0')), [])           # Zenodo already holds this version
+            self.assertEqual(len(Z.todo(root, state, Rec('0.9'))), 1)       # Zenodo holds an earlier one
+            Z.save(state, 'a', '1.0', {'slug': 'a', 'version': '1.0', 'doi': '10.5281/zenodo.8'})
+            self.assertEqual(Z.todo(root, state, Rec('0.9')), [])           # already deposited
+            from unittest import mock
+            fake_meta = mock.MagicMock(); fake_meta.outputs.return_value = {'zenodo.json': '{}\n', 'CITATION.cff': 'cff\n'}
+            with mock.patch.dict(sys.modules, {'zenodo_meta': fake_meta}):
+                self.assertEqual(Z.apply(root, state, log=lambda *_: None), ['a'])
+            sj = json.load(open(os.path.join(root, 'studies', 'a', 'study.json')))
+            self.assertEqual(sj['doi'], '10.5281/zenodo.8')
+            self.assertEqual(sj['supersedes'], [{'version': '0.9', 'doi': '10.5281/zenodo.5'}])
+
     def test_zip_has_the_package(self):
         with tempfile.TemporaryDirectory() as root:
             make_root(root)
@@ -81,6 +102,35 @@ class ZenodoTests(unittest.TestCase):
             self.assertEqual((sj['doi'], sj['concept_doi']), ('10.5281/zenodo.8', '10.5281/zenodo.6'))
             self.assertEqual(json.load(open(os.path.join(root, 'studies.json')))['studies'][0]['doi'], '10.5281/zenodo.8')
             self.assertEqual(Z.apply(root, state, log=lambda *_: None), [])
+
+    def test_apply_refreshes_studies_that_cite_the_new_doi(self):
+        import types
+        with tempfile.TemporaryDirectory() as root, tempfile.TemporaryDirectory() as state:
+            make_root(root)
+            reg_p = os.path.join(root, 'studies.json')
+            reg = json.load(open(reg_p))
+            for slug in ('b', 'c'):
+                os.makedirs(os.path.join(root, 'studies', slug))
+                json.dump({'slug': slug, 'version': '1.0', 'cites_a': slug == 'b'},
+                          open(os.path.join(root, 'studies', slug, 'study.json'), 'w'))
+                open(os.path.join(root, 'studies', slug, 'zenodo.json'), 'w').write('None' if slug == 'c' else '10.5281/zenodo.5')
+                reg['studies'].insert(0, {'slug': slug, 'version': '1.0'})   # listed before the study they cite
+            json.dump(reg, open(reg_p, 'w'))
+            Z.save(state, 'a', '1.0', {'doi': '10.5281/zenodo.8', 'concept_doi': '10.5281/zenodo.6'})
+            meta = types.SimpleNamespace(REG={'studies': []})
+
+            def outputs(d):
+                sj = json.load(open(os.path.join(d, 'study.json')))
+                cited = next((s.get('doi') for s in meta.REG['studies'] if s['slug'] == 'a'), None) if sj.get('cites_a') else None
+                return {'zenodo.json': str(cited)}
+            meta.outputs = outputs
+            from unittest import mock
+            lines = []
+            with mock.patch.dict(sys.modules, {'zenodo_meta': meta}):
+                self.assertEqual(Z.apply(root, state, log=lines.append), ['a'])
+            self.assertEqual(open(os.path.join(root, 'studies', 'b', 'zenodo.json')).read(), '10.5281/zenodo.8')
+            self.assertTrue(any(l.startswith('b: deposit metadata refreshed') for l in lines))
+            self.assertFalse(any(l.startswith('c: ') for l in lines))
 
 
 class SyncTests(unittest.TestCase):

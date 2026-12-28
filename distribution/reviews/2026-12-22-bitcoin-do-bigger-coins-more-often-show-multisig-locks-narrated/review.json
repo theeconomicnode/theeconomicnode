@@ -1,0 +1,68 @@
+{
+ "post": "2026-12-22-bitcoin-do-bigger-coins-more-often-show-multisig-locks-narrated",
+ "post_sha256": "e02463bd1882f74c64645228935f2d99a4d16d0b8e9ad44fed9015f964f87863",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-22",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "d596d2f615f06ee7a314857f7107f9b54f0aff65eea19a817665da2920cc5656",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0215,
+ "usage": {
+  "prompt_tokens": 26975,
+  "completion_tokens": 3196,
+  "total_tokens": 30171,
+  "prompt_tokens_details": {
+   "cached_tokens": 9396,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2711,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "No critical findings. The description needs a clearer reference, and the video itself was not supplied for review.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "YouTube part 1",
+   "problem": "In “some may be hidden,” it is unclear whether “some” means coins or locks.",
+   "fix": "Replace “some may be hidden” with “some locks may be hidden.”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1 opening",
+   "problem": "The post opens with the finding rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open with: “Many businesses ask for two signatures on a large check but only one on a small check.”"
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Video title",
+   "problem": "“Bitcoin coins and locks that name several keys, by size” names the topic but does not give the finding.",
+   "fix": "Use: “Bitcoin coins spent alone: mid-sized showed several-key locks more often than tiny ones.”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 8,
+   "where": "Video alt text",
+   "problem": "The alt text calls the study “Bitcoin coins and locks that name several keys, by size,” but that is the video title, not the published study title.",
+   "fix": "Use the study title: “Do bigger Bitcoin coins have locks with more keys?”"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the narration and subtitles match the published text.",
+  "Whether the chart shown in the video retains its source, units, date range and meaningful caption."
+ ],
+ "responses": {}
+}

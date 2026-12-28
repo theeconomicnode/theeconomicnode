@@ -1,0 +1,336 @@
+{
+ "lang": "de",
+ "source": "/methods/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "How our methods work",
+   "tr": "Wie unsere Methoden funktionieren"
+  },
+  {
+   "kind": "description",
+   "en": "How we test Bitcoin findings: we write each test down and timestamp it, AI reviewers try to break it, and we publish data, code, criticisms and corrections.",
+   "tr": "Wie wir Bitcoin-Befunde prüfen: Jeder Test wird vorab aufgeschrieben und mit Zeitstempel versehen, KI versucht ihn zu widerlegen, Daten und Code sind offen."
+  },
+  {
+   "kind": "text",
+   "en": "How our methods work",
+   "tr": "Wie unsere Methoden funktionieren"
+  },
+  {
+   "kind": "text",
+   "en": "How can anyone know our findings are right? Three ways: we write each test down first, we publish our data and code, and we publish every criticism.",
+   "tr": "Woher soll jemand wissen, dass unsere Befunde stimmen? Auf drei Wegen: Wir schreiben jeden Test zuerst auf, wir veröffentlichen unsere Daten und unseren Code, und wir veröffentlichen jede Kritik."
+  },
+  {
+   "kind": "text",
+   "en": "<b>We decide the test before we look.</b> Before running a study we write down what we will measure and what result would prove us wrong. Each study says whether a proof of that plan was also recorded on Bitcoin's public record (a \"timestamp\") before the run.",
+   "tr": "<b>Wir legen den Test fest, bevor wir hinsehen.</b> Bevor wir eine Studie durchführen, schreiben wir auf, was wir messen werden und welches Ergebnis uns widerlegen würde. Jede Studie gibt an, ob ein Nachweis dieses Plans vor dem Lauf auch im öffentlichen Register von Bitcoin festgehalten wurde (ein „Zeitstempel“)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Others try to break it.</b> Separate reviewers, which are AI models and not people, try to break each study. We publish their criticisms and our answers with it.",
+   "tr": "<b>Andere versuchen, ihn zu widerlegen.</b> Gesonderte Prüfer, die KI-Modelle und keine Menschen sind, versuchen jede Studie zu widerlegen. Wir veröffentlichen ihre Kritik und unsere Antworten zusammen mit der Studie."
+  },
+  {
+   "kind": "text",
+   "en": "<b>You can check it yourself.</b> The summary data and the code behind every number are free to download, and every mistake we fix is listed in public.",
+   "tr": "<b>Sie können es selbst nachprüfen.</b> Die Übersichtsdaten und der Code hinter jeder Zahl sind kostenlos herunterladbar, und jeder Fehler, den wir beheben, wird öffentlich aufgelistet."
+  },
+  {
+   "kind": "text",
+   "en": "Want one example? <a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we timestamp our tests before looking at the results</a>. Want to try it? <a href=\"/methods/notes/how-to-reproduce-a-study/\">Check our results yourself, on your own computer</a>.",
+   "tr": "Möchten Sie ein Beispiel? <a href=\"/methods/notes/why-we-timestamp-protocols/\">Warum wir unsere Tests mit einem Zeitstempel versehen, bevor wir die Ergebnisse sehen</a>. Möchten Sie es ausprobieren? <a href=\"/methods/notes/how-to-reproduce-a-study/\">Prüfen Sie unsere Ergebnisse selbst, auf Ihrem eigenen Computer</a>."
+  },
+  {
+   "kind": "text",
+   "en": "The detail follows, for those who want it.",
+   "tr": "Die Einzelheiten folgen unten, für alle, die sie möchten."
+  },
+  {
+   "kind": "text",
+   "en": "<b>The short version, in five stages.</b>",
+   "tr": "<b>Die Kurzfassung, in fünf Stufen.</b>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Choose a worthwhile question,</b> and try to argue it away first.",
+   "tr": "<b>Eine lohnende Frage wählen</b> und zuerst versuchen, sie wegzuargumentieren."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Write the test down before running it,</b> and record a proof of the plan on Bitcoin.",
+   "tr": "<b>Den Test aufschreiben, bevor er läuft,</b> und einen Nachweis des Plans auf Bitcoin festhalten."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Run it as written,</b> then check the result against other reasonable choices.",
+   "tr": "<b>Ihn wie geschrieben durchführen,</b> dann das Ergebnis mit anderen vernünftigen Entscheidungen abgleichen."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Have it challenged and rebuilt.</b> AI reviewers try to break it, we publish their criticisms and our answers, and every chart is rebuilt from the released data.",
+   "tr": "<b>Ihn anfechten und neu aufbauen lassen.</b> KI-Prüfer versuchen, ihn zu widerlegen, wir veröffentlichen ihre Kritik und unsere Antworten, und jede Grafik wird aus den veröffentlichten Daten neu aufgebaut."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Decide what the evidence supports.</b> A human editor approves publication, and we fix mistakes in the open.",
+   "tr": "<b>Entscheiden, was die Belege stützen.</b> Ein menschlicher Redakteur genehmigt die Veröffentlichung, und wir beheben Fehler offen."
+  },
+  {
+   "kind": "attr",
+   "en": "On this page",
+   "tr": "Auf dieser Seite"
+  },
+  {
+   "kind": "text",
+   "en": "<b>On this page:</b> <a href=\"#aim\">What we aim for</a> · <a href=\"#path\">The process we use now</a> · <a href=\"#examples\">The rules in practice</a> · <a href=\"#measurements\">What our measurements are, and aren't</a> · <a href=\"#adds\">What a study claims to add</a> · <a href=\"#versions\">Versions and corrections</a> · <a href=\"#notes\">Guides and methods notes</a> · <a href=\"#disagree\">Disagree with something?</a>",
+   "tr": "<b>Auf dieser Seite:</b> <a href=\"#aim\">Was wir anstreben</a> · <a href=\"#path\">Der Prozess, den wir jetzt nutzen</a> · <a href=\"#examples\">Die Regeln in der Praxis</a> · <a href=\"#measurements\">Was unsere Messungen sind und was nicht</a> · <a href=\"#adds\">Was eine Studie zu ergänzen beansprucht</a> · <a href=\"#versions\">Versionen und Korrekturen</a> · <a href=\"#notes\">Leitfäden und Methodennotizen</a> · <a href=\"#disagree\">Anderer Meinung?</a>"
+  },
+  {
+   "kind": "text",
+   "en": "What we aim for",
+   "tr": "Was wir anstreben"
+  },
+  {
+   "kind": "text",
+   "en": "We ask how Bitcoin's economy behaves, not whether it behaves the way we hope. We set each question so that any answer would teach us something: a yes, a \"yes, but\", a no, or \"nothing there\".",
+   "tr": "Wir fragen, wie sich die Bitcoin-Wirtschaft verhält, nicht, ob sie sich so verhält, wie wir hoffen. Wir stellen jede Frage so, dass jede Antwort uns etwas lehrt: ein Ja, ein „Ja, aber“, ein Nein oder „da ist nichts“."
+  },
+  {
+   "kind": "text",
+   "en": "The conclusion we publish is the strongest one the evidence supports. It is no weaker, to look cautious, and no stronger, to look interesting. A result also has to be more than statistically convincing. A pattern can be very unlikely to be chance and still be too small to change the economic picture. For example, a tiny difference per transaction might stay negligible even across all the activity in the study. So we ask whether a result is reliable and whether it is big enough to matter, and it must clearly improve what we understand or clearly show what we still don't.",
+   "tr": "Die Schlussfolgerung, die wir veröffentlichen, ist die stärkste, die die Belege stützen. Sie ist nicht schwächer, um vorsichtig zu wirken, und nicht stärker, um interessant zu wirken. Ein Ergebnis muss außerdem mehr sein als statistisch überzeugend. Ein Muster kann sehr unwahrscheinlich ein Zufall sein und trotzdem zu klein, um das wirtschaftliche Bild zu verändern. So könnte ein winziger Unterschied je Transaktion selbst über die gesamte Aktivität der Studie vernachlässigbar bleiben. Deshalb fragen wir, ob ein Ergebnis verlässlich ist und ob es groß genug ist, um eine Rolle zu spielen, und es muss unser Verständnis klar verbessern oder klar zeigen, was wir noch nicht wissen."
+  },
+  {
+   "kind": "text",
+   "en": "The process we use now",
+   "tr": "Der Prozess, den wir jetzt nutzen"
+  },
+  {
+   "kind": "text",
+   "en": "This is our current twelve-step process. Earlier studies may have been completed under earlier standards. Each study page explains which checks it received and where it falls short of the current process.",
+   "tr": "Das ist unser aktueller Prozess mit zwölf Schritten. Frühere Studien wurden möglicherweise nach früheren Standards abgeschlossen. Jede Studienseite erklärt, welche Prüfungen sie erhalten hat und wo sie hinter dem aktuellen Prozess zurückbleibt."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Challenge.</b> Before any work, we try to argue the question away. Is it wrong, uninteresting or already answered elsewhere?",
+   "tr": "<b>Anfechtung.</b> Vor jeder Arbeit versuchen wir, die Frage wegzuargumentieren. Ist sie falsch, uninteressant oder anderswo schon beantwortet?"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Prior research check.</b> We search for work that asks the same question, studies the same behavior, uses a similar measurement or tests the same explanation. We record what we searched and when. Similar work is not a reason to drop a useful study. It decides whether we extend, update, deepen or differ from it. A search record is not proof that nothing comparable exists.",
+   "tr": "<b>Prüfung früherer Forschung.</b> Wir suchen nach Arbeiten, die dieselbe Frage stellen, dasselbe Verhalten untersuchen, eine ähnliche Messung verwenden oder dieselbe Erklärung testen. Wir halten fest, was wir gesucht haben und wann. Ähnliche Arbeiten sind kein Grund, eine nützliche Studie fallen zu lassen. Sie entscheiden, ob wir sie erweitern, aktualisieren, vertiefen oder uns von ihr unterscheiden. Ein Suchprotokoll ist kein Beleg dafür, dass es nichts Vergleichbares gibt."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Exploration.</b> Early results are hints, never findings. Before we lock the plan, we search the earlier work again with those hints in mind.",
+   "tr": "<b>Exploration.</b> Frühe Ergebnisse sind Hinweise, niemals Befunde. Bevor wir den Plan festlegen, suchen wir mit diesen Hinweisen im Kopf erneut in früheren Arbeiten."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Lock the plan (a \"frozen protocol\").</b> We write down the tests, the definitions and the pass/fail rules before the confirming run. We also write down two sizes: the smallest effect that would matter economically (a change too small to matter to anyone doesn't count as a finding), and the smallest effect our test can detect. If the test can't detect an effect that would matter, a null result is reported as \"could not tell\", never as \"no effect\".\n<br>Our standard is to record a fingerprint of the plan on Bitcoin, using a free tool called OpenTimestamps, before the run. Anyone can then verify that the plan existed by that date, before the results. It does not show that the plan was a good one, that the data were accurate or that the conclusion is true. Where the stamp was made only after the run, the study says so.\n<br>Two disclosures: plans locked before December 11, 2026 did not state the two effect sizes in advance. Where a plan lacks them, the study states them afterwards and says so. And if the data for the run had already been explored, the study says that too. Its result is then a check fixed in advance on data we had already seen, not a confirmation on fresh data.",
+   "tr": "<b>Den Plan festlegen (ein „eingefrorenes Protokoll“).</b> Wir schreiben die Tests, die Definitionen und die Regeln für Bestehen und Nichtbestehen vor dem bestätigenden Lauf auf. Wir schreiben auch zwei Größen auf: den kleinsten Effekt, der wirtschaftlich eine Rolle spielen würde (eine Veränderung, die zu klein ist, um für irgendjemanden von Bedeutung zu sein, zählt nicht als Befund), und den kleinsten Effekt, den unser Test erkennen kann. Kann der Test einen Effekt, der eine Rolle spielen würde, nicht erkennen, wird ein Nullergebnis als „konnten wir nicht beurteilen“ gemeldet, niemals als „kein Effekt“.\n<br>Unser Standard ist, vor dem Lauf mit einem kostenlosen Werkzeug namens OpenTimestamps einen Fingerabdruck des Plans auf Bitcoin festzuhalten. Jeder kann dann überprüfen, dass der Plan zu diesem Datum bestand, vor den Ergebnissen. Das zeigt nicht, dass der Plan gut war, dass die Daten korrekt waren oder dass die Schlussfolgerung stimmt. Wurde der Stempel erst nach dem Lauf gesetzt, sagt die Studie das.\n<br>Zwei Offenlegungen: Pläne, die vor dem 11. Dezember 2026 festgelegt wurden, nannten die beiden Effektgrößen nicht im Voraus. Fehlen sie in einem Plan, nennt die Studie sie nachträglich und sagt das. Und wenn die Daten für den Lauf bereits untersucht worden waren, sagt die Studie auch das. Ihr Ergebnis ist dann eine vorab festgelegte Prüfung an Daten, die wir schon gesehen hatten, keine Bestätigung an frischen Daten."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Confirmation.</b> The tests run exactly as written. No thresholds, groups or years are swapped after the fact.",
+   "tr": "<b>Bestätigung.</b> Die Tests laufen genau wie geschrieben. Schwellenwerte, Gruppen oder Jahre werden nachträglich nicht getauscht."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What survives.</b> We rerun each finding under the other reasonable choices we could have made: a different time window, sample, measurement, way of adding up the data, or way of handling missing data. The study says whether the finding holds, weakens or fails under each, even when that weakens the headline. This applies from our study on block supply and fees onward. Earlier studies add it at their next version.",
+   "tr": "<b>Was Bestand hat.</b> Wir lassen jeden Befund unter den anderen vernünftigen Entscheidungen, die wir hätten treffen können, erneut laufen: ein anderes Zeitfenster, eine andere Stichprobe, eine andere Messung, eine andere Art, die Daten zusammenzuzählen, oder eine andere Behandlung fehlender Daten. Die Studie sagt, ob der Befund jeweils hält, schwächer wird oder scheitert, auch wenn das die Schlagzeile abschwächt. Das gilt ab unserer Studie zu Blockangebot und Gebühren. Frühere Studien ergänzen es in ihrer nächsten Version."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Technical review</b> of the code, data and definitions.",
+   "tr": "<b>Technische Prüfung</b> von Code, Daten und Definitionen."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Challenge by separate reviewers.</b> Each study is reviewed by an AI model from a separate developer, which checks the data, code and reasoning of the version we publish. Each study lists the reviews it received. No outside human expert has reviewed one of our studies yet. This is not peer review, and we don't call it that. Anyone can download the <a href=\"/data/\">data</a> and code and check or repeat our work. AI reviews are tough checks of the reasoning, code and wording. They are not replication, which means someone else rebuilding the result from the data.",
+   "tr": "<b>Anfechtung durch gesonderte Prüfer.</b> Jede Studie wird von einem KI-Modell eines anderen Entwicklers geprüft, das die Daten, den Code und die Argumentation der von uns veröffentlichten Version kontrolliert. Jede Studie listet die Prüfungen auf, die sie erhalten hat. Bisher hat kein externer menschlicher Experte eine unserer Studien geprüft. Das ist kein Peer-Review, und wir nennen es nicht so. Jeder kann die <a href=\"/data/\">Daten</a> und den Code herunterladen und unsere Arbeit prüfen oder wiederholen. KI-Prüfungen sind strenge Kontrollen von Argumentation, Code und Formulierung. Sie sind keine Replikation, also dass jemand anderes das Ergebnis aus den Daten neu aufbaut."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Responses.</b> Every criticism is answered: fixed, rejected with reasons, or added as a limitation. The reviews and our responses are published with the study.",
+   "tr": "<b>Antworten.</b> Jede Kritik wird beantwortet: behoben, mit Begründung zurückgewiesen oder als Einschränkung aufgenommen. Die Prüfungen und unsere Antworten werden zusammen mit der Studie veröffentlicht."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Reproducibility check.</b> Before publication, we rebuild every chart and table from the released data.",
+   "tr": "<b>Reproduzierbarkeitsprüfung.</b> Vor der Veröffentlichung bauen wir jede Grafik und Tabelle aus den veröffentlichten Daten neu auf."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Contribution check.</b> We compare the results in full with the earlier work, and cut our statement of what the study adds down to what the results and sources support.",
+   "tr": "<b>Beitragsprüfung.</b> Wir vergleichen die Ergebnisse vollständig mit früherer Arbeit und kürzen unsere Aussage darüber, was die Studie ergänzt, auf das, was Ergebnisse und Quellen stützen."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Decision.</b> A human editor approves publication, judging three things separately: is the result reliable, is it large enough to matter economically, and does it change what is known? Passing one never implies passing the others. \"Not informative enough to publish\" is a legitimate outcome.",
+   "tr": "<b>Entscheidung.</b> Ein menschlicher Redakteur genehmigt die Veröffentlichung und beurteilt drei Dinge getrennt: Ist das Ergebnis verlässlich, ist es groß genug, um wirtschaftlich eine Rolle zu spielen, und verändert es, was bekannt ist? Eines zu bestehen heißt nicht, die anderen zu bestehen. „Nicht aussagekräftig genug zur Veröffentlichung“ ist ein legitimes Ergebnis."
+  },
+  {
+   "kind": "text",
+   "en": "Each study carries labels from its locked plan, such as \"supported\", \"unresolved\", \"ruled out\" or its research outcome. What each label means, with the study that first used it, is in the <a href=\"/glossary/#supported-unresolved\">glossary</a>.",
+   "tr": "Jede Studie trägt Bezeichnungen aus ihrem festgelegten Plan, etwa „gestützt“, „nicht geklärt“, „ausgeschlossen“ oder ihr Forschungsergebnis. Was jede Bezeichnung bedeutet, mit der Studie, die sie zuerst verwendet hat, steht im <a href=\"/glossary/#supported-unresolved\">Glossar</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What our AI review is, and isn't.</b> An AI model from a separate developer challenges our data, code and reasoning. No outside human expert has reviewed one of our studies yet. AI review is not peer review, and it is not independent replication by another researcher. Anyone can download the <a href=\"/data/\">data</a> and code and check or repeat our work.",
+   "tr": "<b>Was unsere KI-Prüfung ist und was nicht.</b> Ein KI-Modell eines anderen Entwicklers stellt unsere Daten, unseren Code und unsere Argumentation infrage. Bisher hat kein externer menschlicher Experte eine unserer Studien geprüft. KI-Prüfung ist kein Peer-Review und keine unabhängige Replikation durch einen anderen Forscher. Jeder kann die <a href=\"/data/\">Daten</a> und den Code herunterladen und unsere Arbeit prüfen oder wiederholen."
+  },
+  {
+   "kind": "text",
+   "en": "The rules in practice",
+   "tr": "Die Regeln in der Praxis"
+  },
+  {
+   "kind": "text",
+   "en": "These rules change what we are allowed to conclude. Three of our published studies show how.",
+   "tr": "Diese Regeln verändern, was wir schlussfolgern dürfen. Drei unserer veröffentlichten Studien zeigen, wie."
+  },
+  {
+   "kind": "text",
+   "en": "<b>An amount is not necessarily a payment.</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> looks at whether small amounts recorded on Bitcoin's network are round in dollars or in bitcoin. A round-dollar amount is a clue, not proof that a shop set that price, and it could have other explanations. The study says it can't tell savings, payments or moves between accounts apart.",
+   "tr": "<b>Ein Betrag ist nicht zwingend eine Zahlung.</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Wird irgendetwas in Bitcoin ausgepreist, oder ist alles in Dollar?] untersucht, ob kleine Beträge, die im Bitcoin-Netzwerk aufgezeichnet sind, in Dollar oder in Bitcoin rund sind. Ein in Dollar runder Betrag ist ein Hinweis, kein Beleg dafür, dass ein Geschäft diesen Preis festgelegt hat, und könnte andere Erklärungen haben. Die Studie sagt, dass sie Ersparnisse, Zahlungen und Verschiebungen zwischen Konten nicht unterscheiden kann."
+  },
+  {
+   "kind": "text",
+   "en": "<b>A moving coin is not necessarily a moving person.</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> counts how often coins are spent. A coin can also move between one owner's own wallets, so the study reports coin movement, not people changing hands.",
+   "tr": "<b>Ein bewegter Coin ist nicht zwingend ein bewegter Mensch.</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> [Bei Bitcoin bewegen sich große Coins schneller, aber der Abstand ist kleiner geworden] zählt, wie oft Coins ausgegeben (bewegt) werden. Ein Coin kann sich auch zwischen den eigenen Wallets eines Besitzers bewegen, daher berichtet die Studie Coin-Bewegungen, nicht Menschen, die die Hand wechseln."
+  },
+  {
+   "kind": "text",
+   "en": "<b>A pattern is not a cause.</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">When bitcoin blocks come slower, fees rise</a> reports that the two moved together from 2016 to 2024. It says it cannot rule out every other influence, so it describes a historical association, not a reason people paid more.",
+   "tr": "<b>Ein Muster ist keine Ursache.</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">When bitcoin blocks come slower, fees rise</a> [Kommen Bitcoin-Blöcke langsamer, steigen die Gebühren] berichtet, dass sich beide von 2016 bis 2024 gemeinsam bewegten. Die Studie sagt, dass sie nicht jeden anderen Einfluss ausschließen kann, und beschreibt daher einen historischen Zusammenhang, keinen Grund, warum Menschen mehr zahlten."
+  },
+  {
+   "kind": "text",
+   "en": "What our measurements are, and aren't",
+   "tr": "Was unsere Messungen sind und was nicht"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin's public ledger records <b>outputs</b>: amounts recorded on Bitcoin's network, each locked by a condition (a script), at a moment in time. An output is not a payment, a person or a purchase. Each study says what it counts, what that can and can't show, and whether a finding is descriptive (what happened), predictive (what tends to come next) or causal (what makes it happen).",
+   "tr": "Das öffentliche Hauptbuch von Bitcoin verzeichnet <b>Outputs</b>: im Bitcoin-Netzwerk aufgezeichnete Beträge, jeweils durch eine Bedingung (ein Script) gesperrt, zu einem bestimmten Zeitpunkt. Ein Output ist keine Zahlung, keine Person und kein Kauf. Jede Studie sagt, was sie zählt, was das zeigen kann und was nicht, und ob ein Befund beschreibend (was geschah), vorhersagend (was tendenziell als Nächstes kommt) oder ursächlich (was es bewirkt) ist."
+  },
+  {
+   "kind": "text",
+   "en": "Each study also says what every material claim rests on, using one of three labels:",
+   "tr": "Jede Studie sagt außerdem, worauf jede wesentliche Aussage beruht, mit einer von drei Bezeichnungen:"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Node data:</b> observed directly on Bitcoin's public ledger or in its protocol, such as when a block arrived.",
+   "tr": "<b>Node-Daten:</b> direkt im öffentlichen Hauptbuch oder im Protokoll von Bitcoin beobachtet, etwa wann ein Block eintraf."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Proxy:</b> an indirect measure used to infer an economic behavior, such as treating round-dollar amounts as a sign of pricing in dollars.",
+   "tr": "<b>Stellvertretergröße (Proxy):</b> ein indirektes Maß, das genutzt wird, um ein wirtschaftliches Verhalten zu erschließen, etwa wenn runde Dollarbeträge als Zeichen für Preisgestaltung in Dollar gelten."
+  },
+  {
+   "kind": "text",
+   "en": "<b>External dataset:</b> evidence from outside the ledger, such as a price series.",
+   "tr": "<b>Externer Datensatz:</b> Belege von außerhalb des Hauptbuchs, etwa eine Preisreihe."
+  },
+  {
+   "kind": "text",
+   "en": "The labels sit in each study's methods section, and the article never presents a proxy or outside result as something observed directly.",
+   "tr": "Die Bezeichnungen stehen im Methodenteil jeder Studie, und der Artikel stellt eine Stellvertretergröße oder ein externes Ergebnis niemals als direkt Beobachtetes dar."
+  },
+  {
+   "kind": "text",
+   "en": "We use outside data only when it clearly advances a question about Bitcoin's economy, never to replace Bitcoin as the subject, and only where its license allows. Each study names its source and license, what was done to the data and which claims rely on it. Public companies may be named from their own public disclosures. We never identify private individuals or private companies, and never link anyone to an address they haven't published themselves.",
+   "tr": "Wir verwenden externe Daten nur, wenn sie eine Frage zur Bitcoin-Wirtschaft klar voranbringen, niemals, um Bitcoin als Gegenstand zu ersetzen, und nur, wo ihre Lizenz es erlaubt. Jede Studie nennt ihre Quelle und Lizenz, was mit den Daten gemacht wurde und welche Aussagen sich darauf stützen. Börsennotierte Unternehmen dürfen anhand ihrer eigenen öffentlichen Angaben genannt werden. Wir identifizieren niemals Privatpersonen oder private Unternehmen und verknüpfen niemanden mit einer Adresse, die er nicht selbst veröffentlicht hat."
+  },
+  {
+   "kind": "text",
+   "en": "What a study claims to add",
+   "tr": "Was eine Studie zu ergänzen beansprucht"
+  },
+  {
+   "kind": "text",
+   "en": "We don't claim to be first unless the literature review supports it, and we don't present known patterns as new discoveries. Each study credits and links the closest related work. In its methods section, under \"What this adds to earlier work\", it says what it contributes: updated evidence, a different measurement, a new comparison, an economic interpretation or a challenge to an earlier result. A careful update of an older finding can be as useful as a new one.",
+   "tr": "Wir beanspruchen nicht, die Ersten zu sein, es sei denn, die Literaturübersicht stützt das, und wir stellen bekannte Muster nicht als neue Entdeckungen dar. Jede Studie würdigt und verlinkt die nächstliegende verwandte Arbeit. In ihrem Methodenteil sagt sie unter „Was das zu früheren Arbeiten ergänzt“, was sie beiträgt: aktualisierte Belege, eine andere Messung, einen neuen Vergleich, eine wirtschaftliche Deutung oder eine Infragestellung eines früheren Ergebnisses. Eine sorgfältige Aktualisierung eines älteren Befunds kann so nützlich sein wie ein neuer."
+  },
+  {
+   "kind": "text",
+   "en": "Our literature standard has four parts:",
+   "tr": "Unser Literaturstandard hat vier Teile:"
+  },
+  {
+   "kind": "text",
+   "en": "We search academic and working-paper literature as well as industry research, and read the closest sources in full.",
+   "tr": "Wir durchsuchen akademische Literatur und Arbeitspapiere ebenso wie Branchenforschung und lesen die nächstliegenden Quellen vollständig."
+  },
+  {
+   "kind": "text",
+   "en": "Each study compares every source it relies on with its own data, period, method and findings.",
+   "tr": "Jede Studie vergleicht jede Quelle, auf die sie sich stützt, mit ihren eigenen Daten, ihrem Zeitraum, ihrer Methode und ihren Befunden."
+  },
+  {
+   "kind": "text",
+   "en": "Each study publishes how it searched (where, with which terms and when), and lists relevant work it found but could not obtain in full.",
+   "tr": "Jede Studie veröffentlicht, wie sie gesucht hat (wo, mit welchen Begriffen und wann), und listet einschlägige Arbeiten auf, die sie gefunden, aber nicht vollständig beschaffen konnte."
+  },
+  {
+   "kind": "text",
+   "en": "We cite only what we have read and assessed. A paper we could not read is never cited or relied on, not even through its abstract, and is not treated as irrelevant either.",
+   "tr": "Wir zitieren nur, was wir gelesen und bewertet haben. Ein Aufsatz, den wir nicht lesen konnten, wird niemals zitiert oder herangezogen, nicht einmal über seine Zusammenfassung, und gilt auch nicht als irrelevant."
+  },
+  {
+   "kind": "text",
+   "en": "A study's list of sources is the work it engaged with, not a complete review of the field.",
+   "tr": "Die Quellenliste einer Studie umfasst die Arbeiten, mit denen sie sich auseinandergesetzt hat, nicht einen vollständigen Überblick über das Feld."
+  },
+  {
+   "kind": "text",
+   "en": "Versions and corrections",
+   "tr": "Versionen und Korrekturen"
+  },
+  {
+   "kind": "text",
+   "en": "Each study has a version number and a stable web address. A study gets a <b>new version</b> whenever a finding, a published number, a chart or the interpretation changes, or when new literature bears on the interpretation. Changes to wording, presentation or links keep the version number. They are logged with their date, and the study page shows the latest as \"Last revised\".",
+   "tr": "Jede Studie hat eine Versionsnummer und eine stabile Webadresse. Eine Studie erhält eine <b>neue Version</b>, wann immer sich ein Befund, eine veröffentlichte Zahl, eine Grafik oder die Deutung ändert oder wenn neue Literatur die Deutung berührt. Änderungen an Formulierung, Darstellung oder Links behalten die Versionsnummer. Sie werden mit Datum protokolliert, und die Studienseite zeigt die jüngste als „Zuletzt überarbeitet“."
+  },
+  {
+   "kind": "text",
+   "en": "When a study gets a new version, the previous version stays online, unchanged, at its own address (<code>/research/&lt;study&gt;/v&lt;version&gt;/</code>), marked as superseded and linked to the current one. Every change is listed with its date, what changed and why, on the study's revision log and on the <a href=\"/corrections/\">corrections page</a>. Each published study also has permanent identifiers (DOIs) from its <a href=\"https://zenodo.org/\">Zenodo</a> deposit, an open archive for research. They appear on its page and in its citation files.",
+   "tr": "Erhält eine Studie eine neue Version, bleibt die vorherige unverändert unter ihrer eigenen Adresse online (<code>/research/&lt;study&gt;/v&lt;version&gt;/</code>), als ersetzt gekennzeichnet und mit einem Link zur aktuellen. Jede Änderung wird mit Datum, Inhalt und Grund im Änderungsprotokoll der Studie und auf der <a href=\"/corrections/\">Korrekturseite</a> aufgeführt. Jede veröffentlichte Studie hat außerdem dauerhafte Kennungen (DOIs) aus ihrer Ablage bei <a href=\"https://zenodo.org/\">Zenodo</a>, einem offenen Archiv für Forschung. Sie erscheinen auf ihrer Seite und in ihren Zitierdateien."
+  },
+  {
+   "kind": "text",
+   "en": "Guides and methods notes",
+   "tr": "Leitfäden und Methodennotizen"
+  },
+  {
+   "kind": "text",
+   "en": "Methods notes explain how we work: our tools, procedures and their limits. Guides show how to use what we publish. Neither is a research finding. If you want to take part, the two easiest ways are to <a href=\"/methods/notes/asking-an-ai-about-a-study/\">chat with an AI about any study</a> and to <a href=\"/challenge/\">challenge our research</a> when something looks wrong or incomplete. All of them are also listed in the <a href=\"/research/#methods-notes\">research register</a>.",
+   "tr": "Methodennotizen erklären, wie wir arbeiten: unsere Werkzeuge, Verfahren und deren Grenzen. Leitfäden zeigen, wie man nutzt, was wir veröffentlichen. Keines von beidem ist ein Forschungsbefund. Wenn Sie mitmachen möchten, sind die zwei einfachsten Wege, <a href=\"/methods/notes/asking-an-ai-about-a-study/\">mit einer KI über eine beliebige Studie zu sprechen</a> und <a href=\"/challenge/\">unsere Forschung anzufechten</a>, wenn etwas falsch oder unvollständig wirkt. Alle sind auch im <a href=\"/research/#methods-notes\">Forschungsregister</a> aufgeführt."
+  },
+  {
+   "kind": "text",
+   "en": "Guides",
+   "tr": "Leitfäden"
+  },
+  {
+   "kind": "text",
+   "en": "Methods notes",
+   "tr": "Methodennotizen"
+  },
+  {
+   "kind": "text",
+   "en": "Disagree with something?",
+   "tr": "Anderer Meinung?"
+  },
+  {
+   "kind": "text",
+   "en": "We want to hear it. See <a href=\"/challenge/\">challenge our research</a>.",
+   "tr": "Wir möchten es hören. Siehe <a href=\"/challenge/\">Unsere Forschung anfechten</a>."
+  }
+ ]
+}

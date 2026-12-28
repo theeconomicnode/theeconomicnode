@@ -25,7 +25,7 @@ Milestones:
                   server over published studies, datasets and citations that always cites its sources.
   timely-commentary 8 published studies (founder decision, December 10, 2026): switch on the weekly
                   watch that drafts short research commentaries when an event or claim makes published findings
-                  relevant, plus a calendar of predictable moments (halvings, upgrades, annual reviews) (RUNBOOK.md, "Timely research commentary"). Each commentary is a publication.
+                  relevant, with no calendar of predictable moments (founder, Dec 26, 2026) (RUNBOOK.md, "Timely research commentary"). Each commentary is a publication.
   list-submissions  8 published studies (founder decisions, December 9, 2026; the gate submit.py
                   enforces): get resource-list submissions and attribution requests switched on. The founder records the
                   standing decision drafted in CHANNELS.md, creates the bot account (SETUP.md section 10) and sets the switches.
@@ -141,10 +141,7 @@ MILESTONES = [{
              'published findings relevant: fee spikes, policy changes, stablecoin moves, claims about bitcoin\'s use as '
              'money. It is not a news feed: most weeks it should find nothing worth writing, and a quiet week is never a '
              'reason to publish.\n'
-             '1b. Keep a calendar of predictable moments (halvings and their anniversaries, scheduled protocol upgrades, '
-             'year-end and annual reviews, known regulatory dates, network milestones) at distribution/calendar.toml. A '
-             'few weeks before each, check which published findings bear on it and prepare the data and a draft, so it is '
-             'ready when journalists start researching the topic. Same rules and approval as any commentary.\n'
+             '1b. No calendar of predictable moments (founder, December 26, 2026): react only to events in the news that week.\n'
              '2. For each candidate, the agent checks the research catalogue (/research/catalogue.json) for findings that '
              'bear on it, and writes down what our data can and cannot say.\n'
              '3. When a finding genuinely bears on it, the agent drafts a short commentary (about 400 to 800 words) that '

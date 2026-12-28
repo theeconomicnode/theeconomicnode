@@ -8,7 +8,7 @@ shorts.py: two narrated vertical YouTube Shorts per published study, each one co
 The two angles (founder decision, December 10, 2026):
   finding   the study's plain line (studies.json `plain`) in large words, the finding sentence and what it doesn't show,
             over the study's key chart (Dec 20, 2026; before a study has a plain line: question, short answer, result type)
-  limits    "What this study does not establish": the study's own limitations, in its own words, and its strongest
+  limits    "The limits": the study's own limitations, in its own words, and its strongest
             alternative explanation (study.json counterargument) when it fits
 
 Every spoken and written line is a published sentence: a study.json field that the page mirrors (question,
@@ -32,13 +32,20 @@ import narration as N  # noqa: E402
 
 ROOT, S = N.ROOT, N.S
 W, H, FPS = 1080, 1920, 30
+# Vertical layout bands, in pixels from the top of the 1920 frame. Words and chart end at CONTENT_BOTTOM; the burned-in
+# captions sit in the band below it (two lines of 58 px, bottom edge at H - CAPTION_MARGIN_V), so a caption never covers
+# a chart's notes or source line. Below the caption band the apps draw their own title and buttons.
+CONTENT_BOTTOM = 1320
+CAPTION_MARGIN_V = 400
 TARGET_S = 58          # estimated from words; YouTube treats vertical videos up to 3 minutes as Shorts
 TARGET_S_HOOK = 40     # studies with a published hook (study.json `hook`): video/audio audit Dec 20, 2026
 HARD_MAX_S = 90        # measured after synthesis
 WPS = 2.6              # about 155 words a minute, the narration's pace
 RESULT = {'confirmed': 'Confirmed', 'confirmed-narrower': 'Confirmed, narrower than first stated', 'null': 'Null result',
           'inconclusive': 'Inconclusive'}
-ANGLES = {'finding': 'The finding', 'limits': 'What this study does not establish'}
+# 'The limits', not 'What this study does not establish' (Dec 28, 2026): before a question title the old heading read as
+# if the study had found no answer (critical in the outside post review).
+ANGLES = {'finding': 'The finding', 'limits': 'The limits'}
 OUTRO = 'Read by an AI-generated voice from the published study. The full study, its data and its limitations are at theeconomicnode.com.'
 OUTRO_HOOK = 'Read by an AI-generated voice from the published study. The full study is at theeconomicnode.com.'
 BUT_WHAT = "But what don't we know?"   # fixed connector of the limits Short for a study with a hook; the disclosure is the label and the end line, never the opening
@@ -69,7 +76,7 @@ def scripts(sj, page_text):
     unknown = set(custom) - set(ANGLES)
     if unknown:
         sys.exit(f'shorts (distribution/media/<slug>.toml): unknown angle(s) {", ".join(sorted(unknown))}; use {", ".join(ANGLES)}')
-    chart = sj.get('key_chart') or next((c for c in sj.get('charts', []) if c.get('file')), None)
+    chart = sj.get('key_chart') or next((c for c in sj.get('charts', []) if c.get('file') and not c.get('page_only')), None)
     hook = (sj.get('hook') or '').strip()
     v2 = bool(hook and page_text and hook in page_text)   # video/audio audit Dec 20, 2026 (rules 1 to 4); other studies keep the older Shorts
     outro, target = (OUTRO_HOOK, TARGET_S_HOOK) if v2 else (OUTRO, TARGET_S)
@@ -135,9 +142,18 @@ def scripts(sj, page_text):
         bad = N.forbidden(' '.join(x for x, _ in lines))
         if bad:
             sys.exit(f'{angle} Short refused: ' + '; '.join(bad))
-        out[angle] = {'heading': ANGLES[angle], 'lines': lines, 'chart': chart if angle == 'finding' else None,
+        shown = chart
+        want = (custom.get(angle) or {}).get('chart')   # [[shorts]] chart = "<file>": another of the study's published charts, when the chosen lines are about that one
+        if want and angle != 'finding':
+            sys.exit(f'{angle} Short: chart = "{want}" is set, but only the finding Short shows a chart.')
+        if want:
+            shown = next((c for c in sj.get('charts', []) if c.get('file') == want and not c.get('page_only')), None)
+            if not shown:
+                sys.exit(f'{angle} Short: chart "{want}" is not one of the study\'s shareable charts (study.json charts).')
+        out[angle] = {'heading': ANGLES[angle], 'lines': lines, 'chart': shown if angle == 'finding' else None,
                       'estimate_s': round(est, 1), 'outro': outro,
-                      'opens_plain': (angle == 'finding' and angle not in custom and lines[0][1].startswith('studies.json plain')) or (v2 and angle not in custom)}
+                      'opens_plain': (angle == 'finding' and angle not in custom and lines[0][1].startswith('studies.json plain')) or (v2 and angle not in custom)
+                                     or (v2 and angle in custom and lines[0][0] == hook)}   # chosen lines that open on the page's comparison get the same large first words
     return out
 
 
@@ -158,8 +174,11 @@ def frame(sj, study_dir, sc, end=False):
     if sc['chart']:
         img = os.path.join(study_dir, 'outputs', sc['chart']['file'])
         if os.path.isfile(img):
-            chart = (f'<img src="file://{os.path.abspath(img)}" style="position:absolute;left:40px;top:640px;width:1000px;'
-                     f'border:1px solid {LINE};border-radius:12px">')
+            # The chart sits right under the words and ends above the caption band (founder, Dec 26, 2026: a caption
+            # covered the chart's source line, and a fixed chart position left an empty gap under a short headline).
+            chart = (f'<div style="flex:1;min-height:0;margin-top:44px;display:flex;justify-content:center;align-items:flex-start">'
+                     f'<img src="file://{os.path.abspath(img)}" style="width:100%;max-height:100%;'
+                     f'object-fit:contain;object-position:top center"></div>')
     # The big words are the first spoken line when the Short opens on the plain line (Dec 20, 2026), else the title.
     first = sc['lines'][0][0] if sc.get('opens_plain') else ''
     big = first or sj['title']
@@ -167,10 +186,10 @@ def frame(sj, study_dir, sc, end=False):
     head = '' if first else (f'<div style="font:600 30px/1.2 {SANS};letter-spacing:.06em;text-transform:uppercase;color:{INK2}">'
                              f'{html.escape(sc["heading"])}</div>')
     return shell(W, H, f'''<div style="position:absolute;inset:0;background:#fff"></div>{rule}{top}
-<div style="position:absolute;left:72px;right:72px;top:{240 if first else 260}px">
- {head}
- <div style="margin-top:22px;font:600 {size}px/1.12 {SERIF};color:{INK};letter-spacing:-.01em;text-wrap:balance">{html.escape(big)}</div>
-</div>{chart}''')
+<div style="position:absolute;left:40px;right:40px;top:{240 if first else 260}px;bottom:{H - CONTENT_BOTTOM}px;display:flex;flex-direction:column">
+ <div style="padding:0 32px">{head}
+ <div style="margin-top:22px;font:600 {size}px/1.12 {SERIF};color:{INK};letter-spacing:-.01em;text-wrap:balance">{html.escape(big)}</div></div>
+{chart}</div>''')
 
 
 def ass(cues):
@@ -179,7 +198,7 @@ def ass(cues):
     head = (f'[Script Info]\nScriptType: v4.00+\nPlayResX: {W}\nPlayResY: {H}\nWrapStyle: 0\nScaledBorderAndShadow: yes\n\n'
             '[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, '
             'Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n'
-            'Style: Default,Inter,58,&H00191919,&H00191919,&H00F2F5F6,&H00F2F5F6,1,0,0,0,100,100,0,0,3,18,0,2,80,150,400,1\n\n'
+            f'Style: Default,Inter,58,&H00191919,&H00191919,&H00F2F5F6,&H00F2F5F6,1,0,0,0,100,100,0,0,3,18,0,2,80,150,{CAPTION_MARGIN_V},1\n\n'
             '[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n')
     return head + ''.join(f'Dialogue: 0,{t(a)},{t(b)},Default,,0,0,0,,{esc(x)}\n' for a, b, x in cues)
 

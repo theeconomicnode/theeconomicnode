@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Rebuild every published table and chart of study #68 ("Unusually high Bitcoin fees peak on quiet days").
+"""Rebuild every published table and chart of study #68 ("Unusually high Bitcoin fees are most common on quiet days").
 
     python3 -I code/rebuild.py [<output folder>]          default: outputs/
 
 1. Reads data/results068.json, the output of the frozen analysis code/study068.py exactly as the confirmation run
    wrote it (sha256 in study.json provenance.results_sha256; the run record is in study.json provenance).
 2. Writes the tables: tests.csv (the four tests set in advance, with and without the 20 frozen repeated fee pairs),
-   by_year.csv (quiet-day money paid above the day's typical rate, all fees, outsized-fee count), address_by_year.csv
+   by_year.csv (the extra paid by quiet-day fees at least ten times the day's typical rate, all fees, outsized-fee count), address_by_year.csv
    (yearly older-to-newer address-type ratio) and by_construction.csv (outsized-fee rates by transaction shape).
 3. Draws quiet-days.svg (key chart: two bars, the share of transactions with a fee far above the day's typical rate on
    quiet days and on fee-spike days, the two shares whose ratio is the first test; from data/months068.json, the
@@ -32,8 +32,8 @@ TEST_LABEL = {'H1': 'Quiet days vs fee-spike days, all transactions (spread-scal
               'H2_calm': 'Older vs newer address type, quiet days, one-coin sends',
               'H2_rising': 'Older vs newer address type, rising-fee days, one-coin sends',
               'H2_diff': 'Quiet-day minus rising-day address-type ratio',
-              'H3': 'Share of quiet-day excess in round-sat or whole-rate fees',
-              'H4': 'Share of quiet-day excess in the 20 frozen repeated fee pairs'}
+              'H3': 'Share of the extra paid by unusually high quiet-day fees in round-sat or whole-rate fees',
+              'H4': 'Share of the extra paid by unusually high quiet-day fees in the 20 frozen repeated fee pairs'}
 OUTCOME = {'H1': 'H1', 'H2_calm': 'H2', 'H2_rising': 'H2', 'H2_diff': 'H2', 'H3': 'H3', 'H4': 'H4'}
 
 
@@ -182,13 +182,11 @@ def dumbbell_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare
     return foot(s, H, note or 'Quiet days, 2022 to Dec 6, 2026. ' + SRC, th, z, bare)
 
 
-# Chart titles and subtitles, shared with the page generator.
-QUIET_T = ('Unusually high fees: 2.32 times as common on quiet days as on fee-spike days', 'Share of transactions with a fee far above the typical rate')
-RATIO_T = ('Unusual fees: more on quiet days and older types', 'How many times as common a far-above-typical fee is, comparing two groups')
-COST_T = ('Paid above the typical rate on quiet days', 'Dollars above the day\'s typical fee rate, far-above-typical fees only')
-PATTERN_T = ('A third of extra Bitcoin fee money on quiet days came from round-number fees', 'How much of the extra paid above the typical fee on quiet days came from round-number fees')
-ADDR_T = ('Every year, older address types paid unusually high Bitcoin fees more often', 'How many times as common an unusually high fee is for older vs newer address types')
-CONS_T = ('Older addresses paid unusually high fees more often for all but one size', "Share of transactions with a fee far above the day's typical rate, by address type")
+# Chart titles and subtitles: set in one place, code/standalone.py SPEC.
+sys.path.insert(0, HERE)
+import standalone
+QUIET_T, RATIO_T, COST_T, PATTERN_T, ADDR_T, CONS_T = (standalone.SPEC[f][:2] for f in (
+    'quiet-days.svg', 'ratios.svg', 'cost-by-year.svg', 'patterns.svg', 'address-by-year.svg', 'construction.svg'))
 
 
 def quiet_rows(path=MONTHS):
@@ -214,7 +212,7 @@ def cost_rows(r):
 
 def pattern_rows(r):
     pt = r['estimates']['primary']['point']
-    return [('Round sat amounts or whole sat-per-byte rates', pt['H3'], 'round-number', 'other fees'),
+    return [('Round sat amounts or whole sat-per-byte rates', pt['H3'], 'with either mark', 'neither mark'),
             ('The 20 most repeated fee and size pairs', pt['H4'], 'repeated pairs', 'everything else')]
 
 
@@ -262,19 +260,17 @@ def main(out):
         desc='; '.join(f'{lab}: {p:.2f} times (95% interval {lo:.2f} to {hi:.2f})' for lab, p, lo, hi, _ in rr) + '.'))
     cr = cost_rows(r)
     open(os.path.join(out, 'cost-by-year.svg'), 'w', encoding='utf-8').write(column_svg(*COST_T, cr,
-        desc='Quiet-day money paid above the typical rate, by year: ' + '; '.join(f'{y} ${v:.1f} million, {sh:.1f}% of all fees' for y, v, sh in cr) + '.'))
+        desc='Extra paid above the typical rate by quiet-day fees at least ten times that rate, by year: ' + '; '.join(f'{y} ${v:.1f} million, {sh:.1f}% of all fees' for y, v, sh in cr) + '.'))
     pr = pattern_rows(r)
     open(os.path.join(out, 'patterns.svg'), 'w', encoding='utf-8').write(stack_svg(*PATTERN_T, pr,
-        desc='; '.join(f'{lab}: {100 * sh:.1f}% of quiet-day excess' for lab, sh, _, _ in pr) + '.'))
+        desc='; '.join(f'{lab}: {100 * sh:.1f}% of the extra paid by unusually high quiet-day fees' for lab, sh, _, _ in pr) + '.'))
     ar = addr_rows(r)
     open(os.path.join(out, 'address-by-year.svg'), 'w', encoding='utf-8').write(line_svg(*ADDR_T, ar,
         desc='Ratio by year: ' + ', '.join(f'{y} {v:.2f}' for y, v in ar) + '; above 1 in every year.'))
     cs = cons_rows(r)
     open(os.path.join(out, 'construction.svg'), 'w', encoding='utf-8').write(dumbbell_svg(*CONS_T, cs,
         desc='Quiet days, share with a far-above-typical fee, older (P2PKH) vs newer (P2WPKH) first input: ' + '; '.join(f'{lab} {a:.2f}% vs {b:.2f}%' for lab, a, b in cs) + '.'))
-    sys.path.insert(0, HERE)
-    import standalone  # chart text that stands alone (distribution/WRITING-STANDARD.md section 3b)
-    standalone.apply(out)
+    standalone.apply(out)  # chart text that stands alone (distribution/WRITING-STANDARD.md section 3b)
     print('outcomes:', {k: r[k]['outcome'] for k in ('H1', 'H2', 'H3', 'H4')})
 
 

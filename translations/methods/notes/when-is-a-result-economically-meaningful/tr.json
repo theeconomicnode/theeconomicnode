@@ -30,7 +30,7 @@
   {
    "kind": "text",
    "en": "<b>For example:</b> one study decided in advance that a gap had to change at least twofold to count. The measured change was about eightfold, so it counted. In another test the bar was a cut of at least 50%, and the result was at most 47.2%. That near miss was reported as not met.",
-   "tr": "<b>Örneğin:</b> bir çalışma, bir farkın sayılması için en az iki kat değişmesi gerektiğine önceden karar verdi. Ölçülen değişim yaklaşık sekiz kat oldu, dolayısıyla sayıldı. Başka bir testte eşik en az %50'lik bir azalmaydı ve sonuç en fazla %47,2 oldu. Eşiğe bu kadar yakın kalan sonuç, karşılanmadı olarak bildirildi."
+   "tr": "<b>Örneğin:</b> bir çalışma, bir farkın önemli sayılması için en az iki kat değişmesi gerektiğine önceden karar verdi. Ölçülen değişim yaklaşık sekiz kat oldu, dolayısıyla önemli sayıldı. Başka bir testte eşik en az %50'lik bir azalmaydı ve sonuç en fazla %47,2 oldu. Bu kıl payı kaçan sonuç için eşiğin karşılanmadığı bildirildi."
   },
   {
    "kind": "attr",
@@ -44,8 +44,8 @@
   },
   {
    "kind": "text",
-   "en": "With hundreds of millions of transactions, almost any difference between two groups is \"statistically significant\". That tells you the data are hard to reconcile with no difference at all. It does not tell you whether it is large enough to change how anyone should understand Bitcoin. So before a test is run, each of our protocols now fixes two more numbers: the smallest effect that would matter, and the smallest effect the test can detect.",
-   "tr": "Yüz milyonlarca işlemle, iki grup arasındaki hemen her fark \"istatistiksel olarak anlamlı\" çıkar. Bu, verilerin hiçbir fark olmadığı fikriyle bağdaştırılmasının zor olduğunu söyler. Farkın, Bitcoin'in nasıl anlaşılması gerektiğini değiştirecek kadar büyük olup olmadığını söylemez. Bu yüzden bir test çalıştırılmadan önce protokollerimizin her biri artık iki sayı daha belirliyor: önemli olacak en küçük etki ve testin saptayabileceği en küçük etki."
+   "en": "With hundreds of millions of transactions, almost any difference between two groups passes the usual test for a real difference. That tells you the data are hard to reconcile with no difference at all. It does not tell you whether it is large enough to change how anyone should understand Bitcoin. So before a test is run, each of our written test plans now fixes two more numbers: the smallest effect that would matter, and the smallest effect the test can detect.",
+   "tr": "Yüz milyonlarca işlemle, iki grup arasındaki hemen her fark, gerçek bir fark için kullanılan olağan testi geçer. Bu, verilerin hiçbir fark olmadığı fikriyle bağdaştırılmasının zor olduğunu söyler. Farkın, Bitcoin'in nasıl anlaşılması gerektiğini değiştirecek kadar büyük olup olmadığını söylemez. Bu yüzden bir test çalıştırılmadan önce yazılı test planlarımızın her biri artık iki sayı daha belirliyor: önemli sayılmak için gereken en küçük etki ve testin saptayabileceği en küçük etki."
   },
   {
    "kind": "text",
@@ -55,7 +55,7 @@
   {
    "kind": "text",
    "en": "A statistical test asks whether the observed pattern is difficult to reconcile with a specified null hypothesis, given the assumptions of the test. With hundreds of millions of transactions, even very small differences can be statistically detectable. Often, our data are not samples at all. When a study counts every coin on the chain, there is no wider population it was drawn from: the difference between 2015 and 2025 simply is the difference.",
-   "tr": "İstatistiksel bir test, gözlenen örüntünün, testin varsayımları altında belirli bir sıfır hipoteziyle bağdaştırılmasının zor olup olmadığını sorar. Yüz milyonlarca işlemle, çok küçük farklar bile istatistiksel olarak saptanabilir. Verilerimiz sıklıkla hiç örneklem değildir. Bir çalışma zincirdeki her coin'i saydığında, verinin çekildiği daha geniş bir evren yoktur: 2015 ile 2025 arasındaki fark, doğrudan farkın kendisidir."
+   "tr": "İstatistiksel bir test, gözlenen örüntünün, testin varsayımları altında belirli bir sıfır hipoteziyle bağdaştırılmasının zor olup olmadığını sorar. Yüz milyonlarca işlemle, çok küçük farklar bile istatistiksel olarak saptanabilir. Verilerimiz sıklıkla hiç örneklem değildir. Bir çalışma zincirdeki her coin'i (ayrı bir bitcoin parçasını) saydığında, verinin çekildiği daha geniş bir evren yoktur: 2015 ile 2025 arasındaki fark, doğrudan farkın kendisidir."
   },
   {
    "kind": "text",
@@ -69,13 +69,13 @@
   },
   {
    "kind": "text",
-   "en": "Since December 11, 2026, every frozen protocol states, before the confirming data is examined:",
-   "tr": "11 Aralık 2026'dan itibaren her dondurulmuş protokol, doğrulama verisi incelenmeden önce şunları belirtir:"
+   "en": "Since December 11, 2026, every written test plan (our \"frozen protocol\") states, before the confirming data is examined:",
+   "tr": "11 Aralık 2026'dan itibaren yazılı her test planı (\"dondurulmuş protokolümüz\"), doğrulama verisi incelenmeden önce şunları belirtir:"
   },
   {
    "kind": "text",
    "en": "<b>The smallest economically meaningful effect.</b> The size below which the result would not change how a reader should describe the behavior, whatever its statistical strength. It is chosen from the question, not from the data.",
-   "tr": "<b>Ekonomik olarak anlamlı en küçük etki.</b> Bu büyüklüğün altında kalan bir etki, istatistiksel kanıtı ne kadar güçlü olursa olsun, okurun davranışı nasıl tanımlaması gerektiğini değiştirmez. Veriden değil, sorudan seçilir."
+   "tr": "<b>Ekonomik olarak anlamlı en küçük etki.</b> Bu büyüklüğün altında kalan bir etki, istatistiksel kanıtı ne kadar güçlü olursa olsun, okurun davranışı nasıl tanımlaması gerektiğini değiştirmezdi. Veriden değil, sorudan seçilir."
   },
   {
    "kind": "text",
@@ -95,7 +95,7 @@
   {
    "kind": "text",
    "en": "Our study <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a>, asks how fast bitcoin held in coins of different sizes is spent, and whether that changed across three periods: 2014–19, 2020–22 and 2023–25. Its period test fixed the meaningful effect at <b>a factor of 2</b> for the size gap and for the change between periods. The protocol gives the reason in one line: smaller differences would not change how a reader should describe coin-size behavior.",
-   "tr": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> [Bitcoin'de büyük coinler daha hızlı hareket eder, ama aradaki fark daraldı] adlı çalışmamız, farklı büyüklükteki coin'lerde tutulan bitcoin'in ne kadar hızlı harcandığını ve bunun üç dönem arasında (2014–19, 2020–22 ve 2023–25) değişip değişmediğini soruyor. Dönem testi, anlamlı etkiyi hem farklı büyüklükteki coin'lerin devir hızları arasındaki fark hem de bu farkın dönemler arasındaki değişimi için <b>2 kat</b> olarak belirledi. Protokol gerekçeyi tek satırda veriyor: daha küçük farklar, bir okurun coin'lerin harcanma davranışını büyüklüğe göre nasıl tanımlaması gerektiğini değiştirmezdi."
+   "tr": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> [Bitcoin'de büyük coinler daha hızlı hareket eder, ama aradaki fark daraldı] adlı çalışmamız, farklı büyüklükteki coin'lerde bulunan bitcoin'in ne kadar hızlı harcandığını ve bunun üç dönem arasında (2014–19, 2020–22 ve 2023–25) değişip değişmediğini soruyor. Dönem testi, anlamlı etkiyi hem farklı büyüklükteki coin'lerin devir hızları arasındaki fark hem de bu farkın dönemler arasındaki değişimi için <b>2 kat</b> olarak belirledi. Protokol gerekçeyi tek satırda veriyor: daha küçük farklar, bir okurun coin'lerin harcanma davranışını büyüklüğe göre nasıl tanımlaması gerektiğini değiştirmezdi."
   },
   {
    "kind": "text",
@@ -120,7 +120,7 @@
   {
    "kind": "text",
    "en": "The second number protects against a different mistake: calling something absent because the test was too weak to see it. Our rule is that if the test cannot detect an effect that would matter, a null result is reported as \"could not tell\", never as \"no effect\".",
-   "tr": "İkinci sayı, farklı bir hataya karşı korur: test bir şeyi görmeyecek kadar zayıf olduğu için onun var olmadığını söylemek. Kuralımız şudur: test, önemli olacak bir etkiyi saptayamıyorsa, sıfır sonuç (null) hiçbir zaman \"etki yok\" diye değil, \"belirlenemedi\" diye bildirilir."
+   "tr": "İkinci sayı, farklı bir hataya karşı korur: test bir şeyi görmeyecek kadar zayıf olduğu için onun var olmadığını söylemek. Kuralımız şudur: test, önemli sayılacak büyüklükte bir etkiyi saptayamıyorsa, sıfır sonuç (null) hiçbir zaman \"etki yok\" diye değil, \"belirlenemedi\" diye bildirilir."
   },
   {
    "kind": "text",
@@ -130,7 +130,7 @@
   {
    "kind": "text",
    "en": "<b>Population counts.</b> The coin-size study counts every coin. Its intervals come from resampling months, and they describe how much a figure depends on particular months, not uncertainty from sampling. Its protocol notes that the effects seen in exploration (size ratios of roughly 8 to over 100) far exceed a factor of 2, so a failure would have been informative.",
-   "tr": "<b>Evren sayımları.</b> Coin büyüklüğü çalışması her coin'i sayar. Aralıkları, ayların yeniden örneklenmesinden gelir ve örneklemeden kaynaklanan belirsizliği değil, bir rakamın belirli aylara ne kadar bağlı olduğunu anlatır. Protokolü, keşifte görülen etkilerin (yaklaşık 8 ile 100'ün üzerinde değişen büyüklük oranları) 2 katını çok aştığını belirtir; bu yüzden bir başarısızlık bilgi verici olurdu."
+   "tr": "<b>Evren sayımları.</b> Coin büyüklüğü çalışması her coin'i sayar. Aralıkları, ayların yeniden örneklenmesinden gelir ve örneklemeden kaynaklanan belirsizliği değil, bir rakamın belirli aylara ne kadar bağlı olduğunu anlatır. Protokolü, keşifte görülen etkilerin (yaklaşık 8 ile 100'ün üzerinde değişen büyüklük oranları) 2 katlık eşiği çok aştığını belirtir; bu yüzden bir başarısızlık bilgi verici olurdu."
   },
   {
    "kind": "text",

@@ -1,0 +1,336 @@
+{
+ "lang": "pt-BR",
+ "source": "/methods/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "How our methods work",
+   "tr": "Como funcionam nossos métodos"
+  },
+  {
+   "kind": "description",
+   "en": "How we test Bitcoin findings: we write each test down and timestamp it, AI reviewers try to break it, and we publish data, code, criticisms and corrections.",
+   "tr": "Como testamos achados sobre o Bitcoin: escrevemos cada teste e o carimbamos no tempo, a IA tenta quebrá-lo e publicamos dados, código e correções."
+  },
+  {
+   "kind": "text",
+   "en": "How our methods work",
+   "tr": "Como funcionam nossos métodos"
+  },
+  {
+   "kind": "text",
+   "en": "How can anyone know our findings are right? Three ways: we write each test down first, we publish our data and code, and we publish every criticism.",
+   "tr": "Como alguém pode saber que nossos achados estão certos? De três formas: escrevemos cada teste antes de fazê-lo, publicamos nossos dados e nosso código, e publicamos todas as críticas."
+  },
+  {
+   "kind": "text",
+   "en": "<b>We decide the test before we look.</b> Before running a study we write down what we will measure and what result would prove us wrong. Each study says whether a proof of that plan was also recorded on Bitcoin's public record (a \"timestamp\") before the run.",
+   "tr": "<b>Decidimos o teste antes de olhar.</b> Antes de rodar um estudo, escrevemos o que vamos medir e qual resultado provaria que estamos errados. Cada estudo informa se uma prova desse plano também foi registrada no registro público do Bitcoin (um \"carimbo de tempo\") antes da execução."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Others try to break it.</b> Separate reviewers, which are AI models and not people, try to break each study. We publish their criticisms and our answers with it.",
+   "tr": "<b>Outros tentam quebrá-lo.</b> Revisores separados, que são modelos de IA e não pessoas, tentam quebrar cada estudo. Publicamos as críticas deles e nossas respostas junto com o estudo."
+  },
+  {
+   "kind": "text",
+   "en": "<b>You can check it yourself.</b> The summary data and the code behind every number are free to download, and every mistake we fix is listed in public.",
+   "tr": "<b>Você mesmo pode conferir.</b> Os dados resumidos e o código por trás de cada número podem ser baixados de graça, e cada erro que corrigimos fica listado publicamente."
+  },
+  {
+   "kind": "text",
+   "en": "Want one example? <a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we timestamp our tests before looking at the results</a>. Want to try it? <a href=\"/methods/notes/how-to-reproduce-a-study/\">Check our results yourself, on your own computer</a>.",
+   "tr": "Quer um exemplo? <a href=\"/methods/notes/why-we-timestamp-protocols/\">Por que carimbamos nossos testes no tempo antes de ver os resultados</a>. Quer tentar? <a href=\"/methods/notes/how-to-reproduce-a-study/\">Confira nossos resultados por conta própria, no seu computador</a>."
+  },
+  {
+   "kind": "text",
+   "en": "The detail follows, for those who want it.",
+   "tr": "O detalhe vem a seguir, para quem quiser."
+  },
+  {
+   "kind": "text",
+   "en": "<b>The short version, in five stages.</b>",
+   "tr": "<b>A versão curta, em cinco etapas.</b>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Choose a worthwhile question,</b> and try to argue it away first.",
+   "tr": "<b>Escolher uma pergunta que valha a pena</b> e tentar antes derrubá-la com argumentos."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Write the test down before running it,</b> and record a proof of the plan on Bitcoin.",
+   "tr": "<b>Escrever o teste antes de rodá-lo</b> e registrar no Bitcoin uma prova do plano."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Run it as written,</b> then check the result against other reasonable choices.",
+   "tr": "<b>Rodá-lo como foi escrito</b> e depois conferir o resultado com outras escolhas razoáveis."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Have it challenged and rebuilt.</b> AI reviewers try to break it, we publish their criticisms and our answers, and every chart is rebuilt from the released data.",
+   "tr": "<b>Submetê-lo a desafio e reconstruí-lo.</b> Revisores de IA tentam quebrá-lo, publicamos as críticas e nossas respostas, e cada gráfico é reconstruído a partir dos dados divulgados."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Decide what the evidence supports.</b> A human editor approves publication, and we fix mistakes in the open.",
+   "tr": "<b>Decidir o que as evidências sustentam.</b> Um editor humano aprova a publicação, e corrigimos os erros às claras."
+  },
+  {
+   "kind": "attr",
+   "en": "On this page",
+   "tr": "Nesta página"
+  },
+  {
+   "kind": "text",
+   "en": "<b>On this page:</b> <a href=\"#aim\">What we aim for</a> · <a href=\"#path\">The process we use now</a> · <a href=\"#examples\">The rules in practice</a> · <a href=\"#measurements\">What our measurements are, and aren't</a> · <a href=\"#adds\">What a study claims to add</a> · <a href=\"#versions\">Versions and corrections</a> · <a href=\"#notes\">Guides and methods notes</a> · <a href=\"#disagree\">Disagree with something?</a>",
+   "tr": "<b>Nesta página:</b> <a href=\"#aim\">O que buscamos</a> · <a href=\"#path\">O processo que usamos hoje</a> · <a href=\"#examples\">As regras na prática</a> · <a href=\"#measurements\">O que nossas medições são e não são</a> · <a href=\"#adds\">O que um estudo afirma acrescentar</a> · <a href=\"#versions\">Versões e correções</a> · <a href=\"#notes\">Guias e notas metodológicas</a> · <a href=\"#disagree\">Discorda de alguma coisa?</a>"
+  },
+  {
+   "kind": "text",
+   "en": "What we aim for",
+   "tr": "O que buscamos"
+  },
+  {
+   "kind": "text",
+   "en": "We ask how Bitcoin's economy behaves, not whether it behaves the way we hope. We set each question so that any answer would teach us something: a yes, a \"yes, but\", a no, or \"nothing there\".",
+   "tr": "Perguntamos como a economia do Bitcoin se comporta, não se ela se comporta como esperamos. Formulamos cada pergunta para que qualquer resposta nos ensine algo: um sim, um \"sim, mas\", um não ou \"não há nada\"."
+  },
+  {
+   "kind": "text",
+   "en": "The conclusion we publish is the strongest one the evidence supports. It is no weaker, to look cautious, and no stronger, to look interesting. A result also has to be more than statistically convincing. A pattern can be very unlikely to be chance and still be too small to change the economic picture. For example, a tiny difference per transaction might stay negligible even across all the activity in the study. So we ask whether a result is reliable and whether it is big enough to matter, and it must clearly improve what we understand or clearly show what we still don't.",
+   "tr": "A conclusão que publicamos é a mais forte que as evidências sustentam. Não é mais fraca, para parecer cautelosa, nem mais forte, para parecer interessante. Além disso, um resultado precisa ser mais do que estatisticamente convincente. Um padrão pode ser muito improvável de ocorrer por acaso e ainda assim ser pequeno demais para mudar o quadro econômico. Por exemplo, uma diferença minúscula por transação pode continuar desprezível mesmo somada a toda a atividade do estudo. Por isso perguntamos se um resultado é confiável e se é grande o bastante para importar, e ele precisa melhorar claramente o que entendemos ou mostrar claramente o que ainda não sabemos."
+  },
+  {
+   "kind": "text",
+   "en": "The process we use now",
+   "tr": "O processo que usamos hoje"
+  },
+  {
+   "kind": "text",
+   "en": "This is our current twelve-step process. Earlier studies may have been completed under earlier standards. Each study page explains which checks it received and where it falls short of the current process.",
+   "tr": "Este é o nosso processo atual, de doze etapas. Estudos anteriores podem ter sido concluídos com padrões anteriores. Cada página de estudo explica quais verificações ele recebeu e onde fica aquém do processo atual."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Challenge.</b> Before any work, we try to argue the question away. Is it wrong, uninteresting or already answered elsewhere?",
+   "tr": "<b>Desafio.</b> Antes de qualquer trabalho, tentamos derrubar a pergunta com argumentos. Ela está errada, é desinteressante ou já foi respondida em outro lugar?"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Prior research check.</b> We search for work that asks the same question, studies the same behavior, uses a similar measurement or tests the same explanation. We record what we searched and when. Similar work is not a reason to drop a useful study. It decides whether we extend, update, deepen or differ from it. A search record is not proof that nothing comparable exists.",
+   "tr": "<b>Verificação de pesquisas anteriores.</b> Buscamos trabalhos que fazem a mesma pergunta, estudam o mesmo comportamento, usam uma medição parecida ou testam a mesma explicação. Registramos o que buscamos e quando. Um trabalho parecido não é motivo para abandonar um estudo útil: ele decide se estendemos, atualizamos, aprofundamos ou nos diferenciamos dele. Um registro de busca não é prova de que não existe nada comparável."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Exploration.</b> Early results are hints, never findings. Before we lock the plan, we search the earlier work again with those hints in mind.",
+   "tr": "<b>Exploração.</b> Os primeiros resultados são pistas, nunca achados. Antes de travar o plano, buscamos de novo nos trabalhos anteriores com essas pistas em mente."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Lock the plan (a \"frozen protocol\").</b> We write down the tests, the definitions and the pass/fail rules before the confirming run. We also write down two sizes: the smallest effect that would matter economically (a change too small to matter to anyone doesn't count as a finding), and the smallest effect our test can detect. If the test can't detect an effect that would matter, a null result is reported as \"could not tell\", never as \"no effect\".\n<br>Our standard is to record a fingerprint of the plan on Bitcoin, using a free tool called OpenTimestamps, before the run. Anyone can then verify that the plan existed by that date, before the results. It does not show that the plan was a good one, that the data were accurate or that the conclusion is true. Where the stamp was made only after the run, the study says so.\n<br>Two disclosures: plans locked before December 11, 2026 did not state the two effect sizes in advance. Where a plan lacks them, the study states them afterwards and says so. And if the data for the run had already been explored, the study says that too. Its result is then a check fixed in advance on data we had already seen, not a confirmation on fresh data.",
+   "tr": "<b>Travar o plano (um \"protocolo congelado\").</b> Escrevemos os testes, as definições e as regras de aprovação e reprovação antes da execução confirmatória. Também escrevemos dois tamanhos: o menor efeito que importaria economicamente (uma mudança pequena demais para importar a alguém não conta como achado) e o menor efeito que nosso teste consegue detectar. Se o teste não consegue detectar um efeito que importaria, um resultado nulo é relatado como \"não foi possível saber\", nunca como \"sem efeito\".\n<br>Nosso padrão é registrar no Bitcoin uma impressão digital do plano, com uma ferramenta gratuita chamada OpenTimestamps, antes da execução. Qualquer pessoa pode então verificar que o plano existia naquela data, antes dos resultados. Isso não mostra que o plano era bom, que os dados eram corretos ou que a conclusão é verdadeira. Quando o carimbo foi feito só depois da execução, o estudo informa.\n<br>Duas ressalvas: os planos travados antes de 11 de dezembro de 2026 não declararam de antemão os dois tamanhos de efeito. Quando um plano não os tem, o estudo os declara depois e informa isso. E se os dados da execução já tinham sido explorados, o estudo também informa. Seu resultado é então uma verificação fixada de antemão sobre dados que já tínhamos visto, não uma confirmação com dados novos."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Confirmation.</b> The tests run exactly as written. No thresholds, groups or years are swapped after the fact.",
+   "tr": "<b>Confirmação.</b> Os testes rodam exatamente como foram escritos. Nenhum limiar, grupo ou ano é trocado depois."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What survives.</b> We rerun each finding under the other reasonable choices we could have made: a different time window, sample, measurement, way of adding up the data, or way of handling missing data. The study says whether the finding holds, weakens or fails under each, even when that weakens the headline. This applies from our study on block supply and fees onward. Earlier studies add it at their next version.",
+   "tr": "<b>O que sobrevive.</b> Rodamos de novo cada achado com as outras escolhas razoáveis que poderíamos ter feito: outra janela de tempo, outra amostra, outra medição, outra forma de somar os dados ou outra forma de tratar os dados ausentes. O estudo informa se o achado se mantém, enfraquece ou falha em cada caso, mesmo quando isso enfraquece a manchete. Isso vale a partir do nosso estudo sobre a oferta de blocos e as taxas. Os estudos anteriores o incluem na próxima versão."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Technical review</b> of the code, data and definitions.",
+   "tr": "<b>Revisão técnica</b> do código, dos dados e das definições."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Challenge by separate reviewers.</b> Each study is reviewed by an AI model from a separate developer, which checks the data, code and reasoning of the version we publish. Each study lists the reviews it received. No outside human expert has reviewed one of our studies yet. This is not peer review, and we don't call it that. Anyone can download the <a href=\"/data/\">data</a> and code and check or repeat our work. AI reviews are tough checks of the reasoning, code and wording. They are not replication, which means someone else rebuilding the result from the data.",
+   "tr": "<b>Desafio por revisores separados.</b> Cada estudo é revisado por um modelo de IA de outro desenvolvedor, que confere os dados, o código e o raciocínio da versão que publicamos. Cada estudo lista as revisões que recebeu. Nenhum especialista humano externo revisou ainda um dos nossos estudos. Isso não é revisão por pares, e não a chamamos assim. Qualquer pessoa pode baixar os <a href=\"/data/\">dados</a> e o código e conferir ou repetir nosso trabalho. As revisões de IA são verificações rigorosas do raciocínio, do código e da redação. Não são replicação, que significa outra pessoa reconstruir o resultado a partir dos dados."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Responses.</b> Every criticism is answered: fixed, rejected with reasons, or added as a limitation. The reviews and our responses are published with the study.",
+   "tr": "<b>Respostas.</b> Toda crítica é respondida: corrigida, rejeitada com razões ou acrescentada como limitação. As revisões e nossas respostas são publicadas com o estudo."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Reproducibility check.</b> Before publication, we rebuild every chart and table from the released data.",
+   "tr": "<b>Verificação de reprodutibilidade.</b> Antes da publicação, reconstruímos cada gráfico e tabela a partir dos dados divulgados."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Contribution check.</b> We compare the results in full with the earlier work, and cut our statement of what the study adds down to what the results and sources support.",
+   "tr": "<b>Verificação da contribuição.</b> Comparamos os resultados integralmente com o trabalho anterior e reduzimos o que dizemos que o estudo acrescenta ao que os resultados e as fontes sustentam."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Decision.</b> A human editor approves publication, judging three things separately: is the result reliable, is it large enough to matter economically, and does it change what is known? Passing one never implies passing the others. \"Not informative enough to publish\" is a legitimate outcome.",
+   "tr": "<b>Decisão.</b> Um editor humano aprova a publicação, julgando três coisas separadamente: o resultado é confiável, é grande o bastante para importar economicamente e muda o que se sabe? Passar em uma não implica passar nas outras. \"Pouco informativo para publicar\" é um resultado legítimo."
+  },
+  {
+   "kind": "text",
+   "en": "Each study carries labels from its locked plan, such as \"supported\", \"unresolved\", \"ruled out\" or its research outcome. What each label means, with the study that first used it, is in the <a href=\"/glossary/#supported-unresolved\">glossary</a>.",
+   "tr": "Cada estudo traz rótulos do seu plano travado, como \"sustentado\", \"em aberto\", \"descartado\" ou seu resultado de pesquisa. O que cada rótulo significa, com o estudo que o usou primeiro, está no <a href=\"/glossary/#supported-unresolved\">glossário</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What our AI review is, and isn't.</b> An AI model from a separate developer challenges our data, code and reasoning. No outside human expert has reviewed one of our studies yet. AI review is not peer review, and it is not independent replication by another researcher. Anyone can download the <a href=\"/data/\">data</a> and code and check or repeat our work.",
+   "tr": "<b>O que nossa revisão por IA é e não é.</b> Um modelo de IA de outro desenvolvedor desafia nossos dados, nosso código e nosso raciocínio. Nenhum especialista humano externo revisou ainda um dos nossos estudos. A revisão por IA não é revisão por pares, nem replicação independente feita por outro pesquisador. Qualquer pessoa pode baixar os <a href=\"/data/\">dados</a> e o código e conferir ou repetir nosso trabalho."
+  },
+  {
+   "kind": "text",
+   "en": "The rules in practice",
+   "tr": "As regras na prática"
+  },
+  {
+   "kind": "text",
+   "en": "These rules change what we are allowed to conclude. Three of our published studies show how.",
+   "tr": "Essas regras mudam o que podemos concluir. Três dos nossos estudos publicados mostram como."
+  },
+  {
+   "kind": "text",
+   "en": "<b>An amount is not necessarily a payment.</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> looks at whether small amounts recorded on Bitcoin's network are round in dollars or in bitcoin. A round-dollar amount is a clue, not proof that a shop set that price, and it could have other explanations. The study says it can't tell savings, payments or moves between accounts apart.",
+   "tr": "<b>Um valor não é necessariamente um pagamento.</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Algo tem preço em bitcoin, ou tudo é em dólares?] examina se os valores pequenos registrados na rede do Bitcoin são redondos em dólares ou em bitcoin. Um valor redondo em dólares é uma pista, não prova de que uma loja definiu esse preço, e poderia ter outras explicações. O estudo diz que não consegue distinguir poupança, pagamentos e transferências entre contas."
+  },
+  {
+   "kind": "text",
+   "en": "<b>A moving coin is not necessarily a moving person.</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> counts how often coins are spent. A coin can also move between one owner's own wallets, so the study reports coin movement, not people changing hands.",
+   "tr": "<b>Uma moeda que se move não é necessariamente uma pessoa que se move.</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> [No Bitcoin, moedas grandes se movem mais rápido, mas a diferença diminuiu] conta com que frequência as moedas são gastas. Uma moeda também pode se mover entre carteiras do mesmo dono, então o estudo relata movimentação de moedas, não pessoas trocando de mãos."
+  },
+  {
+   "kind": "text",
+   "en": "<b>A pattern is not a cause.</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">When bitcoin blocks come slower, fees rise</a> reports that the two moved together from 2016 to 2024. It says it cannot rule out every other influence, so it describes a historical association, not a reason people paid more.",
+   "tr": "<b>Um padrão não é uma causa.</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">When bitcoin blocks come slower, fees rise</a> [Quando os blocos de bitcoin ficam mais lentos, as taxas sobem] relata que as duas coisas se moveram juntas de 2016 a 2024. Diz que não consegue descartar todas as outras influências, então descreve uma associação histórica, não um motivo pelo qual as pessoas pagaram mais."
+  },
+  {
+   "kind": "text",
+   "en": "What our measurements are, and aren't",
+   "tr": "O que nossas medições são e não são"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin's public ledger records <b>outputs</b>: amounts recorded on Bitcoin's network, each locked by a condition (a script), at a moment in time. An output is not a payment, a person or a purchase. Each study says what it counts, what that can and can't show, and whether a finding is descriptive (what happened), predictive (what tends to come next) or causal (what makes it happen).",
+   "tr": "O registro público do Bitcoin guarda <b>saídas</b>: valores registrados na rede do Bitcoin, cada um bloqueado por uma condição (um script), em um momento no tempo. Uma saída não é um pagamento, uma pessoa nem uma compra. Cada estudo diz o que conta, o que isso pode e não pode mostrar, e se um achado é descritivo (o que aconteceu), preditivo (o que tende a vir depois) ou causal (o que faz acontecer)."
+  },
+  {
+   "kind": "text",
+   "en": "Each study also says what every material claim rests on, using one of three labels:",
+   "tr": "Cada estudo também diz em que se apoia cada afirmação importante, usando um de três rótulos:"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Node data:</b> observed directly on Bitcoin's public ledger or in its protocol, such as when a block arrived.",
+   "tr": "<b>Dados do nó:</b> observados diretamente no registro público do Bitcoin ou em seu protocolo, como o momento em que um bloco chegou."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Proxy:</b> an indirect measure used to infer an economic behavior, such as treating round-dollar amounts as a sign of pricing in dollars.",
+   "tr": "<b>Indicador indireto (proxy):</b> uma medida indireta usada para inferir um comportamento econômico, como tratar valores redondos em dólares como sinal de preço em dólares."
+  },
+  {
+   "kind": "text",
+   "en": "<b>External dataset:</b> evidence from outside the ledger, such as a price series.",
+   "tr": "<b>Conjunto de dados externo:</b> evidência de fora do registro, como uma série de preços."
+  },
+  {
+   "kind": "text",
+   "en": "The labels sit in each study's methods section, and the article never presents a proxy or outside result as something observed directly.",
+   "tr": "Os rótulos ficam na seção de métodos de cada estudo, e o artigo nunca apresenta um indicador indireto ou um resultado externo como algo observado diretamente."
+  },
+  {
+   "kind": "text",
+   "en": "We use outside data only when it clearly advances a question about Bitcoin's economy, never to replace Bitcoin as the subject, and only where its license allows. Each study names its source and license, what was done to the data and which claims rely on it. Public companies may be named from their own public disclosures. We never identify private individuals or private companies, and never link anyone to an address they haven't published themselves.",
+   "tr": "Usamos dados externos só quando fazem avançar claramente uma pergunta sobre a economia do Bitcoin, nunca para substituir o Bitcoin como assunto, e só quando a licença permite. Cada estudo nomeia sua fonte e sua licença, o que foi feito com os dados e quais afirmações dependem deles. Empresas de capital aberto podem ser citadas a partir de suas próprias divulgações públicas. Nunca identificamos pessoas físicas nem empresas privadas, e nunca ligamos ninguém a um endereço que a própria pessoa não tenha publicado."
+  },
+  {
+   "kind": "text",
+   "en": "What a study claims to add",
+   "tr": "O que um estudo afirma acrescentar"
+  },
+  {
+   "kind": "text",
+   "en": "We don't claim to be first unless the literature review supports it, and we don't present known patterns as new discoveries. Each study credits and links the closest related work. In its methods section, under \"What this adds to earlier work\", it says what it contributes: updated evidence, a different measurement, a new comparison, an economic interpretation or a challenge to an earlier result. A careful update of an older finding can be as useful as a new one.",
+   "tr": "Não afirmamos ser os primeiros a menos que a revisão da literatura sustente, e não apresentamos padrões conhecidos como descobertas novas. Cada estudo dá crédito e linka o trabalho relacionado mais próximo. Na sua seção de métodos, em \"O que isso acrescenta ao trabalho anterior\", ele diz o que contribui: evidência atualizada, uma medição diferente, uma comparação nova, uma interpretação econômica ou um desafio a um resultado anterior. Uma atualização cuidadosa de um achado antigo pode ser tão útil quanto um novo."
+  },
+  {
+   "kind": "text",
+   "en": "Our literature standard has four parts:",
+   "tr": "Nosso padrão de literatura tem quatro partes:"
+  },
+  {
+   "kind": "text",
+   "en": "We search academic and working-paper literature as well as industry research, and read the closest sources in full.",
+   "tr": "Buscamos na literatura acadêmica e em textos para discussão, além de pesquisas do setor, e lemos na íntegra as fontes mais próximas."
+  },
+  {
+   "kind": "text",
+   "en": "Each study compares every source it relies on with its own data, period, method and findings.",
+   "tr": "Cada estudo compara cada fonte em que se apoia com seus próprios dados, período, método e achados."
+  },
+  {
+   "kind": "text",
+   "en": "Each study publishes how it searched (where, with which terms and when), and lists relevant work it found but could not obtain in full.",
+   "tr": "Cada estudo publica como buscou (onde, com quais termos e quando) e lista os trabalhos relevantes que encontrou mas não conseguiu obter por completo."
+  },
+  {
+   "kind": "text",
+   "en": "We cite only what we have read and assessed. A paper we could not read is never cited or relied on, not even through its abstract, and is not treated as irrelevant either.",
+   "tr": "Citamos apenas o que lemos e avaliamos. Um artigo que não conseguimos ler nunca é citado nem usado, nem mesmo pelo resumo, e também não é tratado como irrelevante."
+  },
+  {
+   "kind": "text",
+   "en": "A study's list of sources is the work it engaged with, not a complete review of the field.",
+   "tr": "A lista de fontes de um estudo é o trabalho com que ele dialogou, não uma revisão completa da área."
+  },
+  {
+   "kind": "text",
+   "en": "Versions and corrections",
+   "tr": "Versões e correções"
+  },
+  {
+   "kind": "text",
+   "en": "Each study has a version number and a stable web address. A study gets a <b>new version</b> whenever a finding, a published number, a chart or the interpretation changes, or when new literature bears on the interpretation. Changes to wording, presentation or links keep the version number. They are logged with their date, and the study page shows the latest as \"Last revised\".",
+   "tr": "Cada estudo tem um número de versão e um endereço web estável. Um estudo ganha uma <b>nova versão</b> sempre que muda um achado, um número publicado, um gráfico ou a interpretação, ou quando uma nova literatura afeta a interpretação. Mudanças de redação, apresentação ou links mantêm o número da versão. Elas são registradas com a data, e a página do estudo mostra a mais recente como \"Última revisão\"."
+  },
+  {
+   "kind": "text",
+   "en": "When a study gets a new version, the previous version stays online, unchanged, at its own address (<code>/research/&lt;study&gt;/v&lt;version&gt;/</code>), marked as superseded and linked to the current one. Every change is listed with its date, what changed and why, on the study's revision log and on the <a href=\"/corrections/\">corrections page</a>. Each published study also has permanent identifiers (DOIs) from its <a href=\"https://zenodo.org/\">Zenodo</a> deposit, an open archive for research. They appear on its page and in its citation files.",
+   "tr": "Quando um estudo ganha uma nova versão, a anterior permanece no ar, sem alteração, em seu próprio endereço (<code>/research/&lt;study&gt;/v&lt;version&gt;/</code>), marcada como substituída e com link para a atual. Cada mudança é listada com a data, o que mudou e por quê, no registro de revisões do estudo e na <a href=\"/corrections/\">página de correções</a>. Cada estudo publicado também tem identificadores permanentes (DOIs) do seu depósito no <a href=\"https://zenodo.org/\">Zenodo</a>, um arquivo aberto de pesquisas. Eles aparecem na página e nos arquivos de citação."
+  },
+  {
+   "kind": "text",
+   "en": "Guides and methods notes",
+   "tr": "Guias e notas metodológicas"
+  },
+  {
+   "kind": "text",
+   "en": "Methods notes explain how we work: our tools, procedures and their limits. Guides show how to use what we publish. Neither is a research finding. If you want to take part, the two easiest ways are to <a href=\"/methods/notes/asking-an-ai-about-a-study/\">chat with an AI about any study</a> and to <a href=\"/challenge/\">challenge our research</a> when something looks wrong or incomplete. All of them are also listed in the <a href=\"/research/#methods-notes\">research register</a>.",
+   "tr": "As notas metodológicas explicam como trabalhamos: nossas ferramentas, procedimentos e seus limites. Os guias mostram como usar o que publicamos. Nenhum dos dois é um achado de pesquisa. Se quiser participar, as duas formas mais fáceis são <a href=\"/methods/notes/asking-an-ai-about-a-study/\">conversar com uma IA sobre qualquer estudo</a> e <a href=\"/challenge/\">contestar nossa pesquisa</a> quando algo parecer errado ou incompleto. Todos também estão listados no <a href=\"/research/#methods-notes\">registro de pesquisas</a>."
+  },
+  {
+   "kind": "text",
+   "en": "Guides",
+   "tr": "Guias"
+  },
+  {
+   "kind": "text",
+   "en": "Methods notes",
+   "tr": "Notas metodológicas"
+  },
+  {
+   "kind": "text",
+   "en": "Disagree with something?",
+   "tr": "Discorda de alguma coisa?"
+  },
+  {
+   "kind": "text",
+   "en": "We want to hear it. See <a href=\"/challenge/\">challenge our research</a>.",
+   "tr": "Queremos saber. Veja <a href=\"/challenge/\">contestar nossa pesquisa</a>."
+  }
+ ]
+}

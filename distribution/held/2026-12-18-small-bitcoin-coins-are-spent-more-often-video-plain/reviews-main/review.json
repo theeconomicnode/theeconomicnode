@@ -1,0 +1,81 @@
+{
+ "post": "2026-12-18-small-bitcoin-coins-are-spent-more-often-video-plain",
+ "post_sha256": "753766837b6277bfa76016e16385fb0d5b3199ddf42d4d8233d42078d5ef2005",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-20",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "a505af902b53b3648e3f5c430d20c38ff0a74fcb1241d7e1cf0c3f3a02457409",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0589,
+ "usage": {
+  "prompt_tokens": 29212,
+  "completion_tokens": 5947,
+  "total_tokens": 35159,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 8301,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5122,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The findings follow the study, but the video title and description need clearer standalone wording. The chart references and material validation limits also need attention before publication.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "YouTube part 1",
+   "problem": "“The difference between small coins and the other sizes passed the bar we set” uses the private study label “the bar” without explaining that comparison’s threshold.",
+   "fix": "Replace the test-language passage with: “The small-coin result passed the test we set, but narrowly, and it is not firmly established. We had looked at the main yearly figures before we set the tests.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "Video title",
+   "problem": "“Do small pieces of a given age move more often now?” leaves “now” and the earlier comparison period unspecified. The tested finding compares 2023–25 with 2013–16.",
+   "fix": "Use: “In 2023–25, did small bitcoin pieces move more often than pieces of the same age in 2013–16?”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky part 1; X part 1",
+   "problem": "“It only just holds up” gives the narrow result but not why it is qualified: the test was set after rough estimates had been seen, and another way of calculating the range would leave the result unsettled.",
+   "fix": "For human approval, add: “We set the test after seeing rough estimates; using four three-month periods instead of two to work out the range would leave the result unsettled.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky part 1; X part 1; YouTube part 1; video",
+   "problem": "The reported findings use a published run whose stocks included 352,633 BTC already spent in 2009. The corrected companion changes no verdict, but node-level reconciliation remains outstanding; these limits merit human approval.",
+   "fix": "For human approval, disclose: “The published stocks include bitcoin already spent; the corrected totals change no conclusion. Node-level reconciliation is still outstanding.”"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video charts",
+   "problem": "The stated chart source, “Source: The Economic Node,” identifies the publisher but not the underlying study when a chart travels apart from the description.",
+   "fix": "Add the study reference to each chart: “https://theeconomicnode.com/research/small-bitcoin-coins-are-spent-more-often/”"
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky part 1; X part 1; YouTube part 1",
+   "problem": "The versions report the measurements and caveats but do not explain the economic question or why the comparison matters.",
+   "fix": "Add a short interpretation from the study: “Any claim about holding habits from how often bitcoin moves needs to account for older coins first.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

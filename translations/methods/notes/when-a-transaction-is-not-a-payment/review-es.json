@@ -1,102 +1,120 @@
 {
  "page": "/methods/notes/when-a-transaction-is-not-a-payment/",
  "lang": "es",
- "translation_sha256": "86fb8bfa099430f210b1db6428f81f57cb733ccb3ea93161b286e47df7d0691e",
- "source_sha256": "5d45784438aacde74eb5cf1aa64b91ed80215489b89cbffc84936e358e842311",
- "round": 3,
+ "translation_sha256": "eff7c846b23940d4462068a18a50d8346e0070d82e6212b7ebb20e80b90c378c",
+ "source_sha256": "51ce55dabcea20cb5bb559f8759ad406aabaccef7e3421682d037eee772e5563",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-13",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 26880,
- "tokens_in": 6631,
- "tokens_out": 3952,
- "cost_usd": 0.0264,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 66163,
+ "tokens_in": 15641,
+ "tokens_out": 6364,
+ "cost_usd": 0.0949,
  "usage": {
-  "prompt_tokens": 6631,
-  "completion_tokens": 3952,
-  "total_tokens": 10583,
+  "prompt_tokens": 15641,
+  "completion_tokens": 6364,
+  "total_tokens": 22005,
   "prompt_tokens_details": {
-   "cached_tokens": 2347,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3299,
+   "reasoning_tokens": 5056,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description should attribute the handling of these patterns to the studies, the examples should identify the spendable outputs without suggesting coin denominations, and the explanation of transaction shape should make clear what the classification can and cannot tell us.",
+ "verdict": "Solo después de aplicar las correcciones indicadas. La descripción pierde parte de la distinción entre un pago y un simple movimiento de fondos propios, y varios pasajes necesitan aclarar términos o separar mejor la estructura registrada de la finalidad de la transacción.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "\"Cómo los tratamos\" drops the explicit reference to \"our studies\" and leaves \"los\" open to being read as referring to payments rather than the four patterns.",
-   "fix": "Por qué las salidas en cadena no son pagos: cambio, agrupación, consolidación y autotransferencias; cómo estos patrones distorsionan las mediciones de Bitcoin y cómo los tienen en cuenta nuestros estudios."
+   "problem": "«Registro de Bitcoin» omite que el registro es público. «O mover sus monedas» no deja claro que la transacción puede limitarse a mover fondos propios, sin pagar a nadie. Además, «monedas» no identifica por sí solo qué se mueve en una descripción que se lee fuera de la página.",
+   "fix": "Por qué los importes del registro público de Bitcoin no son pagos: con una sola transacción se puede pagar a muchas personas, devolver dinero al remitente o simplemente mover monedas de bitcoin propias (porciones separadas de bitcoin)."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 11,
-   "problem": "\"Una moneda de 100 000 sats\" can be read as a coin with a fixed denomination. Here the 100 000 sats are the amount of an existing output that is spent whole.",
-   "fix": "Para pagar 30 000 sats gastando una salida de 100 000 sats, una billetera crea dos salidas: 30 000 para el destinatario y el resto, menos la comisión, de vuelta a sí misma."
+   "segment": 9,
+   "problem": "«Los importes separados que crean, a los que llamamos salidas o monedas» no aclara que cada moneda es una porción separada de bitcoin. Tras el ejemplo en dólares, conviene distinguir los importes que registra Bitcoin de los valores en dólares usados para ilustrarlos.",
+   "fix": "El registro de Bitcoin enumera las transacciones y los importes separados de bitcoin que crean, a los que llamamos salidas o monedas."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 13,
-   "problem": "\"Muchas monedas pequeñas\" and \"fusionarlas\" can suggest that the wallet combines coins of small denominations, rather than spending several low-value outputs to create a single higher-value output.",
-   "fix": "Una billetera que tiene muchas salidas de bajo importe puede reunirlas en una sola salida de mayor importe, normalmente cuando las comisiones son bajas."
+   "segment": 10,
+   "problem": "«La cadena» aparece por primera vez sin identificarla como el registro público de Bitcoin al que se refiere la nota.",
+   "fix": "Lo que realmente registra la cadena de bloques de Bitcoin (su registro público)"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 26,
-   "problem": "\"No una etiqueta de lo que fue\" can sound as though it refers to a previous state of the transaction, and \"La forma acota la mezcla\" leaves unclear what is narrowed. The distinction is between classifying structure and identifying the underlying activity.",
-   "fix": "La forma de una transacción es una clase estructural, no una etiqueta que identifique qué operación se realizó. Una transacción simple puede corresponder a un pago, un retiro o una autotransferencia. Un lote puede proceder de cualquier plataforma de intercambio, procesador de pagos o servicio de custodia. La forma acota la combinación de actividades posibles, pero no identifica el propósito."
+   "segment": 11,
+   "problem": "«Gasta salidas anteriores» introduce «gastar» sin aclarar su sentido técnico. Puede leerse como hacer un pago, precisamente la equivalencia que la nota descarta.",
+   "fix": "Una transacción de Bitcoin gasta salidas anteriores (sus entradas): mueve el bitcoin que contienen, sin que eso implique necesariamente un pago, y crea salidas nuevas."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 13,
+   "problem": "«30 000 sats» es el primer uso de la unidad y no explica qué fracción de un bitcoin representa un sat.",
+   "fix": "Para pagar 30 000 sats (un sat es la cienmillonésima parte de un bitcoin) con una moneda de 100 000 sats, una billetera crea dos salidas: 30 000 para el destinatario y el resto, menos la comisión, de vuelta a sí misma."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 14,
+   "problem": "«Agrupación» no identifica el patrón como pagos por lotes, el término fijo para reunir varios pagos en una transacción. Como rótulo, también podría referirse a la consolidación de entradas que se describe a continuación.",
+   "fix": "<b>Pagos por lotes.</b>"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 17,
+   "problem": "«Lightning» aparece sin explicar que es una red que permite hacer pagos de Bitcoin fuera de la cadena. El nombre solo no permite entender por qué esos pagos no figuran directamente en el registro.",
+   "fix": "Y algunos pagos ni siquiera están en la cadena: los pagos por Lightning (una red de pagos de Bitcoin que opera fuera de la cadena) o dentro de cuentas bajo custodia de terceros solo son visibles a través de las transacciones que los financian o los liquidan."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 19,
+   "problem": "«Sin consolidación» puede leerse como que una transacción simple no combina entradas. El criterio solo excluye las transacciones clasificadas como consolidación según la definición que sigue.",
+   "fix": "<b>simple</b> (transacción de una o dos salidas que no se clasifica como consolidación)"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 28,
+   "problem": "«No una etiqueta de lo que fue» y «La forma acota la mezcla» no dejan claro qué permite inferir la clasificación: la estructura reduce la variedad de operaciones posibles, pero no revela qué se hizo con una transacción concreta.",
+   "fix": "La forma de una transacción indica cómo está estructurada, no para qué se usó. Una transacción simple puede corresponder a un pago, un retiro o una autotransferencia. Una transacción por lotes puede proceder de cualquier plataforma de intercambio, procesador de pagos o servicio de custodia. La forma permite acotar qué tipos de operaciones pueden estar representadas, pero no identifica la finalidad de la transacción."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 30,
+   "problem": "«Importe irregular» puede sugerir un importe anómalo o inusual. La regla distingue el importe redondo del que no es redondo.",
+   "fix": "Otra regla descrita en muchas fuentes supone que el importe redondo es el pago y que el importe que no es redondo es el cambio (<a href=\"https://en.bitcoin.it/wiki/Privacy\">Bitcoin Wiki, Privacy</a>)."
   }
  ],
  "could_not_verify": [
-  "The annual table's headings are supplied, but its data rows are not, so the row labels and the assignment of values to columns could not be checked.",
-  "The command for running the Python script is supplied, but the script itself is not, so its contents could not be compared."
+  "No se facilitó el encabezado de la página de destino para comprobar que «Lo que no muestra» (segmento 36) coincide literalmente con él.",
+  "No se incluyeron las filas de la tabla ni el cuerpo del script mencionado en los segmentos 39 y 40."
  ],
  "responses": {
-  "F1": "rejected: round 3 (last); finding points to the description, whose 'cómo los tratamos' follows the English ('how we handle them') and refers to the four patterns listed just before",
-  "F2": "rejected: round 3 (last); 'moneda' is the glossary term for an output in this note; the sentence says it is spent to pay 30 000, so it is not read as a fixed denomination",
-  "F3": "rejected: round 3 (last); 'monedas pequeñas' follows the English 'many small coins'; the note defines coins as outputs earlier",
-  "F4": "rejected: round 3 (last); wording nuance; 'no una etiqueta de lo que fue' follows the English 'not a label for what it was' and the following sentences make the distinction explicit"
- },
- "carried_over": [
-  {
-   "from_translation_sha256": "e4e5531a173c82d290b0adb7c9ad0f523e221a3b898c779b6fb8b7e3f4ddbbfa",
-   "date": "2026-12-21",
-   "segments": 11,
-   "delta": [
-    1,
-    4,
-    5,
-    6,
-    8,
-    9,
-    19,
-    43,
-    49,
-    50,
-    58
-   ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
-  },
-  {
-   "from_translation_sha256": "deebe74eb755a4a18c468a775e58e3fb246705ecb0aeb1fb15050ea2823743a7",
-   "date": "2026-12-22",
-   "segments": 1,
-   "delta": [
-    5
-   ],
-   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)"
-  }
- ]
+  "F1": "rejected: wording or glossary preference that does not touch a number, limit, hedge or result claim; one review round only",
+  "F2": "rejected: wording or glossary preference that does not touch a number, limit, hedge or result claim; one review round only",
+  "F3": "rejected: wording or glossary preference that does not touch a number, limit, hedge or result claim; one review round only",
+  "F4": "rejected: wording or glossary preference that does not touch a number, limit, hedge or result claim; one review round only",
+  "F5": "rejected: wording or glossary preference that does not touch a number, limit, hedge or result claim; one review round only",
+  "F6": "rejected: wording or glossary preference that does not touch a number, limit, hedge or result claim; one review round only",
+  "F7": "rejected: wording or glossary preference that does not touch a number, limit, hedge or result claim; one review round only",
+  "F8": "rejected: wording or glossary preference that does not touch a number, limit, hedge or result claim; one review round only",
+  "F9": "rejected: wording or glossary preference that does not touch a number, limit, hedge or result claim; one review round only",
+  "F10": "rejected: wording or glossary preference that does not touch a number, limit, hedge or result claim; one review round only"
+ }
 }

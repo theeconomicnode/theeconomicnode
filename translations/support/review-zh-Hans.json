@@ -1,0 +1,85 @@
+{
+ "page": "/support/",
+ "lang": "zh-Hans",
+ "translation_sha256": "0d752aae1da8b7a7a055df650fa1733dd6fe4f486f64b50d09b84e213ff3d583",
+ "source_sha256": "b413b491acb3ab35c428a48d48bf05328b4e16fb179096abfa22ab220cb75282",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 51862,
+ "tokens_in": 12540,
+ "tokens_out": 2299,
+ "cost_usd": 0.024,
+ "usage": {
+  "prompt_tokens": 12540,
+  "completion_tokens": 2299,
+  "total_tokens": 14839,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1659,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The title and heading suggest that donations fund a single study, and the funding disclosures and payment options need clearer wording.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“这项研究” points to one specific study. Read on its own, the title neither identifies that study nor conveys that the page supports ongoing research into Bitcoin’s economy.",
+   "fix": "支持比特币经济研究"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“闪电网络（Lightning）” gives the Chinese and English names but does not explain that Lightning is a Bitcoin payment network. In a standalone description, readers may take it to be a separate currency or an unrelated payment service.",
+   "fix": "通过银行卡、比特币或闪电网络（Lightning，一种比特币支付网络）支持对比特币经济的独立研究。捐助不附带会员资格或特殊访问权限。"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 3,
+   "problem": "“这项研究” makes the heading sound like a fundraiser for one study rather than support for the project’s research.",
+   "fix": "支持我们的研究"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“为把比特币作为一个经济系统的独立研究提供资金” obscures that the research examines Bitcoin as an economic system. “支持发表” describes supporting the act of publishing rather than supporting the publication itself.",
+   "fix": "请为从经济系统角度考察比特币的独立研究提供资金支持。捐助用于支持本出版项目，不影响研究发现。"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“链上” is the correct glossary term, but its first use does not explain that this option sends bitcoin directly on the Bitcoin blockchain, as distinct from Lightning.",
+   "fix": "比特币 <span>— 链上（直接通过比特币区块链转账）</span>"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“使资金与发现保持分开” reads like a literal separation of money from discoveries. It obscures the point of the linked policy: keeping funding from influencing research findings.",
+   "fix": "捐助用于支持独立研究。捐助不附带会员资格或特殊访问权限。请参阅我们的<a href=\"/independence/\">独立性政策</a>，了解我们如何防止资助影响研究发现。"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: the English title is \"Support the research\" and 支持这项研究 renders it; this is the project support page, so 这项研究 means the research the site publishes",
+  "F2": "rejected: \"by card, bitcoin or Lightning\" is rendered with 闪电网络（Lightning） giving both names, and a gloss would crowd the 110-character description limit",
+  "F3": "rejected: the heading \"Support the research\" is rendered 支持这项研究, the same wording as the title",
+  "F4": "rejected: \"Contributions support the publication and do not influence its findings\" is rendered 用于支持发表，不影响研究的发现, and \"independent research into Bitcoin as an economic system\" is kept",
+  "F5": "rejected: the English label is \"Bitcoin — on-chain\" and 链上 is the glossary term; the sentence under it explains the payment option",
+  "F6": "rejected: \"How we keep funding apart from findings: our independence policy\" is rendered 使资金与发现保持分开 with the link to the policy"
+ }
+}

@@ -1,6 +1,6 @@
 """Tests for the translation tools (no network). Run: python3 -m unittest tools/translate/test_translate.py -v
 All pages and reviews here are synthetic test fixtures written to a temporary folder; none is a real review."""
-import json, os, re, sys, tempfile, unittest
+import json, os, re, subprocess, sys, tempfile, unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import translation as T
 
@@ -356,6 +356,175 @@ class TestMinimalDiffReview(Base):
         self.assertEqual(T.status('/research/t/', PAGE, 'es')[0], 'blocked')
         self.assertEqual(r.get('round'), None)    # not a new round
 
+class TestChangedStringsOnly(Base):
+    """Founder, Dec 28, 2026: when the English of a reviewed page changes, only the changed strings are reviewed again; the
+    record moves to the new text only when that review is back; an edit that is not a clean set of changes sends the page."""
+    def setUp(self):
+        super().setUp()
+        import changed, copy, review
+        self.C, self.R, self.copy = changed, review, copy
+        self.old = self.fill('es', ES)
+        self.git = [self.old]
+        orig = review.old_translation
+        review.old_translation = lambda path, lang, want, by=T.tr_hash: next((x for x in self.git if by(x) == want), None)
+        self.addCleanup(lambda: setattr(review, 'old_translation', orig))
+
+    def segs(self, *en): return [{'kind': 'text', 'en': e, 'tr': 'T ' + e} for e in en]
+    def scope(self, old, new): return self.C.scope(new, [self.C.key(s) for s in old], old)
+    def review(self, findings=(), **kw):
+        self.save({'translation_sha256': T.tr_hash(self.old), 'source_sha256': T.source_sha(self.old), 'round': 1, 'findings': list(findings), 'responses': {}, **kw})
+    def change(self, n, en, tr):
+        t = self.copy.deepcopy(self.old); t['segments'][n - 1].update(en=en, tr=tr)
+        with open(T.tfile('/research/t/', 'es'), 'w', encoding='utf-8') as fh: json.dump(t, fh, ensure_ascii=False)
+        return t
+    def answer(self, findings=()):
+        return {'choices': [{'message': {'content': json.dumps({'verdict': 'ok', 'findings': list(findings)})}}], 'usage': {'prompt_tokens': 10, 'completion_tokens': 5}}
+
+    def test_only_the_changed_string_goes(self):
+        self.review(); t = self.change(5, 'A new first item', 'Un primer elemento nuevo')
+        self.assertEqual(self.R.changed_scope('/research/t/', 'es', t), ([5], None))
+
+    def test_unchanged_english_and_new_pages_are_not_partial(self):
+        self.assertIsNone(self.R.changed_scope('/research/t/', 'es', self.old)[0])          # never reviewed
+        self.review(); self.assertIsNone(self.R.changed_scope('/research/t/', 'es', self.old)[0])
+
+    def test_the_record_moves_only_when_the_review_is_back(self):
+        self.review([{'id': 'F1', 'severity': 'major', 'segment': 5, 'problem': 'p'}, {'id': 'F2', 'severity': 'minor', 'segment': 6}])
+        page = PAGE.replace('First item', 'A new first item'); t = self.change(5, 'A new first item', 'Un primer elemento nuevo')
+        self.assertEqual(T.status('/research/t/', page, 'es')[0], 'unreviewed')
+        self.R.write_delta_review('/research/t/', 'es', t, self.answer(), 1, [5], english=True)
+        r = T.load(T.rfile('/research/t/', 'es'))
+        self.assertEqual(T.status('/research/t/', page, 'es')[0], 'ready')     # F1 was about the replaced string
+        self.assertTrue(r['responses']['F1'].startswith('fixed: '))
+        self.assertEqual(self.R.rounds_done('/research/t/', 'es', t), 1)       # the one round of this English
+        self.assertEqual(r['read_segments'], [self.C.key(s) for s in t['segments']])
+        self.assertEqual(T.delta_pending(r), ([], 0))                          # fixes to its findings can still be reviewed once
+
+    def test_a_new_finding_blocks_and_kept_findings_are_renumbered(self):
+        self.review([{'id': 'F1', 'severity': 'major', 'segment': 6, 'problem': 'p'}])
+        t = self.copy.deepcopy(self.old); t['segments'].insert(3, {'kind': 'text', 'en': 'An added paragraph.', 'tr': 'Un párrafo nuevo.'})
+        self.assertEqual(self.R.changed_scope('/research/t/', 'es', t), ([4], None))
+        self.R.write_delta_review('/research/t/', 'es', t, self.answer([{'severity': 'major', 'segment': 4, 'problem': 'q'}]), 1, [4], english=True)
+        r = T.load(T.rfile('/research/t/', 'es'))
+        self.assertEqual([(f['id'], f['segment']) for f in r['findings']], [('F1', 7), ('F2', 4)])
+        self.assertEqual(r['responses'], {})
+
+    def test_english_merged_without_its_review_is_caught_up(self):
+        """An older minimal-diff entry whose review never came: its strings are sent with the next change."""
+        t1 = self.change(6, 'Another nested item', 'Otro elemento anidado')
+        self.review(); T.record_delta('/research/t/', 'es', [6], 'merged unreviewed'); self.git.append(t1)
+        t2 = self.copy.deepcopy(t1); t2['segments'][4].update(en='A new first item', tr='Un primer elemento nuevo')
+        self.assertEqual(self.R.changed_scope('/research/t/', 'es', t2)[0], [5, 6])
+        self.git.remove(self.old)                                             # the reviewed file is gone (squash merge)
+        self.assertEqual(self.R.changed_scope('/research/t/', 'es', t2)[0], [5, 6])
+        self.R.write_delta_review('/research/t/', 'es', t2, self.answer(), 1, [5, 6], english=True)
+        self.assertEqual(T.delta_pending(T.load(T.rfile('/research/t/', 'es')))[0], [])
+
+    def test_older_unreviewed_strings_are_sent_once_and_only_those(self):
+        t = self.change(6, 'Another nested item', 'Otro elemento anidado'); t['segments'][8]['tr'] = 'Una gráfica'   # new English, and a fix
+        with open(T.tfile('/research/t/', 'es'), 'w', encoding='utf-8') as fh: json.dump(t, fh, ensure_ascii=False)
+        page = PAGE.replace('Nested item', 'Another nested item')
+        self.review([{'id': 'F1', 'severity': 'major', 'segment': 9}], responses={'F1': 'fixed: text edited'})
+        T.record_delta('/research/t/', 'es', [2, 6, 9], 'recorded the old way')       # 2 is a stale number: that string was read
+        load = lambda: T.load(T.rfile('/research/t/', 'es'))
+        self.assertEqual(self.R.delta_numbers('/research/t/', 'es', t, load()), [6, 9])
+        self.assertEqual(T.status('/research/t/', page, 'es')[0], 'blocked')
+        self.R.write_delta_review('/research/t/', 'es', t, self.answer(), 1, [6, 9])
+        self.assertEqual(T.delta_pending(load())[0], []); self.assertEqual(len(load()['read_segments']), 9)
+        self.assertEqual(T.status('/research/t/', page, 'es')[0], 'ready')
+        self.assertEqual(self.R.delta_numbers('/research/t/', 'es', t, load()), [])   # not sent twice
+
+    def test_unreadable_answer_to_a_minimal_diff_closes_nothing(self):
+        t = self.change(6, 'Another nested item', 'Otro elemento anidado'); self.review(); T.record_delta('/research/t/', 'es', [6], 'old way')
+        self.R.write_delta_review('/research/t/', 'es', t, {'choices': [{'message': {'content': 'cut'}}], 'usage': {}}, 1, [6])
+        self.assertEqual(T.delta_pending(T.load(T.rfile('/research/t/', 'es')))[0], [6])
+
+    def test_reviewed_text_lost_sends_the_whole_page(self):
+        self.review(); self.git.clear(); t = self.change(5, 'A new first item', 'Un primer elemento nuevo')
+        self.assertIsNone(self.R.changed_scope('/research/t/', 'es', t)[0])
+
+    def test_translation_edited_with_the_change_goes_too(self):
+        self.review(); t = self.change(5, 'A new first item', 'Un primer elemento nuevo'); t['segments'][8]['tr'] = 'Una gráfica'
+        self.assertEqual(self.R.changed_scope('/research/t/', 'es', t)[0], [5, 9])
+
+    def test_repeated_words_move_together(self):
+        old = self.segs('Small coins move more', 'Other text here', 'Chart: Large coins move less often now', 'x one', 'x two', 'x three', 'x four')
+        new = self.copy.deepcopy(old); new[0]['en'] = 'Large coins move less often'
+        self.assertEqual(self.scope(old, new)[0], [1, 3])
+
+    def test_moved_split_and_merged_strings_send_the_whole_page(self):
+        a = 'The first long sentence speaks about blocks and fees.'; b = 'A second long sentence speaks about coins and ages.'
+        rest = [f'Filler sentence number {w} stays as it is.' for w in ('one', 'two', 'three', 'four', 'five')]
+        self.assertIn('moved', self.scope(self.segs(a, *rest, b), self.segs(b, *rest, a))[1])
+        self.assertIn('split', self.scope(self.segs(a + ' ' + b, *rest), self.segs(a, b, *rest))[1])
+        self.assertIn('split', self.scope(self.segs(a, b, *rest), self.segs(a + ' ' + b, *rest))[1])
+        self.assertEqual(self.scope(self.segs(a, *rest), self.segs(a, b, *rest))[0], [2])          # an added paragraph is clean
+        self.assertEqual(self.scope(self.segs(a, b, *rest), self.segs(a, rest[0], *rest[1:])), (None, 'no changed string found'))   # only a removal
+
+    def test_unreadable_answer_leaves_the_record_alone(self):
+        self.review(); t = self.change(5, 'A new first item', 'Un primer elemento nuevo'); was = T.load(T.rfile('/research/t/', 'es'))
+        bad = {'choices': [{'message': {'content': '{"verdict": "cut o'}}], 'usage': {}}
+        self.assertIsNone(self.R.write_delta_review('/research/t/', 'es', t, bad, 1, [5], english=True))
+        self.assertEqual(T.load(T.rfile('/research/t/', 'es')), was)
+
+    def test_finding_on_a_moved_label_stays_open(self):
+        old = self.segs('Fees rise', *[f'Filler sentence number {w} stays as it is.' for w in ('one', 'two', 'three')], 'Last text')
+        new = self.copy.deepcopy(old[1:4] + old[:1] + old[4:]); new[4]['en'] = 'Changed text'
+        r = {'findings': [{'id': 'F1', 'severity': 'major', 'segment': 1}]}
+        self.assertTrue(self.C.apply(r, new, self.scope(old, new)[0], old, 'today'))
+        self.assertEqual((r['findings'][0]['segment'], r['responses']), (4, {}))
+
+    def test_finding_on_a_corrected_translation_is_closed(self):
+        old = self.segs('a one', 'b two', 'c three', 'd four'); new = self.copy.deepcopy(old)
+        new[0]['en'] = 'e five'; new[2]['tr'] = 'corrected'
+        nums = self.scope(old, new)[0]; self.assertEqual(nums, [1, 3])
+        r = {'findings': [{'id': 'F1', 'severity': 'major', 'segment': 3, 'delta_review': 'x'}, {'id': 'F2', 'severity': 'major', 'segment': 2}]}
+        self.C.apply(r, new, nums, old, 'today')
+        self.assertEqual(list(r['responses']), ['F1'])
+
+    def test_records_moved_by_hand_keep_their_findings(self):
+        old = self.segs('a one', 'b two', 'c three', 'd four'); new = self.copy.deepcopy(old); new[0]['en'] = 'e five'
+        r = {'findings': [{'id': 'F1', 'severity': 'major', 'segment': 1}], 'carried_over': [{'delta': [2], 'reason': 'old way'}]}
+        self.assertFalse(self.C.apply(r, new, [1], old, 'today')); self.assertEqual(r['responses'], {})
+
+    def test_most_of_the_page_goes_whole(self):
+        old = self.segs('a one', 'b two', 'c three'); new = self.segs('d one', 'e two', 'c three')
+        self.assertIn('2 of 3', self.scope(old, new)[1])
+
+    def test_spelling_edits_are_not_changes(self):
+        old = self.segs('We analyse behaviour', 'b two', 'c three'); new = self.copy.deepcopy(old)
+        new[0]['en'] = 'We analyze behavior'; new[1]['en'] = 'b four'
+        self.assertEqual(self.scope(old, new)[0], [2])
+
+    def test_context_shows_same_terms_and_is_not_for_review(self):
+        g = '| English | Español |\n|---|---|\n| transaction fee | comisión |\n| output (x) | salida |\n'
+        new = self.segs('A', 'The transaction fee rose', 'B', 'C', 'D', 'E', 'Every transaction fee counts', 'An output')
+        self.assertEqual(self.C.context(new, [2], g), [1, 3, 7])
+        user = self.R.bundle_delta('/research/t/', PAGE, 'es', [4], context=[5])[0]
+        self.assertLess(user.index('[4] (text)'), user.index('DO NOT REVIEW')); self.assertLess(user.index('DO NOT REVIEW'), user.index('[5] (text)'))
+
+    def test_submit_and_collect_a_partial_review(self):
+        self.review(); page = PAGE.replace('First item', 'A new first item'); self.change(5, 'A new first item', 'Un primer elemento nuevo')
+        review, sent = TestReviewCostRules.stub(self, {'custom_id': 'r0', 'response': {'status_code': 200, 'body': self.answer()}})
+        review.pending = lambda build_first=True: [('/research/t/', page, 'es')]
+        class A: dry_run = False; extra_round = False; changed_since = None
+        review.submit(A, 'k')
+        item = T.load(review.STATE)['items'][0]
+        self.assertEqual((item['delta'], item['english']), ([5], True))
+        user = json.loads(sent['body'].split(b'\r\n\r\n', 2)[2].split(b'\r\n--')[0])['body']['messages'][1]['content']
+        self.assertIn('Un primer elemento nuevo', user); self.assertNotIn('Página de prueba sobre salidas', user.split('CONTEXT')[0])
+        self.assertEqual(T.status('/research/t/', page, 'es')[0], 'unreviewed')      # sent is not reviewed
+        review.collect(A, 'k')
+        self.assertEqual(T.status('/research/t/', page, 'es')[0], 'ready')
+
+    def test_a_file_behind_its_page_goes_whole(self):
+        self.review(); self.change(9, 'A changed chart', 'Un gráfico cambiado')
+        page = PAGE.replace('alt="A chart"', 'alt="A changed chart"').replace('<h1>Test page</h1>\n', '')     # a string left the page, no prepare
+        review, sent = TestReviewCostRules.stub(self); review.pending = lambda build_first=True: [('/research/t/', page, 'es')]
+        class A: dry_run = False; extra_round = False; changed_since = None
+        review.submit(A, 'k')
+        self.assertNotIn('delta', T.load(review.STATE)['items'][0])
+
 class TestFixedFindingsClose(Base):
     """Founder, Dec 20, 2026: a `fixed:` response closes a finding only after the minimal-diff review has come back."""
     def test_fixed_counts_only_after_the_delta_review(self):
@@ -520,13 +689,44 @@ class TestEnglishFreeze(unittest.TestCase):
         self.assertEqual(translate.frozen_pages([], {'x': [('/research/a/', 'es')]}), [])
 
 class TestEnglishWindow(unittest.TestCase):
-    """Dec 20, 2026: English edits to translated pages merge on Mondays, New York time."""
-    def test_open_only_on_monday_new_york(self):
+    """Dec 20, 2026 Monday window; lifted Dec 23, 2026; restored Dec 27, 2026 (WINDOW_DAY = 0)."""
+    def test_default_is_monday_only_since_dec_27(self):
         import datetime, zoneinfo, translate
         ny = zoneinfo.ZoneInfo('America/New_York')
+        self.assertEqual(translate.WINDOW_DAY, 0)
         self.assertEqual(translate.window_open(datetime.datetime(2026, 12, 21, 9, tzinfo=ny)), (True, 'Monday'))
-        self.assertEqual(translate.window_open(datetime.datetime(2026, 12, 20, 23, 30, tzinfo=ny)), (False, 'Sunday'))
         self.assertEqual(translate.window_open(datetime.datetime(2026, 12, 22, 0, 5, tzinfo=ny)), (False, 'Tuesday'))
+
+    def test_monday_only_when_configured(self):
+        import datetime, zoneinfo, translate
+        ny = zoneinfo.ZoneInfo('America/New_York')
+        old = translate.WINDOW_DAY
+        translate.WINDOW_DAY = 0
+        try:
+            self.assertEqual(translate.window_open(datetime.datetime(2026, 12, 22, 0, 5, tzinfo=ny)), (False, 'Tuesday'))
+            self.assertEqual(translate.window_open(datetime.datetime(2026, 12, 20, 23, 30, tzinfo=ny)), (False, 'Sunday'))
+            self.assertEqual(translate.window_open(datetime.datetime(2026, 12, 21, 9, tzinfo=ny)), (True, 'Monday'))
+        finally: translate.WINDOW_DAY = old
+
+class TestNewStudyReleaseSkipsWindow(unittest.TestCase):
+    """Dec 27, 2026: a release (new study) changes generated index pages on any day; the Monday window must not fail it."""
+    def run_git(self, cwd, *a): subprocess.run(['git', *a], cwd=cwd, check=True, capture_output=True)
+    def test_adds_new_study(self):
+        import translate
+        d = tempfile.mkdtemp(); self.run_git(d, 'init', '-q'); self.run_git(d, 'config', 'user.email', 'a@b.c'); self.run_git(d, 'config', 'user.name', 'a')
+        w = lambda p, t: (os.makedirs(os.path.dirname(os.path.join(d, p)), exist_ok=True), open(os.path.join(d, p), 'w').write(t))
+        w('studies.json', json.dumps({'studies': [{'slug': 'a', 'published': True}, {'slug': 'b', 'published': False}]}))
+        w('studies/a/index.html', 'x'); self.run_git(d, 'add', '-A'); self.run_git(d, 'commit', '-qm', 'base'); self.run_git(d, 'branch', 'base')
+        old = translate.T.ROOT; translate.T.ROOT = d
+        try:
+            self.run_git(d, 'checkout', '-qb', 'edit'); w('content/x.html', 'y'); self.run_git(d, 'add', '-A'); self.run_git(d, 'commit', '-qm', 'edit')
+            self.assertFalse(translate.adds_new_study('base'))                         # an English edit is not a release
+            self.run_git(d, 'checkout', '-q', 'base'); self.run_git(d, 'checkout', '-qb', 'rel1'); w('studies/c/index.html', 'z')
+            self.run_git(d, 'add', '-A'); self.run_git(d, 'commit', '-qm', 'rel'); self.assertTrue(translate.adds_new_study('base'))   # new study folder
+            self.run_git(d, 'checkout', '-q', 'base'); self.run_git(d, 'checkout', '-qb', 'rel2')
+            w('studies.json', json.dumps({'studies': [{'slug': 'a', 'published': True}, {'slug': 'b', 'published': True}]}))
+            self.run_git(d, 'add', '-A'); self.run_git(d, 'commit', '-qm', 'publish b'); self.assertTrue(translate.adds_new_study('base'))   # booked study goes live
+        finally: translate.T.ROOT = old
 
 class TestFlaggedScope(Base):
     """Dec 20, 2026: a round 2-3 review sends only the segments the last review flagged or that were edited since."""
@@ -588,6 +788,136 @@ class TestFlaggedScope(Base):
     def test_most_of_the_page_goes_whole(self):
         self.rec([{'id': f'F{n}', 'severity': 'major', 'segment': n} for n in range(1, 8)])
         self.assertIsNone(self.scope())                                          # 7 of 9 segments: no saving
+
+class HeldLanguages(unittest.TestCase):
+    """translations/held.json: held languages' incomplete study pages are WAIT, never FAIL; everything else is unchanged."""
+    def setUp(self):
+        import translate as TR
+        self.TR, self.old = TR, T.TDIR
+        self.tmp = tempfile.mkdtemp(); T.TDIR = self.tmp
+        json.dump({'study_pages': {'langs': ['hi'], 'reason': 'test reason'}}, open(os.path.join(self.tmp, 'held.json'), 'w'))
+
+    def tearDown(self):
+        T.TDIR = self.old
+
+    def test_study_page_in_held_language(self):
+        self.assertTrue(self.TR.is_held('/research/t/', 'hi'))
+        self.assertIn('test reason', self.TR.held_note('/research/t/', 'hi'))
+
+    def test_other_language_notes_and_index_are_not_held(self):
+        self.assertFalse(self.TR.is_held('/research/t/', 'es'))
+        self.assertFalse(self.TR.is_held('/methods/notes/n/', 'hi'))
+        self.assertFalse(self.TR.is_held('/research/', 'hi'))
+
+    def test_no_file_holds_nothing(self):
+        os.remove(os.path.join(self.tmp, 'held.json'))
+        self.assertFalse(self.TR.is_held('/research/t/', 'hi'))
+
+class InterimLandingPages(unittest.TestCase):
+    def test_interim_list_covers_landing_pages_with_notice_text(self):
+        self.assertEqual(T.interim_langs('/_home/'), set(T.LANGS))
+        self.assertEqual(set(T.INTERIM), set(T.LANGS))
+        self.assertEqual(T.interim_langs('/about/'), set(T.LANGS))   # '*' covers every page (founder, Dec 23)
+
+    def test_stub_forwards_to_english_page(self):
+        html_ = T.landing_stub('https://example.org', 'es', '/about/')
+        self.assertIn('url=https://example.org/about/', html_)
+        self.assertIn('noindex', html_)
+
+
+class DirectReview(unittest.TestCase):
+    def test_direct_sends_each_request_and_stops_at_the_budget(self):
+        import io, contextlib, review as R
+        items = [{'id': f'r{i}', 'page': '/p/', 'lang': 'es'} for i in range(3)]
+        lines = [json.dumps({'custom_id': f'r{i}', 'body': {'model': 'm'}}) for i in range(3)]
+        sent, saved = [], (R.chat, R.apply_results, R.PRICE)
+        R.chat = lambda key, body: (sent.append(body), (200, {'usage': {}}))[1]
+        R.apply_results = lambda its, res, sha: 5.0
+        try:
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                R.direct(type('A', (), {'max_usd': 5.0})(), 'k', lines, items, 'brief')
+        finally:
+            R.chat, R.apply_results, R.PRICE = saved
+        self.assertIn('DIRECT_STOPPED', out.getvalue()); self.assertIn('DIRECT_SPEND', out.getvalue())
+        self.assertGreaterEqual(len(sent), 1)
+
+    def test_spend_limit_error_stops_and_is_reported(self):
+        import io, contextlib, review as R
+        saved = (R.chat, R.PRICE)
+        R.chat = lambda key, body: (429, {'error': 'You exceeded your current quota, please check your plan and billing'})
+        try:
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                R.direct(type('A', (), {'max_usd': 50})(), 'k', [json.dumps({'custom_id': 'r0', 'body': {}})], [{'id': 'r0', 'page': '/p/', 'lang': 'es'}], 'b')
+        finally:
+            R.chat, R.PRICE = saved
+        self.assertIn('DIRECT_STOPPED: OpenAI spend or rate limit', out.getvalue())
+
+
+class TestSettleRule(unittest.TestCase):
+    """Dec 27, 2026: the nightly batch holds a page whose English changed in the last N hours (never longer than 72 h)."""
+    def setUp(self):
+        import review as R
+        self.R = R; self.now = 1_000_000_000; self.H = 3600
+        self.saved = R.english_change_times
+    def tearDown(self): self.R.english_change_times = self.saved
+    def at(self, *hours_ago): self.R.english_change_times = lambda p, l, limit=40: [self.now - h * self.H for h in hours_ago]
+    def test_rules(self):
+        S = lambda h: self.R.settled('/p/', 'es', h, now=self.now)
+        self.at(1); self.assertFalse(S(20))                  # edited an hour ago: held
+        self.assertTrue(S(0))                                # manual urgent submit
+        self.at(21); self.assertTrue(S(20))                  # quiet for 21 hours: sent
+        self.at(); self.assertTrue(S(20))                    # no history: sent
+        self.at(2, 20, 38, 56); self.assertFalse(S(20))      # chain of edits 58 hours long: still held
+        self.at(2, 20, 38, 56, 74); self.assertTrue(S(20))   # chain over 72 hours: sent, never starved
+        self.at(2, 60); self.assertFalse(S(20))              # old edit is a separate chain
+    def test_fix_only_commits_do_not_restart(self):
+        import subprocess, json
+        R = self.R
+        def doc(en): return json.dumps({'segments': [{'en': en, 'tr': 'x'}]})
+        blobs = {'c3': doc('A'), 'c2': doc('A'), 'c1': doc('B')}   # c3 only fixes the translation; English changed at c2
+        def fake(args, **k):
+            class O: pass
+            o = O(); o.returncode = 0
+            o.stdout = 'c3 300\nc2 200\nc1 100' if args[1] == 'log' else blobs[args[2].split(':')[0]]
+            return o
+        saved = subprocess.run; subprocess.run = fake
+        try: self.assertEqual(R.english_change_times('/p/', 'es'), [200, 100])
+        finally: subprocess.run = saved
+
+
+class StaleOnBase(unittest.TestCase):
+    """Dec 28, 2026: translations that went out of date on main must not turn every other pull request red."""
+    def test_touched_files(self):
+        import subprocess, tempfile
+        import translate as X
+        saved = X.T.ROOT
+        with tempfile.TemporaryDirectory() as d:
+            def git(*a): subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', *a], cwd=d, check=True, capture_output=True)
+            def put(name, text):
+                os.makedirs(os.path.join(d, 'translations', 'p'), exist_ok=True)
+                with open(os.path.join(d, 'translations', 'p', name), 'w') as f: f.write(text)
+            git('init', '-q', '-b', 'main'); put('es.json', 'a'); put('de.json', 'a'); git('add', '-A'); git('commit', '-qm', '1')
+            git('checkout', '-qb', 'work'); put('es.json', 'b'); git('commit', '-qam', '2')
+            git('checkout', '-q', 'main'); put('de.json', 'c'); git('commit', '-qam', '3'); git('checkout', '-q', 'work')
+            X.T.ROOT = d
+            try:
+                self.assertEqual(X.touched_files('main'), {'translations/p/es.json'})   # main's own later edit is not ours
+                self.assertIsNone(X.touched_files('no-such-ref'))                       # git cannot say: nothing is excused
+            finally: X.T.ROOT = saved
+    def test_incomplete_at(self):
+        import tempfile
+        import translate as X
+        def run(script):
+            with tempfile.TemporaryDirectory() as d:
+                os.makedirs(os.path.join(d, 'tools', 'translate'))
+                with open(os.path.join(d, 'tools', 'translate', 'translate.py'), 'w') as f: f.write(script)
+                return X.incomplete_at(d)
+        out = "print('PASS /es/a/: ready'); print('FAIL /es/data/: incomplete'); print('FAIL /de/b/: failing')\n"
+        self.assertEqual(run(out + "raise SystemExit(1)"), {'/es/data/'})
+        self.assertIsNone(run(out + "raise ValueError"))      # the base's own check broke: nothing is excused
+        self.assertIsNone(run("raise SystemExit(1)"))
 
 
 if __name__ == '__main__':

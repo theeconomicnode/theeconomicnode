@@ -1,10 +1,10 @@
 # Translation review: /zh/subscribe/
 
-Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `1a2b39d55905975fd4facbef7d0ffec38ca39beecf62f18c0a97c58efe7b0c18`; 9335 tokens in, 1253 out; about $0.02.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `02c0f9080325ffe369497c4035f689ddedb606bd94788ddc48e8ccdd4790e310`; 12127 tokens in, 1243 out; about $0.04.
 
 ## Verdict
 
-Yes. The Simplified Chinese translation is faithful enough to publish as a labelled translation. No critical or major issues were found.
+Yes. The Simplified Chinese text is faithful enough to publish as a labelled translation. No critical or major issues were found.
 
 ## Findings
 

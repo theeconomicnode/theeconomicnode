@@ -1,0 +1,74 @@
+{
+ "page": "/support/",
+ "lang": "ja",
+ "translation_sha256": "9fe4b39751663b1b809eb41043c009e02f796764390e634c571d557b6e4c0df3",
+ "source_sha256": "b413b491acb3ab35c428a48d48bf05328b4e16fb179096abfa22ab220cb75282",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 52333,
+ "tokens_in": 12637,
+ "tokens_out": 1781,
+ "cost_usd": 0.0215,
+ "usage": {
+  "prompt_tokens": 12637,
+  "completion_tokens": 1781,
+  "total_tokens": 14418,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1402,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation narrows what contributions support, adds a fixed-amount condition to monthly giving, and leaves the on-chain payment option unexplained.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 4,
+   "problem": "「研究の公開を支える」 says contributions support making the research public. The English says they support the publication itself, not just the release of its research.",
+   "fix": "ご支援はこの媒体を支えるものであり、ここで公表する研究の知見に影響することはありません。"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 6,
+   "problem": "「定額」 adds a fixed-amount condition. The English specifies that contributions recur monthly, not that the amount is fixed.",
+   "fix": "毎月継続して支援するか、1回だけ支払うかをお選びください。"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 12,
+   "problem": "「オンチェーン」 is left unexplained at first use. A reader unfamiliar with Bitcoin cannot tell what distinguishes this option from Lightning.",
+   "fix": "ビットコイン <span>— オンチェーン（ブロックチェーンに直接記録される送金）</span>"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the Lightning gloss in segment 2 is visible on the page or appears only in metadata. If it is metadata-only, the first visible use in segment 16 also needs a gloss."
+ ],
+ "responses": {
+  "F1": "rejected: 研究の公開を支える follows 'support the publication'; no number or claim changed, and the description is near the 110-character limit",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F3": "rejected: this is a payment-option label; オンチェーン is the glossary term and the page explains payment methods below; adding a gloss is a preference"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "096629e7aae0ccbe4cf633c6fc7f0e39883496457739e710ce995ec358a84d6b",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    6
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
+}

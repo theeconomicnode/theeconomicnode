@@ -1,0 +1,112 @@
+{
+ "page": "/contact/",
+ "lang": "tr",
+ "translation_sha256": "0f0bab319b973ae8a8c5041a4b4c5635628169f975a353e50d6e79c2820b4e4d",
+ "source_sha256": "7666014d0e7431479832e8cba4ccb052286fb6dda517d65d107ba0424327ac5b",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 52092,
+ "tokens_in": 12228,
+ "tokens_out": 3684,
+ "cost_usd": 0.0306,
+ "usage": {
+  "prompt_tokens": 12228,
+  "completion_tokens": 3684,
+  "total_tokens": 15912,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2931,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation obscures two disclosures about research funding and independence and changes the scope of several contact options and exclusions.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Ücretli araştırma işi” can read as a paid research job rather than research that readers can commission. “Basın soruları” narrows media inquiries to questions from the press.",
+   "fix": "Yayımlanmış bir çalışma veya o çalışmanın verileri, ücretli araştırma hizmetleri, araştırma finansmanı ya da medyadan gelen sorular ve talepler için The Economic Node ile iletişime geçin."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 6,
+   "problem": "“Bugün kim öder” can read as asking who pays on this particular day. “Araştırma kendi kaynaklarıyla yürütülüyor” says the research is conducted using its own resources, without explicitly disclosing that it is self-funded.",
+   "fix": "<b>Araştırmayı şu anda kim finanse ediyor:</b> Araştırma kendi kaynaklarımızla finanse ediliyor. Hiç kimse bir sonuç için ödeme yapmadı."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 14,
+   "problem": "“Asla denetlemezler” says funders never oversee or inspect the work. The English says they never control the method, the findings or the decision to publish.",
+   "fix": "Fon sağlayanlar bir soru önerebilir; ancak yöntemi, bulguları ya da bir çalışmanın yayımlanıp yayımlanmayacağını hiçbir zaman onlar belirlemez."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Basın soruları” suggests questions from the press rather than inquiries from media more broadly.",
+   "fix": "Medyadan gelen sorular ve talepler"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“Basın görüşmeleri” can be read as press interviews only, narrowing the offer to take part in media discussions.",
+   "fix": "Bitcoin, para, ekonomi ve The Economic Node’un araştırma bulguları hakkında görüşmek isteyen medya mensupları bize ulaşabilir."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“Yardımcı olamadıklarımız” can read as referring to people the project was unable to help in the past, rather than topics it cannot help with.",
+   "fix": "Yardımcı olamayacağımız konular"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 22,
+   "problem": "“Şirketlerin incelemeleri veya onayları” can read as reviews or approvals issued by companies. The English excludes reviewing or endorsing the listed products, tokens or companies.",
+   "fix": "Ürünleri, tokenları ya da şirketleri incelemek veya bunları tavsiye etmek."
+  }
+ ],
+ "could_not_verify": [
+  "Whether “Bizimle Çalışın” in segment 18 matches the Turkish title of the linked page; the destination page was not supplied."
+ ],
+ "responses": {
+  "F1": "rejected: wording preference; \"basın soruları\" and the paid-work heading render the English headings and no claim or number changes",
+  "F2": "rejected: meaning preserved; \"kendi kaynaklarıyla yürütülüyor\" renders \"self-funded\" and the next sentence says nobody has paid for a result",
+  "F4": "rejected: wording preference; \"basın soruları\" renders \"media inquiries\" in a short heading",
+  "F5": "rejected: wording preference; \"basın görüşmeleri\" renders the English wording and does not narrow the offer",
+  "F6": "rejected: wording preference; the heading renders \"What we can't help with\" and the list below names the topics",
+  "F7": "rejected: wording preference; the item renders \"Reviews or endorsements of products, tokens or companies\" as a list entry",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "d5e9f2713eb0723a835927f25e036bdd7f0412bd922a28335e8ddfde61f83ee8",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    14
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "7f1c6eeefafbab7da53e5d24d3d5e3a533b0018e97e58ea99b39458c5298446f",
+   "date": "2026-12-26",
+   "segments": 1,
+   "reason": "English changed only in spelling, link addresses or spacing"
+  }
+ ]
+}

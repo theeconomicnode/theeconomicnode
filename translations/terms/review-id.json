@@ -1,0 +1,114 @@
+{
+ "page": "/terms/",
+ "lang": "id",
+ "translation_sha256": "0164d75f27499d354acff0a998dc6dfd792efa902c56d9eb87a1938dee1af3fd",
+ "source_sha256": "6668bf053e044a2f9770d0f7aabb3b827991d5d4dd0b3f8dabe0a7841bc88c08",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 52639,
+ "tokens_in": 12292,
+ "tokens_out": 1931,
+ "cost_usd": 0.0219,
+ "usage": {
+  "prompt_tokens": 12292,
+  "completion_tokens": 1931,
+  "total_tokens": 14223,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1175,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation blurs the attribution condition, strengthens the statement about readers’ decisions, and makes the warranty disclaimer less precise.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “aplikasi penerbitan YouTube” does not clearly say that YouTube is where the app publishes videos.",
+   "fix": "Ketentuan penggunaan situs web, riset, dan pembaruan lewat email dari The Economic Node, serta aplikasinya untuk menerbitkan video di YouTube."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 5,
+   "problem": "“Jika mencantumkan kami” does not clearly say that reuse of the text and charts is conditional on crediting The Economic Node as the source, rather than just mentioning it.",
+   "fix": "Anda boleh menggunakan kembali teks dan bagan kami jika mencantumkan The Economic Node sebagai sumber, dan boleh menggunakan kembali data kami tanpa meminta izin."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“Apa yang diminta masing-masing dari Anda” leaves the licenses implicit, and “cara mencantumkan kami” does not clearly identify the instructions as being about attribution.",
+   "fix": "<a href=\"/licence/\">Halaman lisensi</a> kami menjelaskan ketentuan yang harus Anda penuhi untuk setiap lisensi dan cara mencantumkan The Economic Node sebagai sumber."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“Sebagai merek Anda sendiri” can be read as covering only use as the brand itself, rather than use of the name or design in the reader’s branding.",
+   "fix": "Materi dari pihak lain tetap mengikuti ketentuannya sendiri, dan nama serta desain kami tidak dilisensikan untuk digunakan sebagai bagian dari identitas merek Anda sendiri."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 10,
+   "problem": "“Adalah tanggung jawab Anda sendiri” expressly assigns responsibility. The English says that the decisions are the reader’s own without making that stronger statement.",
+   "fix": "Keputusan yang Anda ambil dengan menggunakan riset kami tetap merupakan keputusan Anda sendiri."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "“Tidak dapat menjamin keduanya” can mean the two cannot be guaranteed together. The English says that neither accuracy nor availability is guaranteed.",
+   "fix": "Kami berupaya menjaganya tetap akurat dan tersedia, tetapi keakuratan dan ketersediaannya sama-sama tidak dapat kami jamin."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Aplikasi penerbitan YouTube kami” does not clearly identify YouTube as the platform the app publishes to.",
+   "fix": "Aplikasi kami untuk menerbitkan video di YouTube"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 20,
+   "problem": "“Kami boleh memperbarui” frames the update as something the authors have permission to do, rather than notifying readers that the terms may change.",
+   "fix": "Kami bisa memperbarui ketentuan ini;"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: description mirrors 'YouTube publishing app'; wording preference and at length limit",
+  "F2": "rejected: 'jika mencantumkan kami' mirrors 'if you credit us'; meaning preserved",
+  "F3": "rejected: 'apa yang diminta masing-masing dari Anda' mirrors 'what each asks of you'; meaning preserved",
+  "F4": "rejected: 'sebagai merek Anda sendiri' mirrors 'as your own branding'; meaning preserved",
+  "F7": "rejected: 'Aplikasi penerbitan YouTube kami' mirrors the English heading; wording preference",
+  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "3145c6962184159a21395b9ddd76f74935fa535eb2e9d57243ea01a55ba60b53",
+   "date": "2026-12-25",
+   "segments": 3,
+   "delta": [
+    10,
+    12,
+    20
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
+}

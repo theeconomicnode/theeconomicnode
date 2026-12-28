@@ -1,0 +1,101 @@
+{
+ "page": "/terms/",
+ "lang": "ko",
+ "translation_sha256": "b50c8e79b30a030272e27b1931bf58ba79843723666901513627e042f3e4b4d7",
+ "source_sha256": "6668bf053e044a2f9770d0f7aabb3b827991d5d4dd0b3f8dabe0a7841bc88c08",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 52919,
+ "tokens_in": 12297,
+ "tokens_out": 2277,
+ "cost_usd": 0.0237,
+ "usage": {
+  "prompt_tokens": 12297,
+  "completion_tokens": 2277,
+  "total_tokens": 14574,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1528,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Korean needs to distinguish crediting The Economic Node from citing a source generally, and to state the reuse permissions and limits without implying more than the English does.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In a standalone description, “이메일 업데이트” can sound like an update to an email account or address rather than news sent by email.",
+   "fix": "The Economic Node의 웹사이트, 연구, 이메일로 받는 소식 및 YouTube 게시 앱에 관한 이용 약관입니다."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“출처를 밝히면” calls for citing a source but does not explicitly say that the credit must go to The Economic Node.",
+   "fix": "저희 글과 차트는 The Economic Node를 출처로 명시하면 재사용할 수 있습니다."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“허락 없이” can suggest reuse without authorization. The English permits reuse without having to ask for separate permission.",
+   "fix": "데이터는 별도로 허락을 구하지 않고도 재사용할 수 있습니다."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“각각이 무엇을 요구하는지와 출처를 밝히는 방법” leaves the requirements' referent implicit and reduces “how to credit us” to citing a source without identifying whom to credit.",
+   "fix": "<a href=\"/licence/\">라이선스 페이지</a>에서는 각 라이선스에 따라 지켜야 할 사항과 The Economic Node를 출처로 명시하는 방법을 설명합니다."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“다른 사람의 자료는 각자의 약관을 따르며” points to each person's terms rather than saying that the terms already applicable to each third-party item continue to apply.",
+   "fix": "제3자 자료에는 해당 자료의 이용 조건이 그대로 적용됩니다."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“본인의 브랜드로 쓸 수 있도록 허락되지 않습니다” reads as an outright prohibition. The English says that no license is granted for using the project's name and design as one's own branding.",
+   "fix": "저희 이름과 디자인을 이용자 자신의 브랜드로 사용하는 데에는 라이선스가 부여되지 않습니다."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“이메일 업데이트” does not clearly identify the section as being about news sent by email; it can be read as updating email details.",
+   "fix": "이메일로 받는 소식"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“주소” can be read as a postal address in a privacy notice. Here “addresses” refers to subscribers' email addresses.",
+   "fix": "이메일 주소를 어떻게 처리하는지는 <a href=\"/privacy/\">개인정보 처리방침</a>에서 설명합니다."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: \"이메일 업데이트\" is the page's term for \"email updates\" (also the section heading); a longer wording would strain the 110-character description limit",
+  "F2": "rejected: the sentence is about our own text and charts, so \"출처를 밝히면\" means crediting us as in the English \"if you credit us\"; meaning preserved",
+  "F3": "rejected: \"허락 없이\" renders \"without asking\"; meaning preserved",
+  "F4": "rejected: \"각각이 무엇을 요구하는지와 출처를 밝히는 방법\" renders \"what each asks of you and how to credit us\"; meaning preserved",
+  "F5": "rejected: \"다른 사람의 자료는 각자의 약관을 따르며\" renders \"material from others keeps its own terms\"; meaning preserved",
+  "F6": "rejected: \"허락되지 않습니다\" renders \"not licensed for use\"; meaning preserved",
+  "F7": "rejected: duplicate of F1; \"이메일 업데이트\" is the heading term for \"Email updates\"",
+  "F8": "rejected: \"주소\" sits in a subscription context next to the email link and renders \"addresses\"; meaning preserved"
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "page": "/challenge/",
+ "lang": "ja",
+ "translation_sha256": "f8e0a6a2d2dc0bc81da09f36e790ff9a5896a91d3840993fdd7510cc778b2062",
+ "source_sha256": "aa42ed31a7b0130e3ea58c06ebf68a763efd8cb6f9263769457cf84d5e1e2b00",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 51063,
+ "tokens_in": 11900,
+ "tokens_out": 2998,
+ "cost_usd": 0.0269,
+ "usage": {
+  "prompt_tokens": 11900,
+  "completion_tokens": 2998,
+  "total_tokens": 14898,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2367,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to make clear that unsuccessful replication attempts are welcome, preserve the invitation to point out explanations the researchers may have overlooked, and state which objections and errors receive a public response or correction.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "The standalone description lists 「再現、矛盾する結果」 without making clear that readers can submit a report of an attempt to reproduce the study’s results or a result that contradicts the study. 「再現」 can sound like successful reproduction is required, and 「矛盾する結果」 leaves the comparison unstated.",
+   "fix": "The Economic Nodeの研究について、研究方法への異議、研究結果の再現を試みた報告、元の研究結果と矛盾する結果、または訂正を提出する方法です。"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 8,
+   "problem": "「成功したかどうかを問わない再現」 treats replication as something already achieved, then says success does not matter. The English explicitly accepts unsuccessful attempts. 「矛盾する結果」 should also make clear that the result contradicts the original study, not that it is internally inconsistent.",
+   "fix": "研究結果の再現を試みた報告（成否は問いません）、または元の研究結果と矛盾する結果。"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 12,
+   "problem": "「説明が抜けていると思う」 reads as a gap in the written explanation. “You think we missed an explanation” also invites readers to point out an explanation the researchers may not have considered.",
+   "fix": "「説明が抜けていると思う」を「私たちが見落とした説明があると思う」に置き換えてください。"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 15,
+   "problem": "「内容のある異議」 sounds like a general judgment about the quality of a submission rather than whether it addresses the substance of the research. 「重大な誤り」 can imply that only grave errors are corrected, whereas “material errors” are errors that have a substantive effect on the study.",
+   "fix": "提出されたものはすべて読みます。研究の実質に関わる異議申し立てには、回答を公開します。研究内容に実質的な影響を及ぼす誤りがあれば、日付を付けた訂正を研究のページと訂正の記録に掲載します。"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: 説明が... meaning preserved; the description is length-limited (110) and the longer wording would break it",
+  "F2": "rejected: 成功したかどうかを問わない再現 states that failed replications are accepted, as in the English; wording preference",
+  "F3": "rejected: 説明が抜けている is the natural Japanese for 'missed an explanation'; meaning preserved",
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "812a39417530b837e128e294172aeb5e7490ca282092ce2400e11353651c70bd",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    15
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
+}

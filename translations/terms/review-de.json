@@ -1,0 +1,114 @@
+{
+ "page": "/terms/",
+ "lang": "de",
+ "translation_sha256": "45c3e927472a3bbdf013bc979f38c4af4ecf5239eb459113617d98e90926e89d",
+ "source_sha256": "6668bf053e044a2f9770d0f7aabb3b827991d5d4dd0b3f8dabe0a7841bc88c08",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 52720,
+ "tokens_in": 12239,
+ "tokens_out": 1968,
+ "cost_usd": 0.0221,
+ "usage": {
+  "prompt_tokens": 12239,
+  "completion_tokens": 1968,
+  "total_tokens": 14207,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1223,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation narrows the financial-advice disclaimer and leaves several terms about reuse, warranty and third-party sites open to misreading.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, „YouTube-App“ omits the app’s publishing function and can be read as referring to the YouTube app for viewers.",
+   "fix": "Die Bedingungen für die Nutzung der Website, der Forschung, der E-Mail-Updates und der App zur Veröffentlichung auf YouTube von The Economic Node."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 5,
+   "problem": "„Anlageberatung“ narrows “financial advice” to investment advice. The English disclaimer covers financial advice more broadly.",
+   "fix": "Nichts hier ist Finanzberatung."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "„wenn Sie uns nennen“ can mean merely mentioning The Economic Node rather than giving credit for the reused material. „ohne Nachfrage“ does not clearly say that users need not ask for permission to reuse the data.",
+   "fix": "Sie dürfen unsere Texte und Diagramme wiederverwenden, wenn Sie uns als Quelle nennen. Unsere Daten dürfen Sie wiederverwenden, ohne uns um Erlaubnis zu fragen."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 8,
+   "problem": "„wie Sie uns nennen“ can mean what name to call The Economic Node, rather than how to attribute the reused material.",
+   "fix": "Unsere <a href=\"/licence/\">Lizenzseite</a> erklärt, welche Anforderungen die einzelnen Lizenzen stellen und wie Sie uns als Quelle angeben."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 8,
+   "problem": "„als Ihre eigene Marke zu dienen“ can be read as barring use only as the reader’s brand itself. “As your own branding” also covers using the name or design as part of the reader’s brand identity.",
+   "fix": "Unser Name und unser Design sind nicht für die Nutzung als Teil Ihres eigenen Markenauftritts lizenziert."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 10,
+   "problem": "„Befunde tragen die Einschränkungen“ obscures that the limitations stated in each study apply to its findings.",
+   "fix": "Für die Befunde gelten die in der jeweiligen Studie genannten Einschränkungen."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 12,
+   "problem": "„wie besehen“ can suggest that the reader has inspected the materials. “As is” refers to the condition in which they are provided, without implying any inspection.",
+   "fix": "Die Website, die Forschung, die Daten und der Code werden im vorliegenden Zustand und ohne Gewähr jeglicher Art bereitgestellt."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 18,
+   "problem": "„wir kontrollieren sie nicht“ can mean that The Economic Node does not check the linked sites. The English says it has no control over them.",
+   "fix": "Links zu anderen Websites dienen als Verweis; auf diese Websites haben wir keinen Einfluss."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F6": "rejected: meaning preserved; \"Befunde tragen die Einschränkungen, die in der jeweiligen Studie stehen\" keeps the English limit; wording preference",
+  "F7": "rejected: \"wie besehen\" is the standard German legal rendering of \"as is\"; meaning preserved",
+  "F8": "rejected: \"wir kontrollieren sie nicht\" follows the English \"we don't control them\"; meaning preserved",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "efb18b01906fda3a2c1b655c3a65d8e085bf2cfa3792fde49af114f03899f3c0",
+   "date": "2026-12-25",
+   "segments": 3,
+   "delta": [
+    2,
+    5,
+    8
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
+}

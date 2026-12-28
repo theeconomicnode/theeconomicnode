@@ -1,0 +1,95 @@
+{
+ "page": "/ai/",
+ "lang": "es",
+ "translation_sha256": "f74ac0d706a154a908da9f408662b364b686a19bfe668d31a04fbea71ef169c6",
+ "source_sha256": "92780d1dc3d27092bb2f641b63c57ece401e9f5a88025421681300d15badd64c",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 55323,
+ "tokens_in": 13059,
+ "tokens_out": 2360,
+ "cost_usd": 0.0249,
+ "usage": {
+  "prompt_tokens": 13059,
+  "completion_tokens": 2360,
+  "total_tokens": 15419,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1524,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The description omits the economic scope and merges quoting findings with citing sources. Several instructions and examples also need clarification, and the description of the findings needs to distinguish what was tested from what was set in advance.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Investigación sobre Bitcoin” drops the economic scope. “Citar hallazgos con sus límites” merges two distinct functions: quoting findings with their limitations and providing citations.",
+   "fix": "Conecte Claude, ChatGPT o un asistente de programación a nuestra investigación sobre la economía de Bitcoin para buscar estudios, reproducir textualmente sus hallazgos junto con sus limitaciones e incluir las referencias correspondientes."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 4,
+   "problem": "After “Siga los pasos de aquí”, the unstated subject of “podrá consultar nuestros estudios y responder” reads as the person following the steps. The English says the AI will be able to look up the studies and answer from them.",
+   "fix": "Pregunte a ChatGPT, Claude u otra IA sobre nuestra investigación de Bitcoin. Siga los pasos que se indican aquí y la herramienta de IA podrá consultar nuestros estudios y responder a partir de ellos."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 11,
+   "problem": "“Elija ninguna autenticación” can be read as an instruction to leave the authentication setting unselected rather than to select the option that requires no authentication.",
+   "fix": "pegue la dirección y seleccione la opción sin autenticación."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Añada un servidor de tipo <code>http</code> y la dirección de arriba” presents the server and address as two things to add. The address is a setting of that server.",
+   "fix": "añada un servidor con el tipo <code>http</code> y use la dirección indicada arriba para ese servidor. Por ejemplo:"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 18,
+   "problem": "At its first use, “monedas pequeñas” is not glossed and can suggest small physical coins instead of separate pieces of bitcoin with low amounts.",
+   "fix": "«Muéstreme las filas de 2025 de los datos del estudio sobre monedas de bitcoin de bajo importe (porciones separadas de bitcoin).»"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“Bloques más lentos” can suggest that the blocks themselves were slower to process or transmit. The study reference concerns longer intervals between blocks.",
+   "fix": "«Deme una referencia en formato BibTeX del estudio sobre los intervalos más largos entre bloques y las comisiones.»"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 22,
+   "problem": "In “cada hallazgo individual con cómo se puso a prueba (fijado de antemano, o exploratorio)”, the masculine qualifiers can attach to “hallazgo”, implying that a finding itself was set in advance. The English distinguishes tests set in advance from exploratory tests.",
+   "fix": "<b>Estudios y hallazgos</b>: la pregunta de cada estudio, su hallazgo en una frase, cada hallazgo individual con una explicación de cómo se puso a prueba (mediante una prueba fijada de antemano o una exploratoria), lo que el estudio no muestra y sus limitaciones."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the Spanish labels supplied in brackets in segments 5 and 10 match the labels readers actually see in those interfaces."
+ ],
+ "responses": {
+  "F1": "rejected: meaning preserved; description follows the English and is near the 160 limit",
+  "F2": "rejected: meaning preserved; 'siga los pasos de aquí y podrá' follows the English",
+  "F3": "rejected: meaning preserved; 'elija ninguna autenticación' is the English 'choose no authentication'",
+  "F4": "rejected: meaning preserved; 'servidor de tipo http y la dirección' follows the English",
+  "F5": "rejected: adding a gloss of coin here would go beyond the English example prompt",
+  "F6": "rejected: meaning preserved; 'bloques más lentos' is the English 'slower blocks'",
+  "F7": "rejected: meaning preserved; 'fijado de antemano, o exploratorio' follows the English"
+ }
+}
