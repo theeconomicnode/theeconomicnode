@@ -64,6 +64,14 @@
    "segment": 28,
    "problem": "“Asistanı değil, çalışmayı alıntılayın” tells readers what to quote. The English tells them which source to cite.",
    "fix": "Replace “asistanı değil, çalışmayı alıntılayın” with “kaynak olarak asistanı değil, çalışmayı gösterin”."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “bulguları sınırlarıyla alıntılayıp atıf yapın” does not clearly say that the quotations should include the findings’ research limitations, and “atıf yapın” leaves the object of the citations unstated.",
+   "fix": "Çalışmalarda arama yapmak, bulguları sınırlılıklarıyla birlikte alıntılamak ve bu bulgulara atıfta bulunmak için Claude, ChatGPT ya da bir kodlama asistanını Bitcoin ekonomisi araştırmamıza bağlayın.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -72,7 +80,8 @@
   "F3": "rejected: meaning preserved; \"2025 satırlarını\" renders \"the 2025 rows\" as in the English, naming the year of the rows",
   "F4": "rejected: meaning preserved; \"her seferinde 200 tane\" renders \"200 at a time\" for the rows as in the English",
   "F5": "rejected: wording preference; the sentence tells readers to cite the study as the source, as in the English",
-  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F6": "fixed: segment 2 now says 'bulguları sınırlarıyla alıntılayıp onlara atıf yapın', so the citation has an object (the findings); 'sınırlarıyla' (with their limits) kept. The reviewer's longer rewrite exceeds the 160-character description cap."
  },
  "carried_over": [
   {
@@ -82,7 +91,55 @@
    "delta": [
     2
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "2b991f3b9b4b",
+  "4864a8002b6c",
+  "73238967be08",
+  "a27922328538",
+  "254b847886f2",
+  "62abb3b443e1",
+  "9dd480ff0c76",
+  "ecdac766a325",
+  "6244e63a4a70",
+  "ab73ac747a7e",
+  "1a91e66ad189",
+  "8888779d545a",
+  "1173c36aea59",
+  "22e44995d0df",
+  "2197f19bd1aa",
+  "4a4b25476a0c",
+  "5ce5be9b8ab6",
+  "0ec6319b1dff",
+  "a65c5de1ff98",
+  "5875c3d73ea3",
+  "6bd860175bdd",
+  "ca7337421aa4",
+  "bd27ea31aef6",
+  "ca9540515902",
+  "e7bbf1ee16a1",
+  "cfd71a35ed21",
+  "aa53df0f63cd",
+  "39a5c7506030",
+  "59cc9661e953"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11449,
+   "tokens_out": 1195,
+   "cost_usd": 0.0174,
+   "verdict": "Publish as a labelled translation only after the fix below.",
+   "findings": [
+    "F6"
+   ]
   }
  ]
 }

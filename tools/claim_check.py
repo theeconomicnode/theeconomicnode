@@ -51,7 +51,11 @@ def corpus(d, sj):
     parts = [json.dumps({k: v for k, v in sj.items() if k not in FIELDS}, ensure_ascii=False)]
     for p in glob.glob(os.path.join(d, 'outputs', 'tests.*')) + glob.glob(os.path.join(d, 'outputs', 'findings.*')):
         parts.append(open(p, encoding='utf-8', errors='ignore').read())
-    return re.sub(r'(?<=\d),(?=\d)', '', ' '.join(parts))
+    text = ' '.join(parts)
+    # Drop only thousands separators ("1,234,567"); a comma between two cells of a CSV or a list ("0.5,12", "T1,2") must not
+    # glue them into one number. The original text stays beside the stripped copy.
+    stripped = re.sub(r'(?<![\d.,])\d{1,3}(?:,\d{3})+(?![\d,]|\.?\d)', lambda m: m.group(0).replace(',', ''), text)
+    return text + ' ' + stripped
 
 
 def check_study(d):

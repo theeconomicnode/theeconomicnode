@@ -1,8 +1,8 @@
 {
  "page": "/questions/",
  "lang": "zh-Hans",
- "translation_sha256": "97d46a1a6b22a32bd1b811424ae41d628abe5fc9e1df25c13dc32769b394726a",
- "source_sha256": "e4f889cfd6332b1499dd172f0a4cdff93b8867a47bf2ff5ffa71a82657d40328",
+ "translation_sha256": "3a3c881079b5bce1e9d85d34bc97a424cfa0e20b3d47c2e0c830fdcf439094bc",
+ "source_sha256": "02dce54bd7987087a67b581fb42371f4a542001cfa6e44f4e26f468889be1ed8",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -162,6 +162,78 @@
    "segment": 48,
    "problem": "In the standalone question, “减半之后” leaves the reader to guess what is halved, and “支撑比特币的安全” makes the funding question less explicit than “pay for Bitcoin's security”.",
    "fix": "<span>每挖出一个区块可获得的新发行比特币减半后，手续费能否支付维持比特币网络安全的成本？</span><span class=\"qst qst-planned\">计划中</span>"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“这些较大的币仍然动得更快” can suggest that transfers took less time. The comparison is about how often the larger-denomination coins moved.",
+   "fix": "这些较大额的币仍然更常被转移。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 37,
+   "problem": "“中等大小的币” suggests physical size rather than amount, and “写明多个密钥的锁” can be read as a literal lock rather than a condition for spending the coin.",
+   "fix": "2017 年至 2025 年，锁定条件列明多个密钥的币，在中等金额的币中所占的比例，是在极小额币中的四倍多。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
+   "segment": 37,
+   "problem": "“可能会掩盖这一点” makes concealment sound like a possible occurrence. The English describes a capability: the newer kind can leave it unobservable that the lock involves several keys.",
+   "fix": "在一种较新的币上，可以不显示锁定条件涉及多个密钥这一点。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 37,
+   "problem": "“它不能说明安全性” can make the safety limitation sound as though it applies to the newer kind of coin rather than to what the count shows.",
+   "fix": "这项统计不能说明安全性。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F24",
+   "severity": "critical",
+   "segment": 44,
+   "problem": "“量子升级” does not tell a standalone reader that the upgrade is meant to protect Bitcoin against quantum computing attacks. “贵到无法花费” can imply that spending becomes impossible, whereas the question is whether the fees make it uneconomical.",
+   "fix": "<a href=\"/questions/new-signatures-small-coins/\">如果比特币升级签名以抵御量子计算攻击，小额币会不会因为手续费太高而不值得花费？</a>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 45,
+   "problem": "“签名证明你可以花费” can be read as proving that spending is feasible. The signature proves authorization to spend, not whether spending is practical.",
+   "fix": "签名证明你有权花费一枚币。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 45,
+   "problem": "“更大的签名正在起草中” sounds as though individual signatures are being drafted. What is being drafted is signature designs that require more data.",
+   "fix": "数据量更大的签名方案正在拟订中。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F27",
+   "severity": "critical",
+   "segment": 45,
+   "problem": "“固定手续费价格” can be understood as a fixed total fee rather than a fixed fee rate. “最轻的那一种” does not specify data size, and “全都极小” does not clearly say that all the affected coins are tiny in denomination.",
+   "fix": "在手续费费率固定的模型中，若采用数据量最小的签名方案，比特币中会有近一半的币，其花费时所需的手续费会超过各自所含的金额；这些币全是极小额币。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F28",
+   "severity": "major",
+   "segment": 56,
+   "problem": "“涨到某个目标价” assumes the price must rise. The English asks whether bitcoin will reach a set target without specifying the direction.",
+   "fix": "<span>比特币价格今年会达到设定的目标价吗？</span><span class=\"qst qst-out-of-scope\">我们不研究这个</span>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -186,7 +258,16 @@
   "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F11": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
-  "F12": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F12": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F20": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
+  "F21": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
+  "F22": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
+  "F23": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
+  "F24": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F25": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F26": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F27": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F28": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -197,7 +278,8 @@
     17,
     37
    ],
-   "reason": "Reworded big-coins and multisig cards (PR 1194)"
+   "reason": "Reworded big-coins and multisig cards (PR 1194)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "29833609fd5916442c50cac7c2adf26f3c22badde34e8f6bd534a7b4f02e8755",
@@ -207,7 +289,6 @@
     9,
     12,
     13,
-    17,
     33
    ],
    "reason": "fix review findings (number/hedge/claim)"
@@ -220,7 +301,6 @@
     9,
     12,
     13,
-    17,
     33
    ],
    "reason": "fix review findings (number/hedge/claim)"
@@ -233,7 +313,6 @@
     9,
     12,
     13,
-    17,
     33
    ],
    "reason": "fix review findings (number/hedge/claim)"
@@ -255,7 +334,120 @@
    "delta": [
     44
    ],
-   "reason": "quantum wording PR 1303"
+   "reason": "quantum wording PR 1303",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "97d46a1a6b22a32bd1b811424ae41d628abe5fc9e1df25c13dc32769b394726a",
+   "date": "2026-12-28",
+   "segments": 6,
+   "delta": [
+    17,
+    37,
+    44,
+    45,
+    55,
+    56
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "97d46a1a6b22a32bd1b811424ae41d628abe5fc9e1df25c13dc32769b394726a",
+   "date": "2026-12-28",
+   "segments": 1,
+   "delta": [
+    37
+   ],
+   "reason": "Triage audit Dec 28, 2026: scope words added to one sentence (spent alone / on average)"
+  }
+ ],
+ "read_segments": [
+  "bf5383024fa2",
+  "fc6b005566e5",
+  "7e9c0772a3bb",
+  "d0dddbf54ecb",
+  "a552e7aefb4a",
+  "a5c77b07cbbb",
+  "578a0fbbaf9e",
+  "642539aa494b",
+  "017855c40e05",
+  "f31cea5e3087",
+  "578a0fbbaf9e",
+  "ecd9ad8281d1",
+  "aa9eb0a370a6",
+  "f31cea5e3087",
+  "ebaad0ace6cc",
+  "57f4d81d1afa",
+  "f83bcbaab664",
+  "f31cea5e3087",
+  "578a0fbbaf9e",
+  "a5cea14c450b",
+  "46212ccc4061",
+  "f31cea5e3087",
+  "1fb6a6a6adeb",
+  "1a23339ba32e",
+  "1cbb27fcb1e6",
+  "f31cea5e3087",
+  "831a0d1022af",
+  "68eec1d4ab20",
+  "3928c12223c2",
+  "f31cea5e3087",
+  "ebaad0ace6cc",
+  "8d10de217f5c",
+  "e7394a30d0a3",
+  "f31cea5e3087",
+  "578a0fbbaf9e",
+  "f0b7e89475d8",
+  "7a1790232625",
+  "f31cea5e3087",
+  "ebaad0ace6cc",
+  "9c57f3c85d8a",
+  "2fe71ec9f32f",
+  "f31cea5e3087",
+  "ebaad0ace6cc",
+  "34199f52a06f",
+  "207d214ac7b5",
+  "f31cea5e3087",
+  "bde280b9d4a5",
+  "7460832d1366",
+  "7d2f5d3eefcb",
+  "18696ffa333e",
+  "015e474fc09d",
+  "334d5f1cb0d2",
+  "9c01e1dee799",
+  "a7b208c28bf4",
+  "71ac2de89e53",
+  "2a80e87370bd"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    17,
+    37,
+    44,
+    45,
+    55,
+    56
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12641,
+   "tokens_out": 5504,
+   "cost_usd": 0.0402,
+   "verdict": "Only after the fixes below. The translation needs to distinguish how often coins moved from how quickly transfers completed, make the signature and fee assumptions clear, and avoid adding a direction to the price-target question.",
+   "findings": [
+    "F20",
+    "F21",
+    "F22",
+    "F23",
+    "F24",
+    "F25",
+    "F26",
+    "F27",
+    "F28"
+   ]
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "page": "/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
  "lang": "de",
- "translation_sha256": "c4a99bec69e72029da8f6e75c34d67dcbacb738c4a808be04faba33a7aa2c74e",
+ "translation_sha256": "5e4c1484b0be41b6992895d968a02fe4bc28bf463961540fe3f32c33df71b9e6",
  "source_sha256": "ec3084461dedb33a6da03ae7b1f6706af25a2ed1a010a1519d7207d6892760e3",
  "round": 3,
  "reviewer": "openai",
@@ -50,6 +50,46 @@
    "segment": 14,
    "problem": "„alle bis dahin ausgegebenen“ uses the same word for spent Outputs that „vom Protokoll ausgegebenen Bitcoin“ uses for issued bitcoin. This obscures which Outputs are subtracted when reconstructing the stock.",
    "fix": "Replace „alle bis dahin ausgegebenen“ with „alle bis dahin als Inputs verbrauchten Outputs“."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 5,
+   "problem": "The first use of “Coins” leaves the term undefined. A general reader may take it to mean whole bitcoins or different currencies rather than separate pieces of bitcoin of any size.",
+   "fix": "Deshalb schreiben wir über Coins (einzelne Stücke Bitcoin beliebiger Größe) und Transaktionen, nicht über Menschen.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "“99,9996 % der ausgegebenen Bitcoin” can be read as a share of bitcoin spent, because “ausgegeben” means “spent” earlier in the same paragraph. The denominator is bitcoin issued by the protocol.",
+   "fix": "Noch bevor einer ihrer Tests durchgeführt wurde, prüfte die Studie, ob der rekonstruierte Bestand mit den vom Protokoll neu geschaffenen Bitcoin übereinstimmte; bei Block 979.414 entsprach er 99,9996 % der bis dahin vom Protokoll neu geschaffenen Bitcoin.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“Ein Coin kann zwischen den eigenen Wallets verschoben werden und dabei sein Alter zurücksetzen” makes the coin the agent of the reset and leaves it unclear whose wallets they are. A person moves the coin between their own wallets, and the coin's age is reset as a result.",
+   "fix": "Wenn jemand einen Coin zwischen seinen eigenen Wallets verschiebt, wird dessen Alter zurückgesetzt, ohne dass dabei jemand Bitcoin verkauft.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 27,
+   "problem": "“Ein Tagesschlusskurs verfehlt … manche in Dollar runden Beträge” can sound as if the closing price itself falls short of those amounts. The limitation is that using the closing price fails to identify some amounts that were round in dollars.",
+   "fix": "An Tagen mit starken Kursbewegungen bleiben bei Verwendung des Tagesschlusskurses manche Beträge unerkannt, die in Dollar rund waren.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 35,
+   "problem": "In “nicht nur Daten”, readers are likely to understand “Daten” as data, the subject of the paragraph. The English contrasts block ranges with calendar dates.",
+   "fix": "weshalb wir Blockbereiche angeben, nicht nur Datumsangaben.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -58,7 +98,12 @@
  "responses": {
   "F1": "rejected: round 3, 'ausgibt' is the normal German verb for spending Outputs and is paired with 'erzeugt' for the new ones in the same line.",
   "F2": "rejected: round 3, 'Daten statt eines Bitcoin-Betrags enthalten' describes data carriers by function in context; wording preference.",
-  "F3": "rejected: round 3, the sentence contrasts 'erzeugten' with 'ausgegebenen' Outputs, so the subtraction is clear; no change."
+  "F3": "rejected: round 3, the sentence contrasts 'erzeugten' with 'ausgegebenen' Outputs, so the subtraction is clear; no change.",
+  "F4": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F5": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F6": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F7": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F8": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -79,7 +124,8 @@
     45,
     53
    ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "789b3fa016ed0cb40614018589d697c6e21ba6ab12a6f45a8eb615d083ac0a6e",
@@ -88,7 +134,109 @@
    "delta": [
     5
    ],
-   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)"
+   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "c4a99bec69e72029da8f6e75c34d67dcbacb738c4a808be04faba33a7aa2c74e",
+   "date": "2026-12-28",
+   "segments": 5,
+   "delta": [
+    5,
+    16,
+    24,
+    27,
+    35
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "b334f6221aec",
+  "b995b0fd1213",
+  "a00f4622c98c",
+  "295b865a9677",
+  "55dfddbe397e",
+  "a055c7d4d1be",
+  "f992e606b7b9",
+  "737fde34e565",
+  "a6afe4102eba",
+  "cbd816566a37",
+  "c20f8f65516e",
+  "7888c3d63dfd",
+  "e7c0e4ad79c1",
+  "89710c9be493",
+  "34e9c5531c24",
+  "4801374b40ed",
+  "aabc199f9b40",
+  "5fd106c010ac",
+  "1860761ea5d7",
+  "a1b8fc17a7b6",
+  "834ad39e4f7a",
+  "73f259cd0102",
+  "35b2654f2ac0",
+  "8f593f7f317a",
+  "5d4e8e223696",
+  "10532d10da89",
+  "7fa46894f6e1",
+  "7cea29ba5779",
+  "8f0a64e47a00",
+  "7332544a0cc3",
+  "b7eea17e20ff",
+  "4d7a78c6cbd5",
+  "a6fe82d23758",
+  "e46a65ed39fd",
+  "4d04e47407ae",
+  "9c9aba95c567",
+  "23616aa9b055",
+  "8e3e42c4b882",
+  "25739e73c84d",
+  "505930d64460",
+  "53a1e482274b",
+  "a41f44efdace",
+  "67e8651336f0",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "83c2e19c0665"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    1,
+    4,
+    5,
+    6,
+    8,
+    16,
+    24,
+    27,
+    35,
+    38,
+    44,
+    45,
+    53
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13907,
+   "tokens_out": 3912,
+   "cost_usd": 0.0335,
+   "verdict": "Only after the fixes below. The translation needs to distinguish bitcoin issued by the protocol from spent outputs, state clearly what the closing-price method misses, and resolve the other ambiguities before publication as a labelled translation.",
+   "findings": [
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8"
+   ]
   }
  ]
 }

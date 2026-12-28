@@ -34,6 +34,11 @@
   },
   {
    "kind": "text",
+   "en": "<code>collect013_odd.py</code> · <a href=\"/research/extraction/collect013_odd.py\" download>Download</a><br><span class=\"muted\">SHA-256 <code>9e26f2d30167cc66b3cb4db06868e23822c150e3a4f636b77a2c1262e5c96158</code></span><br>Used by: <a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/materials/\">An address gets bitcoin twice: do the dollar values match?</a>",
+   "tr": "<code>collect013_odd.py</code> · <a href=\"/research/extraction/collect013_odd.py\" download>ダウンロード</a><br><span class=\"muted\">SHA-256 <code>9e26f2d30167cc66b3cb4db06868e23822c150e3a4f636b77a2c1262e5c96158</code></span><br>使用している研究：<a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/materials/\">An address gets bitcoin twice: do the dollar values match?</a>［一つのアドレスが二度ビットコインを受け取るとき、ドルでの価値は一致するのか？］"
+  },
+  {
+   "kind": "text",
    "en": "<code>econ_scan.py</code> · <a href=\"/research/extraction/econ_scan.py\" download>Download</a><br><span class=\"muted\">SHA-256 <code>3d5fcd97db580d206071066a20e30e5fec1d6d344fb11d81d93679ec48ba0a5e</code></span><br>Used by: <a href=\"/research/does-anyone-price-in-bitcoin/materials/\">Is anything priced in bitcoin, or is it all dollars?</a>, <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/\">In 2014–25, big coins were spent more, but less so lately</a>",
    "tr": "<code>econ_scan.py</code> · <a href=\"/research/extraction/econ_scan.py\" download>ダウンロード</a><br><span class=\"muted\">SHA-256 <code>3d5fcd97db580d206071066a20e30e5fec1d6d344fb11d81d93679ec48ba0a5e</code></span><br>使用している研究：<a href=\"/research/does-anyone-price-in-bitcoin/materials/\">Is anything priced in bitcoin, or is it all dollars?</a>［ビットコイン建ての価格はあるのでしょうか、それともすべてドル建てなのでしょうか］、<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/\">In 2014–25, big coins were spent more, but less so lately</a>［大きなコインのほうがより多く使われたが、最近はその差が小さくなっている］"
   },
@@ -131,6 +136,21 @@
    "kind": "text",
    "en": "The study&#x27;s <code>code/study006.py</code> bins those daily histograms by currency, and <code>code/p006-export.py</code> writes the two published tables from them (<code>data/daily006_x.csv.gz</code> and <code>data/daily006_n.csv.gz</code>); <code>code/rebuild.py</code> turns those tables into every published result. The export step also needs the daily exchange-rate file, which the study names with its fingerprint in <code>study.json</code> (<code>fx_file</code>). The study&#x27;s data note was written before this program was published and still says it is not; that sentence is corrected with the study&#x27;s next version.",
    "tr": "研究の<code>code/study006.py</code>は、これらの日次ヒストグラムを通貨ごとのビンに分け、<code>code/p006-export.py</code>は、そこから公開している二つの表（<code>data/daily006_x.csv.gz</code>と<code>data/daily006_n.csv.gz</code>）を書き出します。<code>code/rebuild.py</code>は、それらの表から公開しているすべての結果を作ります。書き出しの段階には、日次の為替レートファイルも必要です。このファイルは、研究が<code>study.json</code>（<code>fx_file</code>）にフィンガープリントとともに記しています。研究のデータノートは、このプログラムの公開前に書かれたため、公開されていないと今も書いてあります。その一文は、研究の次の版で訂正します。"
+  },
+  {
+   "kind": "text",
+   "en": "collect013_odd.py (study: Do repeated bitcoin amounts now keep their dollar value?)",
+   "tr": "collect013_odd.py（研究：繰り返しのビットコイン金額は、いまドルでの価値を保つのか？）"
+  },
+  {
+   "kind": "text",
+   "en": "The held-out collector. It reads every block&#x27;s outputs and keeps, for receiving scripts in the held-out half only (plain SHA-256 of the script with an odd first byte), one short binary record per counted output under a run-only keyed hash of the script, so no script or address is stored. The study&#x27;s protocol manifest lists its fingerprint.",
+   "tr": "取り分けておいたデータの収集プログラムです。すべてのブロックの出力を読み、取り分けた半分の受取スクリプト（スクリプトの通常のSHA-256の先頭バイトが奇数のもの）についてだけ、カウント対象の出力ごとに短いバイナリ記録を一つ残します。記録には、その実行でのみ使う鍵によるスクリプトのハッシュを使うため、スクリプトもアドレスも保存されません。研究のプロトコルの一覧に、このファイルのフィンガープリントが載っています。"
+  },
+  {
+   "kind": "text",
+   "en": "Its records are deleted after the series are built and are never published. The series code and the analysis script that turned them into the study&#x27;s <code>data/results.json</code> are frozen and not published, because their usage notes name internal machine settings; their fingerprints are in the study&#x27;s protocol manifest. The study&#x27;s <code>code/rebuild.py</code> turns <code>results.json</code> into every published table and chart.",
+   "tr": "この記録は系列を作ったあとに削除され、公開されることはありません。記録を研究の <code>data/results.json</code> に変換した系列コードと分析スクリプトは凍結されており、使い方の注記にマシン内部の設定名が含まれるため公開していません。それらのフィンガープリントは研究のプロトコルの一覧にあります。研究の <code>code/rebuild.py</code> が、<code>results.json</code> から公開済みのすべての表とチャートを作ります。"
   },
   {
    "kind": "text",

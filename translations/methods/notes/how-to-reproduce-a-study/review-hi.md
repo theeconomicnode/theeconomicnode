@@ -36,3 +36,12 @@ Only after the fixes below. The Hindi needs to preserve the exact-match claim, k
 ## Could not verify
 
 - Whether the Hindi titles in square brackets match the titles used on the linked Hindi pages; those pages were not supplied.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [6, 26, 29] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. The Hindi study title asks about valuation rather than the currency in which prices are set.
+
+- **F13** (major, segment 6): “क्या कुछ bitcoin में आँका जाता है” can mean “is anything valued or assessed in bitcoin?” The English asks whether prices are set in bitcoin rather than in dollars.  
+  Proposed fix: [क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सभी कीमतें डॉलर में तय होती हैं?]

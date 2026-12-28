@@ -22,3 +22,12 @@ Only after the fixes below. The title and heading should preserve the invitation
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [9] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Only after the fix below.
+
+- **F6** (major, segment 9): “Eine falsche Zahlenangabe” narrows “numerical error” to an incorrectly stated figure. The English also covers errors in calculations or other numerical work.  
+  Proposed fix: Einen sachlichen oder numerischen Fehler.

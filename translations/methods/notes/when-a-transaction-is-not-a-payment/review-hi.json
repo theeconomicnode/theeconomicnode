@@ -134,6 +134,30 @@
    "segment": 43,
    "problem": "The bracketed title repeats “bitcoin में आँका जाता है,” which suggests valuation or estimation rather than the currency in which a price is set.",
    "fix": "[क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सारी कीमतें डॉलर में तय होती हैं?]"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“शेष राशि, शुल्क घटाकर, वापस खुद के लिए” says the remainder is for the wallet itself, but does not clearly say that the second output sends it back to that same wallet.",
+   "fix": "वॉलेट दो आउटपुट बनाता है: एक में पाने वाले को 30,000 sats भेजे जाते हैं, और दूसरे में शुल्क घटाने के बाद बची राशि उसी वॉलेट में वापस भेजी जाती है।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 31,
+   "problem": "“डॉलर में राउंड फ़िगर वाली राशि के आउटपुट के हिस्से” and the parallel bitcoin phrase can be read as referring to a portion of the outputs themselves. The shares are proportions of counted outputs whose amounts are round in each currency.",
+   "fix": "इसलिए अध्ययन चेंज समेत हर आउटपुट गिनता है और साफ़ कहता है कि चेंज से कुल आउटपुट में उन आउटपुट का अनुपात बदल सकता है जिनकी राशि डॉलर में राउंड फ़िगर है, या उन आउटपुट का अनुपात जिनकी राशि बिटकॉइन में राउंड फ़िगर है। डेटा से चेंज को अलग नहीं किया जा सकता।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 32,
+   "problem": "“एक मापा गया हिस्सा आउटपुट का वर्णन करता है” reads as though a measured portion describes the outputs. The English distinguishes a proportion calculated from recorded outputs from a proportion based on the amounts people intended to pay.",
+   "fix": "मापा गया अनुपात आउटपुट का है, जिनमें भुगतान, चेंज और हस्तांतरण शामिल हैं। यह उन राशियों का अनुपात नहीं है जिनका भुगतान करने का लोगों का इरादा था।",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -155,7 +179,10 @@
   "F8": "fixed: text edited 2026-12-23; the edited segments go to the next minimal-diff review",
   "F12": "fixed: text edited 2026-12-23; the edited segments go to the next minimal-diff review",
   "F13": "fixed: text edited 2026-12-23; the edited segments go to the next minimal-diff review",
-  "F14": "fixed: text edited 2026-12-23; the edited segments go to the next minimal-diff review"
+  "F14": "fixed: text edited 2026-12-23; the edited segments go to the next minimal-diff review",
+  "F16": "fixed: segment 13: the two outputs now read as one sending to the recipient and one sending the remainder, minus the fee, back to the same wallet",
+  "F17": "fixed: segment 31: the two shares are now proportions of counted outputs whose amounts are round in dollars or in bitcoin, not 'a share of outputs'",
+  "F18": "fixed: segment 32: 'मापा गया हिस्सा आउटपुट का वर्णन करता है' replaced by a proportion of recorded outputs, set apart from a proportion of the amounts people intended to pay"
  },
  "carried_over": [
   {
@@ -168,7 +195,89 @@
     32,
     34
    ],
-   "reason": "round-1 fixes: hedges, evidence wording, number references"
+   "reason": "round-1 fixes: hedges, evidence wording, number references",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "a6d1028eac7f",
+  "c999b0ac65e1",
+  "505eb13f1714",
+  "5c2a7be38ae6",
+  "a134f052e900",
+  "a08751a90500",
+  "f992e606b7b9",
+  "737fde34e565",
+  "8dbb1fd55ba5",
+  "f18494ed1a07",
+  "a29dfe39b6ca",
+  "949fd3f6afc7",
+  "a43d2dcace93",
+  "f8aa5bed627f",
+  "fdc5f77a216e",
+  "65394027e707",
+  "acaac5fc9442",
+  "898c2a7d9b99",
+  "27c324a76bc2",
+  "c4ee074c2aa5",
+  "a28716be2806",
+  "1984bb553786",
+  "f99470d8ef87",
+  "a7eb81e1382b",
+  "d5577e9b0445",
+  "7cc5078c5932",
+  "3f5434cac12d",
+  "acd86b5afab3",
+  "df22fbe6cd3a",
+  "85bebcb39350",
+  "5be47db84213",
+  "bf0c6be9211a",
+  "2dcb18cd60b0",
+  "dc61caccc20c",
+  "4b01d6ac29a3",
+  "a5a1bd06e98d",
+  "4775f9e74e19",
+  "840cae0096b3",
+  "1b7fe8d3f824",
+  "8ec2649b372f",
+  "9c9aba95c567",
+  "a5c3634d8f00",
+  "075790f4c36d",
+  "25739e73c84d",
+  "505930d64460",
+  "53a1e482274b",
+  "a41f44efdace",
+  "49bc5b54e6be",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "317d9fbe67ea"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    13,
+    31,
+    32,
+    34
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13442,
+   "tokens_out": 3187,
+   "cost_usd": 0.0294,
+   "verdict": "Only after the fixes below. The translation should make clear where the change goes and that the reported shares are proportions of recorded outputs, not of amounts people intended to pay.",
+   "findings": [
+    "F16",
+    "F17",
+    "F18"
+   ]
   }
  ]
 }

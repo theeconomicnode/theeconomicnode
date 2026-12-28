@@ -1,7 +1,7 @@
 {
  "page": "/questions/amounts-round-currency/",
  "lang": "tr",
- "translation_sha256": "da14b491ea2bcdd1de0f37543e1c694b15034ccb8682bec336502d80d777ffd6",
+ "translation_sha256": "5fcee316ed19d8ebe597c5d6c69b904e01a5ddf1dc9cc0bd8813b1d4c9c40466",
  "source_sha256": "c55907a8c7db8b5afcf7db44c26062c0ff0b31837346834fd1dfd24fa9f4999c",
  "round": 1,
  "reviewer": "openai",
@@ -71,6 +71,22 @@
    "segment": 13,
    "problem": "The bracketed Turkish title, “Bitcoin tutarları yuvarlak dolar rakamlarına denk geliyor mu?”, omits the concrete example “like $50”.",
    "fix": "Keep the English link unchanged and replace the bracketed title with “[Bitcoin tutarları 50 dolar gibi yuvarlak dolar değerlerine denk geliyor mu?]”."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Her 100 tutardan yaklaşık 2,7’si” reads as the total number of round dollar amounts per 100, not the excess over the number expected from nearby amounts. “Fazla yuvarlak” can also be read as describing how round the amounts were.",
+   "fix": "2020'den Kasım 2026'ya kadar, 10.000 doların altındaki her 100 tutarda, yakın değerlerdeki tutarlara bakılarak beklenenden yaklaşık 2,7 daha fazla yuvarlak dolar tutarı vardı.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Boyutlara” suggests physical dimensions and does not tell readers that the link lists commissioned analyses of different scopes.",
+   "fix": "<a href=\"/work-with-us/\">Farklı kapsamlardaki analiz seçeneklerini ve örnek soruları inceleyin</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -82,7 +98,9 @@
   "F4": "rejected: meaning preserved; \"hemen üstündeki ve altındaki tutarların vereceğinden\" renders \"than the amounts just above and below it would give\" as in the English",
   "F5": "rejected: meaning preserved; \"fazlalık\" renders \"excess\" in the English sentence about how often amounts were round, and the hedge that the study cannot tell which is unchanged",
   "F6": "rejected: wording preference; citation title kept in Turkish with a gloss, and the $50 example is in the English link text beside it",
-  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F7": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F8": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -92,7 +110,8 @@
    "delta": [
     2
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "20277af95c0a1f492f4f22a194d9841338eda1b32cab4ca5b73f7ce5540b052c",
@@ -101,7 +120,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "992df0e7990bb0d8d0768c5dbac92555d63c494b409a23cf01f89d5b1b8fc4b0",
@@ -112,7 +132,58 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "da14b491ea2bcdd1de0f37543e1c694b15034ccb8682bec336502d80d777ffd6",
+   "date": "2026-12-28",
+   "segments": 2,
+   "delta": [
+    2,
+    15
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "41b77455a0fa",
+  "182736f06392",
+  "07674c4c87b2",
+  "ebaad0ace6cc",
+  "45654448e10c",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "277a1fd70b98",
+  "4ef529c93f7d",
+  "607ffc3a7361",
+  "645a29a2ee0b",
+  "f4c0664921d5",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "09f448fcdb80",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12186,
+   "tokens_out": 1321,
+   "cost_usd": 0.0188,
+   "verdict": "Only after the fixes below. The description obscures the study’s main numerical comparison, and the link text should make clear that it points to analysis options of different scopes.",
+   "findings": [
+    "F7",
+    "F8"
+   ]
   }
  ]
 }

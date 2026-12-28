@@ -18,6 +18,12 @@ import re
 NOCHG = 'No number or finding changed.'
 
 HAND = {
+ ('would-new-bitcoin-signatures-cost-more-than-small-coins-hold', 1): (
+  'The finding sentence said nearly half of Bitcoin\'s coins would cost more than they hold, without saying that this depends on the fee price. '
+  'It holds at the main fee price tested, 5 sats per unit of size. At 1 sat, the lowest tested, only about 1 in 100 coins would, with or without '
+  'the lightest new signature. The sentence, the chart title and the summaries now say that the result is for one fixed fee price. A chart note, a count of which '
+  'expectations held, a start date and one small figure were also corrected.',
+  'Wording, labels and one added comparison row. No test result changed.'),
  ('small-bitcoin-coins-are-spent-more-often', 0): (
   'First published after a rebuild. An earlier draft was never published: when we rebuilt it on corrected data, '
   'two of its main results moved from supported to unresolved.', 'Changed two main results before first publication; see the study.'),
@@ -45,10 +51,22 @@ HAND = {
   'against 66 in 2014–19 and 9 in 2023–25). The article now says 2020–22 depends on how you count, and the methods section shows both measures side by side. '
   'A statement about the order in which one test was run was also corrected. The article was rewritten in shorter sentences, and chart titles, colors and notes were revised.',
   'Wording, charts and added method detail. No number, finding or conclusion changed.'),
+ ('big-bitcoin-coins-move-faster-but-the-gap-has-narrowed', 17): (
+  'Several lines said more than the figures show. A chart title said big coins were spent "as often as lately" in 2026. The study only tested that the rate was at most half its '
+  '2020–22 level, and the title now compares 2026 with 2020–22. The figures 54 times and 6.5 times are estimates across all eight coin sizes, and the summary now calls them estimates. A chart title gave a fall '
+  'from 44 to 17 times a year and left out the rise to 74 in between. The summary and captions now say "the smallest tested", because coins under 1,000 sats were left out. One next question '
+  'dated the growth of middle-sized coins to after 2020, when most of it came earlier.',
+  'Wording, chart titles and captions. No number, test, finding or conclusion changed.'),
  ('bitcoins-six-confirmation-bunching-shrank-to-a-seventh', 1): (
   'Headline changed from "On Bitcoin, coins an hour old were spent unusually often, then far less so" to "After an hour, was bitcoin spent more often than usual?". '
   'The one-sentence finding was reworded in plainer terms. The article was rewritten in shorter sentences and a new order, and a new main chart shows the yearly values as plain bars. '
   'The page address is unchanged.', 'Wording, order and chart presentation. No number, finding, period or limit changed.'),
+ ('bitcoins-six-confirmation-bunching-shrank-to-a-seventh', 2): (
+  'Labels that did not match what the study measures were corrected. A label inside the month-by-month chart called November 2018 the "biggest single step down". It is where splitting the months into two levels fits best; '
+  'three other months fell more. The main chart and the short summary gave about 26 and 4 more coins "for every 100 expected"; those figures are percentage points, measured against other nearby ages, and now say so. '
+  'The month-by-month chart\'s title said the pattern "faded", though our test that it had faded in every year from 2022 to 2025 failed; it now says the pattern shrank. One methods note about the code was wrong and was corrected, '
+  'a sentence that read as if the six-confirmation habit caused the pattern now says the record cannot show that, and the question shown with the study now asks what was measured. Two sentences gave the bump in 2019 to 2021 as about 10 points and now say about 11, as the yearly values show.',
+  'Wording, labels, chart text and one rounded figure in the text. No measured value, test result, finding or conclusion changed.'),
  ('does-anyone-price-in-bitcoin', 'last'): (
   'One sentence was removed from the article: the general remark that the study "says nothing about bitcoin as an investment". The four chart titles now match the titles on the chart images. '
   'Method detail was added on how each measure is worked out and how two pairs of figures that round alike fit together, and a citation that gave the wrong date for an earlier revision '

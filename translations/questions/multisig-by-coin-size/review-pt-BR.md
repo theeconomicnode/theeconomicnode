@@ -30,3 +30,16 @@ Only after the fixes below. The description omits a limitation, the fourfold com
 ## Could not verify
 
 - Segment 2: the English ends at “This counts,” so what the final clause says cannot be verified.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The description needs to state exactly what was counted and compared, and the offer needs to make clear what the analysis includes and what the link leads to.
+
+- **F10** (critical, segment 2): “Trava com várias chaves” can imply that several keys were required, whereas the study counted locks that listed several keys. It also switches from the page’s term “bloqueio.” The phrase “mais de quatro vezes mais que” leaves the frequency comparison implicit and makes the multiplier ambiguous.  
+  Proposed fix: De 2017 a 2025, bloqueios que listavam várias chaves apareceram em moedas de bitcoin de tamanho intermediário com mais de quatro vezes a frequência observada nas moedas muito pequenas.
+- **F11** (major, segment 14): “Sobre a blockchain pública do Bitcoin” makes the blockchain sound like the required topic rather than the data source. In “uma nota curta sobre o método, os dados e o código,” the data and code read as topics covered by the note, not as separate deliverables. The note should also use the glossary term “nota metodológica.”  
+  Proposed fix: Fazemos análises com base na blockchain pública do Bitcoin, cada uma voltada para uma única pergunta. Uma análise focada responde a uma pergunta, segue um único método explicitado e é entregue com uma nota metodológica breve, além dos dados e do código.
+- **F12** (major, segment 15): “Veja os tamanhos” does not identify what comes in different sizes. On a page about coin size, readers can mistake the link for more information about coins rather than the available scopes of commissioned work.  
+  Proposed fix: <a href="/work-with-us/">Veja as opções de escopo e exemplos de perguntas</a>

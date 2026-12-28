@@ -64,6 +64,14 @@
    "segment": 18,
    "problem": "“उसे चुनौती दें” reads as a general or confrontational challenge rather than an invitation to raise an objection to a study.",
    "fix": "अगर आपको लगता है कि कोई अध्ययन गलत है, तो कृपया <a href=\"/challenge/\">उस पर आपत्ति दर्ज करें</a>।"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "“दोनों की गारंटी नहीं दे सकते” can mean that accuracy and availability cannot both be guaranteed, leaving open the possibility that one is. “Can't guarantee either” rules out each guarantee separately.",
+   "fix": "हम इन्हें सही और उपलब्ध रखने का प्रयास करते हैं, लेकिन न तो इनके सही होने की गारंटी दे सकते हैं, न इनके उपलब्ध होने की।",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -72,7 +80,8 @@
   "F4": "rejected: meaning preserved; \"चुनौती\" is the term used for this page's own link and heading across the Hindi pages (20 uses); wording preference, one-round policy Dec 23 2026",
   "F5": "rejected: meaning preserved; the link text matches the Hindi heading of the challenge page; wording preference, one-round policy Dec 23 2026",
   "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
-  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F6": "fixed: segment 12: 'दोनों की गारंटी नहीं' replaced by a separate denial of each guarantee (neither accuracy nor availability)"
  },
  "carried_over": [
   {
@@ -83,7 +92,47 @@
     10,
     12
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "477e658b7ed8",
+  "339fc460116f",
+  "15411e70e790",
+  "57d474e9ed36",
+  "0bb440794ee9",
+  "e93810ad845c",
+  "bd49018a1275",
+  "bc6d8c35b54c",
+  "a1d2ada0d103",
+  "9d638e616b16",
+  "31241bd4f7a6",
+  "a60718bd1338",
+  "9ae3c0a323bd",
+  "611aff4ed672",
+  "6c295b394f22",
+  "21cbb4b65e15",
+  "23e3074c782f",
+  "fb7516d15a97",
+  "724d9db46959",
+  "5924a863ef3b"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    10,
+    12
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11630,
+   "tokens_out": 489,
+   "cost_usd": 0.0141,
+   "verdict": "Only after the fix below. The Hindi must make clear that neither accuracy nor availability is guaranteed.",
+   "findings": [
+    "F6"
+   ]
   }
  ]
 }

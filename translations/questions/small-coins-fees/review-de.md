@@ -31,3 +31,22 @@ Only after the fixes below. The German needs to distinguish fees assigned to coi
 
 - Segment 2: The English description ends at “That shows where”; the rest of that sentence is unavailable.
 - Segment 8: The material does not establish whether “in advance” refers to testing the years or selecting them.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The description needs to identify what the Coins are and make clear that their share of all bitcoin refers to 2025. The offer text needs clearer wording for the analysis options, the use of blockchain data, and the turnaround time.
+
+- **F10** (critical, segment 2): “Des gesamten Bitcoin” can be read as referring to one whole bitcoin rather than the total bitcoin supply. The clause also leaves implicit that the supply share is for 2025, which the English states explicitly.  
+  Proposed fix: obwohl diese Coins in diesem Jahr weniger als ein halbes Prozent des gesamten Bitcoin-Bestands enthielten.
+- **F11** (major, segment 2): In the standalone description, “Coins unter 0,01 Bitcoin” leaves a general reader to infer that Coins are separate pieces of bitcoin, not different cryptocurrencies.  
+  Proposed fix: 2025 wurden einzelnen Stücken Bitcoin (Coins) von jeweils weniger als 0,01 Bitcoin etwa 57 % der Bitcoin-Gebühren zugeordnet
+- **F12** (major, segment 13): “Mit einem anderen Datenschnitt” can be read as using a different data snapshot or cutoff rather than testing a differently defined slice of the data.  
+  Proposed fix: Möchten Sie das für einen anderen Zeitraum oder mit einer anderen Abgrenzung der Daten prüfen lassen?
+- **F13** (major, segment 14): “Auf der öffentlichen Bitcoin-Blockchain durchführen” can imply that the analysis itself is executed on-chain, rather than that it uses data from the public blockchain.  
+  Proposed fix: Wir führen anhand von Daten aus der öffentlichen Bitcoin-Blockchain Analysen zu jeweils einer Frage durch.
+- **F14** (critical, segment 15): “2 bis 3 Werktage” can count Saturdays in German and thus changes how readers may calculate the stated turnaround of “2 to 3 business days.”  
+  Proposed fix: Eine fokussierte Analyse beginnt bei 1.000 US-Dollar und dauert in der Regel 2 bis 3 Arbeitstage.
+- **F15** (major, segment 15): “Größen” reads like a reference to physical sizes and does not tell readers that the link lists different scopes of commissioned work.  
+  Proposed fix: <a href="/work-with-us/">Leistungsumfänge und Beispielfragen ansehen</a>

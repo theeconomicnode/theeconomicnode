@@ -47,3 +47,22 @@ Only after the fixes below. The Turkish needs to preserve the scope of the title
 
 - Whether “Neyi göstermiyor” in segment 36 exactly matches the heading used in the Turkish studies; those headings were not supplied.
 - Whether the script is actually below segment 39, as “Aşağıdaki betik” says; the script body and rendered layout were not supplied.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [1, 2, 4, 58] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The title and repeated question shift the scope, the description obscures two of the transaction examples and leaves a technical term unexplained, and the citation does not preserve the English title.
+
+- **F18** (major, segment 1): “Her Bitcoin işlemi neden her zaman” adds “always” and shifts the question from why some Bitcoin transactions are not payments to why each transaction is not a payment every time.  
+  Proposed fix: Neden her Bitcoin işlemi bir ödeme değildir?
+- **F19** (major, segment 2): “göndericiye geri gönderebilir” leaves out what is sent back and does not explicitly identify the recipient as the transaction’s own sender.  
+  Proposed fix: parayı işlemin kendi göndericisine geri gönderebilir
+- **F20** (major, segment 2): The comma before “kendi coin'lerinizi taşıyabilir” drops “or just,” obscuring that a transaction can do nothing more than move the reader’s own bitcoin.  
+  Proposed fix: Replace “, kendi” with “ ya da yalnızca kendi”.
+- **F21** (major, segment 2): “coin'lerinizi” is unexplained in the standalone description, so readers may take it to mean whole bitcoins or types of cryptocurrency rather than separate pieces of bitcoin.  
+  Proposed fix: Replace “coin'lerinizi taşıyabilir” with “coin'lerinizi (ayrı bitcoin parçalarını) aktarabilir”.
+- **F22** (major, segment 4): “Her Bitcoin işlemi neden her zaman” introduces a frequency claim instead of asking why not every Bitcoin transaction qualifies as a payment.  
+  Proposed fix: Neden her Bitcoin işlemi bir ödeme değildir?
+- **F23** (major, segment 58): The citation replaces the official English title with “Her Bitcoin işlemi neden her zaman bir ödeme değildir?”, which also adds “always.” The English title must be retained and followed by the corrected Turkish title in square brackets.  
+  Proposed fix: The Economic Node (2026). Why isn&#x27;t every Bitcoin transaction a payment? [Neden her Bitcoin işlemi bir ödeme değildir?]. Yöntem notu. https://theeconomicnode.com/methods/notes/when-a-transaction-is-not-a-payment/

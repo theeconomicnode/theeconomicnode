@@ -1,7 +1,7 @@
 {
  "page": "/questions/slow-blocks-fees/",
  "lang": "hi",
- "translation_sha256": "9a572b0f815577e4788b36fd870efd5e886d494c7d5d652cddfb33abc1c93289",
+ "translation_sha256": "a167c5f2614b864afb25e876c80763a12c03fd6d0e1c747c061a9d14bfaac027",
  "source_sha256": "8d90de8f1e0046ea633412969945cf1743a9f2cc359192084fedaef25c78b3f1",
  "round": 1,
  "reviewer": "openai",
@@ -78,6 +78,54 @@
    "segment": 10,
    "problem": "“बिटकॉइन की कीमत में बदलाव का समायोजन किया” can mean that the study adjusted the price change itself. The English says the analysis adjusted for that change and no other factor.",
    "fix": "विश्लेषण में केवल बिटकॉइन की कीमत में बदलाव को ध्यान में रखकर समायोजन किया गया था, इसलिए माँग में बदलाव से इस पैटर्न का कुछ हिस्सा समझाया जा सकता है।"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“बिटकॉइन की कीमत में बदलाव के लिए समायोजन किया” can read as an adjustment made to change the price. The price change was the only factor the study adjusted for.",
+   "fix": "विश्लेषण में केवल बिटकॉइन की कीमत में हुए बदलाव को ध्यान में रखकर समायोजन किया गया। इसलिए माँग में बदलाव से इस पैटर्न की कुछ हद तक व्याख्या हो सकती है।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“डेटा को किसी और तरह बाँटकर” implies that the data must be divided differently. A different cut can instead mean selecting a different part of the data.",
+   "fix": "क्या आप चाहेंगे कि यही जाँच किसी दूसरी अवधि के लिए या डेटा के किसी दूसरे हिस्से पर की जाए?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“सार्वजनिक Bitcoin ब्लॉकचेन पर … विश्लेषण करते हैं” can imply that the analysis is performed on the blockchain itself rather than using its public records.",
+   "fix": "हम सार्वजनिक Bitcoin ब्लॉकचेन के डेटा का विश्लेषण करते हैं। हर विश्लेषण एक प्रश्न पर केंद्रित होता है।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“पद्धति पर एक छोटा नोट” paraphrases the name of the deliverable instead of using the fixed label “पद्धति नोट”.",
+   "fix": "इसके साथ एक छोटा पद्धति नोट, डेटा और कोड दिए जाते हैं।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“लिखित में तय किए जाते हैं” says the scope and fee are set in writing but does not make clear that both parties agree to them.",
+   "fix": "काम के अंतिम दायरे और शुल्क पर लिखित सहमति होती है।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“आकार” does not tell readers that “sizes” refers to options for the scope of commissioned work, not physical dimensions or document length.",
+   "fix": "<a href=\"/work-with-us/\">काम के दायरे के विकल्प और सवालों के उदाहरण देखें</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -88,7 +136,13 @@
   "F4": "rejected: meaning preserved; the Hindi follows the English definition \"one piece of bitcoin waiting to be spent\"; audit rule: never explain or complete",
   "F5": "rejected: meaning preserved; \"रोज़ 10% कम ब्लॉक\" renders \"10% fewer blocks a day\" and \"about a third higher\" is unchanged; wording preference",
   "F6": "rejected: meaning preserved; \"यह वह नहीं जो किसी उपयोगकर्ता ने चुकाया\" renders the English \"Not what a user paid\", which says the figure is a per-space fee and not a user's total",
-  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F8": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F9": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F10": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F11": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F12": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F13": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -98,7 +152,8 @@
    "delta": [
     10
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "6346ce1095c328c293e696c6172cc07f7e81c5fcdccc2b597ea88c6d81c52d45",
@@ -109,7 +164,63 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "9a572b0f815577e4788b36fd870efd5e886d494c7d5d652cddfb33abc1c93289",
+   "date": "2026-12-28",
+   "segments": 3,
+   "delta": [
+    10,
+    14,
+    15
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "a54fb39bba4c",
+  "edd4859411c9",
+  "07674c4c87b2",
+  "578a0fbbaf9e",
+  "cdbdf4210484",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "d749f655fd3a",
+  "4ef529c93f7d",
+  "83d1606214ed",
+  "645a29a2ee0b",
+  "2c354c04f62f",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "65b48cfa83d9",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    10,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12378,
+   "tokens_out": 2410,
+   "cost_usd": 0.0244,
+   "verdict": "Only after the fixes below. The translation preserves the study’s uncertainty, but the wording needs to distinguish what the study adjusted for, what data a follow-up could examine, and what the commissioned work includes.",
+   "findings": [
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13"
+   ]
   }
  ]
 }

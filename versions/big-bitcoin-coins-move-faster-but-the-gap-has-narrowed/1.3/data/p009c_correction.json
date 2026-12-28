@@ -1,0 +1,26 @@
+{
+ "applies_to": "gates/study-09/p009c-run/results009c.json (frozen run, unchanged)",
+ "date": "2026-12-12",
+ "reason": "Outside methods review study-09-v1-r1 finding 2: for coins re-spent within a day the upper stock bound exceeds the whole 100+ BTC stock, so the residual stock is non-positive; the frozen code treated that as a negative turnover and wrote outcome 'supported' and era2_no_longer_exceptional true.",
+ "rule": "A non-positive residual stock at a bound means that bound gives no finite turnover, not a negative one.",
+ "H3": {
+  "outcome": "not supported",
+  "reduction_max_frozen_bounds": 0.4719,
+  "reduction_max_daily_grid_check": 0.4717,
+  "reduction_min": null,
+  "b8_turnover_era2": 74.428,
+  "ex10k_turnover_era2_min": 39.308,
+  "ex10k_turnover_era2_max": null
+ },
+ "secondary_era2_no_longer_exceptional": {
+  "outcome": "unresolved",
+  "ratio_lower_bound": 0.69,
+  "ratio_upper_bound": null
+ },
+ "not_used": "H3 fields for heldout_2026 (10,000+ BTC share, age, ex-10k bounds): cohort data not aligned with the December 8 cutoff.",
+ "reading_rules": [
+  "Bootstrap intervals describe sensitivity to particular months, not population sampling uncertainty.",
+  "Turnover measures coin movement, not economic transfers; internal wallet movements and change outputs are included."
+ ],
+ "grid_check": "gates/study-09/p009c-checks/bounds_on_daily_grid.py -> bounds_on_daily_grid.json (post-run check; the frozen run is not replaced)"
+}

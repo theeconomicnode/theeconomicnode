@@ -32,3 +32,18 @@ Only after the fixes below. The material discrepancies concern what sponsors can
 ## Could not verify
 
 - Whether “Mit uns arbeiten” is the approved German title of the linked “Work With Us” page in segment 16; the destination page’s title was not supplied.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [5, 14, 28, 37] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segments 5 and 14 need no material changes.
+
+- **F11** (major, segment 28): „Konflikte werden … vereinbart“ reads as if the parties agree to the conflicts themselves, rather than agreeing before work starts on how to handle conflicts of interest.  
+  Proposed fix: Vor Beginn der Arbeit wird vereinbart, was der Auftrag umfasst, was vertraulich bleibt und wie mit Interessenkonflikten umgegangen wird.
+- **F12** (major, segment 28): „Beratungskunden“, „Kunde“ and „Kundendaten“ switch away from „Auftraggeber“, the term used in the surrounding disclosure rules. That makes it unclear whether the final sentence protects the same clients as the general paid-work rule.  
+  Proposed fix: Use „Auftraggeber von Beratungsleistungen“, „ein Auftrag für einen Auftraggeber, der …“, „private Daten des Auftraggebers“ and „Sonst wird nichts über den Auftraggeber offengelegt.“
+- **F13** (major, segment 37): „Wir veröffentlichen nur Aggregate“ leaves the privacy guarantee unclear to a general reader: „Aggregate“ can suggest machinery rather than data combined into summaries.  
+  Proposed fix: Wir veröffentlichen nur zusammengefasste Daten.
+- **F14** (major, segment 37): „welche Seiten und Links Leser bringen“ can be read as asking which pages and links readers bring, rather than which pages and links send readers to the site.  
+  Proposed fix: um zu erfahren, über welche Seiten und Links Leserinnen und Leser zu uns gelangen.

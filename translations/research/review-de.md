@@ -18,3 +18,22 @@ Only after the fixes below. The translation shifts what the register says it lis
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [4, 10, 12, 19, 21, 29] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The German leaves several references unclear, including whose public record is used, which publications contain no findings, and what event the protocol timestamp is compared with.
+
+- **F4** (major, segment 4): “ihrer öffentlichen Aufzeichnung” can refer to the people or to the economy just mentioned. The English refers to Bitcoin’s public record.  
+  Proposed fix: anhand der öffentlich einsehbaren Aufzeichnungen des Bitcoin-Netzwerks
+- **F5** (major, segment 4): “nennen die Daten und früheren Arbeiten” says they are mentioned, not that they are credited as sources.  
+  Proposed fix: und weisen die Daten und früheren Arbeiten, die wir verwenden, als Quellen aus.
+- **F6** (major, segment 10): “Es enthält keine Befunde” has no clear antecedent. The English says that the methods note contains no findings, not that the research yields none.  
+  Proposed fix: Die Methodennotiz enthält keine Befunde.
+- **F7** (major, segment 12): “Es enthält keine Befunde” can be read as referring to “was wir veröffentlichen” generally. The English refers only to the guide.  
+  Proposed fix: Der Leitfaden enthält keine Befunde.
+- **F8** (major, segment 21): “falls vorhanden … wo wir einen haben” makes a single availability condition read like two conditions, and “welches von beiden” leaves implicit that the study identifies which evidence it uses.  
+  Proposed fix: <b>Die Methode und ihr eingefrorenes Protokoll.</b> Die Tests und die Regeln dafür, wann sie als bestanden oder nicht bestanden gelten, mit einem Beleg dafür, wann sie festgelegt wurden: Wenn uns ein vor der Durchführung der Analyse erstellter Bitcoin-Zeitstempel vorliegt, dient dieser als Beleg, andernfalls unsere interne Aufzeichnung. Die Studie gibt an, welcher Beleg verwendet wurde.
+- **F9** (major, segment 29): “vor oder nach dem Lauf kam” does not tell a general reader what “Lauf” refers to. The comparison is with the same analysis described as “Durchführung der Analyse” in segments 8 and 21.  
+  Proposed fix: ob der Bitcoin-Zeitstempel vor oder nach der Durchführung der Analyse gesetzt wurde.

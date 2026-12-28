@@ -1,8 +1,8 @@
 {
  "page": "/podcast/",
  "lang": "vi",
- "translation_sha256": "83f640539eab69feb42c380ba2661cce233a2e1c7f4b254c085d812049b8c717",
- "source_sha256": "d56a0c8256bdd685a1f26c4c0827147f7ecabf999756dcaa8f5495a598bf74fd",
+ "translation_sha256": "5ceeb75aafc58cd7d818c72e50d418c0e6eeb007dd2eea632c3d9165052ca2a9",
+ "source_sha256": "088b74fb2d772d384c429ca9284ef01650f44432269fe11a7d96980d07351368",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -127,6 +127,22 @@
    "segment": 20,
    "problem": "The link label “Is anything priced in bitcoin, or is it all dollars?” lacks the required Vietnamese title.",
    "fix": "Is anything priced in bitcoin, or is it all dollars? [Có thứ gì được định giá bằng bitcoin không, hay tất cả đều được định giá bằng đô la Mỹ?]"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "“Chữ ký Bitcoin mới có tốn hơn…” can be read as a question about what new signatures already cost, rather than what they would cost if Bitcoin adopted them. “Coin siêu nhỏ” can suggest physical size and leaves “coin” unexplained; the comparison is with the amount of bitcoin in a very low-value coin. The link also omits the original English study title.",
+   "fix": "Replace the study link text with: Would new Bitcoin signatures cost more than tiny coins hold? [Nếu Bitcoin dùng chữ ký mới, liệu chi phí sẽ vượt quá lượng bitcoin trong một coin có giá trị rất nhỏ (mỗi coin là một phần bitcoin riêng biệt) hay không?]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“Do Bitcoin amounts match round dollar figures, like $50?” is left entirely in English. Keep the original study title, but add its Vietnamese translation so readers can understand the question without following the link.",
+   "fix": "Replace the study link text with: Do Bitcoin amounts match round dollar figures, like $50? [Khi quy đổi sang đô la Mỹ, các số tiền bằng bitcoin có khớp với những số tròn như $50 không?]",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -146,7 +162,9 @@
   "F11": "rejected: same as F6; titles stay in English link text.",
   "F12": "rejected: same as F6; titles stay in English link text.",
   "F13": "rejected: same as F6; titles stay in English link text.",
-  "F14": "rejected: same as F6; titles stay in English link text."
+  "F14": "rejected: same as F6; titles stay in English link text.",
+  "F15": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F16": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -154,11 +172,74 @@
    "date": "2026-12-26",
    "segments": 3,
    "delta": [
-    12,
     13,
     14
    ],
    "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated"
+  },
+  {
+   "from_translation_sha256": "83f640539eab69feb42c380ba2661cce233a2e1c7f4b254c085d812049b8c717",
+   "date": "2026-12-28",
+   "segments": 2,
+   "delta": [
+    12,
+    16
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "8debe4d3d758e3bcd0d460a13e667f1eb4911f09af1229e17e60afdcfbe3b159",
+   "date": "2026-12-28",
+   "segments": 1,
+   "delta": [
+    12
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "f3f610fc6cfb",
+  "71b59e3a7808",
+  "e0f2eab22a7e",
+  "c2968ba44874",
+  "e2828688cfe0",
+  "7c521ac899b7",
+  "dcf3132c777e",
+  "0f2eb0b4713d",
+  "f624310ba4c5",
+  "fff63b9dfab5",
+  "4abadb74e68d",
+  "c7f8d7d0ccee",
+  "683bfa03a5d3",
+  "1a6bf22d6871",
+  "7bc425abef94",
+  "2f39c1f66688",
+  "f095375268d8",
+  "34e230aa84a1",
+  "6570dd491d42",
+  "09348170bdc0",
+  "fa55dd53956c",
+  "ca75518d3f1b"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    12,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13283,
+   "tokens_out": 1787,
+   "cost_usd": 0.0222,
+   "verdict": "Only after the fixes below. Segment 12 needs to preserve the hypothetical comparison and make clear what a coin is. Both study links need the exact English title followed by the Vietnamese title in square brackets.",
+   "findings": [
+    "F15",
+    "F16"
+   ]
   }
  ]
 }

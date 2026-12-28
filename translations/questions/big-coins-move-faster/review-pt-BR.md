@@ -26,3 +26,37 @@ Only after the fixes below. The Portuguese needs to make the 39-to-1 frequency c
 ## Could not verify
 
 - The intended ending of segment 2: the supplied English description ends mid-sentence at “Big coins still”.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The description needs to state the frequency ratio unambiguously and distinguish bitcoin movement from payment. The offer also needs to make clear what data the analyses use, what clients receive, and what options the link leads to.
+
+- **F8** (critical, segment 2): “Cerca de 39 vezes mais vezes” does not clearly express a frequency ratio. The English says the frequency was about 39 times the comparison frequency, not 39 times more than it.  
+  Proposed fix: Replace “cerca de 39 vezes mais vezes do que o das menores moedas” with “com cerca de 39 vezes a frequência observada para o bitcoin nas menores moedas”.
+- **F9** (major, segment 2): In the standalone description, “foi gasto” can be read as payment or expenditure. Here it means the bitcoin was moved, whether or not anyone was paid.  
+  Proposed fix: Replace “foi gasto” with “foi gasto (isto é, movimentado, não necessariamente em um pagamento)”.
+- **F10** (major, segment 14): “Sobre a blockchain pública do Bitcoin” makes the blockchain sound like the subject of every analysis rather than the source of the data.  
+  Proposed fix: Usamos dados da blockchain pública do Bitcoin para fazer análises voltadas a uma única pergunta.
+- **F11** (major, segment 14): “Uma nota curta sobre o método, os dados e o código” reads as one note about all three. The English promises three deliverables: a short methods note, the data, and the code.  
+  Proposed fix: Uma análise focada trata de uma única pergunta, segue um método explicitado e é entregue com uma breve nota metodológica, os dados e o código.
+- **F12** (major, segment 15): “Veja os tamanhos” does not tell Brazilian readers what is being sized. The link is to options for the scope of the commissioned work.  
+  Proposed fix: <a href="/work-with-us/">Veja as opções de escopo e exemplos de perguntas</a>
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Publicável como tradução identificada somente após as correções abaixo. A descrição e o texto precisam expressar sem ambiguidade a razão entre as frequências e deixar claro que uma moeda gasta foi movida, não necessariamente usada em um pagamento.
+
+- **F13** (critical, segment 2): “cerca de 39 vezes mais vezes do que as menores estudadas” não expressa com clareza a razão entre as frequências. O inglês diz que a frequência foi cerca de 39 vezes a das menores moedas testadas.  
+  Proposed fix: com cerca de 39 vezes a frequência observada nas menores moedas testadas
+- **F14** (critical, segment 2): “para quantidades iguais” não identifica o que foi igualado. Na descrição isolada, o leitor pode entender que se comparou o mesmo número de moedas, e não a mesma quantidade de bitcoin.  
+  Proposed fix: para a mesma quantidade de bitcoin
+- **F15** (major, segment 2): Na descrição isolada, “foram gastas” pode ser entendido como uso em compras ou pagamentos. A contagem inclui movimentos que não são pagamentos.  
+  Proposed fix: foram gastas (isto é, movidas, não necessariamente em um pagamento)
+- **F16** (major, segment 8): “uma peça de bitcoin esperando para ser gasta” pode sugerir uma moeda física e não esclarece que “gasta” significa movida, mesmo sem pagamento.  
+  Proposed fix: Aqui, uma moeda é uma porção separada de bitcoin que ainda não foi gasta. Neste contexto, “gasta” quer dizer movida, não necessariamente em um pagamento.
+- **F17** (critical, segment 8): “cerca de 39 vezes mais vezes do que as menores moedas estudadas” deixa ambíguo se 39 é a razão entre as frequências ou um acréscimo. No inglês, é a razão.  
+  Proposed fix: com cerca de 39 vezes a frequência observada nas menores moedas testadas

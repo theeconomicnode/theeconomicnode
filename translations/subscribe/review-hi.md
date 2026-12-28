@@ -13,3 +13,14 @@ None.
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 4, 7, 17] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The Hindi should make clear that each study must pass its own checks before release and that the English-only policy applies both to what is sent and to what is posted.
+
+- **F1** (major, segment 2): “नए अध्ययन जाँच पास करने के बाद” can read as a single generic check. The English makes release conditional on each study passing its own checks.  
+  Proposed fix: हर नया अध्ययन अपनी सभी जाँचों में सफल होने के बाद ही तय दिनों पर जारी किया जाता है।
+- **F2** (major, segment 4): In “हम भेजते और पोस्ट केवल अंग्रेज़ी में करते हैं”, the placement of “केवल अंग्रेज़ी में” can make the restriction sound as though it applies only to posting. The English applies it to both sending and posting.  
+  Proposed fix: हम जो भी भेजते या पोस्ट करते हैं, वह केवल अंग्रेज़ी में होता है।

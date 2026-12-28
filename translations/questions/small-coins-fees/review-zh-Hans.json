@@ -1,7 +1,7 @@
 {
  "page": "/questions/small-coins-fees/",
  "lang": "zh-Hans",
- "translation_sha256": "66ced794b4a21bef9acc7f85076a1878b67ad7b81545ae759a421160438f426f",
+ "translation_sha256": "97eddf319de7dd4ec067d1cda0b485f91cbee5415fe709e095bbb405013e7257",
  "source_sha256": "6da9214e66e3a3738ed005287edd090db47da086d510de21dd7faddadef5cc94",
  "round": 1,
  "reviewer": "openai",
@@ -99,6 +99,46 @@
    "segment": 13,
    "problem": "“小额币承担的手续费远多于其价值” says that the fees exceed the coins’ value and that the coins bear those fees. The title compares the share of fees assigned to small coins with their share of all bitcoin.",
    "fix": "[在比特币网络中，分摊给小额币的手续费占比远高于小额币所含比特币占总量的比例]"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“币被归入了比特币约 57% 的手续费” reverses the assignment: about 57% of the fees were allocated to the coins, not the other way around.",
+   "fix": "2025 年，比特币手续费中约有 57% 被分摊给了单枚金额不足 0.01 比特币的币，而这些币当年所含的比特币不到比特币总量的百分之零点五。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “不足 0.01 比特币的币” can be read as referring to another currency worth less than 0.01 bitcoin, rather than to separate pieces of bitcoin below that size.",
+   "fix": "In the corrected sentence, use “单枚金额不足 0.01 比特币的币（这里每枚币指一份独立的比特币）”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“2018 年被归入约 16% 的手续费，2025 年约 57%” again makes the coins the things assigned to the fees. The percentages are shares of fees allocated to those coins.",
+   "fix": "2018 年，约 16% 的手续费被分摊给了单枚金额不足 0.01 比特币的币；2025 年，这一比例约为 57%。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“在另一个时期……检验” can mean carrying out the test at a different time. The English asks about testing with data from a different period.",
+   "fix": "想用其他时期的数据，或用按另一种方式划分的数据，来检验这个问题吗？",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“针对比特币公开区块链” makes the blockchain itself the subject of the analyses, rather than the source of the data used to investigate each question.",
+   "fix": "我们使用比特币公开区块链上的数据，每次分析只研究一个问题。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -115,7 +155,12 @@
   "F9": "rejected: \"not as small holders paying more\" and \"bitcoin while coins sit\" are rendered 小额持有者 and 币闲置时, the same words as the English",
   "F10": "rejected: the cited title \"small coins carry far more fees than value\" is rendered 承担的手续费远多于其价值, which is the same wording as the English title",
   "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
-  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F11": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F12": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F13": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F14": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F15": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -126,7 +171,8 @@
     6,
     8
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "4e4ee46900e52ed4871024fe72bf7bb7cf80b5f8626e2cb15328ec84e1de8275",
@@ -136,7 +182,8 @@
     6,
     8
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "4e4ee46900e52ed4871024fe72bf7bb7cf80b5f8626e2cb15328ec84e1de8275",
@@ -145,7 +192,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "cc47d03a57091057c057aea6520f972d0cd5abe156653e57713dd91a71aa845f",
@@ -156,7 +204,65 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "66ced794b4a21bef9acc7f85076a1878b67ad7b81545ae759a421160438f426f",
+   "date": "2026-12-28",
+   "segments": 4,
+   "delta": [
+    2,
+    8,
+    13,
+    14
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "461b23592b41",
+  "e94a773fb48e",
+  "07674c4c87b2",
+  "ebaad0ace6cc",
+  "3578d06692dc",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "a82db905ef49",
+  "4ef529c93f7d",
+  "309e8770eaff",
+  "645a29a2ee0b",
+  "83516693ddf7",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "6d0dd6299f08",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    6,
+    8,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12273,
+   "tokens_out": 2425,
+   "cost_usd": 0.0244,
+   "verdict": "Only after the fixes below. The description and results paragraph both reverse the direction of fee allocation, and two later segments misstate the proposed analysis period or the role of the blockchain.",
+   "findings": [
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15"
+   ]
   }
  ]
 }

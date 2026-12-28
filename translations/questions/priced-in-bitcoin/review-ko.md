@@ -24,3 +24,16 @@ Publish as a labelled translation only after the fixes below and a check against
 ## Could not verify
 
 - Segment 2: The English description ends mid-word at “than round fig”. Its exact ending and any further qualification in that description cannot be verified from the supplied text.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The offer should distinguish testing the same question on a different slice of the data from changing how the data are divided, and make clear that the analysis uses the public Bitcoin blockchain rather than being about it.
+
+- **F7** (major, segment 13): “데이터를 다르게 나눈 방식으로도 확인해 보고” makes the alternative sound like a different way of dividing the data, rather than testing the same question on a different subset. Use “검증” for testing, as elsewhere on the page.  
+  Proposed fix: 기간을 달리하거나 다른 기준으로 고른 데이터를 사용해 같은 질문을 검증해 보고 싶으신가요?
+- **F8** (major, segment 14): “비트코인의 공개 블록체인에 대해” makes the blockchain the subject of the analyses. The English identifies it as the source of the data.  
+  Proposed fix: 비트코인의 공개 블록체인 데이터를 바탕으로 질문 하나를 다루는 분석을 해 드립니다.
+- **F9** (major, segment 14): “짧은 방법 설명” could mean an explanation given to the client. The English lists a short methods note as a deliverable alongside the data and code, and the glossary calls it “방법론 노트”.  
+  Proposed fix: 짧은 방법론 노트, 데이터, 코드를 함께 드립니다.
