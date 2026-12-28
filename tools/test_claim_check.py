@@ -28,6 +28,9 @@ class Claims(unittest.TestCase):
         self.assertFalse(any('figure' in m for m in fails(study(finding_sentence='3.9% were round in dollars.'))))
         self.assertTrue(any('figure 17.1' in m for m in fails(study(finding_sentence='17.1% were round in dollars.'))))
 
+    def test_small_percentages_are_checked(self):
+        self.assertTrue(any('figure 4.1' in m for m in fails(study(finding_sentence='4.1% were round in dollars.'))))
+
     def test_changed_finding_after_stamp_fails(self):
         d = study(finding_sentence='3.9% were round in dollars.')
         sj = json.load(open(os.path.join(d, 'study.json')))
