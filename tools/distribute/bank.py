@@ -278,6 +278,15 @@ def chart_warnings(b):
     items = [(f'{slug}/{p.get("id")}', p.get('chart')) for p in b.get('post', [])]
     items += [(f'{slug}/announcement part {i}', x.get('chart')) for i, x in enumerate((b.get('announcement') or {}).get('part', []), 1)]
     W = []
+    # Founder, December 28, 2026 ("no text only"): a post with no graphic is refused in the queue (check.py text_only),
+    # so a bank post still waiting to be queued needs a chart, a card or a post card (distribution/postcards.toml) first.
+    try:
+        placed = set(queued_ids(slug)) | set(sent_ids(slug, None) or ()) | set(held_ids(slug))
+    except Exception:
+        placed = set()
+    for p in b.get('post', []):
+        if not (p.get('chart') or p.get('card') or p.get('use')) and not any(str(i).endswith('-bank-' + str(p.get('id'))) or i == p.get('id') for i in placed):
+            W.append(f'{slug}/{p.get("id")}: no graphic (chart or card); it cannot be queued text-only (founder, December 28, 2026)')
     for w, chart in items:
         if not isinstance(chart, str) or '.' not in chart:   # "bar" and the like name a card spec, not a file
             continue
