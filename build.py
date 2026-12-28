@@ -1838,7 +1838,8 @@ def where_next(paths, slug):
              if e['href'] in have and e['href'] != f'/research/{slug}/' and not (e.get('until') and e['until'] in have)]
     if not items:
         return ''
-    lis = [f'<li><b>{html.escape(e["lead"])}</b> <a href="{e["href"]}">{html.escape(e["text"])}</a></li>' for e in items]
+    lis = [('<!--en-only-->' if e.get('en_only') else '') + f'<li><b>{html.escape(e["lead"])}</b> <a href="{e["href"]}">{html.escape(e["text"])}</a></li>'
+           + ('<!--/en-only-->' if e.get('en_only') else '') for e in items]
     other = path_neighbour(slug)
     if other:
         # A specific study to read, not only general pages (UX audit, founder decision Dec 19, 2026), after "Explore the
@@ -3860,12 +3861,12 @@ def build():
                   RINDEX.body(S, ROOT)))
     # Explore the research: the ring map of how our studies connect (founder decision, December 28, 2026;
     # tools/explorer.py). Only published studies, stated links and untested questions; never topic similarity.
-    # Launches only on the founder's go, at 20 published studies or later (EXPLORER.live); until then it is built only for a local preview.
+    # Launched on the founder's go of December 28, 2026, right after study 22 (EXPLORER.live).
     if EXPLORER.live(sum(1 for x in REG['studies'] if x.get('published'))):
         pages.append(({'title': 'Explore the research', 'path': '/research/explore/', 'nav': 'research', 'wide': True,
                        'noindex': os.environ.get('TEN_EXPLORER_PREVIEW') == '1',
                        'seo_title': f'Explore how our Bitcoin studies connect | {S["name"]}',
-                       'description': 'An interactive map of our Bitcoin studies by big question and theme, with the links each study states and the open questions it raises.'},
+                       'description': 'A map of our Bitcoin studies. Tap a study to see what it found, which other studies it links to and why, and which questions are still untested.'},
                       EXPLORER.body(ROOT, S, relations_graph())))
     # Reading paths and TEN operational definitions (founder decision, December 17, 2026; tools/reading_paths.py,
     # tools/glossary.py). Booked releases come from the same source as /releases/, so a "Coming" step never shows a
@@ -4332,12 +4333,13 @@ def seo_check(files):
     Open Graph and Twitter tags, and the sitemap listing exactly the indexable pages."""
     bad = []; b = S['base_url']
     sitemap = set(re.findall(r'<loc>([^<]+)</loc>', open(os.path.join(DIST, 'sitemap.xml')).read()))
+    short_roots = {SHORT.code(s['slug']) + '/index.html' for s in REG['studies'] if s.get('published')}  # /<code>/ redirects (short_links())
     indexable = set()
     for f in files:
         if not f.endswith('.html'): continue
         rel = os.path.relpath(f, DIST)
         if rel.startswith('RePEc/'): continue  # plain file listings for RePEc's harvester (tools/repec.py), not pages
-        if rel.startswith('s/'): continue  # short-link redirects printed on chart images (short_links()), noindex
+        if rel.startswith('s/') or rel in short_roots: continue  # short-link redirects printed on chart images (short_links()), noindex
         if rel == 'chartbook/index.html' or rel in {k + '/index.html' for k in REMOVED_PAGES}: continue  # noindex redirects (chartbook_redirect(), removed_page_redirects())
         doc = open(f, encoding='utf-8').read()
         if '<!--landing-stub-->' in doc: continue  # forward to the English homepage for a language whose landing page is not live yet (translation.landing_stub)
