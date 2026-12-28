@@ -356,6 +356,8 @@ def check_post(post, published=None):
         E.append('expires_after_hours must be a whole number of hours (0 = never)')
     elif post.expires_after_hours == 0 and post.kind != 'test':
         E.append('only test posts may never expire')
+    # x_reply_to: tweet id of an already sent X post; the post's first X part is sent as a reply to it (a link follow-up
+    # under a launch thread that went out without the article link, founder Dec 28, 2026).
     unknown = set(d) - {'id', 'kind', 'scheduled', 'platforms', 'source', 'expires_after_hours', 'parts', 'variants',
                         'allow_hex', 'claims', 'labels', 'article', 'video', 'pin', 'x_reply_to'}
     if unknown:
