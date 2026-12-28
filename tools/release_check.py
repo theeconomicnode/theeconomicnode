@@ -1109,6 +1109,9 @@ def main(d):
     import review_fix_check
     rf_r = review_fix_check.check_study(d)
     out('FAIL' if any(l == 'FAIL' for l, _ in rf_r) else ('WARN' if rf_r else 'PASS'), 'review responses checked by search' + (': ' + '; '.join(m for _, m in rf_r[:3]) if rf_r else ': no wording a response calls removed still stands in the package'))
+    import required_words
+    rq_hits = [h for h in required_words.scan() if h[1] == os.path.basename(os.path.abspath(d))]
+    out('FAIL' if any(h[0] == 'FAIL' for h in rq_hits) else ('WARN' if rq_hits else 'PASS'), 'words the finding cannot travel without' + (': ' + '; '.join(required_words.fmt(h) for h in rq_hits[:3]) if rq_hits else ': every text that makes a listed claim carries its scope words'))
     import calendar_words
     cw_hits = [h for h in calendar_words.scan() if h[1] == os.path.basename(os.path.abspath(d))]
     cw_h = [calendar_words.fmt(h) for h in cw_hits]

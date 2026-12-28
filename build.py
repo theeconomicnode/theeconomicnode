@@ -4654,6 +4654,11 @@ def check():
             m = f'{os.path.basename(os.path.dirname(sd))}: review response: {msg}'
             if lvl == 'FAIL': bad.append(m)
             else: print('WARNING: ' + m)
+    # Words a finding cannot travel without (founder, December 28, 2026; tools/required_words.py, content/study-vocabulary.json "require").
+    import required_words
+    for h in required_words.scan(ROOT):
+        if h[0] == 'FAIL' and os.environ.get('TEN_STRICT_REQUIRED') != '0': bad.append('required words: ' + required_words.fmt(h))
+        else: print('WARNING: required words: ' + required_words.fmt(h))
     # Calendar words (founder, December 28, 2026; tools/calendar_words.py): "now", "lately", "last year" need a named period.
     import calendar_words
     for h in calendar_words.scan(ROOT):
