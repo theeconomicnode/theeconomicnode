@@ -260,9 +260,11 @@ def _make(spec, out):
             cmd += ['-f', 'lavfi', '-t', f'{total:.2f}', '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100']
         chains = [f'[{i}:v]scale={W}:{H},format=yuv420p,setsar=1,{f"fade=t=in:st=0:d={FADE}," if i else ""}fade=t=out:st={t - FADE:.3f}:d={FADE}[v{i}]'
                   for i, t in enumerate(durs)]   # no fade-in on the first frame: it is the cover (TikTok, Instagram), never black
-        bar = f"drawbox=x=0:y=0:w='iw*t/{total:.3f}':h=10:color=0xF7931A@1:t=fill"   # progress along the top
+        # Progress along the top: a bar that slides in from the left. drawbox can't do it: its size is fixed when the video
+        # starts (its "t" is the line thickness, not the time), so the bar stood full width, and ffmpeg 6.1 refuses it.
         filt = (';'.join(chains) + ';' + ''.join(f'[v{i}]' for i in range(len(durs))) + f'concat=n={len(durs)}:v=1:a=0[c];'
-                f'[c]{bar}[v]')
+                f'color=c=0xF7931A:s={W}x10:r={FPS}:d={total:.3f}[b];'
+                f"[c][b]overlay=x='-W+W*t/{total:.3f}':y=0:eof_action=pass,format=yuv420p[v]")
         cmd += ['-filter_complex', filt, '-map', '[v]', '-map', f'{len(durs)}:a', '-c:v', 'libx264', '-preset', 'medium',
                 '-tune', 'stillimage', '-crf', '22', '-r', str(FPS), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k',
                 '-shortest', '-movflags', '+faststart', out]

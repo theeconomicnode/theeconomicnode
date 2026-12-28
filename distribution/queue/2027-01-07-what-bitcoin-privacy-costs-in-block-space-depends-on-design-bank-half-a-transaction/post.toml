@@ -1,0 +1,35 @@
+# From the content bank distribution/bank/what-bitcoin-privacy-costs-in-block-space-depends-on-design.toml (secondary-finding, high, initial). PLAYBOOK.md section 7d.
+id = "2027-01-07-what-bitcoin-privacy-costs-in-block-space-depends-on-design-bank-half-a-transaction"
+kind = "study"
+scheduled = 2027-01-14T14:45:00Z
+platforms = ["bluesky", "nostr", "x"]
+source = "https://theeconomicnode.com/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/"
+
+[labels]
+format = "single"
+hook = "finding"
+angle = "secondary"
+slot = "follow-up"
+visual = "chart"
+link_position = "last"
+
+[[claims]]
+claim = """In the five-in, five-out design each equal coin used about half a simple transaction's room; privacy was not measured"""
+support = """Page, 'The surprising part': 'Take the Whirlpool-like design. Five coins go in, five equal coins come out, and each used about half a simple transaction's room.' Page, 'What we can't tell': 'We measured the room each design took, not the privacy it gave.'"""
+
+[[parts]]
+text = """You might expect privacy to always take extra room on Bitcoin. In one privacy-style design, each equal coin used about half a simple transaction's room. We measured room, not privacy gained.
+
+https://theeconomicnode.com/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/"""
+[[parts.images]]
+file = "room.png"
+alt = """Bar chart of three privacy-style Bitcoin designs, each in the years it was tested between 2019 and 2026. The longest bar: about seven simple transactions' space for each same-amount coin. The shortest: about half of one."""
+url = "https://theeconomicnode.com/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/cards/room.png"
+
+[[variants.x.parts]]
+text = """You might expect privacy to always take extra room on Bitcoin. In one privacy-style design, each equal coin used about half a simple transaction's room. We measured room, not privacy gained."""
+[[variants.x.parts.images]]
+file = "room.png"
+alt = """Bar chart of three privacy-style Bitcoin designs, each in the years it was tested between 2019 and 2026. The longest bar: about seven simple transactions' space for each same-amount coin. The shortest: about half of one."""
+url = "https://theeconomicnode.com/research/what-bitcoin-privacy-costs-in-block-space-depends-on-design/cards/room.png"
+# generated-sha256 = 15c8e1ee5414d9dfc5c41ae139e3e4b3b01ad15329863d89f2819bf5889f2c55
