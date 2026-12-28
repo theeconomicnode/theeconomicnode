@@ -96,14 +96,14 @@ DATA_TAGS = {
 
 
 PART_LABELS = {
-    'followup': 'follow-up written after the first result',
-    'fresh_followup': 'later comparison on new data',
+    'followup': 'second test, after the first result',
+    'fresh_followup': 'third test, on new data',
 }
 
 
 def part_label(r, first):
     """Short label that tells apart two frozen files of the same study."""
-    return PART_LABELS.get(r['data'], 'first test' if first else 'another frozen file')
+    return PART_LABELS.get(r['data'], 'first test' if first else 'another test')
 
 
 def kind(r):
@@ -183,7 +183,7 @@ def build():
         used.add(aid)
         multi = sum(1 for kk, _ in groups if kk[0] == r0['study']) > 1
         first = all(kk[0] != r0['study'] for kk, _ in groups[:i])
-        tail = ' <small>({}, frozen {})</small>'.format(esc(part_label(r0, first)), esc(us_date(r0['frozen']))) if multi else ''
+        tail = ' <small>({}, {})</small>'.format(esc(part_label(r0, first)), esc(us_date(r0['frozen']))) if multi else ''
         p.append('<h3 id="{}"><a href="/research/{}/">{}</a>{}</h3>'.format(aid, r0['study'], esc(r0['title']), tail))
         p.append('<p><small>Frozen {}. {} {}</small></p>'.format(esc(us_date(r0['frozen'])), esc(r0['backing']), esc(DATA_TAGS[r0['data']])))
         p.append('<ul class="tr-list">')
