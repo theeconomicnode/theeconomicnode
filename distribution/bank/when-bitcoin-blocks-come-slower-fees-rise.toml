@@ -9,25 +9,25 @@ slug = "when-bitcoin-blocks-come-slower-fees-rise"
 chart = "scatter.svg"
 text = """Bitcoin aims for 144 blocks a day, but the pace drifts as mining power changes.
 
-2016–2024: when blocks came 10% slower, the typical fee rate was about 36% higher (95% interval: 21% to 46%), allowing for bitcoin price moves. Faster blocks, cheaper fees."""
+2016–2024: in periods with 10% fewer blocks a day, the typical fee rate was about 36% higher (95% interval: 21% to 46%), allowing for bitcoin price moves. When blocks came faster, fees were lower."""
 x_text = """Bitcoin aims for 144 blocks a day, but the real pace drifts as mining power changes.
 
-2016–2024: when blocks came 10% slower, the typical fee rate was about 36% higher (95% interval: 21% to 46%), allowing for bitcoin price moves. When they came faster, fees fell."""
+2016–2024: in periods with 10% fewer blocks a day, the typical fee rate was about 36% higher (95% interval: 21% to 46%), allowing for bitcoin price moves. When they came faster, fees tended to fall."""
 [[announcement.part]]
-text = """The cheapest transactions moved most: about 79% higher at the cheap end, 16% at the dear end.
+text = """In percent, the cheap end moved most: about 79% higher, against 16% at the dear end.
 
 Whether full blocks or a few large pools make it stronger: not settled. Behaviour, not intentions.
 
 https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/"""
-x_text = """The cheapest transactions moved most: about 79% higher at the cheap end of the market, 16% at the dear end.
+x_text = """In percent, the cheap end of the market moved most: about 79% higher, against 16% at the dear end.
 
 Whether full blocks, or a few large mining pools, make the effect stronger: the data did not settle either. This describes how fees moved, not what any miner intended."""
 [[announcement.claims]]
-claim = "Bitcoin aims for 144 blocks a day but the pace drifts as mining power changes; 2016-2024, blocks 10% slower went with a typical fee rate about 36% higher (21% to 46%), allowing for price moves; faster blocks, lower fees"
-support = "Page, 'In 30 seconds': 'Slower blocks, higher fees: Bitcoin aims for 144 blocks a day, but the pace drifts as mining power changes. When blocks came 10% slower (10% fewer a day), the typical fee rate was about 36% higher (95% interval: 21% to 46%), allowing for bitcoin price moves.' Page: 'When they came faster, fees tended to fall.'"
+claim = "Bitcoin aims for 144 blocks a day but the pace drifts as mining power changes; 2016-2024, 10% fewer blocks a day went with a typical fee rate about 36% higher (21% to 46%), allowing for price moves; with faster blocks, fees tended to fall"
+support = "Page, stated exactly: 'from 2016 to 2024, when Bitcoin made 10% fewer blocks a day, the typical (median) fee rate was about 36% higher (95% interval 21% to 46%)'. Page: 'When they came faster, fees tended to fall.'"
 [[announcement.claims]]
 claim = "Cheap end about 79% higher, dear end 16%; fullness and pool concentration not settled; behaviour not intentions"
-support = "Page, 'In 30 seconds': 'Cheapest transactions moved most: about 79% higher at the cheap end of the market (95% interval: 46% to 104%) and about 16% higher at the dear end (95% interval: 8% to 24%).' 'Two open questions: whether full blocks, or a few large mining pools, make the effect stronger. The data did not settle either.' 'Behaviour, not intentions: this cannot say what any miner intended, and it does not rule out that individual pools hold back space.'"
+support = "Page, 'In 30 seconds': 'In percent, cheap fees rose most. With a tenth fewer blocks a day, fees at the cheap end were about 79% higher, and at the dear end 16%.' Page: 'Two questions the data did not settle'. 'None of this tells us what any miner intended.'"
 
 [[post]]
 id = "supply-drifts"
@@ -53,17 +53,17 @@ type = "secondary-finding"
 priority = "essential"
 status = "initial"
 chart = "ends.svg"
-text = """2016–2024: when blocks came 10% slower, fees for the cheapest tenth of each block's space were about 79% higher per unit of space; for the priciest tenth, 16%.
+text = """2016–2024: with 10% fewer blocks a day, the fee rate marking the cheapest tenth of each block's space was about 79% higher; for the priciest tenth, 16%.
 
 Competition fits; so would miners holding back space.
 
 https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/"""
-x_text = """From 2016 to 2024, when bitcoin blocks came 10% slower, fees for the cheapest tenth of each block's space were about 79% higher per unit of space; for the priciest tenth, 16%.
+x_text = """From 2016 to 2024, with 10% fewer bitcoin blocks a day, the fee rate marking the cheapest tenth of each block's space was about 79% higher; for the priciest tenth, 16%.
 
 Competition fits. So would miners holding back space; the data can't tell which."""
 [[post.claims]]
-claim = "Blocks 10% slower: cheap end about 79% higher, middle about 36%, dear end about 16%; pattern also fits restriction"
-support = "Page: 'the cheap end (the fee rate paid for the cheapest tenth of each block's space), the middle, and the dear end (the fee rate for the dearest tenth)' and 'For blocks coming 10% slower, fees at the cheap end were about 79% higher (range 46% to 104%); in the middle about 36%; at the dear end about 16% (range 8% to 24%).' and 'Between 2016 and 2024' (scope) and 'When space is short, the transactions that pay least are the first to be pushed out' and 'a market in which miners hold back space would also hit the cheapest transactions first.'"
+claim = "10% fewer blocks a day: cheap end about 79% higher, middle about 36%, dear end about 16%; pattern also fits restriction"
+support = "Page: 'the cheap end (the fee rate paid for the cheapest tenth of each block's space), the middle, and the dear end (the fee rate for the dearest tenth)' and 'With 10% fewer blocks a day, fee rates at the cheap end were about 79% higher (range 46% to 104%); in the middle about 36%; at the dear end about 16% (range 8% to 24%).' and 'Between 2016 and 2024' (scope) and 'When space is short, the transactions that pay least are the first to be pushed out' and 'a market in which miners hold back space would also hit the cheapest transactions first.'"
 
 [[post]]
 id = "not-settled"
@@ -121,5 +121,5 @@ text = """If you usually pay the lowest Bitcoin fee rate, slow-block stretches m
 https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/"""
 x_text = """If you usually pay the lowest Bitcoin fee rate, slow-block stretches mattered most: from 2016 to 2024, fee rates rose most, in percentage terms, at the cheap end. That's a past pattern, not a forecast."""
 [[post.claims]]
-claim = "Slow blocks, expect to pay more, especially at the minimum; cheap end about 79% higher"
-support = "Page, 'What this means for you': 'If you send bitcoin when blocks have been coming slowly, expect to pay more, especially if you usually pay the minimum.' Page: 'about 79% higher at the cheap end of the market'"
+claim = "In slow-block periods from 2016 to 2024, fee rates rose most in percent at the cheap end; a past pattern, not a forecast"
+support = "Page, 'What this means for you': 'fee rates were higher in periods when blocks came slower than in the period before, and in percent the cheap end moved most. That is a pattern, not a forecast of your next fee.'"
