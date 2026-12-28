@@ -231,7 +231,9 @@ def main(argv):
         if post.data.get('video') and os.environ.get('VIDEO_ENABLED', '').strip().lower() != 'true':
             log(f'[{post.id}] video post: VIDEO_ENABLED is not "true"; waiting')
             continue
-        if not post.due(now):
+        if not post.due(now) and launch_early(post, now):
+            log(f'[{post.id}] launch thread: its page is live, sending now instead of waiting for {post.scheduled.isoformat()}')
+        elif not post.due(now):
             log(f'[{post.id}] scheduled for {post.scheduled.isoformat()}: not yet due')
             continue
         targets = post.platforms + q.mirror_platforms(post)
@@ -347,6 +349,32 @@ def main(argv):
                 log(f'[{post.id}] {p}: FAILED (attempt {n} of {MAX_ATTEMPTS}): {type(e).__name__}: {e}')
                 ok = False
     return 0 if ok else 1
+
+
+LAUNCH_EARLY_HOURS = 4   # a launch thread may go this long before its slot, once its page is live
+
+
+def page_live(url):
+    """True when the study page answers 200 (HEAD, 10 second limit)."""
+    import urllib.request
+    try:
+        req = urllib.request.Request(url, method='HEAD', headers={'User-Agent': 'theeconomicnode-publisher'})
+        with urllib.request.urlopen(req, timeout=10) as r:
+            return r.status == 200
+    except Exception:
+        return False
+
+
+def launch_early(post, now):
+    """Founder, Dec 28, 2026: the launch thread goes out when the study is released, not at a fixed later time. A post
+    labelled slot = "launch" is due as soon as its source page is live, from LAUNCH_EARLY_HOURS before its slot.
+    The slot time stays the latest it may go (and the time the page-live check is skipped for)."""
+    if post.labels.get('slot') != 'launch' or not isinstance(post.scheduled, dt.datetime):
+        return False
+    if not post.scheduled - dt.timedelta(hours=LAUNCH_EARLY_HOURS) <= now < post.scheduled:
+        return False
+    src = post.data.get('source')
+    return bool(src) and page_live(src)
 
 
 def voice_released():

@@ -7,6 +7,11 @@ on:
     paths: ['distribution/**']
   schedule:
     - cron: '7,37 * * * *'
+  # Founder, Dec 28, 2026: the launch thread goes out when the study is released. Run as soon as the site has deployed,
+  # so a release-day merge is followed by the thread within minutes (publish.py launch_early checks the page is live).
+  workflow_run:
+    workflows: ["Build and deploy site"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       dry_run:
