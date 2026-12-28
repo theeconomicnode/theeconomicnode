@@ -26,8 +26,8 @@ R1, R3–R10 and R12 required wording; all applied (see the table in the red-tea
 
 Full text: outside-editorial-openai-2026-12-14.md, unedited.
 
-- **E1 top does not stand alone.** Applied: the lede now asks when senders pay far more than others for the same space; "In 30 seconds" explains what is twice as frequent (the share of transactions), what the dollar sum is measured against (the day's typical rate for the same size), that the 5% is of all fees on all days, and puts "what the chain cannot show" beside the money and the marks. "Going rate" replaced by "the day's typical rate" throughout.
-- **E2 mechanism too late.** Applied: "How a Bitcoin fee is set" now comes before the first chart and explains that size, not value, sets the price; "byte" replaced by "unit of space" in layer 1 (vbytes in layer 2); miners' choice described as an incentive, not a strict queue; "almost any fee gets in" replaced by "a low fee usually gets in, though never with a guarantee".
+- **E1 top does not stand alone.** Applied: the lede now asks when senders pay far more than others for the same space; "In 30 seconds" explains what is twice as frequent (the share of transactions), what the dollar sum is measured against (the day's typical rate for the same size), that the 5% is of all fees on all days, and puts "what the chain cannot show" beside the money and the marks. The benchmark is called "the day's typical rate", not "going rate", throughout.
+- **E2 mechanism too late.** Applied: "How a Bitcoin fee is set" now comes before the first chart and explains that size, not value, sets the price; layer 1 says "unit of space" instead of "byte" (vbytes in layer 2); miners' choice described as an incentive, not a strict queue; "almost any fee gets in" replaced by "a low fee usually gets in, though never with a guarantee".
 - **E3 scope and measurement.** Applied: "quiet" defined as quiet relative to the previous month, not cheap or proof of spare room; the 2.32 described as a frequency comparison that says nothing about dollar totals; the chart note says the two comparisons use different yardsticks; panic overbidding framed as a competing explanation. Heading now "Quiet days, not fee spikes".
 - **E4 uncertainty.** Applied: intervals explained as "the range of values consistent with the data"; the rising-day estimate described as compatible with equal rates, not evidence of equality, in the chart note, "In 30 seconds" and the prose; the yearly swings "could come from a few large senders, though the data cannot show who".
 - **E5 benchmark sounds like a saving.** Applied at the first dollar figure, in "In 30 seconds" and "The surprising part": a benchmark, not an available saving; "confirmed" glossed as included in a block; denominator is all fees on all days, including transactions left out of the tests; 2026 is not a full year, and its share is a larger share of a smaller total.
@@ -60,3 +60,16 @@ Full text: outside-methods-openai-2026-12-14.md, unedited. The reviewer read the
 - **M15 limits.** Added: power inputs (64 discovery months simulating 60-month histories), spike days in 14 months with a leave-one-month-out range of 2.07 to 2.48 (post hoc), bootstrap reading, inscription proxy and confirmed-only limits. The month table now reproduces every result; the collector stays unpublished (machine details), specified in the protocol.
 
 None of these changes a test outcome or the one-sentence finding.
+
+## Internal full read (Claude), December 28, 2026, before release
+
+A read of every text in the package against the protocol, code and data. Every published number was recomputed and matched, except one count in the data notes. No test, outcome, title or finding sentence changed. Corrected before release:
+
+- **T1 scope of the dollar share.** The 16.8% counts only the part above typical of fees at least ten times the typical rate. The discovery sentence, the chart titles and captions, the open questions and the layer 2 text now say so.
+- **T2 fee marks.** The 32.5% is 14.2% from round amounts and 18.3% from whole-number rates; the chart and its caption name both and no longer call either a fixed setting.
+- **T3 two rules.** Layer 2 now says that the quiet-against-spike comparison uses the spread-scaled rule and that the ten-times rule is for the address and money figures. The key chart, its alt text and the first summary point say that "far above" there means above even that day's high fees.
+- **T4 withheld groups.** They hold about 3% of transactions (21,227,646 of 653,805,964); the notes said 5%.
+- **T5 each year on its own.** Reported from the month table: 1.51 (2022), 4.10 (2023), 3.37 (2024), 1.23 (2026); no fee-spike day in 2025. The robustness row now reads "weakens".
+- **T6 address types.** One older type is compared with one newer type; plurals and "oldest kind" corrected to the oldest common kind.
+- **T7 units and day labels.** Groups of transactions are called groups, not sizes; fee-spike days are not called busy or congested.
+- **T8 exploration ratio.** 3.0 includes inscriptions; 2.72, the protocol's figure, leaves them out as the test does. The page gives both.

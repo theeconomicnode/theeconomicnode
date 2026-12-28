@@ -5,28 +5,47 @@
  "title": "Unusually high Bitcoin fees are most common on quiet days",
  "version": "1.0",
  "date": "2027-02-02",
- "reader_question": "When were Bitcoin fees unusually high: in a rush, or on quiet days?",
- "question": "How often do Bitcoin transactions pay fees far above the day's typical rate on quiet days (a typical rate under 1.5 times its previous-30-day average), compared with fee-spike days; does that differ by the first input's address type; and how much of the money paid above the typical rate on calm days sits in recognizable fixed fee patterns or in a few repeated fees, 2022 to December 6, 2026?",
+ "reader_question": "When did Bitcoin transactions pay far above the day's typical fee: in a rush, or on quiet days?",
+ "question": "How often do Bitcoin transactions pay fees far above the day's typical rate on quiet days (a typical rate under 1.5 times its previous-30-day average), compared with fee-spike days; does that differ by the first input's address type; and how much of the extra paid by those far-above-typical fees on calm days sits in recognizable fixed fee patterns or in a few repeated fees, 2022 to December 6, 2026?",
  "short_answer": "From 2022 to 2026, Bitcoin fees far above the day's typical rate were about twice as common on quiet days as on fee-spike days. Bitcoin's record shows each fee, not the reason for it.",
+ "feed_summary": "From 2022 to 2026, Bitcoin fees far above the day's typical rate were about twice as common on quiet days as on fee-spike days. Bitcoin's record shows each fee, not the reason for it.",
  "finding_sentence": "From 2022 to 2026, Bitcoin fees far above the day's typical rate were about twice as common on quiet days as on fee-spike days.",
  "does_not_show": "Bitcoin's record shows each fee, not the reason for it: a mistake, paying extra for speed and a fixed setting all look the same.",
  "why_it_matters": "Fees are the price of Bitcoin's limited space; very high fees on quiet days fit, among other explanations, fees set without following that price.",
- "for_you": "You might think the time to overpay for a Bitcoin transaction is a rush. This record cannot say that anyone overpaid: it shows each fee, not the reason for it. What it shows is when fees sat far above the day's typical rate. That was mostly on quiet days. Think of someone who always tips five dollars. On a big restaurant bill that is ordinary. On a coffee it is far above the usual. A fee set once and left alone works the same way: ordinary when fees are high, far above typical when they are low. That is one explanation that fits. The record cannot confirm it. The wider point is about prices. Fees are the price of Bitcoin's limited space; very high fees on quiet days fit, among other explanations, fees set without following that price. The money paid above the typical rate did not vanish. It went to miners, who add transactions to Bitcoin's record and keep the fees.",
+ "for_you": "You might think the time to overpay for a Bitcoin transaction is a rush. This record cannot say that anyone overpaid: it shows each fee, not the reason for it. What it shows is when fees sat far above the day's typical rate. That was more common on quiet days. Think of someone who always tips five dollars. On a big restaurant bill that is ordinary. On a coffee it is far above the usual. A fee set once and left alone works the same way: ordinary when fees are high, far above typical when they are low. That is one explanation that fits. The record cannot confirm it. The wider point is about prices. Fees are the price of Bitcoin's limited space; very high fees on quiet days fit, among other explanations, fees set without following that price. The extra these fees paid did not vanish. It went to miners, who add transactions to Bitcoin's record and keep the fees.",
  "discovery": {
   "number": "16.8%",
-  "sentence": "In 2026 (to December 6), about one dollar in every six of Bitcoin fees was money paid above the day's typical rate on quiet days."
+  "sentence": "Some Bitcoin fees on quiet days were at least ten times that day's typical rate. In 2026 (to December 6), the part of them above typical came to about one dollar in every six of all Bitcoin fees."
  },
  "quote_line": {
   "finding": "From 2022 to 2026, Bitcoin fees far above the day's typical rate were about twice as common on quiet days as on fee-spike days.",
   "limit": "Bitcoin's record shows each fee, not the reason for it: a mistake, paying extra for speed and a fixed setting all look the same."
  },
  "surprise": {
-  "text": "In 2026 (to December 6), about one dollar in every six of Bitcoin fees was money paid above the day's typical rate on quiet days.",
+  "text": "Some Bitcoin fees on quiet days were at least ten times that day's typical rate. In 2026 (to December 6), the part of them above typical came to about one dollar in every six of all Bitcoin fees.",
   "chart": "cost-by-year.svg"
  },
  "counterargument": "Paying far above the typical rate is not necessarily a mistake. Someone who wants a transaction included promptly, every time, may pay a fixed premium whatever the market. A service may set one fee for all its customers.",
  "finding_type": "confirmed",
  "outcome": "H1 supported; H2 supported; H3 threshold met; H4 threshold met",
+ "preset_tests": [
+  {
+   "id": "H1",
+   "met": true
+  },
+  {
+   "id": "H2",
+   "met": true
+  },
+  {
+   "id": "H3",
+   "met": true
+  },
+  {
+   "id": "H4",
+   "met": true
+  }
+ ],
  "unit": "non-inscription, non-coinbase transactions; fee rate in sat/vB relative to the UTC day's median; excess in dollars at the day's close",
  "population": "every non-coinbase transaction in blocks 711,000 to 979,861 outside the 1-in-100 discovery sample (8,059,686 sample transactions excluded); inscription transactions (144,051,913) excluded from all tests and counted only in all fees; 653,805,964 other transactions read (640,884,362 on the 1,801 window days; the other 12,921,602 on reference days in late 2021 and on December 7 to 12, 2026)",
  "period": "2022-01-01 to 2026-12-06 (1,801 days, 60 calendar months; 2026 partial)",
@@ -89,7 +108,7 @@
   "Address type is the first input's script type, the format of the coin spent, not the age of a set-up or who sends; the gap reverses for consolidations, and yearly ratios swing (1.15 to 5.14).",
   "Whole-number rates are common among ordinary fees too and can occur by chance; H3 is a share of excess, not evidence that fixed settings cause it.",
   "The descriptive share divides calm-day excess by all fees on all days; the median excess per outlier is not computable from the histograms.",
-  "The finer day-by-fee-rate file withholds groups under 10 transactions (about 5% of transactions, 15-22% of fees), so it reproduces each outcome but not the figures; exact reproduction uses the month table."
+  "The finer day-by-fee-rate file withholds groups under 10 transactions (about 3% of transactions, 15-22% of fees), so it reproduces each outcome but not the figures; exact reproduction uses the month table."
  ],
  "related": [],
  "references": [
@@ -148,7 +167,7 @@
    "data": "Bitcoin blocks of December 2017 and June to July 2018 (simulation calibrated to July 2018 fees)",
    "period": "2017 to 2018",
    "finding": "Pay-your-bid pricing leaves no dominant bidding strategy, so users overbid; a different rule would have saved users a large simulated sum in congested months.",
-   "comparison": "Models why bids exceed what is needed in congestion; we measure fees actually paid on almost every transaction in 2022 to 2026 and find fees far above the typical rate most common when blocks are not congested.",
+   "comparison": "Models why bids exceed what is needed in congestion; we measure fees actually paid on almost every transaction in 2022 to 2026 and find fees far above the typical rate more common on days when the typical rate was near or below its recent level than on fee-spike days.",
    "url": "https://arxiv.org/abs/1901.06830"
   },
   {
@@ -181,7 +200,7 @@
    "data": "Galaxy's own full node",
    "period": "2023 to August 2025",
    "finding": "Median daily fees fell more than 80% from April 2024; about 15% of blocks were \"free blocks\" by August 2025; fee-rate spread compressed.",
-   "comparison": "Describes the low-fee years in which we find the share of fees paid above the typical rate on calm days highest; it does not measure fees far above the typical rate.",
+   "comparison": "Describes the low-fee years in which we find that the extra paid by far-above-typical fees on calm days was the largest share of all fees; it does not measure fees far above the typical rate.",
    "url": "https://www.galaxy.com/insights/research/bitcoin-onchain-fees-utxo"
   }
  ],
@@ -253,39 +272,39 @@
    "file": "quiet-days.svg",
    "figure": "chart-quiet",
    "caption": "On quiet days, 1.45% of Bitcoin transactions paid a fee far above what most transactions paid that day. On days when fees shot up to triple their recent level, 0.63% did.",
-   "alt": "Share of Bitcoin transactions that paid a fee far above the day's typical fee, 2022 to December 6, 2026: 1.45% on quiet days, when fees were near or below their recent level, and 0.63% on fee-spike days, when fees hit three times their recent level. That is 2.32 times as common on quiet days."
+   "alt": "Share of Bitcoin transactions that paid a fee far above the day's typical fee, 2022 to December 6, 2026: 1.45% on quiet days, when fees were near or below their recent level, and 0.63% on fee-spike days, when fees hit three times their recent level. That is 2.32 times as common on quiet days. Here, far above typical means far above even that day's high fees."
   },
   {
    "file": "cost-by-year.svg",
    "figure": "chart-cost",
    "caption": "From 2022 to 2026, the extra paid above the typical fee by unusually high Bitcoin fees on quiet days was the biggest share of all fees when total fees were lowest.",
-   "alt": "The extra was the biggest share of all fees in years when fees were lowest. Quiet-day dollars paid beyond the typical fee: 2022 $18.5 million, 13.2% of all fees; 2023 $14.0 million, 1.8%; 2024 $39.3 million, 4.3%; 2025 $22.9 million, 13.4%; 2026 to December 6 $11.8 million, 16.8%."
+   "alt": "The extra was the biggest share of all fees in years when fees were lowest. Quiet-day dollars that unusually high Bitcoin fees paid beyond the typical fee: 2022 $18.5 million, 13.2% of all fees; 2023 $14.0 million, 1.8%; 2024 $39.3 million, 4.3%; 2025 $22.9 million, 13.4%; 2026 to December 6 $11.8 million, 16.8%."
   },
   {
    "file": "patterns.svg",
    "figure": "chart-patterns",
-   "caption": "On quiet days, about 32.5% of the money paid above the typical Bitcoin fee rate came from round fee amounts or whole sat-per-byte rates, which look like a fixed setting.",
-   "alt": "Bitcoin fees on quiet days: two 100% bars. Round sat amounts or whole sat-per-byte rates: 32.5% of quiet-day money paid above the typical rate, 67.5% other fees. The 20 most repeated fee and size pairs: 4.1%, 95.9% everything else. A quiet day is one whose typical (median) fee rate was under 1.5 times the average of the previous 30 days' typical rates; a fee-spike day is one where it was at least 3 times that average. A fee counts as far above the typical rate when it is at least 10 times the day's typical rate and at least 10 sats per unit above it."
+   "caption": "Some Bitcoin fees on quiet days were at least ten times the typical rate. About 32.5% of the extra they paid came from fees with a round amount or a whole-number rate, 2022 to December 6, 2026.",
+   "alt": "Two bars split the extra paid by Bitcoin fees at least ten times the day's typical rate on quiet days. First bar: 32.5% came from fees with a round amount or a whole-number rate, 67.5% from fees with neither mark. Second bar: the 20 most repeated fee and size pairs carried 4.1%, everything else 95.9%. A quiet day is one whose typical rate was under 1.5 times the average of the previous 30 days."
   },
   {
    "file": "ratios.svg",
    "figure": "chart-ratios",
-   "caption": "Unusually high Bitcoin fees were 2.32 times as common on quiet days as on fee-spike days, and on quiet days 1.99 times as common in simple transactions from the oldest kind of address as from a newer kind.",
-   "alt": "Picture 1,000 Bitcoin transactions on quiet days and 1,000 on days when fees tripled. About 14 of the quiet-day ones paid a fee far above what most paid that day, against about 6 on the busy days. That makes such fees 2.32 times as common on quiet days, 2022 to 2026.",
+   "caption": "Unusually high Bitcoin fees were 2.32 times as common on quiet days as on fee-spike days, and on quiet days 1.99 times as common in simple transactions from the oldest common kind of address as from a newer kind.",
+   "alt": "Picture 1,000 Bitcoin transactions on quiet days and 1,000 on days when fees tripled. About 14 of the quiet-day ones paid a fee far above even that day's high fees, against about 6 on the fee-spike days. That makes such fees 2.32 times as common on quiet days, 2022 to 2026.",
    "page_only": true
   },
   {
    "file": "address-by-year.svg",
    "figure": "chart-address",
-   "caption": "On quiet days, among simple Bitcoin transactions, older address types paid unusually high fees more often than newer ones in every year from 2022 to 2026.",
-   "alt": "Each year the oldest kind of Bitcoin address was the likelier to pay an unusually high fee. On quiet days, in transactions spending one coin, it did so this many times as often as a newer kind: 2022 1.42, 2023 1.33, 2024 5.14, 2025 1.15, 2026 to December 6 2.72.",
+   "caption": "On quiet days, simple Bitcoin transactions spending the oldest common address type paid unusually high fees more often than those spending a newer type in each year from 2022 to 2026 (to December 6), though the gap moved a lot.",
+   "alt": "Each year the oldest common kind of Bitcoin address was the likelier to pay an unusually high fee. On quiet days, in transactions spending one coin, it did so this many times as often as a newer kind: 2022 1.42, 2023 1.33, 2024 5.14, 2025 1.15, 2026 to December 6 2.72.",
    "page_only": true
   },
   {
    "file": "construction.svg",
    "figure": "chart-construction",
-   "caption": "Older Bitcoin address types paid unusually high fees more often in five of six transaction shapes; the exception is consolidations (three or more coins in, one out).",
-   "alt": "Oldest kind of address paid unusually high fees more often in all groups but one. Quiet days, vs newer: one coin spent 2.32% vs 1.17%; two 2.19% vs 1.32%; three or more split two ways 1.46% vs 0.73%; three or more merged 0.63% vs 0.95%; ten-plus destinations 4.72% vs 0.60%; others 4.11% vs 2.69%.",
+   "caption": "On quiet days from 2022 to December 6, 2026, Bitcoin transactions spending an older address type paid unusually high fees more often in five of six groups. The exception: transactions that merge three or more coins into one.",
+   "alt": "Transactions from the oldest common kind of address paid unusually high fees more often in all groups but one. Quiet days, vs newer: one coin spent 2.32% vs 1.17%; two 2.19% vs 1.32%; three or more split two ways 1.46% vs 0.73%; three or more merged 0.63% vs 0.95%; ten-plus destinations 4.72% vs 0.60%; others 4.11% vs 2.69%.",
    "page_only": true
   }
  ],
@@ -293,7 +312,7 @@
   "file": "quiet-days.svg",
   "figure": "chart-quiet",
   "caption": "On quiet days, 1.45% of Bitcoin transactions paid a fee far above what most transactions paid that day. On days when fees shot up to triple their recent level, 0.63% did.",
-  "alt": "Share of Bitcoin transactions that paid a fee far above the day's typical fee, 2022 to December 6, 2026: 1.45% on quiet days, when fees were near or below their recent level, and 0.63% on fee-spike days, when fees hit three times their recent level. That is 2.32 times as common on quiet days."
+  "alt": "Share of Bitcoin transactions that paid a fee far above the day's typical fee, 2022 to December 6, 2026: 1.45% on quiet days, when fees were near or below their recent level, and 0.63% on fee-spike days, when fees hit three times their recent level. That is 2.32 times as common on quiet days. Here, far above typical means far above even that day's high fees."
  },
  "themes": {
   "question": "The economics of Bitcoin transactions",
@@ -317,7 +336,7 @@
  "open_questions": [
   {
    "id": "quiet-day-fees-unmarked-share",
-   "text": "What sets the two thirds of quiet-day money paid above the typical rate that carries neither of the two fee marks we measured?",
+   "text": "What sets the two thirds of the extra paid by unusually high quiet-day fees that carries neither of the two fee marks we measured?",
    "origin": {
     "type": "measurement_limit",
     "note": "H3: 32.5% of calm-day excess is in round-sat or whole-rate fees; the rest has no identified pattern."
@@ -325,7 +344,7 @@
   },
   {
    "id": "older-address-retirement-fees",
-   "text": "If older kinds of address fall out of use, does the money paid above the typical rate on quiet days fall with them, or move to newer kinds?",
+   "text": "If older kinds of address fall out of use, does the extra paid by unusually high quiet-day fees fall with them, or move to newer kinds?",
    "origin": {
     "type": "unexpected_finding",
     "note": "H2: the address-type gap was clear on calm days and not on rising days (0.87, 0.68 to 1.16)."
@@ -427,7 +446,7 @@
    "finding": "F1",
    "alternative": "Ten-times-the-median outlier rule instead of the spread-scaled rule (exploration sample, 2022–26)",
    "result": "holds",
-   "note": "Calm 1.29% vs spike 0.42% of transactions, about 3.1 times (exploratory; the ten-times rule also requires at least 10 sat/vB above the median)."
+   "note": "Calm 1.29% vs spike 0.42% of transactions, about 3.1 times (exploratory, inscriptions included; the ten-times rule also requires at least 10 sat/vB above the median)."
   },
   {
    "finding": "F1",
@@ -438,8 +457,8 @@
   {
    "finding": "F1",
    "alternative": "Each year separately",
-   "result": "not tested",
-   "note": "Not in the frozen output; exploration found calm above spike in every 2022–26 year with spike days, 2025 close (1.35% vs 1.07%)."
+   "result": "weakens",
+   "note": "Computed after the run from the month table: quiet above fee-spike in each year that had fee-spike days, ratio 1.51 in 2022 (one fee-spike day), 4.10 in 2023, 3.37 in 2024 and 1.23 in 2026 (to December 6); 2025 had no fee-spike day. The pooled 2.32 rests mainly on 2023 and 2024."
   },
   {
    "finding": "F2",
@@ -526,10 +545,10 @@
    "affects": "Nothing earlier: first version."
   }
  ],
- "search_title": "When were Bitcoin fees unusually high? Mostly on quiet days",
+ "search_title": "Bitcoin fees far above typical: more common on quiet days",
  "search_description": "In 2022–2026, Bitcoin fees far above the day's typical rate were about twice as common on quiet days as on fee-spike days; the record shows fees, not reasons.",
  "next_questions": [
-  "What sets the two thirds of quiet-day money paid above the typical rate that carries neither of the two fee marks we measured?",
-  "If older kinds of address fall out of use, does the money paid above the typical rate on quiet days fall with them, or move to newer kinds?"
+  "What sets the two thirds of the extra paid by unusually high quiet-day fees that carries neither of the two fee marks we measured?",
+  "If older kinds of address fall out of use, does the extra paid by unusually high quiet-day fees fall with them, or move to newer kinds?"
  ]
 }
