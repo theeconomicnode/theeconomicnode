@@ -187,6 +187,27 @@ Already covered above, so not repeated: before and after and the zoom from wide 
 
 Not adopted: in medias res (invents a scene; already declined), problem-agitate-solve (the "agitate" step sells worry and breaks the no-hype and no-advice rules), rule of three (it pulls in a padded third item to fit the rhythm; list what the record shows, however many), and old way versus new way (it claims a replacement, which an association study cannot).
 
+## Story cards: what we use (founder approved Dec 28, 2026, "yes do that")
+
+Source: a 20-card storytelling deck the founder shared. Tips only, like the sections above: no check, gate, reader test or reviewer rule depends on them, `distribution/VOICE.md` is unchanged (no reviewer eval, no bank restamp: this file is not in `bank.standard_hash`), and every line a tip produces must still be true and backed by the page. Where a card is already covered above, it points there instead of repeating. Each example is our own published wording. Checked against the voice guide, EVIDENCE-WORDS, the standalone test, `tools/writing_tells.py` and the Dec 20 social rules S1-S13 (S1, a comparison before the finding, still decides a post's first line; "start in the middle" applies when no comparison passes the reader read).
+
+**Adopted**
+1. **Start in the middle** = open on the finding or the change, never on background. Same as "Story toolbox" item 1; not a scene, which we never invent. Example (discovery sentence of the big-coins study): "54 times as often in 2014-19, 6.5 times in 2023-25" opens the page; how coins were grouped comes after.
+2. **Stakes: say early what a reader loses if the number is wrong,** as a plain "if you read..." line, never a warning. Before: "This matters because spending patterns are important." After (small-coins study): "If you read that bitcoin is being spent less than ever, ask whether the coins simply got older."
+3. **Show, don't tell: one concrete number beats an adjective.** Same as the specificity ladder under "Writing frameworks" item 2. Before: "about two thirds of existing bitcoin was spent in a year". After (a published correction): "about 63 of every 100". Also "21% in 2016, 39% in 2025" in place of "coins got much older".
+4. **Open loop and foreshadowing: state the question early, answer where you promised, and in a post or thread never more than two lines later.** The answer is never withheld (the "curiosity gap" stays not adopted above). Example: the small-coins page asks "Is bitcoin spent more or less than it used to be?" and the finding sentence, one screen down, answers it in 2023-25 terms. Narration keeps item 3 of the story toolbox.
+5. **Full circle = bookend,** already "Writing frameworks" item 3: return to the opening only with something new. Example: that page opens on "spent less than ever?" and its "for you" line returns to it with the one thing to check (did the coins get older), not a repeat of the opening.
+
+**Adapted**
+6. **But and therefore** (story toolbox item 2): "but" for a turn in the data, "so" or "therefore" only for a step the study shows. Fine: "Lately the difference has shrunk, but over twelve years big coins were spent more often." Not fine: "Coins got older, so bitcoin is spent less", when the page says "the reason is unsettled". A result with no tested cause takes "and" or a period.
+7. **Reversal and the fair twist:** only when a result truly contradicted what the protocol set in advance or what the data first showed; same test as story toolbox items 5 and 6 (take the wording from the protocol, never "we expected" unless recorded). Example kept: "After 2022 the coin sizes moved toward each other, and not only at the top." Never manufactured, never as a headline hook.
+
+**Not adopted**
+- **One person, not a million:** we never invent or identify people. One concrete coin or transaction does the same job, if a study shows it.
+- **Ticking clock and red herring:** artificial urgency and hidden facts break the honesty rules.
+- **Unreliable narrator, frame story, rule of three:** fiction devices (writing tells already flags repeated triples; see "Writing frameworks" not-adopted list).
+- **Story circle, man in a hole, want and need, bomb under the table, Chekhov's gun:** narrative shapes and stagecraft that do not fit evidence-first pages. Their useful part (a question raised early and answered; the one detail worth keeping) is already covered by items 4 above and story toolbox item 4.
+
 ## Video and post packaging (optional tips, founder approved Dec 26, 2026)
 
 For video titles, thumbnails, narrated videos, Shorts and post graphics. These are tips only, like the two sections above: no check, gate, reader test or reviewer rule depends on them, and every title or line a tip produces must still be true, backed by the page and no more conclusive than the finding. Source: four pages of notes on a popular video maker's methods that the founder shared.
