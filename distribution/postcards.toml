@@ -27,46 +27,6 @@ big = "about 22"
 small = "of every 100"
 
 [[card]]
-id = "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-construction"
-slug = "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed"
-name = "coin-age-gap"
-picture = "columns"
-scale = 15
-title = "Bitcoin in small coins was older when it was spent"
-sub = "How many times as old, on average, as bitcoin in the biggest coins. Smallest coins tested, 2014 to 2025"
-limit = "One owner can have many coins, small and big. This is about coins, not people."
-[[card.rows]]
-label = "Before evening out the mix"
-value = 14
-big = "about 14 times"
-small = "as old"
-[[card.rows]]
-label = "With the same mix of transaction kinds"
-value = 5
-big = "about 5 times"
-small = "as old"
-pale = true
-
-[[card]]
-id = "2026-12-10-does-anyone-price-in-bitcoin-bank-size-paradox"
-slug = "does-anyone-price-in-bitcoin"
-name = "big-amounts-round"
-picture = "dots"
-title = "Round bitcoin amounts faded"
-sub = "In an average year, of every 100 small bitcoin amounts (under $100), how many were round in bitcoin's units"
-limit = "A clue to how an amount was set. Not to who set it, or what it paid for."
-[[card.rows]]
-label = "2015–19"
-value = 21.5
-big = "21.5"
-small = "of every 100, yearly average"
-[[card.rows]]
-label = "2022–26"
-value = 6.7
-big = "6.7"
-small = "of every 100, yearly average"
-
-[[card]]
 id = "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-year-after-year"
 slug = "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed"
 name = "smallest-move-least"
@@ -169,7 +129,22 @@ sentence = "In Bitcoin's slow periods from 2016 to 2024, the cheapest prices for
 id = "2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-same-age-spending"
 slug = "small-bitcoin-coins-are-spent-more-often"
 name = "not-just-older-coins"
-sentence = "Bitcoin's fall in spending is not only older coins. Old against old, new against new, it still fell."
+picture = "columns"
+scale = 100
+title = "Older coins alone may not explain why less bitcoin is spent"
+sub = "Bitcoin spent in a year, after allowing for coins getting older"
+limit = "How big the fall really is isn't settled. We can't see who spent the coins, or why."
+[[card.rows]]
+label = "In 2016–17"
+value = 100
+big = "Starting level"
+small = "to compare with"
+pale = true
+[[card.rows]]
+label = "In 2023–25"
+value = 82
+big = "About 18% lower"
+small = "than 2016–17"
 
 [[card]]
 id = "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-bank-not-american"
@@ -214,33 +189,6 @@ small = "extra of every 100"
 pale = true
 [[card.rows]]
 label = "Yen or pound"
-value = 0
-big = "none found"
-small = "a small one could be missed"
-pale = true
-
-[[card]]
-id = "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-bank-yen-pound"
-slug = "which-currencies-do-bitcoin-amounts-round-to"
-name = "no-yen-pound"
-picture = "bars"
-scale = 3
-title = "At round yen or pound figures, we found no extra bitcoin amounts"
-sub = "Extra in every 100 bitcoin amounts under $10,000, compared with nearby amounts. 2023 to November 2026"
-limit = "Amounts, not people. A person or an app may have set some in dollars. This can't show who, or where."
-[[card.rows]]
-label = "Round dollar figures"
-value = 2.6
-big = "about 2.6"
-small = "extra in every 100"
-[[card.rows]]
-label = "Round euro figures"
-value = 0.19
-big = "0.19"
-small = "extra in every 100"
-pale = true
-[[card.rows]]
-label = "Round yen or pound figures"
 value = 0
 big = "none found"
 small = "a small one could be missed"
@@ -299,3 +247,50 @@ label = "In 2022–25"
 value = 4
 big = "about 4"
 small = "extra for every 100"
+
+[[card]]
+id = "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-bank-no-round-yen"
+slug = "which-currencies-do-bitcoin-amounts-round-to"
+name = "no-round-yen"
+picture = "bars"
+scale = 3.2
+title = "We found no round yen or pound pattern in bitcoin amounts"
+sub = "Extra round amounts in every 100 under $10,000, compared with nearby amounts. 2020 to November 2026"
+limit = "Amounts, not people: this can't show whether people in Japan or Britain use bitcoin."
+[[card.rows]]
+label = "Round in yen"
+value = 0
+big = "none found"
+small = "a small one could be missed"
+[[card.rows]]
+label = "Round in pounds"
+value = 0
+big = "none found"
+small = "a small one could be missed"
+[[card.rows]]
+label = "Round in dollars, to compare"
+value = 2.7
+big = "about 2.7"
+small = "extra in every 100"
+pale = true
+
+[[card]]
+id = "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-same-track"
+slug = "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed"
+name = "same-track"
+picture = "columns"
+scale = 15
+title = "Bitcoin in small coins was older when spent, and a fairer comparison shrinks the gap"
+sub = "How many times as old, on average, as bitcoin in the biggest coins. Smallest coins tested, 2014 to 2025"
+limit = "One owner can have many coins, small and big. This is about coins, not people."
+[[card.rows]]
+label = "Before evening out"
+value = 14
+big = "about 14 times"
+small = "as old"
+pale = true
+[[card.rows]]
+label = "After evening out the ways coins get moved"
+value = 5
+big = "about 5 times"
+small = "as old"
