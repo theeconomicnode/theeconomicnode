@@ -420,6 +420,25 @@ class TestChangedStringsOnly(Base):
         self.R.write_delta_review('/research/t/', 'es', t2, self.answer(), 1, [5, 6], english=True)
         self.assertEqual(T.delta_pending(T.load(T.rfile('/research/t/', 'es')))[0], [])
 
+    def test_older_unreviewed_strings_are_sent_once_and_only_those(self):
+        t = self.change(6, 'Another nested item', 'Otro elemento anidado'); t['segments'][8]['tr'] = 'Una gráfica'   # new English, and a fix
+        with open(T.tfile('/research/t/', 'es'), 'w', encoding='utf-8') as fh: json.dump(t, fh, ensure_ascii=False)
+        page = PAGE.replace('Nested item', 'Another nested item')
+        self.review([{'id': 'F1', 'severity': 'major', 'segment': 9}], responses={'F1': 'fixed: text edited'})
+        T.record_delta('/research/t/', 'es', [2, 6, 9], 'recorded the old way')       # 2 is a stale number: that string was read
+        load = lambda: T.load(T.rfile('/research/t/', 'es'))
+        self.assertEqual(self.R.delta_numbers('/research/t/', 'es', t, load()), [6, 9])
+        self.assertEqual(T.status('/research/t/', page, 'es')[0], 'blocked')
+        self.R.write_delta_review('/research/t/', 'es', t, self.answer(), 1, [6, 9])
+        self.assertEqual(T.delta_pending(load())[0], []); self.assertEqual(len(load()['read_segments']), 9)
+        self.assertEqual(T.status('/research/t/', page, 'es')[0], 'ready')
+        self.assertEqual(self.R.delta_numbers('/research/t/', 'es', t, load()), [])   # not sent twice
+
+    def test_unreadable_answer_to_a_minimal_diff_closes_nothing(self):
+        t = self.change(6, 'Another nested item', 'Otro elemento anidado'); self.review(); T.record_delta('/research/t/', 'es', [6], 'old way')
+        self.R.write_delta_review('/research/t/', 'es', t, {'choices': [{'message': {'content': 'cut'}}], 'usage': {}}, 1, [6])
+        self.assertEqual(T.delta_pending(T.load(T.rfile('/research/t/', 'es')))[0], [6])
+
     def test_reviewed_text_lost_sends_the_whole_page(self):
         self.review(); self.git.clear(); t = self.change(5, 'A new first item', 'Un primer elemento nuevo')
         self.assertIsNone(self.R.changed_scope('/research/t/', 'es', t)[0])
