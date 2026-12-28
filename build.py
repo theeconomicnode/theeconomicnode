@@ -4647,6 +4647,13 @@ def check():
             m = f'{os.path.basename(os.path.dirname(sd))}: chart title source: {msg}'
             if lvl == 'FAIL': bad.append(m)
             else: print('WARNING: ' + m)
+    # A review response that says "fixed" is checked by search (founder, December 28, 2026; tools/review_fix_check.py).
+    import review_fix_check
+    for sd in sorted(glob.glob(os.path.join(ROOT, 'studies', '*', 'study.json'))):
+        for lvl, msg in review_fix_check.check_study(os.path.dirname(sd)):
+            m = f'{os.path.basename(os.path.dirname(sd))}: review response: {msg}'
+            if lvl == 'FAIL': bad.append(m)
+            else: print('WARNING: ' + m)
     # Calendar words (founder, December 28, 2026; tools/calendar_words.py): "now", "lately", "last year" need a named period.
     import calendar_words
     for h in calendar_words.scan(ROOT):

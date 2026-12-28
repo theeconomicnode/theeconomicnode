@@ -1106,6 +1106,9 @@ def main(d):
     import chart_title_source
     cts_r = chart_title_source.check_study(d)
     out('FAIL' if any(l == 'FAIL' for l, _ in cts_r) else ('WARN' if cts_r else 'PASS'), 'chart title source' + (': ' + '; '.join(m for _, m in cts_r[:3]) if cts_r else ': every chart image carries the title set in code/standalone.py'))
+    import review_fix_check
+    rf_r = review_fix_check.check_study(d)
+    out('FAIL' if any(l == 'FAIL' for l, _ in rf_r) else ('WARN' if rf_r else 'PASS'), 'review responses checked by search' + (': ' + '; '.join(m for _, m in rf_r[:3]) if rf_r else ': no wording a response calls removed still stands in the package'))
     import calendar_words
     cw_hits = [h for h in calendar_words.scan() if h[1] == os.path.basename(os.path.abspath(d))]
     cw_h = [calendar_words.fmt(h) for h in cw_hits]
