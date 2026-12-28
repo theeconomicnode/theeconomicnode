@@ -573,7 +573,7 @@
    "versions": [
     {
      "version": "1",
-     "date": "2027-01-04",
+     "date": "2027-01-02",
      "definition": "For a fee surge ending in week e: the mean log weekly count of payment-shaped transactions (1 to 2 inputs, 1 to 2 non-OP_RETURN outputs, non-inscription, no OP_RETURN output) whose smallest output is under $20 in 2024 dollars, over weeks e+49 to e+56, minus the mean of a log-linear trend fitted to the 104 weeks before the surge began and extended to those weeks; reported as 100 x (exp(gap) - 1).",
      "sha256": "eaa4c149ac0df6d556cf62053668337b0214d0adb66291f12f62aa3dec5bebe6",
      "formula": "mean_{w in e+49..e+56} log n_small(w) - mean_{w in e+49..e+56} (a + b t_w), (a, b) fitted on the 104 weeks before the surge start",
@@ -592,7 +592,7 @@
    "versions": [
     {
      "version": "1",
-     "date": "2027-01-04",
+     "date": "2027-01-02",
      "definition": "For a fee surge starting in week s and ending in week e: the mean over weeks e+49 to e+56 of log(under-$20 count / $1,000-or-more count) minus the same mean over the 13 weeks before s, for payment-shaped transactions valued by their smallest output in 2024 dollars; reported as 100 x (exp(change) - 1).",
      "sha256": "2d064ffbffa0ceb2c0aff0d7978c9e5e53b3f02aaef2a3a67483884ac4420fe6",
      "formula": "mean_{e+49..e+56} log(n_small/n_large) - mean_{s-13..s-1} log(n_small/n_large)",
