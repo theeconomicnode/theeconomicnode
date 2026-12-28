@@ -1,7 +1,7 @@
 {
  "page": "/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
  "lang": "vi",
- "translation_sha256": "e1da137567585bda8b6bb3b868fbf0bc2e7e6bfad8c344832d83e994fc83dcb5",
+ "translation_sha256": "a17d8ba9a02b37c8d87b76d074d55bc5151f9461f4984f6cbe465c4d0243ead4",
  "source_sha256": "af58626d4045b25464f12b1e0f79be68cfd89541764faa958e8bb494631b3924",
  "round": 3,
  "reviewer": "openai",
@@ -71,6 +71,86 @@
    "segment": 65,
    "problem": "The bracketed title “Câu hỏi về Bitcoin có trả lời được từ chuỗi khối không?” repeats the shift from an instruction to a general yes-or-no question.",
    "fix": "The Economic Node (2026). Check whether a Bitcoin question can be answered from the blockchain [Kiểm tra xem một câu hỏi về Bitcoin có thể được trả lời dựa trên chuỗi khối hay không]. Ghi chú phương pháp. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“Các khoản tiền” can suggest sums actually transferred rather than the numeric amounts the transaction records. “Một đồng coin” can also suggest a currency unit rather than one separate piece of bitcoin. Both distinctions matter in this paragraph.",
+   "fix": "Use “Một giao dịch ghi lại số tiền và các điều kiện chi tiêu.” and replace “vì sao một đồng coin được chuyển đi” with “vì sao một coin được chuyển đi”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 30,
+   "problem": "In “trông như thể trả lời được chúng”, “chúng” points to “giới hạn”, making it sound as though the measure answers the limitations. What it appears to answer are the questions just discussed.",
+   "fix": "Một số giới hạn như vậy dễ bị bỏ qua vì một thước đo trên chuỗi có vẻ trả lời được những câu hỏi như vậy.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 30,
+   "problem": "The English study title is ambiguous on its own, but the next clause specifies frequency. “Chi tiêu nhiều hơn hay ít hơn” is readily read as a comparison of the total amount of bitcoin spent.",
+   "fix": "Keep the English link text and use “[Bitcoin được chi tiêu với tần suất cao hơn hay thấp hơn trước đây?]” immediately after the link.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 30,
+   "problem": "“Vẫn nằm trong số đếm” obscures that lost coins are still included in the count. “Chuỗi không có cách nào để nhận ra chúng” also obscures the point that the data cannot distinguish lost coins from very old coins that are never spent.",
+   "fix": "Nghiên cứu nêu thêm một hạn chế tương tự: các coin bị mất vẫn được tính và trông giống hệt các coin rất cũ không bao giờ được chi tiêu; dữ liệu trên chuỗi không cho phép phân biệt hai nhóm này.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 35,
+   "problem": "“Coin nhỏ” can suggest lesser-known cryptocurrencies rather than pieces containing little bitcoin, and “đã khám phá bằng một mẫu” does not clearly identify the 1% sample as the exploration step before the full reconstruction.",
+   "fix": "Nghiên cứu nói trên về các coin chứa ít bitcoin đã dùng một mẫu 1% để thăm dò dữ liệu, rồi dựng lại toàn bộ chuỗi để đo từng coin tồn tại vào đầu mỗi quý và chứa ít nhất 1.000 sats.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 35,
+   "problem": "In “một phép kiểm định về các số bitcoin tròn, thay đổi theo độ lớn của số tiền”, it is unclear whether the test or the round numbers change with the amount. The limitation concerns a test designed to scale with the size of the amount, not all tests of round bitcoin amounts.",
+   "fix": "Replace the text after the colon with “phép kiểm định xem các số tiền tính bằng bitcoin có tròn hay không cần được điều chỉnh theo độ lớn của số tiền. Phép kiểm định đó cần dữ liệu không có trong bản trích xuất của nghiên cứu, nên phần này của câu hỏi vẫn chưa được kiểm định và phải đợi đến một lần quét sau.”",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“Những ngày bình lặng” can mean days with little trading or on-chain activity, rather than days with little price movement. “Cả hai” can also be read as referring only to the high and low, leaving out the disclosure about closing prices.",
+   "fix": "Replace the text from “và phép kiểm tra” onward with “và phép kiểm tra đối với những ngày giá ít biến động dùng giá cao nhất và thấp nhất của từng ngày từ một sàn giao dịch. Trang nghiên cứu ghi rõ rằng cả dữ liệu giá đóng cửa lẫn dữ liệu giá cao nhất và thấp nhất trong ngày đều đến từ bên ngoài, đồng thời nêu các hạn chế của từng nguồn.”",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 42,
+   "problem": "“Sau khi trừ yếu tố ngẫu nhiên” can imply that randomness was removed from the measurement. The reported share is net of the proportion expected to be round by chance.",
+   "fix": "Vào những ngày giá ít biến động nhất năm 2025, 5,5% số đầu ra nhỏ có số tiền tròn khi quy đổi sang đô la (sau khi trừ tỷ lệ dự kiến có số tiền tròn do ngẫu nhiên); vào những ngày giá biến động mạnh nhất, tỷ lệ này là 1,2%.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 42,
+   "problem": "“Tỷ trọng tròn theo bitcoin” leaves out what the share is a share of and can be read as a share of the amount of bitcoin rather than a proportion of outputs. “Hoạt động khác nhau” also leaves the comparison between the two groups of days unclear.",
+   "fix": "Một phần chênh lệch là do bỏ sót khi phát hiện, còn một phần phản ánh sự khác biệt về hoạt động giữa hai nhóm ngày, vì tỷ lệ đầu ra có số tiền tròn khi tính bằng bitcoin cũng tăng vào những ngày giá biến động mạnh.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 55,
+   "problem": "“Chi tiêu nhiều hơn hay ít hơn” in the translated study title can be read as referring to the total amount spent, although the following sentence makes clear that the study measures how often bitcoin is spent.",
+   "fix": "Keep the English link text and use “[Bitcoin được chi tiêu với tần suất cao hơn hay thấp hơn trước đây?]” immediately after the link.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -80,7 +160,17 @@
   "F3": "rejected: round 3, repeat of F1.",
   "F4": "rejected: round 3, 'đồng coin hiện có ... vào đầu mỗi quý' states the coins present at each quarter start, and 'khám phá' renders 'explored'; no meaning error.",
   "F5": "rejected: round 3, 'Nhà xuất bản' is the standard Vietnamese label for 'Publisher' in citation metadata.",
-  "F6": "rejected: round 3, repeat of F1/F3 for the bracketed title."
+  "F6": "rejected: round 3, repeat of F1/F3 for the bracketed title.",
+  "F7": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F8": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F9": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F10": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F11": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F12": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F13": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F14": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F15": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F16": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -103,7 +193,130 @@
     62,
     70
    ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "e1da137567585bda8b6bb3b868fbf0bc2e7e6bfad8c344832d83e994fc83dcb5",
+   "date": "2026-12-28",
+   "segments": 3,
+   "delta": [
+    30,
+    35,
+    42
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "9498ebdea4db",
+  "391335840e51",
+  "f9deee1bc853",
+  "aad178491d51",
+  "1b459dfcf9e9",
+  "710e567f0b59",
+  "f992e606b7b9",
+  "737fde34e565",
+  "b7281ae455cd",
+  "43dc40cf6c90",
+  "476eda6bdf24",
+  "64fd4080430b",
+  "3c879af8df80",
+  "89cfbc832316",
+  "5f785430a7ae",
+  "1582cd16d69e",
+  "48084588c9eb",
+  "d0e8c3bcdf55",
+  "4b9c8c82bdbe",
+  "7fc2c491d092",
+  "ea5eda12b8be",
+  "2e764afeaaab",
+  "7185a5e1b61a",
+  "485f1b080193",
+  "c523ae55b76b",
+  "50e8c88b19a2",
+  "cdb1584ebd0f",
+  "5c557c18f2ba",
+  "e73a8846200b",
+  "e4492ae9baac",
+  "254c73fa3c9b",
+  "d24b14c786d8",
+  "0df53500c4fe",
+  "68525401aa88",
+  "1ee3bd849e9d",
+  "f38e0d1fef03",
+  "475f67c1b233",
+  "9920225c0bc3",
+  "52272a424948",
+  "e04b2fde3ea3",
+  "421a6dacc4b2",
+  "c4a37689d0d2",
+  "0152bcd4211c",
+  "d2b7e64d61ef",
+  "52697aae2506",
+  "2a7f045ee212",
+  "323e3cad9405",
+  "f3691bbd9042",
+  "df521b5c661a",
+  "8254608e636c",
+  "9931f8094b1c",
+  "3ea649461011",
+  "9c9aba95c567",
+  "ad494fa72dac",
+  "0f8a580c9f2d",
+  "25739e73c84d",
+  "505930d64460",
+  "53a1e482274b",
+  "a41f44efdace",
+  "16a7ae0d6ac3",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "714f66d4158c"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    1,
+    4,
+    5,
+    6,
+    8,
+    29,
+    30,
+    35,
+    38,
+    42,
+    55,
+    61,
+    62,
+    70
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14649,
+   "tokens_out": 5681,
+   "cost_usd": 0.0431,
+   "verdict": "Only after the fixes below. The translation needs to distinguish spending frequency from the amount spent, clarify which test remains unrun and why, and preserve what the reported percentages measure.",
+   "findings": [
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16"
+   ]
   }
  ]
 }

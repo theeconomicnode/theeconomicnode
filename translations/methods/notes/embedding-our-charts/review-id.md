@@ -21,3 +21,12 @@ Only after the fixes below. The cited study title should clearly ask which curre
 
 - The linked study and its chart were not supplied, so “bitcoin-round amounts falling” in segment 35 could not be verified as a decline in the absolute count or in the share of matching outputs. The proposed wording does not choose between them.
 - The localized study page was not supplied, so I could not check the bracketed title against its Indonesian heading or verify the exact wording of the limitation line referenced or quoted in segments 17, 31 and 35.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [29, 35] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. Segment 35 makes the chart’s finding more specific than the English does.
+
+- **F5** (major, segment 35): “output dengan jumlah yang tergolong bulat bila dinyatakan dalam bitcoin makin jarang muncul” says that these outputs appeared less often. “Bitcoin-round amounts falling” gives the direction of the change but does not explicitly identify frequency as the measure that fell.  
+  Proposed fix: Grafik utama studi itu menunjukkan penurunan pada kategori jumlah yang bulat jika dinyatakan dalam bitcoin

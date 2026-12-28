@@ -30,3 +30,24 @@ Only after the fixes below. The description needs to identify the unit and both 
 ## Could not verify
 
 - The exact wording after “Big coins still” in segment 2. Segment 8 suggests a completion but does not establish the wording of the description.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The description changes what the 39-fold comparison refers to, and the translated study title drops the years covered.
+
+- **F10** (critical, segment 2): “So với các coin nhỏ nhất” compares bitcoin in the largest coins with the smallest coins themselves. The English compares how often bitcoin in each group was spent.  
+  Proposed fix: Replace “so với các coin nhỏ nhất” with “so với bitcoin trong các coin nhỏ nhất”.
+- **F11** (major, segment 2): In the standalone description, “coin” is unexplained and “được chi tiêu” can be read as referring to purchases. The measure counts bitcoin being moved, whether or not it was used to pay someone.  
+  Proposed fix: At first mention, use “coin (mẩu bitcoin riêng lẻ)”. Replace “được chi tiêu” with “được chi tiêu (tức là được chuyển đi, không nhất thiết để thanh toán)”.
+- **F12** (major, segment 13): “Bạn có muốn kiểm tra” reads as asking whether readers want to do the testing themselves, while the English asks whether they want the test done. “Cách cắt dữ liệu” is also an opaque calque for a different way of dividing up the data.  
+  Proposed fix: Bạn có muốn điều này được kiểm tra cho một giai đoạn khác hoặc với một cách phân chia dữ liệu khác không?
+- **F13** (major, segment 14): “Các phân tích chỉ trả lời một câu hỏi” describes analyses that deliver an answer to one question. The English defines the scope of each analysis without promising that it will settle the question.  
+  Proposed fix: Chúng tôi thực hiện các phân tích trên dữ liệu từ chuỗi khối (blockchain) Bitcoin công khai, mỗi phân tích tập trung vào một câu hỏi.
+- **F14** (major, segment 14): “Kèm một ghi chú ngắn về phương pháp, dữ liệu và mã” can mean a single note about the method, data and code. The English says the data and code are themselves delivered alongside the short methods note.  
+  Proposed fix: Mỗi phân tích tập trung gồm một câu hỏi và một phương pháp được nêu rõ. Khi bàn giao, chúng tôi gửi kèm một ghi chú phương pháp ngắn cùng với dữ liệu và mã.
+- **F15** (critical, segment 16): “Trong cả giai đoạn khảo sát” drops the explicit period “2014–25” from the bracketed translation. The linked English title retains the dates, but a Vietnamese reader should not have to rely on it for the period.  
+  Proposed fix: In the bracketed title, replace “Trong cả giai đoạn khảo sát” with “Trong giai đoạn 2014–25”. Leave the linked English title unchanged.
+- **F16** (major, segment 16): “Các coin lớn được chi tiêu nhiều hơn” can mean that a larger amount of bitcoin was spent, rather than that the coins were spent more often. The bracketed title also uses “coin” without identifying it as bitcoin.  
+  Proposed fix: In the bracketed title, replace “các coin lớn được chi tiêu nhiều hơn” with “các coin bitcoin lớn được chi tiêu thường xuyên hơn”.

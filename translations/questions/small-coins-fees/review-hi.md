@@ -27,3 +27,20 @@ Only after the fixes below. The Hindi must distinguish fees assigned to coins in
 
 - Segment 2: The English description ends mid-sentence at “That shows where”, and the Hindi omits that fragment. The rest of the English sentence is needed to translate and verify it.
 - Segment 8: The supplied text does not resolve whether “five years tested in advance” means earlier testing or advance selection of the years to be tested. The proposed fix follows the literal wording.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The Hindi should make clear that the percentages are shares of the total fee amount, not counts of fees, and clarify what the paid analysis offer covers.
+
+- **F8** (critical, segment 2): In the standalone description, “लगभग 57% शुल्क गिने गए” can read as counting individual fees. The 57% is a share of the total fee amount assigned to coins containing less than 0.01 bitcoin.  
+  Proposed fix: 2025 में Bitcoin की कुल शुल्क राशि का लगभग 57% हिस्सा गणना में उन सिक्कों को आवंटित किया गया जिनमें 0.01 बिटकॉइन से कम था, जबकि उस साल कुल बिटकॉइन की मात्रा में इन सिक्कों का हिस्सा आधे प्रतिशत से कम था।
+- **F9** (critical, segment 8): “लगभग 16% शुल्क गिने गए और 2025 में लगभग 57%” can be read as shares of the number of fees. Both percentages refer to shares of the total fee amount after allocation by coin value.  
+  Proposed fix: गणना में कुल शुल्क राशि का लगभग 16% हिस्सा 2018 में और लगभग 57% हिस्सा 2025 में उन सिक्कों को आवंटित किया गया जिनमें 0.01 बिटकॉइन से कम था।
+- **F10** (major, segment 13): “डेटा को किसी और तरह बाँटकर” makes the offer sound like a different way of dividing up the data. A different cut can instead mean testing a different selection from the same data.  
+  Proposed fix: क्या आप चाहेंगे कि हम इसे किसी दूसरी अवधि के लिए या उसी डेटा का कोई अलग हिस्सा लेकर परखें?
+- **F11** (major, segment 15): “अंतिम दायरा और शुल्क लिखित में तय किए जाते हैं” says the terms are set in writing, but does not make clear that they are agreed in writing.  
+  Proposed fix: काम के अंतिम दायरे और शुल्क पर लिखित रूप से सहमति होती है।
+- **F12** (major, segment 15): “आकार” does not tell a standalone reader that the link leads to options for different scopes of commissioned analysis.  
+  Proposed fix: <a href="/work-with-us/">विश्लेषण के अलग-अलग विकल्प और प्रश्नों के उदाहरण देखें</a>

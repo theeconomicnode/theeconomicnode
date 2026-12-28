@@ -42,3 +42,28 @@ Solo después de aplicar las correcciones siguientes. La traducción conserva la
 ## Could not verify
 
 - El segmento 17 no explicita la unidad de «100 or more» en inglés. La corrección propuesta interpreta, por el contexto, que el umbral es de 100 bitcoin por moneda.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [17, 37, 44, 45, 55, 56] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The translation needs to make the two frequency ratios unambiguous, preserve the limits of the security finding and the fee model, and restore distinctions lost in the questions.
+
+- **F16** (critical, segment 17): «Unas 39 veces más a menudo» can be read as an increase over the comparison frequency. The English gives a ratio: about 39 times as often, not 39 times more.  
+  Proposed fix: A lo largo de doce años, la frecuencia con que se gastó el bitcoin contenido en monedas de 100 bitcoin o más fue unas 39 veces la del bitcoin contenido en las monedas más pequeñas.
+- **F17** (critical, segment 37): «Más de cuatro veces más a menudo» obscures the ratio: the observed frequency was more than four times that for tiny coins. «Un bloqueo que nombra varias claves» also sounds like funds were frozen, rather than that a condition for spending specified several keys.  
+  Proposed fix: De 2017 a 2025, la frecuencia con que las monedas de Bitcoin de importe intermedio mostraron una condición de gasto que especificaba varias claves superó el cuádruple de la frecuencia observada en las monedas de importe muy bajo.
+- **F18** (critical, segment 37): «No muestra seguridad» can sound like a negative assessment of security. The English says the observation does not tell us how safe the coins were.  
+  Proposed fix: Estos datos no permiten determinar qué tan seguras eran las monedas.
+- **F19** (major, segment 44): «Actualización cuántica» can suggest an upgrade that uses quantum computing. In context, the question is about an upgrade to protect Bitcoin against quantum attacks; the title should make that clear on its own.  
+  Proposed fix: <a href="/questions/new-signatures-small-coins/">¿Una actualización para resistir ataques cuánticos haría demasiado caro gastar las monedas pequeñas de Bitcoin?</a>
+- **F20** (major, segment 45): «Demuestra que puedes gastar» can imply that spending is feasible or affordable. A signature proves authorization to spend, which is distinct from whether the fee makes spending worthwhile.  
+  Proposed fix: Una firma demuestra que usted tiene autorización para gastar una moneda de Bitcoin.
+- **F21** (major, segment 45): «Se están redactando otras más grandes» sounds as if individual signatures are being written, and «la más ligera» does not make clear what size means. The comparison is between signature designs that occupy different amounts of space.  
+  Proposed fix: Use «Se están diseñando tipos de firma que ocupan más espacio.» and replace «la más ligera» with «el tipo de firma que menos espacio ocupa».
+- **F22** (critical, segment 45): «Un precio fijo de comisión» can mean a fixed total fee per spend. The model fixes the fee rate, not the total fee, which depends on how much space the signature takes up.  
+  Proposed fix: En un modelo con una tasa de comisión fija (el mismo precio por unidad de espacio de bloque),
+- **F23** (major, segment 55): «¿Subirá bitcoin si la Fed baja los tipos de interés?» asks whether the price will rise if rates fall, not whether the rate cuts will cause the price to rise.  
+  Proposed fix: <span>¿Harán subir el precio del bitcoin los recortes de las tasas de interés de la Fed?</span><span class="qst qst-out-of-scope">No lo estudiamos</span>
+- **F24** (major, segment 56): «Un precio objetivo» leaves implicit that the target is set in advance. The English asks whether bitcoin will reach a predetermined target this year.  
+  Proposed fix: <span>¿Alcanzará el bitcoin este año un precio objetivo fijado de antemano?</span><span class="qst qst-out-of-scope">No lo estudiamos</span>

@@ -38,3 +38,44 @@ Only after the fixes below. The translation introduces a claim about the sender�
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 3, 6, 7, 8, 12, 15, 16, 24, 25, 27, 33, 39, 53, 66, 114, 310, 311, 312, 315, 334, 339, 368] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The translation overstates what is known about who chose the unit, obscures several comparisons of observed counts with expected counts, and in several places compares results with exchange rates rather than with the results those rates produced.
+
+- **F13** (critical, segment 2): “无从得知” says there is no way to find out who chose. The English says only that who chose is unknown.  
+  Proposed fix: 是谁选定的，尚不清楚。
+- **F14** (major, segment 2): “集中在美元整额上的程度，远高于欧元、日元、英镑或人民币整额” compares a degree of clustering with monetary figures. The standalone description should compare how strongly the same Bitcoin amounts clustered at round figures when converted into each currency.  
+  Proposed fix: 2020 年至 2026 年 11 月，低于 10,000 美元的比特币金额，换算成美元后在整额处的集中程度，远高于换算成欧元、日元、英镑或人民币时。
+- **F15** (major, segment 6): “它的货币” sounds like the currency in which the amount is recorded, rather than the currency in which it may have been set. “我们统计了五种货币” also makes the currencies sound like what was counted, rather than what the counts were broken down by.  
+  Proposed fix: 现在设想有数百万笔这样的金额。把它们放在一起看，金额就可能集中在某种货币的整额上，比如 50 美元或 100 欧元。只看一笔金额，无法确定它是用哪种货币设定的。不过，记录是公开的，任何人都可以统计金额在整额上集中到什么程度。我们做了这项统计，分别考察了美元、欧元、日元、英镑和人民币这五种货币。
+- **F16** (major, segment 7): “我们明确发现了美元” sounds as if the study discovered the currency itself. “紧邻其上下的金额所给出的约多 2.7 个” obscures what 2.7 is measured against: the expected count inferred from values just above and below the round figures.  
+  Proposed fix: 美元整额上的集中现象很明显：每 100 笔低于 10,000 美元的金额中，落在 50 美元这类美元整额上的笔数，比根据整额上下紧邻的数值估算出的笔数约多 2.7 笔。
+- **F17** (major, segment 8): “欧元显示出小幅集中” leaves the reader to infer what clustered and where. The observation concerns Bitcoin amounts clustering at round figures when expressed in euros, not the euro itself clustering.  
+  Proposed fix: 2023 年至 2026 年 11 月，比特币金额换算成欧元后，在整额处略有集中。
+- **F18** (critical, segment 16): “集中程度约为欧元整额的 13 倍” can be read as a ratio of the overall shares landing on round figures. The 13-fold comparison is between the excesses over the expected shares, not between the overall shares.  
+  Proposed fix: 2023 年至 2026 年 11 月，在低于 10,000 美元的比特币金额中，换算成美元后落在整额上的比例比预期高出的幅度，约为换算成欧元时的 13 倍。
+- **F19** (major, segment 24): In “也可能是某个应用做的。它统计的是金额，不是人,” the nearest antecedent of “它” is the app. It is the study, not the app, that counts amounts rather than people.  
+  Proposed fix: 这项研究统计的是金额，不是人，所以不能据此说大多数人使用美元。
+- **F20** (major, segment 25): As a standalone chart title, “美元整额远比欧元整额突出” does not tell a general reader what stood out: the clustering of Bitcoin amounts at round figures after conversion.  
+  Proposed fix: 比特币金额换算后，在美元整额处比在欧元整额处集中得多
+- **F21** (critical, segment 39): “超过了……全部 16 个汇率” compares the euro's result with the exchange rates themselves. “同样大的结果” also limits the yuan comparison to exact ties, whereas the check counts results that reached or exceeded the observed value.  
+  Proposed fix: 欧元的 0.19 很小，但仍高于用全部 16 个虚构汇率分别算出的结果。人民币的 0.15 则没有超过所有对照结果：用其 16 个虚构汇率算出的结果中，有 3 个达到或超过了 0.15。
+- **F22** (major, segment 53): “比特币整额” means amounts that are round in bitcoin units, as it does elsewhere on the page. Here the comparison is with Bitcoin amounts that are round when expressed in the currencies being examined.  
+  Proposed fix: 交易量（某种货币被买卖的数量）与换算成所考察货币后呈整额的比特币金额是两回事，所以这只是背景，不是检验。
+- **F23** (major, segment 310): “每年在比特币中出现的次数” makes it sound as though dollar figures themselves appear in Bitcoin. The standalone title should say that the chart counts Bitcoin amounts that come to round figures when converted to dollars.  
+  Proposed fix: 比特币金额换算成美元后，每年落在 50 美元这类整额上的笔数都比预期多
+- **F24** (major, segment 311): “落在美元整额上与落在邻近数值上的比特币金额笔数对比” buries what is being compared and does not make clear that the nearby values are also dollar values next to the round figures.  
+  Proposed fix: 逐年比较比特币金额换算成美元后落在整额及其邻近数值上的笔数（2020 年至 2026 年 11 月）
+- **F25** (critical, segment 312): “超出偶然预期的个数” can be read as counting individual amounts whose values exceeded an expectation. The 0.4 refers to the excess count at round euro figures per 100 amounts. “按同样方式计算” also adds a claim about how the euro was calculated that the English does not make.  
+  Proposed fix: 代表欧元整额的线始终低于每 100 笔多出 0.4 笔；2020 年至 2022 年的欧元数据点无法解读，因为该方法会使这几年的欧元结果失真。
+- **F26** (critical, segment 315): “超出偶然预期的个数” can be read as counting individual amounts whose values exceeded an expectation. The 0.4 refers to the excess count at round euro figures per 100 amounts. “按同样方式计算” also adds a claim about how the euro was calculated that the English does not make.  
+  Proposed fix: 代表欧元整额的线始终低于每 100 笔多出 0.4 笔；2020 年至 2022 年的欧元数据点无法解读，因为该方法会使这几年的欧元结果失真。
+- **F27** (critical, segment 334): “未能超过各自的虚构汇率” and “低于其虚构汇率” compare results with exchange rates instead of with the results obtained using those rates. The yuan and yen failed to beat all their comparison results; the sentence should not imply that they beat none.  
+  Proposed fix: 人民币和日元的结果都未能超过各自的全部对照结果；英镑的结果则低于用其虚构汇率得出的结果。
+- **F28** (critical, segment 339): “未能超过各自的虚构汇率” and “低于其虚构汇率” compare results with exchange rates instead of with the results obtained using those rates. The yuan and yen failed to beat all their comparison results; the sentence should not imply that they beat none.  
+  Proposed fix: 人民币和日元的结果都未能超过各自的全部对照结果；英镑的结果则低于用其虚构汇率得出的结果。
+- **F29** (major, segment 368): “用哪种货币来表示金额” can mean which currency an amount is displayed in after conversion. “Which money people count in” asks which monetary unit people use to work out amounts, as the earlier discussion of the unit of account does.  
+  Proposed fix: 人们用哪种货币单位来计算金额，是货币经济学的核心问题之一，也就是记账单位问题。

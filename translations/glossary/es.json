@@ -970,7 +970,7 @@
   {
    "kind": "attr",
    "en": "Link to Fee share to held share, by coin size",
-   "tr": "Enlace a Proporción de comisiones frente a proporción mantenida, por tamaño de moneda"
+   "tr": "Enlace a: Por tamaño de las monedas de bitcoin: proporción de comisiones dividida entre la proporción del bitcoin total que contienen"
   },
   {
    "kind": "text",
@@ -980,7 +980,7 @@
   {
    "kind": "text",
    "en": "If a group of coins holds 1 in every 100 bitcoin, you might expect it to account for 1 in every 100 of the fees. This number says how many times more than that it did: 100 means 100 times as many.",
-   "tr": "Si un grupo de monedas tiene 1 de cada 100 bitcoin, cabría esperar que representara 1 de cada 100 de las comisiones. Este número indica cuántas veces más que eso representó: 100 significa 100 veces más."
+   "tr": "Si un grupo de monedas tiene 1 de cada 100 bitcoin, cabría esperar que representara 1 de cada 100 de las comisiones. Este número expresa la proporción observada como múltiplo de la esperada: 100 significa que la proporción observada fue 100 veces la esperada."
   },
   {
    "kind": "text",
@@ -1010,7 +1010,7 @@
   {
    "kind": "text",
    "en": "A coin is not an owner and a fee belongs to a transaction. The fee side counts spending and the holding side counts sitting, so the ratio is not a fee bill per person.",
-   "tr": "Una moneda no es un dueño y una comisión pertenece a una transacción. El lado de las comisiones cuenta gastos y el lado de la tenencia cuenta monedas en reposo, así que la proporción no es una factura de comisiones por persona."
+   "tr": "Una moneda no es un dueño y cada comisión corresponde a una transacción. La parte de las comisiones se basa en las monedas que se gastan y la de la tenencia, en el valor de las monedas que siguen sin gastarse. Por eso, el cociente no representa una factura de comisiones por persona."
   },
   {
    "kind": "text",
@@ -1020,7 +1020,7 @@
   {
    "kind": "text",
    "en": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a>",
-   "tr": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">En Bitcoin, las monedas pequeñas soportan muchas más comisiones que valor</a>"
+   "tr": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a> [En Bitcoin, a las monedas de menor valor se les atribuye una proporción de las comisiones mucho mayor que la proporción del valor total que contienen]"
   },
   {
    "kind": "text",
@@ -1569,8 +1569,8 @@
   },
   {
    "kind": "text",
-   "en": "Spending · Registry <a href=\"/methods/measures/#revealed-multisig-share-by-coin-size\">version 1</a>, December 29, 2026",
-   "tr": "Gasto · Registro <a href=\"/methods/measures/#revealed-multisig-share-by-coin-size\">versión 1</a>, 29 de diciembre de 2026"
+   "en": "Spending · Registry <a href=\"/methods/measures/#revealed-multisig-share-by-coin-size\">version 1</a>, December 22, 2026",
+   "tr": "Gasto · Registro <a href=\"/methods/measures/#revealed-multisig-share-by-coin-size\">versión 1</a>, 22 de diciembre de 2026"
   },
   {
    "kind": "text",
@@ -1605,7 +1605,7 @@
   {
    "kind": "text",
    "en": "It reads the written lock, not how many keys signed. Taproot can hide multisig spends, most in 2023 to 2025. A coin is not a holding, and only spent coins are seen.",
-   "tr": "Lee el bloqueo escrito, no cuántas claves firmaron. Taproot puede ocultar gastos multifirma, sobre todo de 2023 a 2025. Una moneda no es una tenencia, y solo se ven las monedas gastadas."
+   "tr": "La medida se basa en la regla de gasto escrita, no en cuántas claves se usaron para firmar. Taproot puede ocultar que una moneda se gastó con una regla multifirma, sobre todo entre 2023 y 2025. Una moneda no es una tenencia, y solo se ven las monedas gastadas."
   },
   {
    "kind": "text",
@@ -1645,7 +1645,7 @@
   {
    "kind": "text",
    "en": "Out of every 100 coins counted, how many are worth close to a round figure (like 500 or 5,000) in a given currency, after taking away the number that luck alone would give.",
-   "tr": "De cada 100 monedas contadas, cuántas valen casi una cifra redonda (como 500 o 5000) en una moneda dada, tras restar el número que el azar por sí solo daría."
+   "tr": "De cada 100 monedas contadas, cuántas tienen un valor cercano a una cifra redonda (como 500 o 5000) en una divisa dada, tras restar el número que cabría esperar solo por azar."
   },
   {
    "kind": "text",
@@ -1655,7 +1655,7 @@
   {
    "kind": "text",
    "en": "For a currency and size bins: coins within 1% of a round figure (1, 2, 2.5 or 5 × 10ⁿ units) at the day&#x27;s price, minus the number we would expect by chance, as a share of all eligible coins. For currencies other than the dollar, coins near a round dollar figure or a round multiple of 0.001 bitcoin are set aside first.",
-   "tr": "Para una divisa y unos grupos de tamaño: las monedas que están a menos de un 1 % de una cifra redonda (1, 2, 2.5 o 5 × 10ⁿ unidades) al precio del día, menos el número que cabría esperar por azar, como proporción de todas las monedas admisibles. En las divisas distintas del dólar, primero se apartan las monedas cercanas a una cifra redonda en dólares o a un múltiplo redondo de 0.001 bitcoin."
+   "tr": "Para una divisa y unos grupos de tamaño: las monedas cuyo valor difiere en no más de un 1 % de una cifra redonda (1, 2, 2.5 o 5 × 10ⁿ unidades) al precio del día, menos el número que cabría esperar por azar, como proporción de todas las monedas admisibles. En las divisas distintas del dólar, primero se apartan las monedas cercanas a una cifra redonda en dólares o a un múltiplo redondo de 0.001 bitcoin."
   },
   {
    "kind": "text",
@@ -1675,7 +1675,7 @@
   {
    "kind": "text",
    "en": "Coins, not payments. A net excess over chance, not a count of coins we identified. Setting aside dollar look-alikes removes part of each currency&#x27;s window, which the chance estimate corrects for.",
-   "tr": "Son monedas, no pagos. Es un exceso neto sobre el azar, no un recuento de monedas que hayamos identificado. Apartar las cifras que se parecen a las del dólar quita una parte de la ventana de cada divisa, algo que la estimación del azar corrige."
+   "tr": "Son monedas, no pagos. Es un exceso neto sobre el azar, no un recuento de monedas que hayamos identificado. Excluir las monedas cuyo valor en dólares se acerca a una cifra redonda deja fuera parte del intervalo de cada divisa; la estimación de lo esperado por azar tiene en cuenta esa exclusión."
   },
   {
    "kind": "text",
@@ -1980,7 +1980,7 @@
   {
    "kind": "text",
    "en": "For each signature type and fee rate: the share of coins whose value is at most the fee for adding one input of that type to a transaction (fee rate times input virtual size), counted from the unspent-output set at one block, with each coin priced at one fixed fee rate; also the share of all bitcoin those coins hold, and the share newly past that line compared with every coin priced as Taproot or at its own current type.",
-   "tr": "Para cada tipo de firma y tasa de comisión: la proporción de monedas cuyo valor es, como máximo, la comisión de añadir a una transacción una entrada de ese tipo (tasa de comisión por tamaño virtual de la entrada), contada a partir del conjunto de salidas no gastadas en un bloque, con cada moneda valorada a una única tasa de comisión fija; también la proporción de todo el bitcoin que esas monedas contienen, y la proporción que supera ese umbral por primera vez en comparación con valorar todas las monedas como Taproot o según su propio tipo actual."
+   "tr": "Para cada tipo de firma y tasa de comisión: la proporción de monedas cuyo valor no supera la comisión por añadir a una transacción una entrada de ese tipo (la tasa de comisión multiplicada por el tamaño virtual de la entrada). Se calcula a partir del conjunto de salidas no gastadas en un bloque, usando una sola tasa de comisión fija para calcular el costo de añadir cada moneda. También se calcula qué proporción de todo el bitcoin contienen esas monedas y qué proporción de monedas cumple el criterio con el tipo evaluado, pero no en el escenario de comparación en el que se calcula el costo de todas como Taproot o el de cada una según su tipo actual."
   },
   {
    "kind": "text",
@@ -2010,7 +2010,7 @@
   {
    "kind": "text",
    "en": "The marginal input cost of one more input, not the cost of spending a coin alone; one fixed fee price; draft signature sizes and an assumed spend layout; a coin is not an owner.",
-   "tr": "El coste marginal de una entrada más, no el de gastar una moneda sola; un único precio de comisión fijo; tamaños de firma provisionales y una disposición de gasto supuesta; una moneda no es un propietario."
+   "tr": "El coste marginal de una entrada más, no el de gastar una moneda sola; una sola tasa de comisión fija; tamaños de firma provisionales y una estructura supuesta para la transacción en la que se gasta la moneda; una moneda no es un propietario."
   },
   {
    "kind": "text",
@@ -2104,13 +2104,13 @@
   },
   {
    "kind": "text",
-   "en": "Spending · Registry <a href=\"/methods/measures/#six-confirmation-bunching\">version 1</a>, December 29, 2026",
-   "tr": "Gasto · Registro <a href=\"/methods/measures/#six-confirmation-bunching\">versión 1</a>, 29 de diciembre de 2026"
+   "en": "Spending · Registry <a href=\"/methods/measures/#six-confirmation-bunching\">version 1</a>, December 21, 2026",
+   "tr": "Gasto · Registro <a href=\"/methods/measures/#six-confirmation-bunching\">versión 1</a>, 21 de diciembre de 2026"
   },
   {
    "kind": "text",
    "en": "How many more coins were spent six or seven blocks after they were created than the ages on either side predict, in percentage points.",
-   "tr": "Cuántas monedas más se gastaron seis o siete bloques después de crearse de las que predicen las antigüedades situadas a ambos lados, en puntos porcentuales."
+   "tr": "En puntos porcentuales, cuánto superó el número de monedas gastadas seis o siete bloques después de su creación al esperado a partir de los recuentos a los cinco y a los ocho bloques."
   },
   {
    "kind": "text",
@@ -2120,7 +2120,7 @@
   {
    "kind": "text",
    "en": "For each year or month: the excess of spends at ages six and seven blocks over the counts that ages five and eight predict, minus the same excess measured at the placebo ages 4, 9, 10 and 11. A placebo age is one where no bunching is expected.",
-   "tr": "Para cada año o mes: el exceso de gastos a las antigüedades de seis y siete bloques sobre los recuentos que predicen las antigüedades de cinco y ocho, menos el mismo exceso medido en las antigüedades placebo 4, 9, 10 y 11. Una antigüedad placebo es aquella en la que no se espera ninguna concentración."
+   "tr": "Para cada año o mes: el exceso en el número de monedas gastadas seis y siete bloques después de su creación respecto del recuento esperado a partir de los datos para cinco y ocho bloques, menos el mismo exceso medido para los plazos placebo de 4, 9, 10 y 11 bloques. Un plazo placebo es aquel en el que no se espera una concentración."
   },
   {
    "kind": "text",
@@ -2140,7 +2140,7 @@
   {
    "kind": "text",
    "en": "Spends, not decisions. It depends on the baseline: a second baseline sits 3 to 4 points lower in 2022 to 2025. One large automated spender can create bunching, and coin value is not payment value.",
-   "tr": "Son gastos, no decisiones. Depende de la línea de base: una segunda línea de base queda de 3 a 4 puntos más abajo de 2022 a 2025. Un solo gastador automatizado de gran tamaño puede crear concentración, y el valor de una moneda no es el valor de un pago."
+   "tr": "Se cuentan monedas gastadas, no decisiones. El resultado depende de la referencia utilizada: con una segunda referencia, el resultado es de 3 a 4 puntos porcentuales menor en el periodo de 2022 a 2025. Un solo actor que gaste muchas monedas de forma automatizada puede generar esa concentración, y el valor de una moneda no es el valor de un pago."
   },
   {
    "kind": "text",
@@ -2634,8 +2634,8 @@
   },
   {
    "kind": "text",
-   "en": "What the cheapest tenth, the middle, or the dearest tenth of transactions paid for space in a block, for a two-week period.",
-   "tr": "Lo que pagaron por espacio en un bloque las transacciones de la décima parte más barata, las de la mediana o las de la décima parte más cara, durante un período de dos semanas."
+   "en": "What space in a Bitcoin block typically cost over two weeks, at the cheap end, the middle or the dear end.",
+   "tr": "El costo típico del espacio en los bloques de Bitcoin a lo largo de un periodo de dos semanas, en el extremo de precios bajos, en el centro o en el extremo de precios altos."
   },
   {
    "kind": "text",
@@ -2664,8 +2664,8 @@
   },
   {
    "kind": "text",
-   "en": "It shows the rates offered for space, not what any user paid in total. Percentiles count transactions, not their size.",
-   "tr": "Muestra las tasas ofrecidas por el espacio, no lo que pagó en total ningún usuario. Los percentiles cuentan transacciones, no su tamaño."
+   "en": "It shows the rates offered for space, not what any user paid in total. The cheap and dear ends are cutoffs over block space, so a large transaction counts for more than a small one.",
+   "tr": "Muestra las tasas ofrecidas por el espacio, no lo que pagó en total ningún usuario. Los extremos barato y caro son puntos de corte sobre el espacio de bloque, así que una transacción grande cuenta más que una pequeña."
   },
   {
    "kind": "text",

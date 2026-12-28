@@ -24,3 +24,26 @@ Only after the fixes below. The standalone description drops the comparison and 
 ## Could not verify
 
 - The exact ending of the English description in segment 2: the supplied text cuts off at “than just before o”. The proposed comparison uses the complete parallel sentence in segment 8.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 9, 10, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The search description changes the timing and comparison and leaves unclear what faded. The other fixes clarify the limit on what can be concluded and the wording of the commissioned-analysis offer.
+
+- **F7** (critical, segment 2): “Sejam” drops “about,” turning an approximate interval into an exact one.  
+  Proposed fix: sekitar satu jam (enam sampai tujuh blok) setelah tiba
+- **F8** (critical, segment 2): “Daripada sebelum atau sesudahnya” omits “just” on both sides. The comparison is with immediately earlier and later times, not with earlier and later times generally.  
+  Proposed fix: daripada tepat sebelum atau tepat sesudah waktu itu
+- **F9** (critical, segment 2): “Sebagian besar memudar” leaves the subject unstated. In isolation, readers could take it to mean that most of the coins disappeared, rather than that the increase in the number spent at that time mostly faded.  
+  Proposed fix: Lonjakan itu kemudian sebagian besar menghilang.
+- **F10** (major, segment 2): In the standalone description, “koin bitcoin dibelanjakan” can be read as whole bitcoins used for purchases. The text counts separate pieces of bitcoin that moved, not necessarily payments.  
+  Proposed fix: koin bitcoin (potongan bitcoin) dibelanjakan (dipindahkan)
+- **F11** (major, segment 9): “Apa yang tidak ditunjukkan” can mean what is not presented. “What it does not establish” introduces conclusions the evidence does not support.  
+  Proposed fix: Apa yang tidak dapat disimpulkan dari analisis ini
+- **F12** (major, segment 13): “Pemotongan data” suggests truncating or removing data. “A different cut of the data” asks about testing a different slice of the data.  
+  Proposed fix: Ingin hal ini diuji untuk periode lain atau pada bagian data yang berbeda?
+- **F13** (major, segment 14): “Blockchain Bitcoin” switches away from the page’s “rantai blok” without making clear that both refer to the same record.  
+  Proposed fix: Kami menggunakan rantai blok (blockchain) publik Bitcoin untuk melakukan analisis yang masing-masing berfokus pada satu pertanyaan.
+- **F14** (major, segment 15): “Lihat ukuran” leaves readers guessing what is being sized. The link refers to the available scales of commissioned analysis.  
+  Proposed fix: <a href="/work-with-us/">Lihat pilihan skala analisis dan contoh pertanyaan</a>

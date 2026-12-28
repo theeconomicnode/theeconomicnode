@@ -28,3 +28,18 @@ Only after the fixes below. The description omits the comparison that defines th
 ## Could not verify
 
 - Segment 2: The English ends mid-word at “Far less for eu”. Segment 8 supports the comparison for both the euro and the yen, but the supplied description does not establish which currencies its final sentence was meant to name.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 12, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The search description needs to make the comparison clear on its own, and the offer copy needs to clarify who does the testing, what the analysis covers, and what the link leads to.
+
+- **F9** (critical, segment 2): “So với mức các khoản lân cận cho ra” makes the comparison sound like a count directly observed among neighboring records. The English compares the observed count of round dollar amounts with the count that would be expected from values just above and below the round figures. “Số tròn đô la” also obscures what is being counted in the standalone description.  
+  Proposed fix: Từ năm 2020 đến tháng 11 năm 2026, trong các khoản Bitcoin dưới 10.000 đô la, cứ 100 khoản thì số khoản có số tiền tròn theo đô la nhiều hơn khoảng 2,7 khoản so với mức ước tính từ các khoản có giá trị ngay trên và ngay dưới các mốc tròn đó.
+- **F10** (major, segment 13): “Bạn có muốn kiểm tra điều này” asks whether the reader wants to do the testing, rather than whether they want it done for them. “Một cách cắt dữ liệu khác” is an opaque calque that does not clearly convey a differently defined group of data.  
+  Proposed fix: Bạn có muốn chúng tôi kiểm tra điều này với dữ liệu từ một giai đoạn khác hoặc với một nhóm dữ liệu được xác định theo cách khác không?
+- **F11** (major, segment 14): “Các phân tích chỉ trả lời một câu hỏi trên chuỗi khối” can suggest that the question is answered on the blockchain. The English identifies the public Bitcoin blockchain as the data source and limits each analysis to one question. The deliverables should also clearly list the short methods note, data, and code separately.  
+  Proposed fix: Chúng tôi dùng dữ liệu từ chuỗi khối (blockchain) Bitcoin công khai để phân tích từng câu hỏi riêng. Mỗi gói phân tích tập trung gồm một câu hỏi và một phương pháp được nêu rõ. Khi bàn giao kết quả, chúng tôi gửi kèm một ghi chú phương pháp ngắn, dữ liệu và mã.
+- **F12** (major, segment 15): “Xem các quy mô” is an opaque rendering of “See the sizes”: it does not tell Vietnamese readers that the link shows the available sizes of commissioned analyses.  
+  Proposed fix: <a href="/work-with-us/">Xem các lựa chọn về quy mô phân tích và các câu hỏi mẫu</a>

@@ -34,3 +34,14 @@ Only after the fixes below. The description misstates what the note explains abo
 ## Could not verify
 
 - Segment 39: The English title alone does not specify whether “more or less” means frequency, amount, or another measure. The Indonesian “lebih sering atau lebih jarang” selects frequency; the supplied material does not establish whether that is the intended reading.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [19, 35, 39, 42] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 39 should make clear that the timestamp dates are relative to the full confirmation run and that the protocol ledger itself is public.
+
+- **F12** (major, segment 39): “Pengujian konfirmasi” and “pengujian” can refer to an individual test rather than the full confirmation run. The timestamp disclosure and the new rule both refer to the full run, called “putaran konfirmasi” elsewhere on the page.  
+  Proposed fix: Use “sepuluh detik sebelum putaran konfirmasi dimulai”, “setelah putaran itu selesai”, “setelah putaran masing-masing selesai”, “apakah cap waktunya dibuat sebelum atau sesudah putaran”, and “putaran konfirmasi tidak dapat dimulai” in the five respective places.
+- **F13** (major, segment 39): “Buku besar protokol publik kami” can be read as a ledger of public protocols without saying that the ledger itself is publicly accessible.  
+  Proposed fix: Replace “buku besar protokol publik kami” with “buku besar protokol kami yang terbuka untuk umum”.

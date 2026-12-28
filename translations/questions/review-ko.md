@@ -42,3 +42,22 @@ Only after the fixes below. The Korean changes several comparisons and leaves so
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [17, 37, 44, 45, 55, 56] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The comparison in segment 17 needs an unambiguous ratio, segment 45 needs to distinguish a fixed fee rate from a fixed total fee, and several questions and answers need clearer wording to preserve what the English asks or measures.
+
+- **F16** (critical, segment 17): “100 비트코인 이상 코인” does not clearly attach the threshold to the amount in each coin. “약 39배 더 자주” also leaves room to read 39 as an increase rather than the ratio of the two frequencies.  
+  Proposed fix: 열두 해 동안 100 비트코인 이상이 담긴 코인 속 비트코인의 지출 빈도는 가장 작은 코인 속 비트코인의 지출 빈도의 약 39배였습니다.
+- **F17** (major, segment 37): “여러 개의 키를 지정한 잠금” can read as a locked state or a locking action. The study counted how often coins showed a locking condition that specified several keys.  
+  Proposed fix: 2017년부터 2025년까지 중간 크기 코인에서 여러 개의 키를 지정하는 잠금 조건이 나타난 비율은 아주 작은 코인에서의 비율의 네 배를 넘었습니다.
+- **F18** (major, segment 44): “양자 내성 업그레이드” is unexplained specialist shorthand in a standalone question, and “코인을 쓰기에” can suggest making purchases rather than moving coins.  
+  Proposed fix: <a href="/questions/new-signatures-small-coins/">양자 컴퓨터에 대비해 비트코인을 업그레이드하면 작은 비트코인 코인을 지출하는 데(즉, 옮기는 데) 비용이 너무 많이 들까요?</a>
+- **F19** (critical, segment 45): “고정된 수수료 가격” can be read as a fixed total fee rather than a fixed fee rate. That changes the model assumption behind the finding. “가장 가벼운 서명” also leaves unclear that the comparison is by signature size.  
+  Proposed fix: 수수료율을 고정한 모델에서 크기가 가장 작은 서명을 적용하면, 비트코인 코인의 거의 절반에서 코인을 옮기는 데 드는 수수료가 그 코인에 담긴 금액보다 큽니다. 이 코인들은 모두 아주 작습니다.
+- **F20** (major, segment 55): “비트코인을 끌어올릴까요?” leaves open what is supposed to rise. In the English, “push bitcoin up” means raise its price.  
+  Proposed fix: <span>연준의 금리 인하가 비트코인 가격을 끌어올릴까요?</span><span class="qst qst-out-of-scope">우리는 이 주제를 연구하지 않음</span>
+- **F21** (major, segment 56): “목표 가격” leaves out that the target is already set; the English asks whether bitcoin will reach a predetermined price, not just any price target.  
+  Proposed fix: <span>비트코인이 올해 미리 정해 둔 목표 가격에 도달할까요?</span><span class="qst qst-out-of-scope">우리는 이 주제를 연구하지 않음</span>
