@@ -1,0 +1,35 @@
+# From the content bank distribution/bank/unusually-high-bitcoin-fees-are-most-common-on-quiet-days.toml (secondary-finding, high, initial). PLAYBOOK.md section 7d.
+id = "2027-02-02-unusually-high-bitcoin-fees-are-most-common-on-quiet-days-bank-fee-marks"
+kind = "study"
+scheduled = 2027-02-09T14:45:00Z
+platforms = ["bluesky", "nostr", "x"]
+source = "https://theeconomicnode.com/research/unusually-high-bitcoin-fees-are-most-common-on-quiet-days/"
+
+[labels]
+format = "single"
+hook = "finding"
+angle = "secondary"
+slot = "follow-up"
+visual = "chart"
+link_position = "last"
+
+[[claims]]
+claim = """About a third of the extra paid by unusually high quiet-day fees came from fees with a round amount or a whole-number rate; a clue, not a cause"""
+support = """Page, 'What comes next': 'About a third of the extra paid by unusually high quiet-day fees came from fees with one of two marks we measured: a round number of sats or a whole-number rate. A fixed setting could leave such a mark, but a mark is not proof of one.' Page, 'What sets these fees?': 'Ordinary fee estimates are often rounded and can leave the same marks.'"""
+
+[[parts]]
+text = """A round number can be a clue. On quiet days, about a third of the extra paid by very high Bitcoin fees came from fees with a round amount or a whole-number rate. A clue, not a cause.
+
+https://theeconomicnode.com/research/unusually-high-bitcoin-fees-are-most-common-on-quiet-days/"""
+[[parts.images]]
+file = "patterns.png"
+alt = """Two bars split the extra paid by Bitcoin fees at least ten times the day's typical rate on quiet days. First bar: 32.5% came from fees with a round amount or a whole-number rate, 67.5% from fees with neither mark. Second bar: the 20 fee and size pairs that repeated most in an earlier sample carried 4.1%, everything else 95.9%. A quiet day is one whose typical rate was under 1.5 times the average of the previous 30 days."""
+url = "https://theeconomicnode.com/research/unusually-high-bitcoin-fees-are-most-common-on-quiet-days/cards/patterns.png"
+
+[[variants.x.parts]]
+text = """A round number can be a clue. On quiet days, about a third of the extra paid by very high Bitcoin fees came from fees with a round amount or a whole-number rate. A clue, not a cause: ordinary fee estimates can leave the same marks."""
+[[variants.x.parts.images]]
+file = "patterns.png"
+alt = """Two bars split the extra paid by Bitcoin fees at least ten times the day's typical rate on quiet days. First bar: 32.5% came from fees with a round amount or a whole-number rate, 67.5% from fees with neither mark. Second bar: the 20 fee and size pairs that repeated most in an earlier sample carried 4.1%, everything else 95.9%. A quiet day is one whose typical rate was under 1.5 times the average of the previous 30 days."""
+url = "https://theeconomicnode.com/research/unusually-high-bitcoin-fees-are-most-common-on-quiet-days/cards/patterns.png"
+# generated-sha256 = 53276b0d0277d2c575a8bce6e572295cfcfff6314857872acbe1d202dc528944

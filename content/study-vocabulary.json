@@ -67,6 +67,8 @@
   ]
  },
  "_allow": [
+    "cannot say that anyone overpaid",
+    "never \"waste\"",
     "\\b(?:not|never|nor|than|isn't|aren't|rather than)\\s+(?:a\\s+|the\\s+)?payments?\\b",
     "\\bpayments?\\s+(?:is|are|was|were)\\s+not\\b",
     "\\bnot\\s+(?:people|owners|persons),?\\s+(?:or\\s+)?payments?\\b",
@@ -122,6 +124,33 @@
     "must": "on average|average",
     "say": "say the seconds are an average",
     "source": "triage Dec 28: the shift was negative in 106 of the 235 tested periods"
+   }
+  ]
+ },
+ "unusually-high-bitcoin-fees-are-most-common-on-quiet-days": {
+  "avoid": [
+   {
+    "pattern": "going rate",
+    "say": "the day's typical rate",
+    "source": "protocol.md: compared with the day's median fee rate, not a market price"
+   },
+   {
+    "pattern": "bus(?:y|ier|iest) days?|congest\\w*",
+    "say": "fee-spike days",
+    "source": "protocol.md: days are sorted by fee level, not by how full blocks were"
+   },
+   {
+    "pattern": "wast(?:e|ed|ing|eful)|overpa(?:id|yment|yments)",
+    "say": "extra paid above the typical rate",
+    "source": "triage Dec 28: a benchmark, not a loss; the record shows no reason"
+   }
+  ],
+  "require": [
+   {
+    "when": "one (?:fee )?dollar in (?:every )?six|32\\.5% (?:of|came)",
+    "must": "ten times|unusually high|very high|far above",
+    "say": "say the money came from fees at least ten times the typical rate (or unusually high ones)",
+    "source": "triage Dec 28: only the part above typical of fees at least ten times typical is counted, not all money above typical"
    }
   ]
  }
