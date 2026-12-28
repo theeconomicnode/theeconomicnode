@@ -395,7 +395,7 @@
   {
    "kind": "text",
    "en": "Using every block from 0 to 979,414, we classify outputs of 1,000 sats or more (excluding OP_RETURN and coinbase outputs, on days with a price) as round in dollars or round in bitcoin. Round in dollars means within ±1% of 1, 2, 2.5 or 5 × 10ⁿ USD at the daily close, net of a chance baseline from bands 3–5% away. Round in bitcoin means an exact multiple of 10,000 or 1,000 sats. We split outputs by transaction shape and dollar size. Predictions were frozen and timestamped before the second scan's outputs were opened, and tested in a single run. Among small outputs in simple transactions, the dollar share exceeds the 10,000-sat share in 2025 and 2026, but not the 1,000-sat share. The 1,000-sat share fell from a mean of 21.5% in 2015–19 to 6.7% in 2022–26. It stays down when July–September 2015 is excluded (a calendar window; gambling, faucet and spam outputs were not identified by type) or the period starts in 2016 (both pre-registered), and under an exploratory denominator sensitivity for token outputs. The dollar share averaged 3.50% in 2022–26 against 2.75% in 2015–19, while the 10,000-sat share fell from 16.24% to 2.99%. Outcome under the protocol's table: \"confirmed, narrower\", which here means a pre-specified check on previously explored data.",
-   "tr": "ブロック 0 から 979,414 までのすべてを調べ、価格データのある日に記録された 1,000 sats 以上の出力を、ドルで切りがよいか、ビットコインで切りがよいかに分類します。sat はビットコインの一億分の一です。OP_RETURN の出力と、コインベース（各ブロックで採掘報酬を割り当てる特別なトランザクション）の出力は除きます。ドルで切りがよいとは、日次終値で換算した金額が、1、2、2.5、5 のいずれかに 10ⁿ を掛けた米ドル額の ±1% 以内に入る出力を指します。報告する割合では、3–5% 離れた帯に基づく偶然の一致の推定分を差し引きます。ビットコインで切りがよいとは、10,000 sats または 1,000 sats のちょうど整数倍を指します。出力は、トランザクションの形状とドル換算の規模で分けます。予測は、二回目のスキャンで得たデータを開く前に凍結してタイムスタンプを付け、一回の実行で検定しました。シンプルなトランザクションの小口出力では、2025 年と 2026 年にドルの割合が 10,000 sats の割合を上回りますが、1,000 sats の割合は上回りません。1,000 sats の割合は、2015–19 年の平均 21.5% から 2022–26 年の 6.7% に低下しました。2015年七月〜9月を除外しても（暦の期間であり、ギャンブル、フォーセット、スパムの出力は種類別には特定していません）、期間を 2016 年から始めても（どちらも事前登録済み）、また、トークン出力についての探索的な分母の感度分析のもとでも、低下したままです。ドルの割合は 2022–26 年に平均 3.50%、2015–19 年は 2.75% で、一方 10,000 sats の割合は 16.24% から 2.99% に低下しました。プロトコルの表に基づく結果：「確認、より限定的」。ここでは、すでに探索したデータに対する事前に定めたチェックを意味します。"
+   "tr": "ブロック 0 から 979,414 までのすべてを調べ、価格データのある日に記録された 1,000 sats 以上の出力について、ドルで切りがよいかどうかと、ビットコインで切りがよいかどうかを、それぞれ判定します。sat はビットコインの一億分の一です。OP_RETURN の出力と、コインベース（各ブロックで採掘報酬を割り当てる特別なトランザクション）の出力は除きます。ドルで切りがよいとは、日次終値で換算した金額が、1、2、2.5、5 のいずれかに 10ⁿ を掛けた米ドル額の ±1% 以内に入る出力を指します。報告する割合では、3–5% 離れた帯に基づく偶然の一致の推定分を差し引きます。ビットコインで切りがよいとは、10,000 sats または 1,000 sats のちょうど整数倍を指します。出力は、トランザクションの形状とドル換算の規模で分けます。予測は、二回目のスキャンで得たデータを開く前に凍結してタイムスタンプを付け、一回の実行で検定しました。シンプルなトランザクションの小口出力では、2025 年と 2026 年にドルの割合が 10,000 sats の割合を上回りますが、1,000 sats の割合は上回りません。1,000 sats の割合は、2015–19 年の平均 21.5% から 2022–26 年の 6.7% に低下しました。2015年七月〜9月を除外しても（暦の期間であり、ギャンブル、フォーセット、スパムの出力は種類別には特定していません）、期間を 2016 年から始めても（どちらも事前登録済み）、また、トークン出力についての探索的な分母の感度分析のもとでも、低下したままです。ドルの割合は 2022–26 年に平均 3.50%、2015–19 年は 2.75% で、一方 10,000 sats の割合は 16.24% から 2.99% に低下しました。プロトコルの表に基づく結果：「確認、より限定的」。ここでは、すでに探索したデータに対する事前に定めたチェックを意味します。"
   },
   {
    "kind": "text",
@@ -435,7 +435,7 @@
   {
    "kind": "text",
    "en": "<b>Held (pre-specified check):</b> among small outputs in simple transactions, the net round-dollar share is above the 10,000-sat share in 2025 and 2026. The 1,000-sat share fell from 2015–19 to 2022–26, also with July–September 2015 excluded (a calendar window, not identified spam) and when the comparison starts in 2016. The 10,000-sat share fell too (descriptive, not a test). Large outputs are round in bitcoin far more often than in dollars.",
-   "tr": "<b>成り立ったこと（事前に定めたチェック）：</b>シンプルなトランザクションの小口出力では、2025 年と 2026 年に、ドルで切りのいい金額の割合（偶然による分を差し引いた値）が、10,000 sats の整数倍に当たる金額の割合を上回っています。1,000 sats の整数倍に当たる金額の割合は 2015–19 年から 2022–26 年にかけて低下し、2015年七月〜9月を除外しても（暦で期間を区切ったもので、スパムの出力を特定して除いたわけではありません）、比較を 2016 年から始めても、この低下は見られました。10,000 sats の整数倍に当たる金額の割合も低下しました（記述的なもので、検定ではありません）。大口出力では、ドルで切りのいい金額より、ビットコインで切りのいい金額のほうがはるかに多く見られました。"
+   "tr": "<b>成り立ったこと（事前に定めたチェック）：</b>シンプルなトランザクションの小口出力では、2025 年と 2026 年に、ドルで切りのいい金額の割合（偶然による分を差し引いた値）が、10,000 sats の整数倍に当たる金額の割合を上回っています。1,000 sats の整数倍に当たる金額の割合は 2015–19 年より 2022–26 年のほうが低く、2015年七月〜9月を除外しても（暦で期間を区切ったもので、スパムの出力を特定して除いたわけではありません）、比較を 2016 年から始めても、この低下は見られました。10,000 sats の整数倍に当たる金額の割合も低下しました（記述的なもので、検定ではありません）。大口出力では、ドルで切りのいい金額より、ビットコインで切りのいい金額のほうがはるかに多く見られました。"
   },
   {
    "kind": "text",
@@ -910,7 +910,7 @@
   {
    "kind": "text",
    "en": "Under the protocol's outcome table, this combination is <b>\"confirmed, narrower\"</b>. The dollar lead holds only when bitcoin rounding is counted at 10,000 sats or above, the 1,000-sat result is stated next to the headline, and the decline stands. No result here shows that goods or services are priced in dollars. The 10,000-sat decline (16.24% in 2015–19 against 2.99% in 2022–26) was not a frozen test and is descriptive only. The coarse and other added calculations on this page are descriptive or exploratory and do not set the outcome class.",
-   "tr": "プロトコルの結果表では、この組み合わせは<b>「確認、より限定的」</b>です。ビットコインの切りのよさを 10,000 sats 以上の刻みで数えた場合に限って、ドルの優位が成り立ちます。1,000 sats の結果は見出しに添えて示し、減少は成り立っています。ここにある結果は、商品やサービスがドル建てで価格付けされていることを示すものではありません。10,000 sats の整数倍に当たる金額の割合の低下（2015–19 年の 16.24% に対し、2022–26 年は 2.99%）は、凍結した検定の対象ではなく、記述的な結果にとどまります。このページにある粗い基準などの追加の計算は、記述的または探索的なものであり、結果の区分を決めるものではありません。"
+   "tr": "プロトコルの結果表では、この組み合わせは<b>「確認、より限定的」</b>です。ビットコインの切りのよさを 10,000 sats 以上の刻みで数えた場合に限って、ドルの優位が成り立ちます。1,000 sats の結果は見出しに添えて示し、低下という結果は変わりません。ここにある結果は、商品やサービスがドル建てで価格付けされていることを示すものではありません。10,000 sats の整数倍に当たる金額の割合の低下（2015–19 年の 16.24% に対し、2022–26 年は 2.99%）は、凍結した検定の対象ではなく、記述的な結果にとどまります。このページにある粗い基準などの追加の計算は、記述的または探索的なものであり、結果の区分を決めるものではありません。"
   },
   {
    "kind": "text",
@@ -1220,7 +1220,7 @@
   {
    "kind": "text",
    "en": "<b>Population and rules:</b> the amendment names all shapes combined (outputs under $100) as the calm-day population, with the shape split secondary. Our code used simple transactions as primary and, as the secondary pool, all shapes except consolidations; the result for all four shapes combined was not produced. That choice was committed and logged before the run, but it isn't in the frozen text. The amendment also names Kraken's daily candles (or a logged Bitstamp substitute); our code computed daily highs and lows from Kraken's public trade history. These are disclosed deviations; both groups run give 2025 and class C1. With all shapes except consolidations, dollars first lead in every later year from 2025, both on all days (3.66% against 2.34%) and on calm days (4.74% against 2.30%), and no composition flag triggers. On calm days this group shows bitcoin ahead in 2020 and dollars ahead in 2021–22. The all-days crossover year uses point estimates; the calm-day year uses the bootstrap status. In the table, “tied” means inconclusive under the bootstrap rule, not equal shares. A point-estimate rule on calm days also gives 2025. <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a>'s earliest days (October 2013) are thin, and single-trade days count as calm. This doesn't affect any year from 2014 on in which the crossover could fall.",
-   "tr": "<b>対象集団とルール：</b>修正は、平穏日の対象集団として、すべての形状をまとめたもの（100 ドル未満の出力）を挙げ、形状別の分割は二次的としています。私たちのコードは、主としてシンプルなトランザクションを使い、二次的なプールとして統合を除くすべての形状を使いました。四つの形状すべてをまとめた結果は作成していません。この選択は実行前にコミットして記録しましたが、凍結した修正文書には含まれていません。修正はまた、Kraken の日足（または記録された Bitstamp による代替）を挙げていますが、私たちのコードは Kraken の公開取引履歴から日次の高値と安値を計算しました。これらは開示した相違点で、実行した二つのグループとも 2025 年と区分 C1 になります。統合を除くすべての形状をまとめると、観察期間の終わりまで毎年ドルが上回った期間の起点は、全日を対象にした集計でも、平穏日に限った集計でも、2025 年でした。同年の割合は、全日では 3.66% 対 2.34%、平穏日では 4.74% 対 2.30% で、構成フラグは立ちませんでした。平穏日では、このグループは 2020 年にビットコインが上回り、2021–22 年にドルが上回ります。ドルが継続して上回り始めた年は、全日を対象とした集計では点推定に基づき、平穏日に限った集計ではブートストラップの判定に基づいて決めています。表の「優劣判定なし」は、ブートストラップのルールで結論が出ないことを意味し、割合が等しいという意味ではありません。平穏日で点推定のルールを使っても 2025 年になります。<a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a> の最初期の日々（2013年10月）は取引が少なく、取引が一件だけの日も平穏日に数えられます。これは、逆転が起こり得る 2014 年以降のどの年にも影響しません。"
+   "tr": "<b>対象集団とルール：</b>修正は、平穏日の対象集団として、すべての形状をまとめたもの（100 ドル未満の出力）を挙げ、形状別の分割は二次的としています。私たちのコードは、シンプルなトランザクションを主たる集計対象とし、二次的な集計対象として統合を除くすべての形状を使いました。四つの形状すべてをまとめた結果は作成していません。この選択は実行前にコミットして記録しましたが、凍結した修正文書には含まれていません。修正はまた、Kraken の日足（または記録された Bitstamp による代替）を挙げていますが、私たちのコードは Kraken の公開取引履歴から日次の高値と安値を計算しました。これらは開示した相違点で、実行した二つのグループとも 2025 年と区分 C1 になります。統合を除くすべての形状をまとめると、観察期間の終わりまで毎年ドルが上回った期間の起点は、全日を対象にした集計でも、平穏日に限った集計でも、2025 年でした。同年の割合は、全日では 3.66% 対 2.34%、平穏日では 4.74% 対 2.30% で、構成フラグは立ちませんでした。平穏日では、このグループは 2020 年にビットコインが上回り、2021–22 年にドルが上回ります。ドルが継続して上回り始めた年は、全日を対象とした集計では点推定に基づき、平穏日に限った集計ではブートストラップの判定に基づいて決めています。表の「優劣判定なし」は、ブートストラップのルールで結論が出ないことを意味し、割合が等しいという意味ではありません。平穏日で点推定のルールを使っても 2025 年になります。<a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a> の最初期の日々（2013年10月）は取引が少なく、取引が一件だけの日も平穏日に数えられます。これは、逆転が起こり得る 2014 年以降のどの年にも影響しません。"
   },
   {
    "kind": "text",
@@ -1385,7 +1385,7 @@
   {
    "kind": "text",
    "en": "Small amounts were round in dollars 5.5% on calm days, 1.2% on wildest days",
-   "tr": "小口の金額のうちドルで切りがよかったものは、価格の動きが小さい平穏日には 5.5%、最も変動の大きい日に 1.2% でした"
+   "tr": "小口の金額のうちドルで切りがよかったものは、価格の動きが小さい平穏日には 5.5%、最も変動の大きい日のグループでは 1.2% でした"
   },
   {
    "kind": "text",
@@ -1540,7 +1540,7 @@
   {
    "kind": "text",
    "en": "<b>Now:</b> we can say that among small on-chain outputs, the net round-dollar share is above the main round-bitcoin share. Over ten years, most of the arithmetic change in the gap comes from bitcoin rounding fading; the final 2024–25 step involved both shares. Neither identifies why a share moved. The fall survives excluding July–September 2015 or starting the comparison in 2016. Large outputs are round in bitcoin far more often than in dollars, but how much of that comes from the measure itself is open.",
-   "tr": "<b>現在：</b>オンチェーンの小口出力では、ドルで切りのいい金額の割合（偶然による分を差し引いた値）が、主たる指標でのビットコインで切りのいい金額の割合を上回っていると言えます。十年間で見ると、差の算術的な変化の大半は、ビットコインで切りのいい金額の割合が低下したことによるもので、最後の 2024–25 年の動きは両方の割合が関わっています。どちらも、なぜ割合が動いたかは示しません。この低下は、2015年七月〜9月を除外しても、比較を 2016 年から始めても残ります。大口出力では、ドルで切りのいい金額よりビットコインで切りのいい金額のほうがはるかに多く見られましたが、その差を測定方法自体がどの程度説明するのかは、まだ分かっていません。"
+   "tr": "<b>現在：</b>オンチェーンの小口出力では、ドルで切りのいい金額の割合（偶然による分を差し引いた値）が、主たる指標でのビットコインで切りのいい金額の割合を上回っていると言えます。十年間で見ると、差の算術的な変化の大半は、ビットコインで切りのいい金額の割合が低下したことによるもので、最後の 2024–25 年にかけての差の変化には両方の割合が関わっています。どちらも、なぜ割合が動いたかは示しません。この低下は、2015年七月〜9月を除外しても、比較を 2016 年から始めても残ります。大口出力では、ドルで切りのいい金額よりビットコインで切りのいい金額のほうがはるかに多く見られましたが、その差を測定方法自体がどの程度説明するのかは、まだ分かっていません。"
   },
   {
    "kind": "text",
