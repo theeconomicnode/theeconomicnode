@@ -50,6 +50,17 @@ class Explorer(unittest.TestCase):
         edges = [{'source': 'a1', 'target': 'b2', 'type': 'provides_context', 'status': 'substantiated', 'explanation': 'Same bands.'}]
         self.assertEqual(X.data(self.d, S, {'nodes': NODES, 'edges': edges})['links'], [])  # b2 is not on the map
 
+    def test_map_label_replaces_the_name_and_keeps_the_page_title(self):
+        def label(m):
+            p = os.path.join(self.d, 'explorer-themes.json')
+            with open(p) as f: r = json.load(f)
+            with open(p, 'w') as f: json.dump(dict(r, map_labels=m), f)
+            return X.check(self.d, S, {'nodes': NODES, 'edges': []})
+        self.assertEqual(label({'a1': 'Is it so?'}), [])
+        d = X.data(self.d, S, {'nodes': NODES, 'edges': []})
+        self.assertEqual([(s['title'], s['page_title']) for s in d['studies']], [('Is it so?', 'A1'), ('B2', 'B2')])
+        self.assertEqual(len(label({'a1': 'A statement', 'c3': 'Not out yet?'})), 2)
+
     def test_theme_registry_is_enforced(self):
         shutil.rmtree(self.d); self.d = repo({'a1': TH, 'b2': TH}, {'a1': 'Velocity of money', 'c3': 'Made-up theme'})
         errs = X.check(self.d, S, {'nodes': NODES, 'edges': []})

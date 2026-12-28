@@ -44,6 +44,16 @@ def registry(root):
     return {t['name']: t['question'] for t in r.get('themes', [])}, dict(r.get('studies') or {})
 
 
+def map_labels(root):
+    """{slug: question} from explorer-themes.json: the name a study carries on the map when its own title is a statement
+    we kept (founder, December 28, 2026). Only the map uses it; the study page keeps its title."""
+    p = os.path.join(root, 'explorer-themes.json')
+    if not os.path.isfile(p):
+        return {}
+    with open(p, encoding='utf-8') as f:
+        return dict(json.load(f).get('map_labels') or {})
+
+
 LAUNCH_AT = 12            # founder, December 28, 2026: launch right after study 22, the twelfth (it was 20)
 LAUNCH_APPROVED = False   # founder's go, December 28, 2026, is for the day study 22 is live: set to True then
 EXTRA_LABELS = {'answers_question': 'Takes up its question', 'uses_measure': 'Uses its measure',
@@ -83,13 +93,15 @@ def data(root, S, graph):
     labels = dict(S.get('research_relations') or {}, **EXTRA_LABELS)
     themes = (S.get('research_themes') or {}).get('questions', [])
     reg_t, assigned = registry(root)
+    named = map_labels(root)
     studies = []
     for n in graph['nodes']:
         sj = _study(root, n['id'])
         th = sj.get('themes') or {}
         if th.get('question') not in themes or assigned.get(n['id']) not in reg_t:
             continue
-        studies.append({'id': n['id'], 'title': sj.get('title') or n['title'], 'theme': th['question'],
+        title = sj.get('title') or n['title']
+        studies.append({'id': n['id'], 'title': named.get(n['id'], title), 'page_title': title, 'theme': th['question'],
                         'idea': assigned[n['id']], 'finding': sj.get('finding_sentence', ''), 'date': sj.get('date', ''),
                         'url': n['url']})
     studies.sort(key=lambda s: s['date'])
@@ -132,6 +144,11 @@ def check(root, S, graph):
                         'theme there (founder, December 17, 2026)')
         elif reg_t.get(t) not in (None, th.get('question')):
             errs.append(f'explorer: {n["id"]} is a study of {th.get("question")!r} but its theme {t!r} sits under {reg_t[t]!r}')
+    for slug, q in map_labels(root).items():
+        if slug not in {n['id'] for n in graph['nodes']}:
+            errs.append(f'explorer: map_labels names {slug}, which is not a published study')
+        if not q.endswith('?') or len(q) > 60:
+            errs.append(f'explorer: the map label {q!r} must be a question of 60 characters or fewer')
     for x in graph['edges']:
         if x['type'] in NEVER:
             errs.append(f'explorer: {x["source"]} declares "{x["type"]}" with {x["target"]}: a shared topic is shown by '
