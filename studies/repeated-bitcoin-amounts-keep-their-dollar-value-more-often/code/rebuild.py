@@ -34,7 +34,7 @@ VARIANTS = [('base', 'Main comparison'), ('inseries', 'Swaps within each address
 
 DOLLAR_T = ('By 2024–26, more second amounts to an address matched the first in dollars',
          'Same dollar value both times, after a big price swing, rising to about 6 extra per hundred above luck alone')
-BTC_T = ('Bitcoin sent twice to one address matched in bitcoin less and less often',
+BTC_T = ('By 2024–26, fewer second amounts to an address matched the first in bitcoin',
          'How many more of every hundred second amounts were the same number of bitcoin as the first than chance would give')
 VAR_T = ('Every way we checked, more second amounts matched in dollars by 2024–26',
          'Amounts that kept their dollar value, more than luck, per 100 pairs with a big price swing, five comparisons')
@@ -211,7 +211,7 @@ def moves_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=Fa
         s.append(f'<circle cx="{x(p):.1f}" cy="{cy:.1f}" r="{z(6)}" fill="{c}"/>')
         s.append(f'<text x="{x(hi) + z(8):.1f}" y="{cy + z(4):.1f}" {FONT} font-size="{z(12.5)}" font-weight="600" fill="{th["ink"]}">{p:.1f}</text>')
         yy += RH
-    return foot(s, H, note or 'Bitcoin. Lines: 95% range. Only 62 pairs after halvings or more. ' + SRC, th, z, bare)
+    return foot(s, H, note or 'Bitcoin, 2024–26. Lines: 95% range. Only 62 pairs after halving. ' + SRC, th, z, bare)
 
 
 def tests_rows(r):
