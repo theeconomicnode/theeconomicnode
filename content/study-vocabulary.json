@@ -45,28 +45,28 @@
     ]
   },
   "when-bitcoin-blocks-come-slower-fees-rise": {
-    "avoid": [
-      {
-        "pattern": "payments?(?! and other transfers)",
-        "say": "transactions, or batches of transactions",
-        "source": "AGENTS.md precise terms; protocol line 82: fee rates are block percentiles over transactions, not what any user paid"
-      },
-      {
-        "pattern": "95% sure",
-        "say": "the range the data leave open (95%)",
-        "source": "protocol line 58 and the page's 'How to read the intervals': not a 95% chance that the true value is inside"
-      }
-    ],
-    "require": [
-      {
-        "when": "(?:cheapest|lowest|low|cheap)(?:est)? (?:Bitcoin )?(?:fees?|fee rates|end|transactions|space)\\b[^.]{0,60}\\b(?:the most|rose most|moved most|biggest rise|largest rise|rose more)|biggest rise for the (?:cheap|low)",
-        "must": "percent",
-        "say": "say in percent: in sats per unit of space the cheap end did not rise most",
-        "source": "triage Dec 28: H1b compares log slopes (percentage changes) only"
-      }
-    ]
-  },
-  "_allow": [
+  "avoid": [
+   {
+    "pattern": "payments?(?! and other transfers)",
+    "say": "transactions, or batches of transactions",
+    "source": "AGENTS.md precise terms; protocol line 82: fee rates are block percentiles over transactions, not what any user paid"
+   },
+   {
+    "pattern": "95% sure",
+    "say": "the range the data leave open (95%)",
+    "source": "protocol line 58 and the page's 'How to read the intervals': not a 95% chance that the true value is inside"
+   }
+  ],
+  "require": [
+   {
+    "when": "(?:cheapest|lowest|low|cheap)(?:est)? (?:Bitcoin )?(?:fees?|fee rates|end|transactions|space)\\b[^.]{0,60}\\b(?:the most|rose most|moved most|biggest rise|largest rise|rose more)|biggest rise for the (?:cheap|low)",
+    "must": "percent",
+    "say": "say in percent: in sats per unit of space the cheap end did not rise most",
+    "source": "triage Dec 28: H1b compares log slopes (percentage changes) only"
+   }
+  ]
+ },
+ "_allow": [
     "cannot say that anyone overpaid",
     "never \"waste\"",
     "\\b(?:not|never|nor|than|isn't|aren't|rather than)\\s+(?:a\\s+|the\\s+)?payments?\\b",
@@ -110,48 +110,48 @@
       }
     ]
   },
-  "no-sign-of-miners-gaming-bitcoins-difficulty-clock": {
-    "avoid": [
-      {
-        "pattern": "payments?",
-        "say": "transactions (a block is a batch of transactions)",
-        "source": "glossary.json \"Block\": A batch of transactions; the study reads block times only (triage Dec 28)"
-      }
-    ],
-    "require": [
-      {
-        "when": "\\b(?:74|131) seconds",
-        "must": "on average|average",
-        "say": "say the seconds are an average",
-        "source": "triage Dec 28: the shift was negative in 106 of the 235 tested periods"
-      }
-    ]
-  },
-  "unusually-high-bitcoin-fees-are-most-common-on-quiet-days": {
-    "avoid": [
-      {
-        "pattern": "going rate",
-        "say": "the day's typical rate",
-        "source": "protocol.md: compared with the day's median fee rate, not a market price"
-      },
-      {
-        "pattern": "bus(?:y|ier|iest) days?|congest\\w*",
-        "say": "fee-spike days",
-        "source": "protocol.md: days are sorted by fee level, not by how full blocks were"
-      },
-      {
-        "pattern": "wast(?:e|ed|ing|eful)|overpa(?:id|yment|yments)",
-        "say": "extra paid above the typical rate",
-        "source": "triage Dec 28: a benchmark, not a loss; the record shows no reason"
-      }
-    ],
-    "require": [
-      {
-        "when": "one (?:fee )?dollar in (?:every )?six|32\\.5% (?:of|came)",
-        "must": "ten times|unusually high|very high|far above",
-        "say": "say the money came from fees at least ten times the typical rate (or unusually high ones)",
-        "source": "triage Dec 28: only the part above typical of fees at least ten times typical is counted, not all money above typical"
-      }
-    ]
-  }
+ "no-sign-of-miners-gaming-bitcoins-difficulty-clock": {
+  "avoid": [
+   {
+    "pattern": "payments?",
+    "say": "transactions (a block is a batch of transactions)",
+    "source": "glossary.json \"Block\": A batch of transactions; the study reads block times only (triage Dec 28)"
+   }
+  ],
+  "require": [
+   {
+    "when": "\\b(?:74|131) seconds",
+    "must": "on average|average",
+    "say": "say the seconds are an average",
+    "source": "triage Dec 28: the shift was negative in 106 of the 235 tested periods"
+   }
+  ]
+ },
+ "unusually-high-bitcoin-fees-are-most-common-on-quiet-days": {
+  "avoid": [
+   {
+    "pattern": "going rate",
+    "say": "the day's typical rate",
+    "source": "protocol.md: compared with the day's median fee rate, not a market price"
+   },
+   {
+    "pattern": "bus(?:y|ier|iest) days?|congest\\w*",
+    "say": "fee-spike days",
+    "source": "protocol.md: days are sorted by fee level, not by how full blocks were"
+   },
+   {
+    "pattern": "wast(?:e|ed|ing|eful)|overpa(?:id|yment|yments)",
+    "say": "extra paid above the typical rate",
+    "source": "triage Dec 28: a benchmark, not a loss; the record shows no reason"
+   }
+  ],
+  "require": [
+   {
+    "when": "one (?:fee )?dollar in (?:every )?six|32\\.5% (?:of|came)",
+    "must": "ten times|unusually high|very high|far above",
+    "say": "say the money came from fees at least ten times the typical rate (or unusually high ones)",
+    "source": "triage Dec 28: only the part above typical of fees at least ten times typical is counted, not all money above typical"
+   }
+  ]
+ }
 }
