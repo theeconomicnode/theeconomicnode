@@ -161,7 +161,7 @@
    "date": "2026-12-28",
    "version": "1.1",
    "type": "correction",
-   "text": "A chart title and several captions and descriptions said mid-sized coins showed a lock naming several keys over four times as often as tiny coins, without saying that this holds for coins spent alone. Counting every spend, the gap was about 1.8 to 3 times from 2017 to 2025. They now say \"spent alone\". The definition of a multisig lock said at least two keys were needed; the count also includes locks where any one of several keys is enough, and the definition now says so. The chart about the newer format called its what-if line the most the share could be; it is a what-if, not a limit, and is now labeled that way. Several texts said coins of 0.1 to 10 bitcoin showed such locks most often. In 2017–19, coins of 100 bitcoin or more (21.3%) showed them slightly more often than coins of 0.1 to 1 bitcoin (21.0%), though less often than coins of 1 to 10 bitcoin (22.3%). The texts now say the highest share was in one of the size groups between 0.1 and 10 bitcoin, or leave this out. The titles of the coin-size and dollar-value charts now name the years they hold for. One range is corrected from 0.65–1.17 to 0.66–1.18, and one fall from 12.6 to 12.5 percentage points.",
+   "text": "A chart title and several captions and descriptions said mid-sized coins showed a lock naming several keys over four times as often as tiny coins, without saying that this holds for coins spent alone. Counting every spend, the gap was about 1.8 to 3 times from 2017 to 2025. They now say \"spent alone\". The definition of a multisig lock said at least two keys were needed; the count also includes locks where any one of several keys is enough, and the definition now says so. The chart about the newer format called its what-if line the most the share could be; it is a what-if, not a limit, and is now labeled that way. Several texts said coins of 0.1 to 10 bitcoin showed such locks most often. Among coins spent alone in 2017–19, those of 100 bitcoin or more (21.3%) showed them slightly more often than coins of 0.1 to 1 bitcoin (21.0%), though less often than coins of 1 to 10 bitcoin (22.3%). The texts now say the highest share was in one of the size groups between 0.1 and 10 bitcoin, or leave this out. The titles of the coin-size and dollar-value charts now name the years they hold for. One range is corrected from 0.65–1.17 to 0.66–1.18, and one fall from 12.6 to 12.5 percentage points.",
    "why": "Error corrected.",
    "affects_conclusion": false,
    "affects": "Wording, chart text, one range and one rounded figure. No test result, finding or conclusion changed.",
@@ -251,7 +251,7 @@
   },
   {
    "finding": "F1",
-   "alternative": "Taproot what-if (every single-signature Taproot spend hid a multisig lock)",
+   "alternative": "Taproot what-if (every Taproot key-path spend hid a multisig lock)",
    "result": "fails",
    "note": "2023–25 ratio 0.86, insufficient evidence; 2017–19 and 2020–22 hold."
   },
@@ -287,7 +287,7 @@
   },
   {
    "finding": "F3",
-   "alternative": "Taproot what-if for 2023–25 (every single-signature Taproot spend counted as a hidden lock)",
+   "alternative": "Taproot what-if for 2023–25 (every Taproot key-path spend counted as hiding a multisig lock)",
    "result": "fails",
    "note": "Coins under 0.01 bitcoin would reach 18.4%, above 2017–19: the fall may be hiding, not less use."
   },
@@ -405,7 +405,7 @@
    "2013–16: insufficient evidence",
    "Outcome: consistent across eras"
   ],
-  "main_threat": "What spending reveals, not how coins are held: Taproot single-signature spends can hide multisig. In a what-if where every one of them did, the 2023–25 ratio is 0.86 (interval 0.66 to 1.18), so the direction is unresolved. For coins spent alone, H2 held in bitcoin bands in all three decision periods; in dollar bands it did not in 2020–22 or 2023–25"
+  "main_threat": "What spending reveals, not how coins are held: Taproot key-path spends can hide multisig. In a what-if where every one of them did, the 2023–25 mid-sized to tiny ratio for coins spent alone is 0.86 (interval 0.66 to 1.18), so the direction is unresolved. For coins spent alone, H2 held in bitcoin bands in all three decision periods; in dollar bands it did not in 2020–22 or 2023–25"
  },
  "doi": "10.5281/zenodo.25524972",
  "concept_doi": "10.5281/zenodo.25524971",
