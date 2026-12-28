@@ -85,7 +85,7 @@ def restate(svg, title, subtitle, note):
 SPEC = {
     'trend.svg': ('Round bitcoin amounts fell from 21.5% to 6.7% of small amounts',
                   'How many of every 100 small amounts were round in bitcoin each year, plus early and recent averages',
-                  '*2026 partial. One- or two-amount transactions, not people. Title numbers: yearly averages, 2015–19 and 2022–26, at 0.00001 bitcoin (about $1). Source: The Economic Node.',
+                  '*2026 partial. One- or two-amount transactions, not people. Title numbers: yearly averages, 2015–19 and 2022–26, at 0.00001 bitcoin (about $1 at a $100,000 price). Source: The Economic Node.',
                   [('Round in bitcoin, to 1,000 sats', 'Round to 0.00001 bitcoin'), ('Round in bitcoin, to 10,000 sats', 'Round to 0.0001 bitcoin')]),
     'size.svg': ('Of large amounts, 10.9% were round in coarse bitcoin steps, 0.4% in dollars',
                  'Share of amounts that were round, in dollars and in bitcoin, in 2025, by size',
