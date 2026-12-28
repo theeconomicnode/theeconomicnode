@@ -28,6 +28,14 @@ class Claims(unittest.TestCase):
         self.assertFalse(any('figure' in m for m in fails(study(finding_sentence='3.9% were round in dollars.'))))
         self.assertTrue(any('figure 17.1' in m for m in fails(study(finding_sentence='17.1% were round in dollars.'))))
 
+    def test_csv_commas_do_not_glue_cells(self):
+        d = study(finding_sentence='12 of them.')
+        os.makedirs(os.path.join(d, 'outputs')); open(os.path.join(d, 'outputs', 'tests.csv'), 'w').write('a,b\n0.5,12\n')
+        self.assertFalse(any('figure 12' in m for m in fails(d)))
+        d = study(finding_sentence='1,234 coins and 234 more.', findings=[])
+        os.makedirs(os.path.join(d, 'outputs')); open(os.path.join(d, 'outputs', 'tests.csv'), 'w').write('n\n1,234\n')
+        self.assertFalse(any('figure 1234' in m for m in fails(d)))
+
     def test_small_percentages_are_checked(self):
         self.assertTrue(any('figure 4.1' in m for m in fails(study(finding_sentence='4.1% were round in dollars.'))))
 
