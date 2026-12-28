@@ -4640,6 +4640,13 @@ def check():
     for h in vocabulary_check.scan_studies(ROOT):
         if h[0] == 'FAIL' and os.environ.get('TEN_STRICT_VOCABULARY') != '0': bad.append('study vocabulary: ' + vocabulary_check.fmt(h))
         else: print('WARNING: study vocabulary: ' + vocabulary_check.fmt(h))
+    # One place sets a chart's title (founder, December 28, 2026; tools/chart_title_source.py): standalone.py SPEC vs the drawn image.
+    import chart_title_source
+    for sd in sorted(glob.glob(os.path.join(ROOT, 'studies', '*', 'study.json'))):
+        for lvl, msg in chart_title_source.check_study(os.path.dirname(sd)):
+            m = f'{os.path.basename(os.path.dirname(sd))}: chart title source: {msg}'
+            if lvl == 'FAIL': bad.append(m)
+            else: print('WARNING: ' + m)
     # Calendar words (founder, December 28, 2026; tools/calendar_words.py): "now", "lately", "last year" need a named period.
     import calendar_words
     for h in calendar_words.scan(ROOT):
