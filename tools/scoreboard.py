@@ -97,11 +97,9 @@ DATA_TAGS = {
 
 def kind(r):
     """Exclusive test kinds for the split of the counts (no percentages)."""
-    if r['when'] == 'unverified':
-        return 'unverified'
     if r['when'] != 'before':
         return 'late'
-    return {'fresh': 'fresh', 'holdout': 'holdout'}.get(r['data'], 'explored')
+    return {'fresh': 'fresh', 'holdout': 'holdout', 'mixed': 'mixed'}.get(r['data'], 'explored')
 
 
 def build():
