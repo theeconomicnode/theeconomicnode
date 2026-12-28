@@ -906,6 +906,18 @@ class StaleOnBase(unittest.TestCase):
                 self.assertEqual(X.touched_files('main'), {'translations/p/es.json'})   # main's own later edit is not ours
                 self.assertIsNone(X.touched_files('no-such-ref'))                       # git cannot say: nothing is excused
             finally: X.T.ROOT = saved
+    def test_incomplete_at(self):
+        import tempfile
+        import translate as X
+        def run(script):
+            with tempfile.TemporaryDirectory() as d:
+                os.makedirs(os.path.join(d, 'tools', 'translate'))
+                with open(os.path.join(d, 'tools', 'translate', 'translate.py'), 'w') as f: f.write(script)
+                return X.incomplete_at(d)
+        out = "print('PASS /es/a/: ready'); print('FAIL /es/data/: incomplete'); print('FAIL /de/b/: failing')\n"
+        self.assertEqual(run(out + "raise SystemExit(1)"), {'/es/data/'})
+        self.assertIsNone(run(out + "raise ValueError"))      # the base's own check broke: nothing is excused
+        self.assertIsNone(run("raise SystemExit(1)"))
 
 
 if __name__ == '__main__':

@@ -205,9 +205,9 @@ def main():
                   f'{path} {" ".join(late)}')
         return
     if not a.no_build: build()
-    stale = set()
+    stale, behind = set(), set()
     if getattr(a, 'base', None):
-        res = english_changes(a.base)
+        res = english_changes(a.base, behind)
         if res: stale = {(pg, lg) for pg, langs in res[0] for lg in langs}
     touched = touched_files(a.base) if getattr(a, 'base', None) else None
     fail = soft = 0
@@ -223,7 +223,7 @@ def main():
                 word = 'WAIT'; details = [held_note(path, lang)] + list(details)
             elif st == 'incomplete' and (path, lang) in stale:
                 word = 'WAIT'; details = ['English changed on this branch: the translation goes offline until the next translation pass'] + list(details)
-            elif st == 'incomplete' and touched is not None and os.path.relpath(T.tfile(path, lang), T.ROOT) not in touched:
+            elif st == 'incomplete' and T.tr_path(path, lang) in behind and touched is not None and os.path.relpath(T.tfile(path, lang), T.ROOT) not in touched:
                 word = 'WAIT'; details = ['already out of date on the base branch, and this branch does not edit the translation: the next translation pass refreshes it'] + list(details)
             if st in ('unreviewed', 'blocked') and lang in T.interim_langs(path): details = ['published as an INTERIM page (machine-translated, reviewed once; English is the official version; translations/interim.json)'] + list(details)
             print(f'{word} {T.tr_path(path, lang)}: {st}')
@@ -282,7 +282,14 @@ def settle(path, note):
 
 ROUNDS_FACTOR = 1.0    # one review round only since Dec 23, 2026 (rounds 2-3 used to add about 45%; daily API audits, Dec 2026)
 
-def english_changes(base):
+def incomplete_at(root):
+    """The translations the checkout at root itself reports as out of date, judged by its own tools and its own build, as
+    a set of page paths (/es/data/); None when that check did not finish."""
+    r = subprocess.run([sys.executable, 'tools/translate/translate.py', 'check', '--no-build'], cwd=root, capture_output=True, text=True)
+    if r.returncode not in (0, 1) or not re.search(r'^(PASS|WAIT|FAIL) ', r.stdout, re.M) or 'Traceback' in r.stderr: return None
+    return set(re.findall(r'^(?:FAIL|WAIT) (\S+): incomplete$', r.stdout, re.M))
+
+def english_changes(base, behind=None):
     """Builds the English site at base and at this branch. Returns (lost, kept, cost) or None when the base cannot be
     built: lost = [(page, [langs])] for every translation complete at base that goes out of date here; kept = how many
     translations carried over (spelling, link or spacing edits only); cost = rough USD to review the lost ones again."""
@@ -295,6 +302,7 @@ def english_changes(base):
         if r.returncode: print(f'English-edit guard skipped: cannot check out {base} ({r.stderr.strip()[:200]})'); return None
         b = subprocess.run([sys.executable, 'build.py'], cwd=wt, capture_output=True, text=True)
         if b.returncode: print('English-edit guard skipped: build.py fails at the base'); return None
+        if behind is not None: behind |= incomplete_at(wt) or set()   # the caller wants what was already out of date there
         home = T.HOME_SRC
         lost, kept, cost = [], 0, 0.0
         for path in T.pages_with_translations():
