@@ -375,7 +375,15 @@ def study_trust(x):
     reviews listed in its study.json. Nothing here is typed by hand, so the public statements cannot drift from the record."""
     sj = study_json(x['slug']); p = sj.get('protocol') or {}; rows = freeze_rows()
     shas = [p.get('sha256'), (p.get('amendment') or {}).get('sha256'), p.get('manifest_sha256')]
-    hits = [rows[h] for h in shas if h and h in rows]
+    # An amendment frozen for the same run counts too (a manifest with its own proof in the protocol folder), so one
+    # stamped late is never left out of the statement. A separate later run (a sensitivity check) does not count.
+    main = next((rows[h] for h in shas if h and h in rows), None)
+    pdir = os.path.join(ROOT, 'studies', x['slug'], 'protocol')
+    for f in sorted(os.listdir(pdir)) if main and os.path.isdir(pdir) else []:
+        if f.endswith('.ots') and os.path.isfile(os.path.join(pdir, f[:-4])):
+            h = hashlib.sha256(open(os.path.join(pdir, f[:-4]), 'rb').read()).hexdigest()
+            if h in rows and rows[h]['first_run_utc'] and rows[h]['first_run_utc'] == main['first_run_utc']: shas.append(h)
+    hits = [rows[h] for h in dict.fromkeys(shas) if h and h in rows]
     status = 'unrecorded'
     if hits:
         kinds = {r['stamp_vs_run'] for r in hits}
