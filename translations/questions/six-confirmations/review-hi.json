@@ -1,8 +1,8 @@
 {
  "page": "/questions/six-confirmations/",
  "lang": "hi",
- "translation_sha256": "b99d6e1ff2b446c043f1a4891cd9c6f87c95544f32191c2baf4972e6d8e46e11",
- "source_sha256": "87dbfaae76c651fe7c87069f8e76188e9bf80a49f3b4911fdecea2ce7dcb8965",
+ "translation_sha256": "b9bc691ee984475adc40488ef10725b2b22b5558f71ceb3e4a837536b87095f5",
+ "source_sha256": "1cc568135c606465e07d91377707a6fe4f3a6ecd4a91b8e3218b652cf27a2759",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -126,6 +126,54 @@
    "problem": "“आकार” reads as physical size and does not tell the reader that the link lists commissioned analyses of different scopes.",
    "fix": "<a href=\"/work-with-us/\">विश्लेषण के अलग-अलग दायरे और प्रश्नों के उदाहरण देखें</a>",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“आने के लगभग एक घंटे (छह से सात ब्लॉक) बाद ठीक पहले या बाद से ज़्यादा” leaves it unclear what “ठीक पहले या बाद” refers to. The comparison is with coins spent at times immediately before or after the roughly one-hour mark, not before or after arrival.",
+   "fix": "Replace “2015 से 2018 में, आने के लगभग एक घंटे (छह से सात ब्लॉक) बाद ठीक पहले या बाद से ज़्यादा” with “2015 से 2018 के दौरान, आने के लगभग एक घंटे (छह से सात ब्लॉक) बाद, उससे ठीक पहले या ठीक बाद की तुलना में, ज़्यादा”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “बिटकॉइन सिक्के खर्च हुए” can be read as whole bitcoins used for payments. The study counted separate pieces of bitcoin that moved on the blockchain, whether or not a payment occurred.",
+   "fix": "बिटकॉइन के सिक्के (बिटकॉइन के अलग-अलग टुकड़े) खर्च हुए (यानी ब्लॉकचेन पर आगे भेजे गए, ज़रूरी नहीं कि उनसे भुगतान किया गया हो)",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“सिक्के खर्च हुए” can read as a count of coins used for purchases. The body needs the glossary distinction between movement and payment.",
+   "fix": "सिक्के खर्च हुए (यानी ब्लॉकचेन पर आगे भेजे गए, ज़रूरी नहीं कि उनसे भुगतान किया गया हो)",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“2022 से 2025 तक” can make 2025 sound like a deadline for the decline. The English identifies 2022–2025 as the later observation period, in which most of the earlier excess was already gone.",
+   "fix": "2022 से 2025 की अवधि में उस बढ़त का अधिकांश हिस्सा खत्म हो चुका था।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“एक प्रश्न को … जाँचता है” reads as testing the question itself, rather than defining the offer as an analysis of one question using one stated method. “पद्धति पर एक छोटा नोट” also replaces the fixed name of the deliverable, “पद्धति नोट”.",
+   "fix": "केंद्रित विश्लेषण में एक प्रश्न लिया जाता है और उसे परखने के लिए इस्तेमाल की जाने वाली एक पद्धति बताई जाती है। इसके साथ एक छोटा पद्धति नोट, डेटा और कोड दिया जाता है।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“अंतिम दायरा और शुल्क लिखित में तय किए जाते हैं” says the scope and fee are set in writing but does not make clear that both sides agree to them.",
+   "fix": "अंतिम दायरे और शुल्क पर लिखित रूप से सहमति होती है।",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -144,7 +192,13 @@
   "F13": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
   "F8": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
   "F9": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
-  "F10": "rejected: superseded, this string has changed since this review; the changed text gets its own review"
+  "F10": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
+  "F14": "fixed: segment 2 now says more coins were spent about an hour after arrival than just before or after that mark (\"उससे ठीक पहले या बाद की तुलना में\"), so the comparison is with the moments around the one-hour mark.",
+  "F15": "fixed: segment 2 description now drops the extra word बिटकॉइन before सिक्के, so it is not read as whole bitcoins paid out. The reviewer's full gloss (separate pieces moved on the chain, not necessarily a payment) does not fit the 160-character description limit and is added in segment 8 (see F16).",
+  "F16": "fixed: segment 8 now explains that coins spent means sent onward on the chain, not necessarily a payment (\"यानी चेन पर आगे भेजे गए, ज़रूरी नहीं कि भुगतान हुआ हो\").",
+  "F17": "fixed: segment 8 now says \"2022 से 2025 की अवधि में उस बढ़त का ज़्यादातर हिस्सा खत्म हो चुका था\", so 2025 is the end of the later observation period, not a deadline.",
+  "F18": "fixed: segment 14 now says a Focused analysis takes one question and states one method for testing it, delivered with a short पद्धति नोट (the fixed deliverable name), data and code.",
+  "F19": "fixed: segment 15 now says the final scope and fee are set by written agreement (\"लिखित सहमति से तय होते हैं\"); the $1,000 starting fee is unchanged."
  },
  "carried_over": [
   {
@@ -189,17 +243,31 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "b99d6e1ff2b446c043f1a4891cd9c6f87c95544f32191c2baf4972e6d8e46e11",
+   "date": "2026-12-28",
+   "segments": 4,
+   "delta": [
+    2,
+    8,
+    14,
+    15
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "27c033062ae7",
-  "a5dbaeee794a",
+  "272abc845b7e",
   "07674c4c87b2",
   "831a0d1022af",
   "6a2108f56d92",
   "1da8b349f3de",
   "e82f698f67e5",
-  "9442d6fd3d44",
+  "959d5678517c",
   "4ef529c93f7d",
   "08fedda0e84e",
   "645a29a2ee0b",
@@ -232,6 +300,28 @@
     "F11",
     "F12",
     "F13"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12404,
+   "tokens_out": 3805,
+   "cost_usd": 0.0314,
+   "verdict": "Only after the fixes below. The description needs a clear comparison and a plain explanation of what was counted, the body needs to identify 2022–2025 as the later observation period, and the offer needs to preserve the study scope and the requirement for written agreement.",
+   "findings": [
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19"
    ]
   }
  ]

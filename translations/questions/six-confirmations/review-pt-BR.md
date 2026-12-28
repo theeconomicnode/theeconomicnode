@@ -47,3 +47,20 @@ Only after the fixes below. The description loses the approximation around one h
   Proposed fix: Uma análise focada trata de uma única pergunta, segue um único método explicitado e é entregue com uma breve nota metodológica, além dos dados e do código.
 - **F14** (major, segment 15): “os tamanhos” does not tell readers that the link shows the available scopes of commissioned analyses; it reads like a reference to physical sizes.  
   Proposed fix: <a href="/work-with-us/">Veja as opções de escopo e exemplos de perguntas</a>
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The description turns an approximate interval into an exact one and overstates how much of the difference disappeared. The wording also needs to distinguish coins moved on the blockchain from payments and a decline in the measured difference from coins disappearing.
+
+- **F15** (critical, segment 2): “Uma hora” drops “about” and makes the interval sound exact.  
+  Proposed fix: cerca de uma hora (seis a sete blocos)
+- **F16** (critical, segment 2): “Quase todo o extra sumiu” overstates “most” as “almost all” and can sound as though the coins themselves disappeared.  
+  Proposed fix: Anos depois, a maior parte dessa diferença na contagem havia desaparecido.
+- **F17** (major, segment 2): In the standalone description, “moedas de bitcoin foram gastas” omits the first-use glosses. A reader could take this to mean whole bitcoins used to make purchases rather than separate pieces of bitcoin moved on the blockchain.  
+  Proposed fix: mais moedas de bitcoin (porções separadas de bitcoin, de qualquer tamanho) foram gastas (isto é, movidas na blockchain, não necessariamente em pagamentos)
+- **F18** (major, segment 8): “Desse extra havia desaparecido” does not make clear that what mostly disappeared was the difference in the number of coins spent, not the coins themselves.  
+  Proposed fix: Já no período de 2022 a 2025, a maior parte dessa diferença na contagem havia desaparecido.
+- **F19** (major, segment 15): “Opções de escopo” can be read as choices about what an analysis will cover, rather than the sizes of commissioned analyses on offer. The English distinguishes those sizes from the final scope agreed in writing.  
+  Proposed fix: <a href="/work-with-us/">Veja os portes de análise e exemplos de perguntas</a>

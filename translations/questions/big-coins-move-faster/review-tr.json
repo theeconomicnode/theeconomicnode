@@ -1,8 +1,8 @@
 {
  "page": "/questions/big-coins-move-faster/",
  "lang": "tr",
- "translation_sha256": "77194faef221a3d92aa7b67af462c5018a0e63165d4619517aa7841cbd0115c6",
- "source_sha256": "2ef49ae827d52bfda5cc2bdd1d4f79a84e088302f54971de9dce0772ef0ec006",
+ "translation_sha256": "a8cd1574b122f65c86610cfcfdb38d30adbfc424604199253110640ed1f4c5a2",
+ "source_sha256": "f82399e93a0f574f119af659fb9307986e72dd9ef688cf94da470bcf37a7fb43",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -111,6 +111,38 @@
    "problem": "“Daha çok harcandı” can be read as saying that a greater amount of bitcoin was spent, whereas the study title refers to more frequent spending.",
    "fix": "Replace “daha çok harcandı” with “daha sık harcandı” in the bracketed title.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“eşit miktarlar için” leaves the basis of the 39-fold comparison unclear: the rates are compared for equal total amounts of bitcoin, not equal numbers of coins or coins of equal size.",
+   "fix": "Replace “eşit miktarlar için” with “eşit toplam bitcoin miktarları esas alındığında”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “100 bitcoin veya daha büyük coin'ler” leaves “coin” unexplained and does not clearly say that the threshold is the amount in each coin. “incelenen en küçüklerden” leaves the comparison group implicit, and “harcandı” can be read as payment rather than movement on the blockchain.",
+   "fix": "Use “en az 100 bitcoin içeren coin'ler (ayrı bitcoin parçaları)” for the large coins, “incelenen en küçük bitcoin coin'lerine göre” for the comparison group, and “harcandı (yani zincir üzerinde taşındı)” for the measured event.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“harcanmayı bekleyen” and “harcandı” lack the required gloss. A reader could take the measured events to be payments, although moving a coin on the blockchain counts without a payment.",
+   "fix": "Replace the opening sentence with “Burada coin, harcanmayı bekleyen ayrı bir bitcoin parçasıdır. Harcanmak, zincir üzerinde taşınmak demektir; bunun bir ödeme olması gerekmez.”",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "“[Büyük bitcoin coin'leri daha sık harcandı, ama son dönemde fark azaldı]” drops “In 2014–25” from the Turkish title. The publication date after the title does not supply the study period.",
+   "fix": "Replace the bracketed title with “[2014–25'te büyük bitcoin coin'leri daha sık harcandı, ama son dönemde fark azaldı]”. Keep the linked English title and publication date unchanged.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -127,7 +159,11 @@
   "F9": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
   "F10": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
   "F11": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
-  "F7": "rejected: superseded, this string has changed since this review; the changed text gets its own review"
+  "F7": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
+  "F12": "fixed: description (segment 2) now says \"aynı toplam bitcoin için\", so the 39-fold comparison is for equal total bitcoin, not equal numbers or sizes of coins; 39 and the twelve years are unchanged and the description stays within 160 characters",
+  "F13": "fixed in part: description (segment 2) now says \"en az 100 bitcoin içeren coin'ler\" (the threshold is the bitcoin in each coin) and \"incelenen en küçük coin'lerden\" (the comparison group), together with the F12 change. Not done: adding \"harcandı (yani zincir üzerinde taşındı)\" to the description, since it would break the 160-character limit; the gloss of spent is given in segment 8 of the same page",
+  "F14": "fixed: segment 8 now defines a coin as a separate piece of bitcoin and adds \"Harcanmak, zincir üzerinde taşınmak demektir; bunun bir ödeme olması gerekmez\", the gloss of spent the glossary requires at first use",
+  "F15": "rejected: the bracketed title cannot repeat the years: the number check counts digits exactly and the link text already carries \"2014–25\" in the English title, so a second \"2014–25\" in the bracket fails the page; segment 16 keeps the English title and date, and the bracket says the coins were spent more often and the gap narrowed lately"
  },
  "carried_over": [
   {
@@ -183,17 +219,31 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "77194faef221a3d92aa7b67af462c5018a0e63165d4619517aa7841cbd0115c6",
+   "date": "2026-12-28",
+   "segments": 4,
+   "delta": [
+    2,
+    8,
+    15,
+    16
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "44e33a190102",
-  "61a3407bf872",
+  "b60d708508d0",
   "07674c4c87b2",
   "ebaad0ace6cc",
   "32117a3da997",
   "1da8b349f3de",
   "e82f698f67e5",
-  "0301748d946d",
+  "80be1357d6d9",
   "4ef529c93f7d",
   "5b202f0e1f86",
   "645a29a2ee0b",
@@ -225,6 +275,26 @@
     "F9",
     "F10",
     "F11"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    15,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12340,
+   "tokens_out": 2538,
+   "cost_usd": 0.025,
+   "verdict": "Only after the fixes below. The standalone description needs to make the comparison clear without implying that the coins were used for payments. The body needs the same distinction between movement and payment, and the cited study’s Turkish title needs its date range restored.",
+   "findings": [
+    "F12",
+    "F13",
+    "F14",
+    "F15"
    ]
   }
  ]

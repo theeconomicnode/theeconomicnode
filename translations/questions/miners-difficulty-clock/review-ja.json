@@ -1,8 +1,8 @@
 {
  "page": "/questions/miners-difficulty-clock/",
  "lang": "ja",
- "translation_sha256": "c694aa0e9017376738f27816237c3537c192223befa3de6ae68129f397447baf",
- "source_sha256": "7898904f75b7b7246cd2da875fe2e574d8baf6dbdde1858c2b9cbd052b4c27d3",
+ "translation_sha256": "75af34a4a70fb038636340d2c802ee9ae706b3ff8576425d8bdbb8dca5ee4e9d",
+ "source_sha256": "8831898a6643aa336c9908844b0c5753f6862f515c905d2d81c974afed1771cd",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -153,6 +153,46 @@
    "problem": "「遅らせることができました」 presents the miners’ ability to slow block production as established. The English title raises it as a possibility and then asks whether they acted on it.",
    "fix": "[ビットコインのマイナーは、協力すればブロックの生成を遅らせられるかもしれません。実際にそうしたのでしょうか]",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 2,
+   "problem": "「ブロックの生成に無視できないほどの遅れ」 can read as individual blocks being late relative to an expected time. The standalone description is about whether blocks were being found more slowly on average.",
+   "fix": "この調整で区切られた235の期間を調べたところ、平均で見ると、ブロックが見つかるペースに無視できないほどの低下は見られませんでした。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "「影響が出るほど」 and 「影響があるとみなす基準」 make the threshold sound like the point at which a slowdown would cause an effect. The English says the researchers set 600 seconds as the size of a difference they would consider meaningful.",
+   "fix": "Replace 「235の期間を通じて、ネットワーク全体の平均には、影響が出るほどの減速は見られませんでした。」 with 「235の期間についてネットワーク全体で平均すると、無視できないほどの減速は見られませんでした。」 Replace 「これは影響があるとみなす基準として定めた600秒を大きく下回っています。」 with 「これは、無視できない差の基準として私たちが定めた600秒を大きく下回っています。」",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "「ブロックの時刻は、平均して予想より約74秒遅く記録されていました」 can mean that the act of recording happened about 74 seconds late. The number refers to the time shown on the block’s timestamp.",
+   "fix": "検証した半分のデータでは、各期間の最後のブロックに付けられたタイムスタンプ（記録上の時刻）は、平均して予想より約74秒遅い時刻を示していました。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 13,
+   "problem": "「データの別の分け方」 suggests repartitioning the data. “A different cut of the data” also allows looking at a different subset without changing how the data are divided.",
+   "fix": "この点について、別の期間やデータの別の切り口での検証をご希望ですか。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 16,
+   "problem": "「（2026年12月17日）から書いています」 obscures the source attribution and can make the date look like the date writing began. The date belongs to the cited study.",
+   "fix": "この記事は、2026年12月17日付の研究 <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a> [ビットコインのマイナーは、協力すればブロックの生成を遅らせられるかもしれません。実際にそうしたのでしょうか] に基づいています。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -176,7 +216,12 @@
   "F14": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
   "F15": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
   "F16": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
-  "F17": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
+  "F17": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F18": "fixed: segment 2, the description now says the pace at which blocks are found did not drop noticeably, not that individual blocks were late.",
+  "F19": "fixed: segment 8, 影響が出るほど and 影響があるとみなす基準 replaced by 無視できない, so 600 seconds is the size of difference we set as meaningful, not a point where an effect occurs.",
+  "F20": "fixed: segment 8, the 74 seconds now refers to the time shown in the block's timestamp, not to a late act of recording.",
+  "F21": "fixed: segment 13, データの別の分け方 replaced by データの別の切り口, which also allows looking at a different subset.",
+  "F22": "fixed: segment 16, the awkward から書いています is now に基づいて作成しました, so the date reads as the cited study's date, same wording as the sibling answer pages."
  },
  "carried_over": [
   {
@@ -220,6 +265,21 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "c694aa0e9017376738f27816237c3537c192223befa3de6ae68129f397447baf",
+   "date": "2026-12-28",
+   "segments": 5,
+   "delta": [
+    2,
+    8,
+    13,
+    14,
+    16
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
@@ -230,7 +290,7 @@
   "819d490d5c13",
   "1da8b349f3de",
   "e82f698f67e5",
-  "325f48c9ebc5",
+  "e9d4baaba873",
   "4ef529c93f7d",
   "7d14eb7cded7",
   "645a29a2ee0b",
@@ -262,6 +322,28 @@
     "F15",
     "F16",
     "F17"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    13,
+    14,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12421,
+   "tokens_out": 3211,
+   "cost_usd": 0.0285,
+   "verdict": "Only after the fixes below. The translation needs to distinguish a slowdown in block production from a later time shown on a block’s timestamp, and state the study’s threshold without implying that downstream effects were measured.",
+   "findings": [
+    "F18",
+    "F19",
+    "F20",
+    "F21",
+    "F22"
    ]
   }
  ]

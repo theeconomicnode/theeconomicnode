@@ -208,3 +208,60 @@ Only after the fixes below. The translation needs to distinguish coin counts, bi
   Proposed fix: <code class="f">round amount × close_usd, binned &lt;3,000; 3,000–10,000; 10,000–30,000; ≥30,000 dollars</code>
 - **F94** (major, segment 533): “Pontos de corte sobre o espaço do bloco” does not clearly convey that the cutoffs are weighted by the amount of block space transactions occupy, rather than based on an unweighted count of transactions.  
   Proposed fix: Mostra as taxas por byte oferecidas pelo espaço de bloco, não o total que cada usuário pagou. Os limites das faixas mais barata e mais cara são definidos pelo espaço de bloco ocupado pelas transações; por isso, uma transação grande tem mais peso que uma pequena.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 17, 30, 45, 96, 102, 108, 118, 120, 122, 146, 148, 164, 186, 193, 194, 196, 202, 204, 210, 212, 224, 249, 276, 284, 312, 313, 314, 317, 321, 329, 335, 357, 386, 393, 394, 396, 398, 400, 402, 419, 420, 421, 442, 459, 466, 480, 499, 500, 504, 506, 517, 524, 525, 529, 533, 550, 559] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.06.
+
+Only after the fixes below. Five translated study citations omit the period of the finding, one protocol quotation changes where a result must be disclosed, and several measure definitions or labels obscure what is counted or compared.
+
+- **F95** (major, segment 2): In the standalone description, “como as contamos” and “como citar cada uma” refer only to “medidas.” The English does not restrict the citation guidance to measures.  
+  Proposed fix: O que significam nossas medidas e nossos termos-chave sobre Bitcoin, em linguagem simples, como fazemos exatamente as contagens, quais são os limites e como citar cada item.
+- **F96** (major, segment 30): “O gasto que veríamos” can read as hypothetical expenditure. The counterfactual concerns coins being spent on the blockchain, not money paid out.  
+  Proposed fix: «Só envelhecimento» descreve o que observaríamos nas movimentações de moedas se cada faixa mantivesse sua taxa de 2013–16 enquanto a composição por idade mudava.
+- **F97** (critical, segment 102): The bracketed title omits “In 2014–25,” leaving the finding undated for Portuguese readers. “Moedas grandes” also fails to say that size means value.  
+  Proposed fix: [No período de 2014–25, as moedas de bitcoin de maior valor foram gastas com mais frequência, mas a diferença diminuiu mais recentemente]
+- **F98** (major, segment 108): “Ano de cruzamento” adds a specific interpretation and an unexplained technical label. The English says only that the repeated count gave the same year.  
+  Proposed fix: C1 significa que a nova contagem indicou o mesmo ano que a contagem anterior.
+- **F99** (major, segment 118): “Uma única quantidade” followed by “Ela é gasta inteira” makes the quantity itself the item consumed. The definition is of one distinct coin that a transaction creates and that can only be spent whole.  
+  Proposed fix: Uma moeda é uma porção separada de bitcoin criada por uma transação. A moeda é gasta por inteiro, nunca em parte. Uma carteira costuma conter várias moedas.
+- **F100** (major, segment 120): “Sempre que uma transação a usa” drops the distinction between using a coin and using it up. This sentence defines when a coin counts as spent.  
+  Proposed fix: Uma moeda conta como gasta sempre que uma transação a consome por inteiro, mesmo que o bitcoin vá para a própria carteira do remetente ou volte como troco.
+- **F101** (major, segment 122): “Moedas sendo usadas” omits “used up,” so the description no longer specifies that the measure observes coins being consumed, rather than any use of bitcoin.  
+  Proposed fix: Moedas não são pessoas. Medimos as moedas que as transações consomem por inteiro, não pessoas comprando ou vendendo.
+- **F102** (critical, segment 146): “Ao lado do resultado principal” changes the quoted protocol requirement. The 1,000-sat result must be stated next to the headline, not simply next to the main result.  
+  Proposed fix: o resultado de 1.000 sats é apresentado ao lado do título principal.
+- **F103** (critical, segment 164): The bracketed title omits “In 2014–25,” leaving the finding undated for Portuguese readers. “Moedas grandes” also fails to say that size means value.  
+  Proposed fix: [No período de 2014–25, as moedas de bitcoin de maior valor foram gastas com mais frequência, mas a diferença diminuiu mais recentemente]
+- **F104** (major, segment 194): “Parcela detida” does not say what the share is of and can suggest a holder’s share. “Tamanho de moeda” obscures that the groups are defined by coin value. Neither phrase matches the heading the link names.  
+  Proposed fix: Link para Razão entre a parcela das taxas e a parcela do total de bitcoin, por faixa de valor das moedas de bitcoin
+- **F105** (major, segment 204): In the Portuguese citation, “valor total” leaves the denominator of the second share unnamed. Read alone, the title does not clearly compare the coins’ share of fees with their share of all bitcoin.  
+  Proposed fix: [As moedas de bitcoin de baixo valor respondem por uma parcela das taxas muito maior do que a parcela do total de bitcoin que contêm]
+- **F106** (major, segment 212): The protocol quotations use only “taxas,” but the explanation defines “hazard (taxa de risco),” a term that no longer appears in those quotations. This can make the spending rates look like a separate risk measure. “Composição de idades-base” also attaches the base qualifier to the ages rather than to their distribution.  
+  Proposed fix: Do protocolo: &quot;composição fixa F (composição-base × taxas de gasto deste trimestre)&quot;, ao lado de &quot;real A&quot; e &quot;só envelhecimento M (composição de idades deste trimestre × H)&quot;, com &quot;taxas de gasto H e composição de idades do período-base&quot;. Cada taxa de gasto se refere a uma única faixa de idade.
+- **F107** (critical, segment 284): The bracketed title omits “In 2014–25,” leaving the finding undated for Portuguese readers. “Moedas grandes” also fails to say that size means value.  
+  Proposed fix: [No período de 2014–25, as moedas de bitcoin de maior valor foram gastas com mais frequência, mas a diferença diminuiu mais recentemente]
+- **F108** (major, segment 313): “Proporção multisig revelada” makes it sound as if the proportion is revealed, not the signature rule. It also replaces the heading’s explanation with unexplained jargon and uses “tamanho de moeda” instead of value bands.  
+  Proposed fix: Link para Por faixa de valor das moedas de bitcoin: proporção em que se revelou uma regra de assinatura com várias chaves
+- **F109** (major, segment 314): As a measure category, “Gasto” reads as an expense. “Spending” here concerns coins used up in transactions, whether or not anyone paid someone else.  
+  Proposed fix: Movimentação de moedas · Registro <a href="/methods/measures/#revealed-multisig-share-by-coin-size">versão 1</a>, 22 de dezembro de 2026
+- **F110** (critical, segment 317): “Cada ocorrência” does not identify the counting unit. After the list of multisig patterns, it can be read as counting only occurrences of a revealed multisig pattern. The rule applies to each single-coin spend.  
+  Proposed fix: Cada gasto de uma única moeda é contado uma vez.
+- **F111** (major, segment 394): “Moedas que custam mais para acrescentar do que contêm” does not identify what the coins are added to or clearly name the value being compared with the cost. It does not match the explanatory heading the link names.  
+  Proposed fix: Link para Proporção de moedas de bitcoin cujo custo de inclusão como entrada em uma transação supera o valor que contêm
+- **F112** (critical, segment 398): “Valor de taxa” and “uma única taxa fixa” can be read as fee amounts rather than a fixed fee rate. “Passa pela primeira vez dessa linha” introduces a first crossing over time, whereas the measure compares which coins meet the criterion under different pricing scenarios at the same snapshot.  
+  Proposed fix: Para cada tipo de assinatura e taxa por byte: a proporção de moedas cujo valor é, no máximo, a taxa para acrescentar uma entrada desse tipo a uma transação (taxa por byte multiplicada pelo tamanho virtual da entrada). A proporção é calculada a partir do conjunto de saídas não gastas em um bloco, com cada moeda avaliada a uma única taxa por byte fixa. A medida também inclui a proporção de todo o bitcoin contida nessas moedas e a proporção de moedas que atendem ao critério no cenário avaliado, mas não no cenário de referência, em cada uma das duas comparações: avaliando todas as moedas como Taproot ou avaliando cada moeda segundo seu tipo atual.
+- **F113** (major, segment 421): As a measure category, “Gasto” reads as an expense. This measure concerns coins spent on the blockchain, not expenses or payments.  
+  Proposed fix: Movimentação de moedas · Registro <a href="/methods/measures/#six-confirmation-bunching">versão 1</a>, 21 de dezembro de 2026
+- **F114** (critical, segment 442): The bracketed title omits “In 2014–25,” leaving the finding undated for Portuguese readers. “Moedas grandes” also fails to say that size means value.  
+  Proposed fix: [No período de 2014–25, as moedas de bitcoin de maior valor foram gastas com mais frequência, mas a diferença diminuiu mais recentemente]
+- **F115** (major, segment 517): “As moedas, os valores e o momento dos registros contábeis” presents the timing as the time of accounting entries and no longer clearly ties the coins and amounts to Bitcoin’s single ledger. The English identifies all three as evidence from that ledger.  
+  Proposed fix: &quot;O que as moedas, os valores e os dados de tempo que constam do registro contábil podem mostrar sobre poupar, gastar e precificar.&quot;
+- **F116** (major, segment 529): “As taxas são em sats por byte virtual” uses the word for total fees where the English specifies the unit of fee rates. A fee is in sats; the rate is in sats per virtual byte.  
+  Proposed fix: As taxas por byte são expressas em sats por byte virtual, uma unidade de espaço de bloco.
+- **F117** (major, segment 533): “Taxas por byte oferecidas” drops what the rates are offered for, and “pontos de corte sobre o espaço do bloco” obscures that the cutoffs are weighted by space occupied, not by the number of transactions.  
+  Proposed fix: Mostra as taxas por byte oferecidas por espaço de bloco, não o total que cada usuário pagou. Os pontos de corte nas extremidades de taxas mais baixas e mais altas são definidos com base no espaço de bloco ocupado, de modo que uma transação grande tem mais peso do que uma pequena.
+- **F118** (critical, segment 550): The bracketed title omits “In 2014–25,” leaving the finding undated for Portuguese readers. “Moedas grandes” also fails to say that size means value.  
+  Proposed fix: [No período de 2014–25, as moedas de bitcoin de maior valor foram gastas com mais frequência, mas a diferença diminuiu mais recentemente]
+- **F119** (major, segment 559): “Criam e usam” drops “use up.” The limitation is that the record shows the coins transactions create and consume, not every way coins might be used.  
+  Proposed fix: Vemos apenas as moedas que as transações criam e consomem por inteiro, e os valores dessas moedas.

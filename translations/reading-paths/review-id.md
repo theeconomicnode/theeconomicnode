@@ -82,3 +82,37 @@ Only after the fixes below. The translation needs to distinguish locks from keys
   Proposed fix: <b>Yang tidak ditunjukkannya:</b> siapa pemilik koin, serta apa yang akan dilakukan orang dan bagaimana biaya akan berubah jika tanda tangan baru digunakan.
 - **F31** (critical, segment 73): “Tidak dapat menyingkirkan pengaruh” can mean the study cannot eliminate smaller effects. The limitation is that the study cannot rule out their existence below the threshold set in advance.  
   Proposed fix: Studi ini juga tidak dapat mengesampingkan kemungkinan adanya efek yang besarnya di bawah ambang yang sebelumnya kami tetapkan sebagai batas efek yang dianggap berarti.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [29, 33, 35, 42, 44, 50, 51, 56, 57, 59, 60, 61, 63, 64, 65, 66, 73] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. Segment 33 must make clear that the study compared rates within each coin-size group. Segments 57 and 60 need wording that preserves the study question’s strength and keeps the measured amount of bitcoin separate from any claim about who holds it.
+
+- **F32** (critical, segment 33): “Porsi koin bernilai menengah … lebih dari empat kali porsi koin bernilai sangat kecil” can be read as comparing the two groups’ shares of all coins spent alone. The English compares how often the lock was visible within each size group.  
+  Proposed fix: Pada 2017–25 di jaringan Bitcoin, di antara koin yang dibelanjakan tanpa koin lain dalam transaksi yang sama, persentase yang memperlihatkan pengunci yang mencantumkan beberapa kunci pada kelompok koin bernilai menengah lebih dari empat kali lipat persentase pada kelompok koin bernilai sangat kecil; sebagian pengunci seperti itu mungkin tersembunyi.
+- **F33** (major, segment 57): “Luar biasa sering” suggests an extraordinary frequency. “Unusually often” asks whether spending was more frequent than usual, without implying that the difference was large.  
+  Proposed fix: <b>Mengapa ada di jalur ini:</b> Studi ini menguji pertanyaan berikut: Apakah bitcoin lebih sering daripada biasanya dibelanjakan satu jam setelah tercatat masuk, dan apakah pola itu bertahan?
+- **F34** (major, segment 60): “Total bitcoin yang dipegang” can be read as bitcoin held by people. The comparison is between the share of fees assigned to the small coins and the share of all bitcoin contained in those coins, not a measure of anyone’s holdings.  
+  Proposed fix: Di jaringan Bitcoin, dalam lima tahun yang diuji pada rentang 2018–25, porsi biaya yang dialokasikan ke koin bernilai kurang dari 0,01 bitcoin sekitar 60 hingga 140 kali porsi seluruh bitcoin yang termuat dalam koin-koin tersebut.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [10, 21, 29, 33, 35, 36, 42, 44, 49, 50, 51, 53, 56, 57, 59, 60, 61, 63, 64, 65, 66, 73, 85] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The main publication blockers are ambiguous comparison groups, a narrowed limitation about miners withholding space, and wording that overstates the one-hour spending pattern.
+
+- **F35** (major, segment 21): “Ukuran langkah” and “langkah yang lebih halus” are literal calques that do not tell a general reader that the two comparisons use different multiples to identify round amounts.  
+  Proposed fix: Pada 2025, jika angka bulat ditentukan berdasarkan kelipatan tertentu, jumlah yang bulat dalam dolar AS lebih sering muncul daripada jumlah yang bulat dalam bitcoin. Jika kelipatannya lebih kecil, jumlah yang bulat dalam bitcoin lebih sering muncul.
+- **F36** (critical, segment 29): “Porsi bitcoin yang sudah ada dan kemudian dibelanjakan” can make prior existence and subsequent spending two conditions for inclusion in a share of all bitcoin. The English uses bitcoin that already existed as the denominator.  
+  Proposed fix: sementara dari bitcoin yang sudah ada, porsi yang dibelanjakan lebih kecil; sebabnya belum jelas.
+- **F37** (critical, segment 33): After “di antara koin yang dibelanjakan tanpa koin lain,” the two uses of “porsi koin” can be read as shares of all coins spent alone. The fourfold comparison is between the frequency within mid-sized coins and the frequency within tiny coins, considering only coins spent alone in each group.  
+  Proposed fix: Pada 2017–25 di jaringan Bitcoin, jika hanya koin yang dibelanjakan tanpa koin lain dalam transaksi yang sama yang dihitung, pengunci yang mencantumkan beberapa kunci lebih sering terlihat pada koin bernilai menengah daripada pada koin bernilai sangat kecil: proporsi dalam kelompok pertama lebih dari empat kali proporsi dalam kelompok kedua. Sebagian pengunci seperti itu mungkin tersembunyi.
+- **F38** (critical, segment 51): “Sengaja membiarkan sebagian ruang dalam blok tidak terpakai” narrows “hold space back” to deliberately leaving space unused inside a block. The English does not specify how miners might withhold space.  
+  Proposed fix: <b>Yang tidak ditunjukkannya:</b> Kami tidak dapat menunjukkan bahwa tidak ada penambang yang membatasi ruang blok yang mereka sediakan untuk transaksi. Jika satu kelompok penambang melakukannya, angka total ini mungkin tidak memperlihatkannya.
+- **F39** (major, segment 53): “Setiap pembelanjaan” reads as each purchase or expenditure. Here a spend is a movement of a coin, not necessarily a purchase or payment.  
+  Proposed fix: <b>Mengapa ada di jalur ini:</b> Studi ini menunjukkan seberapa sering koin bernilai kecil dibelanjakan (dipindahkan). Setiap perpindahan itu dikenai biaya, tetapi studi ini tidak mengukur biaya.
+- **F40** (critical, segment 57): “Luar biasa sering” suggests an extraordinarily high frequency. “Unusually often” asks whether the frequency was above what would be expected, without specifying that the excess was large.  
+  Proposed fix: <b>Mengapa ada di jalur ini:</b> Studi ini menguji pertanyaan berikut: Apakah bitcoin lebih sering daripada yang diperkirakan dibelanjakan satu jam setelah tercatat masuk, dan apakah pola itu bertahan?
+- **F41** (major, segment 60): “Total bitcoin yang dipegang” can suggest a pool defined by what people hold. The comparison is with the share of the overall bitcoin stock contained in the coins below the cutoff.  
+  Proposed fix: Di jaringan Bitcoin, dalam lima tahun yang diuji dalam rentang 2018–25, porsi biaya yang dialokasikan ke koin bernilai kurang dari 0,01 bitcoin sekitar 60 hingga 140 kali proporsi jumlah bitcoin secara keseluruhan yang termuat dalam koin-koin itu.

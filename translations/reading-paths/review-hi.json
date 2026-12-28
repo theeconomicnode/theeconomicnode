@@ -1,8 +1,8 @@
 {
  "page": "/reading-paths/",
  "lang": "hi",
- "translation_sha256": "6a3966d7675b9f2e17940370eea8a08359195fdb48daab8a236b71ed42130080",
- "source_sha256": "3f2f9867a3255bd79480167c500ccb2b4a71876171b94e7f8db2a86236346682",
+ "translation_sha256": "b49bcedd3e36604f273c198dbac6c27fa43944632ad685bda1e62238fba340ce",
+ "source_sha256": "ecd778aa5df15a2541c538e78fe3d61c8a4feb7d61fe2f0f2d405c57d6f27a36",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -331,6 +331,118 @@
    "problem": "“उस आकार से छोटे हैं जिसे हमने पहले से तय किया था कि वह मायने रखता” obscures the limitation: the study cannot rule out effects below the size set in advance as meaningful.",
    "fix": "<b>यह क्या नहीं दिखाता:</b> यह किसी एक माइनर या माइनरों के किसी एक समूह के अकेले काम करने की संभावना को खारिज नहीं कर सकता। हमने पहले से तय किया था कि मायने रखने के लिए कोई प्रभाव कितना बड़ा होना चाहिए। यह उससे छोटे प्रभावों की संभावना को भी खारिज नहीं कर सकता।",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F41",
+   "severity": "critical",
+   "segment": 33,
+   "problem": "“चार गुना से ज़्यादा बार दिखा” can be read as a comparison of raw counts. The English compares how often the lock appeared within each coin-size group.",
+   "fix": "2017–25 में बिटकॉइन पर जिन लेनदेनों में एक ही सिक्का खर्च हुआ, उनमें कई चाबियाँ दर्ज करने वाला ताला दिखने की दर मध्यम राशि वाले सिक्कों के लिए बहुत कम राशि वाले सिक्कों की दर के चार गुने से ज़्यादा थी। ऐसे कुछ ताले छिपे हो सकते हैं।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F42",
+   "severity": "major",
+   "segment": 42,
+   "problem": "“डॉलर में … दर्ज हुईं” can suggest that Bitcoin amounts were recorded in dollars. The finding is about how often their dollar equivalents matched round figures rather than nearby values.",
+   "fix": "2020 से नवंबर 2026 तक, $10,000 से कम मूल्य वाली बिटकॉइन राशियों का डॉलर में मूल्य आस-पास की डॉलर राशियों की तुलना में गोल डॉलर राशियों से ज़्यादा बार मेल खाता था। यूरो, येन, पाउंड और युआन में आस-पास की राशियों के मुकाबले गोल राशियों की यह बढ़त कहीं कम थी।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F43",
+   "severity": "major",
+   "segment": 57,
+   "problem": "“बिटकॉइन आने के एक घंटे बाद” can mean one hour after Bitcoin itself appeared or launched. The question is about the time elapsed after an amount of bitcoin arrived. “क्या यह बना रहा” should refer clearly to the spending pattern.",
+   "fix": "<b>यह इस रास्ते में क्यों है:</b> यह इस सवाल को परखता है: क्या बिटकॉइन की राशियाँ लेनदेन के रिकॉर्ड में दर्ज होने के एक घंटे बाद असामान्य रूप से ज़्यादा बार खर्च होती थीं, और क्या यह रुझान बना रहा?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F44",
+   "severity": "critical",
+   "segment": 60,
+   "problem": "“कुल बिटकॉइन में” can be read as referring to the entire bitcoin supply. The English gives the denominator as the amount of bitcoin held.",
+   "fix": "बिटकॉइन पर 2018–25 के बीच जाँचे गए पाँच वर्षों में, कुल शुल्क में से 0.01 बिटकॉइन से कम राशि वाले सिक्कों को आवंटित हिस्सा, सिक्कों में मौजूद बिटकॉइन की कुल मात्रा में उन सिक्कों के हिस्से का लगभग 60 से 140 गुना था।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F45",
+   "severity": "critical",
+   "segment": 67,
+   "problem": "“तय करते हैं” means “determine,” which is stronger than “shape.” Segment 15 translates the identical English question without making that stronger claim.",
+   "fix": "क्या इनाम और नियम इस बात पर असर डालते हैं कि बिटकॉइन पर क्या होता है?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F46",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“क्या कुछ भी बिटकॉइन में तय होता है” leaves out what is being set: prices. On its own, the Hindi could be asking about decisions generally.",
+   "fix": "[क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सारी कीमतें डॉलर में तय होती हैं?]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F47",
+   "severity": "major",
+   "segment": 21,
+   "problem": "“क़दम-आकार” and “बारीक क़दम” do not tell readers that the comparison uses two different spacings between the amounts counted as round.",
+   "fix": "2025 में, गोल मानी जाने वाली राशियों के बीच एक तय अंतर लेने पर डॉलर में गोल राशियाँ बिटकॉइन में गोल राशियों से ज़्यादा आम थीं। उससे छोटा अंतर लेने पर डॉलर में गोल राशियाँ बिटकॉइन में गोल राशियों से कम आम थीं।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F48",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "The bracketed Hindi title omits “2014–25,” and “ज़्यादा खर्च हुए” can mean that a greater amount of bitcoin was spent rather than that the coins were spent more often.",
+   "fix": "[2014–25 में बिटकॉइन के बड़े सिक्के ज़्यादा बार खर्च हुए, लेकिन हाल में यह अंतर घटा]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F49",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“क्या कुछ भी बिटकॉइन में तय होता है” leaves out what is being set: prices. On its own, the Hindi could be asking about decisions generally.",
+   "fix": "[क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सारी कीमतें डॉलर में तय होती हैं?]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F50",
+   "severity": "major",
+   "segment": 41,
+   "problem": "The Hindi title omits “like $50,” the example that explains what “गोल डॉलर आँकड़ों” means to a reader seeing the title on its own.",
+   "fix": "[क्या बिटकॉइन की राशियाँ डॉलर में $50 जैसी गोल संख्याओं से मेल खाती हैं?]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F51",
+   "severity": "major",
+   "segment": 49,
+   "problem": "“लेनदेन के अपने जत्थे ज़्यादा धीरे जोड़े” is a literal rendering that obscures what slowed: the addition of successive groups of transactions.",
+   "fix": "2016 से 2024 तक, जब बिटकॉइन पर लेनदेन के समूह ज़्यादा लंबे अंतराल पर जुड़े, तब शुल्क ज़्यादा रहने का रुझान था, और प्रतिशत के हिसाब से कम शुल्क सबसे ज़्यादा बढ़े।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F52",
+   "severity": "critical",
+   "segment": 60,
+   "problem": "“2018–25 के बीच जाँचे गए पाँच वर्षों” can make 2018–25 sound like the period when the tests were run. It is the span from which the five tested years came.",
+   "fix": "बिटकॉइन पर 2018–25 की अवधि में से जिन पाँच वर्षों की जाँच की गई, उनमें कुल शुल्क में से 0.01 बिटकॉइन से कम राशि वाले सिक्कों को आवंटित हिस्सा, सिक्कों में मौजूद कुल बिटकॉइन में उन सिक्कों के हिस्से का लगभग 60 से 140 गुना था।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F53",
+   "severity": "major",
+   "segment": 63,
+   "problem": "“उन पर लगने वाला शुल्क” reads as a fee levied on the signatures themselves. The question is whether using the new signatures would make adding a tiny coin to a transaction cost more than the coin contains.",
+   "fix": "[अगर बिटकॉइन में नए हस्ताक्षर इस्तेमाल होते, तो क्या बहुत कम राशि वाले किसी सिक्के को लेनदेन में जोड़ने का शुल्क उस सिक्के में मौजूद राशि से ज़्यादा होता?]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F54",
+   "severity": "major",
+   "segment": 85,
+   "problem": "“हम पते कभी नहीं बेचते” can be read as a promise about postal addresses. The newsletter disclosure concerns subscribers’ email addresses.",
+   "fix": "हम ईमेल पते कभी नहीं बेचते।",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -377,7 +489,21 @@
   "F37": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
   "F38": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
   "F39": "fixed: answered 2026-12-28 by an edit to the same sentence for another finding (one review round, founder Dec 23, 2026)",
-  "F40": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
+  "F40": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F41": "fixed: segment 33 now says the rate at which the lock appeared in mid-sized coins was over four times the rate in tiny coins (\"दिखने की दर ... चार गुने से ज़्यादा\"), not a comparison of raw counts.",
+  "F42": "fixed: segment 42 now says the dollar value of the Bitcoin amounts matched round dollar figures more often than nearby amounts, so Bitcoin amounts are not read as recorded in dollars.",
+  "F43": "fixed: segment 57 now says \"बिटकॉइन की कोई राशि पहुँचने के एक घंटे बाद\", so the hour counts from an amount arriving and not from Bitcoin appearing, and \"यह रुझान बना रहा\" refers to the spending pattern. The reviewer's wording about being recorded in the ledger was not used because it changes the English meaning of \"arrived\".",
+  "F44": "fixed: segment 60 now says the amount of bitcoin the coins contain (\"सिक्कों में मौजूद बिटकॉइन की कुल मात्रा\") is the denominator, not the entire supply.",
+  "F52": "fixed: segment 60 now says \"2018–25 की अवधि में से जिन पाँच वर्षों की जाँच की गई\", so 2018–25 is the span the five tested years come from.",
+  "F45": "fixed: segment 67 now says \"इस बात पर असर डालते हैं\" (shape) instead of \"तय करते हैं\" (determine), matching the milder English and segment 15.",
+  "F46": "fixed: segment 20 bracket now asks whether the price of anything is set in bitcoin or all prices in dollars (\"किसी चीज़ की कीमत ... सारी कीमतें\"), so it is about prices.",
+  "F49": "fixed: segment 38 bracket changed the same way as F46 (prices, not decisions).",
+  "F47": "fixed: segment 21 now says that with one spacing between amounts counted as round dollar amounts were more common, and with a smaller spacing less common, instead of \"क़दम-आकार\".",
+  "F48": "fixed: segment 24 bracket now says \"ज़्यादा बार खर्च हुए\" (more often) and that the gap narrowed lately. The years are not repeated in the bracket: the English title kept in the link already carries them and a second copy would break the number check.",
+  "F50": "rejected: segment 41 keeps the English title \"Do Bitcoin amounts match round dollar figures, like $50?\" in the link right before the bracket, so the $50 example is already shown to the reader; repeating \"$50\" in the bracket adds a second 50 and fails the number check, and the bracket \"गोल डॉलर आँकड़ों\" is the glossary-consistent wording.",
+  "F51": "fixed: segment 49 now says \"जब बिटकॉइन पर लेनदेन के समूह ज़्यादा लंबे अंतराल पर जुड़े\", making clear that the blocks were added at longer intervals, in place of the literal \"जत्थे ज़्यादा धीरे जोड़े\".",
+  "F53": "fixed: segment 63 bracket now asks whether the fee for adding a tiny coin to a transaction would exceed the amount the coin contains, not a fee on the signatures.",
+  "F54": "fixed: segment 85 now says \"हम ईमेल पते कभी नहीं बेचते\" so the promise is about email addresses, not postal ones."
  },
  "carried_over": [
   {
@@ -402,7 +528,8 @@
     38,
     41
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "4e875395c31e082a3cc4ea09019fefec872f81ba364144f62a5c83eca01a2ea1",
@@ -475,6 +602,34 @@
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-28",
    "english": true
+  },
+  {
+   "from_translation_sha256": "6a3966d7675b9f2e17940370eea8a08359195fdb48daab8a236b71ed42130080",
+   "date": "2026-12-28",
+   "segments": 18,
+   "delta": [
+    15,
+    33,
+    34,
+    35,
+    42,
+    50,
+    51,
+    56,
+    57,
+    59,
+    60,
+    61,
+    63,
+    64,
+    65,
+    66,
+    67,
+    73
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
@@ -534,7 +689,7 @@
   "1f4f104a5827",
   "304088ee12e8",
   "f2519042f53e",
-  "fa31e72226f7",
+  "6d9e88d9d4f7",
   "63dd68f866fa",
   "bb472e99b2ce",
   "2e1ea762d6c2",
@@ -626,6 +781,87 @@
     "F38",
     "F39",
     "F40"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    15,
+    33,
+    34,
+    35,
+    42,
+    50,
+    51,
+    56,
+    57,
+    59,
+    60,
+    61,
+    63,
+    64,
+    65,
+    66,
+    67,
+    73
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14307,
+   "tokens_out": 5405,
+   "cost_usd": 0.0413,
+   "verdict": "Only after the fixes below. The translation needs to preserve the difference between rates and counts, observed dollar values and recorded denominations, and influence and determination.",
+   "findings": [
+    "F41",
+    "F42",
+    "F43",
+    "F44",
+    "F45"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    15,
+    20,
+    21,
+    24,
+    29,
+    33,
+    34,
+    35,
+    38,
+    41,
+    42,
+    49,
+    50,
+    51,
+    56,
+    57,
+    59,
+    60,
+    61,
+    63,
+    64,
+    65,
+    66,
+    73,
+    85
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 15141,
+   "tokens_out": 6451,
+   "cost_usd": 0.0474,
+   "verdict": "Publish as a labelled translation only after the fixes below. The Hindi titles omit a study period and a concrete example, and several passages obscure what was priced, counted, or compared.",
+   "findings": [
+    "F46",
+    "F47",
+    "F48",
+    "F49",
+    "F50",
+    "F51",
+    "F52",
+    "F53",
+    "F54"
    ]
   }
  ]

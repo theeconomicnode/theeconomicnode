@@ -238,3 +238,88 @@ Only after the fixes below. Several segments misstate what is counted or compare
   Proposed fix: <code class="f">round amount × close_usd, binned &lt;3,000; 3,000–10,000; 10,000–30,000; ≥30,000 dollars</code>
 - **F109** (major, segment 533): “Gebotene Raten” can be read as instalments, not fee rates. “Schwellen über den Blockplatz” obscures that the cutoffs are weighted by space occupied, not by the number or monetary value of transactions.  
   Proposed fix: Die Kennzahl zeigt die für Blockplatz gebotenen Gebührenraten, nicht die Gebühren, die einzelne Nutzer insgesamt zahlten. Die Schwellen für den günstigen und den teuren Bereich richten sich nach dem belegten Blockplatz: Eine Transaktion, die mehr Platz belegt, zählt stärker als eine, die weniger Platz belegt.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [25, 26, 27, 28, 30, 43, 45, 69, 102, 146, 153, 154, 155, 156, 158, 162, 164, 168, 169, 171, 193, 194, 196, 198, 204, 207, 208, 224, 232, 233, 246, 247, 261, 262, 266, 275, 284, 303, 312, 313, 314, 315, 317, 321, 326, 327, 331, 335, 343, 357, 368, 369, 393, 394, 396, 398, 400, 402, 410, 412, 419, 421, 422, 424, 428, 435, 442, 471, 472, 473, 480, 485, 486, 487, 502, 517, 529, 539, 540, 541, 542, 544, 550] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.07.
+
+Only after the fixes below. The translation obscures several measurement definitions, drops the dates from the German version of a repeated study title, and translates an inline formula that must remain unchanged.
+
+- **F110** (major, segment 25): “Rate für das Ausgeben” is unclear on its own: it does not tell German readers what is being spent or what the age adjustment applies to.  
+  Proposed fix: Rate, mit der Bitcoin-Coins ausgegeben werden (altersstandardisiert)<a class="perm" href="#age-standardized-spending-rate" aria-label="Link to Age-standardized spending rate">#</a>
+- **F111** (major, segment 26): “Link zur altersstandardisierten Rate für das Ausgeben” repeats the heading’s ambiguity about what is being spent.  
+  Proposed fix: Link zum Eintrag „Rate, mit der Bitcoin-Coins ausgegeben werden (altersstandardisiert)“
+- **F112** (major, segment 28): “wie oft” and “seltener” make this specifically a comparison of spending frequency. The English says “spending” and does not specify a count-based measure here.  
+  Proposed fix: So lässt sich das Ausgeben von Coins über mehrere Jahre hinweg auf vergleichbarer Grundlage messen. Die Anteile älterer und jüngerer Coins bleiben dabei gleich, damit ein höherer Anteil älterer Coins nicht den Eindruck erweckt, dass weniger ausgegeben wurde.
+- **F113** (major, segment 30): “wie oft Coins ausgegeben würden” again makes the counterfactual specifically about frequency. “Nur Alterung” also obscures what changes in that counterfactual: the distribution across age groups, not the rates within them.  
+  Proposed fix: Wir teilen die Coins in Altersgruppen ein und verwenden 2013–16 als Basis. „Nur Änderung der Altersverteilung“ bezeichnet die Rate, mit der Coins ausgegeben würden, wenn jede Altersgruppe ihre Rate von 2013–16 beibehielte und sich nur die Altersverteilung änderte. „Feste Altersverteilung“ verwendet die tatsächlichen Raten bei der Altersverteilung von 2013–16. Was übrig bleibt, ist das Residuum.
+- **F114** (major, segment 43): The relative pronoun “die” refers grammatically to “Coins.” The study used and replaced the dating method, not the coins.  
+  Proposed fix: Ein vereinfachtes Verfahren zur Datierung von Coins, das wir in unserer Studie zum Ausgeben von Coins zunächst verwendeten und später ersetzten.
+- **F115** (major, segment 102): “In diesen Jahren” leaves the dates in the English link rather than stating them in the German title. The German title also leaves “Coins” unidentified as Bitcoin coins.  
+  Proposed fix: <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 wurden große Bitcoin-Coins öfter ausgegeben als kleine, doch zuletzt war der Unterschied kleiner]
+- **F116** (major, segment 146): “T2 und T5 bestehen” can read as saying the tests exist rather than that they pass. The criterion and its consequence also lose the quotation boundaries that identify them as wording from the protocol.  
+  Proposed fix: Aus der Tabelle „How the result is classified“ [Wie das Ergebnis eingestuft wird] des Protokolls: „Confirmed, narrower“ [Bestätigt, enger] gilt, wenn „T2 und T5 bestanden sind; T3 nicht bestanden ist“. Die Folge lautet dort: „Der Vorsprung des Dollars besteht nur, wenn für runde Bitcoin-Beträge eine Schrittweite von mindestens 10.000 sats verwendet wird; das Ergebnis bei 1.000 sats steht neben der Überschrift. Der Befund zum Trend bleibt bestehen.“
+- **F117** (major, segment 153): “Umschlag nach Anzahl der Coins je Größenband” can be read as a breakdown by coin count. The breakdown is by coin size; the turnover is calculated from counts, not Bitcoin amounts. The heading also needs to identify the coins as Bitcoin coins.  
+  Proposed fix: Umschlag der Bitcoin-Coins je Größenklasse (nach Anzahl)<a class="perm" href="#count-turnover" aria-label="Link to Count turnover by size band">#</a>
+- **F118** (major, segment 154): “nach Anzahl der Coins je Größenband” does not clearly distinguish how turnover is measured from how coins are grouped.  
+  Proposed fix: Link zum Eintrag „Umschlag der Bitcoin-Coins je Größenklasse (nach Anzahl)“
+- **F119** (critical, segment 158): “Coins, die an jedem Tag … vorhanden waren” can mean coins that were present throughout the year. The denominator is the average of the daily counts, whether or not the same coins were present on successive days. “Verbrauchte Coins” also departs from the fixed term “ausgegebene Coins” and can imply the Bitcoin value was consumed.  
+  Proposed fix: Für jedes Jahr wird die Zahl der ausgegebenen Coins durch den Durchschnitt der täglichen Anzahlen nicht ausgegebener Coins in der Größenklasse geteilt. Die so berechneten Jahreswerte werden über die Jahre gemittelt.
+- **F120** (major, segment 164): “In diesen Jahren” leaves the period unstated in German, and “Coins” does not identify Bitcoin in the cited title.  
+  Proposed fix: <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 wurden große Bitcoin-Coins öfter ausgegeben als kleine, doch zuletzt war der Unterschied kleiner]
+- **F121** (major, segment 194): “Gebührenanteil zu Bestandsanteil” does not say what stock the denominator refers to. The heading specifies the Bitcoin stock.  
+  Proposed fix: Link zum Eintrag „Gebührenanteil im Verhältnis zum Anteil am Bitcoin-Bestand, nach Coin-Wert“
+- **F122** (major, segment 207): “Rate für das Ausgeben bei fester Altersmischung” does not make clear on its own that the measure concerns the age distribution of Bitcoin coins.  
+  Proposed fix: Rate, mit der Bitcoin-Coins bei fester Altersverteilung ausgegeben werden<a class="perm" href="#fixed-mix-velocity" aria-label="Link to Fixed-mix velocity">#</a>
+- **F123** (major, segment 208): “Rate für das Ausgeben bei fester Altersmischung” repeats the heading’s ambiguity about what is being spent and whose ages are held fixed.  
+  Proposed fix: Link zum Eintrag „Rate, mit der Bitcoin-Coins bei fester Altersverteilung ausgegeben werden“
+- **F124** (major, segment 232): “Zurücksetzen der Schwierigkeit” suggests a return to a previous or default setting. Here “reset” is Bitcoin’s periodic difficulty adjustment, which can go in either direction.  
+  Proposed fix: Verlangsamung am letzten Tag vor der Schwierigkeitsanpassung<a class="perm" href="#last-day-slowdown" aria-label="Link to Last-day slowdown before a reset">#</a>
+- **F125** (major, segment 233): “Zurücksetzen der Schwierigkeit” again implies a return to an earlier setting rather than a periodic adjustment.  
+  Proposed fix: Link zum Eintrag „Verlangsamung am letzten Tag vor der Schwierigkeitsanpassung“
+- **F126** (major, segment 246): “Zurücksetzen der Schwierigkeit” misidentifies the difficulty adjustment as a return to a previous or default setting.  
+  Proposed fix: Verschiebung des letzten Zeitstempels vor der Schwierigkeitsanpassung<a class="perm" href="#timestamp-shift" aria-label="Link to Last-timestamp shift before a reset">#</a>
+- **F127** (major, segment 247): “Zurücksetzen der Schwierigkeit” repeats the misleading name for the difficulty adjustment.  
+  Proposed fix: Link zum Eintrag „Verschiebung des letzten Zeitstempels vor der Schwierigkeitsanpassung“
+- **F128** (major, segment 261): “Nullwährungen” is an opaque label that can suggest currencies with no value. The English identifies them as placebo currencies constructed for comparison.  
+  Proposed fix: Fiktive Vergleichswährungen mit proportionalem Wechselkurs (Placebo-Währungen)<a class="perm" href="#matched-rate-nulls" aria-label="Link to Matched-rate nulls (placebo currencies)">#</a>
+- **F129** (major, segment 262): “Nullwährungen” obscures that the link points to an entry about constructed comparison currencies.  
+  Proposed fix: Link zum Eintrag „Fiktive Vergleichswährungen mit proportionalem Wechselkurs (Placebo-Währungen)“
+- **F130** (major, segment 266): “Nullwährungen” obscures the role of the 16 comparison currencies, and the German drops the quotation boundary around the wording attributed to the protocol.  
+  Proposed fix: Aus dem Protokoll: „ihre 16 fiktiven Vergleichswährungen mit proportionalem Wechselkurs (der Wechselkurs der Währung × feste Konstanten, die so gewählt sind, dass keine runde Zahl auf einen Wert nahe einer anderen runden Zahl abgebildet wird)“. Der Überschuss an runden Beträgen für eine Währung wird mit dem nach demselben Verfahren ermittelten Überschuss für jede ihrer 16 Vergleichswährungen verglichen.
+- **F131** (major, segment 284): The German title says “In diesen Jahren” instead of giving the period and does not identify the coins as Bitcoin coins.  
+  Proposed fix: <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 wurden große Bitcoin-Coins öfter ausgegeben als kleine, doch zuletzt war der Unterschied kleiner]
+- **F132** (major, segment 312): “Anteil der Bitcoin-Coins mit …” reads as a share of all Bitcoin coins. The measure covers only coins spent on their own; “revealed” does not describe a check of the entire stock.  
+  Proposed fix: Anteil mit offengelegter Sperrregel, die mehrere Schlüssel nennt (Multisig), unter einzeln ausgegebenen Bitcoin-Coins, nach Coin-Wert<a class="perm" href="#revealed-multisig-share" aria-label="Link to Revealed multisig share, by coin size">#</a>
+- **F133** (major, segment 313): “Anteil der Bitcoin-Coins mit …” repeats the implication that the denominator is all Bitcoin coins rather than coins spent on their own.  
+  Proposed fix: Link zum Eintrag „Anteil mit offengelegter Sperrregel, die mehrere Schlüssel nennt (Multisig), unter einzeln ausgegebenen Bitcoin-Coins, nach Coin-Wert“
+- **F134** (major, segment 327): “Rund in einer Währung” does not make sense as a standalone German link label. It drops the heading’s explicit reference to a value near a round amount.  
+  Proposed fix: Link zum Eintrag „Nahe an einem runden Betrag in einer Währung (abzüglich der durch Zufall erwarteten Treffer)“
+- **F135** (major, segment 368): “Rund in Dollar” is an opaque calque. It does not tell a standalone reader that the measure concerns values near a round dollar amount.  
+  Proposed fix: Nahe an einem runden Dollarbetrag (abzüglich der durch Zufall erwarteten Treffer)<a class="perm" href="#round-in-dollars" aria-label="Link to Round in dollars (net of chance)">#</a>
+- **F136** (major, segment 369): “Rund in Dollar” carries the same ambiguity into the standalone link label.  
+  Proposed fix: Link zum Eintrag „Nahe an einem runden Dollarbetrag (abzüglich der durch Zufall erwarteten Treffer)“
+- **F137** (major, segment 394): “beim Hinzufügen” leaves out what the coins are added to, and “Coins” leaves out Bitcoin. The link label is less specific than the translated heading when read by itself.  
+  Proposed fix: Link zum Eintrag „Anteil der Bitcoin-Coins, bei denen die Gebühr für das Hinzufügen zu einer Transaktion höher ist als ihr Wert“
+- **F138** (major, segment 400): The inline formula has been translated, including the notation “share(scheme, fee rate)”. The entire inline code span must remain unchanged.  
+  Proposed fix: <code class="f">share(scheme, fee rate) = #coins with value &lt;= fee rate x input virtual size / #coins at the snapshot (coins inside a value band placed evenly on a log scale)</code>
+- **F139** (critical, segment 419): “bei sechs Bestätigungen” locates the measured concentration at exactly six confirmations. The definition covers spends six or seven blocks after creation.  
+  Proposed fix: Häufung beim Ausgeben von Bitcoin-Coins rund um die sechste Bestätigung<a class="perm" href="#six-confirmation-bunching" aria-label="Link to Six-confirmation bunching">#</a>
+- **F140** (major, segment 442): “In diesen Jahren” does not name the period in German, and the title does not identify the coins as Bitcoin coins.  
+  Proposed fix: <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 wurden große Bitcoin-Coins öfter ausgegeben als kleine, doch zuletzt war der Unterschied kleiner]
+- **F141** (major, segment 471): “nach Anzahl der Coins” can read as grouping by coin count rather than measuring the rate by count. The standalone heading also leaves out Bitcoin.  
+  Proposed fix: Rate, mit der bereits vorhandene Bitcoin-Coins ausgegeben werden (gemessen an der Anzahl)<a class="perm" href="#count-spending-rate" aria-label="Link to Spending rate by count (existing coins)">#</a>
+- **F142** (major, segment 472): “nach Anzahl der Coins” repeats the ambiguity about whether coin count is the basis for calculation or a way of grouping the results.  
+  Proposed fix: Link zum Eintrag „Rate, mit der bereits vorhandene Bitcoin-Coins ausgegeben werden (gemessen an der Anzahl)“
+- **F143** (major, segment 485): “nach Bitcoin-Betrag” can suggest a breakdown into amount bands. Here the Bitcoin amount is the basis for calculating the rate, in contrast with the count-based measure.  
+  Proposed fix: Rate, mit der bereits vorhandene Bitcoin-Coins ausgegeben werden (gemessen am Bitcoin-Betrag)<a class="perm" href="#value-spending-rate" aria-label="Link to Spending rate by value (existing coins)">#</a>
+- **F144** (major, segment 486): “nach Bitcoin-Betrag” repeats the ambiguity about whether amounts are used to group coins or to calculate the rate.  
+  Proposed fix: Link zum Eintrag „Rate, mit der bereits vorhandene Bitcoin-Coins ausgegeben werden (gemessen am Bitcoin-Betrag)“
+- **F145** (major, segment 539): “nach Bitcoin-Betrag je Größenband” blurs two distinct things: coin size defines the groups, while the amount of Bitcoin is what the turnover calculation measures.  
+  Proposed fix: Umschlag der Bitcoin-Coins je Größenklasse (berechnet anhand der Bitcoin-Beträge)<a class="perm" href="#value-turnover" aria-label="Link to Value turnover by size band">#</a>
+- **F146** (major, segment 540): “nach Bitcoin-Betrag je Größenband” repeats the ambiguity between the grouping and the basis for calculating turnover.  
+  Proposed fix: Link zum Eintrag „Umschlag der Bitcoin-Coins je Größenklasse (berechnet anhand der Bitcoin-Beträge)“
+- **F147** (major, segment 542): “Das … ausgegebene Bitcoin” reads like a single bitcoin rather than the total amount of Bitcoin spent from the group. The numerator and denominator are both amounts, not coin counts.  
+  Proposed fix: Der Bitcoin-Betrag, der in einem Jahr aus einer Größenklasse ausgegeben wird, geteilt durch den Bitcoin-Betrag im Bestand dieser Gruppe. Ein Wert von 10 bedeutet, dass das Zehnfache des Bestands ausgegeben wurde.
+- **F148** (major, segment 550): “In diesen Jahren” leaves the dates unstated in German, and the cited title does not identify the coins as Bitcoin coins.  
+  Proposed fix: <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 wurden große Bitcoin-Coins öfter ausgegeben als kleine, doch zuletzt war der Unterschied kleiner]

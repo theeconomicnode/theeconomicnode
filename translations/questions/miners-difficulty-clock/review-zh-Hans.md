@@ -52,3 +52,16 @@ Only after the fixes below. The description should make clear that the finding a
   Proposed fix: 我们利用比特币公开区块链上的数据开展分析，每项分析聚焦一个问题。每项“聚焦分析”围绕一个问题，采用一种明确说明的方法，交付时附上简短的方法说明、数据和代码。
 - **F16** (critical, segment 16): “写成，2026 年 12 月 17 日” makes the date read as the date this page was written. In the English citation, the date follows the study title and identifies the cited study.  
   Proposed fix: 本文根据研究 <a href="/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/">Bitcoin&#x27;s miners could slow it down together. Did they?</a> [比特币的矿工有可能一起让它变慢。他们这样做了吗？]（2026 年 12 月 17 日）写成。
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 6, 8, 13, 14, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The invitation should make clear who would run the analysis, and the service description should state the scope of the analysis without implying that it will deliver an answer.
+
+- **F17** (major, segment 13): “另一种数据划分方式” suggests repartitioning the data. “A different cut of the data” can mean selecting a different subset without changing how the dataset is divided.  
+  Proposed fix: Replace “用另一种数据划分方式” with “用按其他条件选取的数据”.
+- **F18** (major, segment 13): “想用……来检验这个问题吗？” reads as asking whether the reader wants to run the test. The English asks whether the reader wants the question tested; the next segment offers to do that work.  
+  Proposed fix: Use the sentence frame “您希望我们用……来检验这个问题吗？”
+- **F19** (major, segment 14): “每次只回答一个问题” says that each analysis answers a question. “One-question analyses” defines the scope, not whether the analysis yields an answer.  
+  Proposed fix: 我们使用比特币公开区块链的数据做分析，每项分析只针对一个问题。

@@ -1,8 +1,8 @@
 {
  "page": "/questions/six-confirmations/",
  "lang": "vi",
- "translation_sha256": "a76c42c2133488368ea8bed33c57ab5f0e0fbb0ad9bb6ad142dd6df839d1e912",
- "source_sha256": "87dbfaae76c651fe7c87069f8e76188e9bf80a49f3b4911fdecea2ce7dcb8965",
+ "translation_sha256": "61d584dc9350460d4889eb6ef4b90ed7a8a52fde5fabfe14cca04b0fa8ca38e1",
+ "source_sha256": "1cc568135c606465e07d91377707a6fe4f3a6ecd4a91b8e3218b652cf27a2759",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -134,6 +134,78 @@
    "problem": "“Xem các quy mô” leaves the reader guessing what is sized. In this offer, “the sizes” refers to the available analysis packages.",
    "fix": "<a href=\"/work-with-us/\">Xem các gói phân tích và câu hỏi mẫu</a>",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Sau khoảng một giờ … so với ngay trước hoặc sau” omits “after arriving,” leaving the clock without a starting point and the comparison without a clear reference.",
+   "fix": "Replace “hơn sau khoảng một giờ (sáu đến bảy khối) so với ngay trước hoặc sau” with “hơn vào khoảng một giờ (sáu đến bảy khối) kể từ khi xuất hiện trên chuỗi so với ngay trước hoặc ngay sau mốc đó”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Phần lớn đã hết” leaves out what mostly disappeared. A reader could take it to mean that most of the coins were gone, rather than most of the excess in the number of coins spent.",
+   "fix": "Nhiều năm sau, phần lớn chênh lệch đó về số coin được chi tiêu đã không còn.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “coin bitcoin được chi tiêu” leaves readers to infer whether a coin means a whole bitcoin and whether spending means making a payment.",
+   "fix": "At first use, write “coin bitcoin (mỗi coin là một phần bitcoin riêng lẻ)” and “được chi tiêu (tức là được di chuyển trên chuỗi, không nhất thiết là để thanh toán)”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Sau khi chúng đến so với ngay trước hoặc ngay sau đó” does not clearly distinguish when the coins first appeared on the blockchain from the one-hour mark. “Ngay trước hoặc ngay sau đó” can be read as referring to arrival rather than the one-hour mark.",
+   "fix": "Từ năm 2015 đến năm 2018, số coin được chi tiêu vào khoảng một giờ (sáu đến bảy khối) sau khi xuất hiện trên chuỗi cao hơn số coin được chi tiêu ngay trước hoặc ngay sau mốc đó.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Đến 2022 đến 2025” does not clearly identify 2022 to 2025 as the later period, and “mức thêm đó” does not clearly identify the excess in the coin count.",
+   "fix": "Đến giai đoạn từ năm 2022 đến năm 2025, phần lớn chênh lệch đó về số coin được chi tiêu đã không còn.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Bạn có muốn kiểm tra điều này” asks whether the reader wants to perform the check. “Want this tested” asks whether the reader wants the check done for them.",
+   "fix": "Bạn có muốn chúng tôi kiểm tra điều này cho một giai đoạn khác hoặc với một cách phân chia dữ liệu khác không?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Các phân tích chỉ trả lời một câu hỏi” describes the analysis as answering the question. “One-question analyses” limits each analysis to one question without promising a definite answer.",
+   "fix": "Chúng tôi thực hiện các phân tích dựa trên chuỗi khối (blockchain) Bitcoin công khai, mỗi phân tích tập trung vào một câu hỏi.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Một ghi chú ngắn về phương pháp, dữ liệu và mã” can be read as one note about all three. The English lists the short methods note, data and code as separate deliverables.",
+   "fix": "Phân tích tập trung xem xét một câu hỏi bằng một phương pháp được nêu rõ. Sản phẩm bàn giao gồm bản phân tích, một ghi chú phương pháp ngắn, dữ liệu và mã.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Các lựa chọn về phạm vi” can suggest choices about what a particular analysis covers. “The sizes” refers to the different sizes of commissioned work on offer, not the final scope agreed with the client.",
+   "fix": "<a href=\"/work-with-us/\">Xem các gói nghiên cứu theo quy mô và các câu hỏi mẫu</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -153,7 +225,16 @@
   "F14": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
   "F8": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
   "F9": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
-  "F10": "rejected: superseded, this string has changed since this review; the changed text gets its own review"
+  "F10": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
+  "F15": "fixed: segment 2 description now says \"sau khi xuất hiện\" (the starting point of the hour) and compares with \"ngay trước hoặc sau\"; it stays within the 160-character limit.",
+  "F16": "fixed: segment 2 description now says \"chênh lệch giảm mạnh\" (the extra in the number of coins spent fell sharply), not that the coins were gone; \"phần lớn đã hết\" is removed.",
+  "F17": "fixed: the glosses are in segment 8, the first body use: \"mỗi coin là một mẩu bitcoin riêng lẻ\" and \"được chi tiêu (tức là được chuyển đi, không nhất thiết để thanh toán)\". The description itself is at the 160-character limit and cannot hold them.",
+  "F18": "fixed: segment 8 now says the coins were spent about one hour (six to seven blocks) \"sau khi xuất hiện trên chuỗi\", compared with \"ngay trước hoặc ngay sau mốc đó\", so the one-hour mark is the reference.",
+  "F19": "fixed: segment 8 now says \"Đến giai đoạn 2022 đến 2025, phần lớn chênh lệch đó về số coin được chi tiêu đã không còn\", naming the later period and the excess in the coin count.",
+  "F20": "fixed: segment 13 now says \"Bạn có muốn chúng tôi kiểm tra điều này\".",
+  "F21": "fixed: segment 14 now says each analysis \"tập trung vào một câu hỏi\", without promising an answer.",
+  "F22": "fixed: segment 14 now lists the short method note and \"dữ liệu và mã\" as separate deliverables (\"cùng dữ liệu và mã\").",
+  "F23": "fixed: segment 15 link now says \"Xem các gói phân tích theo quy mô và câu hỏi ví dụ\", the sizes on offer and not the final scope; price and days unchanged."
  },
  "carried_over": [
   {
@@ -198,17 +279,32 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "a76c42c2133488368ea8bed33c57ab5f0e0fbb0ad9bb6ad142dd6df839d1e912",
+   "date": "2026-12-28",
+   "segments": 5,
+   "delta": [
+    2,
+    8,
+    13,
+    14,
+    15
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "27c033062ae7",
-  "a5dbaeee794a",
+  "272abc845b7e",
   "07674c4c87b2",
   "831a0d1022af",
   "6a2108f56d92",
   "1da8b349f3de",
   "e82f698f67e5",
-  "9442d6fd3d44",
+  "959d5678517c",
   "4ef529c93f7d",
   "08fedda0e84e",
   "645a29a2ee0b",
@@ -242,6 +338,32 @@
     "F12",
     "F13",
     "F14"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12398,
+   "tokens_out": 3828,
+   "cost_usd": 0.0315,
+   "verdict": "Only after the fixes below. The description drops the event that starts the one-hour clock and does not say what mostly disappeared. The body needs a clearer comparison and later period, and the commissioned-research copy should distinguish what is tested from what is promised and delivered.",
+   "findings": [
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21",
+    "F22",
+    "F23"
    ]
   }
  ]

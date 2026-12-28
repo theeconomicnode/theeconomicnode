@@ -1,8 +1,8 @@
 {
  "page": "/reading-paths/",
  "lang": "id",
- "translation_sha256": "ab2eeee4f6aa93b2ebbe39e5399fd78eff0dff853261f023a50abe6858518033",
- "source_sha256": "3f2f9867a3255bd79480167c500ccb2b4a71876171b94e7f8db2a86236346682",
+ "translation_sha256": "6268e42f1754c5f257286854b986a9234227e2b24201d9de22ebbc6a1b72cc2b",
+ "source_sha256": "ecd778aa5df15a2541c538e78fe3d61c8a4feb7d61fe2f0f2d405c57d6f27a36",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -265,6 +265,86 @@
    "problem": "“Tidak dapat menyingkirkan pengaruh” can mean the study cannot eliminate smaller effects. The limitation is that the study cannot rule out their existence below the threshold set in advance.",
    "fix": "Studi ini juga tidak dapat mengesampingkan kemungkinan adanya efek yang besarnya di bawah ambang yang sebelumnya kami tetapkan sebagai batas efek yang dianggap berarti.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F32",
+   "severity": "critical",
+   "segment": 33,
+   "problem": "“Porsi koin bernilai menengah … lebih dari empat kali porsi koin bernilai sangat kecil” can be read as comparing the two groups’ shares of all coins spent alone. The English compares how often the lock was visible within each size group.",
+   "fix": "Pada 2017–25 di jaringan Bitcoin, di antara koin yang dibelanjakan tanpa koin lain dalam transaksi yang sama, persentase yang memperlihatkan pengunci yang mencantumkan beberapa kunci pada kelompok koin bernilai menengah lebih dari empat kali lipat persentase pada kelompok koin bernilai sangat kecil; sebagian pengunci seperti itu mungkin tersembunyi.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F33",
+   "severity": "major",
+   "segment": 57,
+   "problem": "“Luar biasa sering” suggests an extraordinary frequency. “Unusually often” asks whether spending was more frequent than usual, without implying that the difference was large.",
+   "fix": "<b>Mengapa ada di jalur ini:</b> Studi ini menguji pertanyaan berikut: Apakah bitcoin lebih sering daripada biasanya dibelanjakan satu jam setelah tercatat masuk, dan apakah pola itu bertahan?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F34",
+   "severity": "major",
+   "segment": 60,
+   "problem": "“Total bitcoin yang dipegang” can be read as bitcoin held by people. The comparison is between the share of fees assigned to the small coins and the share of all bitcoin contained in those coins, not a measure of anyone’s holdings.",
+   "fix": "Di jaringan Bitcoin, dalam lima tahun yang diuji pada rentang 2018–25, porsi biaya yang dialokasikan ke koin bernilai kurang dari 0,01 bitcoin sekitar 60 hingga 140 kali porsi seluruh bitcoin yang termuat dalam koin-koin tersebut.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F35",
+   "severity": "major",
+   "segment": 21,
+   "problem": "“Ukuran langkah” and “langkah yang lebih halus” are literal calques that do not tell a general reader that the two comparisons use different multiples to identify round amounts.",
+   "fix": "Pada 2025, jika angka bulat ditentukan berdasarkan kelipatan tertentu, jumlah yang bulat dalam dolar AS lebih sering muncul daripada jumlah yang bulat dalam bitcoin. Jika kelipatannya lebih kecil, jumlah yang bulat dalam bitcoin lebih sering muncul.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F36",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "“Porsi bitcoin yang sudah ada dan kemudian dibelanjakan” can make prior existence and subsequent spending two conditions for inclusion in a share of all bitcoin. The English uses bitcoin that already existed as the denominator.",
+   "fix": "sementara dari bitcoin yang sudah ada, porsi yang dibelanjakan lebih kecil; sebabnya belum jelas.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F37",
+   "severity": "critical",
+   "segment": 33,
+   "problem": "After “di antara koin yang dibelanjakan tanpa koin lain,” the two uses of “porsi koin” can be read as shares of all coins spent alone. The fourfold comparison is between the frequency within mid-sized coins and the frequency within tiny coins, considering only coins spent alone in each group.",
+   "fix": "Pada 2017–25 di jaringan Bitcoin, jika hanya koin yang dibelanjakan tanpa koin lain dalam transaksi yang sama yang dihitung, pengunci yang mencantumkan beberapa kunci lebih sering terlihat pada koin bernilai menengah daripada pada koin bernilai sangat kecil: proporsi dalam kelompok pertama lebih dari empat kali proporsi dalam kelompok kedua. Sebagian pengunci seperti itu mungkin tersembunyi.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F38",
+   "severity": "critical",
+   "segment": 51,
+   "problem": "“Sengaja membiarkan sebagian ruang dalam blok tidak terpakai” narrows “hold space back” to deliberately leaving space unused inside a block. The English does not specify how miners might withhold space.",
+   "fix": "<b>Yang tidak ditunjukkannya:</b> Kami tidak dapat menunjukkan bahwa tidak ada penambang yang membatasi ruang blok yang mereka sediakan untuk transaksi. Jika satu kelompok penambang melakukannya, angka total ini mungkin tidak memperlihatkannya.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F39",
+   "severity": "major",
+   "segment": 53,
+   "problem": "“Setiap pembelanjaan” reads as each purchase or expenditure. Here a spend is a movement of a coin, not necessarily a purchase or payment.",
+   "fix": "<b>Mengapa ada di jalur ini:</b> Studi ini menunjukkan seberapa sering koin bernilai kecil dibelanjakan (dipindahkan). Setiap perpindahan itu dikenai biaya, tetapi studi ini tidak mengukur biaya.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F40",
+   "severity": "critical",
+   "segment": 57,
+   "problem": "“Luar biasa sering” suggests an extraordinarily high frequency. “Unusually often” asks whether the frequency was above what would be expected, without specifying that the excess was large.",
+   "fix": "<b>Mengapa ada di jalur ini:</b> Studi ini menguji pertanyaan berikut: Apakah bitcoin lebih sering daripada yang diperkirakan dibelanjakan satu jam setelah tercatat masuk, dan apakah pola itu bertahan?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F41",
+   "severity": "major",
+   "segment": 60,
+   "problem": "“Total bitcoin yang dipegang” can suggest a pool defined by what people hold. The comparison is with the share of the overall bitcoin stock contained in the coins below the cutoff.",
+   "fix": "Di jaringan Bitcoin, dalam lima tahun yang diuji dalam rentang 2018–25, porsi biaya yang dialokasikan ke koin bernilai kurang dari 0,01 bitcoin sekitar 60 hingga 140 kali proporsi jumlah bitcoin secara keseluruhan yang termuat dalam koin-koin itu.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -302,7 +382,17 @@
   "F28": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
   "F29": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
   "F30": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
-  "F31": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
+  "F31": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F32": "fixed: segment 33: the fourfold comparison is now between the percentage within mid-sized coins and the percentage within tiny coins (both among coins spent alone), not between shares of all such coins; \"empat kali\" and 2017–25 unchanged",
+  "F33": "fixed: segment 57: \"luar biasa sering\" replaced by \"lebih sering daripada biasanya\" (unusually often, no claim that the excess is large)",
+  "F34": "fixed: segment 60: \"total bitcoin yang dipegang\" removed; the denominator is now the coins' share of all bitcoin; 60, 140, 0,01 and 2018–25 unchanged",
+  "F35": "fixed: segment 21: the calque \"ukuran langkah\" is replaced by \"kelipatan penentu kebulatan\" and \"kelipatan yang lebih kecil\", so it is clear that two multiples are used to decide what is round",
+  "F36": "fixed: segment 29: the denominator is now the bitcoin that already existed (\"dari bitcoin yang sudah ada, porsi yang dibelanjakan lebih kecil\"); the years 2023–25 and 2013–16 unchanged",
+  "F37": "fixed: segment 33: same correction as F32 (percentage within each size group, not share of all coins spent alone)",
+  "F38": "fixed: segment 51: \"sengaja membiarkan sebagian ruang dalam blok tidak terpakai\" narrowed the English; it is now \"menahan sebagian ruang blok\" (hold space back), without saying how",
+  "F39": "fixed: segment 53: a spend is now glossed as a coin being moved, so it is not read as a purchase; \"pembelanjaan\" is kept as the glossary term",
+  "F40": "fixed: segment 57: same correction as F33 (\"lebih sering daripada biasanya\")",
+  "F41": "fixed: segment 60: same correction as F34 (coins' share of all bitcoin; no \"dipegang\")"
  },
  "carried_over": [
   {
@@ -326,7 +416,8 @@
     36,
     53
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "1bdd76a62d16b11fe9f5bca1b30dc6315b2e0509656b9d0ab578699ad9581d0e",
@@ -399,6 +490,33 @@
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-28",
    "english": true
+  },
+  {
+   "from_translation_sha256": "ab2eeee4f6aa93b2ebbe39e5399fd78eff0dff853261f023a50abe6858518033",
+   "date": "2026-12-28",
+   "segments": 17,
+   "delta": [
+    29,
+    33,
+    35,
+    42,
+    44,
+    50,
+    51,
+    56,
+    57,
+    59,
+    60,
+    61,
+    63,
+    64,
+    65,
+    66,
+    73
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
@@ -458,7 +576,7 @@
   "1f4f104a5827",
   "304088ee12e8",
   "f2519042f53e",
-  "fa31e72226f7",
+  "6d9e88d9d4f7",
   "63dd68f866fa",
   "bb472e99b2ce",
   "2e1ea762d6c2",
@@ -547,6 +665,80 @@
     "F29",
     "F30",
     "F31"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    29,
+    33,
+    35,
+    42,
+    44,
+    50,
+    51,
+    56,
+    57,
+    59,
+    60,
+    61,
+    63,
+    64,
+    65,
+    66,
+    73
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14236,
+   "tokens_out": 5504,
+   "cost_usd": 0.0418,
+   "verdict": "Only after the fixes below. Segment 33 must make clear that the study compared rates within each coin-size group. Segments 57 and 60 need wording that preserves the study question’s strength and keeps the measured amount of bitcoin separate from any claim about who holds it.",
+   "findings": [
+    "F32",
+    "F33",
+    "F34"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    10,
+    21,
+    29,
+    33,
+    35,
+    36,
+    42,
+    44,
+    49,
+    50,
+    51,
+    53,
+    56,
+    57,
+    59,
+    60,
+    61,
+    63,
+    64,
+    65,
+    66,
+    73,
+    85
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14555,
+   "tokens_out": 6780,
+   "cost_usd": 0.0485,
+   "verdict": "Only after the fixes below. The main publication blockers are ambiguous comparison groups, a narrowed limitation about miners withholding space, and wording that overstates the one-hour spending pattern.",
+   "findings": [
+    "F35",
+    "F36",
+    "F37",
+    "F38",
+    "F39",
+    "F40",
+    "F41"
    ]
   }
  ]

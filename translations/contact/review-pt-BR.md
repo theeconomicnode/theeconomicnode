@@ -18,3 +18,18 @@ Only after the fixes below. The translation needs to state explicitly that funde
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [4, 17, 18] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The translation blurs the distinction between commissioning research and funding it, changes a team briefing into guidance, and leaves the commissioned-research link in English.
+
+- **F4** (major, segment 4): “Uma pergunta do Bitcoin” does not clearly say that Bitcoin is the subject of the question.  
+  Proposed fix: quiser contratar nossa pesquisa sobre uma questão relacionada ao Bitcoin
+- **F5** (major, segment 4): “Ajudar a pagar a pesquisa” can sound like an invitation to help pay for the commissioned project just mentioned. The English separately invites research funding in general.  
+  Proposed fix: quiser ajudar a financiar pesquisas
+- **F6** (major, segment 18): “Orientar sua equipe” offers guidance to the team. “Brief your team” means giving the team the key information, not advising it.  
+  Proposed fix: repassar as informações essenciais à sua equipe
+- **F7** (major, segment 18): The link text “Work With Us” remains in English instead of using the fixed pt-BR label “Contrate nossa pesquisa,” already used in segment 17.  
+  Proposed fix: <a href="/work-with-us/">Contrate nossa pesquisa</a>

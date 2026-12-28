@@ -87,3 +87,44 @@ Only after the fixes below. The translation needs to preserve the model’s cond
   Proposed fix: Ödüller ve kurallar Bitcoin'de olup bitenleri şekillendiriyor mu?
 - **F33** (critical, segment 73): “Tek başına hareket eden ... etkisini dışlayamaz” says the study cannot rule out an effect from a lone miner or group, taking the action itself for granted. The English says it cannot rule out that a miner or group acted alone at all.  
   Proposed fix: <b>Neyi göstermediği:</b> Bir madencinin ya da bir madenci grubunun tek başına hareket etmiş olma olasılığını dışlayamaz. Önceden önemli sayacağımıza karar verdiğimiz büyüklükten daha küçük etkileri de dışlayamaz.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [33, 34, 51, 56, 57, 58, 59, 60, 61, 64, 65, 73] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The translation makes an open possibility about miners sound counterfactual, leaves the starting point of the one-hour comparison unclear, and risks misidentifying the bitcoin used as the denominator in the fee comparison.
+
+- **F34** (critical, segment 51): “Bir grup böyle davranmış olsaydı” reads as a past counterfactual. The English leaves open whether a group actually held back block space and says the totals might not reveal it if one did.  
+  Proposed fix: Bir grup böyle davrandıysa, bu durum bu toplamlara yansımamış olabilir.
+- **F35** (major, segment 57): “Bitcoin, geldikten bir saat sonra” leaves it unclear what arrived and where. It can read as the arrival of Bitcoin itself rather than the point at which individual coins appeared in Bitcoin’s record.  
+  Proposed fix: <b>Bu yolda yer almasının nedeni:</b> Şu soruyu sınar: Bitcoin'de coin'lerin kayda geçtikten bir saat sonra harcanması alışılmadık ölçüde sık mıydı ve bu durum sürdü mü?
+- **F36** (major, segment 60): “Elde tutulan toplam bitcoin miktarı” can suggest that the denominator is bitcoin people chose to keep. The comparison is between the share of fees assigned to these coins and the share of the total bitcoin amount contained in them.  
+  Proposed fix: Bitcoin'de 2018–25 aralığında incelenen beş yılda, her biri 0,01 bitcoin'den az içeren coin'lere atanan ücretlerin toplam ücretler içindeki payı, bu coin'lerde bulunan bitcoin miktarının toplam bitcoin miktarı içindeki payının yaklaşık 60 ila 140 katıydı.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [21, 24, 29, 30, 33, 34, 41, 42, 49, 50, 51, 56, 57, 58, 59, 60, 61, 63, 64, 65, 66, 70, 73, 85] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The translation needs to restore the exact period in one study title, preserve the hypothetical nature of two claims, and make several comparisons and limitations clear in Turkish.
+
+- **F37** (major, segment 21): “Bir adım büyüklüğünde” and “daha ince bir adımda” do not make clear that the step is the interval between successive round amounts. The distinction matters because the comparison reverses at the smaller interval.  
+  Proposed fix: 2025'te, yuvarlak tutarlar arasındaki aralık için bir ölçü kullanıldığında dolar cinsinden yuvarlak tutarlar bitcoin cinsinden yuvarlak tutarlardan daha sık görüldü; daha küçük bir aralık kullanıldığında ise daha seyrek görüldü.
+- **F38** (critical, segment 24): “On iki yıl boyunca” gives the duration but omits the exact period, 2014–25. “Daha çok harcandı” can also be read as a greater amount spent rather than more frequent spending, and “büyük coin'ler” does not identify Bitcoin in the translated title.  
+  Proposed fix: Replace the bracketed title with [2014–25'te büyük Bitcoin coin'leri daha sık harcandı, ancak son dönemde fark azaldı].
+- **F39** (major, segment 30): “Daha eski hâle gelip gelmediğini” can suggest that the coins became outdated or were from an earlier period. The question is whether the coins simply became older.  
+  Proposed fix: <b>Bu yolda yer almasının nedeni:</b> Mevcut bitcoin'in genel olarak ne sıklıkla harcandığını inceler ve coin'lerin yaşının artması dışında bir değişiklik olup olmadığını sorar.
+- **F40** (major, segment 41): The translated title spells out “elli dolar,” although the glossary requires the source's digit-written example to remain in digits in the translation itself, not just in the English link text.  
+  Proposed fix: Replace the bracketed title with [Bitcoin tutarları, 50 dolar gibi yuvarlak dolar tutarlarına denk geliyor mu?].
+- **F41** (major, segment 42): “Yanlarındaki tutarlar” does not clearly identify numerically nearby amounts, and “fazlalık çok daha azdı” leaves unclear that the excess is in how often round figures occurred, not in their monetary value.  
+  Proposed fix: 2020'den Kasım 2026'ya kadar, 10.000 doların altındaki Bitcoin tutarları, yuvarlak dolar tutarlarına bunların hemen altındaki veya üstündeki tutarlara kıyasla daha sık denk geldi; euro, yen, sterlin ve yuanda ise yuvarlak tutarlar lehine olan bu sıklık farkı çok daha küçüktü.
+- **F42** (major, segment 50): “Ucuz uçta” does not tell a Turkish reader which part of the fee-rate range saw the largest percentage rise. “Ücret oranı” on its own can also be read as a percentage of the transaction amount rather than a fee per unit of block space.  
+  Proposed fix: <b>Bu yolda yer almasının nedeni:</b> 2016'dan 2024'e kadar, blokların bir önceki döneme göre daha seyrek geldiği iki haftalık dönemlerde blok alanı birimi başına ücretlerin daha yüksek olma eğiliminde olduğunu ve yüzde olarak en büyük artışın düşük ücret oranlarında görüldüğünü gösterir.
+- **F43** (critical, segment 51): “Böyle davranmış olsaydı” can imply that no group actually did this, whereas the English leaves that possibility open. “Blok alanının bir kısmını kullanıma sunmaktan kaçınmak” also narrows the wording to withholding part of the space rather than leaving block space unused.  
+  Proposed fix: <b>Neyi göstermediği:</b> Blok alanını bilerek tam kullanmayan madenci olmadığını gösteremeyiz. Bir grup bunu yaptıysa, bu durum toplam rakamlara yansımamış olabilir.
+- **F44** (major, segment 57): “Bitcoin, geldikten bir saat sonra” leaves the starting event unclear in Turkish. Segment 56 identifies it as the bitcoin being recorded. “Alışılmadık sıklıkta” is also less explicit than the English that spending was unusually frequent.  
+  Proposed fix: <b>Bu yolda yer almasının nedeni:</b> Şu soruyu sınar: Bitcoin, kayda geçmesinden bir saat sonra normalden daha sık mı harcanıyordu ve bu durum sürdü mü?
+- **F45** (critical, segment 63): “Mal olur mu?” reads as a general or forward-looking cost question rather than explicitly preserving the hypothetical “Would.” The link also replaces the English title instead of retaining it and adding the Turkish title in brackets, as required for citations to the project's own pages.  
+  Proposed fix: <span class="badge b-study">Çalışma</span> <span class="muted">26 Aralık 2026</span>
+<a class="pt" href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold?</a> [Yeni Bitcoin imzaları kullanılsaydı, maliyetleri çok küçük coin'lerin içerdiği bitcoin miktarını aşar mıydı?]
+- **F46** (critical, segment 66): “Kimin ne yapacağını” suggests that the study cannot identify who would take which action. The English limitation is that the model cannot show what anyone would do under the hypothetical at all.  
+  Proposed fix: <b>Neyi göstermediği:</b> Yeni imzalar kullanılsaydı herhangi birinin ne yapacağını, coin'lerin kime ait olduğunu ya da ücretlerin bu durumda nasıl değişeceğini.

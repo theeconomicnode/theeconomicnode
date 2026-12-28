@@ -39,3 +39,16 @@ Only after the fixes below. The description needs to distinguish the number of c
   Proposed fix: 想换一个时期，或换一种方式选取数据，看看是否也有这种现象吗？
 - **F10** (major, segment 14): “只回答一个问题” can be read as a promise to answer the question. “One-question analyses” limits the scope to one question; it does not guarantee an answer.  
   Proposed fix: 我们利用比特币公开区块链上的数据开展分析，每项分析只研究一个问题。每项“聚焦分析”围绕一个问题，采用一种明确说明的方法，交付时附上简短的方法说明、数据和代码。
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 13, 14] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The description and answer should distinguish coins appearing on the blockchain from funds being credited to an account, and the offer should describe the scope of the analysis without implying a guaranteed answer.
+
+- **F11** (major, segment 2): “比特币的币到账” sounds like funds being credited to an account. On its own, the description also leaves readers to infer that “币” are separately counted pieces of bitcoin and that “被花费” means moved, not necessarily paid to someone. “刚好之前或之后” does not clearly anchor the comparison to the one-hour mark.  
+  Proposed fix: 2015 年至 2018 年，从币（每枚是一份独立的比特币）在区块链上出现算起，约一小时后（相隔六至七个区块）被花费（即被转移，不一定是支付）的币，枚数比略早或略晚被花费的更多。多年后，这一时点比前后多出的部分大多已消失。
+- **F12** (major, segment 8): “币到账” implies an account credit rather than a coin appearing in the blockchain record. The construction “被花费的币，比刚好之前或刚好之后更多” also leaves the timing comparison unclear: the study compares counts of coins moved at about one hour with counts moved slightly earlier or later.  
+  Proposed fix: 2015 年至 2018 年，从币在区块链上出现算起，约一小时后（相隔六至七个区块）被花费的币，枚数比略早或略晚被花费的更多。
+- **F13** (major, segment 14): “每次只回答一个问题” can be read as promising an answer. “One-question analyses” specifies that each analysis addresses one question, not that it necessarily resolves it.  
+  Proposed fix: 我们利用比特币公开区块链上的数据做分析，每次只针对一个问题。

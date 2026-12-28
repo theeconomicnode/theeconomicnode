@@ -1,8 +1,8 @@
 {
  "page": "/questions/six-confirmations/",
  "lang": "id",
- "translation_sha256": "db9d1116c6011d87f1ae1cbdc2d0e2c2872687a8790e2d82d579d29c70fa4d56",
- "source_sha256": "87dbfaae76c651fe7c87069f8e76188e9bf80a49f3b4911fdecea2ce7dcb8965",
+ "translation_sha256": "e8ffbd9144f7df9bfb2c41bf1f93d8c1a5286c0475b4b24958550ae0729af6ff",
+ "source_sha256": "1cc568135c606465e07d91377707a6fe4f3a6ecd4a91b8e3218b652cf27a2759",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -135,6 +135,62 @@
    "problem": "“Lihat ukuran” leaves readers guessing what is being sized. The link refers to the available scales of commissioned analysis.",
    "fix": "<a href=\"/work-with-us/\">Lihat pilihan skala analisis dan contoh pertanyaan</a>",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Sejam” drops “about,” making the timing sound exact.",
+   "fix": "sekitar satu jam",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Daripada sebelum atau sesudahnya” drops “just” on both sides, broadening the comparison beyond the times immediately before and after the roughly one-hour mark.",
+   "fix": "daripada sesaat sebelum atau sesaat sesudah titik waktu itu",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Kemudian, sebagian besar hilang” drops “years” and fails to name what mostly disappeared. On its own, it can sound as though most of the coins disappeared, rather than most of the excess in the coin count.",
+   "fix": "Bertahun-tahun kemudian, sebagian besar kelebihan jumlah koin yang dibelanjakan sekitar satu jam setelah tiba itu sudah hilang.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “koin bitcoin dibelanjakan” can be read as whole bitcoins used to make purchases. The glosses in the body do not travel with the description.",
+   "fix": "koin bitcoin (potongan bitcoin yang terpisah) dibelanjakan (dipindahkan)",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Pengelompokan data yang berbeda” limits “a different cut of the data” to regrouping, whereas the English also allows selecting a different subset of the data.",
+   "fix": "Ingin hal ini diuji untuk periode yang berbeda atau pada bagian data yang dipilih dengan cara berbeda?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Blockchain Bitcoin” switches to an English term for the same record called “rantai blok” elsewhere on this page.",
+   "fix": "Kami menganalisis data dari rantai blok Bitcoin yang terbuka untuk umum, dengan satu pertanyaan per analisis.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Pilihan cakupan” suggests choices about what the analysis will cover. “The sizes” refers to the available scales of commissioned work, distinct from the final scope agreed in writing.",
+   "fix": "<a href=\"/work-with-us/\">Lihat pilihan skala analisis dan contoh pertanyaan</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -154,7 +210,14 @@
   "F7": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
   "F8": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
   "F9": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
-  "F10": "rejected: superseded, this string has changed since this review; the changed text gets its own review"
+  "F10": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
+  "F15": "fixed: segment 2 (description): \"sejam\" is now \"sekitar sejam\", restoring \"about\"; to stay within the 160-character limit \"sebelum atau sesudahnya\" became \"sebelum/sesudahnya\" and \"Kemudian\" became \"Lalu\" (now 157 characters)",
+  "F16": "rejected: segment 2 (description): the description is already at 157 of the 160 allowed characters after restoring \"sekitar\" (F15), so \"sesaat sebelum atau sesaat sesudah titik waktu itu\" cannot be added without breaking the description limit; the comparison \"daripada sebelum/sesudahnya\" follows the English \"than just before or after\" and the body text (segment 8) says \"tepat sebelum\".",
+  "F17": "rejected: segment 2 (description): no room under the 160-character description limit for \"Bertahun-tahun kemudian, sebagian besar kelebihan ...\" (the text is at 157 after F15); the sentence keeps \"sebagian besar hilang\" directly after the comparison of extra coins spent, so the subject is the extra, and the years and the full explanation are in segment 8 of the same page.",
+  "F18": "rejected: segment 2 (description): the glosses \"(potongan bitcoin yang terpisah)\" and \"(dipindahkan)\" need about 45 more characters, and the description is at 157 of the 160 allowed (titles and descriptions have a hard length limit); \"koin bitcoin\" already says bitcoin as the glossary requires for a description, and the glosses are given at first use in the body.",
+  "F19": "fixed: segment 13: \"pengelompokan data\" (regrouping) replaced by \"bagian data yang dipilih dengan cara berbeda\", covering a differently selected subset",
+  "F20": "fixed: segment 14: \"blockchain\" changed to \"rantai blok\", the term used everywhere else on this page (segments 4, 8, 10, 12)",
+  "F21": "fixed: segment 15: \"pilihan cakupan\" is now \"pilihan skala analisis\" (the sizes of commissioned work), distinct from the final scope agreed in writing; the $1,000 starting fee and the written agreement are unchanged"
  },
  "carried_over": [
   {
@@ -199,17 +262,33 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "db9d1116c6011d87f1ae1cbdc2d0e2c2872687a8790e2d82d579d29c70fa4d56",
+   "date": "2026-12-28",
+   "segments": 6,
+   "delta": [
+    2,
+    8,
+    9,
+    13,
+    14,
+    15
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "27c033062ae7",
-  "a5dbaeee794a",
+  "272abc845b7e",
   "07674c4c87b2",
   "831a0d1022af",
   "6a2108f56d92",
   "1da8b349f3de",
   "e82f698f67e5",
-  "9442d6fd3d44",
+  "959d5678517c",
   "4ef529c93f7d",
   "08fedda0e84e",
   "645a29a2ee0b",
@@ -245,6 +324,31 @@
     "F12",
     "F13",
     "F14"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    9,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12323,
+   "tokens_out": 2589,
+   "cost_usd": 0.0253,
+   "verdict": "Only after the fixes below. The description changes the timing and comparison behind the finding and leaves unclear what mostly disappeared. The commissioned-research text also needs corrections to the data selection, terminology, and link label.",
+   "findings": [
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21"
    ]
   }
  ]

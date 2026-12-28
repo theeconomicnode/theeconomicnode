@@ -22,3 +22,20 @@ Only after the fixes below. The translation should state the founder’s current
 ## Could not verify
 
 - Segment 18: The English phrase “an early-stage investor in Bitcoin and technology companies” does not unambiguously say whether “Bitcoin” is a separate investment or modifies “companies.” The Japanese can likewise be read as referring to bitcoin itself and technology companies; the intended scope needs author confirmation.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [5, 24, 37, 44] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The translation changes what the test plan was locked before and narrows the scope of the project's disclosures about products and attribution.
+
+- **F6** (major, segment 5): 「取引商品」 normally suggests a product that is itself traded, such as a financial instrument. The English does not limit the disclosure to that kind of trading product.  
+  Proposed fix: ビットコインや取引向けの商品を売る会社ではなく、小さな独立した研究プロジェクトです。
+- **F7** (critical, segment 24): 「結果を確認するための実行」 describes a run intended to confirm the result, whether or not it did. The English places the locking of the plan before the run that confirms the result.  
+  Proposed fix: 各研究では、結果を確認した実行に先立ってテスト計画を書面に残して固定し、その計画を研究とともに公開します。
+- **F8** (major, segment 24): 「検定の計画」 narrows the scope to statistical tests, whereas the English says “test plan” and the heading already uses 「テスト」.  
+  Proposed fix: テスト計画
+- **F9** (major, segment 24): In 「記録した場合（タイムスタンプ）は」, the parenthesis attaches to the circumstance of recording the proof. The English identifies the dated proof as the timestamp.  
+  Proposed fix: また、計画の日付入りの証明（タイムスタンプ）をビットコインの公開台帳に記録した場合は、その証明からいつ記録したかが分かります。
+- **F10** (major, segment 37): 「先行研究」 limits the attribution commitment to prior research. “Earlier work” also covers material the project uses that is not itself a study.  
+  Proposed fix: 利用したデータや過去の成果の出典を明記しています。

@@ -43,3 +43,28 @@ Only after the fixes below. The standalone description needs to make clear what 
   Proposed fix: <a href="/work-with-us/">Leistungsumfänge und Beispielfragen ansehen</a>
 - **F12** (critical, segment 16): “Über den genannten Zeitraum” omits the explicit 2014–25 period from the German title and makes readers recover it from the English link.  
   Proposed fix: Geschrieben auf Grundlage der Studie <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 wurden große Bitcoin-Coins öfter ausgegeben, zuletzt war der Unterschied aber geringer], 14. Dezember 2026.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 13, 14, 15, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The comparison needs to make clear that it uses the same total quantity of Bitcoin in each size group and counts movements, not necessarily payments. The offer wording and the period in the cited study title also need correction.
+
+- **F13** (critical, segment 2): In the standalone description, “bei gleichen Beträgen” can be read as matching individual coin amounts. The 39-fold comparison is for the same total quantity of Bitcoin in each size group.  
+  Proposed fix: Replace “bei gleichen Beträgen” with “bezogen auf dieselbe Gesamtmenge an Bitcoin je Größenklasse”.
+- **F14** (major, segment 2): On its own, “ausgegeben” suggests that the study counted payments or purchases. It counted movements on the blockchain, whether or not they were payments.  
+  Proposed fix: Replace “ausgegeben” with “ausgegeben (auf der Blockchain bewegt, nicht unbedingt als Zahlung)”.
+- **F15** (critical, segment 8): “Bei gleichem Bitcoin-Betrag” does not distinguish the total quantity used for the comparison from the amount in an individual coin. The comparison is between groups with equal total quantities of Bitcoin, not coins of equal size.  
+  Proposed fix: Replace “bei gleichem Bitcoin-Betrag” with “bezogen auf dieselbe Gesamtmenge an Bitcoin je Größenklasse”.
+- **F16** (major, segment 8): “Darauf wartet, ausgegeben zu werden” defines a coin without explaining the technical sense of “ausgegeben”. A reader can take the subsequent finding to be about purchases rather than movements on the blockchain.  
+  Proposed fix: Replace the first sentence with “Ein Coin ist hier ein einzelnes Stück Bitcoin, das noch nicht ausgegeben wurde. Ausgegeben heißt hier: auf der Blockchain bewegt, nicht unbedingt als Zahlung.”
+- **F17** (major, segment 13): “Mit einer anderen Aufteilung der Daten” suggests dividing the same data into different groups. “A different cut of the data” can also mean testing a differently selected subset.  
+  Proposed fix: Möchten Sie das für einen anderen Zeitraum oder anhand einer anderen Auswahl oder Aufschlüsselung der Daten prüfen lassen?
+- **F18** (critical, segment 15): “Werktage” can include Saturdays in German, which changes which days count toward the 2-to-3-business-day estimate.  
+  Proposed fix: Replace “2 bis 3 Werktage” with “2 bis 3 Geschäftstage”.
+- **F19** (major, segment 15): “Umfang und endgültige Gebühr” applies “endgültig” only to the fee, while the English says the final scope is agreed in writing.  
+  Proposed fix: Der endgültige Umfang und die Gebühr werden schriftlich vereinbart.
+- **F20** (major, segment 15): “Umfang der Angebote” reads as a general description of what the offers cover, rather than identifying the different sizes of analysis that readers can choose from.  
+  Proposed fix: <a href="/work-with-us/">Leistungsstufen und Beispielfragen ansehen</a>
+- **F21** (critical, segment 16): The bracketed German title omits “In 2014–25”, so it loses the period of the finding even though the linked English title retains it.  
+  Proposed fix: Geschrieben auf Grundlage der Studie <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 wurden große Bitcoin-Coins öfter ausgegeben, zuletzt war der Unterschied aber geringer], 14. Dezember 2026.

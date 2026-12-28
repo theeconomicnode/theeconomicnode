@@ -1,8 +1,8 @@
 {
  "page": "/contact/",
  "lang": "pt-BR",
- "translation_sha256": "e96797fcef6f2bd9ac8d15d4bd76c507054980dc2aca96720354a69cf50b9c4b",
- "source_sha256": "7666014d0e7431479832e8cba4ccb052286fb6dda517d65d107ba0424327ac5b",
+ "translation_sha256": "ba7a74d88d274f7ee8f17c442cbb5664ad40e3ace4933031c58195d82833ff59",
+ "source_sha256": "64cb42e43dd3d7681a32f406c5304b815f1f339d933bf22a1fded2eee3559ac0",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -50,13 +50,49 @@
    "segment": 21,
    "problem": "“Publicamos apenas agregados” leaves unclear what is published. The English limits publication to aggregate data rather than individual records.",
    "fix": "Publicamos apenas dados agregados."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Uma pergunta do Bitcoin” does not clearly say that Bitcoin is the subject of the question.",
+   "fix": "quiser contratar nossa pesquisa sobre uma questão relacionada ao Bitcoin",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Ajudar a pagar a pesquisa” can sound like an invitation to help pay for the commissioned project just mentioned. The English separately invites research funding in general.",
+   "fix": "quiser ajudar a financiar pesquisas",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“Orientar sua equipe” offers guidance to the team. “Brief your team” means giving the team the key information, not advising it.",
+   "fix": "repassar as informações essenciais à sua equipe",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 18,
+   "problem": "The link text “Work With Us” remains in English instead of using the fixed pt-BR label “Contrate nossa pesquisa,” already used in segment 17.",
+   "fix": "<a href=\"/work-with-us/\">Contrate nossa pesquisa</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
  "responses": {
   "F1": "rejected: \"a publicação de um estudo\" in the sentence on funders never controlling the method, findings or publication carries the English meaning (whether a study is published); wording preference.",
   "F2": "rejected: \"relatórios de amostra\" is the label used for the sample reports on the Work With Us page and in the English \"sample reports\"; meaning preserved.",
-  "F3": "rejected: \"apenas agregados\" is the same elliptical form as the English \"aggregates only\"; the nouns in the sentence make it clear that only aggregate figures are published."
+  "F3": "rejected: \"apenas agregados\" is the same elliptical form as the English \"aggregates only\"; the nouns in the sentence make it clear that only aggregate figures are published.",
+  "F4": "fixed: segment 4 now says \"uma questão relacionada ao Bitcoin\", so Bitcoin is clearly the subject of the question.",
+  "F5": "fixed: segment 4 now says \"ajudar a financiar a pesquisa\" (funding research in general), no longer \"ajudar a pagar\", which could read as paying for the commissioned project just named.",
+  "F6": "fixed: segment 18 now says \"fazer um briefing para sua equipe\", which keeps the English \"brief your team\" (informing it) and drops the advising sense of \"orientar\" that duplicated \"advise your organization\".",
+  "F7": "fixed: segment 18 link text is now \"Contrate nossa pesquisa\", the fixed pt-BR label for Work With Us in GLOSSARY.md, as in segment 17."
  },
  "carried_over": [
   {
@@ -64,6 +100,65 @@
    "date": "2026-12-26",
    "segments": 1,
    "reason": "English changed only in spelling, link addresses or spacing"
+  },
+  {
+   "from_translation_sha256": "e96797fcef6f2bd9ac8d15d4bd76c507054980dc2aca96720354a69cf50b9c4b",
+   "date": "2026-12-28",
+   "segments": 3,
+   "delta": [
+    4,
+    17,
+    18
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  }
+ ],
+ "read_segments": [
+  "95eb85c938da",
+  "4c131037410c",
+  "58e3e673d298",
+  "7dd3ca96f2b7",
+  "237399d4d0b0",
+  "698c634b88f2",
+  "3f8362d418b7",
+  "9516c95d43e7",
+  "af02c7c98864",
+  "ab76ac241297",
+  "c22fd774c7ec",
+  "ac6ddae3ceab",
+  "651db0de434b",
+  "bd87327fa960",
+  "1494dcf2e48e",
+  "85b8894266d0",
+  "d62b7da08e69",
+  "fafee3736250",
+  "4db59586754a",
+  "99a4cc9e0ddd",
+  "013359b63eaf",
+  "8c1ca0d2a40d",
+  "b55d49489119"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    4,
+    17,
+    18
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12006,
+   "tokens_out": 972,
+   "cost_usd": 0.0169,
+   "verdict": "Only after the fixes below. The translation blurs the distinction between commissioning research and funding it, changes a team briefing into guidance, and leaves the commissioned-research link in English.",
+   "findings": [
+    "F4",
+    "F5",
+    "F6",
+    "F7"
+   ]
   }
  ]
 }

@@ -189,3 +189,52 @@ Only after the fixes below. Several entries change what is counted, what a ratio
   Proposed fix: İki haftalık dönemde Bitcoin bloklarında yerin düşük, orta ya da yüksek fiyat düzeyinde tipik olarak kaça mal olduğu.
 - **F85** (major, segment 533): “Blok alanı üzerindeki kesim noktaları” sounds like physical cut points in a block. “Daha fazla sayılır” does not explain that a transaction receives more weight because it occupies more space.  
   Proposed fix: Gösterilen, blok alanı için teklif edilen ücret oranlarıdır; herhangi bir kullanıcının ödediği toplam tutar değildir. Düşük ve yüksek ücret düzeylerini belirleyen eşikler, işlemlerin kapladığı blok alanına göre hesaplanır. Bu nedenle blokta daha fazla yer kaplayan bir işlem, daha az yer kaplayana göre hesaplamada daha fazla ağırlık taşır.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [69, 102, 146, 164, 193, 194, 196, 198, 202, 204, 224, 249, 270, 284, 294, 314, 317, 321, 326, 327, 331, 335, 337, 343, 396, 398, 402, 421, 422, 424, 428, 442, 454, 456, 459, 466, 490, 499, 500, 504, 506, 550] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.06.
+
+Only after the fixes below. Five translated study titles omit the study period, and several glossary entries obscure what was counted, where a threshold applies, or what the evidence can establish.
+
+- **F86** (critical, segment 102): The Turkish title omits “In 2014–25,” leaving the finding without its study period when read on its own.  
+  Proposed fix: Replace the bracketed title with [2014–25 döneminde yüksek tutarlı bitcoin coin'leri daha sık harcandı, ancak son dönemde sıklık farkı azaldı].
+- **F87** (critical, segment 146): “Bitcoin yuvarlaması 10.000 sats ve üzerinde sayıldığında” can be read as a minimum coin value rather than the step used to count round bitcoin amounts. “Başlık sonucunun yanında” also shifts the disclosure from next to the headline to next to the headline finding.  
+  Proposed fix: Replace the quoted consequence with &quot;Doların önde olduğu sonucu, yalnızca bitcoin cinsinden yuvarlak tutarlar 10.000 sats veya daha büyük bir adım esas alınarak sayıldığında geçerlidir; 1.000 sats sonucu başlığın yanında belirtilir. Eğilim geçerliliğini korur.&quot;
+- **F88** (critical, segment 164): The Turkish title omits “In 2014–25,” leaving the finding without its study period when read on its own.  
+  Proposed fix: Replace the bracketed title with [2014–25 döneminde yüksek tutarlı bitcoin coin'leri daha sık harcandı, ancak son dönemde sıklık farkı azaldı].
+- **F89** (major, segment 193): “Ücret payının elde tutulan toplam bitcoin içindeki paya oranı” leaves it unclear in the standalone heading whose share of held bitcoin forms the denominator. Both shares are for the same coin-size group.  
+  Proposed fix: Bitcoin coin'lerinin tutarına göre: her grubun toplam ücretlerdeki payının, elde tutulan toplam bitcoin içindeki payına oranı<a class="perm" href="#fee-share-to-held-share-ratio" aria-label="Link to Fee share to held share, by coin size">#</a>
+- **F90** (major, segment 194): The link label repeats “ücret payının elde tutulan toplam bitcoin içindeki paya oranı” without making clear that both shares are for the same coin-size group.  
+  Proposed fix: Bağlantı: Bitcoin coin'lerinin tutarına göre: her grubun toplam ücretlerdeki payının, elde tutulan toplam bitcoin içindeki payına oranı
+- **F91** (critical, segment 224): “Önemli sayılabilecek” means “could be considered important.” The English refers to the agreed minimum effect that would matter, not one that might qualify as important.  
+  Proposed fix: Testler, tanımlar ve geçti/kaldı kuralları, önemli olan en küçük etkiyle birlikte doğrulama çalıştırmasından önce sabitlenir.
+- **F92** (major, segment 249): “Son bloğundaki zaman” does not clearly identify the time recorded on the block and can be mistaken for when the block actually arrived.  
+  Proposed fix: İki haftalık dönemin son bloğuna yazılan zamanın beklenenden ne kadar geç olduğu.
+- **F93** (critical, segment 284): The Turkish title omits “In 2014–25,” leaving the finding without its study period when read on its own.  
+  Proposed fix: Replace the bracketed title with [2014–25 döneminde yüksek tutarlı bitcoin coin'leri daha sık harcandı, ancak son dönemde sıklık farkı azaldı].
+- **F94** (major, segment 314): “Harcama · Kayıt” can read as an expenditure record. Here “Spending” labels on-chain coin spends, and “Registry” refers to the measurement registry.  
+  Proposed fix: Coin'lerin harcanması · Ölçüm kaydı <a href="/methods/measures/#revealed-multisig-share-by-coin-size">sürüm 1</a>, 22 Aralık 2026
+- **F95** (major, segment 317): “Her harcama bir kez sayılır” can be read as counting purchases or expenditures. The count is of on-chain coin spends.  
+  Proposed fix: Her harcanma olayı bir kez sayılır.
+- **F96** (critical, segment 321): “Özellikle 2023–2025 döneminde” means “especially in 2023–2025” and drops “most.” The English is ambiguous about whether most spends in that period could be hidden or whether most of the potentially hidden spends fall in that period. “Çoklu imzalı harcamalar” can also be read as expenditures rather than on-chain spends.  
+  Proposed fix: If most spends in that period could be hidden: “Taproot, 2023–2025 döneminde çoklu imzayla harcanan coin'lerin çoğunu gizleyebilir.” If most of the potentially hidden spends fall in that period: “Taproot, çoklu imzayla harcanan coin'leri gizleyebilir; gizleyebildiği bu harcanma olaylarının çoğu 2023–2025 dönemindedir.”
+- **F97** (major, segment 326): “Yuvarlak tutara yakınlık” reads as a measure of how close amounts are. The measure is a share of coins that qualify as near a round amount, after subtracting the share expected by chance.  
+  Proposed fix: Bir para biriminde yuvarlak tutarlara yakın bitcoin coin'lerinin payı (rastlantıyla beklenen pay çıkarıldıktan sonra)<a class="perm" href="#round-in-currency-net" aria-label="Link to Round in a currency (net of chance)">#</a>
+- **F98** (major, segment 327): “Yuvarlak tutara yakınlık” repeats the heading’s ambiguity: the measure is a share of coins, not a distance from a round amount.  
+  Proposed fix: Bağlantı: Bir para biriminde yuvarlak tutarlara yakın bitcoin coin'lerinin payı (rastlantıyla beklenen pay çıkarıldıktan sonra)
+- **F99** (critical, segment 343): “Tam sayıda bin sats” does not clearly express that the amount must be an exact multiple of one thousand sats.  
+  Proposed fix: Tutarı bin sats'ın tam katı olan coin'lerin payı. Bir sat, bir bitcoin'in yüz milyonda biridir.
+- **F100** (critical, segment 398): “Ücretini … en fazla karşılayan” obscures the at-or-below cutoff, while “bu çizgiyi yeni aşan” can imply moving above it. “İçerdiği toplam bitcoin payı” leaves the denominator unstated, and “fiyatlanır” can suggest repricing the coins rather than calculating their input costs.  
+  Proposed fix: Her imza türü ve ücret oranı için, değeri o türden bir girdiyi bir işleme eklemenin ücretine eşit veya bu ücretten düşük olan coin'lerin payı hesaplanır. Ekleme ücreti, ücret oranının girdinin sanal boyutuyla çarpılmasıyla bulunur. Hesaplama, belirli bir blok itibarıyla mevcut olan harcanmamış çıktı kümesine dayanır ve her coin için maliyet tek bir sabit ücret oranıyla hesaplanır. Ayrıca bu coin'lerde bulunan bitcoin miktarının toplam bitcoin miktarı içindeki payı ve tüm coin'ler için maliyet Taproot türüne göre ya da her coin'in kendi mevcut türüne göre hesaplandığındaki duruma kıyasla bu koşulu yeni karşılayan coin'lerin payı verilir.
+- **F101** (major, segment 402): “Varsayılan bir harcama düzeni” can mean an assumed spending pattern. The limitation concerns the assumed structure of the transaction used to spend the coin.  
+  Proposed fix: Tek bir sabit ücret oranı, taslak imza boyutları ve coin'in harcandığı işlem için varsayılan bir yapı kullanılır.
+- **F102** (major, segment 421): “Harcama · Kayıt” can read as an expenditure record rather than the on-chain coin-spending category and a link to the measurement registry.  
+  Proposed fix: Coin'lerin harcanması · Ölçüm kaydı <a href="/methods/measures/#six-confirmation-bunching">sürüm 1</a>, 21 Aralık 2026
+- **F103** (major, segment 422): “Komşu blok yaşları” suggests the ages of the blocks. The benchmark comes from counts of coins spent at neighboring coin ages, measured in blocks since creation.  
+  Proposed fix: Oluşturulduktan altı ya da yedi blok sonra harcanan coin'lerin sayısının, bu yaşların hemen öncesindeki ve sonrasındaki harcanma sayılarından beklenen değeri ne kadar aştığı; fark yüzde puan olarak ifade edilir.
+- **F104** (major, segment 424): “Plasebo yaş … blok yaşıdır” makes the age sound like an attribute of a block rather than a coin’s age measured in blocks. The next sentence repeats the definition with different terminology.  
+  Proposed fix: Replace the last two sentences with: “Plasebo yaş, coin'lerin harcanmasında yoğunlaşma beklenmeyen bir yaştır.”
+- **F105** (critical, segment 442): The Turkish title omits “In 2014–25,” leaving the finding without its study period when read on its own.  
+  Proposed fix: Replace the bracketed title with [2014–25 döneminde yüksek tutarlı bitcoin coin'leri daha sık harcandı, ancak son dönemde sıklık farkı azaldı].
+- **F106** (critical, segment 550): The Turkish title omits “In 2014–25,” leaving the finding without its study period when read on its own.  
+  Proposed fix: Replace the bracketed title with [2014–25 döneminde yüksek tutarlı bitcoin coin'leri daha sık harcandı, ancak son dönemde sıklık farkı azaldı].

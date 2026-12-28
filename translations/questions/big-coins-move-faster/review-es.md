@@ -53,3 +53,22 @@ Only after the fixes below. The description needs an unambiguous frequency compa
   Proposed fix: <a href="/work-with-us/">Consulte las opciones de alcance y ejemplos de preguntas</a>
 - **F17** (critical, segment 16): The bracketed translation «Las monedas grandes de bitcoin se gastaron más, pero últimamente la diferencia se redujo» omits «In 2014–25», the period that scopes the finding. «Se gastaron más» can also be read as a larger amount spent rather than a higher frequency.  
   Proposed fix: Escrito a partir del estudio <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [En el periodo 2014–25, las monedas grandes de bitcoin se gastaron con más frecuencia, pero la diferencia fue menor en la parte más reciente del periodo], 14 de diciembre de 2026.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 13, 14, 15, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+The translation can be published as a labelled translation only after the fixes below. The two statements of the main finding need an unambiguous frequency ratio, the standalone description needs to identify what was held equal, and the Spanish study title needs to retain the study period.
+
+- **F18** (critical, segment 2): “Unas 39 veces más a menudo” can be read as an increase of 39 times over the baseline. The English gives a ratio: the frequency was about 39 times as high.  
+  Proposed fix: Replace “unas 39 veces más a menudo que las más pequeñas estudiadas” with “con una frecuencia de unas 39 veces la de las monedas más pequeñas analizadas”.
+- **F19** (critical, segment 2): “Para cantidades iguales” leaves the basis of the comparison unclear in a standalone description: the groups are compared for the same amount of bitcoin, not for the same number of coins.  
+  Proposed fix: Replace “para cantidades iguales” with “al comparar la misma cantidad total de bitcoin en ambos grupos”.
+- **F20** (major, segment 2): In the standalone description, “las monedas de 100 bitcoin o más se gastaron” can be read as referring to conventional currency units used for purchases. The glossary requires readers to understand that these are separate pieces of bitcoin and that spending means moving them, not necessarily making a payment.  
+  Proposed fix: Replace “las monedas de 100 bitcoin o más se gastaron” with “las monedas (piezas separadas de bitcoin) de 100 bitcoin o más se gastaron (es decir, se movieron, no necesariamente como pago)”.
+- **F21** (critical, segment 8): “Unas 39 veces más a menudo” again leaves open an additive reading instead of stating that one frequency was about 39 times the other.  
+  Proposed fix: Replace “unas 39 veces más a menudo que las monedas más pequeñas estudiadas” with “con una frecuencia de unas 39 veces la de las monedas más pequeñas analizadas”.
+- **F22** (major, segment 8): “Una pieza de bitcoin que espera ser gastada” drops “separada” from the page’s coin definition and leaves “gastada” open to the everyday reading of spending money on a purchase.  
+  Proposed fix: Replace the opening sentence with “Aquí, una moneda es una pieza separada de bitcoin pendiente de gastarse. Gastarla significa moverla, no necesariamente hacer un pago.”
+- **F23** (critical, segment 16): The bracketed Spanish title omits “In 2014–25”. The publication date at the end does not replace the period covered by the finding.  
+  Proposed fix: Keep the English link unchanged and replace the bracketed title with “[En 2014–25, las monedas grandes de bitcoin se gastaron con más frecuencia, pero la diferencia se redujo en los últimos años]”.

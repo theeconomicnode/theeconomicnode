@@ -68,3 +68,39 @@ Only after the fixes below. Several changed segments obscure what was measured o
   Proposed fix: In einem Modell mit einem einzigen festen Gebührensatz würden mit der neuen Signatur, die am wenigsten Platz im Block benötigt, bei fast der Hälfte der Bitcoin-Coins die Gebühren den jeweiligen Bitcoin-Betrag übersteigen. Alle betroffenen Coins sind sehr klein.
 - **F23** (critical, segment 67): “Bestimmen” asks whether rewards and rules determine what happens, a stronger claim than the influence conveyed by “shape.”  
   Proposed fix: Beeinflussen Belohnungen und Regeln, was im Bitcoin-Netzwerk geschieht?
+
+## Minimal-diff review, 2026-12-28
+
+Segments [15, 33, 42, 50, 56, 57, 59, 60, 61, 63, 64, 67] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The German should preserve the timing of the decline, make clear that the signature cost is compared with the amount in each coin, and avoid implying that rewards and rules determine what happens on Bitcoin.
+
+- **F24** (critical, segment 56): “2025 war” places the observation in 2025, but “by 2025” marks the point by which the excess had already shrunk.  
+  Proposed fix: Bis 2025 war von diesem Überschuss nur noch ein kleiner Teil übrig.
+- **F25** (major, segment 63): “der Bitcoin-Betrag in winzigen Coins” can read as the combined amount in all tiny coins. The question compares the cost with the amount in each coin.  
+  Proposed fix: [Würden neue Bitcoin-Signaturen mehr kosten als der Betrag in einem einzelnen winzigen Bitcoin-Coin?]
+- **F26** (critical, segment 67): “Bestimmen” implies that rewards and rules determine what happens, which is stronger than “shape.” The identical English question in segment 15 uses the faithful “Beeinflussen.”  
+  Proposed fix: Beeinflussen Belohnungen und Regeln, was im Bitcoin-Netzwerk geschieht?
+
+## Minimal-diff review, 2026-12-28
+
+Segments [15, 21, 24, 29, 33, 42, 49, 50, 56, 57, 59, 60, 61, 63, 64, 65, 66, 85] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The German title for the spending study needs its own date range, and several summaries need clearer wording about what was compared, when it was measured, or which fees were counted.
+
+- **F27** (major, segment 21): The placement of “bei einer Schrittgröße” makes it sound as though the step size applies only to the Bitcoin amounts. The English compares both currencies at each step size, with the result reversing at the finer one.  
+  Proposed fix: 2025 kamen bei einem bestimmten Abstand zwischen den als rund geltenden Beträgen runde Dollarbeträge häufiger vor als runde Bitcoin-Beträge. Bei einem kleineren Abstand war es umgekehrt.
+- **F28** (critical, segment 24): “Über den genannten Zeitraum” replaces “In 2014–25” with a reference outside the German title. A reader seeing the German title on its own cannot tell which years the finding covers.  
+  Proposed fix: [2014–25 wurden große Bitcoin-Coins häufiger ausgegeben, zuletzt war der Unterschied aber geringer]
+- **F29** (major, segment 49): “seine Bündel von Transaktionen langsamer hinzufügte” can be read as taking longer to process each batch. The comparison is about how far apart new batches arrived.  
+  Proposed fix: Von 2016 bis 2024 lagen die Gebühren tendenziell höher, wenn im Bitcoin-Netzwerk neue Gruppen von Transaktionen in größeren Abständen hinzukamen. Bei niedrigen Gebühren war der prozentuale Anstieg am größten.
+- **F30** (major, segment 50): “die Blöcke langsamer kamen” leaves the comparison less clear than the approved wording “in größeren Abständen aufeinanderfolgten”: what changed from one two-week period to the next was the spacing between blocks.  
+  Proposed fix: wenn die Blöcke in größeren Abständen aufeinanderfolgten als im jeweils vorangegangenen Zeitraum
+- **F31** (critical, segment 56): “2025 war …” gives a state in 2025 but does not explicitly preserve “by 2025,” which marks the endpoint by which the earlier excess had largely faded.  
+  Proposed fix: bis 2025 war diese Häufung auf einen kleinen Rest zurückgegangen.
+- **F32** (major, segment 59): “Anteil an den Gebühren” drops the explicit scope of “On Bitcoin.” In the standalone title, “Bitcoin-Coins” identifies the coins, but does not tell readers whether the fees are network fees or other charges associated with bitcoin.  
+  Proposed fix: [Kleine Bitcoin-Coins: ein weit größerer Anteil an den Netzwerkgebühren als am Bitcoin-Bestand]
+- **F33** (major, segment 61): The question beginning “Entfällt auf Coins” omits “On Bitcoin.” The cutoff in Bitcoin identifies the size of the coins, not which fees the study counts.  
+  Proposed fix: <b>Warum sie in diesem Pfad steht:</b> Sie prüft diese Frage: Entfällt auf Coins mit weniger als 0,01 Bitcoin ein größerer Anteil an den Netzwerkgebühren als am Bitcoin-Bestand?
+- **F34** (major, segment 63): “der Bitcoin-Betrag in winzigen Coins” can sound like the combined amount in many coins. The comparison is with the amount in an individual coin.  
+  Proposed fix: [Würden neue Bitcoin-Signaturen mehr kosten, als ein winziger Bitcoin-Coin enthält?]

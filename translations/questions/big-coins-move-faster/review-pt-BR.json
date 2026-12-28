@@ -1,8 +1,8 @@
 {
  "page": "/questions/big-coins-move-faster/",
  "lang": "pt-BR",
- "translation_sha256": "a7c849a61e0588800bdfa13c2350e04fecce9253a0b7256da4d7ff625a7a46f5",
- "source_sha256": "2ef49ae827d52bfda5cc2bdd1d4f79a84e088302f54971de9dce0772ef0ec006",
+ "translation_sha256": "84410b44ae550cb1872b3a124690525fedc3258d1a3f7a8181287170fecbe1f2",
+ "source_sha256": "f82399e93a0f574f119af659fb9307986e72dd9ef688cf94da470bcf37a7fb43",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -118,6 +118,46 @@
    "problem": "“Veja os tamanhos” does not tell Brazilian readers what is being sized. The link is to options for the scope of the commissioned work.",
    "fix": "<a href=\"/work-with-us/\">Veja as opções de escopo e exemplos de perguntas</a>",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“cerca de 39 vezes mais vezes do que as menores estudadas” não expressa com clareza a razão entre as frequências. O inglês diz que a frequência foi cerca de 39 vezes a das menores moedas testadas.",
+   "fix": "com cerca de 39 vezes a frequência observada nas menores moedas testadas",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“para quantidades iguais” não identifica o que foi igualado. Na descrição isolada, o leitor pode entender que se comparou o mesmo número de moedas, e não a mesma quantidade de bitcoin.",
+   "fix": "para a mesma quantidade de bitcoin",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 2,
+   "problem": "Na descrição isolada, “foram gastas” pode ser entendido como uso em compras ou pagamentos. A contagem inclui movimentos que não são pagamentos.",
+   "fix": "foram gastas (isto é, movidas, não necessariamente em um pagamento)",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“uma peça de bitcoin esperando para ser gasta” pode sugerir uma moeda física e não esclarece que “gasta” significa movida, mesmo sem pagamento.",
+   "fix": "Aqui, uma moeda é uma porção separada de bitcoin que ainda não foi gasta. Neste contexto, “gasta” quer dizer movida, não necessariamente em um pagamento.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“cerca de 39 vezes mais vezes do que as menores moedas estudadas” deixa ambíguo se 39 é a razão entre as frequências ou um acréscimo. No inglês, é a razão.",
+   "fix": "com cerca de 39 vezes a frequência observada nas menores moedas testadas",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -135,7 +175,12 @@
   "F11": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
   "F12": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
   "F8": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
-  "F9": "rejected: superseded, this string has changed since this review; the changed text gets its own review"
+  "F9": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
+  "F13": "fixed: segment 2 now says \"com cerca de 39 vezes a frequência das menores\", so 39 is the ratio of frequencies and not \"vezes mais vezes\".",
+  "F14": "fixed: segment 2 now says \"para a mesma quantidade de bitcoin\", so equal amounts of bitcoin are compared and not equal numbers of coins.",
+  "F15": "fixed: segment 2 now says \"gastas (movidas)\", so a standalone reader does not take spending as purchases; the longer \"not only in payments\" does not fit the 160-character description limit and is stated in segment 8.",
+  "F16": "fixed: segment 8 now says a coin is \"uma porção separada de bitcoin que ainda não foi gasta\" and that \"gasta\" means moved, not necessarily in a payment, instead of \"uma peça de bitcoin esperando\".",
+  "F17": "fixed: segment 8 now says \"com cerca de 39 vezes a frequência das menores moedas estudadas\", so 39 is a ratio of frequencies."
  },
  "carried_over": [
   {
@@ -179,17 +224,31 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "a7c849a61e0588800bdfa13c2350e04fecce9253a0b7256da4d7ff625a7a46f5",
+   "date": "2026-12-28",
+   "segments": 4,
+   "delta": [
+    2,
+    8,
+    14,
+    15
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "44e33a190102",
-  "61a3407bf872",
+  "b60d708508d0",
   "07674c4c87b2",
   "ebaad0ace6cc",
   "32117a3da997",
   "1da8b349f3de",
   "e82f698f67e5",
-  "0301748d946d",
+  "80be1357d6d9",
   "4ef529c93f7d",
   "5b202f0e1f86",
   "645a29a2ee0b",
@@ -220,6 +279,27 @@
     "F10",
     "F11",
     "F12"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12237,
+   "tokens_out": 2243,
+   "cost_usd": 0.0235,
+   "verdict": "Publicável como tradução identificada somente após as correções abaixo. A descrição e o texto precisam expressar sem ambiguidade a razão entre as frequências e deixar claro que uma moeda gasta foi movida, não necessariamente usada em um pagamento.",
+   "findings": [
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17"
    ]
   }
  ]

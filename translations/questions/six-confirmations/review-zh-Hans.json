@@ -1,8 +1,8 @@
 {
  "page": "/questions/six-confirmations/",
  "lang": "zh-Hans",
- "translation_sha256": "99543858caa18ecf131d95dec9c8d4eb4b01d418564f2260c8e44a8a86a4705f",
- "source_sha256": "87dbfaae76c651fe7c87069f8e76188e9bf80a49f3b4911fdecea2ce7dcb8965",
+ "translation_sha256": "1ecf8c68824347fd4340b41d0b416947bb6739d78abca5abe1110172ee3c772f",
+ "source_sha256": "1cc568135c606465e07d91377707a6fe4f3a6ecd4a91b8e3218b652cf27a2759",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -102,6 +102,30 @@
    "problem": "“只回答一个问题” can be read as a promise to answer the question. “One-question analyses” limits the scope to one question; it does not guarantee an answer.",
    "fix": "我们利用比特币公开区块链上的数据开展分析，每项分析只研究一个问题。每项“聚焦分析”围绕一个问题，采用一种明确说明的方法，交付时附上简短的方法说明、数据和代码。",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“比特币的币到账” sounds like funds being credited to an account. On its own, the description also leaves readers to infer that “币” are separately counted pieces of bitcoin and that “被花费” means moved, not necessarily paid to someone. “刚好之前或之后” does not clearly anchor the comparison to the one-hour mark.",
+   "fix": "2015 年至 2018 年，从币（每枚是一份独立的比特币）在区块链上出现算起，约一小时后（相隔六至七个区块）被花费（即被转移，不一定是支付）的币，枚数比略早或略晚被花费的更多。多年后，这一时点比前后多出的部分大多已消失。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“币到账” implies an account credit rather than a coin appearing in the blockchain record. The construction “被花费的币，比刚好之前或刚好之后更多” also leaves the timing comparison unclear: the study compares counts of coins moved at about one hour with counts moved slightly earlier or later.",
+   "fix": "2015 年至 2018 年，从币在区块链上出现算起，约一小时后（相隔六至七个区块）被花费的币，枚数比略早或略晚被花费的更多。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“每次只回答一个问题” can be read as promising an answer. “One-question analyses” specifies that each analysis addresses one question, not that it necessarily resolves it.",
+   "fix": "我们利用比特币公开区块链上的数据做分析，每次只针对一个问题。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -117,7 +141,10 @@
   "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F9": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
   "F10": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
-  "F8": "rejected: superseded, this string has changed since this review; the changed text gets its own review"
+  "F8": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
+  "F11": "fixed: description (segment 2) now says 币在区块链上出现约一小时后 instead of 币到账, and 比略早或略晚被花费的更多 to anchor the comparison to the one-hour mark; the coin/transfer clarification was not added because the description is capped at 160 characters and the body defines it",
+  "F12": "fixed: segment 8 now reads 币在区块链上出现约一小时后 (not 币到账) and 枚数比略早或略晚被花费的更多 so the comparison is explicit",
+  "F13": "fixed: segment 14 now says 每次只针对一个问题 instead of 每次只回答一个问题, so it limits scope without promising an answer"
  },
  "carried_over": [
   {
@@ -171,17 +198,31 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "99543858caa18ecf131d95dec9c8d4eb4b01d418564f2260c8e44a8a86a4705f",
+   "date": "2026-12-28",
+   "segments": 4,
+   "delta": [
+    2,
+    8,
+    13,
+    14
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "27c033062ae7",
-  "a5dbaeee794a",
+  "272abc845b7e",
   "07674c4c87b2",
   "831a0d1022af",
   "6a2108f56d92",
   "1da8b349f3de",
   "e82f698f67e5",
-  "9442d6fd3d44",
+  "959d5678517c",
   "4ef529c93f7d",
   "08fedda0e84e",
   "645a29a2ee0b",
@@ -211,6 +252,25 @@
     "F8",
     "F9",
     "F10"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    13,
+    14
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12152,
+   "tokens_out": 3400,
+   "cost_usd": 0.0292,
+   "verdict": "Only after the fixes below. The description and answer should distinguish coins appearing on the blockchain from funds being credited to an account, and the offer should describe the scope of the analysis without implying a guaranteed answer.",
+   "findings": [
+    "F11",
+    "F12",
+    "F13"
    ]
   }
  ]

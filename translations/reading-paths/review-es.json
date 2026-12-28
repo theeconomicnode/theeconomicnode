@@ -1,8 +1,8 @@
 {
  "page": "/reading-paths/",
  "lang": "es",
- "translation_sha256": "9b815346c7c66bcf1f8db77c396a0cf9f164304115f95a51ff9dff96fc8a872d",
- "source_sha256": "3f2f9867a3255bd79480167c500ccb2b4a71876171b94e7f8db2a86236346682",
+ "translation_sha256": "df66c4cd9c94a6401772a8dd645f0cca677bfaec9f879e40feb1974ae9d5a439",
+ "source_sha256": "ecd778aa5df15a2541c538e78fe3d61c8a4feb7d61fe2f0f2d405c57d6f27a36",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -307,6 +307,86 @@
    "problem": "“Efectos menores que el tamaño que decidimos de antemano que importaría” leaves it unclear what “tamaño” refers to. The threshold is the magnitude of an effect judged meaningful in advance.",
    "fix": "Tampoco puede descartar efectos de una magnitud inferior a la que fijamos de antemano como relevante.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F38",
+   "severity": "critical",
+   "segment": 33,
+   "problem": "“Un bloqueo con varias claves” does not preserve the measured feature: the visible lock explicitly named several keys, rather than merely involving them. “Gastadas por separado” also leaves unclear that each coin was spent without other coins in the same transaction.",
+   "fix": "En 2017–25, entre las monedas de bitcoin gastadas sin otras monedas en la misma transacción, las de tamaño medio mostraron un bloqueo que nombra varias claves con una frecuencia que superó el cuádruple de la observada en las diminutas; algunos de esos bloqueos pueden estar ocultos.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F39",
+   "severity": "major",
+   "segment": 35,
+   "problem": "“Su condición de gasto” switches away from “bloqueo,” obscuring that the safety limitation concerns the same feature the study measured.",
+   "fix": "Replace “su condición de gasto” with “su bloqueo”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F40",
+   "severity": "major",
+   "segment": 59,
+   "problem": "In the standalone title, “monedas pequeñas” does not identify them as pieces of bitcoin, and “valor total” leaves the comparison unclear: it is with the share of the total bitcoin those coins contained.",
+   "fix": "Keep the linked English title unchanged and replace the bracketed translation with “[A las monedas pequeñas de bitcoin se les asignó una proporción de las comisiones mucho mayor que la proporción del total de bitcoin que contenían]”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F41",
+   "severity": "critical",
+   "segment": 67,
+   "problem": "“Determinan” asks whether rewards and rules determine the outcome, which is stronger than “shape.” It also differs from segment 15, which translates the identical English question as “influyen”.",
+   "fix": "¿Las recompensas y las reglas influyen en lo que ocurre en Bitcoin?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F42",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, «¿Se gasta o se ahorra el bitcoin?» uses «gasta» without the required first-use gloss, so readers may take it to mean purchases only. «Los estudios» also omits «our».",
+   "fix": "¿Es su primera visita? Empiece por una pregunta sencilla sobre dinero, como «¿Se gasta o se ahorra el bitcoin?» (aquí, «gastar» significa mover bitcoin, no necesariamente hacer un pago), y vea qué hallaron nuestros estudios y qué no pueden mostrar.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F43",
+   "severity": "major",
+   "segment": 21,
+   "problem": "«Con un tamaño de escalón, y menos frecuente con uno más fino» does not make clear that the two spacings determine which amounts count as round.",
+   "fix": "En 2025, con una determinada separación entre los importes considerados redondos, estos fueron más frecuentes en dólares que en bitcoin; con una separación menor, fueron menos frecuentes en dólares que en bitcoin.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F44",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "The Spanish title omits «In 2014–25». It also says «se gastaron más», which can mean a larger amount of bitcoin was spent rather than that large coins were spent more often.",
+   "fix": "<span class=\"badge b-study\">Estudio</span> <span class=\"muted\">14 de diciembre de 2026</span>\n<a class=\"pt\" href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [En 2014–25, las monedas grandes de bitcoin se gastaron con más frecuencia, pero últimamente la diferencia se redujo]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F45",
+   "severity": "major",
+   "segment": 33,
+   "problem": "«Un bloqueo con varias claves» does not say that the spending condition explicitly names several keys, and «algunos pueden estar ocultos» leaves unclear what may be hidden. Use «condición de gasto», as in segment 35, and make clear that the comparison is with tiny coins also spent alone.",
+   "fix": "En Bitcoin, en 2017–25, las monedas de tamaño medio gastadas sin otras monedas en la misma transacción mostraron una condición de gasto que especificaba varias claves con más de cuatro veces la frecuencia observada en las monedas diminutas gastadas del mismo modo; algunas condiciones de ese tipo podrían estar ocultas.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F46",
+   "severity": "major",
+   "segment": 42,
+   "problem": "«Cayeron en cifras redondas […] más que en los importes vecinos» and «atrajeron un exceso mucho menor» obscure that the comparison is between how often round and nearby figures occurred, not between amounts of money.",
+   "fix": "De 2020 a noviembre de 2026, los importes en bitcoin equivalentes a menos de 10 000 dólares coincidieron más a menudo con cifras redondas en dólares que con cifras cercanas. En euros, yenes, libras y yuanes, la diferencia de frecuencia a favor de las cifras redondas fue mucho menor.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F47",
+   "severity": "major",
+   "segment": 63,
+   "problem": "The anchor replaces the English study title with the Spanish title. Citations to the project's own pages must retain the exact English title and add the translation in square brackets.",
+   "fix": "<span class=\"badge b-study\">Estudio</span> <span class=\"muted\">26 de diciembre de 2026</span>\n<a class=\"pt\" href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a> [¿Costarían las nuevas firmas de Bitcoin más de lo que contienen las monedas diminutas de bitcoin?]",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -350,7 +430,17 @@
   "F34": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
   "F35": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
   "F36": "fixed: answered 2026-12-28 by an edit to the same sentence for another finding (one review round, founder Dec 23, 2026)",
-  "F37": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
+  "F37": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F38": "fixed in part: segment 32 now says \"gastadas por separado (sin otras monedas en la misma transacción)\" and \"algunos bloqueos pueden estar ocultos\". \"un bloqueo con varias claves\" is kept as the translation of \"a lock naming several keys\" with the page-wide term \"bloqueo\" (segment 33 uses \"un bloqueo que nombra varias claves\"); the English has no word for \"explicitly\".",
+  "F39": "fixed: segment 34: \"su condición de gasto\" now \"su bloqueo\", the same term as the study segments (English \"its lock\").",
+  "F45": "fixed in part: segment 32 now says \"gastadas por separado (sin otras monedas en la misma transacción)\" and \"algunos bloqueos pueden estar ocultos\", which makes clear what may be hidden. Not adopted: replacing \"bloqueo\" with \"condición de gasto\". The English says \"lock\" everywhere, F39 asks for \"bloqueo\" in segment 34, and the page uses \"bloqueo\" in segment 33, so \"bloqueo\" is kept for consistency (segment 34 was changed from \"condición de gasto\" to \"bloqueo\"). The comparison with tiny coins spent the same way is implied by \"las diminutas\" in the same sentence.",
+  "F40": "fixed in part: segment 58 bracket: \"la proporción del valor total que representaban\" now \"la proporción del bitcoin total que contenían\", so the comparison is with the share of all bitcoin the coins contained. \"monedas pequeñas\" is kept, as in the English \"small coins\"; the page and the study use \"moneda\" for a piece of bitcoin. The English link title stays as the link text.",
+  "F41": "fixed: segment 66 now says \"influyen en\", the same as segment 14 for the identical English \"shape\".",
+  "F42": "rejected: segment 1 is the page description, 160 characters long, exactly at the limit, so neither the proposed gloss on \"gastar\" nor changing \"los estudios\" to \"nuestros estudios\" (nine more characters) fits. The page is the site's own, so \"los estudios\" is read as ours, and the term \"spent\" is explained in the body of the page and the study descriptions.",
+  "F43": "fixed: segment 20: \"con un tamaño de escalón, y menos frecuente con uno más fino\" now says \"cuando para el bitcoin se contaban como redondos los múltiplos de una unidad mayor, y menos frecuente cuando se contaban los de una unidad más fina\", so the two units are what decides which amounts count as round. 2025 unchanged.",
+  "F44": "fixed in part: segment 23 bracket now says \"se gastaron con más frecuencia\", so it is not read as more bitcoin spent. The years \"2014–25\" are not repeated in the bracket: the English title kept as the link text already contains them, and repeating the digits would give the translation more digits than the English and fail the number check.",
+  "F46": "fixed: segment 41: \"cayeron en cifras redondas ... más que en los importes vecinos\" now \"coincidieron con cifras redondas en dólares con más frecuencia que los importes vecinos\", and \"atrajeron un exceso mucho menor\" now \"el exceso fue mucho menor\", so the comparison is of how often. 10 000, 2020 and 2026 unchanged.",
+  "F47": "fixed: segment 62: the study citation now keeps the exact English title as the link text and adds the Spanish title in square brackets. \"monedas diminutas\" is kept for \"tiny coins\", the word used for \"tiny\" across the site."
  },
  "carried_over": [
   {
@@ -373,7 +463,8 @@
     2,
     24
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "c912e02a23344762c11903cc160485efcc58f044fe642c40a13ce69ea1d76e3c",
@@ -446,6 +537,30 @@
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-28",
    "english": true
+  },
+  {
+   "from_translation_sha256": "9b815346c7c66bcf1f8db77c396a0cf9f164304115f95a51ff9dff96fc8a872d",
+   "date": "2026-12-28",
+   "segments": 14,
+   "delta": [
+    15,
+    33,
+    35,
+    50,
+    51,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    64,
+    67,
+    73
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
@@ -505,7 +620,7 @@
   "1f4f104a5827",
   "304088ee12e8",
   "f2519042f53e",
-  "fa31e72226f7",
+  "6d9e88d9d4f7",
   "63dd68f866fa",
   "bb472e99b2ce",
   "2e1ea762d6c2",
@@ -594,6 +709,77 @@
     "F35",
     "F36",
     "F37"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    15,
+    33,
+    35,
+    50,
+    51,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    64,
+    67,
+    73
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13611,
+   "tokens_out": 3047,
+   "cost_usd": 0.0288,
+   "verdict": "Publish as a labelled translation only after the fixes below. The most consequential changes concern what the study counted in segment 33 and the strength of the claim in segment 67.",
+   "findings": [
+    "F38",
+    "F39",
+    "F40",
+    "F41"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    15,
+    21,
+    24,
+    29,
+    33,
+    35,
+    42,
+    49,
+    50,
+    51,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    63,
+    64,
+    65,
+    66,
+    73,
+    85
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14329,
+   "tokens_out": 5925,
+   "cost_usd": 0.044,
+   "verdict": "Only after the fixes below. Segment 24 drops the study period and leaves the spending comparison ambiguous, segment 63 drops the required English title, and several summaries need clearer wording about what was measured.",
+   "findings": [
+    "F42",
+    "F43",
+    "F44",
+    "F45",
+    "F46",
+    "F47"
    ]
   }
  ]

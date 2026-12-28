@@ -47,3 +47,24 @@ Only after the fixes below. The search description changes the timing and compar
   Proposed fix: Kami menggunakan rantai blok (blockchain) publik Bitcoin untuk melakukan analisis yang masing-masing berfokus pada satu pertanyaan.
 - **F14** (major, segment 15): “Lihat ukuran” leaves readers guessing what is being sized. The link refers to the available scales of commissioned analysis.  
   Proposed fix: <a href="/work-with-us/">Lihat pilihan skala analisis dan contoh pertanyaan</a>
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 9, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The description changes the timing and comparison behind the finding and leaves unclear what mostly disappeared. The commissioned-research text also needs corrections to the data selection, terminology, and link label.
+
+- **F15** (critical, segment 2): “Sejam” drops “about,” making the timing sound exact.  
+  Proposed fix: sekitar satu jam
+- **F16** (critical, segment 2): “Daripada sebelum atau sesudahnya” drops “just” on both sides, broadening the comparison beyond the times immediately before and after the roughly one-hour mark.  
+  Proposed fix: daripada sesaat sebelum atau sesaat sesudah titik waktu itu
+- **F17** (critical, segment 2): “Kemudian, sebagian besar hilang” drops “years” and fails to name what mostly disappeared. On its own, it can sound as though most of the coins disappeared, rather than most of the excess in the coin count.  
+  Proposed fix: Bertahun-tahun kemudian, sebagian besar kelebihan jumlah koin yang dibelanjakan sekitar satu jam setelah tiba itu sudah hilang.
+- **F18** (major, segment 2): In the standalone description, “koin bitcoin dibelanjakan” can be read as whole bitcoins used to make purchases. The glosses in the body do not travel with the description.  
+  Proposed fix: koin bitcoin (potongan bitcoin yang terpisah) dibelanjakan (dipindahkan)
+- **F19** (major, segment 13): “Pengelompokan data yang berbeda” limits “a different cut of the data” to regrouping, whereas the English also allows selecting a different subset of the data.  
+  Proposed fix: Ingin hal ini diuji untuk periode yang berbeda atau pada bagian data yang dipilih dengan cara berbeda?
+- **F20** (major, segment 14): “Blockchain Bitcoin” switches to an English term for the same record called “rantai blok” elsewhere on this page.  
+  Proposed fix: Kami menganalisis data dari rantai blok Bitcoin yang terbuka untuk umum, dengan satu pertanyaan per analisis.
+- **F21** (major, segment 15): “Pilihan cakupan” suggests choices about what the analysis will cover. “The sizes” refers to the available scales of commissioned work, distinct from the final scope agreed in writing.  
+  Proposed fix: <a href="/work-with-us/">Lihat pilihan skala analisis dan contoh pertanyaan</a>

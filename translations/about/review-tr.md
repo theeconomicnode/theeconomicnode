@@ -30,3 +30,14 @@ Only after the fixes below. Several passages could mislead readers about who mak
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [5, 24, 37, 44] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The translation should make clear which event the timestamp dates and whose public record is used to test claims about Bitcoin’s economy.
+
+- **F10** (major, segment 24): “Bunun ne zaman yapıldığını” leaves it unclear whether the proof dates the plan’s preparation or its recording on Bitcoin’s ledger. “Zaman damgasının … geldiğini” does not resolve that distinction: the comparison is between when the proof was recorded and when the confirming analysis was run.  
+  Proposed fix: Planın tarihli bir kanıtını (zaman damgası) Bitcoin'in herkese açık defterine de kaydettiğimiz çalışmalarda, bu kanıt kaydın ne zaman yapıldığını gösterir; <a href="/methods/timestamps/">zaman damgası kaydı</a>, yayımlanan her çalışmanın test planını listeler ve o planın zaman damgasının doğrulama analizinden önce mi sonra mı kaydedildiğini belirtir.
+- **F11** (major, segment 37): In “herkese açık kaydıyla sınıyoruz,” the owner of the record is unclear. The English uses Bitcoin’s own public record as the evidence against which people’s statements are tested.  
+  Proposed fix: İnsanların Bitcoin ekonomisi hakkında söylediklerini Bitcoin'in herkese açık kaydıyla karşılaştırarak sınıyoruz ve kullandığımız verilere ve önceki çalışmalara atıf yapıyoruz.

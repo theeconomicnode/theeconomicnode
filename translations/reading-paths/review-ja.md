@@ -101,3 +101,59 @@ Only after the fixes below. The translation changes several findings or limitati
   Proposed fix: マイナー一人またはマイナーの一グループが、ほかと協調せずに行動した可能性は排除できません。
 - **F41** (major, segment 85): 「毎週月曜日に…短いメールをお送りします」gives the day but does not preserve the explicit promise of one email each Monday.  
   Proposed fix: 毎週月曜日に、その週の新しいビットコイン研究をまとめた短いメールを一通お送りします。ワンクリックで配信を停止できます。アドレスを販売することはありません。
+
+## Minimal-diff review, 2026-12-28
+
+Segments [21, 29, 32, 34, 35, 42, 49, 50, 51, 56, 57, 59, 61, 64, 66, 73] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The changed segments need corrections to the comparison periods, the scope of the on-chain measurements, and the wording of two findings and a limitation.
+
+- **F42** (critical, segment 29): 「2013〜16年のコイン」 can mean coins created in 2013–16. The English uses 2013–16 as the period in which spending was observed, comparing coins at the same age.  
+  Proposed fix: ビットコインでは、コインが作られてからの経過時間をそろえて比べると、2023–25年の少額のコインは、2013–16年に観察されたコインより頻繁に使われました。
+- **F43** (critical, segment 29): 「使われた分は減りました」 can read as a decline in the absolute amount spent. The comparison is with the stock of bitcoin that already existed.  
+  Proposed fix: 一方、すでに存在していたビットコインのうち、使われた割合は低くなりました。
+- **F44** (major, segment 32): In the standalone title, 「より多くの鍵を指定するロック」 does not make clear that the lock sets the conditions for using the coin. A reader should not have to know Bitcoin's locking terminology to understand the question.  
+  Proposed fix: ［ビットコインでは、金額の大きいコインのほうが、使うための条件に記されている鍵の数が多いのでしょうか］
+- **F45** (critical, segment 42): 「出現頻度の差」 gives an undirected gap. The English compares the excess at round figures over nearby figures, not just how far apart the frequencies were.  
+  Proposed fix: 同じ範囲で比べると、切りのよい額の出現頻度がそのすぐ前後の額を上回る度合いは、ユーロ、円、ポンド、人民元では米ドルの場合よりはるかに小さかったです。
+- **F46** (major, segment 49): 「ビットコインにトランザクションのまとまりが追加される」 reads as though batches are added to the currency. The standalone summary needs to make clear that Bitcoin records transactions in batches and that the pace of recording is what varied.  
+  Proposed fix: 2016年から2024年にかけて、ビットコインでトランザクションがひとまとまりずつ記録されるペースが遅かったときは、手数料が高い傾向にありました。
+- **F47** (major, segment 56): 「ビットコインの記録に現れてから約一時間後に使われた」 puts the arrival on Bitcoin's record but leaves the later use unspecified. The English also locates the measured spending on Bitcoin.  
+  Proposed fix: 2015年からの四年間、ビットコインでは、記録に現れてから約一時間後に使われた（記録上で移動した）コインの数が予想を上回りました。
+- **F48** (major, segment 57): 「届いてから」 can imply receipt by a person, and 「いつになく」 can suggest a comparison with other calendar periods. The question is whether spending at the one-hour mark after bitcoin appeared in the record was unusually frequent, and whether that pattern persisted.  
+  Proposed fix: <b>このパスに入っている理由：</b>次の問いを検証しています。ビットコインでは、記録に現れてから一時間後に使われる頻度が通常より高かったのでしょうか。その傾向は続いたのでしょうか。
+- **F49** (critical, segment 64): 「コインの半数近く」 omits what the fraction is of: Bitcoin's coins, not an unspecified set of coins.  
+  Proposed fix: ビットコインの全コインのうち半数近くで、手数料がコイン自体の金額を上回ることになります。
+- **F50** (critical, segment 73): 「マイナー一人」 narrows the limitation to an individual person. The English does not rule out a single miner acting independently, whether that miner is a person or an organization.  
+  Proposed fix: <b>示していないこと：</b>単独のマイナーがほかと協調せずに行動した可能性も、マイナーの一グループがほかと協調せずに行動した可能性も排除できません。また、意味があるとあらかじめ定めた大きさより小さい影響も、除外できません。
+
+## Minimal-diff review, 2026-12-28
+
+Segments [21, 24, 29, 32, 34, 35, 42, 49, 50, 51, 56, 57, 59, 61, 63, 64, 65, 66, 70, 73, 75, 85] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The revised segments need to preserve the stated periods and comparison measures, distinguish observed results from possibilities, and restore the required citation format for the translated study title.
+
+- **F51** (critical, segment 24): 「この期間」 replaces the explicit 2014–25 period with a reference that the Japanese title cannot resolve on its own. 「より多く使われた」 can mean a greater quantity was used rather than a higher frequency, and 「大きなコイン」 does not identify Bitcoin in the Japanese title.  
+  Proposed fix: <a class="pt" href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [ビットコインでは、2014–25年に金額の大きいコインのほうが頻繁に使われましたが、最近はその差が縮まっています]
+- **F52** (critical, segment 29): 「使われた分は減りました」 can be read as a decrease in the absolute amount of bitcoin moved. The finding is about the share of already-existing bitcoin that was moved.  
+  Proposed fix: 一方、すでに存在していたビットコインのうち、使われたビットコインが占める割合は、以前の期間より低くなりました。
+- **F53** (critical, segment 42): 「出現頻度の差」 leaves the direction of the comparison unstated. The English describes a smaller excess at round figures in the other currencies, not just a smaller gap in either direction.  
+  Proposed fix: ユーロ、円、ポンド、人民元では、切りのよい額がそのすぐ前後の額より多く見られる度合いは、米ドルの場合よりはるかに小さかったです。
+- **F54** (critical, segment 50): 「遅かった二週間には」 can read as a single two-week stretch. The finding compares two-week periods, each against the immediately preceding period.  
+  Proposed fix: <b>このパスに入っている理由：</b>2016年から2024年までを二週間単位で比べると、ブロックの追加ペースが直前の期間より遅かった期間には、手数料率が高い傾向にありました。上昇率が最も大きかったのは、手数料率の低い層でした。
+- **F55** (major, segment 57): 「届いてから」 can suggest receipt by a person, although the study measures movement in Bitcoin's record. 「いつになく」 can also suggest a historical comparison rather than an unusually high frequency at the one-hour mark.  
+  Proposed fix: <b>このパスに入っている理由：</b>次の問いを検証しています。ビットコインが記録に現れてから一時間後に使われる（移動する）頻度は、見込まれる水準を上回っていたのでしょうか。その傾向は続いたのでしょうか。
+- **F56** (major, segment 63): The link replaces the study's exact English title instead of retaining it and appending the Japanese title in square brackets. In the Japanese title, 「小さなコインが持つ価値」 obscures that the coins contain tiny amounts of bitcoin and that the comparison is with those amounts.  
+  Proposed fix: <a class="pt" href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold?</a> [ビットコインで新しい署名を使うと、ごく少額のコインでは手数料がコイン自体の金額を上回るのでしょうか]
+- **F57** (critical, segment 64): 「コインの半数近く」 omits the denominator's scope: the English says nearly half of Bitcoin's coins, not nearly half of an unspecified set of coins.  
+  Proposed fix: 手数料の単価を一つに固定したモデルで、新しい署名のうち最もデータ量が少ないものを使うと仮定すると、ビットコインのコインの半数近くで、手数料がコイン自体の金額を上回ることになります。該当するコインはすべてごく少額です。
+- **F58** (major, segment 65): 「小さなコイン」 does not clearly identify a coin with a small bitcoin amount, and 「そのコインの持つ価値」 can suggest market value rather than the amount the coin contains.  
+  Proposed fix: ビットコインで新しい署名を使うと、少額のコインをトランザクションに加える費用が、そのコイン自体の金額を上回るのでしょうか。
+- **F59** (critical, segment 70): 「遅らせることができました」 can be read as saying that miners managed to slow block production. The English states that they had the ability to do so together and separately asks whether they did.  
+  Proposed fix: <a class="pt" href="/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/">Bitcoin&#x27;s miners could slow it down together. Did they?</a> [ビットコインのマイナーが協調すれば、ブロックの生成を遅らせることは可能でした。実際に遅らせたのでしょうか]
+- **F60** (critical, segment 73): 「マイナー一人」 narrows the limitation to an individual person. The English covers any single miner acting alone, including a mining operator that is not a person.  
+  Proposed fix: 単独のマイナー、または一つのマイナー集団が、ほかと協調せずに行動した可能性は排除できません。
+- **F61** (major, segment 75): 「ブロックの生成が遅かった」 can mean that producing an individual block took longer. The comparison is about the pace at which blocks arrived, and the finding is that fee rates were higher at the slower pace.  
+  Proposed fix: <b>このパスに入っている理由：</b>ブロックが追加されるタイミングを利用者の視点から調べています。ブロックの追加ペースが遅かったときは、手数料率がより高い水準にありました。
+- **F62** (critical, segment 85): 「毎週月曜日に……短いメールをお送りします」 gives the schedule but does not explicitly preserve the promise of one email each Monday.  
+  Proposed fix: 毎週月曜日に、その週の新しいビットコイン研究をまとめた短いメールを1通お送りします。

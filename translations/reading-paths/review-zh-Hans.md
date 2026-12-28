@@ -106,3 +106,60 @@ Only after the fixes below. The translation changes several comparisons and limi
   Proposed fix: 奖励和规则会影响比特币系统中发生的事情吗？
 - **F43** (critical, segment 73): “小于我们预先设定的重要程度” compares effects with a level of importance. The limitation is about effects whose magnitude falls below the threshold set in advance for what would matter.  
   Proposed fix: <b>本研究未显示的：</b>本研究无法排除某一位矿工或某一组矿工单独行动的情况。我们事先定下了影响要达到多大才算重要；本研究也无法排除幅度低于这一门槛的影响。
+
+## Minimal-diff review, 2026-12-28
+
+Segments [15, 29, 33, 35, 42, 50, 57, 59, 60, 61, 64, 67, 73] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The translation needs to preserve which period and unit the findings refer to, distinguish what the records show from what may exist, and keep the final question from overstating the role of rewards and rules.
+
+- **F44** (critical, segment 29): “当时” can point to 2013–16, the period just mentioned, rather than 2023–25. “被花费的部分更少” can also be read as a smaller absolute quantity rather than a smaller share of the bitcoin that already existed.  
+  Proposed fix: 2023–25 年，小额币被花费的频率高于 2013–16 年存在时间相同的币；但与较早时期相比，已有比特币中被花费的比例更低。原因尚未弄清。
+- **F45** (critical, segment 33): “带有列出多个密钥的锁的比例” states how often the coins had such a lock, but the finding is about how often the record showed one. The distinction matters because some locks may not be visible.  
+  Proposed fix: 2017–25 年，研究统计了比特币上单独被花费的币中，记录显示其锁定脚本列有多个密钥的比例。金额中等的币的这一比例是金额极小的币的四倍多；有些这样的锁定脚本可能无法从记录中看出来。
+- **F46** (major, segment 35): “它的锁” switches from the study’s “锁定脚本” to a generic lock, making it unclear which security feature the limitation concerns.  
+  Proposed fix: <b>它没有说明的：</b>一枚币所含的比特币数额不代表任何人的财富，它的锁定脚本也不是衡量这枚币当时有多安全的指标。
+- **F47** (major, segment 42): “按美元计时” and “按欧元、日元、英镑和人民币计时” can read as references to timing. Bare “整额” can also be mistaken for any whole-unit amount rather than the round figures compared with nearby amounts.  
+  Proposed fix: 2020 年至 2026 年 11 月，价值低于 10,000 美元的比特币金额折算成美元后，落在整十、整百等整额上的频次高于落在相邻金额上的频次；折算成欧元、日元、英镑或人民币后，整额和相邻金额之间的这一频次差距则小得多。
+- **F48** (major, segment 57): “到账” implies that funds were credited to someone’s account. The English asks how soon bitcoin moved after it appeared on the chain, without identifying an account or a recipient.  
+  Proposed fix: <b>为什么列入此路径：</b>它检验这样一个问题：比特币在链上出现一小时后，被花费的频率是否异常偏高？这种现象是否持续了下去？
+- **F49** (critical, segment 60): “所含比特币不足 0.01” leaves the threshold’s unit implicit. The English explicitly measures the amount in each coin in bitcoin.  
+  Proposed fix: 在比特币上，2018–25 年间接受检验的五个年份中，分摊到金额不足 0.01 比特币的币上的手续费份额，约为这些币所占比特币份额的 60 至 140 倍。
+- **F50** (critical, segment 61): “所含比特币不足 0.01” again leaves the unit implicit. The question sets a threshold of 0.01 bitcoin per coin, not a threshold on the number of coins.  
+  Proposed fix: <b>为什么列入此路径：</b>它检验这样一个问题：在比特币上，分摊到金额不足 0.01 比特币的币上的手续费份额，是否高于这些币所占的比特币份额？
+- **F51** (major, segment 64): “币所需的手续费” does not say what incurs the fee and can read as a cost of holding the coins. The modeled cost is the fee to spend them.  
+  Proposed fix: 在按同一固定单价计算手续费的模型中，若采用占用区块空间最少的新签名，比特币上近一半的币被花费时，所需的手续费会超过各枚币所含的比特币数额；这些币的金额都极小。
+- **F52** (critical, segment 67): “决定了” asks whether rewards and rules determine what happens, a stronger and more settled causal claim than the English question about whether they shape what happens. The identical question in segment 15 already uses “影响”.  
+  Proposed fix: 奖励和规则会影响比特币系统中发生的事情吗？
+
+## Minimal-diff review, 2026-12-28
+
+Segments [15, 21, 25, 29, 33, 35, 41, 42, 49, 50, 57, 59, 60, 61, 63, 64, 65, 66, 70, 73, 85] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The translation needs to make clear what is being compared, distinguish fees assigned in the analysis from fees actually borne, and restore the English title in segment 63.
+
+- **F53** (major, segment 21): “一种步长” and “更细的步长” leave a standalone reader guessing what the steps measure. They are the intervals used to decide which amounts count as round.  
+  Proposed fix: 2025 年，按一种金额间隔判断什么算整额时，以美元计为整额的比特币金额比以比特币计为整额的更常见；改用更小的金额间隔时，情况相反。
+- **F54** (critical, segment 25): “在所含比特币数额相同的情况下” can be read as saying the individual large and small coins contained the same amount. The comparison is between groups containing equal total amounts of bitcoin.  
+  Proposed fix: 近来这一差距已缩小，但纵观这十二年，按相同的比特币总量比较，大额币被花费的频率高于小额币。
+- **F55** (major, segment 41): “与整额美元相符” does not clearly convey that the bitcoin amount itself comes to a round figure when expressed in dollars. The translated title also spells out the example as “五十” instead of retaining the digits.  
+  Proposed fix: <span class="badge b-study">研究</span> <span class="muted">2026年12月19日</span>
+<a class="pt" href="/research/which-currencies-do-bitcoin-amounts-round-to/">Do Bitcoin amounts match round dollar figures, like $50?</a> [比特币金额换算成美元后，是否恰好是 50 美元这样的整额？]
+- **F56** (major, segment 42): “按美元计时” and “按欧元、日元、英镑和人民币计时” can be misread as referring to timing. The comparison is between round figures and neighboring amounts after expressing the same bitcoin amounts in each currency.  
+  Proposed fix: 2020 年至 2026 年 11 月，在价值低于 10,000 美元的比特币金额中，换算成美元后，整额比相邻金额更常见；换算成欧元、日元、英镑或人民币后，整额相对于相邻金额多出的幅度要小得多。
+- **F57** (major, segment 49): “比特币添加交易批次” can sound like a reference to a transaction-batching feature. The English means that Bitcoin recorded successive groups of transactions more slowly.  
+  Proposed fix: 2016 年至 2024 年，比特币把一批批交易记入区块链的速度较慢时，手续费往往较高，其中较低的手续费按百分比计算涨幅最大。
+- **F58** (major, segment 57): “到账” suggests that someone received bitcoin into an account. The study question concerns when bitcoin arrived in the on-chain record and was then moved, not whether anyone received a payment.  
+  Proposed fix: <b>为什么列入此路径：</b>它检验这样一个问题：一笔比特币记入区块链后一小时，被花费（即在链上被转移，不一定是支付）的频率是否异常高？这种情况持续了吗？
+- **F59** (major, segment 60): “分摊到……的币” can read as saying those coins bore a share of the fees. The finding concerns the fees assigned to those coins in the analysis.  
+  Proposed fix: 在比特币网络上，2018–25 年间纳入检验的五个年份里，分析把一部分手续费归到每枚所含比特币不足 0.01 BTC 的币。这部分手续费占总手续费的份额，约为这类币所占比特币份额的 60 至 140 倍。
+- **F60** (major, segment 61): “所分摊到的手续费份额” blurs the distinction between assigning fees to coins in the analysis and determining who actually bore those fees.  
+  Proposed fix: <b>为什么列入此路径：</b>它检验这样一个问题：在比特币网络上，分析中归到每枚所含比特币不足 0.01 BTC 的币的手续费份额，是否高于这类币所占的比特币份额？
+- **F61** (major, segment 63): The link replaces the required English title rather than retaining it and appending the translation. The Chinese also broadens “tiny” to “小额” and makes “签名……更贵” sound like a price for the signature itself rather than the fee required to use it.  
+  Proposed fix: <span class="badge b-study">研究</span> <span class="muted">2026 年 12 月 26 日</span>
+<a class="pt" href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold?</a> [若采用新的比特币签名，花费金额极小的币所需的手续费，会超过这些币各自所含的比特币数额吗？]
+- **F62** (major, segment 65): “成本超过它本身所含的价值” leaves both sides of the comparison vague: the reader could take it to mean general costs versus market value. The question is whether the fee for adding a coin to a transaction would exceed the bitcoin it contains.  
+  Proposed fix: <b>为什么列入此路径：</b>它检验这样一个问题：若采用新的比特币签名，把一枚小额币加入交易所需的手续费，会超过这枚币所含的比特币数额吗？
+- **F63** (major, segment 70): “有可能联手拖慢它” can sound like speculation about whether miners might cooperate, rather than a statement that they could do so. “拖慢它” also leaves a standalone reader unsure what would slow down.  
+  Proposed fix: <span class="badge b-study">研究</span> <span class="muted">2026年12月17日</span>
+<a class="pt" href="/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/">Bitcoin&#x27;s miners could slow it down together. Did they?</a> [比特币矿工可以联手让区块来得更慢。他们这样做了吗？]

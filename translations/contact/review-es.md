@@ -24,3 +24,21 @@ Solo después de aplicar las correcciones indicadas. La traducción debe conserv
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [18] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. The link to the commissioned-research page needs its Spanish title alongside the English title.
+
+- **F7** (major, segment 18): The link label “Work With Us” is left entirely in English. It omits the Spanish title “Trabaje con nosotros,” which appears in the reviewed context and must accompany the English title when the page is cited.  
+  Proposed fix: <a href="/work-with-us/">Work With Us [Trabaje con nosotros]</a>
+
+## Minimal-diff review, 2026-12-28
+
+Segments [14, 18] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. The Spanish link in segment 18 needs to identify the page using the same wording as the section heading.
+
+- **F8** (major, segment 18): The link label “Work With Us” omits the Spanish title “Trabaje con nosotros,” used in segment 17. The glossary requires the exact English title followed by its Spanish translation in square brackets.  
+  Proposed fix: <a href="/work-with-us/">Work With Us [Trabaje con nosotros]</a>

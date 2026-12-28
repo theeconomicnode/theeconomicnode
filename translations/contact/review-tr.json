@@ -1,8 +1,8 @@
 {
  "page": "/contact/",
  "lang": "tr",
- "translation_sha256": "0f0bab319b973ae8a8c5041a4b4c5635628169f975a353e50d6e79c2820b4e4d",
- "source_sha256": "7666014d0e7431479832e8cba4ccb052286fb6dda517d65d107ba0424327ac5b",
+ "translation_sha256": "ca7604ee7ebf868ad6988065efed16fc954baf3a94227f1096337ad808006b75",
+ "source_sha256": "64cb42e43dd3d7681a32f406c5304b815f1f339d933bf22a1fded2eee3559ac0",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -78,6 +78,54 @@
    "segment": 22,
    "problem": "“Şirketlerin incelemeleri veya onayları” can read as reviews or approvals issued by companies. The English excludes reviewing or endorsing the listed products, tokens or companies.",
    "fix": "Ürünleri, tokenları ya da şirketleri incelemek veya bunları tavsiye etmek."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“Güvendiğiniz bir iddianın ya da ölçütün ayakta kalıp kalmadığını” shifts practical reliance to trust and makes the test sound like a question of whether the claim or measure survives, rather than whether it withstands scrutiny.",
+   "fix": "esas aldığınız bir iddianın ya da ölçütün sağlam olup olmadığını sınayabilir",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 18,
+   "problem": "The link text “Work With Us” gives only the English page title. A Turkish reader cannot match it to the reviewed label “Bizimle çalışın”; the glossary requires the Turkish title in brackets when naming one of the site's pages.",
+   "fix": "<a href=\"/work-with-us/\">Work With Us [Bizimle çalışın]</a> sayfasında",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 14,
+   "problem": "In “Kısıtsız araştırma desteği, kurumsal finansman ve hibe önerileri,” “önerileri” can read as applying only to grants, although the English invites proposals for all three kinds of support. “Kurumsal finansman” can also be read as corporate finance rather than funding from institutions.",
+   "fix": "Kullanımına kısıtlama getirilmeyen araştırma desteği, kurumlardan sağlanan finansman ve hibeler için öneriler.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 14,
+   "problem": "“Asla belirleyemezler” says funders cannot determine the method, findings or publication decision. The English rules out funder control, not just the power to make the final determination.",
+   "fix": "Fon sağlayanlar bir soru önerebilir; ancak yöntem, bulgular veya bir çalışmanın yayımlanıp yayımlanmayacağı hiçbir zaman fon sağlayanların kontrolünde değildir.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“Güvendiğiniz bir iddianın ya da ölçütün ayakta kalıp kalmadığını” substitutes trust for reliance and uses a literal metaphor that obscures what is being tested: whether the claim or measure is valid under scrutiny.",
+   "fix": "esas aldığınız bir iddianın ya da ölçütün geçerliliğini sınayabilir",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 18,
+   "problem": "The link says only “Work With Us,” omitting the required bracketed Turkish title and making the page name inconsistent with the nearby heading “Bizimle çalışın.”",
+   "fix": "<a href=\"/work-with-us/\">Work With Us [Bizimle çalışın]</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -90,7 +138,13 @@
   "F5": "rejected: wording preference; \"basın görüşmeleri\" renders the English wording and does not narrow the offer",
   "F6": "rejected: wording preference; the heading renders \"What we can't help with\" and the list below names the topics",
   "F7": "rejected: wording preference; the item renders \"Reviews or endorsements of products, tokens or companies\" as a list entry",
-  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F8": "fixed: segment 18 now reads \"dayandığınız bir iddianın ya da ölçütün sağlam olup olmadığını sınayabilir\", so \"rely on\" is reliance rather than trust and the test is about soundness",
+  "F12": "fixed: same change as F8 in segment 18; \"dayandığınız ... sağlam olup olmadığını sınayabilir\" replaces the literal \"ayakta kalıp kalmadığını\" and says what is tested",
+  "F9": "fixed: segment 18 now writes \"Work With Us [Bizimle çalışın]\", the English title plus the Turkish title in brackets, as the glossary requires for our own pages",
+  "F13": "fixed: same as F9; the link text in segment 18 now carries the bracketed Turkish title \"Bizimle çalışın\", matching the heading in segment 17",
+  "F10": "fixed: segment 14 now reads \"Kullanımına kısıtlama getirilmeyen araştırma desteği, kurumlardan sağlanan finansman ve hibeler için öneriler\", so proposals cover all three kinds and \"kurumlardan sağlanan finansman\" is institutional funding, not corporate finance",
+  "F11": "fixed: segment 14 now says the method, findings and publication are never under the funders' control (\"üzerinde asla denetimleri yoktur\"), which is the English \"never control\" and keeps the three restrictions separate"
  },
  "carried_over": [
   {
@@ -100,13 +154,85 @@
    "delta": [
     14
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "7f1c6eeefafbab7da53e5d24d3d5e3a533b0018e97e58ea99b39458c5298446f",
    "date": "2026-12-26",
    "segments": 1,
    "reason": "English changed only in spelling, link addresses or spacing"
+  },
+  {
+   "from_translation_sha256": "0f0bab319b973ae8a8c5041a4b4c5635628169f975a353e50d6e79c2820b4e4d",
+   "date": "2026-12-28",
+   "segments": 1,
+   "delta": [
+    18
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  }
+ ],
+ "read_segments": [
+  "95eb85c938da",
+  "4c131037410c",
+  "58e3e673d298",
+  "7dd3ca96f2b7",
+  "237399d4d0b0",
+  "698c634b88f2",
+  "3f8362d418b7",
+  "9516c95d43e7",
+  "af02c7c98864",
+  "ab76ac241297",
+  "c22fd774c7ec",
+  "ac6ddae3ceab",
+  "651db0de434b",
+  "bd87327fa960",
+  "1494dcf2e48e",
+  "85b8894266d0",
+  "d62b7da08e69",
+  "fafee3736250",
+  "4db59586754a",
+  "99a4cc9e0ddd",
+  "013359b63eaf",
+  "8c1ca0d2a40d",
+  "b55d49489119"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    18
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11889,
+   "tokens_out": 954,
+   "cost_usd": 0.0167,
+   "verdict": "Only after the fixes below. Segment 18 needs to state clearly what the research would test and identify the linked page by its Turkish label.",
+   "findings": [
+    "F8",
+    "F9"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    14,
+    18
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12129,
+   "tokens_out": 1798,
+   "cost_usd": 0.0211,
+   "verdict": "Only after the fixes below. Segment 14 needs to clarify which kinds of funding proposals are invited and preserve the full restriction on funder control. Segment 18 needs clearer wording for testing a claim or measure and the Turkish title alongside the English page name.",
+   "findings": [
+    "F10",
+    "F11",
+    "F12",
+    "F13"
+   ]
   }
  ]
 }

@@ -53,3 +53,22 @@ Only after the fixes below. The description needs to make clear that the finding
   Proposed fix: <a href="/work-with-us/">Lihat pilihan cakupan dan contoh pertanyaan</a>
 - **F17** (major, segment 16): The link gives only “Penambang Bitcoin bisa bersama-sama memperlambat Bitcoin. Apakah mereka melakukannya?” A citation to the project's own study must retain the exact English title and append the Indonesian title in square brackets.  
   Proposed fix: Ditulis berdasarkan studi <a href="/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/">Bitcoin&#x27;s miners could slow it down together. Did they? [Penambang Bitcoin bisa bersama-sama memperlambat Bitcoin. Apakah mereka melakukannya?]</a>, 17 Desember 2026.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 9, 10, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The standalone description needs to make clear what happens every two weeks and what was averaged. The body also needs to distinguish the recorded block time from the act of stamping the block and identify which half of the data was tested.
+
+- **F18** (major, segment 2): In “kesulitan menemukan blok tiap dua minggu,” the two-week interval can be read as how often blocks are found rather than how often Bitcoin adjusts the difficulty.  
+  Proposed fix: Setiap dua minggu, Bitcoin menyesuaikan tingkat kesulitan untuk menemukan blok.
+- **F19** (major, segment 2): “Rata-rata dari 235 periode” leaves a standalone reader to guess what was averaged and drops the English attribution “we found.” The finding is about the size of the average slowdown, not an average of the periods themselves.  
+  Proposed fix: Dalam analisis atas 235 periode penyesuaian itu, kami tidak menemukan perlambatan rata-rata yang cukup besar untuk dianggap berarti.
+- **F20** (major, segment 8): In “seberapa sulit blok ditemukan setiap dua minggu,” the two-week interval can describe when blocks are found rather than when difficulty is adjusted.  
+  Proposed fix: Setiap dua minggu, Bitcoin menyesuaikan tingkat kesulitan untuk menemukan blok.
+- **F21** (critical, segment 8): “Pada separuh data yang diuji” can mean half of the data that underwent testing. The English refers to the half of the full dataset that was used for the test.  
+  Proposed fix: pada paruh data yang digunakan untuk pengujian
+- **F22** (critical, segment 8): “Blok terakhir suatu periode dicap sekitar 74 detik lebih lambat” can mean the act of stamping the block happened later. The 74 seconds refer to how much later the recorded timestamp was than expected.  
+  Proposed fix: cap waktu pada blok terakhir suatu periode menunjukkan waktu sekitar 74 detik lebih akhir daripada yang diperkirakan
+- **F23** (major, segment 13): “Pengelompokan data yang berbeda” specifically suggests regrouping the data. “A different cut of the data” also allows testing a differently selected subset.  
+  Proposed fix: Apakah Anda ingin pengujian ini dilakukan untuk periode lain atau pada bagian data yang dipilih dengan kriteria lain?

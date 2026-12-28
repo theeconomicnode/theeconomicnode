@@ -1,9 +1,9 @@
 {
  "page": "/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/",
  "lang": "pt-BR",
- "translation_sha256": "efbb6d8c557cc41433534cea00c2bea12b290a86b3c0015746dc0c62679d4133",
- "source_sha256": "86b6edbbdd92aae54cfdfa51929f7d9df906f332977b04db7382d2cb1511a58e",
- "round": 4,
+ "translation_sha256": "d989f9b2e8a16d3270518724cf3f048cce7b3836c93f7951a8187b70845b933a",
+ "source_sha256": "e050c76a0968867159d412a69599ef2a73a9bfd4bd8f84ad813cc1f71c4c4d07",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
@@ -96,6 +96,78 @@
    "problem": "In H4, “sustentada (descritiva)” can make “descritiva” qualify the hypothesis rather than the basis for its support. The English limits the support to a descriptive comparison.",
    "fix": "sustentada com base em uma comparação descritiva",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “são gastas mais vezes” can read as a count of purchases rather than a comparison of how often separate pieces of bitcoin moved. “A diferença estimada” also drops the authors’ attribution in “our estimate.”",
+   "fix": "Moedas grandes de bitcoin (porções separadas de bitcoin) são gastas (movimentadas, não necessariamente em pagamentos) com mais frequência que as pequenas? Sim, de 2014 a 2025. Mas nossa estimativa da diferença caiu de 54 vezes em 2014–19 para 6,5 vezes em 2023–25.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 14,
+   "problem": "“Por bitcoin em estoque” leaves it unclear whether the denominator is the overall stock or the quantity of bitcoin in each size group. The 39-fold result compares rates relative to the quantity in each group.",
+   "fix": "Em relação à quantidade de bitcoin contida em cada grupo, a frequência com que as maiores moedas foram gastas foi 39 vezes a das menores que testamos.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "“Bitcoin a bitcoin” can mean one bitcoin at a time, rather than a rate relative to the quantity of bitcoin in the large coins. “Se moveram menos” also leaves open whether less bitcoin moved or it moved less frequently.",
+   "fix": "As moedas grandes também foram gastas com menos frequência em 2026. Até 8 de dezembro, foram gastas cerca de 18 vezes por ano em relação à quantidade de bitcoin contida nelas, perto da taxa de 2023–25.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 73,
+   "problem": "“A quantia mantida em moedas” can suggest that people deliberately kept funds in those coins. The question is about the measured amount of bitcoin those coins contained.",
+   "fix": "Por que a quantidade de bitcoin contida nas moedas de 0,001 a 1 BTC cresceu tanto entre 2016 e 2025?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 103,
+   "problem": "“A criação acumulada menos o gasto” and “54% do gasto de b8” can read as deductions for expenditure. The stock is the balance of outputs created and spent, and the 54% is a share of the value moved out of b8, not a share of purchases or a count of outputs.",
+   "fix": "Use “o estoque de cada faixa é o saldo acumulado desde o bloco gênese: as saídas criadas menos as gastas, em número e em valor” and “54% do valor das saídas gastas na faixa b8 em 2020–22, idade média de 0,7 dia”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 272,
+   "problem": "“54 vezes mais vezes” obscures the exact multiplier: the English says about 54 times as often. “Para a quantidade que elas continham” also appears to qualify only the largest coins, but the comparison uses the quantity of bitcoin in each group.",
+   "fix": "Pela estimativa de uma única linha ajustada às oito faixas de tamanho, a frequência com que o bitcoin nas maiores moedas foi gasto, em relação à quantidade de bitcoin contida em cada faixa, foi cerca de 54 vezes a das menores em 2014–19, 38 vezes em 2020–22 e 6,5 vezes em 2023–25.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 322,
+   "problem": "The standalone alt text does not identify bitcoin in “tamanho de moeda,” and “Mais escuro significa gasto com mais frequência por bitcoin contido” leaves unclear what was spent and where the bitcoin used as the denominator was contained.",
+   "fix": "Mapa de calor das moedas de bitcoin, com uma linha por ano de 2014 a 2025, mais uma para 2026 até 8 de dezembro, e uma coluna por faixa de tamanho. Tons mais escuros indicam que as moedas foram gastas (movimentadas) com mais frequência por bitcoin contido na faixa. A faixa das maiores moedas (100 bitcoin ou mais por moeda) foi a mais escura na maioria dos anos, com pico de 106,8 vezes em 2022.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 332,
+   "problem": "The standalone alt text does not identify bitcoin in “tamanho de moeda,” and “Mais escuro significa gasto com mais frequência por bitcoin contido” leaves unclear what was spent and where the bitcoin used as the denominator was contained.",
+   "fix": "Mapa de calor das moedas de bitcoin, com uma linha por ano de 2014 a 2025, mais uma para 2026 até 8 de dezembro, e uma coluna por faixa de tamanho. Tons mais escuros indicam que as moedas foram gastas (movimentadas) com mais frequência por bitcoin contido na faixa. A faixa das maiores moedas (100 bitcoin ou mais por moeda) foi a mais escura na maioria dos anos, com pico de 106,8 vezes em 2022.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 383,
+   "problem": "“Foram gastas mais vezes [...] e bem menos” can read on its own as a change in the total number of spends. The English compares frequency across the two periods.",
+   "fix": "As moedas grandes de bitcoin foram gastas com mais frequência em 2020–22 e, depois, com bem menos frequência em 2023–25.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -111,7 +183,16 @@
   "F7": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
   "F8": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
   "F9": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
-  "F6": "rejected: superseded, this string has changed since this review; the changed text gets its own review"
+  "F6": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
+  "F10": "fixed in part: segment 2 now says \"nossa estimativa caiu de 54 vezes ... para 6,5\", restoring the authors' attribution. The glosses of coin and spent do not fit the 160-character description limit (the segment is at 159); they are given in the body segments of the page.",
+  "F11": "fixed: segment 14 now says \"Em relação à quantidade de bitcoin contida em cada grupo\", so the denominator is the bitcoin in each size group and not the overall stock.",
+  "F12": "fixed: segment 16 now says the coins \"foram gastas com menos frequência em 2026\" and \"por ano em relação à quantidade de bitcoin contida nelas\", replacing \"se moveram menos\" and \"bitcoin a bitcoin\".",
+  "F13": "fixed: segment 73 now asks why \"a quantidade de bitcoin contida em moedas de 0,001 a 1 BTC\" grew, the measured amount and not a deliberate holding.",
+  "F14": "fixed: segment 103 now says each band's stock is \"o saldo acumulado desde o bloco gênese: as saídas criadas menos as gastas\" and the 54% is of \"o valor das saídas gastas em b8\", so neither reads as expenditure.",
+  "F15": "fixed: segment 272 now says \"foi gasto, em relação à quantidade de bitcoin contida em cada grupo, com cerca de 54 vezes a frequência das menores\", dropping \"54 vezes mais vezes\" and applying the amount to both groups.",
+  "F16": "fixed: segment 322 now begins \"Mapa de calor das moedas de bitcoin\" and says darker means spent (moved) more often \"por bitcoin contido na faixa\".",
+  "F17": "fixed: segment 332 has the same text as segment 322 and now has the same wording: \"Mapa de calor das moedas de bitcoin\" and \"gasto (movimentado) com mais frequência por bitcoin contido na faixa\".",
+  "F18": "fixed: segment 383 now says the coins were spent \"com mais frequência em 2020–22 e com bem menos em 2023–25\", so it compares frequency and not a total number of spends."
  },
  "scope_segments": [
   1,
@@ -145,12 +226,37 @@
    ],
    "reason": "Email promise line reworded (founder pick Dec 27)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "efbb6d8c557cc41433534cea00c2bea12b290a86b3c0015746dc0c62679d4133",
+   "date": "2026-12-28",
+   "segments": 15,
+   "delta": [
+    2,
+    3,
+    14,
+    15,
+    16,
+    43,
+    73,
+    103,
+    244,
+    272,
+    319,
+    322,
+    332,
+    353,
+    383
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "a903ae05afe3",
-  "20b55f528b21",
-  "fdb0aa374ad1",
+  "a20d6723b6b5",
+  "358f122bdd96",
   "b752118d83a5",
   "a46f9c1ef148",
   "fb07267fe73a",
@@ -161,9 +267,9 @@
   "c8ec457c2de7",
   "5578c509e7bd",
   "6c6175fcd338",
-  "c3d73fe770fa",
-  "4b54e0d64bc3",
-  "075ea5d6f4de",
+  "6ddeb9493379",
+  "8ca09717a4cc",
+  "c66e7c4c9992",
   "fe9dafc0c633",
   "82b7c27ae33b",
   "44cbb243f91c",
@@ -190,13 +296,13 @@
   "c7e7655123f9",
   "fb270ee38cc9",
   "d9c695e152f6",
-  "df7b7ae3eec1",
+  "d55d69f1d09b",
   "aaabaf9f9a93",
   "b8590059ca83",
-  "3c84e3d91800",
+  "7d9aacec2127",
   "18e7f0cfdee1",
   "b8590059ca83",
-  "3c84e3d91800",
+  "7d9aacec2127",
   "8873b0907097",
   "0dfb659ae3c0",
   "35eca1aac6f7",
@@ -220,7 +326,7 @@
   "3be5bc0f1668",
   "a43f494fb5d5",
   "7659f351980a",
-  "3b326071e4ba",
+  "574beae21866",
   "c18c10408496",
   "7e9c0772a3bb",
   "a6cf9a027829",
@@ -419,7 +525,7 @@
   "52a965f26313",
   "1801afe1585d",
   "a095d9d29186",
-  "6cec76b412b3",
+  "c0c03314df09",
   "db8f3502642a",
   "5fbaf6b37175",
   "a837d2280aa7",
@@ -466,10 +572,10 @@
   "437e4c6bf5a6",
   "6492d00133a9",
   "d7f7e404ffe0",
-  "9434d00db015",
+  "f12406443e6a",
   "f4d002134185",
   "bef13f662ca7",
-  "890c5bacdf73",
+  "b1334ad9f04e",
   "a047905efebd",
   "a047905efebd",
   "a047905efebd",
@@ -479,7 +585,7 @@
   "a047905efebd",
   "a047905efebd",
   "1b6e1480e102",
-  "890c5bacdf73",
+  "b1334ad9f04e",
   "a047905efebd",
   "a047905efebd",
   "a047905efebd",
@@ -530,7 +636,7 @@
   "3657e1accb31",
   "e48d7af33f8f",
   "b35f26319738",
-  "ddc1dbe42634",
+  "e34cc2041350",
   "751ad51a9b6e",
   "c9812d3a2187",
   "1801afe1585d",
@@ -654,6 +760,42 @@
     "F7",
     "F8",
     "F9"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    3,
+    14,
+    15,
+    16,
+    43,
+    73,
+    103,
+    244,
+    272,
+    319,
+    322,
+    332,
+    353,
+    383
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 16029,
+   "tokens_out": 6274,
+   "cost_usd": 0.0474,
+   "verdict": "Only after the fixes below. The translation needs to make clear that the reported frequencies are measured relative to the amount of bitcoin in each size group, and that spending means movement on the blockchain, not necessarily payment.",
+   "findings": [
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18"
    ]
   }
  ]

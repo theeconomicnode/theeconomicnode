@@ -80,3 +80,20 @@ Only after the fixes below. Several summaries obscure what was measured, which p
   Proposed fix: Em um modelo com um único preço fixo para calcular as taxas, a nova assinatura que ocupa menos espaço faria com que, para quase metade das moedas de bitcoin — todas de valor muito baixo —, a taxa para incluir cada moeda em uma transação superasse o valor contido nela.
 - **F30** (critical, segment 73): “Não exclui” and “também não exclui” say only that the study does not rule those possibilities out. The English explicitly says the study cannot rule either out.  
   Proposed fix: <b>O que não mostra:</b> O estudo não permite descartar a ação isolada de um minerador ou de um grupo de mineradores. Também não permite descartar efeitos menores do que a magnitude que definimos de antemão como relevante.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [33, 35, 50, 51, 56, 57, 59, 60, 61, 64, 73] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The translation needs to preserve the direction of the one-hour spending question, distinguish the cost of spending a coin from a charge for including it in a transaction, and state the study limitations without changing their scope.
+
+- **F31** (major, segment 33): “Trava” renames the on-chain feature called “bloqueio” in the study title and question, making it less clear that the result measures that same feature.  
+  Proposed fix: Replace “uma trava que listava várias chaves” with “um bloqueio que listava várias chaves” and “algumas travas desse tipo podem estar ocultas” with “alguns bloqueios desse tipo podem estar ocultos”.
+- **F32** (critical, segment 35): “Não é uma medida da riqueza de ninguém” makes the broader claim that a coin’s value is not a measure of wealth. The English says that the value of one coin is not itself anyone’s wealth. “Trava” also departs from “bloqueio” in the title and question.  
+  Proposed fix: <b>O que não mostra:</b> O valor de uma moeda não equivale à riqueza de uma pessoa, e seu bloqueio não mede quão segura ela estava.
+- **F33** (major, segment 57): “Com frequência incomum” can mean an unusually low or high frequency. “Unusually often” asks specifically whether spending was more frequent than expected.  
+  Proposed fix: <b>Por que está neste roteiro:</b> Testa esta pergunta: uma hora depois de chegar, o bitcoin era gasto com frequência maior do que a esperada, e esse padrão persistiu?
+- **F34** (major, segment 64): “A taxa para incluir cada moeda em uma transação” can read as a separate inclusion charge for each coin. The model compares what it would cost in fees to spend an existing coin with the value it contains.  
+  Proposed fix: Em um modelo com um único preço fixo para calcular as taxas, se fosse usada a nova assinatura que ocupa menos espaço, o custo em taxas para gastar a moeda superaria o valor nela contido para quase metade das moedas de bitcoin, todas de valor muito baixo.
+- **F35** (major, segment 73): “Ação isolada” can mean a one-off incident. “Acting alone” is about whether a miner or group acted independently, not how often it acted.  
+  Proposed fix: <b>O que não mostra:</b> O estudo não permite descartar que um minerador ou um grupo de mineradores tenha agido por conta própria. Também não permite descartar efeitos menores do que a magnitude que definimos de antemão como relevante.

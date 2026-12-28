@@ -45,3 +45,18 @@ Only after the fixes below. The description must make clear that the 39-fold com
   Proposed fix: <a href="/work-with-us/">काम के अलग-अलग दायरे और प्रश्नों के उदाहरण देखें</a>
 - **F13** (critical, segment 16): The bracketed Hindi title omits “In 2014–25,” the period to which the finding applies. The date after the title is the publication date, not the study period.  
   Proposed fix: यह उत्तर <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 में बिटकॉइन के बड़े सिक्के ज़्यादा बार खर्च हुए, पर हाल में यह अंतर कम हुआ] (14 दिसंबर 2026) पर आधारित है।
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 15, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The description and study summary need to distinguish coins being moved from payments and make the equal-amount comparison explicit. The translated study title also needs its date range.
+
+- **F14** (critical, segment 2): In the standalone description, “खर्च हुए” can be read as payments rather than recorded movements. “बराबर मात्रा के लिए” does not say that the comparison uses equal total amounts of bitcoin, and “39 गुना ज़्यादा बार” leaves the ratio less explicit than “39 times as often.”  
+  Proposed fix: बारह वर्षों में, बिटकॉइन की बराबर कुल मात्रा की तुलना करने पर, 100 बिटकॉइन या उससे ज़्यादा वाले सिक्कों (बिटकॉइन के अलग-अलग टुकड़ों) के खर्च होने की दर जाँचे गए सबसे छोटे सिक्कों की दर की लगभग 39 गुनी थी। यहाँ खर्च होने का मतलब है चेन (ब्लॉकचेन) पर आगे भेजा जाना, ज़रूरी नहीं कि भुगतान हो।
+- **F15** (critical, segment 8): “जो खर्च होने का इंतज़ार करता है” makes the coin sound like it actively waits, and “खर्च हुए” lacks the required explanation that a move need not be a payment. “उतने ही बिटकॉइन के लिए” leaves the basis of the comparison unclear, and “39 गुना ज़्यादा बार” does not express the ratio as directly as the English.  
+  Proposed fix: यहाँ सिक्का बिटकॉइन का एक अलग टुकड़ा है जो अभी खर्च नहीं हुआ है। खर्च होने का मतलब है चेन (ब्लॉकचेन) पर आगे भेजा जाना, ज़रूरी नहीं कि भुगतान हो। बारह वर्षों में, बिटकॉइन की बराबर कुल मात्रा की तुलना करने पर, बड़े सिक्कों (100 बिटकॉइन या ज़्यादा) के खर्च होने की दर जाँचे गए सबसे छोटे सिक्कों की दर की लगभग 39 गुनी थी।
+- **F16** (major, segment 8): “बड़े सिक्के तेज़ चले” can sound as if transactions carrying larger coins traveled faster, rather than that larger coins were moved sooner.  
+  Proposed fix: फिर भी बड़े सिक्के छोटे सिक्कों से जल्दी खर्च हुए।
+- **F17** (critical, segment 16): The bracketed Hindi title omits “In 2014–25.” The dates remain in the English link text, but the Hindi title does not give the study period or anchor “हाल में” to its later years.  
+  Proposed fix: [2014–25 में बिटकॉइन के बड़े सिक्के ज़्यादा बार खर्च हुए, लेकिन इस अवधि के अंतिम वर्षों में अंतर कम था]

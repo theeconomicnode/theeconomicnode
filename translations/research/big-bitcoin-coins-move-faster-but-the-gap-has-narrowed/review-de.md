@@ -42,3 +42,36 @@ Segments [98] only; the rest of the page keeps the review above. gpt-6.2-sol (Op
 Yes. The revised segment is faithful enough to publish as a labelled translation.
 
 None.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [1, 2, 3, 4, 14, 15, 16, 43, 45, 48, 73, 81, 103, 105, 231, 244, 272, 319, 322, 332, 353, 383, 426] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The standalone title needs to name Bitcoin, and several passages need to distinguish more clearly between coin counts, Bitcoin amounts, and rates measured against the amount in the stock. The reasons for excluding data and the limits of the transaction-structure check also need to match the English.
+
+- **F11** (major, segment 1): “Große Coins” leaves the standalone title without its subject: a reader cannot tell that these are separate pieces of Bitcoin. The glossary also requires Bitcoin to be named in titles that use “Coin”.  
+  Proposed fix: 2014–25 wurden große Bitcoin-Coins öfter ausgegeben als kleine; zuletzt war der Abstand geringer
+- **F12** (major, segment 2): “Der Abstand fiel laut Schätzung von 54-mal … auf 6,5-mal” drops the attribution to the authors and does not clearly say that the estimates are ratios of how often large and small coins were spent, not absolute differences.  
+  Proposed fix: Doch nach unserer Schätzung wurden große Bitcoin-Coins 2014–19 54-mal so oft ausgegeben wie kleine, 2023–25 noch 6,5-mal so oft.
+- **F13** (major, segment 14): The passage defines “Coin” but uses “ausgegeben” without explaining that it means moved on the blockchain, not necessarily used for a payment. If this is the first explanatory use on the page, a reader can mistake the finding for one about purchases.  
+  Proposed fix: At the first explanatory use, add: “Ausgegeben” heißt hier: auf der Blockchain weiterbewegt, nicht unbedingt als Zahlung.
+- **F14** (critical, segment 15): “Zwei Zählweisen nicht übereinstimmen” can mean that the counting methods differ. The reason for leaving out the middle years is that the two counts give different results.  
+  Proposed fix: Die mittleren Jahre lassen wir aus, weil dort zwei Zählungen zu unterschiedlichen Ergebnissen kommen.
+- **F15** (critical, segment 16): “Bitcoin für Bitcoin” is a literal rendering that does not explain what the annual rate of 18 is measured against. It is relative to the Bitcoin amount in the stock, not a rate for each individual coin.  
+  Proposed fix: Bis zum 8. Dezember wurden sie, bezogen auf den Bitcoin-Betrag im Bestand, etwa 18-mal pro Jahr ausgegeben. Das lag nahe am Wert für 2023–25.
+- **F16** (critical, segment 73): “Die Menge in Coins” can be read as a count of coins. The question is about the total Bitcoin amount contained in coins in the stated size range.  
+  Proposed fix: Warum nahm der gesamte Bitcoin-Betrag, der auf Coins von jeweils 0,001 bis 1 BTC entfiel, zwischen 2016 und 2025 so stark zu?
+- **F17** (major, segment 103): “Die Umschlagshäufigkeit zählt Coin-Bewegung” can read as a count of movement events. The value-turnover measure uses amounts; this sentence explains which movements are included.  
+  Proposed fix: In die Umschlagshäufigkeit gehen Bewegungen von Coins ein, auch interne Übertragungen und Wechselgeld.
+- **F18** (major, segment 105): “Zeitabhängigkeit gestützt” suggests a general dependence on time. “Era dependence” refers specifically to differences in the size gradient between the periods studied.  
+  Proposed fix: Unterschiede im Größengefälle zwischen den Zeiträumen gestützt
+- **F19** (major, segment 105): “Das Ergebnis von scan-2” can be read as an analytical result. The disclosure says P09 was frozen before the data produced by the scan were opened.  
+  Proposed fix: P09 wurde eingefroren, bevor die Ausgabedaten von scan-2 geöffnet wurden.
+- **F20** (critical, segment 319): “Einen Teil des Abstands … verursacht” does not clearly preserve the scope of “causes any of the gap”. The check does not show that transaction structure contributes at all to the difference in spending frequency.  
+  Proposed fix: Das zeigt nicht, ob der Transaktionsaufbau überhaupt dazu beiträgt, dass Coins je nach Größe unterschiedlich oft ausgegeben werden.
+- **F21** (major, segment 319): “Mit nur einem Coin als Input” adds an input-side restriction that the English phrase “one-coin sends” does not explicitly state.  
+  Proposed fix: In den einfachsten Transaktionen mit nur einem Coin waren 2023–25 beim Ausgeben nicht mehr die kleinen Coins die älteren (eine einzelne Schätzung, 0,78).
+- **F22** (major, segment 383): “Bis 2023–25 dann weit seltener” can read as saying the lower frequency applied throughout the time leading up to 2023–25. In the English, 2023–25 is the period in which the much lower frequency was observed.  
+  Proposed fix: Große Bitcoin-Coins wurden 2020–22 öfter ausgegeben und 2023–25 dann deutlich seltener.
+- **F23** (major, segment 426): “Eines einzelnen Geldstücks” normally suggests a physical, minted coin in German. That shifts the opening question away from the Bitcoin Coin being compared with banknotes.  
+  Proposed fix: Dahinter steht eine Frage, die sich bei jeder Form von Geld stellt: Lässt sich am Betrag eines Coins erkennen, ob jemand ihn zum Sparen zurücklegt oder ausgibt?

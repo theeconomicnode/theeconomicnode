@@ -1,8 +1,8 @@
 {
  "page": "/questions/big-coins-move-faster/",
  "lang": "ko",
- "translation_sha256": "cebee23fe60be6d9aa092ba75d7030af02871834fa39df5faef91905c9bc724e",
- "source_sha256": "2ef49ae827d52bfda5cc2bdd1d4f79a84e088302f54971de9dce0772ef0ec006",
+ "translation_sha256": "d964e1fed16a4342742d9c29e5d49a9a5757875fafc25541ef8ecc798fa1914b",
+ "source_sha256": "f82399e93a0f574f119af659fb9307986e72dd9ef688cf94da470bcf37a7fb43",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -140,6 +140,38 @@
    "problem": "“비용” can refer to overall costs. The English specifies the service fee that the parties agree in writing, for which the glossary uses “수수료”.",
    "fix": "최종 범위와 수수료는 서면으로 합의합니다.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "In “같은 양을 기준으로 조사한 가장 작은 코인,” the equal-amount phrase reads as part of how the smallest coins were studied. It is the basis for comparing spending frequency across the two groups.",
+   "fix": "열두 해 동안 같은 양의 비트코인을 기준으로 비교했을 때, 100 비트코인 이상이 들어 있는 코인의 지출 빈도는 조사 대상 중 가장 작은 코인의 약 39배였습니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 2,
+   "problem": "Read on its own, “코인” does not make clear that each coin is a separate piece of bitcoin, and “지출되었습니다” can suggest that a payment was made rather than that the coin moved.",
+   "fix": "In the revised sentence, use “코인(비트코인의 개별 조각)의 지출(다른 곳으로 옮겨짐) 빈도” at first mention.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“같은 양의 비트코인을 기준으로 조사한 가장 작은 코인” attaches the equal-amount qualification to the smallest coins tested, rather than to the comparison that yields the 39-fold result.",
+   "fix": "열두 해 동안 같은 양의 비트코인을 기준으로 비교했을 때, 큰 코인(100 비트코인 이상)의 지출 빈도는 조사 대상 중 가장 작은 코인의 약 39배였습니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“질문 하나를 명시한 방법 하나로” can read as “using one method that states one question.” The English says the analysis addresses one question and makes the method explicit.",
+   "fix": "집중 분석은 명시한 방법 하나로 질문 하나를 다룹니다. 분석 결과는 짧은 방법론 노트, 데이터, 코드와 함께 제공합니다.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -160,7 +192,11 @@
   "F14": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
   "F15": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
   "F10": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
-  "F11": "rejected: superseded, this string has changed since this review; the changed text gets its own review"
+  "F11": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
+  "F16": "fixed: the description now puts the equal-amount basis on the comparison (같은 양의 비트코인을 기준으로 비교하면), not on how the smallest coins were studied; 39 and 100 unchanged",
+  "F17": "rejected: this is the page description, where adding 코인(비트코인의 개별 조각) and 지출(옮겨짐) would not fit its limit; 지출 is the glossary term for spent used on every page, and the body in the next summary defines the coin as a piece of bitcoin; no number, hedge or claim strength changes",
+  "F18": "fixed: the summary now says the 39-fold figure comes from comparing the same amount of bitcoin (같은 양의 비트코인을 기준으로 비교하면), not from how the smallest coins were chosen; the coin definition sentence before it is unchanged",
+  "F19": "fixed: now 집중 분석은 명시한 방법 하나로 질문 하나를 다룹니다, with the method note, data and code delivered with it; the term 집중 분석 is unchanged"
  },
  "carried_over": [
   {
@@ -194,17 +230,31 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "cebee23fe60be6d9aa092ba75d7030af02871834fa39df5faef91905c9bc724e",
+   "date": "2026-12-28",
+   "segments": 4,
+   "delta": [
+    2,
+    8,
+    14,
+    15
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "44e33a190102",
-  "61a3407bf872",
+  "b60d708508d0",
   "07674c4c87b2",
   "ebaad0ace6cc",
   "32117a3da997",
   "1da8b349f3de",
   "e82f698f67e5",
-  "0301748d946d",
+  "80be1357d6d9",
   "4ef529c93f7d",
   "5b202f0e1f86",
   "645a29a2ee0b",
@@ -236,6 +286,26 @@
     "F13",
     "F14",
     "F15"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12316,
+   "tokens_out": 2199,
+   "cost_usd": 0.0233,
+   "verdict": "Only after the fixes below. The Korean needs to make clear that equal amounts of bitcoin are the basis for the 39-fold comparison, explain what spending means in the standalone description, and distinguish the single question from the single stated method in the offer.",
+   "findings": [
+    "F16",
+    "F17",
+    "F18",
+    "F19"
    ]
   }
  ]

@@ -1,8 +1,8 @@
 {
  "page": "/questions/miners-difficulty-clock/",
  "lang": "zh-Hans",
- "translation_sha256": "062388c935c39625fcbbfb90a2dfcbc980edd8b922c54c7b37b08edb8276664e",
- "source_sha256": "7898904f75b7b7246cd2da875fe2e574d8baf6dbdde1858c2b9cbd052b4c27d3",
+ "translation_sha256": "a0bf011c06d803d28a48e0fd26f618c212b4ca376b50c3b46b10b88c2063c7ef",
+ "source_sha256": "8831898a6643aa336c9908844b0c5753f6862f515c905d2d81c974afed1771cd",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -146,6 +146,30 @@
    "problem": "“写成，2026 年 12 月 17 日” makes the date read as the date this page was written. In the English citation, the date follows the study title and identifies the cited study.",
    "fix": "本文根据研究 <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a> [比特币的矿工有可能一起让它变慢。他们这样做了吗？]（2026 年 12 月 17 日）写成。",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“另一种数据划分方式” suggests repartitioning the data. “A different cut of the data” can mean selecting a different subset without changing how the dataset is divided.",
+   "fix": "Replace “用另一种数据划分方式” with “用按其他条件选取的数据”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“想用……来检验这个问题吗？” reads as asking whether the reader wants to run the test. The English asks whether the reader wants the question tested; the next segment offers to do that work.",
+   "fix": "Use the sentence frame “您希望我们用……来检验这个问题吗？”",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“每次只回答一个问题” says that each analysis answers a question. “One-question analyses” defines the scope, not whether the analysis yields an answer.",
+   "fix": "我们使用比特币公开区块链的数据做分析，每项分析只针对一个问题。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -168,7 +192,10 @@
   "F13": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
   "F14": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
   "F15": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
-  "F16": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
+  "F16": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F17": "fixed: segment 13 now says 按其他条件选取的数据 (a different selection of the data) instead of 另一种数据划分方式",
+  "F18": "fixed: segment 13 is now phrased 想让我们……来检验这个问题吗？ so the reader is asked whether they want us to run the test, which segment 14 then offers",
+  "F19": "fixed: segment 14 now says 每次只针对一个问题 instead of 每次只回答一个问题, so it defines scope, not a promised answer"
  },
  "carried_over": [
   {
@@ -224,6 +251,22 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "062388c935c39625fcbbfb90a2dfcbc980edd8b922c54c7b37b08edb8276664e",
+   "date": "2026-12-28",
+   "segments": 6,
+   "delta": [
+    2,
+    6,
+    8,
+    13,
+    14,
+    16
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
@@ -234,7 +277,7 @@
   "819d490d5c13",
   "1da8b349f3de",
   "e82f698f67e5",
-  "325f48c9ebc5",
+  "e9d4baaba873",
   "4ef529c93f7d",
   "7d14eb7cded7",
   "645a29a2ee0b",
@@ -267,6 +310,27 @@
     "F14",
     "F15",
     "F16"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    6,
+    8,
+    13,
+    14,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12235,
+   "tokens_out": 2040,
+   "cost_usd": 0.0224,
+   "verdict": "Only after the fixes below. The invitation should make clear who would run the analysis, and the service description should state the scope of the analysis without implying that it will deliver an answer.",
+   "findings": [
+    "F17",
+    "F18",
+    "F19"
    ]
   }
  ]
