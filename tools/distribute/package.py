@@ -55,8 +55,8 @@ RESULT = {'confirmed': 'Confirmed', 'confirmed-narrower': 'Confirmed, narrower t
 
 
 # One label per video format (founder, December 26, 2026, decision card "Add a short format label": two videos of one
-# study with the same title looked like the same video posted twice on YouTube and TikTok). The limits Short keeps its
-# own heading as its label. check.py same_video_title blocks two videos with one title on a platform.
+# study with the same title looked like the same video posted twice on YouTube and TikTok). The limits Short's label is
+# its heading (shorts.py ANGLES). check.py same_video_title blocks two videos with one title on a platform.
 # A narrated video that reads only the top of the page (every one so far) must not say "full study".
 VIDEO_LABELS = {'finding': 'The finding', 'video': 'In charts', 'narrated': 'Full study, read aloud',
                 'narrated-top': 'Summary, read aloud'}
