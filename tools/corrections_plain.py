@@ -47,8 +47,8 @@ HAND = {
   'Wording, charts and added method detail. No number, finding or conclusion changed.'),
  ('big-bitcoin-coins-move-faster-but-the-gap-has-narrowed', 17): (
   'Several lines said more than the figures show. A chart title said big coins were spent "as often as lately" in 2026. The study only tested that the rate was at most half its '
-  '2020–22 level, and the title now makes that comparison. The figures 54 times and 6.5 times are estimates across all eight coin sizes, and the summary now says so. A chart title gave a fall '
-  'from 44 to 17 times a year and left out the rise to 74 in between. "The smallest coins" now reads "the smallest tested", because coins under 1,000 sats were left out. One next question '
+  '2020–22 level, and the title now compares 2026 with 2020–22. The figures 54 times and 6.5 times are estimates across all eight coin sizes, and the summary now calls them estimates. A chart title gave a fall '
+  'from 44 to 17 times a year and left out the rise to 74 in between. The summary and captions now say "the smallest tested", because coins under 1,000 sats were left out. One next question '
   'dated the growth of middle-sized coins to after 2020, when most of it came earlier.',
   'Wording, chart titles and captions. No number, test, finding or conclusion changed.'),
  ('bitcoins-six-confirmation-bunching-shrank-to-a-seventh', 1): (

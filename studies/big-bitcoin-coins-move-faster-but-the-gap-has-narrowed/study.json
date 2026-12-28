@@ -290,13 +290,13 @@
   {
    "file": "gap.svg",
    "figure": "chart-gap",
-   "caption": "In 2014–19, Bitcoin's biggest coins were spent an estimated 54 times as often as the smallest, for equal amounts of bitcoin; in 2023–25, 6.5 times. The estimate uses every size group, not just the two ends.",
+   "caption": "In 2014–19, Bitcoin's biggest coins were spent an estimated 54 times as often as the smallest tested, for equal amounts of bitcoin; in 2023–25, 6.5 times. The estimate uses all eight size groups, not just the two ends.",
    "alt": "Bars for two periods show how much more often the biggest Bitcoin coins were spent than the smallest, comparing equal amounts of bitcoin: about 54 times in 2014–19, 6.5 times in 2023–25. We used all eight sizes of coin for this. We skipped 2020–22 because two ways of counting disagree there."
   },
   {
    "file": "heatmap.svg",
    "figure": "chart-heatmap",
-   "caption": "In most years, coins of 100 or more bitcoin were spent most often. Mid-sized coins were spent less often from 2020, and the smallest coins more often after 2022.",
+   "caption": "Coins of 100 or more bitcoin were spent most often in 8 of the 12 years from 2014 to 2025. Mid-sized coins were spent less often from 2020, and the smallest tested more often in 2023–25.",
    "alt": "Heatmap, one row per year from 2014 to 2025 plus 2026 to December 8, one column per coin size. Darker means spent more often per bitcoin held. The biggest coins (100 or more bitcoin) were darkest in most years, peaking at 106.8 times in 2022."
   },
   {
@@ -308,13 +308,13 @@
   {
    "file": "slope.svg",
    "figure": "chart-slope",
-   "caption": "Spending of Bitcoin's biggest coins rose from 44 times a year in 2014–19 to 74 in 2020–22, then fell to 17 in 2023–25, bitcoin for bitcoin. The smallest coins were spent more often by the end.",
+   "caption": "Spending of Bitcoin's biggest coins rose from 44 times a year in 2014–19 to 74 in 2020–22, then fell to 17 in 2023–25, bitcoin for bitcoin. The smallest coins tested were spent more often by the end.",
    "alt": "Slope chart of times a year each coin size was spent, per bitcoin held, in three periods. Coins of 100 or more bitcoin: 43.7, 74.4, 16.8. The smallest coins: 0.66, 0.65, 1.95. The lines converge in 2023–25."
   },
   {
    "file": "largest.svg",
    "figure": "chart-largest",
-   "caption": "In 2020–22, more than half the bitcoin spent from coins of 100 or more came from coins of 10,000 or more. On average, those were spent less than a day after being created.",
+   "caption": "Among coins of 100 bitcoin or more, those of 10,000 bitcoin or more made up over half the bitcoin spent in 2020–22. On average, they were spent less than a day after being created.",
    "alt": "Three columns compare periods. The very biggest coins gave over half of all spending by big coins in 2020–22, and much less in the other two periods. These are coins, not people."
   },
   {
@@ -639,7 +639,7 @@
    "date": "2026-12-28",
    "version": "1.4",
    "type": "correction",
-   "text": "Wording corrected where it said more or less than the figures show. The 2026 chart title said big coins were spent \"as often as lately\"; the test only asked whether the rate was at most half the 2020–22 level, so the title now makes that comparison. The figures 54 and 6.5 are estimates from a line through all eight coin sizes, and the summary, main caption, search text and one methods sentence now say so. The chart of the three periods named only the first and last rates (44 and 17 times a year) and left out the rise to 74 in 2020–22; its title and caption now include it. \"The smallest\" coins now reads \"the smallest tested\", because coins under 1,000 sats were left out. One next question dated the growth of middle-sized coins to after 2020; most of it came earlier, and the question now says between 2016 and 2025. In the summary points, short answer and captions, \"lately\" and \"now\" are replaced with the years meant. The caption on the very largest coins says their age is an average. The missing manifest and timestamp proofs of two protocols are now in the protocol folder.",
+   "text": "Wording corrected where it said more or less than the figures show. The 2026 chart title said big coins were spent \"as often as lately\"; the test only asked whether the rate was at most half the 2020–22 level, so the title now compares 2026 with 2020–22. The figures 54 and 6.5 are estimates from a line through all eight coin sizes. The summary and search text now call them estimates, and the main caption and one methods sentence also say that they use all eight sizes. The chart of the three periods named only the first and last rates (44 and 17 times a year) and left out the rise in 2020–22; its title now mentions the rise and its caption gives the rate, 74 times a year. The summary, short answer and captions now say \"the smallest tested\", because coins under 1,000 sats were left out. One next question dated the growth of middle-sized coins to after 2020; most of it came earlier, and the question now says between 2016 and 2025. In the summary points, short answer and captions, \"lately\" and \"now\" are replaced with the years meant. The caption on the very largest coins says their age is an average. Two methods sentences are more careful: large coins from change or gathering can be created and then spent quickly, and the range of 6 to 11 times belongs to the estimates from the line. The missing manifest and timestamp proofs of two protocols are now in the protocol folder.",
    "why": "Wording brought in line with the evidence.",
    "affects_conclusion": false,
    "affects": "Wording, chart titles and captions, and added protocol files. No number, test, finding or conclusion changed.",
@@ -784,7 +784,7 @@
    "Construction check, the age gap survives a fixed mix of transaction kinds: supported",
    "Period test H1, size gradient: supported",
    "Period test H2, the gap differs between periods: supported",
-   "Period test H3, removing the largest coins cuts the 2020–22 rate by at least half: not supported",
+   "Period test H3, removing coins of 10,000 BTC or more cuts the 2020–22 rate of the 100+ BTC group by at least half: not supported",
    "Period test H4, 2026 yearly rate to December 8 at most half the 2020–22 level (0.24): supported (descriptive; it did not test closeness to 2023–25)"
   ],
   "main_threat": "Coins, not people: turnover counts every movement of a coin, including transfers between one owner's wallets, change and consolidation, so a change in how a few large operators manage wallets could produce the narrowing"
