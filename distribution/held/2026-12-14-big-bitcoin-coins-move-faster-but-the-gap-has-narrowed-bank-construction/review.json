@@ -1,0 +1,57 @@
+{
+ "post": "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-construction",
+ "post_sha256": "d6df485af8d297852f8d5cb1f295b3d42d6d2ab63d689500770158fe7e5e5662",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-28",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "611edf31dbdf91bfcb04dcc53245aef06c346b233051b97926e2704b4696cbc4",
+ "source_sent": true,
+ "reviewed_with": 2,
+ "cost_usd": 0.0135,
+ "usage": {
+  "prompt_tokens": 36349,
+  "completion_tokens": 3551,
+  "total_tokens": 39900,
+  "prompt_tokens_details": {
+   "cached_tokens": 9583,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3052,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold for correction: the five-times comparison is presented as a result within similar transactions, and the card incorrectly says all transactions were counted.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 1,
+   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr image alt",
+   "problem": "“In similar transactions, about 5 times” presents the figure as a result within similar transactions. It is the result after giving each coin size the same mix of transaction kinds.",
+   "fix": "Replace it with “With the same mix of ways coins moved, about 5 times.” Make the same change on the card."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 4,
+   "where": "Bluesky and Nostr image alt",
+   "problem": "“All transactions counted” is false: the construction check excluded its exploration sample. The 14-times figure comes from that check.",
+   "fix": "Replace “All transactions counted” with “Before giving every size the same mix of ways coins moved.”"
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "The post opens with the limitation rather than an everyday comparison, and the limitation comes before the finding.",
+   "fix": "Open with “With cash, the size of a note is a clue.” Move “This is about coins, not people” to the end."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
