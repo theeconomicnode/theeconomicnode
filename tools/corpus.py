@@ -121,7 +121,9 @@ def json_feed(root, site, reg, notes):
                       '_economicnode': {'type': kind, 'record': rec['@id'], 'catalogue': b + '/research/catalogue.json'}})
         if rec.get('dataset'):
             items.append({'id': f'{url}#data-v{rec.get("version", "")}', 'url': url + '#data', 'title': f'Dataset: {s["title"]}',
-                          'summary': f'Free data files (CC0 1.0, no sign-up) behind the study "{s["title"]}": ' + ', '.join(d['name'] for d in rec['dataset']),
+                          'summary': f'Free data files (CC0 1.0, no sign-up) behind the study "{s["title"]}": '
+                                     + (', '.join(d['name'] for d in rec['dataset']) if len(rec['dataset']) < 5   # a longer file list stopped newcomers (Dec 28, 2026)
+                                        else f'{len(rec["dataset"])} tables as CSV files'),
                           'date_published': s['date'] + 'T00:00:00Z', 'tags': ['Dataset'],
                           'attachments': [{'url': d['contentUrl'], 'mime_type': 'text/csv'} for d in rec['dataset']],
                           '_economicnode': {'type': 'dataset', 'study': url}})

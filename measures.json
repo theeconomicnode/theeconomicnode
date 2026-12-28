@@ -573,7 +573,7 @@
    "versions": [
     {
      "version": "1",
-     "date": "2026-12-31",
+     "date": "2027-01-07",
      "definition": "For a transaction classified into a privacy-associated shape by frozen rules: its virtual size divided by the number of its outputs at its single most common output value (OP_RETURN outputs excluded; ties go to the value appearing first), divided by the same year's mean virtual size of non-inscription transactions with one or two inputs and one or two outputs; pooled over years weighted by each year's count of the shape.",
      "sha256": "f3a9530fc3b83cd9df7b69f8f76b84d44f3519d4398610e3b0dbedbbd3d5d2c6",
      "formula": "R = sum_y n(X,y) * [vsize(X,y) / modal outputs(X,y)] / [vsize(base_simple,y) / n(base_simple,y)] / sum_y n(X,y)",

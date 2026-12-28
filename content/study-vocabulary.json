@@ -36,6 +36,34 @@
       }
     ]
   },
+  "what-bitcoin-privacy-costs-in-block-space-depends-on-design": {
+    "avoid": [
+      {
+        "pattern": "same-size(?:d)? coins?",
+        "say": "same-amount coin or equal coin",
+        "source": "protocol.md section 3: equal outputs are the outputs at the most common output VALUE; size (vsize) is what is measured"
+      },
+      {
+        "pattern": "(?:whirlpool|joinmarket|wasabi)[- ](?:2[- ])?(?:use|users?|rounds?)",
+        "say": "Whirlpool-like, JoinMarket-like or Wasabi-2-like transactions",
+        "source": "protocol.md section 1: transaction shapes, never wallets, services, operators or people"
+      }
+    ],
+    "require": [
+      {
+        "when": "(?<![\\d.])\\b(?:seven|7) (?:simple transactions|times)\\b",
+        "must": "(?:equal|same-amount|such) coins?|coin of|for each",
+        "say": "the unit: per equal coin (never per transaction)",
+        "source": "protocol.md section 3: vsize per equal output"
+      },
+      {
+        "when": "\\b(?:from )?2019 (?:to|and) 2026\\b(?=.*\\b(?:seven|half|space|room)\\b)",
+        "must": "tested|compared",
+        "say": "that each design has its own tested years",
+        "source": "protocol.md section 2: the page never implies every design existed, or was equally observable, across the whole period"
+      }
+    ]
+  },
   "_allow": [
     "\\b(?:not|never|nor|than|isn't|aren't|rather than)\\s+(?:a\\s+|the\\s+)?payments?\\b",
     "\\bpayments?\\s+(?:is|are|was|were)\\s+not\\b",
