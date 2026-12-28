@@ -375,254 +375,254 @@ What we can't tell
 Outputs, not payments.
 
 95
-00:06:29,340 --> 00:06:32,052
-We count coins created by transactions, and
+00:06:29,340 --> 00:06:32,749
+We count the amounts that transactions record as outputs,
 
 96
-00:06:32,052 --> 00:06:34,700
-change returned to the sender is included.
+00:06:32,749 --> 00:06:35,500
+and change returned to the sender is included.
 
 97
-00:06:35,020 --> 00:06:37,180
+00:06:35,820 --> 00:06:37,980
 This data can't separate it.
 
 98
-00:06:37,830 --> 00:06:40,630
+00:06:38,630 --> 00:06:41,430
 Lightning and exchange accounts leave gaps.
 
 99
-00:06:40,950 --> 00:06:44,987
+00:06:41,750 --> 00:06:45,787
 Payments over Lightning, a payment network built on Bitcoin, or inside
 
 100
-00:06:44,987 --> 00:06:48,390
+00:06:45,787 --> 00:06:49,190
 an exchange account aren't visible one by one on the chain.
 
 101
-00:06:48,710 --> 00:06:52,724
+00:06:49,510 --> 00:06:53,524
 People who count in small bitcoin units may have moved their small payments
 
 102
-00:06:52,724 --> 00:06:56,150
+00:06:53,524 --> 00:06:56,950
 there as fees rose, which would lower on-chain bitcoin rounding.
 
 103
-00:06:56,800 --> 00:06:59,360
+00:06:57,600 --> 00:07:00,160
 Buying bitcoin or paying a price?
 
 104
-00:06:59,680 --> 00:07:03,635
+00:07:00,480 --> 00:07:04,435
 A round $50 could be someone buying $50 of bitcoin,
 
 105
-00:07:03,635 --> 00:07:07,280
+00:07:04,435 --> 00:07:08,080
 or a wallet with dollar entry, not a $50 price.
 
 106
-00:07:07,930 --> 00:07:11,450
+00:07:08,730 --> 00:07:12,250
 The full list of limits is in Methods and full results.
 
 107
-00:07:12,600 --> 00:07:14,440
+00:07:13,400 --> 00:07:15,240
 What comes next
 
 108
-00:07:15,240 --> 00:07:18,840
+00:07:16,040 --> 00:07:19,640
 Next questions (these feed our list of future studies):
 
 109
-00:07:19,490 --> 00:07:23,890
+00:07:20,290 --> 00:07:24,690
 Does a bitcoin rounding test that scales with the amount tell the same story?
 
 110
-00:07:24,540 --> 00:07:28,220
+00:07:25,340 --> 00:07:29,020
 Do recurring payments stay fixed in dollars or in bitcoin?
 
 111
-00:07:29,370 --> 00:07:30,810
+00:07:30,170 --> 00:07:31,610
 Questions
 
 112
-00:07:32,110 --> 00:07:34,830
+00:07:32,910 --> 00:07:35,630
 Is bitcoin used as a unit of account?
 
 113
-00:07:35,630 --> 00:07:37,710
+00:07:36,430 --> 00:07:38,510
 This one measure can't say.
 
 114
-00:07:38,030 --> 00:07:43,414
+00:07:38,830 --> 00:07:44,214
 In 2025, 2.0% of small simple outputs were round to
 
 115
-00:07:43,414 --> 00:07:48,270
+00:07:44,214 --> 00:07:49,070
 0.0001 bitcoin, against 3.9% round in dollars.
 
 116
-00:07:48,590 --> 00:07:54,938
+00:07:49,390 --> 00:07:55,738
 Counting multiples of 0.00001 too, bitcoin rounding reaches
 
 117
-00:07:54,938 --> 00:08:01,070
+00:07:55,738 --> 00:08:01,870
 5.6%, down from a yearly average of about 21% in 2015–19.
 
 118
-00:08:01,390 --> 00:08:04,539
+00:08:02,190 --> 00:08:05,339
 Rounding shows how amounts were written, not what people
 
 119
-00:08:04,539 --> 00:08:07,070
+00:08:05,339 --> 00:08:07,870
 intended or which unit anything is priced in.
 
 120
-00:08:08,220 --> 00:08:11,340
+00:08:09,020 --> 00:08:12,140
 How do you know which currency an amount is round in?
 
 121
-00:08:12,140 --> 00:08:16,750
+00:08:12,940 --> 00:08:17,550
 An output within 1% of a round dollar figure (1, 2, 2.5 or 5 ×
 
 122
-00:08:16,750 --> 00:08:21,805
+00:08:17,550 --> 00:08:22,605
 10ⁿ dollars) at that day's closing price counts as round in dollars,
 
 123
-00:08:21,805 --> 00:08:25,820
+00:08:22,605 --> 00:08:26,620
 after subtracting the number expected there by chance.
 
 124
-00:08:26,140 --> 00:08:29,439
+00:08:26,940 --> 00:08:30,239
 The reported share is an estimate based on neighboring bands,
 
 125
-00:08:29,439 --> 00:08:31,980
+00:08:30,239 --> 00:08:32,780
 not a count of identified dollar-round amounts.
 
 126
-00:08:32,300 --> 00:08:37,820
+00:08:33,100 --> 00:08:38,620
 An exact multiple of 0.0001 bitcoin counts as round in bitcoin.
 
 127
-00:08:38,140 --> 00:08:42,860
+00:08:38,940 --> 00:08:43,660
 We also report the finer level, multiples of 0.00001.
 
 128
-00:08:44,010 --> 00:08:46,490
+00:08:44,810 --> 00:08:47,290
 Why report two bitcoin levels?
 
 129
-00:08:47,290 --> 00:08:52,048
+00:08:48,090 --> 00:08:52,848
 We fixed in advance that the headline uses multiples of 0.0001
 
 130
-00:08:52,048 --> 00:08:56,730
+00:08:52,848 --> 00:08:57,530
 bitcoin and that the finer 0.00001 result is shown beside it.
 
 131
-00:08:57,050 --> 00:09:01,424
+00:08:57,850 --> 00:09:02,224
 That ordering is for amounts under $100 in simple transactions
 
 132
-00:09:01,424 --> 00:09:04,810
+00:09:02,224 --> 00:09:05,610
 in 2025; it isn't a rule for every size or year.
 
 133
-00:09:05,130 --> 00:09:08,250
+00:09:05,930 --> 00:09:09,050
 At the finer level bitcoin rounding still leads.
 
 134
-00:09:08,570 --> 00:09:12,250
+00:09:09,370 --> 00:09:13,050
 We say so rather than pick the level that flatters one answer.
 
 135
-00:09:13,400 --> 00:09:15,880
+00:09:14,200 --> 00:09:16,680
 Do you identify who sends the money?
 
 136
-00:09:16,680 --> 00:09:21,960
+00:09:17,480 --> 00:09:22,760
 No. We count amounts and dates across eligible outputs and publish totals only.
 
 137
-00:09:22,280 --> 00:09:25,640
+00:09:23,080 --> 00:09:26,440
 No addresses, people or companies are identified.
 
 138
-00:09:26,790 --> 00:09:29,270
+00:09:27,590 --> 00:09:30,070
 Why do large outputs look different?
 
 139
-00:09:30,070 --> 00:09:37,149
+00:09:30,870 --> 00:09:37,949
 About 11% of large simple outputs are exact multiples of 0.0001 bitcoin,
 
 140
-00:09:37,149 --> 00:09:42,950
+00:09:37,949 --> 00:09:43,750
 such as 0.25 or 1.5 bitcoin, against 0.4% round in dollars.
 
 141
-00:09:43,270 --> 00:09:48,755
+00:09:44,070 --> 00:09:49,555
 Most are round in neither: at most about 16% of large outputs sit near a round
 
 142
-00:09:48,755 --> 00:09:54,310
+00:09:49,555 --> 00:09:55,110
 dollar figure or on the finer 0.00001 grid (raw counts, before any adjustment).
 
 143
-00:09:54,630 --> 00:09:59,183
+00:09:55,430 --> 00:09:59,983
 Small outputs can fall below the 0.0001 grid, large ones never do, and
 
 144
-00:09:59,183 --> 00:10:03,670
+00:09:59,983 --> 00:10:04,470
 the chain can't tell savings from payments or moves between accounts.
 
 145
-00:10:03,990 --> 00:10:07,270
+00:10:04,790 --> 00:10:08,070
 So we don't read this as evidence of pricing either way.
 
 146
-00:10:08,420 --> 00:10:10,580
+00:10:09,220 --> 00:10:11,380
 Will these numbers change?
 
 147
-00:10:11,380 --> 00:10:15,282
+00:10:12,180 --> 00:10:16,082
 No. The published numbers come from one run of code fixed
 
 148
-00:10:15,282 --> 00:10:18,500
+00:10:16,082 --> 00:10:19,300
 in advance, with data through December 9, 2026.
 
 149
-00:10:18,820 --> 00:10:21,540
+00:10:19,620 --> 00:10:22,340
 We plan to compare them with newer blocks.
 
 150
-00:10:21,860 --> 00:10:26,740
+00:10:22,660 --> 00:10:27,540
 Any change would be published as a new, dated version, with the original kept.
 
 151
-00:10:27,390 --> 00:10:31,932
+00:10:28,190 --> 00:10:32,732
 That was "Is anything priced in bitcoin, or is it all dollars?",
 
 152
-00:10:31,932 --> 00:10:36,190
+00:10:32,732 --> 00:10:36,990
 a study published by The Economic Node on December 10, 2026.
 
 153
-00:10:36,510 --> 00:10:39,654
+00:10:37,310 --> 00:10:40,454
 You heard an AI-generated voice reading the published
 
 154
-00:10:39,654 --> 00:10:41,790
+00:10:40,454 --> 00:10:42,590
 text, which a human editor approved.
 
 155
-00:10:42,110 --> 00:10:45,953
+00:10:42,910 --> 00:10:46,753
 The full study, with its frozen protocol, data,
 
 156
-00:10:45,953 --> 00:10:49,550
+00:10:46,753 --> 00:10:50,350
 code and reviews, is at theeconomicnode.com.
 
 157
-00:10:49,870 --> 00:10:52,830
+00:10:50,670 --> 00:10:53,630
 Research, not financial advice.
 
