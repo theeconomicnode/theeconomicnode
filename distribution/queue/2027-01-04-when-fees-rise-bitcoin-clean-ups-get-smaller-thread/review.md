@@ -2,11 +2,13 @@
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-28, about $0.02.
 
-The main finding and figures are supported. Both thread parts have major standalone-language issues, but neither blocks publication.
+No critical findings. Clarify the wording for a newcomer and remove the X link.
 
 ## Findings
 
-- **F1** (major, rule 8, Bluesky, Nostr and X, part 1): “Some transactions merge several coins into one” uses “transactions” without explaining what they are.  
-  Fix: A Bitcoin wallet is like a jar of loose change. Each spent coin adds to the fee. Spending is recorded as a transaction. Some transactions merge coins into one. Since 2020, merges gathered about a tenth fewer coins on days with double the usual fee. This compares days, not people.
-- **F2** (major, rule 8, Bluesky, Nostr and X, part 2): “Were Bitcoin's coin merges also rarer” points to an unnamed finding, and the question-form opening requires the reader to continue for the answer.  
-  Fix: Since 2020, there were about as many Bitcoin transactions turning several coins into one on high-fee days. For 2015 to 2019, whether they were rarer was too uncertain to call.
+- **F1** (major, rule 8, Bluesky, Nostr and X, part 1): “Some transactions merge several coins into one” does not explain what a transaction is.  
+  Fix: Replace that sentence and the next with: “Some spending combines several coins into one. Since 2020, on days with twice the usual fee, these combinations gathered about a tenth fewer coins.”
+- **F2** (major, rule 8, Bluesky, Nostr and X, part 2): “Also rarer” points to another finding that is not named in this part.  
+  Fix: Delete “also”.
+- **F3** (minor, rule 9, X, part 2): The X version includes a study link, contrary to the house rule for X.  
+  Fix: Remove the link from the X version.
