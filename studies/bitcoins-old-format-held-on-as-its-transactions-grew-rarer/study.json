@@ -22,8 +22,22 @@
   "chart": "weekly.svg"
  },
  "counterargument": "The old style may have lasted in a few machines rather than among many people. A handful of automated systems, such as exchanges, payment processors or mining payout services, could make most of these transactions. If their software was never updated, the change could stay old-style for years. The fall in numbers could then be those systems doing less or being retired. Nothing here counts who runs what, so we cannot rule this out.",
- "finding_type": "confirmed",
+ "finding_type": "confirmed-narrower",
  "outcome": "H1 supported; H2 contradicted; H3 supported; H4 not episodic (reported)",
+ "preset_tests": [
+  {
+   "id": "H1",
+   "met": true
+  },
+  {
+   "id": "H2",
+   "met": false
+  },
+  {
+   "id": "H3",
+   "met": true
+  }
+ ],
  "unit": "two-output transactions spending only legacy single-key inputs, with change identified by a round-amount rule",
  "population": "Non-coinbase transactions outside the 1-in-100 discovery sample in three ISO-week windows (2016-W01 to 2017-W39, 2019-W02 to 2020-W52, 2023-W01 to 2026-W48)",
  "period": "2016-01 to 2026-11",
@@ -240,8 +254,8 @@
   {
    "file": "weekly.svg",
    "figure": "chart-weekly",
-   "caption": "Each week in 2019–20, a small share of the leftover money from old-style Bitcoin addresses went to newer addresses. It did not jump in June 2020, when a popular wallet program began sending its own leftovers there.",
-   "alt": "A weekly line for 2019 and 2020: of the leftover money from old-style Bitcoin addresses (starting with 1), only about 3% to 7% went to newer addresses. It did not jump in June 2020, when a popular wallet program began sending its own leftovers there."
+   "caption": "Each week in 2019–20, a small share of the transactions we checked from old-style Bitcoin addresses sent their leftover to another kind of address. That share did not jump in June 2020, when a well-known wallet program began sending its own leftovers to a newer kind.",
+   "alt": "A weekly line for 2019 and 2020: of transactions from old-style Bitcoin addresses (starting with 1) whose change we could tell apart, about 3% to 7% sent it to another kind of address. The share did not jump in June 2020, when a well-known wallet program began sending its own change to a newer kind."
   },
   {
    "file": "annual.svg",
@@ -254,22 +268,22 @@
    "file": "population.svg",
    "figure": "chart-population",
    "caption": "Bitcoin transactions usually send part of the money back to the sender. We counted those where we could see that part. From the oldest address type, which starts with 1, they fell from about 77,000 a week in 2019 to 6,600 in 2025.",
-   "alt": "Column chart by year: Bitcoin transactions a week from old-style addresses (starting with 1) fell from about 77,000 in 2019 to about 6,600 in 2025.",
+   "alt": "Column chart by year: Bitcoin transactions a week from old-style addresses (starting with 1) whose change could be told apart fell from about 77,000 in 2019 to about 6,600 in 2025.",
    "page_only": true
   },
   {
    "file": "ratios.svg",
    "figure": "chart-ratios",
    "caption": "From 2019–20 to 2023–25, weekly Bitcoin transactions split into two amounts fell to about an eighth from old-style addresses (the original kind, starting with 1), and grew about four times from newer addresses starting with bc1q.",
-   "alt": "Dots comparing four kinds of Bitcoin transaction per week, 2023 to 2025 against 2019 to 2020. The three kinds involving old-style addresses (starting with 1) fell to 0.13 to 0.15 times their earlier number, about an eighth; transactions from newer addresses starting with bc1q rose to 3.96 times, about four times as many.",
+   "alt": "Dots comparing four kinds of Bitcoin transaction per week, 2023 to 2025 against 2019 to 2020. The three kinds involving old-style addresses (starting with 1) fell to 0.13 to 0.15 times their earlier number, about an eighth to a seventh; transactions from newer addresses starting with bc1q rose to 3.96 times, about four times as many.",
    "page_only": true
   }
  ],
  "key_chart": {
   "file": "share.svg",
   "figure": "chart-share",
-  "caption": "In each year we tested (2019–20 and 2023–26), about 9 in 10 or more of the change we could tell apart from Bitcoin's original kind of address went back to that same kind: 19 in 20 overall.",
-  "alt": "Bitcoin transactions from old-style addresses: bar chart of the share of identified change sent back to an old-style address, by year: 2019 95.6%; 2020 95.2%; 2023 92.8%; 2024 90.5%; 2025 91.3%; 2026 89.1% (January to November only); all six years together 94.7%. 2021 and 2022 were not tested."
+  "caption": "Of the Bitcoin transactions we could check from old-style addresses (the original kind), about 9 in 10 or more each year sent their change back to an old-style address, in the years we tested. Over all those years it was 19 in 20.",
+  "alt": "Bar chart by year: share of Bitcoin transactions from old-style addresses that sent their change back to an old-style address, where we could tell the change apart. 2019 95.6%; 2020 95.2%; 2023 92.8%; 2024 90.5%; 2025 91.3%; 2026 89.1% (January to November only); all six years together 94.7%. 2021 and 2022 were not tested."
  },
  "measures": [
   "old-format-change-share",
