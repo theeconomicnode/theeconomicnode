@@ -191,7 +191,7 @@ def largest_svg(r, th, W=600, bare=False, desc=''):
 
 def heldout_svg(r, th, W=600, bare=False, desc=''):
     """Lollipop: 100+ BTC turnover in each era and in held-out 2026."""
-    per = [('era1_2014_2019', '2014–19'), ('era2_2020_2022', '2020–22'), ('era3_2023_2025', '2023–25'), ('heldout_2026', '2026 so far')]
+    per = [('era1_2014_2019', '2014–19'), ('era2_2020_2022', '2020–22'), ('era3_2023_2025', '2023–25'), ('heldout_2026', '2026 (to Dec 8)')]
     T = 0 if bare else 76
     H = T + 4 * 52 + 40 + (0 if bare else 26)
     s = frame(W, H, th, '2026 looks like 2023–25, not 2020–22', 'Turnover per year of coins of 100 BTC or more', bare, T)
