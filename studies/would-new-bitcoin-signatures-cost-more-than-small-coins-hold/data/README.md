@@ -17,4 +17,4 @@ Aggregates only: counts and values by output type, value band, fee-rate band or 
 - `fee_rate_bands.csv`: context only. Fee rates of a 1-in-100 sample of transactions (non-coinbase, fee known), counted by year and fee-rate band (`year`, `band`, `n`, `vbytes`); exploratory, not part of the frozen analysis. The first line is a comment naming the count column.
 - `sources/SHRINCS-SOURCE-NOTE.md`: the pin of the SHRINCS draft (BIP 363, version 0.2.0) as read on December 22, 2026: its file hash, the lines the study relies on, and what it states and does not state. The draft file itself is not republished.
 
-`code/rebuild.py` rebuilds every table and chart in `outputs/` from `results159.json`, `results159-amended.json` and `own-type-baseline-all-schemes.json`.
+`code/rebuild.py` rebuilds every table and chart in `outputs/` from `results159.json` and `own-type-baseline-all-schemes.json`.
