@@ -316,7 +316,7 @@ def link_cue_card(spec):
         for pat, why in FORBIDDEN:
             if re.search(pat, spec[f], re.I):
                 sys.exit(f'{f}: {why}')
-    q = spec.get('question') or spec['title']
+    q = spec.get('hook') or spec.get('question') or spec['title']   # a hook line, when the study has one, replaces the literal question
     body = f'''
 <div style="position:absolute;left:0;top:0;right:0;height:10px;background:{BTC_BRAND}"></div>
 <div style="position:absolute;inset:38px 64px 40px;display:flex;flex-direction:column">

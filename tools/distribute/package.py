@@ -351,7 +351,8 @@ def discovery_card(st, entry, url, ed, d, out_dir):
     spec = {'number': d['number'], 'sentence': d['sentence'], 'caveat': caveat(st, ed), 'title': entry['title'],
             'version': st.get('version'), 'url': url, 'shape': 'link'}
     if d.get('takeaway'):   # variant D (founder Dec 28, 2026): question + takeaway + "Read the full study" cue
-        spec['takeaway'] = d['takeaway']   # 1200x630: shown as the link preview, no crop (Dec 28, 2026)
+        spec['takeaway'] = d['takeaway']
+        if d.get('hook'): spec['hook'] = d['hook']   # 1200x630: shown as the link preview, no crop (Dec 28, 2026)
     doc, size, alt = C.discovery_card(spec)
     os.makedirs(out_dir, exist_ok=True)
     C.render(doc, size, os.path.join(out_dir, 'discovery.png'))
