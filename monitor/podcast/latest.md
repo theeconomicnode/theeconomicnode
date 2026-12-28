@@ -1,7 +1,5 @@
-# Podcast health, 2026-12-27
+# Podcast health, 2026-12-28
 
-**1 problem(s)**
+**All checks passed**
 
-- episode bitcoins-six-confirmation-bunching-shrank-to-a-seventh-v1 is merged but not in the feed (release not published or a check failed in pages.yml)
-
-- 9 episode(s) in the feed; 10 merged.
+- 10 episode(s) in the feed; 10 merged.
