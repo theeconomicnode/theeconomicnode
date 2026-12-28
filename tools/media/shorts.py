@@ -69,12 +69,18 @@ def seconds(lines, outro=OUTRO):
     return sum(len(l.split()) for l in lines + [outro]) / WPS + 1.5 + 0.6 * len(lines)
 
 
+def units(lines):
+    """The sentences the voice reads, in order: one frame each (tts.synthesize splits a line the same way)."""
+    return [t for l in lines for t in N.split_sentences(l if isinstance(l, str) else l[0])]
+
+
 def static_spans(lines, outro):
-    """Pacing check: seconds each unchanged picture stays on screen, estimated from the words. Today a Short is one
-    frame (the words and chart) until the end card, so the first span is the whole spoken part; burned-in captions
-    change but are not a visual change. Returns [(label, seconds)]."""
-    spoken = seconds(lines, outro) - (len(outro.split()) / WPS + 0.6)
-    return [('words and chart', round(spoken, 1)), ('end card', round(len(outro.split()) / WPS + 0.6, 1))]
+    """Pacing check: seconds each unchanged picture stays on screen, estimated from the words. Each spoken line gets its
+    own frame (words of that line over the chart, with the article link), then the end card; burned-in captions change but
+    are not a visual change. Returns [(label, seconds)]."""
+    end = len(outro.split()) / WPS + 0.6
+    # one frame per spoken sentence since Dec 28, 2026: each sentence's picture stays up for its reading time
+    return [(f'sentence {i + 1}', round(len(u.split()) / WPS + 0.3, 1)) for i, u in enumerate(units(lines))] + [('end card', round(end, 1))]
 
 
 def pacing_warnings(sc):
@@ -158,20 +164,18 @@ def scripts(sj, page_text):
             sys.exit(f'{angle} Short refused: ' + '; '.join(bad))
         shown = chart
         want = (custom.get(angle) or {}).get('chart')   # [[shorts]] chart = "<file>": another of the study's published charts, when the chosen lines are about that one
-        if want and angle != 'finding':
-            sys.exit(f'{angle} Short: chart = "{want}" is set, but only the finding Short shows a chart.')
         if want:
             shown = next((c for c in sj.get('charts', []) if c.get('file') == want and not c.get('page_only')), None)
             if not shown:
                 sys.exit(f'{angle} Short: chart "{want}" is not one of the study\'s shareable charts (study.json charts).')
-        out[angle] = {'heading': ANGLES[angle], 'lines': lines, 'chart': shown if angle == 'finding' else None,
+        out[angle] = {'heading': ANGLES[angle], 'lines': lines, 'chart': shown,   # both Shorts show the study's chart since Dec 28, 2026 (no text-only frames)
                       'estimate_s': round(est, 1), 'outro': outro,
                       'opens_plain': (angle == 'finding' and angle not in custom and lines[0][1].startswith('studies.json plain')) or (v2 and angle not in custom)
                                      or (v2 and angle in custom and lines[0][0] == hook)}   # chosen lines that open on the page's comparison get the same large first words
     return out
 
 
-def frame(sj, study_dir, sc, end=False):
+def frame(sj, study_dir, sc, end=False, idx=None):
     from card import INK, INK2, INK3, LINE, SOFT, BTC_BRAND, SERIF, SANS, wordmark, shell
     rule = f'<div style="position:absolute;left:0;top:0;right:0;height:12px;background:{BTC_BRAND}"></div>'
     top = (f'<div style="position:absolute;left:72px;top:96px">{wordmark(40)}</div>'
@@ -195,7 +199,13 @@ def frame(sj, study_dir, sc, end=False):
                      f'object-fit:contain;object-position:top center"></div>')
     # The big words are the first spoken line when the Short opens on the plain line (Dec 20, 2026), else the title.
     first = sc['lines'][0][0] if sc.get('opens_plain') else ''
+    if idx is not None:   # Dec 28, 2026: one frame per spoken sentence, so the picture changes with the voice (pacing check)
+        first = units(sc['lines'])[idx]
     big = first or sj['title']
+    # The article's short address, bottom left of every frame that carries the chart (founder, Dec 24, 2026: the grey line is a link)
+    import card as _card
+    link = (f'<div style="flex:none;padding:14px 32px 0;font:500 28px/1 {SANS};color:{INK3}">'
+            f'{html.escape(_card.article_link(S["domain"] + "/research/" + sj["slug"] + "/"))}</div>')
     size = 58 if len(big) <= 90 else 50 if len(big) <= 140 else 44
     head = '' if first else (f'<div style="font:600 30px/1.2 {SANS};letter-spacing:.06em;text-transform:uppercase;color:{INK2}">'
                              f'{html.escape(sc["heading"])}</div>')
@@ -203,7 +213,7 @@ def frame(sj, study_dir, sc, end=False):
 <div style="position:absolute;left:40px;right:40px;top:{240 if first else 260}px;bottom:{H - CONTENT_BOTTOM}px;display:flex;flex-direction:column">
  <div style="padding:0 32px">{head}
  <div style="margin-top:22px;font:600 {size}px/1.12 {SERIF};color:{INK};letter-spacing:-.01em;text-wrap:balance">{html.escape(big)}</div></div>
-{chart}</div>''')
+{chart}{link}</div>''')
 
 
 def ass(cues):
@@ -230,8 +240,12 @@ def render_short(sj, study_dir, angle, sc, out):
         sys.exit(f'{angle} Short: {total:.0f} s after narration, over {HARD_MAX_S} s')
     t_out = next(t for t, k, _ in marks if k == 'outro')
     with tempfile.TemporaryDirectory() as d:
-        main_png, end_png = os.path.join(d, 'a.png'), os.path.join(d, 'b.png')
-        render(frame(sj, study_dir, sc), (W, H), main_png)
+        end_png = os.path.join(d, 'end.png')
+        line_pngs = []
+        for i in range(len(units(sc['lines']))):
+            png = os.path.join(d, f'l{i}.png')
+            render(frame(sj, study_dir, sc, idx=i), (W, H), png)
+            line_pngs.append(png)
         render(frame(sj, study_dir, sc, end=True), (W, H), end_png)
         open(os.path.join(d, 'subs.ass'), 'w', encoding='utf-8').write(ass(make_media.chunk_cues(cues[:-1])))  # the outro shows as the end card
         wav = os.path.join(d, 'a.wav')
@@ -239,17 +253,23 @@ def render_short(sj, study_dir, angle, sc, out):
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(tts.RATE), '-ac', '1', '-i', '-',
                         '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '44100', wav], input=pcm, check=True)
         fonts = os.path.join(ROOT, 'static', 'fonts')
-        filt = (f'[0:v]scale={W}:{H},format=yuv420p,setsar=1[a];[1:v]scale={W}:{H},format=yuv420p,setsar=1[b];'
-                f"[a][b]concat=n=2:v=1:a=0[cat];[cat]subtitles=subs.ass:fontsdir='{fonts}'[v]")
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error',
-                        '-loop', '1', '-framerate', str(FPS), '-t', f'{t_out:.3f}', '-i', main_png,
-                        '-loop', '1', '-framerate', str(FPS), '-t', f'{max(1.0, total - t_out):.3f}', '-i', end_png,
-                        '-i', wav, '-filter_complex', filt, '-map', '[v]', '-map', '2:a', '-c:v', 'libx264', '-preset', 'medium',
+        starts = [0.0] + [a for a, _, _ in cues[:-1]][1:] + [t_out]   # each sentence's frame lasts until the next sentence starts
+        durs = [max(0.5, b - a) for a, b in zip(starts, starts[1:])] + [max(1.0, total - t_out)]
+        pngs = line_pngs + [end_png]
+        n = len(pngs)
+        ins = []
+        for png, dur in zip(pngs, durs):
+            ins += ['-loop', '1', '-framerate', str(FPS), '-t', f'{dur:.3f}', '-i', png]
+        filt = ''.join(f'[{i}:v]scale={W}:{H},format=yuv420p,setsar=1[v{i}];' for i in range(n))
+        filt += ''.join(f'[v{i}]' for i in range(n)) + f"concat=n={n}:v=1:a=0[cat];[cat]subtitles=subs.ass:fontsdir='{fonts}'[v]"
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *ins,
+                        '-i', wav, '-filter_complex', filt, '-map', '[v]', '-map', f'{n}:a', '-c:v', 'libx264', '-preset', 'medium',
                         '-tune', 'stillimage', '-crf', '26', '-r', str(FPS), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k',
                         '-shortest', '-movflags', '+faststart', '-map_metadata', '-1', '-fflags', '+bitexact', os.path.abspath(out)],
                        check=True, cwd=d)
     meta = {'angle': angle, 'heading': sc['heading'], 'lines': [x for x, _ in sc['lines']],
             'claims': [{'claim': x, 'support': s} for x, s in sc['lines']], 'duration_s': round(total, 2),
+            'frames': len(units(sc['lines'])) + 1, 'longest_static_s': round(max(durs), 1),
             'voice': {'engine': tts.ENGINE, 'model': tts.MODEL, 'voice': tts.VOICE, 'ai_generated': True}}
     json.dump(meta, open(out[:-4] + '.json', 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     print(f'[{sj["slug"]}] {angle} Short: {total:.0f} s, {os.path.getsize(out) / 1e6:.1f} MB', file=sys.stderr)

@@ -169,7 +169,7 @@ class ShortsLayout(unittest.TestCase):
         import shorts
         long_sc = {'lines': [('word ' * 30, None)], 'outro': shorts.OUTRO}
         short_sc = {'lines': [('three short words', None)], 'outro': shorts.OUTRO}
-        self.assertTrue(any('words and chart' in w for w in shorts.pacing_warnings(long_sc)))
+        self.assertTrue(any('sentence 1' in w for w in shorts.pacing_warnings(long_sc)))
         self.assertEqual(shorts.pacing_warnings(short_sc), [])
 
     def test_the_chart_follows_the_words_and_stops_at_the_content_band(self):
