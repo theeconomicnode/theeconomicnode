@@ -1,10 +1,10 @@
 # Outside review of 2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-construction
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-23, about $0.04.
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-28, about $0.01 (one call shared by 2 posts on the same source).
 
-The post is supported and can be published. The study also reports a smaller age gap after accounting for transaction kinds, but it remains in the same direction.
+The figures are supported, but the comparison needs clearer wording for a newcomer.
 
 ## Findings
 
-- **F1** (note, rule 2, Bluesky, Nostr and X, part 1): The reported “about 14 times” is the unadjusted age gap. Giving coin sizes the same mix of transaction kinds reduces the gap to about 5 times.  
-  Fix: No change required.
+- **F1** (major, rule 8, Bluesky, Nostr and X part 1 and image alt text): “In similar transactions” and “Similar transactions compared” leave “transactions” unexplained and suggest a selected group. The five-times figure uses the same mix of transaction kinds for each coin size.  
+  Fix: In the post, replace “In similar transactions” with “With the same mix of moves.” Make the same change in the card and alt text.
