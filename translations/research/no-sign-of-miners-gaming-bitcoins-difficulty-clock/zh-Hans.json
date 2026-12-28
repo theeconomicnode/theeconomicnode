@@ -25,7 +25,7 @@
   {
    "kind": "text",
    "en": "Bitcoin's rules give its miners a shared incentive. If they all slowed down just before the two-weekly adjustment, mining would get easier for every one of them. We checked the network-wide timing. On average, we found no slowdown, and no push on recorded times, big enough to matter.",
-   "tr": "比特币的规则给矿工提供了共同的激励。如果他们都在每两周一次的调整前夕放慢，调整后每位矿工挖矿都会更容易。我们检查了全网的出块节奏和区块所标的时间。平均而言，我们没有发现大到有意义的放慢，也没有发现大到有意义的所标时间推后。"
+   "tr": "比特币的规则给矿工提供了共同的激励。如果他们都在每两周一次的调整前夕放慢，调整后每位矿工挖矿都会更容易。我们检查了全网的出块节奏和区块所标的时间。平均而言，我们没有发现大到足以产生实际影响的放慢，也没有发现大到足以产生实际影响的所标时间推后。"
   },
   {
    "kind": "text",
@@ -1090,7 +1090,7 @@
   {
    "kind": "text",
    "en": "<a href=\"https://arxiv.org/abs/1902.03899\">Goren and Spiegelman</a> showed in a model that a large enough miner could profit from switching off for part of each period to lower the next difficulty, and argued the strategy exposes coins to attacks; they did not look at chain data. <a href=\"https://arxiv.org/abs/2606.03153\">Kim and Seo</a> modeled miners who delay starting (\"mining gaps\") and, looking at Bitcoin's block times in 2022 and 2023, found no strategic gaps; they did not test the period boundary or timestamps. <a href=\"https://arxiv.org/abs/2610.22451\">Kılıç and Akar</a> model when fee-dependent mining gaps would appear, finding none under 2026 conditions and gaps only after several more halvings. The <a href=\"https://bips.dev/54\">Consensus Cleanup proposal (BIP 54)</a> would limit how far the first block of a period can be dated before the last block of the previous one, which is proposed to close the time-warp attack by a majority of computing power; we do not test whether it would. We tested the period boundary directly, on both levers, in the 235 even-numbered eligible periods from December 30, 2009 to November 27, 2026 (the other half was explored first), with thresholds fixed in advance. Our search was not exhaustive, so we do not claim to be first.",
-   "tr": "<a href=\"https://arxiv.org/abs/1902.03899\">Goren and Spiegelman</a> 在一个模型中表明，算力足够大的矿工若在每个周期内停机一段时间以降低下一周期的挖矿难度，可能从中获利，并认为这种策略会使币（比特币中单独的一份）暴露于攻击之下；他们没有查看链上数据。<a href=\"https://arxiv.org/abs/2606.03153\">Kim and Seo</a> 为矿工延迟开始挖矿所形成的“挖矿空档”建模，并查看了 2022 年和 2023 年比特币的区块时间，没有发现策略性的空档；他们没有检验周期边界或时间戳。<a href=\"https://arxiv.org/abs/2610.22451\">Kılıç and Akar</a> 对依赖手续费的挖矿空档何时会出现建模，发现在 2026 年的条件下没有空档，只有在再经历数次减半之后才会出现。<a href=\"https://bips.dev/54\">共识清理提案（BIP 54）</a>若获采纳，就会限制一个周期的第一个区块的时间最多可以比上一个周期最后一个区块早多少，这项提案旨在防范掌握多数算力的矿工发动的时间扭曲攻击；我们不检验它能否奏效。我们直接检验了周期边界处的两项指标（出块是否放缓，区块所标时间是否推后），对象是 2009 年 12 月 30 日至 2026 年 11 月 27 日的 235 个偶数编号的符合条件周期（另一半先做了探索），门槛事先固定。我们的检索并不穷尽，所以不声称是第一个。"
+   "tr": "<a href=\"https://arxiv.org/abs/1902.03899\">Goren and Spiegelman</a> 在一个模型中表明，算力足够大的矿工若在每个周期内停机一段时间以降低下一周期的挖矿难度，可能从中获利，并认为这种策略会使币（比特币中单独的一份）暴露于攻击之下；他们没有查看链上数据。<a href=\"https://arxiv.org/abs/2606.03153\">Kim and Seo</a> 为矿工延迟开始挖矿所形成的“挖矿空档”建模，并查看了 2022 年和 2023 年比特币的区块时间，没有发现策略性的空档；他们没有检验周期边界或时间戳。<a href=\"https://arxiv.org/abs/2610.22451\">Kılıç and Akar</a> 对依赖手续费的挖矿空档何时会出现建模，在 2026 年的条件下，模型中没有出现这类空档，只有在设定再经历数次减半的情景下才会出现。<a href=\"https://bips.dev/54\">共识清理提案（BIP 54）</a>若获采纳，就会限制一个周期的第一个区块的时间最多可以比上一个周期最后一个区块早多少，这项提案旨在堵住掌握多数算力的矿工可利用的时间扭曲攻击途径；我们不检验它能否奏效。我们直接检验了周期边界处的两种可能操作（出块是否放缓，区块所标时间是否推后），对象是 2009 年 12 月 30 日至 2026 年 11 月 27 日的 235 个偶数编号的符合条件周期（另一半先做了探索），门槛事先固定。我们的检索并不穷尽，所以不声称是第一个。"
   },
   {
    "kind": "text",
@@ -1380,7 +1380,7 @@
   {
    "kind": "text",
    "en": "<b>No meaningful slowdown before the reset.</b> each dot is one day of the period (144 blocks, measured by recorded times): the time they took, against a straight line through all fourteen days (which allows for computing power growing during the period). Above 0 means slower than trend. A collective slowdown before the reset would tend to lift the last dot, though the line, which includes that dot, absorbs part of the lift. The last day runs into the first block of the next period. This profile is descriptive and measures something different from the test: here the last day is compared with a line through all fourteen days, which the last day itself pulls up (+1.4%); in the test it is compared with the trend of the five days before it, minus the same measure taken mid-period (+1.6%). The dashed line at 5% is the test's bar, shown only for scale, not a decision rule for this dot.",
-   "tr": "<b>比特币难度重置前，出块没有明显放缓到足以产生实质影响的程度。</b>每个点是周期中的一天（144 个区块，按记录时间度量）：这些区块所用的时间，对照一条用全部十四天拟合的直线（这种拟合允许周期内算力增长反映在趋势中）。高于 0 表示比趋势慢。如果矿工在难度重置前集体放慢出块，最后一个点一般会更高，不过这条拟合直线也用到了这个点，因此会抵消一部分升幅。最后一天延伸到下一个周期的第一个区块。这个走势是描述性的，度量的东西与检验不同：这里用全部十四天的数据拟合一条直线，最后一天的用时相对这条线的偏差为 +1.4%，而该天的数据本身也会拉高这条线；检验中则是把最后一天与之前五天的趋势比较，再减去周期中段按同样方法算出的差值；这样得到的检验结果是 +1.6%。5% 处的虚线是检验的门槛，仅用于对照尺度，不是针对这个点的判定规则。"
+   "tr": "<b>比特币难度重置前，出块没有放缓到足以产生实质影响的程度。</b>每个点是周期中的一天（144 个区块，按记录时间度量）：这些区块所用的时间，对照一条用全部十四天拟合的直线（这种拟合允许周期内算力增长反映在趋势中）。高于 0 表示比趋势慢。如果矿工在难度重置前集体放慢出块，最后一个点一般会更高，不过这条拟合直线也用到了这个点，因此会抵消一部分升幅。最后一天延伸到下一个周期的第一个区块。这个走势是描述性的，度量的东西与检验不同：这里用全部十四天的数据拟合一条直线，最后一天的用时相对这条线的偏差为 +1.4%，而该天的数据本身也会拉高这条线；检验中则是把最后一天与之前五天的趋势比较，再减去周期中段按同样方法算出的差值；这样得到的检验结果是 +1.6%。5% 处的虚线是检验的门槛，仅用于对照尺度，不是针对这个点的判定规则。"
   },
   {
    "kind": "text",
