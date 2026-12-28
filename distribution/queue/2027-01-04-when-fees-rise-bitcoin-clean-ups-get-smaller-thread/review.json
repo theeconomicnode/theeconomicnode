@@ -1,51 +1,51 @@
 {
  "post": "2027-01-04-when-fees-rise-bitcoin-clean-ups-get-smaller-thread",
- "post_sha256": "4beb5d9e6a6ec41702a23a3b6c37a5086a779c43c843eb3bf02d098cafe10f48",
+ "post_sha256": "7ff0ba2033288c0891d09f532b18cfe8adb6298cc2affc864a82bff69cce6ca2",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "90fe6cfab5f306e1917b49efb9d44db7e9aae72bbd06309d8edc795d8f2953fe",
+ "source_sha256": "e1de7a986289132314134f2fe0d48f4da4229feac4e0c57eaf1534ade447f289",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0114,
+ "reviewed_with": 1,
+ "cost_usd": 0.0221,
  "usage": {
-  "prompt_tokens": 27699,
-  "completion_tokens": 3547,
-  "total_tokens": 31246,
+  "prompt_tokens": 27393,
+  "completion_tokens": 3347,
+  "total_tokens": 30740,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 9583,
+   "cached_tokens": 9583,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2914,
+   "reasoning_tokens": 3004,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Publication can proceed with warnings. The figures are supported, but each substantive part needs to work for a newcomer on its own.",
+ "verdict": "The main finding is supported. The post has newcomer-language and standalone warnings.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 8,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Some transactions merge several coins into one” uses “transactions” without explaining it to a newcomer.",
-   "fix": "Replace that sentence and the following finding sentence with: “Since 2020, on days with twice the usual fee, about a tenth fewer coins were combined at a time.”"
+   "where": "bluesky, nostr and x, part 1",
+   "problem": "“Some transactions merge several coins into one” uses “transactions” without explaining the term.",
+   "fix": "Replace the sentence with: “Some coins are spent together and merged into one.”"
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 8,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“Were Bitcoin’s coin merges also rarer” points back to another finding and leaves “coin merges” unexplained when this part appears alone.",
-   "fix": "Replace the opening question with: “Were groups of Bitcoin coins combined into one less often on days when the usual fee was higher?”"
+   "where": "bluesky, nostr and x, part 2",
+   "problem": "“Also rarer” points to the first part, and “coin merges” is unexplained when this part appears alone. The second part is not the permitted study pointer.",
+   "fix": "On Bluesky and Nostr, replace the text before the link with “The study, with its data and limits:”. On X, cut part 2."
   }
  ],
  "could_not_verify": [
-  "Whether the attached Bluesky and Nostr images retain the chart’s source, labels, units and caption; only their alt text is supplied."
+  "The Bluesky and Nostr chart images were not supplied, so their visible source line, labels, date range and caption cannot be checked."
  ],
  "responses": {}
 }
