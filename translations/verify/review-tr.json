@@ -57,6 +57,14 @@
    "segment": 18,
    "problem": "Immediately after “yeniden indirin,” the phrase “yine de başarısız olursa” can mean that the download fails. The instruction is to contact the project if the downloaded copy still fails verification.",
    "fix": "Dosyayı bu sitedeki çalışmanın araştırma materyalleri sayfasından yeniden indirin. Kontrol yine başarısız olursa lütfen <a href=\"/contact/\">bize bildirin</a>."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 7,
+   "problem": "“her dosyanın SHA-256 parmak iziyle birlikte tek bir listesi” can read as a separate list for each file rather than one list that pairs every file with its own fingerprint. The singular “dosyasını” after the two names also leaves the distinction between the list file and its signature file unclear.",
+   "fix": "Her çalışmanın araştırma materyalleri, her dosyayı kendi SHA-256 parmak iziyle birlikte listeleyen <code>SHA256SUMS</code> dosyasını ve bu listeyi imzalamak için kullandığımız imzayı içeren <code>SHA256SUMS.sig</code> dosyasını içerir.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -76,7 +84,44 @@
    "delta": [
     7
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "ef0143e3a40c",
+  "edfbeaa8543b",
+  "236ef19d2c03",
+  "871f868a36c6",
+  "c8992bfe2e5d",
+  "a88a0c3d7cbd",
+  "781980a9fbd7",
+  "c498dd93d932",
+  "5db32ec21675",
+  "293559c5f1ac",
+  "1b4ce1711c99",
+  "3e965a62f72f",
+  "dd51951a1448",
+  "97e2fa381e4c",
+  "77e39783278e",
+  "beeac5fc6e6e",
+  "c775ea8d1f93",
+  "cdc1558adc99"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    7
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12270,
+   "tokens_out": 689,
+   "cost_usd": 0.0157,
+   "verdict": "Only after the fix below. Segment 7 should clearly distinguish the list of files and their fingerprints from the separate file containing the signature of that list.",
+   "findings": [
+    "F5"
+   ]
   }
  ]
 }

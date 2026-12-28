@@ -85,6 +85,38 @@
    "segment": 16,
    "problem": "“संख्या का नहीं” does not identify what is being counted and could be read as saying the project does not respond to numbers, even when they are evidence. “Volume” refers to how many submissions are made.",
    "fix": "यह टिप्पणी अनुभाग नहीं है। हम साक्ष्य और तर्क का जवाब देते हैं, संदेशों की संख्या का नहीं।"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“हमें चुनौती देने” can read as a personal challenge to the team. Here, “challenge us” means raising an objection to the research, for which the glossary uses “आपत्ति”.",
+   "fix": "<b>हमारे शोध पर आपत्ति उठाने के लिए आपका अकादमिक जगत से होना ज़रूरी नहीं है।</b>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“हर प्रस्तुति” suggests every presentation, not everything submitted through the listed channels. The assurance applies to all submissions, including corrections and replication results.",
+   "fix": "हमें भेजी गई हर सामग्री पढ़ी जाती है।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“ठोस चुनौतियों” can sound like forceful or already well-supported challenges. “Substantive challenges” are objections that raise a substantive point about the research; they need not turn out to be correct.",
+   "fix": "शोध के किसी ठोस मुद्दे पर उठाई गई आपत्तियों के जवाब प्रकाशित किए जाते हैं।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“संदेशों की संख्या का नहीं” limits “not to volume” to the number of messages. The English leaves “volume” open to both repetition and forcefulness.",
+   "fix": "हम साक्ष्य और तर्क के आधार पर जवाब देते हैं, न कि इस आधार पर कि कोई बात कितनी बार या कितने ज़ोर से कही गई है।",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -108,7 +140,47 @@
     15,
     16
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "d1627e22710f",
+  "db3b50911b57",
+  "90546ebe6d99",
+  "3c747681579e",
+  "e0c470ce07ee",
+  "c371b52f4485",
+  "0615c14b1e08",
+  "f75364c483e0",
+  "e633814ae7cd",
+  "69abe59d1f4b",
+  "d6c38604cbfa",
+  "9180d071808a",
+  "d97d5d6004a4",
+  "5afc15bbdcb6",
+  "c01b774254f8",
+  "ead44b5e4b61"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    12,
+    15,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11999,
+   "tokens_out": 1466,
+   "cost_usd": 0.0193,
+   "verdict": "Only after the fixes below. The Hindi should make clear that readers can raise objections to the research, that every submission is read, and that the response depends on evidence and argument rather than how often or how forcefully a point is made.",
+   "findings": [
+    "F9",
+    "F10",
+    "F11",
+    "F12"
+   ]
   }
  ]
 }

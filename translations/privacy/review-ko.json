@@ -120,6 +120,22 @@
    "segment": 28,
    "problem": "“편지를 보내십시오” suggests a postal letter even though the contact given for access, correction, and deletion requests is an email address.",
    "fix": "구독 정보나 보내신 이메일 등 우리가 보관하는 본인 관련 정보를 확인하거나 정정 또는 삭제하려면 <a href=\"mailto:research@theeconomicnode.com\">research@theeconomicnode.com</a>으로 이메일을 보내 주십시오."
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 20,
+   "problem": "“비상장 기업” and “상장 기업” make stock-exchange listing the dividing line. The English distinguishes private from public companies; a company can be public without being listed.",
+   "fix": "Replace “비상장 기업” with “주식이 일반에 공개되지 않은 기업” and “상장 기업” with “주식이 일반에 공개된 기업”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 20,
+   "problem": "“상장 기업은 스스로 공개한 정보에 근거해 이름을 밝힐 수 있습니다” reads as permission for the company to disclose its own name. The English says The Economic Node may name the company based on that company's own public disclosures.",
+   "fix": "주식이 일반에 공개된 기업의 경우, 우리는 해당 기업이 직접 공개한 정보를 근거로 그 기업의 이름을 밝힐 수 있습니다.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -148,7 +164,57 @@
     20,
     22
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "4b6dd8a580cc",
+  "aee31dc2039c",
+  "d3f9c617d83f",
+  "bc5148bbbf5b",
+  "64977f79135c",
+  "96fd25a94a72",
+  "4ba810ce09fa",
+  "3b11a0415213",
+  "187840250b79",
+  "35542b30d3a4",
+  "aab7eca10789",
+  "b63f92298f79",
+  "9ae3c0a323bd",
+  "d08bd1d1584d",
+  "68b8e79556c0",
+  "d0f4509fca27",
+  "930113b97778",
+  "f74b5050b65f",
+  "5b98e95b15f7",
+  "44b4076d82bd",
+  "6c295b394f22",
+  "ef82464c80ee",
+  "fcc4219d1913",
+  "e2342a45faca",
+  "c26a6ee14fd7",
+  "b42adb608fd7",
+  "82da56d7853d",
+  "ef10d12e26d1"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    18,
+    20,
+    22
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12495,
+   "tokens_out": 1854,
+   "cost_usd": 0.0218,
+   "verdict": "Only after the fixes below. Segment 20 needs to preserve which companies the privacy policy covers and make clear that The Economic Node is the party that may name a public company.",
+   "findings": [
+    "F14",
+    "F15"
+   ]
   }
  ]
 }

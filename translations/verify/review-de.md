@@ -20,3 +20,11 @@ Only after the fixes below. The search description needs to identify which files
 ## Could not verify
 
 - The command blocks introduced in segments 14 and 15 were not supplied, so their preservation could not be checked.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [7] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 7 is faithful enough to publish as a labelled translation; no critical or major fixes are needed.
+
+None.

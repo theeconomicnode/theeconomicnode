@@ -99,6 +99,22 @@
    "segment": 18,
    "problem": "「それらを管理していません」 can refer to the links themselves. The English disclaimer concerns the external sites the links lead to.",
    "fix": "他のサイトへのリンクは参考として掲載していますが、リンク先のサイトは当プロジェクトの管理下にはありません。"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 5,
+   "problem": "「当サイトのクレジットを示せば」 can read as displaying the site's own credits rather than crediting The Economic Node as the source of the reused text and charts.",
+   "fix": "当サイトの文章とチャートは、出典としてThe Economic Nodeを明記すれば再利用できます。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 5,
+   "problem": "「データは断りなく再利用できます」 leaves ownership implicit and can be read as waiving advance notice rather than explicitly saying readers need not ask permission to reuse the site's data.",
+   "fix": "当サイトのデータは、許可を求めずに再利用できます。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -122,7 +138,47 @@
    "delta": [
     5
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "477e658b7ed8",
+  "339fc460116f",
+  "15411e70e790",
+  "57d474e9ed36",
+  "0bb440794ee9",
+  "e93810ad845c",
+  "bd49018a1275",
+  "bc6d8c35b54c",
+  "a1d2ada0d103",
+  "9d638e616b16",
+  "31241bd4f7a6",
+  "a60718bd1338",
+  "9ae3c0a323bd",
+  "611aff4ed672",
+  "6c295b394f22",
+  "21cbb4b65e15",
+  "23e3074c782f",
+  "fb7516d15a97",
+  "724d9db46959",
+  "5924a863ef3b"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    5
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11518,
+   "tokens_out": 628,
+   "cost_usd": 0.0147,
+   "verdict": "Only after the fixes below. The two reuse permissions should state plainly who must be credited and when no permission is needed.",
+   "findings": [
+    "F11",
+    "F12"
+   ]
   }
  ]
 }

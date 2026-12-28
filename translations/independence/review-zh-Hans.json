@@ -134,6 +134,46 @@
    "segment": 37,
    "problem": "“私营公司” and “公共公司” suggest a private-sector versus public-sector distinction, not the distinction between nonpublic and public companies. That changes which companies can be named. “从不识别” also reads as a ban on identifying them internally rather than a commitment not to reveal their identities.",
    "fix": "我们只发表汇总结果。我们从不公开指明个人或非公众公司的身份，也不披露任何人未公开的地址。对于公众公司，我们可以依据其自行公开披露的信息列明公司名称，但不会把公司已公布的持有量与未公开的地址关联起来。"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“赞助与资助” turns “Sponsors” into the activity of sponsoring and leaves two near-synonyms. The English distinguishes the sponsors from the funding.",
+   "fix": "赞助者与经费资助",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 31,
+   "problem": "“在政治上方便” reads as practical convenience rather than political expediency.",
+   "fix": "Replace “在政治上方便” with “在政治上有利”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 31,
+   "problem": "“很可能引起关注” reads as “very likely to draw attention.” That raises the likelihood threshold in a pledge that also applies when attention is simply likely.",
+   "fix": "Replace “很可能引起关注” with “有较大可能引起关注”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 37,
+   "problem": "“私营公司” describes private ownership, whereas “上市公司” describes listing status. The pair does not preserve the English distinction between private and public companies, changing which companies the pledge protects and which may be named.",
+   "fix": "Replace “私营公司” with “非公众公司” and “上市公司可以依据其自身的公开披露被点名” with “我们可以依据公众公司自行公开披露的信息提及其名称”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 37,
+   "problem": "“识别私人个人、私营公司或任何人未公开的地址” reads as a promise not to recognize or detect them, rather than a promise not to disclose identities or unpublished addresses. “私人个人” also obscures the reference to individuals.",
+   "fix": "我们从不披露个人或非公众公司的身份，也不披露任何人未公开的区块链地址。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -166,7 +206,8 @@
     31,
     37
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "ac477ff97eb56bf9aa63c17e62e391be0cc95d8deb4854a5d93038bb2d332be7",
@@ -177,13 +218,75 @@
     31,
     37
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "ac477ff97eb56bf9aa63c17e62e391be0cc95d8deb4854a5d93038bb2d332be7",
    "date": "2026-12-26",
    "segments": 1,
    "reason": "English changed only in spelling, link addresses or spacing"
+  }
+ ],
+ "read_segments": [
+  "47650c3e06b1",
+  "a9f8524f8569",
+  "3b43d47ccc27",
+  "8d1973c6d542",
+  "5b5c6ffa45c2",
+  "d0f6b5c71c4d",
+  "ec5762e0beb3",
+  "9abea20f0741",
+  "6637fdb36f5e",
+  "8b05c607ec63",
+  "4f3b9e04ddb2",
+  "684af710f53d",
+  "624557b99673",
+  "0930920f6ec0",
+  "51737e891689",
+  "db048b7bab8c",
+  "97c7c900f61b",
+  "0374f68e338d",
+  "f0430764eeee",
+  "03ec2a8dd635",
+  "4e08cfc6baaa",
+  "e3d2b57a8c82",
+  "821fda86f4d6",
+  "fa9d7abbda42",
+  "17fe3588f226",
+  "95453835fee0",
+  "e84b6582a082",
+  "26cf05db19ca",
+  "c63426ac3c5d",
+  "e736722738b8",
+  "73b0c53a7a9d",
+  "f16712097b85",
+  "4491da97f41b",
+  "b7f9738e4c9d",
+  "490dac91c005",
+  "d3f9c617d83f",
+  "205911799a65"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    17,
+    31,
+    37
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11885,
+   "tokens_out": 2514,
+   "cost_usd": 0.0245,
+   "verdict": "Only after the fixes below. The translation changes the scope of the privacy pledge and needs corrections to the heading and the statement about what never influences the strength of a conclusion.",
+   "findings": [
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20"
+   ]
   }
  ]
 }

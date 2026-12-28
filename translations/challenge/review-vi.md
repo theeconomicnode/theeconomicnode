@@ -30,3 +30,16 @@ Only after the fixes below. The translation obscures some of the submissions the
 ## Could not verify
 
 - Segment 16: The context favors reading “volume” as the number of submissions, but the English does not establish whether it also means the loudness or intensity of objections.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [9, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The translation should make clear what counts as a factual error, that every submission is read, and where dated corrections appear.
+
+- **F10** (major, segment 9): “Sai sót về thực tế” can read as an error in practice rather than an error in the factual information presented.  
+  Proposed fix: Một sai sót về thông tin thực tế hoặc số liệu.
+- **F11** (major, segment 15): “Mọi bài gửi” can suggest submitted articles or posts rather than all submissions, including short emails.  
+  Proposed fix: Chúng tôi đọc mọi nội dung được gửi đến.
+- **F12** (major, segment 15): “Các lỗi trọng yếu nhận được một hiệu chỉnh có ghi ngày trên nghiên cứu” does not clearly say that a dated correction is posted on the study itself. It can read as an adjustment made to the study rather than a correction readers can find in both places.  
+  Proposed fix: Đối với các lỗi trọng yếu, chúng tôi đăng bản hiệu chỉnh có ghi ngày trên chính trang nghiên cứu và trong hồ sơ hiệu chỉnh của chúng tôi.

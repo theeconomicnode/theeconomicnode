@@ -32,3 +32,14 @@ Only after the fixes below. The Japanese narrows the scope of the terms in the t
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [5] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Only after the fixes below. The two reuse permissions should state plainly who must be credited and when no permission is needed.
+
+- **F11** (major, segment 5): 「当サイトのクレジットを示せば」 can read as displaying the site's own credits rather than crediting The Economic Node as the source of the reused text and charts.  
+  Proposed fix: 当サイトの文章とチャートは、出典としてThe Economic Nodeを明記すれば再利用できます。
+- **F12** (major, segment 5): 「データは断りなく再利用できます」 leaves ownership implicit and can be read as waiving advance notice rather than explicitly saying readers need not ask permission to reuse the site's data.  
+  Proposed fix: 当サイトのデータは、許可を求めずに再利用できます。

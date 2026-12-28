@@ -99,6 +99,14 @@
    "segment": 25,
    "problem": "“सीमित उपयोग की आवश्यकताएँ” reads as a generic description of use restrictions rather than the named “Limited Use” requirements in Google’s policy.",
    "fix": "The Economic Node, Google APIs से मिली जानकारी का उपयोग और हस्तांतरण <a href=\"https://developers.google.com/terms/api-services-user-data-policy\">Google API Services User Data Policy</a> के अनुसार करता है और उसमें दी गई Limited Use (सीमित उपयोग) की आवश्यकताओं का भी पालन करता है।"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“रेफ़र करने वाली साइट” can be read as a site that mentions or recommends the page. Here “the referring site” means the site from which the visitor arrived.",
+   "fix": "Replace “रेफ़र करने वाली साइट” with “वह साइट जहाँ से विज़िटर इस पन्ने पर आया”.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -122,7 +130,54 @@
    "delta": [
     8
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "4b6dd8a580cc",
+  "aee31dc2039c",
+  "d3f9c617d83f",
+  "bc5148bbbf5b",
+  "64977f79135c",
+  "96fd25a94a72",
+  "4ba810ce09fa",
+  "3b11a0415213",
+  "187840250b79",
+  "35542b30d3a4",
+  "aab7eca10789",
+  "b63f92298f79",
+  "9ae3c0a323bd",
+  "d08bd1d1584d",
+  "68b8e79556c0",
+  "d0f4509fca27",
+  "930113b97778",
+  "f74b5050b65f",
+  "5b98e95b15f7",
+  "44b4076d82bd",
+  "6c295b394f22",
+  "ef82464c80ee",
+  "fcc4219d1913",
+  "e2342a45faca",
+  "c26a6ee14fd7",
+  "b42adb608fd7",
+  "82da56d7853d",
+  "ef10d12e26d1"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    8
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11670,
+   "tokens_out": 934,
+   "cost_usd": 0.0163,
+   "verdict": "Only after the fix below. The privacy notice should make clear that GoatCounter records the site a visitor came from, not just a site that mentions or recommends the page.",
+   "findings": [
+    "F11"
+   ]
   }
  ]
 }

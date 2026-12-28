@@ -106,6 +106,46 @@
    "segment": 24,
    "problem": "“tidak memasukkan pengunjung ke akun” can mean that the app does not add visitors to an account. The English disclosure is that the app does not sign visitors in.",
    "fix": "Aplikasi itu tidak menangani proses masuk (login) pengunjung dan tidak mengumpulkan, menyimpan, atau membagikan data tentang pengguna YouTube atau Google mana pun."
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“Menawarkan dua jawaban untuk ditebak” makes the two answers sound like things readers have to guess. The English says readers make their guess by choosing between two answers already provided.",
+   "fix": "Sebagian halaman studi mengajukan pertanyaan untuk studi berikutnya dan memberikan dua pilihan jawaban agar Anda dapat memilih salah satunya sebagai tebakan.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“Menghitung ketukan itu, seperti kunjungan” can be read as counting the tap as a visit rather than counting it in a similar way. The wording “pertanyaan yang mana dan salah satu dari dua jawaban yang mana” also makes it hard to tell exactly what is recorded.",
+   "fix": "Jika Anda mengetuk salah satu pilihan, layanan yang sama menghitung ketukan itu dengan cara serupa dengan penghitungan kunjungan. Yang dicatat hanya pertanyaan dan jawaban yang Anda pilih, tanpa informasi apa pun tentang Anda.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 14,
+   "problem": "In “Kami memakainya hanya untuk mengirim”, “-nya” can point to Buttondown rather than to the subscriber’s email address. That makes the scope of the privacy restriction unclear.",
+   "fix": "Kami menggunakan alamat email Anda hanya untuk mengirim satu email per minggu, dan hanya pada minggu ketika ada publikasi baru.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“Isu yang dibuka” can mean topics raised in general. The disclosure is specifically about tickets opened on the GitHub repository.",
+   "fix": "Tiket (issue) yang dibuka di <a href=\"https://github.com/theeconomicnode/theeconomicnode\">repositori GitHub</a> kami bersifat publik dan tunduk pada ketentuan GitHub.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“Tidak menangani proses masuk (login) pengunjung” can mean that the app leaves the login process to another service. The English says that the app does not sign visitors in.",
+   "fix": "Pengunjung tidak masuk ke akun (login) melalui aplikasi ini. Aplikasi ini tidak mengumpulkan, menyimpan, atau membagikan data tentang pengguna YouTube atau Google mana pun.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -133,7 +173,61 @@
     18,
     24
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "4b6dd8a580cc",
+  "aee31dc2039c",
+  "d3f9c617d83f",
+  "bc5148bbbf5b",
+  "64977f79135c",
+  "96fd25a94a72",
+  "4ba810ce09fa",
+  "3b11a0415213",
+  "187840250b79",
+  "35542b30d3a4",
+  "aab7eca10789",
+  "b63f92298f79",
+  "9ae3c0a323bd",
+  "d08bd1d1584d",
+  "68b8e79556c0",
+  "d0f4509fca27",
+  "930113b97778",
+  "f74b5050b65f",
+  "5b98e95b15f7",
+  "44b4076d82bd",
+  "6c295b394f22",
+  "ef82464c80ee",
+  "fcc4219d1913",
+  "e2342a45faca",
+  "c26a6ee14fd7",
+  "b42adb608fd7",
+  "82da56d7853d",
+  "ef10d12e26d1"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    9,
+    14,
+    18,
+    24
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12905,
+   "tokens_out": 1913,
+   "cost_usd": 0.0225,
+   "verdict": "Only after the fixes below. The changed segments need clearer wording about how guesses are counted, what the email-use restriction covers, which GitHub items are public, and whether the app signs visitors in.",
+   "findings": [
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16"
+   ]
   }
  ]
 }

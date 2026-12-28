@@ -92,6 +92,14 @@
    "segment": 25,
    "problem": "“Die öffentliche Forschung” can mean publicly funded or public-sector research. Here “public” refers to the project’s publicly accessible research.",
    "fix": "Die öffentlich zugängliche Forschung sowie die Daten und der Code, die zu ihrer Reproduktion nötig sind, bleiben kostenlos."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 23,
+   "problem": "“als Ihre eigene Marke” can be read as referring only to use as the reader’s own mark. “As your own branding” also covers using the name or design as part of the reader’s own visual or brand identity.",
+   "fix": "<b>Unser Name.</b> „The Economic Node“ und das Design der Website kennzeichnen uns; die Lizenzen geben Ihnen nicht das Recht, den Namen oder das Design als Teil Ihres eigenen Markenauftritts zu verwenden.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -118,7 +126,55 @@
     17,
     23
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "fb3a4075b55e",
+  "5a408b410d55",
+  "10029522fe9d",
+  "e1ae0a50e515",
+  "b01a64d3093c",
+  "10029522fe9d",
+  "42c0e4cf7473",
+  "91e925468762",
+  "d38691b9b104",
+  "d8dc3286b223",
+  "db5364454c1f",
+  "64b23c047686",
+  "3fb7af6ecaee",
+  "56e534c30ae3",
+  "a6a8ed3e6795",
+  "7e4740fa1b5c",
+  "fce9340de969",
+  "d0743e7ba463",
+  "c5deb4b99a4d",
+  "b128c10e4de2",
+  "5b99aa05ca21",
+  "a190a3c040f6",
+  "c6760299ee3e",
+  "935dcc3c4d87",
+  "79c314ac3fab"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    4,
+    10,
+    17,
+    23
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11948,
+   "tokens_out": 1091,
+   "cost_usd": 0.0174,
+   "verdict": "Only after the fix below. The German should make clear that the licenses do not grant permission to use the name or site design as part of the reader’s own branding, not just as their own mark.",
+   "findings": [
+    "F10"
+   ]
   }
  ]
 }

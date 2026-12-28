@@ -162,6 +162,22 @@
    "segment": 37,
    "problem": "In a privacy paragraph that also discusses website analytics, 「アドレス」 can be mistaken for an email or web address. 「企業の公表された保有」 also leaves it unclear what holdings the no-linking commitment covers.",
    "fix": "個人、非上場企業、または誰のものであれ未公開のビットコインアドレスを特定することはありません。上場企業は、その企業自身が公開した情報に基づいて社名を挙げることがありますが、企業が公表したビットコインの保有情報を未公開のビットコインアドレスと結び付けることはありません。"
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 26,
+   "problem": "「合理的に影響しうる」 can read as 'could influence in a reasonable way.' The English sets a disclosure threshold: there must be reasonable grounds to think the interest could have an influence.",
+   "fix": "これは、特定の研究、その解釈、または推奨に影響を及ぼす可能性があると合理的に考えられる利害のことです。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 32,
+   "problem": "「読者が何を求めているか」 narrows 'audience demand' to demand from readers. The English applies the independence rule to the whole audience and refers specifically to readers only when saying who can suggest questions.",
+   "fix": "受け手が何を求めていても、方法、判定、結論が変わることはありません。読者は問いを提案できます。問いは、研究としての価値で選びます。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -200,13 +216,74 @@
     32,
     33
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "de4bb5e201224f143f941b1c41544985be8e81da7a9ee18ce82aeeb8872821d0",
    "date": "2026-12-26",
    "segments": 1,
    "reason": "English changed only in spelling, link addresses or spacing"
+  }
+ ],
+ "read_segments": [
+  "47650c3e06b1",
+  "a9f8524f8569",
+  "3b43d47ccc27",
+  "8d1973c6d542",
+  "5b5c6ffa45c2",
+  "d0f6b5c71c4d",
+  "ec5762e0beb3",
+  "9abea20f0741",
+  "6637fdb36f5e",
+  "8b05c607ec63",
+  "4f3b9e04ddb2",
+  "684af710f53d",
+  "624557b99673",
+  "0930920f6ec0",
+  "51737e891689",
+  "db048b7bab8c",
+  "97c7c900f61b",
+  "0374f68e338d",
+  "f0430764eeee",
+  "03ec2a8dd635",
+  "4e08cfc6baaa",
+  "e3d2b57a8c82",
+  "821fda86f4d6",
+  "fa9d7abbda42",
+  "17fe3588f226",
+  "95453835fee0",
+  "e84b6582a082",
+  "26cf05db19ca",
+  "c63426ac3c5d",
+  "e736722738b8",
+  "73b0c53a7a9d",
+  "f16712097b85",
+  "4491da97f41b",
+  "b7f9738e4c9d",
+  "490dac91c005",
+  "d3f9c617d83f",
+  "205911799a65"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    17,
+    26,
+    27,
+    32,
+    33
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13301,
+   "tokens_out": 1239,
+   "cost_usd": 0.0195,
+   "verdict": "Only after the fixes below. The translation needs to preserve the threshold for disclosing conflicts of interest and the full scope of the commitment not to let audience demand influence the research.",
+   "findings": [
+    "F20",
+    "F21"
+   ]
   }
  ]
 }

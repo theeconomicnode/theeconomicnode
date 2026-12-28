@@ -22,3 +22,14 @@ Publish as a labelled translation only after the fixes below. The translation ne
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [20] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 20 misstates which companies are protected from identification and makes the disclosure policy sound like a statement about internal data analysis.
+
+- **F6** (critical, segment 20): “私营公司” refers to private-sector companies, not unlisted companies. It can include listed companies, making the prohibition overlap with the exception for “上市公司”.  
+  Proposed fix: Replace “私营公司” with “非上市公司”.
+- **F7** (major, segment 20): “从不识别私人个人……或任何人未公开的地址” can be read as saying the researchers never detect or recognize these people or addresses internally, rather than that they never identify them in what they publish. “私人个人” is also an unnatural rendering of “private individuals”.  
+  Proposed fix: 我们从不公开指明以私人身份出现的个人或非上市公司的身份，也不披露任何人未公开的地址；对于上市公司，我们可能会根据其自行公开披露的信息提及其名称。

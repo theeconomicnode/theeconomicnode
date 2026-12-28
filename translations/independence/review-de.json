@@ -99,6 +99,38 @@
    "segment": 37,
    "problem": "“Private Unternehmen” commonly means private-sector companies in German, which can include publicly traded companies. That changes the scope of the privacy promise and makes it overlap with the next sentence’s exception.",
    "fix": "Wir identifizieren weder Privatpersonen noch Unternehmen, deren Anteile nicht öffentlich gehandelt werden, noch unveröffentlichte Adressen, gleich wem sie gehören. Unternehmen, deren Anteile öffentlich gehandelt werden, können anhand ihrer eigenen öffentlichen Angaben genannt werden, und wir verknüpfen die veröffentlichten Bestände von Unternehmen nicht mit unveröffentlichten Adressen."
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 28,
+   "problem": "„Konflikte werden … vereinbart“ reads as if the parties agree to the conflicts themselves, rather than agreeing before work starts on how to handle conflicts of interest.",
+   "fix": "Vor Beginn der Arbeit wird vereinbart, was der Auftrag umfasst, was vertraulich bleibt und wie mit Interessenkonflikten umgegangen wird.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 28,
+   "problem": "„Beratungskunden“, „Kunde“ and „Kundendaten“ switch away from „Auftraggeber“, the term used in the surrounding disclosure rules. That makes it unclear whether the final sentence protects the same clients as the general paid-work rule.",
+   "fix": "Use „Auftraggeber von Beratungsleistungen“, „ein Auftrag für einen Auftraggeber, der …“, „private Daten des Auftraggebers“ and „Sonst wird nichts über den Auftraggeber offengelegt.“",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 37,
+   "problem": "„Wir veröffentlichen nur Aggregate“ leaves the privacy guarantee unclear to a general reader: „Aggregate“ can suggest machinery rather than data combined into summaries.",
+   "fix": "Wir veröffentlichen nur zusammengefasste Daten.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 37,
+   "problem": "„welche Seiten und Links Leser bringen“ can be read as asking which pages and links readers bring, rather than which pages and links send readers to the site.",
+   "fix": "um zu erfahren, über welche Seiten und Links Leserinnen und Leser zu uns gelangen.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -127,13 +159,75 @@
     28,
     37
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "e17c8a9ed038dd340e155949608cfa43960c947fda6fe1c0d3e6803de3040640",
    "date": "2026-12-26",
    "segments": 1,
    "reason": "English changed only in spelling, link addresses or spacing"
+  }
+ ],
+ "read_segments": [
+  "47650c3e06b1",
+  "a9f8524f8569",
+  "3b43d47ccc27",
+  "8d1973c6d542",
+  "5b5c6ffa45c2",
+  "d0f6b5c71c4d",
+  "ec5762e0beb3",
+  "9abea20f0741",
+  "6637fdb36f5e",
+  "8b05c607ec63",
+  "4f3b9e04ddb2",
+  "684af710f53d",
+  "624557b99673",
+  "0930920f6ec0",
+  "51737e891689",
+  "db048b7bab8c",
+  "97c7c900f61b",
+  "0374f68e338d",
+  "f0430764eeee",
+  "03ec2a8dd635",
+  "4e08cfc6baaa",
+  "e3d2b57a8c82",
+  "821fda86f4d6",
+  "fa9d7abbda42",
+  "17fe3588f226",
+  "95453835fee0",
+  "e84b6582a082",
+  "26cf05db19ca",
+  "c63426ac3c5d",
+  "e736722738b8",
+  "73b0c53a7a9d",
+  "f16712097b85",
+  "4491da97f41b",
+  "b7f9738e4c9d",
+  "490dac91c005",
+  "d3f9c617d83f",
+  "205911799a65"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    5,
+    14,
+    28,
+    37
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13050,
+   "tokens_out": 1838,
+   "cost_usd": 0.0222,
+   "verdict": "Only after the fixes below. Segments 5 and 14 need no material changes.",
+   "findings": [
+    "F11",
+    "F12",
+    "F13",
+    "F14"
+   ]
   }
  ]
 }

@@ -71,6 +71,22 @@
    "segment": 25,
    "problem": "“उन्हें जाँच, दोबारा इस्तेमाल और चुनौती दे सकें” does not give checking and reuse their own verbs, and “हमारे शोध को चुनौती” departs from the glossary’s “आपत्ति”. The closing instruction also makes it unclear that readers are directed separately to the policy and to instructions for raising an objection.",
    "fix": "निष्कर्ष तभी उपयोगी हैं जब दूसरे उनकी जाँच कर सकें, उनका दोबारा इस्तेमाल कर सकें और उन पर आपत्ति उठा सकें। सार्वजनिक शोध और उसे दोहराने के लिए ज़रूरी डेटा और कोड मुफ़्त बने रहते हैं। हमारी <a href=\"/independence/\">स्वतंत्रता नीति</a> देखें और <a href=\"/challenge/\">हमारे शोध पर आपत्ति उठाने</a> का तरीका जानें।"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“कोड का बड़ा हिस्सा” suggests that the notice is required only when a large fraction of the code is copied. “Substantial” does not set that size threshold.",
+   "fix": "जिन प्रतियों में कोड का पर्याप्त हिस्सा शामिल हो, उनके साथ कॉपीराइट और लाइसेंस का नोटिस रखें।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 25,
+   "problem": "“उन्हें चुनौती दे सकें” and “हमारे शोध को चुनौती” use “चुनौती” instead of the fixed term “आपत्ति” for raising objections to the research. The ending “हमारी … और … कैसे दें, देखें” also makes the two directions hard to parse.",
+   "fix": "निष्कर्ष तभी उपयोगी हैं जब दूसरे उनकी जाँच कर सकें, उन्हें दोबारा इस्तेमाल कर सकें और उन पर आपत्ति जता सकें। हमारी <a href=\"/independence/\">स्वतंत्रता नीति</a> देखें और जानें कि <a href=\"/challenge/\">हमारे शोध पर आपत्ति</a> कैसे जताएँ।",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -93,7 +109,55 @@
     22,
     25
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "fb3a4075b55e",
+  "5a408b410d55",
+  "10029522fe9d",
+  "e1ae0a50e515",
+  "b01a64d3093c",
+  "10029522fe9d",
+  "42c0e4cf7473",
+  "91e925468762",
+  "d38691b9b104",
+  "d8dc3286b223",
+  "db5364454c1f",
+  "64b23c047686",
+  "3fb7af6ecaee",
+  "56e534c30ae3",
+  "a6a8ed3e6795",
+  "7e4740fa1b5c",
+  "fce9340de969",
+  "d0743e7ba463",
+  "c5deb4b99a4d",
+  "b128c10e4de2",
+  "5b99aa05ca21",
+  "a190a3c040f6",
+  "c6760299ee3e",
+  "935dcc3c4d87",
+  "79c314ac3fab"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    10,
+    13,
+    22,
+    25
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12016,
+   "tokens_out": 1432,
+   "cost_usd": 0.0192,
+   "verdict": "Only after the fixes below. The Hindi wording can make the notice requirement seem narrower than it is, and the instructions for challenging the research need the glossary term and a clear link sentence.",
+   "findings": [
+    "F7",
+    "F8"
+   ]
   }
  ]
 }

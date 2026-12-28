@@ -113,6 +113,14 @@
    "segment": 18,
    "problem": "“trang hiệu chỉnh” makes the second announcement location sound like a settings or adjustment page rather than the publisher’s corrections page.",
    "fix": "<a href=\"/corrections/\">trang đính chính</a>"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Nó nên báo” reads like a recommendation about what the command ought to display. The English tells readers what output to expect.",
+   "fix": "Thông báo dự kiến khi chạy lệnh là <code>Good \"file\" signature for theeconomicnode.com</code>. Sau đó so sánh từng tệp với danh sách:",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -140,7 +148,44 @@
    "delta": [
     15
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "ef0143e3a40c",
+  "edfbeaa8543b",
+  "236ef19d2c03",
+  "871f868a36c6",
+  "c8992bfe2e5d",
+  "a88a0c3d7cbd",
+  "781980a9fbd7",
+  "c498dd93d932",
+  "5db32ec21675",
+  "293559c5f1ac",
+  "1b4ce1711c99",
+  "3e965a62f72f",
+  "dd51951a1448",
+  "97e2fa381e4c",
+  "77e39783278e",
+  "beeac5fc6e6e",
+  "c775ea8d1f93",
+  "cdc1558adc99"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11599,
+   "tokens_out": 389,
+   "cost_usd": 0.0135,
+   "verdict": "Publish as a labelled translation only after the fix below.",
+   "findings": [
+    "F13"
+   ]
   }
  ]
 }

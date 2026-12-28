@@ -162,6 +162,78 @@
    "segment": 44,
    "problem": "“सूचकांक” suggests a numerical or statistical index. This metadata label refers to the publication listing in the research register.",
    "fix": "प्रकाशन सूची"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 6,
+   "problem": "In ‘उस मामूली चूक को \"पूरी नहीं हुई\" के रूप में दर्ज किया गया’, ‘पूरी नहीं हुई’ appears to refer to the near miss itself. It was the 50% criterion that was not met.",
+   "fix": "नतीजा कसौटी से थोड़ा नीचे रहा, इसलिए दर्ज किया गया कि कसौटी पूरी नहीं हुई।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 9,
+   "problem": "The construction ‘डेटा का \"कोई अंतर नहीं\" से मेल बिठाना’ makes the data sound like the agent doing the reconciling and leaves the no-difference assumption as a fragment. The point is that the observed data are hard to reconcile with the assumption that the two groups do not differ.",
+   "fix": "इससे बस इतना पता चलता है कि डेटा को इस मान्यता से मिलाना कठिन है कि दोनों समूहों के बीच कोई अंतर नहीं है।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
+   "segment": 15,
+   "problem": "‘नहीं बदलता’ states the consequence as a plain assertion. The English defines the threshold by what would not change if the effect were below it, regardless of statistical strength.",
+   "fix": "<b>आर्थिक रूप से सार्थक सबसे छोटा प्रभाव।</b> अगर प्रभाव इससे छोटा होता, तो परिणाम से यह नहीं बदलता कि पाठक को व्यवहार का वर्णन कैसे करना चाहिए, चाहे परिणाम सांख्यिकीय रूप से कितना भी मज़बूत हो। इसे शोध-प्रश्न के आधार पर चुना जाता है, डेटा के आधार पर नहीं।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 19,
+   "problem": "The bracketed title renders ‘move faster’ as ‘ज़्यादा तेज़ी से खर्च होते हैं’. Without a gloss, this can read as spending on purchases; the English title says that the coins move faster.",
+   "fix": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> [Bitcoin पर बड़े सिक्के ज़्यादा तेज़ी से आगे भेजे जाते हैं, पर अंतर घटा है]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 19,
+   "problem": "In ‘अलग-अलग आकार के सिक्कों में मौजूद bitcoin कितनी तेज़ी से खर्च होता है’, neither ‘सिक्कों’ nor ‘खर्च होता है’ is explained. A Hindi reader can take these to mean whole bitcoins and payments, rather than separate pieces of bitcoin of any size and movement on the chain.",
+   "fix": "पूछता है कि अलग-अलग आकार के सिक्कों (यानी बिटकॉइन के अलग-अलग टुकड़ों) में मौजूद बिटकॉइन कितनी तेज़ी से खर्च होता है (यानी चेन पर आगे भेजा जाता है, ज़रूरी नहीं कि भुगतान के तौर पर), और क्या यह दर इन तीन अवधियों के बीच बदली: 2014–19, 2020–22 और 2023–25।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F25",
+   "severity": "critical",
+   "segment": 21,
+   "problem": "‘सबसे बड़े और सबसे छोटे आकार वाले सिक्कों के बीच का फ़िट किया गया अनुपात’ can be read as the ratio of the coin sizes themselves. The values 54, 38 and 6.5 refer to the fitted ratio of spending rates for those size groups.",
+   "fix": "सबसे बड़े और सबसे छोटे आकार वाले सिक्कों के खर्च होने की दरों का मॉडल से निकाला गया अनुपात 2014–19 में लगभग 54, 2020–22 में 38 और 2023–25 में 6.5 था।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 21,
+   "problem": "‘अंतराल के निचले सिरे पर परखा गया’ does not clearly say that the lower endpoint was used to judge whether the twofold criterion was met.",
+   "fix": "परीक्षण ने पूछा कि क्या सबसे ऊँचे और सबसे कम अनुपात वाली अवधियों के बीच कम से कम 2 गुना का अंतर था। इसका फ़ैसला अंतराल के निचले सिरे के आधार पर किया गया।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F27",
+   "severity": "critical",
+   "segment": 22,
+   "problem": "‘टर्नओवर अधिकतम 47.2% घटा’ drops the link to excluding the very largest coins. It can read as an observed fall in turnover over time, rather than the reduction obtained when those coins were excluded.",
+   "fix": "उन सबसे बड़े सिक्कों को हटाने पर टर्नओवर में अधिकतम 47.2% की कमी आई।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F28",
+   "severity": "major",
+   "segment": 26,
+   "problem": "‘महीनों की पुनर्प्रतिचयन’ obscures that months are the units being resampled, and ‘नमूना लेने से पैदा हुई अनिश्चितता नहीं’ leaves the key limitation dangling. The intervals describe sensitivity to particular months, not sampling uncertainty.",
+   "fix": "इसके अंतराल महीनों का पुनर्प्रतिचयन (resampling) करके निकाले जाते हैं। वे बताते हैं कि कोई आँकड़ा खास महीनों पर कितना निर्भर है; वे नमूना लेने से पैदा हुई अनिश्चितता नहीं बताते।",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -202,7 +274,87 @@
     22,
     26
    ],
-   "reason": "round-1 fixes: hedges, evidence wording, number references"
+   "reason": "round-1 fixes: hedges, evidence wording, number references",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "5d3751f256d2",
+  "5a394393e093",
+  "a00f4622c98c",
+  "bbf2720590ce",
+  "ffbc8eee22c1",
+  "729201dcf786",
+  "f992e606b7b9",
+  "737fde34e565",
+  "f2fe4a3ac0f9",
+  "ee7dcd4d2ec4",
+  "346a53581fc5",
+  "8fdb828d5284",
+  "d148aac3d218",
+  "e219ccd25876",
+  "5827999cca84",
+  "be02fd11f219",
+  "0a8a429577b8",
+  "a3505b514ec7",
+  "9d2e40148a54",
+  "7771c10ce038",
+  "9366f243ce2d",
+  "0e81ecf6816a",
+  "6d9abb2fc152",
+  "d8d42c7a68e4",
+  "03eb14c0c9f0",
+  "34af2fcf8a86",
+  "4f7f193c29ee",
+  "0028f2349148",
+  "00aad3154c94",
+  "9c9aba95c567",
+  "cb0d242af2c7",
+  "a13b6a607404",
+  "25739e73c84d",
+  "505930d64460",
+  "53a1e482274b",
+  "a41f44efdace",
+  "67e8651336f0",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "8a731ae1f579"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    6,
+    9,
+    15,
+    19,
+    21,
+    22,
+    26
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14244,
+   "tokens_out": 4761,
+   "cost_usd": 0.038,
+   "verdict": "Only after the fixes below. The Hindi needs to distinguish the movement of bitcoin from payment, preserve the conditional definition of a meaningful effect, and make clear what the reported ratios, bounds, and test outcomes refer to.",
+   "findings": [
+    "F20",
+    "F21",
+    "F22",
+    "F23",
+    "F24",
+    "F25",
+    "F26",
+    "F27",
+    "F28"
+   ]
   }
  ]
 }

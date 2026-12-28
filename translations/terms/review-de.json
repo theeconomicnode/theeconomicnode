@@ -85,6 +85,22 @@
    "segment": 18,
    "problem": "„wir kontrollieren sie nicht“ can mean that The Economic Node does not check the linked sites. The English says it has no control over them.",
    "fix": "Links zu anderen Websites dienen als Verweis; auf diese Websites haben wir keinen Einfluss."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 2,
+   "problem": "The trailing “von The Economic Node” can be read as modifying only the app. In the English, The Economic Node is the provider of all four resources.",
+   "fix": "Die Nutzungsbedingungen von The Economic Node für seine Website, seine Forschung, seine E-Mail-Updates und seine App zur Veröffentlichung auf YouTube.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 5,
+   "problem": "The elliptical “und unsere Daten ohne Nachfrage” does not clearly state a separate permission to reuse the data without asking. “Nachfrage” can mean a follow-up inquiry rather than a request for permission.",
+   "fix": "<b>Kurz gesagt:</b> Das Lesen ist kostenlos und erfordert kein Konto. Sie dürfen unsere Texte und Diagramme wiederverwenden, wenn Sie uns als Quelle angeben. Unsere Daten dürfen Sie wiederverwenden, ohne uns um Erlaubnis zu fragen. Nichts hier ist Finanzberatung.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -108,7 +124,49 @@
     5,
     8
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "477e658b7ed8",
+  "339fc460116f",
+  "15411e70e790",
+  "57d474e9ed36",
+  "0bb440794ee9",
+  "e93810ad845c",
+  "bd49018a1275",
+  "bc6d8c35b54c",
+  "a1d2ada0d103",
+  "9d638e616b16",
+  "31241bd4f7a6",
+  "a60718bd1338",
+  "9ae3c0a323bd",
+  "611aff4ed672",
+  "6c295b394f22",
+  "21cbb4b65e15",
+  "23e3074c782f",
+  "fb7516d15a97",
+  "724d9db46959",
+  "5924a863ef3b"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    5,
+    8
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11780,
+   "tokens_out": 1292,
+   "cost_usd": 0.0182,
+   "verdict": "Only after the fixes below. The standalone description should clearly identify all four resources as belonging to The Economic Node, and the reuse summary should state plainly that readers need not ask permission to reuse the data.",
+   "findings": [
+    "F9",
+    "F10"
+   ]
   }
  ]
 }

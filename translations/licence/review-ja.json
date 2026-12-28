@@ -64,6 +64,14 @@
    "segment": 20,
    "problem": "「推奨している」 narrows endorsement to active recommendation, leaving out implied approval or support. 「当サイトの仕事の利用」 also obscures that the sentence refers to reuse of the project’s work.",
    "fix": "私たちが、利用者ご本人や、その方による私たちの成果物の利用を支持しているかのような表現はお控えください。"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 13,
+   "problem": "「複製する場合は、…表示を付けてください」 tells readers to add notices when making a copy. The English tells them to retain the existing copyright and license notices with substantial copies.",
+   "fix": "コードの相当な部分を含む複製には、元の著作権表示とライセンス表示を残してください。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -82,7 +90,51 @@
    "delta": [
     13
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "fb3a4075b55e",
+  "5a408b410d55",
+  "10029522fe9d",
+  "e1ae0a50e515",
+  "b01a64d3093c",
+  "10029522fe9d",
+  "42c0e4cf7473",
+  "91e925468762",
+  "d38691b9b104",
+  "d8dc3286b223",
+  "db5364454c1f",
+  "64b23c047686",
+  "3fb7af6ecaee",
+  "56e534c30ae3",
+  "a6a8ed3e6795",
+  "7e4740fa1b5c",
+  "fce9340de969",
+  "d0743e7ba463",
+  "c5deb4b99a4d",
+  "b128c10e4de2",
+  "5b99aa05ca21",
+  "a190a3c040f6",
+  "c6760299ee3e",
+  "935dcc3c4d87",
+  "79c314ac3fab"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    13
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11300,
+   "tokens_out": 417,
+   "cost_usd": 0.0134,
+   "verdict": "Only after the fix below. The Japanese should state that the existing notices must stay with substantial copies of the code.",
+   "findings": [
+    "F6"
+   ]
   }
  ]
 }

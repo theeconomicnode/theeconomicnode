@@ -64,6 +64,22 @@
    "segment": 24,
    "problem": "“它不让访客登录” says the app prevents visitors from signing in. The English says the app does not sign visitors in; it does not claim to block sign-ins.",
    "fix": "该应用不会为访客执行登录操作，也不收集、存储或共享任何关于 YouTube 或 Google 用户的数据。"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 20,
+   "problem": "“私营公司” refers to private-sector companies, not unlisted companies. It can include listed companies, making the prohibition overlap with the exception for “上市公司”.",
+   "fix": "Replace “私营公司” with “非上市公司”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“从不识别私人个人……或任何人未公开的地址” can be read as saying the researchers never detect or recognize these people or addresses internally, rather than that they never identify them in what they publish. “私人个人” is also an unnatural rendering of “private individuals”.",
+   "fix": "我们从不公开指明以私人身份出现的个人或非上市公司的身份，也不披露任何人未公开的地址；对于上市公司，我们可能会根据其自行公开披露的信息提及其名称。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -82,7 +98,8 @@
    "delta": [
     20
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "16ae1361a0d5b60eb50f40eb9285253a8819c789f70c213be9b32c2566731e34",
@@ -91,7 +108,55 @@
    "delta": [
     20
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "4b6dd8a580cc",
+  "aee31dc2039c",
+  "d3f9c617d83f",
+  "bc5148bbbf5b",
+  "64977f79135c",
+  "96fd25a94a72",
+  "4ba810ce09fa",
+  "3b11a0415213",
+  "187840250b79",
+  "35542b30d3a4",
+  "aab7eca10789",
+  "b63f92298f79",
+  "9ae3c0a323bd",
+  "d08bd1d1584d",
+  "68b8e79556c0",
+  "d0f4509fca27",
+  "930113b97778",
+  "f74b5050b65f",
+  "5b98e95b15f7",
+  "44b4076d82bd",
+  "6c295b394f22",
+  "ef82464c80ee",
+  "fcc4219d1913",
+  "e2342a45faca",
+  "c26a6ee14fd7",
+  "b42adb608fd7",
+  "82da56d7853d",
+  "ef10d12e26d1"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    20
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11999,
+   "tokens_out": 1758,
+   "cost_usd": 0.0208,
+   "verdict": "Only after the fixes below. Segment 20 misstates which companies are protected from identification and makes the disclosure policy sound like a statement about internal data analysis.",
+   "findings": [
+    "F6",
+    "F7"
+   ]
   }
  ]
 }

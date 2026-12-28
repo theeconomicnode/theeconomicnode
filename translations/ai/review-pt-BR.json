@@ -120,6 +120,14 @@
    "segment": 28,
    "problem": "“Ela só mostra” e “Não guarda nada do que você envia” podem ser lidos como garantias sobre a própria ferramenta de IA. No original, é a conexão que não armazena o que recebe. Além disso, “a página do estudo a que ela leva” não explicita que a verificação deve ser feita na página para a qual a ferramenta fornece um link.",
    "fix": "A conexão só mostra o que já está publicado neste site e não altera nada. A conexão não armazena nada do que você envia a ela. Uma ferramenta de IA ainda pode interpretar mal ou exagerar um resultado. Por isso, confira qualquer afirmação importante na página do estudo para a qual a ferramenta fornece um link e cite o estudo, não o assistente."
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 10,
+   "problem": "“Apenas um conector personalizado” makes the one-connector limit explicit. The English “can add one custom connector” may imply that limit, but does not explicitly say “only one.”",
+   "fix": "Contas gratuitas podem adicionar um conector personalizado.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -148,7 +156,55 @@
    "delta": [
     10
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "2b991f3b9b4b",
+  "4864a8002b6c",
+  "73238967be08",
+  "a27922328538",
+  "254b847886f2",
+  "62abb3b443e1",
+  "9dd480ff0c76",
+  "ecdac766a325",
+  "6244e63a4a70",
+  "ab73ac747a7e",
+  "1a91e66ad189",
+  "8888779d545a",
+  "1173c36aea59",
+  "22e44995d0df",
+  "2197f19bd1aa",
+  "4a4b25476a0c",
+  "5ce5be9b8ab6",
+  "0ec6319b1dff",
+  "a65c5de1ff98",
+  "5875c3d73ea3",
+  "6bd860175bdd",
+  "ca7337421aa4",
+  "bd27ea31aef6",
+  "ca9540515902",
+  "e7bbf1ee16a1",
+  "cfd71a35ed21",
+  "aa53df0f63cd",
+  "39a5c7506030",
+  "59cc9661e953"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    10
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11539,
+   "tokens_out": 452,
+   "cost_usd": 0.0138,
+   "verdict": "Only after the fix below.",
+   "findings": [
+    "F14"
+   ]
   }
  ]
 }
