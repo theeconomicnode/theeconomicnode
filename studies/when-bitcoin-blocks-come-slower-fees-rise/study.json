@@ -3,27 +3,28 @@
  "slug": "when-bitcoin-blocks-come-slower-fees-rise",
  "kind": "study",
  "title": "Bitcoin sometimes ran slow. Did its fees go up when it did?",
- "version": "1.1",
+ "version": "1.2",
  "date": "2026-12-15",
- "reader_question": "When Bitcoin makes blocks (batches of transactions) less often, do the fees people pay go up?",
+ "reader_question": "When Bitcoin makes blocks (batches of transactions) less often, do its fees go up?",
  "question": "Between consecutive Bitcoin difficulty periods in 2016–2024, how does the change in block-space fee rates (10th, 50th and 90th percentiles) relate to the change in blocks per day, controlling for the bitcoin price return, and does the response strengthen with block fullness or with mining-pool concentration as a capacity-restriction explanation predicts?",
  "short_answer": "From 2016 to 2024, when blocks (Bitcoin's batches of transactions) came a tenth less often, the typical fee for getting included was about a third higher. We could not settle why.",
- "finding_sentence": "From 2016 to 2024, slower blocks went with higher fees, and the lowest fees rose the most.",
+ "feed_summary": "From 2016 to 2024, when blocks (Bitcoin's batches of transactions) came a tenth less often, the typical fee for getting included was about a third higher. We could not settle why.",
+ "finding_sentence": "When Bitcoin added its batches of transactions more slowly, from 2016 to 2024, fees were higher, and the lowest fees rose by the largest percentage.",
  "does_not_show": "We cannot show that no miners hold space back. If one group did, these totals might not show it.",
  "why_it_matters": "From 2016 to 2024, room in Bitcoin's blocks acted like a scarce good: when less of it came, fees were clearly higher.",
- "for_you": "In the years we studied, when Bitcoin made fewer blocks than the period before, fees were higher, and the cheapest fees rose most. That is a pattern from 2016 to 2024, not a full answer to why a fee moves. It is not a forecast of your next fee. It does not show a cause, and it says nothing about what any miner intends. It also bears on an old question: when something scarce gets scarcer, how much higher is its price? Bitcoin offers one way to look. The size of each block is capped by rule, so fewer blocks a day means less room a day. This shows one market over one period, not a rule for other markets and not how room changes in the long run.",
+ "for_you": "In the years we studied, fees were higher when Bitcoin made fewer blocks (batches of transactions) a day, and the lowest fees rose by the largest percentage. That is a pattern from 2016 to 2024, not a full answer to why a fee moves. It is not a forecast of your next fee. It does not show a cause, and it says nothing about what any miner intends. It also bears on an old question: when something scarce gets scarcer, how much higher is its price? Bitcoin offers one way to look. The size of each block is capped by rule, so fewer blocks a day means less room a day. This shows one market over one period, not a rule for other markets and not how room changes in the long run.",
  "discovery": {
   "number": "+36%",
-  "sentence": "From 2016 to 2024, when blocks came 10% slower, the typical (median) fee rate was about 36% higher, with a range of 21% to 46%."
+  "sentence": "From 2016 to 2024, in periods with 10% fewer blocks a day, the typical (median) fee rate was about 36% higher, with a range of 21% to 46%."
  },
  "surprise": {
-  "text": "The cheap end moved far more.",
+  "text": "In percent, the cheap end moved far more.",
   "chart": "ends.svg"
  },
  "counterargument": "Miners or pools holding back space could also raise fees and hit the cheapest transactions first.",
  "finding_type": "supported (supply–fee relationship; strongest at the cheap end); unresolved (fullness interaction; concentration interaction)",
  "outcome": "P020 (same-history frozen analysis, frozen by internal commit 3c2e386 at 13:30:39Z Dec 13, 2026, run 13:31:46Z; Bitcoin timestamp submitted 17:01:47Z, after the run): H1 supported (median slope -2.89, -3.62 to -1.82); H1b supported (p10 − p90 -4.10, -5.11 to -2.53); H2 unresolved (fullness -49%, -144% to +14%); H3 unresolved (lower bound +44%, -13% to +148%, unresolved; upper bound +28%, +12% to +199%, opposite direction).",
- "unit": "complete 2,016-block difficulty periods; blocks per day; period median of each block's 10th, 50th and 90th percentile fee rate (sats per virtual byte, all transactions); consecutive-period log changes",
+ "unit": "complete 2,016-block difficulty periods; blocks per day; period median of each block's 10th, 50th and 90th percentile fee rate (sats per virtual byte, percentiles taken over block weight, coinbase transaction excluded); consecutive-period log changes",
  "population": "every complete difficulty period from block 1 to 979,892; 241 consecutive-period pairs in 2016–2024; 26 pairs in 2025–26 reported descriptively",
  "period": "2016–2024 (test window); 2025–26 descriptive (fee floor)",
  "claim_type": "associational",
@@ -71,12 +72,12 @@
   }
  ],
  "limitations": [
-  "Fee rates, not people: block percentile fee rates over all transactions, not what any user paid or why.",
+  "Fee rates, not people: percentile fee rates taken over each block's weight, not what any user paid or why.",
   "Associational: block supply is set by mining, which also responds to the bitcoin price; the price return is controlled, other common influences are not ruled out.",
   "Not blind and not held out: the point estimates were seen in exploration on the same blocks before the test was frozen; the materiality bars were also set after exploration. Only a planned 2027 check would be out of sample; it has not been run.",
   "No multiplicity adjustment: each hypothesis is judged on its own 95% interval.",
   "Fullness also tracks demand, and the fullness result reverses sign under a 3,990,000-WU definition; the fullness direction is not a finding.",
-  "Pool concentration comes from self-written coinbase tags, counted two ways for untagged blocks (assignment scenarios, not true bounds), and rises over time, so it is confounded with era and the 2023–24 fee floor.",
+  "Pool concentration comes from self-written coinbase tags, counted two ways for untagged blocks (assignment scenarios, not true bounds), and rises over time, so it is confounded with era.",
   "Nothing here measures intentions; it does not rule out capacity restriction by any individual pool.",
   "2025–26: fees near the floor, a near-zero and uncertain median response; reported separately, outside the primary test."
  ],
@@ -167,33 +168,33 @@
   {
    "file": "ends.svg",
    "figure": "chart-ends",
-   "caption": "Bitcoin adds a batch of transactions (a block) about every ten minutes. With 10% fewer a day, the typical fee per unit of space was about 36% higher.",
-   "alt": "Bitcoin adds a block, a batch of transactions, about every ten minutes. Bars show that with 10% fewer a day, the typical fee per unit of space was about 36% higher."
+   "caption": "From 2016 to 2024, when Bitcoin added 10% fewer blocks (batches of transactions) a day than in the two weeks before, the typical fee per unit of space was about 36% higher.",
+   "alt": "Bars show how much higher Bitcoin fees were when it added 10% fewer blocks (batches of transactions) a day, 2016 to 2024: about 36% for the typical fee."
   },
   {
    "file": "scatter.svg",
    "figure": "chart-scatter",
-   "caption": "When Bitcoin made fewer transaction batches (blocks) a day, the typical fee per unit of space rose in 78 of 124 two-week periods.",
-   "alt": "Of 124 two-week periods when Bitcoin made fewer blocks (batches of transactions) a day, 78 saw the typical fee per unit of space rise. Dots farther right are slower periods."
+   "caption": "When Bitcoin made fewer transaction batches (blocks) a day, the typical fee per unit of space rose in 78 of 124 two-week periods, 2016 to 2024.",
+   "alt": "Of 124 two-week periods from 2016 to 2024 when Bitcoin made fewer blocks (batches of transactions) a day, 78 saw the typical fee per unit of space rise. Dots farther right are slower periods."
   },
   {
    "file": "supply.svg",
    "figure": "chart-supply",
-   "caption": "Bitcoin's rules aim for a steady 144 transaction batches (blocks) a day, but real two-week periods drifted well above and below.",
-   "alt": "Bitcoin's rules aim for a steady 144 blocks (batches of transactions) a day. The line shows real two-week periods running well above and well below that."
+   "caption": "Bitcoin's rules aim for a steady 144 transaction batches (blocks) a day, but real two-week periods from 2016 to 2024 drifted well above and below.",
+   "alt": "Bitcoin's rules aim for a steady 144 blocks (batches of transactions) a day. The line shows real two-week periods from 2016 to 2024 running well above and well below that."
   },
   {
    "file": "open.svg",
    "figure": "chart-open",
-   "caption": "Fees did not clearly rise more when blocks were fuller, or when a few big miners made most of them. A block is the batch of transactions Bitcoin adds about every ten minutes.",
-   "alt": "Dots with ranges we are 95% sure of, 2016–2024: fees did not clearly rise more when blocks (batches of transactions) were fuller or a few big miners made most, so no range settles it.",
+   "caption": "Fees rose when Bitcoin ran slow, 2016 to 2024. We could not tell whether they rose more when blocks (batches of transactions) were fuller, or when a few large mining groups made more of them.",
+   "alt": "Dots with the ranges the data leave open, 2016 to 2024: when Bitcoin ran slow, fees did not clearly rise more if blocks (batches of transactions) were fuller or a few large mining groups made more of them.",
    "page_only": true
   }
  ],
  "key_chart": {
   "file": "ends.svg",
   "figure": "chart-ends",
-  "caption": "With 10% fewer Bitcoin blocks a day, the typical fee rate was about 36% higher",
+  "caption": "With 10% fewer Bitcoin blocks a day, the typical fee rate was about 36% higher, 2016 to 2024",
   "alt": "Bitcoin block supply and fee rates: bar chart of how much higher the fee rate was in two-week periods with 10% fewer blocks a day, 2016 to 2024, each with its 95% interval: cheap end +79% (46% to 104%), middle, the typical fee rate, +36% (21% to 46%), dear end +16% (8% to 24%)."
  },
  "themes": {
@@ -226,7 +227,7 @@
    "text": "When fees sit at the floor (the lowest rate seen), how much block space goes unused, and what do the transactions above it offer?",
    "origin": {
     "type": "unexpected_finding",
-    "note": "In 2025–26 the median fee no longer responded to supply."
+    "note": "In 2025–26 the median response was near zero and uncertain (26 pairs, 24 of them from 2025)."
    }
   },
   {
@@ -307,7 +308,7 @@
    "finding": "F1",
    "alternative": "Extend to 2025–26 (fee floor)",
    "result": "weakens",
-   "note": "26 pairs, median slope +0.00: no median response at the floor; reported separately, not part of the test."
+   "note": "26 pairs, 24 of them from 2025; median slope +0.00 with a standard error of 0.54: near zero and uncertain. 22 pairs from periods that began in 2026 are dropped because the cheap-end fee rate reads zero in one of the two periods. Reported separately, not part of the test."
   },
   {
    "finding": "F2",
@@ -489,6 +490,16 @@
    "why": "Accuracy and editorial clarity.",
    "affects_conclusion": false,
    "affects": "Wording only. No number, finding, chart value or protocol changed."
+  },
+  {
+   "date": "2026-12-28",
+   "version": "1.2",
+   "type": "correction",
+   "text": "An audit of our published wording found sentences that said less, or more, than the study measured. The finding sentence, the short summary and the search text said the lowest fees \"rose the most\"; the study compares percentage changes, and they now say so. A large percentage of a low fee can still be a small amount. The chart of the two unsettled questions had a subtitle about whether fuller blocks went with higher fees, which it does not show; its title and subtitle now say what it shows, and the word \"payment\" for a batch of transactions is gone. The main chart now names its years and says \"10% fewer\" batches a day, where it still said Bitcoin \"ran 10% slower\". The chart notes no longer say we are \"95% sure\" of a range, which the methods section already said was the wrong reading. The limit about mining groups no longer mentions a \"2023–24 fee floor\", which the study's own table does not show. The note on 2025–26 now says the response was near zero and uncertain, and that most pairs from 2026 drop out because the cheap-end fee rate reads zero there.",
+   "why": "Error corrected.",
+   "affects_conclusion": false,
+   "affects": "Wording, labels and chart text. No number, test result, verdict or conclusion changed.",
+   "updated": "Wording corrected to say the cheapest fees rose most in percent. No number or test result changed."
   }
  ],
  "connections": [
@@ -510,7 +521,7 @@
   }
  ],
  "depends_on": [],
- "search_description": "When bitcoin blocks came 10% slower, the typical fee rate was about 36% higher, 2016–2024, most for the cheapest transactions. Why is not settled.",
+ "search_description": "With 10% fewer Bitcoin blocks a day, the typical fee rate was about 36% higher, 2016–2024, with the largest percentage rise at the cheap end. Why is unsettled.",
  "search_card": {
   "queries": [
    "do bitcoin fees rise when blocks come slower than 10 minutes",
@@ -521,7 +532,7 @@
   "first_checked": "2026-12-20 (simulated searches; real top-five record due at release, +14 and +60 days)"
  },
  "quote_line": {
-  "finding": "From 2016 to 2024, fee rates were higher in periods when Bitcoin made fewer blocks a day, and the cheap end of the fee market rose most.",
+  "finding": "From 2016 to 2024, fee rates were higher in periods when Bitcoin made fewer blocks a day, and in percent the cheap end of the fee market rose most.",
   "limit": "We cannot show that no miners hold space back. If one group did, these totals might not show it."
  },
  "literature_search": {
@@ -544,13 +555,13 @@
  "at_a_glance": {
   "question": "When Bitcoin's blocks came more slowly from one two-week period to the next, were fee rates higher, and by how much?",
   "data": "Per-block statistics for every block from 1 to 979,892 (December 2026), read from a full node with Bitcoin Core's getblockstats; test window 2016–2024; daily BTC/USD close for the price control",
-  "sample": "241 pairs of consecutive 2,016-block difficulty periods, 2016–2024; 26 more pairs in 2025–26 are described separately",
+  "sample": "241 pairs of consecutive 2,016-block difficulty periods, 2016–2024; 26 more pairs from 2025–26 (24 of them from 2025) are described separately",
   "measure": "Slope b in Δlog fee rate(q) = a + b·Δlog(blocks per day) + c·(log price return), by least squares, at the 10th, 50th and 90th percentile fee rate",
   "result": "Median fee rate: b = -2.89 (95% moving-block bootstrap interval -3.62 to -1.82). Cheap end minus dear end: -4.10 (95% interval -5.11 to -2.53)",
   "set_in_advance": "Four hypotheses with their decision rules, frozen by an internal commit shortly before the single run and after three exploration sessions on the same blocks. Not blind, not held out; the Bitcoin timestamp was made after the run",
   "verdicts": [
    "H1, fee rates respond to block supply: supported",
-   "H1b, the response is stronger at the cheap end: supported",
+   "H1b, the percentage response is stronger at the cheap end: supported",
    "H2, stronger when blocks are fuller: unresolved",
    "H3, changes with mining-pool concentration: unresolved"
   ],
@@ -558,6 +569,10 @@
  },
  "hook": "Think of a ferry that aims for a set number of sailings a day but does not always manage it.",
  "supersedes": [
+  {
+   "version": "1.1",
+   "doi": "10.5281/zenodo.25473541"
+  },
   {
    "version": "1",
    "doi": "10.5281/zenodo.25260716"
