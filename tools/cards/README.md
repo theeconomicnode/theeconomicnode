@@ -102,3 +102,5 @@ Each row has `label`, `value`, `big` (the figure in words, such as "about 22") a
 and `limit` (the one thing the figures cannot show). Post cards are listed in `distribution/postcards.toml` and built with
 `python3 tools/distribute/postcards.py build NAME`. Test a new card in the simulated feed before it replaces a card: a
 picture that readers do not understand is worse than a plain sentence.
+
+`link` with a `takeaway` in the spec draws variant D (founder Dec 28, 2026): the study's question as the big line, the takeaway line (different from the post text), a dark "Read the full study →" button and the full address. The caveat stays in the alt text and the post, not on the picture. Without a takeaway the `link` shape draws the standard discovery layout. A study gets the takeaway through `discovery.takeaway` in study.json once the rewritten "What this means for you" line exists.
