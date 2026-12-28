@@ -15,7 +15,7 @@ Run once, Dec 17 2026 ~14:40Z, on the analysis machine.
 The protocol names price_close.json for the $100 line. The scan2 copy ends 2026-12-09, a day before snapshot A (Dec 10). The Dec 10 close 46,866.6 was taken from data/refresh/2026-12-14/price_close.json (same Bitview series, weekly refresh extension). The price only sets the "$100" payment line; no other quantity uses it.
 
 ## Confirmation step 1 (A vs B tolerance)
-0 cells outside ±10% relative / ±0.05 pp. Not snapshot-sensitive.
+0 cells outside ±10% relative / ±0.05 pp. No cell is snapshot-sensitive.
 
 ## Expectations (stated before data)
 - E1 (SHRINCS stateful, 5 sat/vB, newly dust): coins 44.8%, supply 0.0018% -> headline "count, not value".
