@@ -420,6 +420,15 @@ class TestChangedStringsOnly(Base):
         self.R.write_delta_review('/research/t/', 'es', t2, self.answer(), 1, [5, 6], english=True)
         self.assertEqual(T.delta_pending(T.load(T.rfile('/research/t/', 'es')))[0], [])
 
+    def test_older_unreviewed_strings_are_sent_once_and_only_those(self):
+        t = self.change(6, 'Another nested item', 'Otro elemento anidado'); self.review()
+        T.record_delta('/research/t/', 'es', [2, 6], 'recorded the old way')          # 2 is a stale number: its English was read
+        load = lambda: T.load(T.rfile('/research/t/', 'es'))
+        self.assertEqual(self.R.delta_numbers('/research/t/', 'es', t, load()), [6])
+        self.R.write_delta_review('/research/t/', 'es', t, self.answer(), 1, [6])
+        self.assertEqual(len(load()['read_segments']), 9)
+        self.assertEqual(self.R.delta_numbers('/research/t/', 'es', t, load()), [])   # not sent twice
+
     def test_reviewed_text_lost_sends_the_whole_page(self):
         self.review(); self.git.clear(); t = self.change(5, 'A new first item', 'Un primer elemento nuevo')
         self.assertIsNone(self.R.changed_scope('/research/t/', 'es', t)[0])

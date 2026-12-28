@@ -74,10 +74,15 @@ def resend(a):
     """Live translations whose English changed and whose changed strings no review has read (merged before the review came back)."""
     import review as R
     n = 0; cost = 0.0; whole = 0
-    for path, doc, lang in R.pending():
+    work = R.pending(); old = []
+    if a.older: old = [(p, d, l) for p, d, l, _, done in R.delta_pending_pages() if not done]
+    for path, doc, lang in (old if a.older else work):
+        if lang not in a.lang: continue
         t = T.load(T.tfile(path, lang))
-        if R.rounds_done(path, lang, t): continue            # this English had its one round
-        nums, why = R.changed_scope(path, lang, t)
+        if a.older: nums, why = R.never_read(path, lang, t, T.load(T.rfile(path, lang))), 'the reviewed text is not in git'
+        elif R.rounds_done(path, lang, t): continue          # this English had its one round
+        else: nums, why = R.changed_scope(path, lang, t)
+        if nums == []: continue
         if not nums: whole += 1; print(f'{T.tr_path(path, lang)}: whole page ({why}); not included'); continue
         n += 1; cost += part_cost(len(nums)); print(f'{T.tr_path(path, lang)}: {len(nums)} of {len(t["segments"])} strings')
         if a.write:
@@ -126,6 +131,8 @@ def main():
     ch = sub.add_parser('changes', help='the changed strings of a prepared page, before and after, for the translator')
     ch.add_argument('path'); ch.add_argument('--lang', nargs='+', default=list(T.LANGS)); ch.add_argument('--since', metavar='REF', default='origin/main')
     rs = sub.add_parser('resend', help='live translations whose changed strings no review has read'); rs.add_argument('--write', action='store_true')
+    rs.add_argument('--older', action='store_true', help='instead, pages recorded as reviewed with translate.py delta before Dec 28, 2026 that hold strings no review has read')
+    rs.add_argument('--lang', nargs='+', default=list(T.LANGS))
     i = sub.add_parser('impact'); i.add_argument('--base', required=True)
     dl = sub.add_parser('delta', help='record translation edits on unchanged English (answers to findings); changed English is found by review.py itself')
     dl.add_argument('path'); dl.add_argument('--lang', nargs='+', default=list(T.LANGS)); dl.add_argument('--reason', required=True)
