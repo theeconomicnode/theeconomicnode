@@ -429,8 +429,10 @@ class VideoTitleTests(unittest.TestCase):
 
     def test_each_format_has_its_own_label_and_fits_youtube(self):
         import package
+        sys.path.insert(0, os.path.join(package.q.ROOT, 'tools', 'media'))
+        import shorts
         titles = {package.video_title(f, 'A study title') for f in package.VIDEO_LABELS}
-        titles.add(package.video_title(None, 'A study title', 'What this study does not establish'))
+        titles.add(package.video_title(None, 'A study title', shorts.ANGLES['limits']))
         self.assertEqual(len(titles), 5)
         long = package.video_title('narrated', 'word ' * 40)
         self.assertLessEqual(len(long), 100); self.assertTrue(long.startswith('Full study, read aloud: '))
