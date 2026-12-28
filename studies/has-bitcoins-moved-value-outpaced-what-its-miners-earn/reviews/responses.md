@@ -78,9 +78,9 @@ finding (human editor Dec 19 23:27Z).
 8. Bootstrap, 0.3% audit, scaled-sample estimate and forward-check cut-off moved out of layer 1; takeaways kept; dollar
    figures introduced with why, and marked as not a split of the ratio or a price finding; "huge" removed.
 9. Chart: standalone title, subtitle (halving explained), caption naming Bitcoin, measure, period and both series; alt
-   text rewritten with values; "transfers" replaced by "transactions of 10,000+ bitcoin" in legend, table and note.
+   text rewritten with values; the word transfers was replaced in the legend, table and note by a plain description of the largest transactions (10,000 bitcoin or more).
 10. What it means: leads with the economic implication (the issuance schedule alone does not tell how pay and moved
-    value changed relative to each other); one developed security explanation; "What this means for you" no longer
+    value changed relative to each other); one developed security explanation; the what-this-means-for-you section no longer
     repeats it (now says it describes the past and does not forecast fees or pay).
 11. FAQ questions name the ratio and dates; last answer separates archived results from later updates; F17 link
     described as how many blocks pass before newly recorded coins move again.
