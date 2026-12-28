@@ -139,7 +139,7 @@ GREY = '#9aa3ad'   # tools/chart_palette.py GREY: years shown for context, not c
 BARS_T = ('By 2025, Bitcoin spending hardly rose at the one-hour mark, unlike in 2015',
           'How much coin spending stood out about an hour after arriving, compared with a little sooner or later, by year')
 BARS_READ = ('How to read: taller bars mean spending stood out more about an hour after coins arrived. '
-             'At 0, it stood out no more than a little sooner or later. Bars: percentage points. Orange: the years compared.')
+             'At 0, it stood out no more than at other nearby ages. Bars: percentage points. Orange: the years compared.')
 BARS_NOTE = 'Bitcoin, 2015 to 2025. This counts coins, not people or waits. Source: theeconomicnode.com'
 
 

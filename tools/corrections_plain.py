@@ -52,7 +52,7 @@ HAND = {
  ('bitcoins-six-confirmation-bunching-shrank-to-a-seventh', 2): (
   'Labels that did not match what the study measures were corrected. A label inside the month-by-month chart called November 2018 the "biggest single step down". It is where splitting the months into two levels fits best; '
   'three other months fell more. The main chart and the short summary gave about 26 and 4 more coins "for every 100 expected"; those figures are percentage points, measured against other nearby ages, and now say so. '
-  'The month-by-month chart\'s title said the pattern "faded", though our test that it had faded by 2022 failed; it now says the pattern shrank. One methods note about the code was wrong and was corrected, '
+  'The month-by-month chart\'s title said the pattern "faded", though our test that it had faded in every year from 2022 to 2025 failed; it now says the pattern shrank. One methods note about the code was wrong and was corrected, '
   'a sentence that read as if the six-confirmation habit caused the pattern now says the record cannot show that, and the question shown with the study now asks what was measured.',
   'Wording, labels and chart text. No number, test result, finding or conclusion changed.'),
  ('does-anyone-price-in-bitcoin', 'last'): (
