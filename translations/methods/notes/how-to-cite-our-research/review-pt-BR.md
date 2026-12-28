@@ -29,3 +29,11 @@ Publicável como tradução identificada somente após as correções abaixo. O 
 
 - O rótulo exibido para “Cite this study” nas páginas de estudo em português (segmentos 5, 10 e 15).
 - A correspondência entre o título em português do estudo usado como exemplo e o título exibido na página desse estudo (segmentos 5, 9 e 40).
+
+## Minimal-diff review, 2026-12-28
+
+Segments [19] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 19 is faithful enough to publish as part of the labelled translation.
+
+None.

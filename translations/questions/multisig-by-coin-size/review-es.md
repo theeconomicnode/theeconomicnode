@@ -26,3 +26,22 @@ Only after the fixes below. The description drops a limitation, and the wording 
 ## Could not verify
 
 - The full description in segment 2: the supplied English stops at “This counts,” so its intended continuation and any further omissions cannot be verified.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The description needs to state the frequency comparison unambiguously and distinguish a lock that names several keys from one that requires them. The offer text needs to clarify what can be tested, what is delivered, and what the service options are.
+
+- **F8** (critical, segment 2): “Más de cuatro veces más a menudo” can be read as adding more than four times the comparison frequency, rather than giving a frequency that is itself more than four times as high.  
+  Proposed fix: Replace “más de cuatro veces más a menudo que las diminutas” with “con una frecuencia superior a cuatro veces la de las monedas diminutas”.
+- **F9** (major, segment 2): “Un bloqueo con varias claves” drops what was observed: the lock named several keys. In a standalone description, readers could take it to mean that several keys were required.  
+  Proposed fix: Replace “un bloqueo con varias claves” with “un bloqueo que nombraba varias claves”.
+- **F10** (major, segment 13): “Otro recorte de los datos” suggests trimming the dataset. “A different cut of the data” also covers selecting or grouping the records differently.  
+  Proposed fix: ¿Quiere que se compruebe esto para otro periodo o con otra selección o agrupación de los datos?
+- **F11** (major, segment 14): “Análisis […] sobre la cadena de bloques” presents the blockchain as the topic of every analysis, rather than as the public data source used to answer each question.  
+  Proposed fix: Hacemos análisis de una sola pregunta a partir de los datos de la cadena de bloques pública de Bitcoin.
+- **F12** (major, segment 14): “Con una nota breve del método, los datos y el código” leaves it unclear that these are items the client receives. It also misses the glossary term “nota metodológica”.  
+  Proposed fix: Un análisis enfocado aborda una sola pregunta con un solo método que se indica expresamente. Se entrega con una breve nota metodológica, los datos y el código.
+- **F13** (major, segment 15): “Vea los tamaños” does not tell readers that the link shows service options with different scopes.  
+  Proposed fix: <a href="/work-with-us/">Vea las opciones de alcance y las preguntas de ejemplo</a>

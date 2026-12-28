@@ -1,8 +1,8 @@
 {
  "page": "/podcast/",
  "lang": "ko",
- "translation_sha256": "7fb587fa34553b0861a7d236d3015f9493434cb10e1ba3fc0573505767299f11",
- "source_sha256": "d56a0c8256bdd685a1f26c4c0827147f7ecabf999756dcaa8f5495a598bf74fd",
+ "translation_sha256": "84687aedea987c8ab0354562867d4c07acb9061c0b09d5dc2034c76eab64a8ef",
+ "source_sha256": "088b74fb2d772d384c429ca9284ef01650f44432269fe11a7d96980d07351368",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -106,6 +106,30 @@
    "segment": 20,
    "problem": "“Is anything priced in bitcoin, or is it all dollars?” is missing the required Korean title in square brackets.",
    "fix": "Is anything priced in bitcoin, or is it all dollars? [비트코인으로 가격이 매겨지는 것이 있습니까, 아니면 모든 가격이 달러로 매겨집니까?]"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“새 비트코인 서명은 작은 코인이 가진 가치보다 더 비쌀까요?” can read as a question about the price of the signatures themselves versus a coin’s market value. The English asks whether using the new signatures would cost more than the amount contained in a tiny coin.",
+   "fix": "Use this Korean title: “비트코인에서 새 서명 방식을 쓴다면, 그 비용이 아주 작은 코인에 담긴 금액보다 클까요?” If this is the first use of “코인” on the page, write “코인(비트코인의 개별 조각)” here.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 12,
+   "problem": "The research link gives only the Korean title, “새 비트코인 서명은 작은 코인이 가진 가치보다 더 비쌀까요?” The glossary requires the exact English title followed by the Korean translation in square brackets.",
+   "fix": "Would new Bitcoin signatures cost more than tiny coins hold? [비트코인에서 새 서명 방식을 쓴다면, 그 비용이 아주 작은 코인에 담긴 금액보다 클까요?]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“Do Bitcoin amounts match round dollar figures, like $50?” is left entirely in English. Keep the English title for the research link, but add the Korean translation in square brackets.",
+   "fix": "Do Bitcoin amounts match round dollar figures, like $50? [비트코인 금액을 미 달러로 환산하면 50달러처럼 딱 떨어지는 금액과 일치합니까?]",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -122,7 +146,10 @@
   "F8": "rejected: the English title stays in the card as the link text and a missing bracketed Korean title is not a number, limit, hedge or result claim; one-round policy Dec 23, 2026",
   "F9": "rejected: the English title stays in the card as the link text and a missing bracketed Korean title is not a number, limit, hedge or result claim; one-round policy Dec 23, 2026; a gloss would repeat 2014–25 (number check)",
   "F10": "rejected: the English title stays in the card as the link text and a missing bracketed Korean title is not a number, limit, hedge or result claim; one-round policy Dec 23, 2026",
-  "F11": "rejected: the English title stays in the card as the link text and a missing bracketed Korean title is not a number, limit, hedge or result claim; one-round policy Dec 23, 2026"
+  "F11": "rejected: the English title stays in the card as the link text and a missing bracketed Korean title is not a number, limit, hedge or result claim; one-round policy Dec 23, 2026",
+  "F12": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F13": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F14": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -130,11 +157,65 @@
    "date": "2026-12-26",
    "segments": 3,
    "delta": [
-    12,
     13,
     14
    ],
    "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated"
+  },
+  {
+   "from_translation_sha256": "7fb587fa34553b0861a7d236d3015f9493434cb10e1ba3fc0573505767299f11",
+   "date": "2026-12-28",
+   "segments": 2,
+   "delta": [
+    12,
+    16
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  }
+ ],
+ "read_segments": [
+  "f3f610fc6cfb",
+  "71b59e3a7808",
+  "e0f2eab22a7e",
+  "c2968ba44874",
+  "e2828688cfe0",
+  "7c521ac899b7",
+  "dcf3132c777e",
+  "0f2eb0b4713d",
+  "f624310ba4c5",
+  "fff63b9dfab5",
+  "4abadb74e68d",
+  "c7f8d7d0ccee",
+  "683bfa03a5d3",
+  "1a6bf22d6871",
+  "7bc425abef94",
+  "2f39c1f66688",
+  "f095375268d8",
+  "34e230aa84a1",
+  "6570dd491d42",
+  "09348170bdc0",
+  "fa55dd53956c",
+  "ca75518d3f1b"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    12,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13258,
+   "tokens_out": 1749,
+   "cost_usd": 0.022,
+   "verdict": "Only after the fixes below. Segment 12 needs a clearer comparison between the cost of using new signatures and the amount in a tiny bitcoin coin. Both study links need the glossary’s English-title-plus-Korean-translation format.",
+   "findings": [
+    "F12",
+    "F13",
+    "F14"
+   ]
   }
  ]
 }

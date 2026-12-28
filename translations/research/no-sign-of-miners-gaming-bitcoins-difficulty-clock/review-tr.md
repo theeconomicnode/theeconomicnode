@@ -133,3 +133,22 @@ Only after the fixes below. The translation drops a limitation from the search d
 
 - The exact Turkish headings on linked pages not supplied, or whether those links resolve to the intended headings.
 - The rendered chart layouts and whether the corrected labels and alt text are paired with the intended chart in each reuse.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [27, 33, 104, 105, 106, 118] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The chart text needs to make clear that the periods each last two weeks and that the reported slowdown concerns block arrivals. The related-research text needs to identify the difficulty adjustment and clarify why the block table was originally collected.
+
+- **F61** (critical, segment 27): “her iki haftalık dönemin” can be read as “both weekly periods.” The English refers to each period lasting two weeks, not to two periods.  
+  Proposed fix: iki haftalık dönemlerin her birinin sonunda
+- **F62** (major, segment 27): “14. gün … daha yavaş ilerledi ve 14 günün en yavaşı oldu” makes the day itself sound slower. The standalone text should identify block arrivals as what was measured and compared.  
+  Proposed fix: bloklar 14. günde ortalama olarak olağandan %1,4 daha yavaş geldi; bu, 14 gün arasında blokların en yavaş geldiği gündü.
+- **F63** (critical, segment 33): “her iki haftalık dönemin” can be read as “both weekly periods.” The English refers to each period lasting two weeks, not to two periods.  
+  Proposed fix: iki haftalık dönemlerin her birinin sonunda
+- **F64** (major, segment 33): “14. gün … daha yavaş ilerledi ve 14 günün en yavaşı oldu” makes the day itself sound slower. The standalone text should identify block arrivals as what was measured and compared.  
+  Proposed fix: bloklar 14. günde ortalama olarak olağandan %1,4 daha yavaş geldi; bu, 14 gün arasında blokların en yavaş geldiği gündü.
+- **F65** (major, segment 106): “Ücret ve blok arzı çalışması için ilk toplanan blok tablosu” reads as the first block table collected for that study. The English says that the table now being reused was originally collected for that study.  
+  Proposed fix: İlk olarak ücretler ve blok arzı üzerine yapılan çalışma için toplanan blok tablosunu yeniden kullanır
+- **F66** (major, segment 106): “sıfırlanma anında” suggests that something is reset to zero and does not name the event. Here “the reset” is the difficulty adjustment, called “zorluk ayarı” elsewhere on the page.  
+  Proposed fix: zorluk ayarı sırasında

@@ -32,3 +32,26 @@ Only after the fixes below. The translation needs to distinguish rates from coun
 ## Could not verify
 
 - What the final words “This counts” in segment 2 refer to, or whether the omitted continuation states a counting rule or limitation.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 10, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The translation needs to distinguish locks that list several keys from locks that require several keys, and to state the hypothetical reversal clearly as a reversal in the point estimate.
+
+- **F11** (major, segment 2): In the standalone description, “कई कुंजियों का नाम लेने वाला ताला” reads like a physical lock that calls out or mentions key names. It does not plainly convey that several keys are listed in the Bitcoin lock.  
+  Proposed fix: 2017 से 2025 तक, जिन लॉक में कई कुंजियाँ दर्ज थीं, वे बहुत छोटे बिटकॉइन सिक्कों के मुकाबले मध्यम आकार के बिटकॉइन सिक्कों में चार गुना से ज़्यादा बार दिखे।
+- **F12** (critical, segment 8): “कई कुंजियों वाला लॉक” changes the measured feature from a lock that lists several keys to a lock that has or may require several keys. The result is about how often the listed keys were seen.  
+  Proposed fix: 2017 से 2025 तक, अलग से खर्च हुए सिक्कों (यानी जिन्हें चेन पर अलग से आगे भेजा गया, ज़रूरी नहीं कि भुगतान के लिए) में, जिन लॉक में कई कुंजियाँ दर्ज थीं, उनके दिखने की दर 0.1 से 1 बिटकॉइन वाले सिक्कों में 0.01 बिटकॉइन से कम वाले सिक्कों के मुकाबले चार गुना से ज़्यादा थी।
+- **F13** (critical, segment 8): “नए प्रकार” drops the comparison in “newer,” and “सिक्का … छिपा लेता” makes the coin the active agent rather than describing a lock that would be hidden. “अंतर बिंदु अनुमान के रूप में उलट जाता” does not clearly limit the reversal to the direction of the point estimate.  
+  Proposed fix: अगर किसी अपेक्षाकृत नए प्रकार के सिक्के के हर ऐसे खर्च में, जिसमें एक ही कुंजी दिखी, ऐसा एक लॉक छिपा होता जिसमें कई कुंजियाँ दर्ज थीं, तो 2023 से 2025 के अंतर का बिंदु अनुमान उलटी दिशा में होता।
+- **F14** (major, segment 10): “एक लॉक कई कुंजियों का नाम ले सकता है” sounds as if the lock mentions the keys by name. The limitation hinges on the difference between the keys listed in the lock and the key needed to sign.  
+  Proposed fix: किसी लॉक में कई कुंजियाँ दर्ज हो सकती हैं, फिर भी हस्ताक्षर के लिए उनमें से केवल एक की ज़रूरत हो सकती है।
+- **F15** (major, segment 13): “डेटा को किसी और तरह बाँटकर” limits the offer to regrouping the data. “A different cut of the data” can also mean selecting a different subset.  
+  Proposed fix: क्या आप चाहेंगे कि हम इसे किसी दूसरी अवधि के लिए, या डेटा को किसी और तरीके से चुनकर या समूहों में बाँटकर, परखें?
+- **F16** (major, segment 14): “पद्धति पर एक छोटा नोट” describes a generic note about the method rather than using the fixed name for the deliverable, “पद्धति नोट.”  
+  Proposed fix: और उसके साथ एक संक्षिप्त पद्धति नोट, डेटा और कोड दिया जाता है।
+- **F17** (major, segment 15): “अंतिम दायरा और शुल्क लिखित में तय किए जाते हैं” says they are set in writing but does not say that the parties agree to them.  
+  Proposed fix: काम के अंतिम दायरे और शुल्क पर लिखित सहमति होती है।
+- **F18** (major, segment 15): “आकार” in the link reads as physical sizes rather than the available levels of commissioned work.  
+  Proposed fix: <a href="/work-with-us/">काम के अलग-अलग स्तर और नमूना प्रश्न देखें</a>

@@ -1,7 +1,7 @@
 {
  "page": "/questions/bitcoin-spent-less/",
  "lang": "ko",
- "translation_sha256": "0f1ffa39be7442603ecf6f20143f64ce90c322a0d3299eee584c760d1286a377",
+ "translation_sha256": "9391d5fcbb32f8a85d0c876ebaa6644d443bafb484ec1ade119459cb4c6df539",
  "source_sha256": "d74c26e174e017f006b16c1b68d1ee5c6b55996ef2aba5e2dc018ec9f06bf8df",
  "round": 1,
  "reviewer": "openai",
@@ -78,6 +78,54 @@
    "segment": 13,
    "problem": "In the translated study title, “더 많이 지출되나요” invites a reading specifically about a larger amount of bitcoin. The English leaves “more or less” open to amount or frequency.",
    "fix": "연구 <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [비트코인은 예전보다 더 지출됩니까, 아니면 덜 지출됩니까?]를 바탕으로 작성했습니다. 2026년 12월 13일."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 2,
+   "problem": "On its own, “작은 코인” does not identify Bitcoin, and “지출되었습니다” can sound like money was paid to someone. The description cannot rely on the definitions in the page body.",
+   "fix": "Use “작은 코인(비트코인의 개별 조각)” at first mention and “지출되었습니다(옮겨졌다는 뜻입니다)” for “were spent.”",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“2013년부터 2016년까지의 같은 나이의 작은 코인” can read as coins that date from 2013 to 2016. Those years are the earlier period in which spending frequency was measured.",
+   "fix": "나이가 같은 작은 코인(비트코인의 개별 조각)끼리 비교하면, 최근에는 2013년부터 2016년까지보다 조금 더 자주 지출되었습니다(옮겨졌다는 뜻입니다).",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“2013년부터 2016년까지의 같은 나이의 작은 코인” attaches the years to the coins rather than clearly comparing how often same-age small coins were spent during the two periods.",
+   "fix": "Replace the first clause through “지출되었으며” with “나이가 같은 작은 코인끼리 비교하면, 2023년부터 2025년까지는 2013년부터 2016년까지보다 조금 더 자주 지출되었으며”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“확인해 보고 싶으신가요?” can sound like an invitation for readers to check for themselves. The English asks whether they want the test done for them. “데이터를 다르게 나눈 방식” also puts the emphasis on the way of dividing the data rather than on the resulting selection of data.",
+   "fix": "다른 기간을 대상으로 하거나 다른 기준으로 나눈 데이터를 사용해 다시 확인해 드릴까요?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“비트코인의 공개 블록체인에 대해” makes the blockchain itself the topic of the analyses. In the English, the public blockchain is the data source for answering each question.",
+   "fix": "비트코인의 공개 블록체인 데이터를 사용해 질문 하나를 다루는 분석을 해 드립니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“짧은 방법 설명” promises a brief explanation rather than naming the methods note as a deliverable alongside the data and code.",
+   "fix": "짧은 방법론 노트, 데이터, 코드를 함께 드립니다.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -91,7 +139,13 @@
   "F4": "rejected: duplicate of F1; the heading renders the English question with the same glossary term",
   "F5": "rejected: \"근소한 결과\" renders \"a narrow result\" and keeps the hedge; meaning preserved",
   "F7": "rejected: the bracketed title mirrors the English \"more or less\", which is equally open to amount or frequency; wording preference",
-  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F8": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F9": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F10": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F11": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F12": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F13": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -101,7 +155,8 @@
    "delta": [
     8
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "4c1e5334add5eaa5f03cf78e7a389ce19c31994a7146a9ce692bb3ca822d63fc",
@@ -110,7 +165,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "a3d958e855c80840f606debca260733ff5475419926defb7f0910ac007076b29",
@@ -121,7 +177,63 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "0f1ffa39be7442603ecf6f20143f64ce90c322a0d3299eee584c760d1286a377",
+   "date": "2026-12-28",
+   "segments": 2,
+   "delta": [
+    2,
+    14
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "bf6156c19bac",
+  "6ec0dbd0a7f5",
+  "07674c4c87b2",
+  "578a0fbbaf9e",
+  "e18198192c06",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "031958b3fb9e",
+  "4ef529c93f7d",
+  "c14845bdecd7",
+  "645a29a2ee0b",
+  "858012ae45c9",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "0c299fd0b1f8",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12292,
+   "tokens_out": 3141,
+   "cost_usd": 0.028,
+   "verdict": "Only after the fixes below. The standalone description needs to identify Bitcoin and explain what spending means here. The comparison periods and the wording of the commissioned-analysis offer also need clarification.",
+   "findings": [
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13"
+   ]
   }
  ]
 }

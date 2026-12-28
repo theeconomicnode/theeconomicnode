@@ -1,8 +1,8 @@
 {
  "page": "/podcast/",
  "lang": "de",
- "translation_sha256": "abdaefff2860db659a3cc04d8a4f56483cdf01dc0332cb9528b84cf3c51eb68c",
- "source_sha256": "d56a0c8256bdd685a1f26c4c0827147f7ecabf999756dcaa8f5495a598bf74fd",
+ "translation_sha256": "46ad2834dc658a3785d964d1aef9579808215b02613142b7452c18150208616b",
+ "source_sha256": "088b74fb2d772d384c429ca9284ef01650f44432269fe11a7d96980d07351368",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -78,6 +78,14 @@
    "segment": 19,
    "problem": "„Mehr oder weniger ausgegeben“ naturally reads as a comparison of the amount of bitcoin spent. The English headline is ambiguous on its own, but the linked study’s URL points to spending frequency.",
    "fix": "If the headline refers to frequency, use „Wird Bitcoin heute häufiger oder seltener ausgegeben als früher?“"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“winzige Coins” leaves a standalone reader to guess what is tiny. “Bitcoin” modifies “Signaturen,” but the title does not explain that the coins are separate pieces of bitcoin containing very small amounts.",
+   "fix": "Replace the linked title with “Würden neue Bitcoin-Signaturen mehr kosten, als in Coins (einzelnen Stücken Bitcoin) mit sehr kleinem Betrag steckt?”",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -91,7 +99,8 @@
   "F4": "rejected: the link text follows the English headline \"spent more often than usual\"; the gloss for \"ausgegeben\" belongs in the study; wording preference",
   "F5": "rejected: the link text keeps the English hedge \"could slow it down together\"; meaning preserved",
   "F6": "rejected: \"zuletzt weniger\" matches the study's own German title and the English \"less so lately\"; meaning preserved",
-  "F7": "rejected: the link text follows the English headline \"spent more or less than it used to be\", which is ambiguous at source; meaning preserved"
+  "F7": "rejected: the link text follows the English headline \"spent more or less than it used to be\", which is ambiguous at source; meaning preserved",
+  "F8": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -99,11 +108,63 @@
    "date": "2026-12-26",
    "segments": 3,
    "delta": [
-    12,
     13,
     14
    ],
    "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated"
+  },
+  {
+   "from_translation_sha256": "abdaefff2860db659a3cc04d8a4f56483cdf01dc0332cb9528b84cf3c51eb68c",
+   "date": "2026-12-28",
+   "segments": 2,
+   "delta": [
+    12,
+    16
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  }
+ ],
+ "read_segments": [
+  "f3f610fc6cfb",
+  "71b59e3a7808",
+  "e0f2eab22a7e",
+  "c2968ba44874",
+  "e2828688cfe0",
+  "7c521ac899b7",
+  "dcf3132c777e",
+  "0f2eb0b4713d",
+  "f624310ba4c5",
+  "fff63b9dfab5",
+  "4abadb74e68d",
+  "c7f8d7d0ccee",
+  "683bfa03a5d3",
+  "1a6bf22d6871",
+  "7bc425abef94",
+  "2f39c1f66688",
+  "f095375268d8",
+  "34e230aa84a1",
+  "6570dd491d42",
+  "09348170bdc0",
+  "fa55dd53956c",
+  "ca75518d3f1b"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    12,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13228,
+   "tokens_out": 1589,
+   "cost_usd": 0.0212,
+   "verdict": "Only after the fix below. The title in segment 12 needs to make clear that “tiny” refers to the amount of bitcoin in each coin. Segment 16 has no critical or major issues.",
+   "findings": [
+    "F8"
+   ]
   }
  ]
 }

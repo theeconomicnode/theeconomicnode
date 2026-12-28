@@ -3,7 +3,7 @@
  "slug": "bitcoin-do-bigger-coins-more-often-show-multisig-locks",
  "kind": "study",
  "title": "Do bigger Bitcoin coins have locks with more keys?",
- "version": "1.0",
+ "version": "1.1",
  "date": "2026-12-22",
  "reader_question": "Do bigger Bitcoin coins more often have a lock that names several keys?",
  "question": "From 2013 to December 17, 2025, how did the share of single-coin spends on Bitcoin showing a multisig pattern differ by the coin's size in bitcoin, did it rise from the smallest size band to 0.1–1 bitcoin, did it rise further above that, and does the pattern hold when coins are grouped by dollar value?",
@@ -12,7 +12,7 @@
  "does_not_show": "A coin's size is not anyone's wealth, and its lock is not a measure of how safe it was.",
  "feed_summary": "From 2017 to 2025, a lock that names several keys showed up over four times as often on mid-sized bitcoin coins spent alone as on tiny ones, though some may be hidden. A coin is one separate piece of bitcoin. Its size says nothing about anyone's wealth, and its lock says nothing about its safety.",
  "why_it_matters": "Stricter sign-off for bigger sums is an old habit in money, from company checks to bank transfers.",
- "for_you": "If you hold bitcoin, this is a dated picture of how coins of different sizes were locked when spent on their own, 2013 to 2025. From 2017 on, tiny coins least often showed a several-key lock, and coins of about 0.1 to 10 bitcoin most often. How often a lock shows depends on how coins are grouped, so this is not a finding about how holders protect their coins or how anyone should lock theirs. It does not explain or predict price.",
+ "for_you": "If you hold bitcoin, this is a dated picture of how coins of different sizes were locked when spent on their own, 2013 to 2025. From 2017 on, tiny coins least often showed a several-key lock, and in each period the highest share was in a size group between 0.1 and 10 bitcoin. How often a lock shows depends on how coins are grouped, so this is not a finding about how holders protect their coins or how anyone should lock theirs. It does not explain or predict price.",
  "discovery": {
   "number": "Four times: mid vs tiny",
   "sentence": "On Bitcoin, mid-sized coins spent alone showed a lock naming several keys over four times as often as tiny ones in 2017–25; some may be hidden."
@@ -93,14 +93,14 @@
   {
    "file": "gap.svg",
    "figure": "chart-gap",
-   "caption": "Tiny coins rarely showed a lock naming several keys on Bitcoin. Mid-sized coins did over four times as often, from 2017 to 2025. A newer format may hide some.",
-   "alt": "Two bars for each of three periods: tiny coins 5.0%, 4.1%, 0.5% and mid-sized coins 21.0%, 23.7%, 11.1% showing a lock naming several keys. Some locks are hidden in the last period."
+   "caption": "Among Bitcoin coins spent alone, tiny ones rarely showed a lock naming several keys. Mid-sized ones did over four times as often, from 2017 to 2025. A newer format may hide some locks.",
+   "alt": "Two bars for each of three periods. Of Bitcoin coins spent alone, the share showing a lock naming several keys was 5.0%, 4.1% and 0.5% for tiny coins, and 21.0%, 23.7% and 11.1% for mid-sized coins. Some locks may be hidden in the last period."
   },
   {
    "file": "bands.svg",
    "figure": "chart-bands",
    "caption": "One line for each of four periods between 2013 and 2025: the share of Bitcoin coins showing a lock naming several keys, by coin size. Coins spent together with others are left out.",
-   "alt": "A chart with a line per period. Bitcoin coins showing a lock naming several keys are most common at 0.1 to 10 bitcoin, about 21% to 24% in 2017 to 2022 and 11% in 2023 to 2025.",
+   "alt": "A chart with a line per period. From 2017 to 2025, the share of Bitcoin coins spent alone that showed a lock naming several keys was highest between 0.1 and 10 bitcoin: about 22% in 2017–19, 24% in 2020–22 and 11% in 2023–25.",
    "page_only": true
   },
   {
@@ -113,16 +113,16 @@
   {
    "file": "taproot.svg",
    "figure": "chart-taproot",
-   "caption": "A newer format can hide that a coin showed a lock naming several keys. Two lines for 2023 to 2025, by coin size: the share we saw, and the most it could be.",
-   "alt": "Two lines. For small coins the share seen showing a lock naming several keys is under 5%, but it could be near 19%. For mid-sized coins it is 11%, and could be 16%.",
+   "caption": "A newer Bitcoin format can hide a lock naming several keys. One line shows the share of coins where we saw such a lock, 2023 to 2025. The other is a what-if. It shows the share if every coin that looked like it had one key in that format really named several.",
+   "alt": "Two lines for Bitcoin coins spent alone, 2023 to 2025. For small coins, the share that showed a lock naming several keys is under 5%, or near 19% in a what-if where every one-key spend in the newer format hid one. For mid-sized coins it is 11%, or 16% in the what-if.",
    "page_only": true
   }
  ],
  "key_chart": {
   "file": "gap.svg",
   "figure": "chart-gap",
-  "caption": "Tiny coins rarely showed a lock naming several keys on Bitcoin. Mid-sized coins did over four times as often, from 2017 to 2025. A newer format may hide some.",
-  "alt": "Two bars for each of three periods: tiny coins 5.0%, 4.1%, 0.5% and mid-sized coins 21.0%, 23.7%, 11.1% showing a lock naming several keys. Some locks are hidden in the last period."
+  "caption": "Among Bitcoin coins spent alone, tiny ones rarely showed a lock naming several keys. Mid-sized ones did over four times as often, from 2017 to 2025. A newer format may hide some locks.",
+  "alt": "Two bars for each of three periods. Of Bitcoin coins spent alone, the share showing a lock naming several keys was 5.0%, 4.1% and 0.5% for tiny coins, and 21.0%, 23.7% and 11.1% for mid-sized coins. Some locks may be hidden in the last period."
  },
  "measures": [
   "revealed-multisig-share-by-coin-size"
@@ -156,6 +156,16 @@
    "why": "First release.",
    "affects_conclusion": false,
    "affects": "Nothing earlier: first version."
+  },
+  {
+   "date": "2026-12-28",
+   "version": "1.1",
+   "type": "correction",
+   "text": "A chart title and several captions and descriptions said mid-sized coins showed a lock naming several keys over four times as often as tiny coins, without saying that this holds for coins spent alone. Counting every spend, the gap was about 1.8 to 3 times from 2017 to 2025. They now say \"spent alone\". The definition of a multisig lock said at least two keys were needed; the count also includes locks where any one of several keys is enough, and the definition now says so. The chart about the newer format called its what-if line the most the share could be; it is a what-if, not a limit, and is now labeled that way. Several texts said coins of 0.1 to 10 bitcoin showed such locks most often. Among coins spent alone in 2017–19, those of 100 bitcoin or more (21.3%) showed them slightly more often than coins of 0.1 to 1 bitcoin (21.0%), though less often than coins of 1 to 10 bitcoin (22.3%). The texts now say the highest share was in one of the size groups between 0.1 and 10 bitcoin, or leave this out. The titles of the coin-size and dollar-value charts now name the years they hold for. One range is corrected from 0.65–1.17 to 0.66–1.18, and one fall from 12.6 to 12.5 percentage points.",
+   "why": "Error corrected.",
+   "affects_conclusion": false,
+   "affects": "Wording, chart text, one range and one rounded figure. No test result, finding or conclusion changed.",
+   "updated": "Wording corrected to say the comparison is for coins spent alone. No finding or conclusion changed."
   }
  ],
  "reviews": [
@@ -241,7 +251,7 @@
   },
   {
    "finding": "F1",
-   "alternative": "Taproot ceiling (every single-signature Taproot spend hid a multisig lock)",
+   "alternative": "Taproot what-if (every Taproot key-path spend hid a multisig lock)",
    "result": "fails",
    "note": "2023–25 ratio 0.86, insufficient evidence; 2017–19 and 2020–22 hold."
   },
@@ -277,7 +287,7 @@
   },
   {
    "finding": "F3",
-   "alternative": "Taproot ceiling for 2023–25 (hidden locks counted)",
+   "alternative": "Taproot what-if for 2023–25 (every Taproot key-path spend counted as hiding a multisig lock)",
    "result": "fails",
    "note": "Coins under 0.01 bitcoin would reach 18.4%, above 2017–19: the fall may be hiding, not less use."
   },
@@ -317,7 +327,7 @@
    "id": "F1",
    "kind": "observation",
    "status": "supported",
-   "text": "Single-coin spends of 0.1–1 bitcoin showed multisig locks 4.23 times as often as coins under 0.01 bitcoin in 2017–19 (95% interval 3.43 to 5.01), 5.78 in 2020–22 (5.22 to 6.34) and 23.66 in 2023–25 (19.96 to 28.40); the 2023–25 result does not survive the Taproot ceiling.",
+   "text": "Single-coin spends of 0.1–1 bitcoin showed multisig locks 4.23 times as often as coins under 0.01 bitcoin in 2017–19 (95% interval 3.43 to 5.01), 5.78 in 2020–22 (5.22 to 6.34) and 23.66 in 2023–25 (19.96 to 28.40); the 2023–25 result does not survive the Taproot what-if.",
    "basis": {
     "evidence": "confirmatory",
     "test": "PF96 H1"
@@ -381,7 +391,7 @@
   }
  ],
  "search_title": "Do bigger Bitcoin coins have locks with more keys?",
- "search_description": "On Bitcoin in 2017–25, mid-sized coins showed multisig locks (naming several keys) over four times as often as tiny coins. A newer format may hide some.",
+ "search_description": "On Bitcoin in 2017–25, mid-sized coins spent alone showed multisig locks (several keys) over four times as often as tiny ones. A newer format may hide some.",
  "at_a_glance": {
   "question": "On Bitcoin, when a single coin is spent, does the share revealing a multisig lock rise with the coin's size, and does it keep rising for the biggest coins?",
   "data": "Every input of every non-coinbase transaction, January 1, 2013 to December 17, 2025, read from a full node by a frozen, published scan; the 1-in-100 discovery sample is set aside",
@@ -395,8 +405,14 @@
    "2013–16: insufficient evidence",
    "Outcome: consistent across eras"
   ],
-  "main_threat": "What spending reveals, not how coins are held: Taproot single-signature spends can hide multisig, and counting all of them reverses the 2023–25 ratio (0.86). Grouped by dollar value, bigger coins keep climbing, so H2 holds in bitcoin bands only"
+  "main_threat": "What spending reveals, not how coins are held: Taproot key-path spends can hide multisig. In a what-if where every one of them did, the 2023–25 mid-sized to tiny ratio for coins spent alone is 0.86 (interval 0.66 to 1.18), so the direction is unresolved. For coins spent alone, H2 held in bitcoin bands in all three decision periods; in dollar bands it did not in 2020–22 or 2023–25"
  },
- "doi": "10.5281/zenodo.25524972",
- "concept_doi": "10.5281/zenodo.25524971"
+ "doi": "10.5281/zenodo.25706040",
+ "concept_doi": "10.5281/zenodo.25524971",
+ "supersedes": [
+  {
+   "version": "1.0",
+   "doi": "10.5281/zenodo.25524972"
+  }
+ ]
 }

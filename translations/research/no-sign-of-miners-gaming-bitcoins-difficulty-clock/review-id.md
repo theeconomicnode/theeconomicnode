@@ -135,3 +135,22 @@ Only after the fixes below. The translation omits a limitation in the descriptio
 
 - Whether the Indonesian names of sections and shared measures match the headings on linked pages not supplied here.
 - The rendered chart layouts and the size or placement of corrected labels, since only the text segments were supplied.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [27, 33, 104, 105, 106, 118] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The two chart descriptions must make clear that the 1,4% refers to how slowly Bitcoin blocks appeared, not to how slowly the day passed. The related-research entry should also state what was tested using the glossary term for timestamp.
+
+- **F62** (critical, segment 27): “Hari ke-14 berjalan 1,4% lebih lambat” attaches the percentage to the day itself. The English compares how slowly Bitcoin blocks appeared on day 14 with their usual pace and with the other days.  
+  Proposed fix: Blok Bitcoin (kumpulan pembayaran) muncul sedikit lebih lambat pada akhir setiap periode dua minggu. Pada hari ke-14, blok rata-rata muncul 1,4% lebih lambat daripada biasanya, paling lambat di antara 14 hari tersebut.
+- **F63** (major, segment 27): “Memberi gambaran ukuran” does not tell a standalone reader what the dashed line helps them gauge; “ukuran” can suggest physical size.  
+  Proposed fix: Garis putus-putus hanya memberi gambaran tentang besarnya perlambatan.
+- **F64** (critical, segment 33): “Hari ke-14 berjalan 1,4% lebih lambat” attaches the percentage to the day itself. The English compares how slowly Bitcoin blocks appeared on day 14 with their usual pace and with the other days.  
+  Proposed fix: Blok Bitcoin (kumpulan pembayaran) muncul sedikit lebih lambat pada akhir setiap periode dua minggu. Pada hari ke-14, blok rata-rata muncul 1,4% lebih lambat daripada biasanya, paling lambat di antara 14 hari tersebut.
+- **F65** (major, segment 33): “Memberi gambaran ukuran” does not tell a standalone reader what the dashed line helps them gauge; “ukuran” can suggest physical size.  
+  Proposed fix: Garis putus-putus hanya memberi gambaran tentang besarnya perlambatan.
+- **F66** (major, segment 106): “Dibangun di atas” is a literal calque that obscures the label’s purpose: identifying the earlier study this one builds on.  
+  Proposed fix: <b>Bertumpu pada:</b>
+- **F67** (major, segment 106): “Diuji untuk perlambatan dan pergeseran stempel waktu” does not clearly say that the analysis checked whether either change occurred at the difficulty reset. It also uses “stempel waktu” instead of the glossary and page term “cap waktu.”  
+  Proposed fix: Studi ini memakai ulang tabel blok yang pertama kali dikumpulkan untuk studi tentang biaya dan pasokan blok. Blok dan periode kesulitan dua minggunya tetap sama. Analisis kali ini memeriksa dua hal saat reset kesulitan: apakah blok muncul lebih lambat dan apakah cap waktunya bergeser.

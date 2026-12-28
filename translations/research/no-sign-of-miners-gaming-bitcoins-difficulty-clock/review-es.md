@@ -32,3 +32,16 @@ Only after the fixes below. The description needs to identify Bitcoin and retain
 ## Could not verify
 
 - Whether required glossary explanations appear at first use on the page, since only selected segments were supplied.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [27, 33, 104, 105, 106, 118] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The standalone chart text needs to make clear that the 1.4% refers to the time between blocks, and the related-research entry needs to distinguish a difficulty adjustment from a restart.
+
+- **F10** (major, segment 27): «Los bloques … se ralentizaron» and «el día 14 fue un 1.4 % más lento» do not make clear that the measured change was in the time between blocks. «Una idea de tamaño» also leaves readers guessing what the dashed line is for.  
+  Proposed fix: Los bloques (los lotes de pagos de Bitcoin) tardaron un poco más en llegar al final de cada período de dos semanas. En promedio, el día 14 transcurrió un 1.4 % más de tiempo de lo habitual entre bloques, el mayor intervalo promedio de los 14 días. La línea discontinua solo sirve como referencia de escala.
+- **F11** (major, segment 33): «Los bloques … se ralentizaron» and «el día 14 fue un 1.4 % más lento» do not make clear that the measured change was in the time between blocks. «Una idea de tamaño» also leaves readers guessing what the dashed line is for.  
+  Proposed fix: Los bloques (los lotes de pagos de Bitcoin) tardaron un poco más en llegar al final de cada período de dos semanas. En promedio, el día 14 transcurrió un 1.4 % más de tiempo de lo habitual entre bloques, el mayor intervalo promedio de los 14 días. La línea discontinua solo sirve como referencia de escala.
+- **F12** (major, segment 106): «En el reinicio» suggests that the network restarted; the source means the difficulty adjustment. «Marcas de tiempo» also departs from the fixed term «sellos de tiempo», and «suministro de bloques» does not match «oferta de bloques» in the other reference to the same study.  
+  Proposed fix: Reutiliza la tabla de bloques que se reunió originalmente para el estudio sobre comisiones y oferta de bloques: en este estudio se analizaron los mismos bloques, con los mismos períodos de dificultad de dos semanas, para detectar desaceleraciones en la llegada de los bloques y desplazamientos de las horas registradas en ellos (sus sellos de tiempo) en el momento del reajuste de dificultad.

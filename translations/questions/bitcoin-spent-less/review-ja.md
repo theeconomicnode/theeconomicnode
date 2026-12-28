@@ -33,3 +33,22 @@ Only after the fixes below. The search description omits the second finding, and
 
 - Segment 2: The English ends after “was,” so the missing predicate, the intended comparison period, and any further qualification could not be verified.
 - Segment 13: No approved Japanese title for the cited study was supplied, so the proposed wording could not be checked against an existing title.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 13, 14, 15, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The standalone description can be read as a claim about payments, and the body can be read as reporting a year-by-year decline rather than a comparison with 2016 to 2017. The service offer and source attribution also need clarification.
+
+- **F11** (major, segment 2): On its own, 「少額のコイン」 does not tell a new reader that each coin is a separate piece of bitcoin, and 「使われました」 can be read as use in a payment rather than movement recorded on the blockchain. 「同じ年齢」 also leaves the basis of the comparison unclear.  
+  Proposed fix: ビットコインの少額のコイン（個別に記録されるビットコインのひとかたまり）は、作られてから同じだけ時間がたったもの同士で比べると、2013年から2016年より最近のほうが、使われる頻度がわずかに高い水準でした。ここで「使われる」とは、ブロックチェーン上で移動することで、支払いとは限りません。
+- **F12** (major, segment 8): 「これは限られた結果です」 can sound as if the study produced little evidence. The English qualifies the scope of the preceding small-coin comparison, not the amount of evidence.  
+  Proposed fix: これは、同じ経過時間の少額のコイン同士を比べた場合に限った結果です。
+- **F13** (critical, segment 8): 「毎年」 combined with 「小さくなっていました」 can imply that the share fell year after year. The English says each year's share was lower than in 2016 to 2017, not that it kept falling.  
+  Proposed fix: 各四半期の初めに存在していたビットコインのうち使われた割合は、比較した各年で、2016年から2017年の水準を下回っていました。
+- **F14** (major, segment 13): 「確かめたいですか」 asks whether the reader wants to check for themselves. The English asks whether the reader wants the question tested, introducing a service the authors offer.  
+  Proposed fix: この問いについて、別の期間を対象にした検証や、データの区分を変えた検証をご希望ですか？
+- **F15** (major, segment 14): 「公開ブロックチェーンについて」 makes the blockchain the subject of the analyses rather than their data source. 「一つの問いと、明示した一つの方法で行い」 also makes the question sound like part of the method, and 「方法メモ」 presents the named deliverable as an informal memo rather than a 「方法ノート」.  
+  Proposed fix: ビットコインの公開ブロックチェーンのデータを使い、一つの問いに絞った分析を行っています。「フォーカス分析」では、一つの問いを、明示した一つの方法で分析し、短い方法ノート、データ、コードを添えて結果をお届けします。
+- **F16** (major, segment 16): 「研究 … から書いています」 reads like a statement about ongoing writing rather than a source attribution for the finished answer. In the translated title, 「それとも少なくなっている」 can also refer to bitcoin itself becoming less plentiful rather than to its use decreasing.  
+  Proposed fix: この回答は、2026年12月13日付の研究 <a href="/research/small-bitcoin-coins-are-spent-more-often/">Is bitcoin spent more or less than it used to be?</a> [ビットコインの使用は、以前より増えたのでしょうか、それとも減ったのでしょうか] に基づいています。

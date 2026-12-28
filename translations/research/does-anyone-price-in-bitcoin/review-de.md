@@ -60,3 +60,44 @@ Only after the fixes below. The supplied German text should not be published as 
 - Whether the authors intend all three clauses in segment 182 to fall under “only when,” or intend the last two as separate statements.
 - Whether “Neither” in segment 308 refers to the two observations or to the two shares.
 - Whether the first uses of “sats” and “Coinbase” are glossed elsewhere on the page, and whether the link text in segment 299 exactly matches the German heading at #comparability.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 3, 8, 11, 12, 13, 14, 15, 21, 23, 25, 31, 32, 33, 43, 74, 76, 77, 83, 100, 103, 137, 141, 152, 180, 181, 187, 188, 253, 255, 257, 262, 266, 269, 297, 298, 307] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.06.
+
+Only after the fixes below. The translation can be published as a labelled translation once it preserves the timing of the checks and makes clear which shares, step sizes, and groups of days are being compared.
+
+- **F23** (critical, segment 2): “Blöcke bis 9. Dezember 2026; Vorhersagen vor dem Öffnen des zweiten Scans festgelegt” drops the statement that the blocks were tested using the fixed predictions. It also says the scan itself was opened, rather than its output data.  
+  Proposed fix: Sind kleine Bitcoin-Beträge in Dollar oder in Bitcoin rund? Wir prüften Bitcoin-Blöcke bis einschließlich 9. Dezember 2026 anhand von Vorhersagen, die wir festlegten, bevor wir die Ausgabedaten des zweiten Scans öffneten.
+- **F24** (major, segment 13): “Der Dollar [lag] vor Bitcoin” and “der Dollar übertraf das nicht” can read as statements about the currencies’ performance. The comparison is between the shares of small amounts that were round by each measure.  
+  Proposed fix: 2025 waren kleine Beträge häufiger in Dollar rund als exakte Vielfache der groben Bitcoin-Schrittweite. 5,6 % der kleinen Beträge waren exakte Vielfache der feinen Bitcoin-Schrittweite; der Anteil der in Dollar runden Beträge war nicht höher.
+- **F25** (major, segment 15): “In den wichtigsten runden Einheiten von Bitcoin” sounds as though the comparison is between units of measurement, such as BTC and sats. It is about round increments within Bitcoin.  
+  Proposed fix: Ein Hinweis, kein Beweis. 2025 waren kleine Beträge häufiger in Dollar rund als exakte Vielfache der wichtigsten Schrittweiten in Bitcoin.
+- **F26** (major, segment 21): In “Es ist nicht das, was irgendein Geschäft berechnet,” “Es” has no clear antecedent and “berechnet” can mean ‘calculates.’ The closing limitation is that the rounding results do not measure what shops charge.  
+  Proposed fix: Die Auswertung runder Beträge misst nicht, welche Preise Geschäfte verlangen.
+- **F27** (critical, segment 25): “Auf 0,0001 Bitcoin … und auf 0,00001 Bitcoin … runde Beträge, etwa 10 $ und 1 $” can make the numbers read as amounts to which values were rounded or as the plotted amounts themselves. They are the two step sizes and their approximate dollar equivalents.  
+  Proposed fix: <b>So lesen Sie das:</b> Beide orangefarbenen Linien enden weit unter ihrem Ausgangspunkt. Die durchgezogene Linie zeigt den Anteil der Beträge, die exakte Vielfache von 0,0001 Bitcoin sind, die gestrichelte den Anteil der exakten Vielfachen von 0,00001 Bitcoin. Bei einem Preis von 100.000 $ pro Bitcoin entsprechen diese Schrittweiten etwa 10 $ bzw. 1 $. 2025 liegt die blaue Linie (Anteil der in Dollar runden Beträge: 3,9 %) über der durchgezogenen orangefarbenen Linie (2,0 %) und unter der gestrichelten (5,6 %). Die 21,5 % und 6,7 % sind Durchschnitte der Jahresanteile auf der gestrichelten Linie. Für 2026 ist nur ein Teil des Jahres erfasst.
+- **F28** (major, segment 31): “In groben Bitcoin-Schritten rund” does not tell a standalone reader whether amounts were rounded in steps or were already exact multiples of a specified increment.  
+  Proposed fix: Von den großen Beträgen waren 10,9 % exakte Vielfache der groben Schrittweite in Bitcoin; 0,4 % waren in Dollar rund.
+- **F29** (critical, segment 32): “Anteil der Beträge, die in Dollar und in Bitcoin rund waren” can mean a single share for amounts round in both units. The chart shows separate shares.  
+  Proposed fix: Anteil der in Dollar runden Beträge und Anteil der in Bitcoin runden Beträge, 2025, nach Betragsgröße
+- **F30** (major, segment 152): “Die Ergebnisse des zweiten Scans” blurs a distinction in the disclosure: this sentence concerns opening the scan’s output data; the later sentence separately discusses when results were first looked at.  
+  Proposed fix: Das Bestätigungsprotokoll und seine Änderung wurden in den Blöcken 979.441 und 979.463 (beide vom 9. Dezember 2026) auf der Bitcoin-Blockchain mit Zeitstempeln versehen, bevor die Ausgabedaten des zweiten Scans geöffnet wurden.
+- **F31** (major, segment 180): “Tagesspanne innerhalb von etwa 3 %” leaves both the measured quantity and the cutoff unclear. The range is the daily price range, and about 3% is its upper limit.  
+  Proposed fix: Jahr des Überholens an ruhigen Tagen, unsere Umsetzung (eine Variante von A2, nicht die in der Änderung festgelegte Prüfung; tägliche Preisspanne von höchstens etwa 3 %)
+- **F32** (critical, segment 181): “2025 an allen Tagen, an ruhigen Tagen und an sehr ruhigen Tagen” can mean that the crossover happened on every day in 2025. The three groups of days are separate analysis samples, and each gives 2025 as the crossover year.  
+  Proposed fix: Nicht gemäß dem Wortlaut der Änderung durchgeführt. Unsere Variante ergibt Klasse C1: Das Jahr des Überholens ist 2025, sowohl bei Auswertung aller Tage als auch bei Auswertung nur der ruhigen bzw. nur der sehr ruhigen Tage.
+- **F33** (major, segment 187): “Im größeren Bitcoin-Schritt” leaves a standalone reader to guess what it means for an amount to be round ‘in’ a step. The comparison counts exact multiples of the larger Bitcoin increment.  
+  Proposed fix: 2025 waren kleine Beträge häufiger in Dollar rund als exakte Vielfache der größeren Schrittweite in Bitcoin
+- **F34** (major, segment 188): “Glatte Dollarwerte häufiger waren als grobe Bitcoin-Schritte” compares dollar values with step sizes, not with amounts that are multiples of the coarser step. The phrasing also obscures what the difference per 100 amounts represents.  
+  Proposed fix: Differenz je 100 kleine Beträge, nach Jahr: Zahl der in Dollar runden Beträge minus Zahl der exakten Vielfachen der groben Schrittweite in Bitcoin
+- **F35** (critical, segment 253): “Kein identifizierter Spam” can read as a claim that no spam was identified in the period. The limitation is that the exclusion was defined by dates, not by identifying spam.  
+  Proposed fix: Juli–September 2015 aus dem frühen Zeitraum entfernt (nach Kalenderdaten abgegrenzt, nicht anhand einer Spam-Erkennung)
+- **F36** (critical, segment 266): “Netto-Dollar-Anteil” can mean a share denominated in dollars, and “Anteil bei 10.000 sats” or “bei 1.000 sats” can mean the share at that exact amount. These are rounding shares. The placement of “nicht aber” also leaves room to apply the fine-step comparison to calm days, although that check used only the coarse step.  
+  Proposed fix: Bei kleinen Outputs in einfachen Transaktionen liegt der um den Zufallsanteil bereinigte Anteil der in Dollar runden Beträge 2025 und im bisher erfassten Teil von 2026 über dem Anteil der exakten Vielfachen von 10.000 sats. Das gilt bei Auswertung aller Tage ebenso wie bei Auswertung nur der ruhigen Tage. Bei Auswertung aller Tage liegt der bereinigte Anteil der in Dollar runden Beträge jedoch nicht über dem Anteil der exakten Vielfachen von 1.000 sats. Für ruhige Tage wurde nur die grobe Schrittweite geprüft.
+- **F37** (major, segment 297): “Die Bitcoin-Seite” can mean a website or page in German. In this caption it refers to the chart values for amounts round in Bitcoin.  
+  Proposed fix: Die Werte für in Bitcoin runde Beträge könnten 2023 durch Outputs mit <dfn>Inskriptionen</dfn> (kleine Coins, die in Bitcoin gespeicherte Daten wie Bilder tragen) beeinflusst worden sein. Diese Hypothese lässt sich mit den vorliegenden Daten nicht prüfen. Die betreffenden Outputs lassen sich hier nicht gesondert erfassen.
+- **F38** (major, segment 298): “In groben Bitcoin-Schritten rund” does not tell a standalone reader whether amounts were rounded in steps or were already exact multiples of a specified increment.  
+  Proposed fix: <b>Von den großen Beträgen waren 10,9 % exakte Vielfache der groben Schrittweite in Bitcoin; 0,4 % waren in Dollar rund.</b>
+- **F39** (major, segment 307): “Mit immer feinerer Genauigkeit geschrieben” suggests improving accuracy. BitMEX’s finding was about finer numerical precision in the recorded amounts, not about whether the amounts were more accurate.  
+  Proposed fix: zeigte, dass Bitcoin-Beträge in immer feineren Abstufungen angegeben wurden

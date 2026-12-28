@@ -1,7 +1,7 @@
 {
  "page": "/research/",
  "lang": "ja",
- "translation_sha256": "eaa3998adb34089aaa29c9390342dbbfb7b7fe492ab5ce55cac1799d4f613936",
+ "translation_sha256": "4665bd02a1bdc10f35233ef3678a835dc3c0c74e02e847f8b1da791605d9ef1a",
  "source_sha256": "9bdb61c4aa6ced784f999f016f8d241f5eb34a096d29777ec4b0381f63ea9d2d",
  "round": 1,
  "reviewer": "openai",
@@ -92,6 +92,22 @@
    "segment": 29,
    "problem": "「プロトコルの指紋、実際の日付、ビットコインのタイムスタンプが実行の前か後か」 leaves the technical metaphor unexplained and the dates unattached. The ledger records a value identifying each protocol, the dates associated with that protocol, and whether the timestamp was made using Bitcoin before or after the run.",
    "fix": "公開のプロトコル台帳には、公開済みの各研究について、プロトコルを識別する値（フィンガープリント）、そのプロトコルに関する実際の日付、ビットコインを使ってタイムスタンプを付けたのが実行前か実行後かを記載しています。"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 4,
+   "problem": "「期待より小さかった結果」 makes “found less than we expected” sound specifically like a smaller measured result. The English leaves open what fell short of expectations.",
+   "fix": "新しい順に並べ、何も見つからなかった場合や、予想したほどには見つからなかった場合の結果も載せています。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 8,
+   "problem": "「独自の実証的な知見。」 presents the findings without qualification before the next sentence describes them again. The English gives a single description: the original empirical findings were tested against a protocol fixed before the run.",
+   "fix": "実行前に固定したプロトコルに照らして検証した、独自の実証的な知見です。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -104,7 +120,9 @@
   "F6": "rejected: 実行前に押したビットコインのタイムスタンプ mirrors 'a Bitcoin timestamp made before the run'; meaning preserved, wording preference",
   "F7": "rejected: この一覧の対象外 is 'not held to this list' (the list is the requirements checklist just above); meaning preserved",
   "F8": "rejected: the condition 'where the note itself says so' is rendered closely; reviewer's reading is a wording preference",
-  "F9": "rejected: 指紋 follows the glossary rendering of fingerprint and the dates are those listed with each protocol, as in the English; meaning preserved"
+  "F9": "rejected: 指紋 follows the glossary rendering of fingerprint and the dates are those listed with each protocol, as in the English; meaning preserved",
+  "F10": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F11": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -114,7 +132,8 @@
    "delta": [
     8
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "efa59dc67c2931d4b9a8779c8c57a3c726856795af09f32591f5fb7eddc2b1ef",
@@ -124,7 +143,69 @@
     10,
     12
    ],
-   "reason": "Not findings reworded to It holds no findings (writing-tells fix)"
+   "reason": "Not findings reworded to It holds no findings (writing-tells fix)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "eaa3998adb34089aaa29c9390342dbbfb7b7fe492ab5ce55cac1799d4f613936",
+   "date": "2026-12-28",
+   "segments": 1,
+   "delta": [
+    4
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "cb1e7ef8ffba",
+  "56795de3d3da",
+  "b2684c5cd71c",
+  "42f6fa6cabf4",
+  "ac587c382437",
+  "78e1f767cc31",
+  "f3277f9f3eaa",
+  "417ace406d12",
+  "1836e998e15c",
+  "c19148c8ed69",
+  "5e9b78a7aa91",
+  "b1c7250fd4b5",
+  "67adfee28421",
+  "cf09e6d471e5",
+  "deda9e7e5236",
+  "80281e96262a",
+  "07b97b0a7fee",
+  "42a76ce8d71c",
+  "f4afe404309e",
+  "903e5dac9f93",
+  "9be029ddd459",
+  "83a8cac7f0e9",
+  "d04fdaee6453",
+  "b21e301398b3",
+  "6792ef0a77cf",
+  "611fbf33af08",
+  "b4f59ece9d0f",
+  "6ebeb213d1f0",
+  "8f97f56572b0"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    4,
+    8,
+    10,
+    12
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12147,
+   "tokens_out": 1304,
+   "cost_usd": 0.0187,
+   "verdict": "Only after the fixes below. Segment 4 narrows the description of which results are listed, and segment 8 repeats the description of the findings without the protocol requirement in its first sentence.",
+   "findings": [
+    "F10",
+    "F11"
+   ]
   }
  ]
 }
