@@ -94,6 +94,12 @@ HAND = {
   'Wording made more careful. The scatter chart is labeled as raw counts added after the test was run, with ties shown. Claims of stability, strong response and bidding were narrowed. '
   'The 2027 check and the 2025–26 fee floor are described as planned or near zero and uncertain.',
   'Wording only. No number, finding or chart value changed.'),
+ ('when-bitcoin-blocks-come-slower-fees-rise', 13): (
+  'Some sentences said the lowest fees "rose the most". The study compares percentage changes, and those sentences now say so: a large percentage of a low fee can still be a small amount. '
+  'Two charts now say in their titles and subtitles what they show and for which years, and the chart notes no longer say we are "95% sure" of a range. '
+  'The limit about mining groups no longer mentions a 2023–24 fee floor that the study does not show. '
+  'The note on 2025–26 now says the link between fees and the pace of blocks was near zero and uncertain, and that most pairs from 2026 drop out because the cheap-end fee reads zero there.',
+  'Wording, labels and chart text only. No number, test result or conclusion changed.'),
  ('no-sign-of-miners-gaming-bitcoins-difficulty-clock', 11): (
   'The article was shortened and put in a fixed reading order, with the short summary shorter and its figures and limits kept. Chart titles now state the number, and the reader question is in plainer words.',
   'Wording and chart titles only. No number, finding or conclusion changed.'),
@@ -112,6 +118,12 @@ HAND = {
   'The 97% is described as a share of the estimated extra count and the 0.04 as a rate. Chart notes no longer say "showed none" or "zero means no pattern". '
   'The study card lists the four currencies with invented rates, and two findings are marked as descriptive only.',
   'Wording and labels only. No number, finding or chart data changed.'),
+ ('which-currencies-do-bitcoin-amounts-round-to', 9): (
+  'Several sentences described how common round figures are. The study measures something narrower: the extra at round figures over the amounts beside them. The one-sentence finding said round euro, yen, pound and yuan figures '
+  '"are far less common"; it now says they drew far less extra. A summary line said round dollar figures "turned up about 13 times as much as" round euro figures; 13 compares the two extras. '
+  'The short answer tied the 2.7 figure to the wrong comparison. The main chart\'s caption said the yen and pound had "no extra round amounts at all"; it now says none was found and a small one could be missed. '
+  'Chart titles, notes and descriptions were corrected to match.',
+  'Wording and chart text only. No number, test result or conclusion changed.'),
 }
 
 # (pattern on the entry text, plain text, plain "affects" or None to keep the entry's own when it is plain)
