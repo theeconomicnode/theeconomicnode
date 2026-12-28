@@ -50,8 +50,16 @@ def hits_in(text, rules, allow):
 
 
 def svg_text(svg):
+    """One line per drawn text element, so a sentence check reads the title, the subtitle and each label on their own."""
     t = re.sub(r'(?s)<(script|style)\b.*?</\1>', ' ', svg)
-    return html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t)))
+    t = re.sub(r'</text>|</tspan>\s*(?=<tspan)', '\n', t)
+    return html.unescape('\n'.join(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', ln)).strip() for ln in t.split('\n')))
+
+
+def flat(v):
+    if isinstance(v, dict): return ' '.join(flat(x) for x in v.values())
+    if isinstance(v, list): return ' '.join(flat(x) for x in v)
+    return v if isinstance(v, str) else ''
 
 
 def key(slug, where, ctx):
@@ -65,8 +73,8 @@ def study_texts(slug, root=ROOT):
     try: sj = json.load(open(os.path.join(d, 'study.json'), encoding='utf-8'))
     except Exception: return out
     for f in FIELDS:
-        v = sj.get(f)
-        if isinstance(v, str): out.append((f'study.json [{f}]', v))
+        v = flat(sj.get(f))
+        if v: out.append((f'study.json [{f}]', v))
     for c in sj.get('charts', []) or []:
         for f in ('caption', 'alt', 'title'):
             if isinstance(c.get(f), str): out.append((f'study.json chart {c.get("file")} [{f}]', c[f]))
