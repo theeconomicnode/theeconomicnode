@@ -68,7 +68,7 @@
   "A coin is not a person: many small coins can belong to one owner, and combining them was not modeled.",
   "The signature sizes come from drafts and may change; the lightest case assumes a wallet keeps its signing state, and the draft defines no on-chain spend layout, so ours is an assumption.",
   "The cost is the marginal input cost of one more input in a transaction, not the cost of spending a coin alone.",
-  "Inside each value band coins are placed evenly on a log scale; exact counts at the cutoffs were taken afterwards and move the newly crossing share against uniform Taproot from 44.77% to 44.96%; the total stays 45.93%.",
+  "Inside each value band coins are placed evenly on a log scale; exact counts at the cutoffs were taken afterwards. For the lightest new signature at 5 sat/vB they move the newly crossing share against uniform Taproot from 44.77% to 44.96%; the total stays 45.93%.",
   "The payment comparison uses recorded output amounts, which include change and are not verified payments, at one exchange rate.",
   "Moving old coins into new signatures is a separate one-time cost that is not measured; signature aggregation is not modeled.",
   "Evidence status: scenario arithmetic on a full count with no sampling interval; the independent rebuild shows the arithmetic is the same in two programs, not that the shared assumptions are right."
@@ -155,7 +155,7 @@
    "date": "2026-12-28",
    "version": "1.1",
    "type": "correction",
-   "text": "An audit of our published wording found that the finding sentence said nearly half of Bitcoin's coins would cost more than they hold without saying that this depends on the fee price. It holds at the main fee price set in advance, 5 sats per unit of size (45.93% of coins). At 1 sat, the lowest of the four prices tested, the share is 0.93%, almost the same as with the signature types in use (0.92%). The finding sentence, short answer, first summary line, key chart title and search text now name the fixed fee price, and the article and the \"what survives\" table now report the result at 1 sat. Other corrections: a chart note said every input was priced as Taproot, when only the first bar is; the methods said two of the four expectations hold, when one does (E3), two do not (E2 and E4) and E1 only selects the headline; the value 0.001827% was attached to all coins past the line, when it belongs to the newly crossing ones (all of them hold 0.001833%); the window of recorded amounts starts on December 8, 2025, not December 10; the note on simple transactions now says which ones it leaves out; and the page now records that no later coin set was taken before publication, although the protocol asks for one after a week.",
+   "text": "An audit of our published wording found that the finding sentence said nearly half of Bitcoin's coins would cost more than they hold without saying that this depends on the fee price. It holds at the main fee price set in advance, 5 sats per unit of size (45.93% of coins). At 1 sat, the lowest of the four prices tested, the share is 0.93%, almost the same as with the signature types in use (0.92%). The finding sentence, short answer, first summary line, key chart title and search text now say that the result is for one fixed fee price, and the article and the \"what survives\" table now report the result at 1 sat. Other corrections: a chart note said every input was priced as Taproot, when only the first bar is; the methods said two of the four expectations hold, when one does (E3), two do not (E2 and E4) and E1 only selects the headline; the value 0.001827% was attached to all coins past the line, when it belongs to the newly crossing ones (all coins past the line hold 0.001833% of all bitcoin); the window of recorded amounts starts on December 8, 2025, not December 10; the note on simple transactions now says which ones it leaves out; and the page now records that no later coin set was taken before publication, although the protocol asks for one after a week.",
    "why": "Error corrected.",
    "affects_conclusion": false,
    "affects": "Wording, labels, chart text and one added row in the \"what survives\" table, taken from the results table already published. No test result, table value or verdict changed.",
@@ -257,7 +257,7 @@
    "finding": "F1",
    "alternative": "Fee price of 1 sat/vB instead of 5",
    "result": "fails",
-   "note": "At that price 0.93% of coins are at or past the line with the lightest signature, against 0.92% with each coin at its own current type. With the larger ML-DSA-44 it is 45.97%."
+   "note": "The nearly-half result for the lightest new signature does not hold at that price: 0.93% of coins are at or past the line with the lightest signature, against 0.92% with each coin at its own current type. With the larger ML-DSA-44 it is 45.97%."
   },
   {
    "finding": "F1",
@@ -319,7 +319,7 @@
    "id": "F1",
    "kind": "observation",
    "status": "supported",
-   "text": "At 5 sat/vB, with the lightest new signature (SHRINCS, first signature, 193 virtual bytes) 45.93% of the 161,435,372 coins on December 10, 2026 would cost at least what they hold, and they hold 0.001833% of all bitcoin; 44.77% are newly past the line against uniform Taproot, holding 0.001827% (counted exactly: 44.96% and 0.001831%). At 1 sat/vB the total is 0.93%.",
+   "text": "At 5 sat/vB, with the lightest new signature (SHRINCS, first signature; 193 virtual bytes per input) 45.93% of the 161,435,372 coins on December 10, 2026 would cost at least what they hold, and they hold 0.001833% of all bitcoin; 44.77% are newly past the line against uniform Taproot, holding 0.001827% (counted exactly: 44.96% and 0.001831%). At 1 sat/vB the total is 0.93%.",
    "basis": {
     "evidence": "confirmatory",
     "test": "P159 E1"
