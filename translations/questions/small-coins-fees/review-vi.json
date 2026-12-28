@@ -1,7 +1,7 @@
 {
  "page": "/questions/small-coins-fees/",
  "lang": "vi",
- "translation_sha256": "0366d5be9e5c45064deeb918d3ba68ab8499ff672040192c32dc4199d69c162d",
+ "translation_sha256": "baa15683040cb0dcc407d7dc9da233b0dfe225ac9649fc531629b16468867e3d",
  "source_sha256": "6da9214e66e3a3738ed005287edd090db47da086d510de21dd7faddadef5cc94",
  "round": 1,
  "reviewer": "openai",
@@ -92,6 +92,38 @@
    "segment": 13,
    "problem": "“Mang nhiều phí hơn hẳn giá trị của chúng” says the fees exceed the value of the coins themselves. The cited finding compares the coins’ share of total fees with their share of the total amount of bitcoin.",
    "fix": "[Trên mạng Bitcoin, tỷ trọng phí được phân bổ cho các coin bitcoin có giá trị nhỏ cao hơn nhiều so với tỷ trọng của các coin này trong tổng lượng bitcoin]"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 2,
+   "problem": "The standalone description uses “các coin dưới 0,01 bitcoin” without explaining that a coin is a separate piece of bitcoin. A reader who sees only the description could take “coin” to mean a currency or a whole bitcoin.",
+   "fix": "Năm 2025, khoảng 57% tổng phí trên mạng Bitcoin được gán cho nhóm coin (những mẩu bitcoin riêng lẻ) có giá trị dưới 0,01 bitcoin, dù nhóm này chiếm chưa đến nửa phần trăm tổng lượng bitcoin trong năm đó.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Bạn có muốn kiểm tra” asks whether the reader wants to do the testing, whereas “Want this tested” asks whether they want it done. “Một cách cắt dữ liệu khác” is a literal rendering that obscures the option of testing a different selection of data.",
+   "fix": "Bạn có muốn chúng tôi kiểm tra điều này cho một giai đoạn khác hoặc trên một phần dữ liệu được chọn theo cách khác không?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Các phân tích chỉ trả lời một câu hỏi” says each analysis answers one question. The English defines the scope—one question per analysis—without promising an answer.",
+   "fix": "Chúng tôi thực hiện các phân tích trên chuỗi khối (blockchain) Bitcoin công khai, mỗi phân tích tập trung vào một câu hỏi. Phân tích tập trung gồm một câu hỏi và một phương pháp được nêu rõ, kèm một ghi chú phương pháp ngắn, dữ liệu và mã.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Xem các quy mô” does not tell Vietnamese readers what has different sizes. The link refers to the available scopes of commissioned analysis.",
+   "fix": "<a href=\"/work-with-us/\">Xem các lựa chọn về quy mô phân tích và các câu hỏi mẫu</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -107,7 +139,11 @@
   "F6": "rejected: 'được chia cho các coin ... theo tỷ lệ với giá trị coin' mirrors English 'split across the coins its transaction spent, in proportion to coin value'.",
   "F7": "rejected: 'những người nắm giữ lớn' and 'tiền của ai' mirror English 'large holders' and 'whose money'.",
   "F8": "rejected: 'rơi vào đâu theo kích thước coin' and 'chủ sở hữu nhỏ' mirror English 'where fees fall by coin size' and 'small holders'; the counting caveat is kept.",
-  "F9": "rejected: 'mang nhiều phí hơn hẳn giá trị của chúng' mirrors the English study title 'carry far more fees than value'."
+  "F9": "rejected: 'mang nhiều phí hơn hẳn giá trị của chúng' mirrors the English study title 'carry far more fees than value'.",
+  "F10": "rejected: the longer wording breaks the title or description length limit; the reviewed text is kept (one review round, founder Dec 23, 2026)",
+  "F11": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F12": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F13": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -117,7 +153,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "de2cc7fa254003dc6867dd08e00c106fe2176e2f029fb122b88586e36656dc1f",
@@ -128,7 +165,61 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "0366d5be9e5c45064deeb918d3ba68ab8499ff672040192c32dc4199d69c162d",
+   "date": "2026-12-28",
+   "segments": 3,
+   "delta": [
+    13,
+    14,
+    15
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "461b23592b41",
+  "e94a773fb48e",
+  "07674c4c87b2",
+  "ebaad0ace6cc",
+  "3578d06692dc",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "a82db905ef49",
+  "4ef529c93f7d",
+  "309e8770eaff",
+  "645a29a2ee0b",
+  "83516693ddf7",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "6d0dd6299f08",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12282,
+   "tokens_out": 2453,
+   "cost_usd": 0.0245,
+   "verdict": "Only after the fixes below. The translation preserves the figures and qualifications, but the standalone description leaves “coin” unexplained, and the offer wording can mislead readers about who would do the analysis, what it promises, and what the link leads to.",
+   "findings": [
+    "F10",
+    "F11",
+    "F12",
+    "F13"
+   ]
   }
  ]
 }

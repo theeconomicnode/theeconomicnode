@@ -1,7 +1,7 @@
 {
  "page": "/questions/amounts-round-currency/",
  "lang": "id",
- "translation_sha256": "264034302406161a4e0232f3833fa49e0e9b68850cb0bcd934b8d4a3460c0c12",
+ "translation_sha256": "c4a382a2605fd7c170832d7a50338eec86e870b0685af76c8c11128274ac16fd",
  "source_sha256": "c55907a8c7db8b5afcf7db44c26062c0ff0b31837346834fd1dfd24fa9f4999c",
  "round": 1,
  "reviewer": "openai",
@@ -71,6 +71,54 @@
    "segment": 13,
    "problem": "The citation replaces the project's exact English title instead of retaining it and adding the Indonesian title in brackets. The translation “berupa angka dolar AS bulat” also blurs the distinction between amounts matching round dollar figures and amounts being stated in dollars.",
    "fix": "Disusun berdasarkan studi <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50? [Apakah jumlah Bitcoin sesuai dengan angka bulat dalam dolar AS, seperti $50?]</a>, 19 Desember 2026."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Di bawah 10.000 dolar AS” does not say what is below the threshold, and “2,7 lebih banyak per 100 jumlah berupa dolar bulat daripada jumlah di sekitarnya” compares the count directly with nearby amounts. The English compares the count of round-dollar figures with the count expected from nearby amounts.",
+   "fix": "Dari 2020 hingga November 2026, untuk setiap 100 jumlah Bitcoin dengan nilai di bawah 10.000 dolar AS, ada sekitar 2,7 lebih banyak yang berupa angka dolar AS bulat daripada yang diperkirakan berdasarkan nilai-nilai di sekitarnya.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 9,
+   "problem": "“Apa yang tidak ditunjukkan” means what the study does not show. The English asks what the study does not establish: it can show a pattern without establishing a conclusion about it.",
+   "fix": "Apa yang tidak dapat disimpulkan dari studi ini",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Kelebihan jumlah dolar AS yang bulat” can be read as a surplus of dollars. The observation is that more recorded amounts matched round-dollar figures than expected, not that there were extra dollars.",
+   "fix": "Jumlah yang berupa angka dolar AS bulat lebih banyak daripada yang diperkirakan. Selisih ini mengisyaratkan bahwa sebagian di antaranya ditetapkan dalam dolar AS, entah oleh seseorang atau oleh perangkat lunak.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Pemotongan data yang berbeda” suggests cutting or truncating the data rather than running the test on a different subset.",
+   "fix": "Apakah Anda ingin hal ini diuji untuk periode lain atau pada bagian data yang berbeda?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Melakukan analisis satu pertanyaan pada blockchain Bitcoin” can read as analyzing a question on the blockchain itself. The offer is to address one question per analysis using data from the public Bitcoin blockchain.",
+   "fix": "Kami mengkaji satu pertanyaan dalam setiap analisis dengan menggunakan data dari blockchain publik Bitcoin.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Lihat ukuran” suggests physical sizes and does not tell readers that the link leads to options for the scope of an analysis.",
+   "fix": "<a href=\"/work-with-us/\">Lihat pilihan cakupan analisis dan contoh pertanyaan</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -82,7 +130,13 @@
   "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
-  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F7": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F8": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F9": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F10": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F11": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F12": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -94,7 +148,8 @@
     9,
     12
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "574227a00b141f600823d1c644da3a4bdf437f744c69987e921eeb657967b645",
@@ -103,7 +158,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "a3bcbf5626a88202fc6e07917a6aabbcc23cd5926e69ccacf10bd285815826c9",
@@ -114,7 +170,68 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "264034302406161a4e0232f3833fa49e0e9b68850cb0bcd934b8d4a3460c0c12",
+   "date": "2026-12-28",
+   "segments": 6,
+   "delta": [
+    2,
+    9,
+    12,
+    13,
+    14,
+    15
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "41b77455a0fa",
+  "182736f06392",
+  "07674c4c87b2",
+  "ebaad0ace6cc",
+  "45654448e10c",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "277a1fd70b98",
+  "4ef529c93f7d",
+  "607ffc3a7361",
+  "645a29a2ee0b",
+  "f4c0664921d5",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "09f448fcdb80",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    9,
+    12,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12255,
+   "tokens_out": 3328,
+   "cost_usd": 0.0289,
+   "verdict": "Only after the fixes below. The description misstates what the 2.7-per-100 difference is measured against, and several passages obscure the study’s limits or the scope of the offered analysis.",
+   "findings": [
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12"
+   ]
   }
  ]
 }

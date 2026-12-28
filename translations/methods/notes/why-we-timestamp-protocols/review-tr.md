@@ -32,3 +32,16 @@ Only after the fixes below. The standalone description needs to identify the con
 ## Could not verify
 
 - The two OpenTimestamps commands referenced in segments 26–27 were not supplied, so their preservation in the translation could not be checked.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [11, 19, 39, 42] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The translation should make clear that the first studies reused data already examined during exploration, anchor the public ledger cutoff to December 13, and identify the trials in the reference as clinical trials.
+
+- **F11** (critical, segment 19): “Daha önce keşif amacıyla kullandığımız” says the data had been used for an exploratory purpose, rather than explicitly saying they had already been examined. That prior examination is why the confirming run counts as a pre-specified check, not a held-out confirmation. “Bu da onu” also leaves unclear what is being classified.  
+  Proposed fix: İlk çalışmalarımızda doğrulama çalıştırmasında, keşif aşamasında daha önce incelediğimiz veriler kullanıldı. Bu nedenle bu çalıştırma, ayrılmış verilerle doğrulama değil, daha önce incelenmiş veriler üzerinde önceden belirlenmiş bir kontroldü.
+- **F12** (critical, segment 39): In “O güne kadar dondurduğumuz tüm protokolleri 13 Aralık'ta,” the phrase “O güne kadar” can point back to December 10, the date in the preceding sentence. The English says the ledger included every protocol frozen by December 13.  
+  Proposed fix: 13 Aralık'ta, o tarihe kadar dondurduğumuz tüm protokolleri, gerçek tarihleriyle ve her birine zaman damgasının çalıştırmadan önce mi sonra mı vurulduğu bilgisiyle birlikte herkese açık protokol defterimize ekledik; hiçbir tarih değiştirilmedi.
+- **F13** (major, segment 42): “Deneyler” can mean experiments generally. Here “trials” refers specifically to the clinical trials discussed in the citation and called “klinik deneyler” earlier on the page.  
+  Proposed fix: Bu şart, 1 Temmuz 2005'te veya sonrasında katılımcı kaydına başlayan klinik deneyler için geçerlidir.

@@ -1,8 +1,8 @@
 {
  "page": "/reading-paths/",
  "lang": "vi",
- "translation_sha256": "2703184c0133ed9842395d25602973571befc3fdf9ad098c212dcee311d3186c",
- "source_sha256": "f8a284497320ac7b037680468fd877f48e9ad28729b09802b53f8096409db3d3",
+ "translation_sha256": "51cd09409e4764e9868c50c1d920f6246a6023125930371c248739b07f28c0f0",
+ "source_sha256": "3f2f9867a3255bd79480167c500ccb2b4a71876171b94e7f8db2a86236346682",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -155,6 +155,142 @@
    "segment": 67,
    "problem": "“Một câu trả lời” preserves the number of answers but omits that the answer is one sentence long.",
    "fix": "Replace “một câu trả lời” with “một câu trả lời gói gọn trong một câu”."
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 21,
+   "problem": "“Ở một cỡ bước” and “ở một bước mịn hơn” do not tell a standalone reader that the comparison changes with the spacing between the round amounts being tested.",
+   "fix": "Năm 2025, số tiền tròn theo đô la phổ biến hơn số tiền tròn theo bitcoin khi xét một khoảng cách nhất định giữa các mốc tròn, nhưng ít phổ biến hơn khi xét các mốc tròn cách nhau một khoảng nhỏ hơn.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "“Lượng bitcoin đã tồn tại được chi tiêu ít hơn” can carry over the preceding comparison of spending frequency. The second comparison is about how much of the bitcoin already in existence was spent, not how often it was spent. The standalone wording also leaves “chi tiêu” open to a reading about purchases.",
+   "fix": "Trong giai đoạn 2023–25, các coin chứa ít bitcoin được chi tiêu (tức là được di chuyển, không nhất thiết để thanh toán) thường xuyên hơn các coin cùng độ tuổi trong giai đoạn 2013–16, trong khi phần bitcoin đã có từ trước được chi tiêu lại nhỏ hơn; nguyên nhân vẫn chưa xác định.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 32,
+   "problem": "“Khóa yêu cầu nhiều khóa hơn” says that opening the lock requires more keys. The English asks whether the locks have more keys associated with them, not how many keys are required to open them.",
+   "fix": "[Các coin chứa nhiều bitcoin hơn có cơ chế khóa gắn với nhiều chìa khóa hơn không?]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
+   "segment": 33,
+   "problem": "“Tần suất cao hơn bốn lần” can be read as an exact fourfold comparison rather than strictly more than four times as often. “Có khóa nêu nhiều khóa” also obscures that the study counted visible locks listing keys, and “một số có thể bị che giấu” leaves unclear what may not be visible.",
+   "fix": "Trong giai đoạn 2017–25, các coin Bitcoin cỡ trung bình được chi tiêu riêng lẻ (tức là được di chuyển riêng, không nhất thiết để thanh toán) cho thấy cơ chế khóa liệt kê nhiều chìa khóa với tần suất gấp hơn bốn lần so với các coin rất nhỏ; có thể có những cơ chế khóa như vậy không hiện rõ trong dữ liệu.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 34,
+   "problem": "“Có thường xuyên hơn một khóa nêu nhiều khóa” is hard to parse and does not clearly ask whether a lock listing several keys occurs more often on larger coins.",
+   "fix": "<b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu kiểm tra câu hỏi này: Ở các coin chứa nhiều bitcoin hơn, cơ chế khóa liệt kê nhiều chìa khóa có xuất hiện thường xuyên hơn không?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 35,
+   "problem": "“Kích cỡ của một coin không phải là tài sản của bất kỳ ai” can sound as though the coin is not anyone’s property. The limitation is that the amount in one coin is not a measure of anyone’s wealth.",
+   "fix": "<b>Điều nghiên cứu không cho thấy:</b> Lượng bitcoin trong một coin không phải là thước đo tài sản của bất kỳ ai, và cơ chế khóa của coin đó không phải là thước đo mức độ an toàn của nó.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 42,
+   "problem": "“Rơi vào các mốc đô la tròn nhiều hơn các giá trị ngay lân cận” does not clearly compare frequencies, and “phần vượt” does not identify what the other round figures exceeded.",
+   "fix": "Từ năm 2020 đến tháng 11 năm 2026, các số tiền bitcoin dưới 10.000 đô la thường trùng với các mốc tròn tính bằng đô la hơn là với các mức ngay sát những mốc đó; ở các mốc tròn tính bằng euro, yên, bảng Anh và nhân dân tệ, tần suất cũng cao hơn ở các mức lân cận nhưng chênh lệch nhỏ hơn nhiều.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F26",
+   "severity": "critical",
+   "segment": 50,
+   "problem": "“Tỷ lệ phí” can mean a fee charged as a percentage, rather than a fee per unit of block space. “Ở đầu rẻ” also fails to identify the low end of the fee-rate range.",
+   "fix": "<b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu cho thấy từ năm 2016 đến năm 2024, phí tính trên mỗi đơn vị không gian khối có xu hướng cao hơn trong những giai đoạn hai tuần mà các khối xuất hiện chậm hơn so với giai đoạn liền trước; mức tăng tính theo phần trăm lớn nhất thuộc về nhóm có mức phí trên mỗi đơn vị thấp nhất.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F27",
+   "severity": "major",
+   "segment": 55,
+   "problem": "In the standalone title, “bitcoin có được chi tiêu” can be read as a question about purchases rather than about bitcoin being moved.",
+   "fix": "[Sau một giờ, bitcoin có được chi tiêu (tức là được di chuyển, không nhất thiết để thanh toán) thường xuyên hơn bình thường không?]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F28",
+   "severity": "critical",
+   "segment": 56,
+   "problem": "“Mức tăng đó” can mean an increase over time. The finding is about an excess over the expected coin count at about one hour, only a small part of which remained by 2025. “Chi tiêu” also needs to be distinguished from payment in this standalone summary.",
+   "fix": "Trong bốn năm bắt đầu từ năm 2015, số coin được chi tiêu (tức là được di chuyển, không nhất thiết để thanh toán) vào khoảng một giờ sau khi xuất hiện trên Bitcoin cao hơn dự kiến; đến năm 2025, phần vượt mức dự kiến đó chỉ còn lại một phần nhỏ.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F29",
+   "severity": "critical",
+   "segment": 59,
+   "problem": "“Coin nhỏ gánh phí nhiều hơn hẳn so với giá trị” reads as saying that small coins themselves bear fees greater than their face value. The comparison is between the share of fees assigned to them and their share of bitcoin held.",
+   "fix": "[Trên Bitcoin, tỷ trọng phí gán cho các coin chứa ít bitcoin cao hơn nhiều so với tỷ trọng của chúng trong lượng bitcoin được nắm giữ]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F30",
+   "severity": "critical",
+   "segment": 60,
+   "problem": "“Trong toàn bộ bitcoin” drops “held” from the denominator and can be read as referring to the entire bitcoin supply.",
+   "fix": "Trên Bitcoin, trong năm năm được kiểm tra thuộc giai đoạn 2018–25, tỷ trọng phí gán cho các coin dưới 0,01 bitcoin gấp khoảng 60 đến 140 lần tỷ trọng của các coin đó trong lượng bitcoin được nắm giữ.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F31",
+   "severity": "critical",
+   "segment": 61,
+   "problem": "“Gánh nhiều phí hơn phần của chúng” makes coins sound like fee payers and leaves “their share” open to a judgment about fairness. Here it means their share of bitcoin held.",
+   "fix": "<b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu kiểm tra câu hỏi này: Trên Bitcoin, tỷ trọng phí gán cho các coin dưới 0,01 bitcoin có lớn hơn tỷ trọng của chúng trong lượng bitcoin được nắm giữ không?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F32",
+   "severity": "major",
+   "segment": 63,
+   "problem": "“Chữ ký Bitcoin mới có tốn hơn số tiền mà các coin siêu nhỏ chứa không?” replaces the English title of the linked study. The English title must remain, followed by the Vietnamese title in brackets.",
+   "fix": "<a class=\"pt\" href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a> [Nếu dùng loại chữ ký mới trên Bitcoin, phí có cao hơn lượng bitcoin trong các coin rất nhỏ không?]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F33",
+   "severity": "critical",
+   "segment": 64,
+   "problem": "“Sẽ khiến” presents the model result as a future consequence without the explicit condition required for “would.” “Mức giá phí” also obscures that the model fixes one fee price, not one total fee per transaction.",
+   "fix": "Nếu dùng loại chữ ký mới chiếm ít chỗ nhất trong một mô hình chỉ xét một đơn giá phí cố định, thì với gần một nửa số coin Bitcoin, phí để đưa coin vào giao dịch sẽ cao hơn lượng bitcoin trong chính coin đó; tất cả các coin thuộc nhóm này đều chứa rất ít bitcoin.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F34",
+   "severity": "critical",
+   "segment": 65,
+   "problem": "“Chữ ký Bitcoin mới có làm cho ... không?” can be read as asking what new signatures do, rather than what would happen if they were used.",
+   "fix": "<b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu kiểm tra câu hỏi này: Nếu dùng loại chữ ký mới trên Bitcoin, phí để đưa một coin chứa ít bitcoin vào giao dịch có cao hơn lượng bitcoin trong coin đó không?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F35",
+   "severity": "critical",
+   "segment": 66,
+   "problem": "“Mọi người sẽ làm gì” shifts from any individual’s hypothetical response to what people generally will do. “Phí sẽ phản ứng ra sao” likewise leaves the fee response in the future rather than tying it to the hypothetical change.",
+   "fix": "<b>Điều nghiên cứu không cho thấy:</b> ai sở hữu các coin, hay nếu Bitcoin áp dụng loại chữ ký mới thì bất kỳ ai sẽ làm gì hoặc phí sẽ thay đổi ra sao.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -178,7 +314,24 @@
   "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
-  "F18": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F18": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F19": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F20": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F21": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F22": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F23": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F24": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F25": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F26": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F27": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F28": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F29": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F30": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F31": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F32": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F33": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F34": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F35": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -190,7 +343,8 @@
     15,
     63
    ],
-   "reason": "Topic heading reworded: Do rewards and rules shape what happens on Bitcoin?"
+   "reason": "Topic heading reworded: Do rewards and rules shape what happens on Bitcoin?",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "e427101f0c45bba064b1ca42edbfd5f343b71c080e82447b425cb12b1b6e9ad2",
@@ -198,7 +352,6 @@
    "segments": 4,
    "delta": [
     2,
-    21,
     24,
     79
    ],
@@ -214,7 +367,8 @@
     65,
     66
    ],
-   "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated"
+   "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "b8e6d64098e77ac99bfdf8cea7a2529ad35a1df6291f7e42eb962ffe3088664e",
@@ -223,7 +377,204 @@
    "delta": [
     85
    ],
-   "reason": "Email promise line reworded (founder pick Dec 27)"
+   "reason": "Email promise line reworded (founder pick Dec 27)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "2703184c0133ed9842395d25602973571befc3fdf9ad098c212dcee311d3186c",
+   "date": "2026-12-28",
+   "segments": 2,
+   "delta": [
+    42,
+    85
+   ],
+   "reason": "English corrected in version 1.2 of the study (December 28, 2026 wording correction); only the changed sentences were translated again",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "9efee384de7592bc18db07c846e72e8ef2a7913d539ed7f0bab62d6563cfbde3",
+   "date": "2026-12-28",
+   "segments": 28,
+   "delta": [
+    12,
+    15,
+    21,
+    29,
+    32,
+    33,
+    34,
+    35,
+    42,
+    44,
+    49,
+    50,
+    51,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    73,
+    85
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  }
+ ],
+ "read_segments": [
+  "7aa465b9743c",
+  "40c258d4e22c",
+  "716ec6f9e7b8",
+  "975001484c01",
+  "0bd4b4adc945",
+  "1de1622ac27f",
+  "0491e029e695",
+  "cd1644a0f023",
+  "64d4924ee118",
+  "49c40770f27e",
+  "cda0c4c5abc1",
+  "2f5a8482b779",
+  "1d4e1b6a63da",
+  "8fafee2c2be2",
+  "5b9f25130396",
+  "b0fb931952e7",
+  "81a44adc054b",
+  "2967a2266b0f",
+  "3281113efb04",
+  "5da500b8d63c",
+  "bb330c352891",
+  "a4d6f00b27df",
+  "98fd44568de8",
+  "ad6945fa4389",
+  "4cd7174362bd",
+  "2445e8a47e82",
+  "5cc5aac64d26",
+  "425db2945bdb",
+  "56edf8c34b43",
+  "1c79cb7c9750",
+  "7746f90ccd77",
+  "7acbf2463b94",
+  "a56e1c048216",
+  "dd0a8ba35c2b",
+  "624f9b87db95",
+  "255dcbc97b05",
+  "917145d57be9",
+  "5da500b8d63c",
+  "fcba9b5b204c",
+  "1f4f104a5827",
+  "f9cb045f241e",
+  "e078f4209ede",
+  "e907765a369f",
+  "366ec397651f",
+  "6a7488b461fc",
+  "b4d63be1cad9",
+  "38181b182761",
+  "2af843d6c17d",
+  "cfe270bf9fe4",
+  "16d268515c5f",
+  "a6791fb3168c",
+  "425db2945bdb",
+  "f9d4a00146b2",
+  "1f4f104a5827",
+  "304088ee12e8",
+  "f2519042f53e",
+  "fa31e72226f7",
+  "63dd68f866fa",
+  "bb472e99b2ce",
+  "2e1ea762d6c2",
+  "b5906d40bda2",
+  "33eb0f295e20",
+  "f4dc4b9f1479",
+  "1c8fecfd4f26",
+  "026fa0b322eb",
+  "30a1282e9f4c",
+  "e3c5b26d78d8",
+  "c8ecf280dd76",
+  "1ad26c9d439c",
+  "8f0d79bc5ce8",
+  "826b8584fdf2",
+  "181b12e5e751",
+  "867084179361",
+  "2af843d6c17d",
+  "839c844cff88",
+  "bdc88d022982",
+  "83fa40dbfbb2",
+  "bde280b9d4a5",
+  "b1d864361e89",
+  "abe472d6a168",
+  "966387c71ce3",
+  "fa628db4ce39",
+  "1e0dd9223a17",
+  "7e9bde49d44b",
+  "c09bb044d72d",
+  "46e265a7b8a8"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    12,
+    15,
+    21,
+    29,
+    32,
+    33,
+    34,
+    35,
+    42,
+    44,
+    49,
+    50,
+    51,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    73,
+    85
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 15225,
+   "tokens_out": 7955,
+   "cost_usd": 0.055,
+   "verdict": "Only after the fixes below. Several passages change what was measured, what the data can show, or what holds only under a model assumption.",
+   "findings": [
+    "F19",
+    "F20",
+    "F21",
+    "F22",
+    "F23",
+    "F24",
+    "F25",
+    "F26",
+    "F27",
+    "F28",
+    "F29",
+    "F30",
+    "F31",
+    "F32",
+    "F33",
+    "F34",
+    "F35"
+   ]
   }
  ]
 }

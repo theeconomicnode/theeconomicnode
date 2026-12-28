@@ -149,3 +149,76 @@ Only after the fixes below. The Hindi description omits the finding for faster b
 
 - The linked TEN pages were not supplied, so I could not verify their canonical titles or the exact wording of headings on other pages. The proposed citation fixes in segments 95 and 151 retain the English link wording supplied here.
 - The English H3 rule in segment 186 does not unambiguously specify how to classify a mixed case where one bound is in the opposite direction and the other shows no material interaction. The full P020 decision rules were not supplied.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 3, 10, 13, 14, 15, 17, 21, 23, 24, 26, 27, 28, 31, 32, 33, 35, 38, 40, 44, 48, 53, 68, 79, 87, 117, 118, 119, 120, 121, 122, 123, 124, 125, 133, 143, 166, 174, 214, 230, 232, 239, 241, 243, 249, 250, 251, 257, 278, 283, 284] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.07.
+
+Only after the fixes below. The revised Hindi can be published as a labelled translation once it preserves the uncertainty of the findings, restores the correct measurement and exclusion terms, and makes the chart text clear when read on its own.
+
+- **F69** (major, segment 2): “बड़े समूहों” drops “mining,” leaving standalone readers unable to tell which groups the study examined. “असर तय नहीं हुआ” also leaves it unclear whether the study could determine if either factor mattered at all.  
+  Proposed fix: यह तय नहीं है कि पूरी तरह भरे ब्लॉकों या माइनरों के बड़े समूहों का कोई असर था या नहीं।
+- **F70** (critical, segment 13): “हर दिन पिछली अवधि से कम” can be read as requiring fewer blocks on every individual day. The finding compares the number of blocks per day across two-week periods.  
+  Proposed fix: 2016 से 2024 तक, जिन दो-हफ़्ते की अवधियों में पिछली अवधि के मुकाबले प्रति दिन कम ब्लॉक (लेनदेन के समूह) आए, उनमें Bitcoin के शुल्क ज़्यादा रहने का रुझान था।
+- **F71** (major, segment 14): “रोज़ के ब्लॉक दसवाँ हिस्सा कम” does not clearly attach the one-tenth reduction to the daily block count, and “सस्ते सिरे” and “महँगे सिरे” do not clearly identify the two ends of the fee range.  
+  Proposed fix: <b>प्रतिशत के हिसाब से कम शुल्क सबसे ज़्यादा बढ़े।</b> जब रोज़ आने वाले ब्लॉकों की संख्या दसवें हिस्से से कम हुई, तो शुल्क के निचले छोर पर दर लगभग 79% ज़्यादा थी और ऊपरी छोर पर 16% ज़्यादा थी।
+- **F72** (major, segment 17): “सस्ता सिरा सबसे ज़्यादा क्यों हिला हो सकता है” is a literal calque that obscures both what changed and the tentative explanation promised below.  
+  Proposed fix: आगे: प्रतिशत के हिसाब से सबसे बड़ा बदलाव कम शुल्क दरों में क्यों रहा होगा, और डेटा से क्या पता नहीं चल सकता।
+- **F73** (major, segment 21): “प्रतिशत में सस्ता सिरा सबसे ज़्यादा हिला” does not clearly say that it was the lower fee rates that changed most in percentage terms.  
+  Proposed fix: और प्रतिशत के हिसाब से सबसे बड़ा बदलाव कम शुल्क दरों में था।
+- **F74** (major, segment 23): “10% कम लेनदेन जत्थे” is not clear on its own: the 10% can be read as applying to the transactions rather than the number of batches.  
+  Proposed fix: जब Bitcoin में रोज़ लेनदेन के समूहों की संख्या 10% कम थी, तब बीच के स्तर का शुल्क लगभग 36% ज़्यादा था
+- **F75** (major, segment 26): “सस्ता सिरा (10% का निशान)” does not identify a fee-rate cutoff and can be read as marking a 10% fee.  
+  Proposed fix: कम शुल्क की सीमा (ब्लॉक की जगह के 10% बिंदु पर)
+- **F76** (major, segment 28): “महँगा सिरा (90% का निशान)” does not identify a fee-rate cutoff and can be read as marking a 90% fee.  
+  Proposed fix: ऊँचे शुल्क की सीमा (ब्लॉक की जगह के 90% बिंदु पर)
+- **F77** (major, segment 31): “सस्ता सिरा (10% का निशान)” does not identify a fee-rate cutoff and can be read as marking a 10% fee.  
+  Proposed fix: कम शुल्क की सीमा (ब्लॉक की जगह के 10% बिंदु पर)
+- **F78** (major, segment 33): “महँगा सिरा (90% का निशान)” does not identify a fee-rate cutoff and can be read as marking a 90% fee.  
+  Proposed fix: ऊँचे शुल्क की सीमा (ब्लॉक की जगह के 90% बिंदु पर)
+- **F79** (major, segment 35): “फ़िट किए गए अनुमान” and “दायरा ... जिसे डेटा खुला छोड़ता है” are literal renderings that obscure two things a reader needs to interpret the chart: the figures come from a model that accounts for price changes, and the thin lines show uncertainty.  
+  Proposed fix: ये अनुमान सांख्यिकीय मॉडल से निकाले गए हैं, जिसमें कीमत में हुए बदलावों को ध्यान में रखा गया है। पतली रेखाएँ डेटा के मुताबिक संभावित मानों का दायरा दिखाती हैं (95%)।
+- **F80** (major, segment 40): “सस्ता सिरा (10% का निशान)” does not identify a fee-rate cutoff and can be read as marking a 10% fee.  
+  Proposed fix: कम शुल्क की सीमा (ब्लॉक की जगह के 10% बिंदु पर)
+- **F81** (major, segment 44): “महँगा सिरा (90% का निशान)” does not identify a fee-rate cutoff and can be read as marking a 90% fee.  
+  Proposed fix: ऊँचे शुल्क की सीमा (ब्लॉक की जगह के 90% बिंदु पर)
+- **F82** (major, segment 48): “कुछ लेनदेन जगह की प्रति इकाई थोड़ा देते हैं” turns a fee offered per unit of space into a fee given or paid. “पैसे के रूप में सस्ता सिरा” obscures the distinction between a percentage rise and a rise in the fee amount.  
+  Proposed fix: शुल्क के बाज़ार में कोई एक कीमत नहीं होती। कुछ लेनदेन में जगह की प्रति इकाई कम शुल्क की पेशकश होती है, तो कुछ में ज़्यादा शुल्क की। प्रतिशत के हिसाब से कम शुल्क दरों में कहीं ज़्यादा बढ़ोतरी हुई: रोज़ 10% कम ब्लॉक आने पर निचले छोर पर दर लगभग 79% ज़्यादा थी, जबकि ऊपरी छोर पर लगभग 16% ज़्यादा थी। कम शुल्क का बड़ा प्रतिशत भी छोटी राशि हो सकता है, इसलिए इससे यह नहीं पता चलता कि शुल्क की राशि में सबसे बड़ी बढ़ोतरी निचले छोर पर हुई। निचले छोर से हमारा मतलब उस शुल्क दर से है जो ब्लॉक की जगह के सबसे सस्ते दसवें हिस्से की सीमा तय करती है। यह सीमा है, औसत नहीं। इसके लिए सभी ब्लॉकों में उस सीमा का सामान्य मान लिया गया है।
+- **F83** (critical, segment 53): “124 ... अवधियों में से, जब ... रोज़ कम ब्लॉक ... बनाए” can make the fewer-block periods sound like a subset of the 124, rather than the entire denominator. “ज़्यादा धीमी अवधियाँ” also fails to identify what was slower.  
+  Proposed fix: 2016 से 2024 के बीच दो हफ़्ते की ऐसी 124 अवधियाँ थीं जिनमें Bitcoin ने रोज़ कम ब्लॉक (लेनदेन के समूह) बनाए। इनमें से 78 में ब्लॉक की जगह की प्रति इकाई सामान्य शुल्क बढ़ा। बिंदु जितना दाईं ओर है, उस अवधि में ब्लॉक उतनी ही धीमी रफ़्तार से बने थे।
+- **F84** (critical, segment 68): “124 ... अवधियों में से, जब ... रोज़ कम ब्लॉक ... बनाए” can make the fewer-block periods sound like a subset of the 124, rather than the entire denominator. “ज़्यादा धीमी अवधियाँ” also fails to identify what was slower.  
+  Proposed fix: 2016 से 2024 के बीच दो हफ़्ते की ऐसी 124 अवधियाँ थीं जिनमें Bitcoin ने रोज़ कम ब्लॉक (लेनदेन के समूह) बनाए। इनमें से 78 में ब्लॉक की जगह की प्रति इकाई सामान्य शुल्क बढ़ा। बिंदु जितना दाईं ओर है, उस अवधि में ब्लॉक उतनी ही धीमी रफ़्तार से बने थे।
+- **F85** (critical, segment 87): “जगह रोकने वाले माइनर या पूल भी शुल्क बढ़ा सकते थे” reads as a claim about miners or pools who withheld space and their ability to raise fees. The English presents withholding itself as a hypothetical mechanism, not an observed action.  
+  Proposed fix: अगर माइनर या माइनिंग पूल ब्लॉक में कुछ जगह रोककर रखें, तो इससे भी शुल्क बढ़ सकते हैं और सबसे पहले सबसे कम शुल्क वाले लेनदेन पर असर पड़ सकता है।
+- **F86** (major, segment 120): The citation replaces the required English title with Hindi only. “अपने मूल्य से कहीं ज़्यादा शुल्क उठाते हैं” can also imply that the fee amount exceeds the coins’ value, rather than comparing their share of fees with their share of value.  
+  Proposed fix: <b>यह अध्ययन इस शोध को संदर्भ देता है:</b> <a href="/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/">On Bitcoin, small coins carry far more fees than value</a> [बिटकॉइन में छोटे सिक्कों पर पड़ने वाले शुल्क का हिस्सा उनके मूल्य के हिस्से से कहीं बड़ा है]।
+- **F87** (major, segment 124): “सबसे छोटे सिक्के ... अधिक बार चले” can mean that a currency circulated or was used more. The question is whether individual pieces of bitcoin moved more often.  
+  Proposed fix: 2023-25 में, जब शुल्क दरें अपने सबसे निचले स्तर के करीब थीं, क्या बिटकॉइन के सबसे छोटे सिक्के उस समय की तुलना में अधिक बार आगे भेजे गए जब शुल्क ज़्यादा थे?
+- **F88** (critical, segment 124): The bracketed Hindi title drops the study period “In 2014–25,” even though it remains in the English link. “ज़्यादा खर्च हुए” can also refer to a larger amount spent rather than more frequent movement.  
+  Proposed fix: [2014–25 में बिटकॉइन के बड़े सिक्के ज़्यादा बार खर्च हुए, लेकिन हाल में यह अंतर कम हुआ]
+- **F89** (critical, segment 125): “0.01 BTC से छोटे सिक्के” replaces transaction outputs with coins. The threshold and the age adjustment both apply to outputs.  
+  Proposed fix: आउटपुट की उम्र को ध्यान में रखने पर, क्या 0.01 BTC से कम राशि वाले आउटपुट उन दो-हफ़्ते की अवधियों में अधिक बार खर्च हुए जब शुल्क दरें सबसे कम थीं?
+- **F90** (critical, segment 174): “कीमत वापसी” can mean a refund or a price reversal, not a price return. “भरे-ब्लॉक के हिस्से” can mean a portion of a full block, not the share of all blocks that were full. These phrases change the stated exclusion rule and the measures for which excluded blocks still count.  
+  Proposed fix: <b>क्या छोड़ा गया:</b> दो से कम लेनदेन वाले ब्लॉक, केवल शुल्क दर की माध्यिकाओं से (वे प्रति दिन ब्लॉकों की संख्या, पूरी तरह भरे ब्लॉकों के अनुपात और संकेंद्रण की गणना में अब भी शामिल हैं); वे अवधियाँ जिनका समय-अंतराल धनात्मक नहीं है या जिनमें विश्लेषण के लिए इस्तेमाल किए जा सकने वाले ब्लॉक 100 से कम हैं; वे जोड़े जिनमें कीमत के प्रतिशत बदलाव का आँकड़ा उपलब्ध नहीं है या किसी शुल्क पर्सेंटाइल का मान शून्य है।
+- **F91** (major, segment 214): “10% कम ब्लॉक पर शुल्क दर” can be read as the fee rate measured on a smaller set of blocks, rather than the fee rate when fewer blocks arrived per day.  
+  Proposed fix: रोज़ 10% कम ब्लॉक आने पर शुल्क दर
+- **F92** (major, segment 230): “दो-हफ़्ते की अवधियाँ उससे काफ़ी ऊपर और काफ़ी नीचे चलीं” makes the periods themselves sound as though they were above or below the target. The line shows the daily block count in each period relative to the target of 144.  
+  Proposed fix: Bitcoin के नियमों का लक्ष्य है कि रोज़ 144 ब्लॉक (लेनदेन के समूह) बनें। रेखा दिखाती है कि 2016 से 2024 तक की असल दो-हफ़्ते की अवधियों में रोज़ बनने वाले ब्लॉकों की संख्या कभी इस लक्ष्य से काफ़ी ज़्यादा थी, तो कभी काफ़ी कम।
+- **F93** (major, segment 232): “दो-हफ़्ते की अवधियाँ उससे काफ़ी ऊपर और काफ़ी नीचे चलीं” makes the periods themselves sound as though they were above or below the target. The line shows the daily block count in each period relative to the target of 144.  
+  Proposed fix: Bitcoin के नियमों का लक्ष्य है कि रोज़ 144 ब्लॉक (लेनदेन के समूह) बनें। रेखा दिखाती है कि 2016 से 2024 तक की असल दो-हफ़्ते की अवधियों में रोज़ बनने वाले ब्लॉकों की संख्या कभी इस लक्ष्य से काफ़ी ज़्यादा थी, तो कभी काफ़ी कम।
+- **F94** (major, segment 241): “सस्ता सिरा सबसे ज़्यादा हिला” is an opaque calque in a heading: it does not tell a Hindi reader that the lower fee rates changed most.  
+  Proposed fix: प्रतिशत के हिसाब से सबसे बड़ा बदलाव कम शुल्क दरों में था
+- **F95** (major, segment 243): “सस्ता सिरा कहीं ज़्यादा हिला” leaves the main comparison unclear: the percentage change was much larger at the lower end of the fee range.  
+  Proposed fix: प्रतिशत के हिसाब से कम शुल्क दरों में कहीं ज़्यादा बदलाव आया।
+- **F96** (critical, segment 249): “साफ़ तौर पर ज़्यादा नहीं बढ़े” can mean the study clearly found no greater rise. The English says it was not clear whether fees rose more.  
+  Proposed fix: यह स्पष्ट नहीं था कि ज़्यादा भरे ब्लॉकों या बड़े माइनिंग समूहों के साथ Bitcoin के शुल्क ज़्यादा बढ़े थे या नहीं
+- **F97** (major, segment 250): “धीमी अवधियों” does not tell a standalone Hindi reader what was slow. The comparison is about fees during periods when Bitcoin blocks arrived more slowly.  
+  Proposed fix: जब Bitcoin के ब्लॉक धीमे आए, तब शुल्क की बढ़त सामान्य बढ़त से कैसे अलग थी, प्रतिशत में, 2016–2024
+- **F98** (critical, segment 251): “शुल्क साफ़ तौर पर ज़्यादा नहीं बढ़े” can be read as a clear negative result rather than an uncertain comparison. “डेटा द्वारा खुले छोड़े गए दायरों” also obscures the meaning of the ranges shown with the dots.  
+  Proposed fix: बिंदु और उनके साथ डेटा के मुताबिक संभावित मानों के दायरे, 2016 से 2024: जब Bitcoin के ब्लॉक धीमे आए, तब यह स्पष्ट नहीं था कि ब्लॉक (लेनदेन के समूह) ज़्यादा भरे होने पर या कुछ बड़े माइनिंग समूहों के ज़्यादा ब्लॉक बनाने पर शुल्क ज़्यादा बढ़े थे या नहीं।
+- **F99** (critical, segment 257): “शुल्क साफ़ तौर पर ज़्यादा नहीं बढ़े” can be read as a clear negative result rather than an uncertain comparison. “डेटा द्वारा खुले छोड़े गए दायरों” also obscures the meaning of the ranges shown with the dots.  
+  Proposed fix: बिंदु और उनके साथ डेटा के मुताबिक संभावित मानों के दायरे, 2016 से 2024: जब Bitcoin के ब्लॉक धीमे आए, तब यह स्पष्ट नहीं था कि ब्लॉक (लेनदेन के समूह) ज़्यादा भरे होने पर या कुछ बड़े माइनिंग समूहों के ज़्यादा ब्लॉक बनाने पर शुल्क ज़्यादा बढ़े थे या नहीं।
+- **F100** (critical, segment 278): “कोई निचला स्तर बाध्यकारी था” does not distinguish the observed low fee rate from a minimum that actually prevented fees from falling further. “किसी भी तरफ़ के प्रमाण” also risks narrowing the exclusion from evidence to proof; the authors do not count these years as evidence either way.  
+  Proposed fix: इनमें से किसी भी गिनती से यह नहीं पता चलता कि कोई न्यूनतम सीमा वास्तव में शुल्क दर को उससे नीचे जाने से रोक रही थी। इन आँकड़ों से न तो यह पता चलता है कि ब्लॉकों की रफ़्तार बदलने पर शुल्क बदल नहीं सकते थे, न यह कि न्यूनतम सीमा की वजह से शुल्कों में लगभग कोई बदलाव नहीं आया। हम इन सालों के आँकड़े अलग से, सिर्फ़ वर्णन के लिए देते हैं और इस सवाल के किसी भी जवाब के पक्ष में इन्हें साक्ष्य नहीं मानते।
+- **F101** (critical, segment 284): “जगह रोकने वाले माइनर या पूल भी शुल्क बढ़ा सकते थे” reads as a claim about miners or pools who withheld space and their ability to raise fees. The English presents withholding itself as a hypothetical mechanism, not an observed action.  
+  Proposed fix: अगर माइनर या माइनिंग पूल ब्लॉक में कुछ जगह रोककर रखें, तो इससे भी शुल्क बढ़ सकते हैं और सबसे पहले सबसे कम शुल्क वाले लेनदेन पर असर पड़ सकता है।

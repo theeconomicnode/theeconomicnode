@@ -1,7 +1,7 @@
 {
  "page": "/questions/priced-in-bitcoin/",
  "lang": "id",
- "translation_sha256": "8d7e1a968d4a35e343eed5093b4651b6ec97e7da03bc6566f3208e6539fcb828",
+ "translation_sha256": "e3ca3d09981ac6307308a2832e803ddbb59831e4e161392d23cca01060fd98a8",
  "source_sha256": "f32f140dd95befc1db9d0c53de84e50c107780ed9a6028bd3d43afeda5fd9df7",
  "round": 1,
  "reviewer": "openai",
@@ -78,6 +78,38 @@
    "segment": 13,
    "problem": "“Adakah yang dihargai dalam bitcoin, atau semuanya dolar AS?” replaces the cited study’s English title instead of retaining it with the Indonesian translation in brackets. “Semuanya dolar AS” also drops the idea that it is the prices that are denominated in dollars.",
    "fix": "Ditulis berdasarkan studi <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars? [Adakah yang harganya ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar AS?]</a>, 10 Desember 2026."
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Tidak dapat menunjukkan mata uang harga” obscures the main limitation: the blockchain cannot reveal which currency was used to set a price. For a standalone description, name Bitcoin and tie the weak hint to the amounts recorded on its blockchain.",
+   "fix": "Rantai blok (blockchain) Bitcoin tidak dapat menunjukkan dalam mata uang apa harga ditetapkan; jumlah di bawah 100 dolar AS yang tercatat pada rantai blok itu pada 2025 hanya memberi petunjuk lemah.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 9,
+   "problem": "“Apa yang tidak ditunjukkan” means what is not shown. The English heading is about what the evidence does not establish, even if it provides a hint.",
+   "fix": "Apa yang tidak dapat disimpulkan dari hasil ini",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Pemotongan data” suggests truncating or deleting data rather than testing a different slice of it.",
+   "fix": "Ingin hal ini diuji untuk periode lain atau menggunakan bagian data yang berbeda?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Lihat ukuran” reads as an instruction to view physical dimensions. “Sizes” refers to the available scopes of commissioned analyses.",
+   "fix": "<a href=\"/work-with-us/\">Lihat pilihan cakupan analisis dan contoh pertanyaan</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -90,7 +122,11 @@
   "F5": "rejected: 'menghitung jumlah di rantai blok' mirrors 'counts amounts on the blockchain' and keeps the change caveat; wording preference",
   "F6": "rejected: 'dalam apa sesuatu dihargai' mirrors 'what anything is priced in'; meaning preserved",
   "F7": "rejected: wording and format preference; the cited title is the study's own published Indonesian title and meaning, numbers and hedges are preserved",
-  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F8": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F9": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F10": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F11": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -100,7 +136,8 @@
    "delta": [
     9
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "c1ece07d230af0d395161d33ddc62186a64f19e026d1ff36561f2bb6bae8d4af",
@@ -109,7 +146,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "3e141545970aa63cd693f63a8af401bd5f32ca84fc949963dccc2d601c2603e9",
@@ -118,7 +156,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1216: complete-sentence description"
+   "reason": "English fix PR 1216: complete-sentence description",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "2c280c633050f4daa8e329bf4f8b43ee1d8777091f8153ee17373215b99c7d78",
@@ -129,7 +168,63 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "8d7e1a968d4a35e343eed5093b4651b6ec97e7da03bc6566f3208e6539fcb828",
+   "date": "2026-12-28",
+   "segments": 4,
+   "delta": [
+    2,
+    9,
+    13,
+    15
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "9bed3c535b20",
+  "18771c01f60e",
+  "07674c4c87b2",
+  "578a0fbbaf9e",
+  "452439c7b056",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "562982de641b",
+  "4ef529c93f7d",
+  "8df8f3edc4c3",
+  "645a29a2ee0b",
+  "8d9e8737b53f",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "dc7d7be3fa41",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    9,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11917,
+   "tokens_out": 2815,
+   "cost_usd": 0.026,
+   "verdict": "Only after the fixes below. The description and limitations heading need to preserve the distinction between a weak hint and a conclusion the data cannot support. Two phrases in the offer also misstate what readers can request or compare.",
+   "findings": [
+    "F8",
+    "F9",
+    "F10",
+    "F11"
+   ]
   }
  ]
 }

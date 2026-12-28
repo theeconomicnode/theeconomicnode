@@ -1,7 +1,7 @@
 {
  "page": "/methods/notes/how-to-reproduce-a-study/",
  "lang": "zh-Hans",
- "translation_sha256": "1d8b72c23fcb53ba2e4039a852610a261e3410782f8dce772886bf9de99d529a",
+ "translation_sha256": "a429d5a15ef8d307fd8ce0b37b395dd28b701316b7a9f2841f964a8b173a0992",
  "source_sha256": "9578c9ee4de568df784f629349dba0fe7c3c2a4b3ef41a25bb9a2a3134976a39",
  "round": 2,
  "reviewer": "openai",
@@ -43,6 +43,22 @@
    "segment": 34,
    "problem": "“复用我们研究的指南” can be read as an instruction to reuse a guide that the authors study. The English describes a guide to reusing the authors’ research.",
    "fix": "<span class=\"badge b-guide\">指南</span> 介绍如何复用我们的研究，不属于实证发现"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“看看表格和图表是否一致” can read as checking whether the tables agree with the charts. The English means checking whether the regenerated tables and charts match the published versions.",
+   "fix": "任何人都可以运行代码，核对重新生成的表格和图表是否与已发布的版本一致。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 49,
+   "problem": "The citation gives only “你如何自己核对我们的数字？”, omitting the original English title. The glossary requires the exact English title followed by its translation in square brackets.",
+   "fix": "The Economic Node (2026). How can you check our numbers yourself? [你如何自己核对我们的数字？]. 指南. https://theeconomicnode.com/methods/notes/how-to-reproduce-a-study/",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -50,7 +66,9 @@
  ],
  "responses": {
   "F1": "rejected: the English says \"establish different things\", so 确立 follows the English; changing it would alter the strength of the claim.",
-  "F2": "rejected: wording of a badge label only; no number, limit, hedge or result claim is affected."
+  "F2": "rejected: wording of a badge label only; no number, limit, hedge or result claim is affected.",
+  "F3": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F4": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -60,7 +78,97 @@
    "delta": [
     10
    ],
-   "reason": "English rebuilt in plainer words (PR 1030)"
+   "reason": "English rebuilt in plainer words (PR 1030)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "1d8b72c23fcb53ba2e4039a852610a261e3410782f8dce772886bf9de99d529a",
+   "date": "2026-12-28",
+   "segments": 2,
+   "delta": [
+    5,
+    49
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "4d16325df52a",
+  "c26f13eafaf5",
+  "fa1f75b2845f",
+  "edddc5215cbd",
+  "6f72503543f7",
+  "127e054c4617",
+  "f992e606b7b9",
+  "a53c7be12d4a",
+  "c05f5319c8a9",
+  "44d5cfd8d39e",
+  "cd67ce9fc322",
+  "28b8df6ecee0",
+  "b7ff10d51b86",
+  "68d39b191207",
+  "b277f989e83b",
+  "a3a41999b868",
+  "aea438e08ae9",
+  "c2ba41baddb8",
+  "241615bcc2ac",
+  "78ff0984497a",
+  "6df627f4ed15",
+  "8925e1c42ee7",
+  "b0c03989db1d",
+  "b6ded3344c18",
+  "ab42df5fe550",
+  "7fdaf83ae9c4",
+  "58ebb0184339",
+  "960674de158d",
+  "310dee59b9bd",
+  "889ae9e9f977",
+  "17d43b9e3825",
+  "9c9aba95c567",
+  "c9c0cd4450c2",
+  "ea7961a27ad5",
+  "25739e73c84d",
+  "505930d64460",
+  "988f7c0ebed8",
+  "a41f44efdace",
+  "49bc5b54e6be",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "e758fae5d573"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    1,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    34,
+    40,
+    41,
+    49
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14101,
+   "tokens_out": 1697,
+   "cost_usd": 0.0226,
+   "verdict": "Only after the fixes below. Segment 5 should make clear what readers compare, and segment 49 should retain the original English title in the citation.",
+   "findings": [
+    "F3",
+    "F4"
+   ]
   }
  ]
 }

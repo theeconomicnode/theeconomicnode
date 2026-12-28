@@ -26,3 +26,18 @@ Only after the fixes below and recovery of the complete English description. The
 ## Could not verify
 
 - Segment 2: The English description ends mid-sentence at “This cannot rule out is”, so the full limitation cannot be verified.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The description needs to make clear what was averaged, and the service text needs to distinguish the data source, the deliverables, and the available scopes.
+
+- **F8** (critical, segment 2): In “não achamos, em média, desaceleração”, “em média” can modify the act of finding. The English says that the average slowdown across the 235 periods was not large enough to matter.  
+  Proposed fix: O Bitcoin ajusta a dificuldade de encontrar blocos a cada duas semanas. Em 235 desses períodos, não encontramos uma desaceleração média na produção de blocos grande o bastante para ser relevante.
+- **F9** (major, segment 14): “Análises de uma única pergunta sobre a blockchain pública do Bitcoin” makes the blockchain sound like the subject of the question rather than the source of the data used to investigate it.  
+  Proposed fix: Fazemos análises com dados da blockchain pública do Bitcoin, cada uma voltada a uma única pergunta.
+- **F10** (major, segment 14): In “entregue com uma nota curta sobre o método, os dados e o código”, “entregue” appears to modify “método”, and the data and code can read as topics covered by the note rather than separate deliverables. The fixed term for the note is “nota metodológica”.  
+  Proposed fix: Uma análise focada trata de uma única pergunta e usa um único método, que é explicitado. A análise é entregue com uma breve nota metodológica, além dos dados e do código.
+- **F11** (major, segment 15): “Veja os tamanhos” does not tell readers that the link leads to different scopes of commissioned analysis; “tamanhos” reads like a reference to physical sizes.  
+  Proposed fix: <a href="/work-with-us/">Veja as opções de escopo e exemplos de perguntas</a>

@@ -24,3 +24,18 @@ Only after the fixes below. The complete English description must also be recove
 ## Could not verify
 
 - Segment 2: the English ends at “This cannot rule out is”, so the exact scope of the final limitation cannot be verified.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The description needs to preserve the distinction between a slowdown large enough to matter and a statistically significant slowdown. The offer also needs to make clear who would run the test, what the analysis is scoped to do, and what is delivered.
+
+- **F7** (critical, segment 2): “Không thấy mức chậm lại đáng kể” can be read as a statement about statistical significance. “No slowdown big enough to matter” is explicitly about the size of the slowdown.  
+  Proposed fix: Bitcoin điều chỉnh mức độ khó tìm khối hai tuần một lần. Xét trung bình qua 235 chu kỳ, chúng tôi không thấy việc tìm khối chậm lại ở mức đủ lớn để đáng kể.
+- **F8** (major, segment 13): “Bạn có muốn kiểm tra” makes the reader sound like the person who would run the test, rather than someone asking to have it run. “Cách cắt dữ liệu” is a literal rendering that does not clearly convey a different way of selecting or dividing the data.  
+  Proposed fix: Bạn có muốn chúng tôi kiểm tra điều này cho một giai đoạn khác hoặc theo một cách phân chia dữ liệu khác không?
+- **F9** (major, segment 14): “Chỉ trả lời một câu hỏi” describes what each analysis answers rather than what it is designed to examine. Also, “một ghi chú ngắn về phương pháp, dữ liệu và mã” can be read as one note about all three, whereas the English lists the note, data and code as separate deliverables.  
+  Proposed fix: Chúng tôi thực hiện các phân tích trên chuỗi khối (blockchain) Bitcoin công khai, mỗi phân tích tập trung vào một câu hỏi. Phân tích tập trung gồm một câu hỏi và một phương pháp được nêu rõ. Khi bàn giao kết quả, chúng tôi cung cấp một ghi chú phương pháp ngắn cùng với dữ liệu và mã.
+- **F10** (major, segment 15): “Xem các quy mô” is a literal rendering that leaves it unclear what the reader can compare. Here “sizes” refers to the available scopes of analysis.  
+  Proposed fix: <a href="/work-with-us/">Xem các lựa chọn về quy mô phân tích và các câu hỏi mẫu</a>

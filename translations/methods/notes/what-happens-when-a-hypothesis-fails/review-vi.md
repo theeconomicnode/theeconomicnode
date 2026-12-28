@@ -21,3 +21,18 @@ Only after the fixes below. The description omits part of the page’s purpose, 
 
 - Segment 17: The English does not establish whether the authors intended a claim about the trend within each band in addition to the trend across bands.
 - Segment 18: The material does not establish whether “the size gap” refers to turnover alone or also to age at spending.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [1, 4, 5, 6, 8, 18, 22, 34, 40, 41, 49] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The main issue is that the translation describes rounding as an action rather than reporting how often the recorded amounts were round under each definition.
+
+- **F5** (major, segment 6): In “và nó vẫn còn trên trang,” “nó” could refer to the study rather than the failed prediction. The English says the failed prediction is still reported on the study page.  
+  Proposed fix: Nghiên cứu đã báo cáo dự đoán không đứng vững đó, và dự đoán này vẫn được nêu trên trang nghiên cứu.
+- **F6** (major, segment 18): “Các coin lớn” introduces “coin” without a gloss at its first occurrence in the supplied text. A reader unfamiliar with Bitcoin may read it as a whole bitcoin rather than a separate piece containing any amount of bitcoin.  
+  Proposed fix: If “coin” has not already been glossed earlier on the page, use this opening sentence: Nghiên cứu của chúng tôi về coin (từng phần bitcoin riêng biệt), <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">On Bitcoin, big coins move faster, but the gap has narrowed</a> [Trên Bitcoin, các coin lớn di chuyển nhanh hơn, nhưng khoảng cách đã thu hẹp], bắt đầu từ một ý tưởng quen thuộc về tiền mặt: tờ tiền mệnh giá nhỏ được trao tay thường xuyên còn tờ tiền mệnh giá lớn nằm trong ngăn kéo.
+- **F7** (critical, segment 22): “Làm tròn theo đô la dẫn đầu” and “làm tròn theo bitcoin vẫn dẫn đầu” describe rounding operations. The study compared how common already-round recorded amounts were. “Một thước đo bitcoin mịn hơn” also fails to make clear that the second definition uses smaller steps.  
+  Proposed fix: Trong số các đầu ra (output) có số tiền nhỏ vào năm 2025, số tiền tròn theo đô la phổ biến hơn số tiền là bội số chính xác của 10.000 sats (một sat là một phần trăm triệu bitcoin). Nếu dùng bội số của 1.000 sats làm thước đo độ tròn theo bitcoin với bước nhỏ hơn, số tiền tròn theo bitcoin vẫn phổ biến hơn số tiền tròn theo đô la.
+- **F8** (major, segment 34): “Dự đoán đầu tiên cho kết quả ngược lại” makes the prediction sound as if it produced the result and leaves the comparison unclear. The test result went in the opposite direction to the first prediction.  
+  Proposed fix: Đó là nghiên cứu mà kết quả kiểm định đi ngược lại dự đoán đầu tiên.

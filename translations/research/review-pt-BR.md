@@ -22,3 +22,16 @@ Only after the fixes below. The translation needs to preserve how studies are te
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [4, 10, 12] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 4 should make clear that the public record is the evidence used to test claims, that the project credits its sources rather than merely trusting them, and that it also lists results from studies that found nothing or less than expected.
+
+- **F6** (major, segment 4): “Testamos o que se diz sobre a economia do Bitcoin contra o seu registro público” is a calque that can read as opposition to the public record rather than testing claims against the evidence it contains.  
+  Proposed fix: Usamos o registro público do Bitcoin para testar o que se diz sobre sua economia
+- **F7** (major, segment 4): “Damos crédito aos dados” can mean that the project trusts the data. The English says that the project gives attribution for the data and earlier work it uses.  
+  Proposed fix: e citamos as fontes dos dados e os trabalhos anteriores que usamos.
+- **F8** (major, segment 4): “Os resultados que não encontraram nada, ou menos do que esperávamos” makes the results themselves sound as if they did the looking. The English means that the list also includes results from studies that found nothing or less than expected.  
+  Proposed fix: Os mais recentes vêm primeiro, e também listamos os resultados dos estudos em que não encontramos nada ou encontramos menos do que esperávamos.
