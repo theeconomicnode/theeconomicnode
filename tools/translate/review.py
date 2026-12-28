@@ -183,7 +183,10 @@ def changed_scope(path, lang, t):
         elif before and len(late) == 1:   # the strings of that one unreviewed edit are known by number
             read = [C.key(s) for i, s in enumerate(before['segments'], 1) if i not in late[0]['delta']]
         else: return None, 'the reviewed text is not in git'
-    return C.scope(t['segments'], read, before and before['segments'])
+    # answers to findings that were merged without `translate.py delta` are not a new round either: the last text with the
+    # reviewed English, not the recorded one, shows which translations were edited after the English changed
+    last = old_translation(path, lang, r['source_sha256'], source_sha) or before
+    return C.scope(t['segments'], read, last and last['segments'])
 
 def never_read(path, lang, t, r):
     """Numbers of the strings whose English no review has read, on a page whose record was moved by hand before its
@@ -205,7 +208,7 @@ def delta_numbers(path, lang, t, r):
     seen = {(C.key(s), C._tr(s)) for s in full['segments']}
     return [i for i, s in enumerate(t['segments'], 1) if (C.key(s), C._tr(s)) not in seen]
 
-def write_review(path, lang, t, res, brief_sha, size, scope=None):
+def write_review(path, lang, t, res, brief_sha, size, scope=None, whole_older=False):
     rnd = rounds_done(path, lang, t) + 1
     msg = res['choices'][0]['message']['content']; u = res.get('usage', {})
     try: out = json.loads(msg)
@@ -228,6 +231,15 @@ def write_review(path, lang, t, res, brief_sha, size, scope=None):
             if re.match(r'(rejected|limitation):\s*\S', ans) and x.get('segment') not in scope:
                 nid = f'{x["id"]}@r{rnd - 1}'
                 rec['findings'].append({**x, 'id': nid}); rec['responses'][nid] = ans
+    old_md = ''
+    if whole_older:   # a whole-page round over a record whose reviewed text is not in git: keep every answered finding and the earlier write-up
+        old = T.load(T.rfile(path, lang)) or {}
+        for x in old.get('findings') or []:
+            ans = (old.get('responses') or {}).get(x.get('id'), '')
+            if ans:
+                nid = f'{x["id"]}@r{rnd - 1}'
+                rec['findings'].append({**x, 'id': nid}); rec['responses'][nid] = ans
+        if os.path.isfile(T.rfile(path, lang)[:-5] + '.md'): old_md = open(T.rfile(path, lang)[:-5] + '.md', encoding='utf-8').read()
     f = T.rfile(path, lang)
     with open(f, 'w', encoding='utf-8') as fh: fh.write(json.dumps(rec, ensure_ascii=False, indent=1) + '\n')
     md = [f'# Translation review: {T.tr_path(path, lang)}', '',
@@ -237,6 +249,7 @@ def write_review(path, lang, t, res, brief_sha, size, scope=None):
           '## Verdict', '', rec['verdict'], '', '## Findings', '']
     md += [f'- **{x["id"]}** ({x["severity"]}, segment {x["segment"]}): {x["problem"]}  \n  Proposed fix: {x["fix"]}' for x in findings] or ['None.']
     md += ['', '## Could not verify', ''] + ([f'- {x}' for x in rec['could_not_verify']] or ['Nothing listed.'])
+    if old_md: md += ['', '## Earlier review of this translation (kept)', '', old_md]
     with open(f[:-5] + '.md', 'w', encoding='utf-8') as fh: fh.write('\n'.join(md) + '\n')
     return rec
 
@@ -413,6 +426,12 @@ def submit(a, key):
         t = T.load(T.tfile(path, lang)); nums = delta_numbers(path, lang, t, T.load(T.rfile(path, lang)))
         if [C.key(s) for s in t['segments']] != [C.key(s) for s in T.extract(doc)]:
             print(f'Not sent: {T.tr_path(path, lang)} does not list the current page; run translate.py prepare'); continue
+        if getattr(a, 'whole_older', False) and a.extra_round and (not nums or never_read(path, lang, t, T.load(T.rfile(path, lang))) is None):
+            user, t = bundle(path, doc, lang); size = len(user.encode()) + len(system.encode()); cid = f'r{len(items)}'
+            if size > MAX_BYTES: print(f'Not sent: {T.tr_path(path, lang)} is {size:,} bytes (limit {MAX_BYTES:,})'); continue
+            lines.append(request_line(cid, system, user))
+            items.append({'id': cid, 'page': path, 'lang': lang, 'translation_sha256': T.tr_hash(t), 'bytes': size, 'whole_older': True})
+            print(f'{"Would send" if a.dry_run or not key else "Sending"}: {T.tr_path(path, lang)} (whole-page review; the earlier record is kept, about {size // 4:,} tokens)'); continue
         if not nums: continue
         user, t, rows = bundle_delta(path, doc, lang, nums, context=C.context(t['segments'], nums, glossary))
         if not rows: continue
@@ -497,7 +516,7 @@ def apply_results(items, results, brief_sha):
             spent += (T.load(T.rfile(it['page'], it['lang']))['delta_reviews'][-1].get('cost_usd') or 0)
             print(f'Minimal-diff review of {T.tr_path(it["page"], it["lang"])}: {len(new)} findings, '
                   f'{sum(1 for x in new if x["severity"] in T.BLOCK_SEVERITIES)} critical or major'); continue
-        rec = write_review(it['page'], it['lang'], t, res['response']['body'], brief_sha, it['bytes'], it.get('scope'))
+        rec = write_review(it['page'], it['lang'], t, res['response']['body'], brief_sha, it['bytes'], it.get('scope'), bool(it.get('whole_older')))
         blocking = sum(1 for x in rec['findings'] if x['severity'] in T.BLOCK_SEVERITIES)
         spent += rec['cost_usd'] or 0
         print(f'Reviewed {T.tr_path(it["page"], it["lang"])} (round {rec["round"]}): {len(rec["findings"])} findings, '
@@ -530,6 +549,7 @@ def main():
     ap.add_argument('--changed-since', metavar='REF', help='submit only translations this branch changes against REF (CI: origin/main)')
     ap.add_argument('--full-round', action='store_true', help='send the whole page in round 2-3 instead of only its flagged and edited segments')
     ap.add_argument('--extra-round', action='store_true', help=f'allow one review beyond {MAX_ROUNDS} rounds (only for a critical fix)')
+    ap.add_argument('--whole-older', action='store_true', help='with --extra-round: send the whole page for a pending minimal-diff record whose reviewed text is not in git (the earlier record and its answers are kept)')
     ap.add_argument('--settle-hours', type=float, default=0, help='send a page only when its English (translation file) has been unchanged this long; the nightly run uses 20, a manual urgent submit 0')
     ap.add_argument('--direct', action='store_true', help='send the requests now at full price instead of as a batch')
     ap.add_argument('--max-usd', type=float, help='with --direct: stop sending when the reviews written cost this much (default 60)')

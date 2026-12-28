@@ -1,7 +1,7 @@
 {
  "page": "/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
  "lang": "tr",
- "translation_sha256": "b84fa898062f8a5874c5bae97f8f4abde371154642cc11b2dc1c04e2de5eec71",
+ "translation_sha256": "edf5602d65f48e5c111fdf999dfef6fa658f1e9b131edd44127abe8c44a9599a",
  "source_sha256": "af58626d4045b25464f12b1e0f79be68cfd89541764faa958e8bb494631b3924",
  "round": 3,
  "reviewer": "openai",
@@ -71,6 +71,86 @@
    "segment": 49,
    "problem": "“Fiyatın o anda ne kadar iyi bilindiğine” places “o anda” with the act of knowing. This can make the limitation sound like a question of what was known at the time, rather than how precisely the price for that moment can be established.",
    "fix": "tespit, o andaki fiyatın ne kadar kesin bilindiğine bağlıdır (dördüncü tür)."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 5,
+   "problem": "“Hangi ülkeden olduğunu” can mean where the person is from. The English says the record does not show the country from which the bitcoin was moved.",
+   "fix": "Kayıt, bitcoin'i kimin, neden ya da hangi ülkeden taşıdığını göstermez; çünkü bu bilgiler hiçbir zaman kayda geçirilmedi.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 30,
+   "problem": "“Bir zincir ölçüsü onlara yanıt veriyormuş” is unclear: “zincir ölçüsü” can sound like a measurement of the chain itself, and “onlara” makes it sound as though the measurement answers limitations rather than questions.",
+   "fix": "Bu sınırların bazılarını gözden kaçırmak kolaydır; çünkü zincir üzerindeki bir ölçüm, kayda dayanarak yanıtlanamayan bu tür sorulara yanıt veriyormuş gibi görünür.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 30,
+   "problem": "“Daha çok mu, daha az mı harcanıyor?” can be read as asking about the amount of bitcoin moved. The following clause makes clear that the study measures how often coins are spent.",
+   "fix": "[Bitcoin eskisine göre daha sık mı, daha seyrek mi harcanıyor?]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 35,
+   "problem": "“Her çeyreğin başında … tüm zinciri yeniden kurdu” can be read as saying that the chain was rebuilt at the start of each quarter. The quarter start is the point at which coins were counted as existing, not the date of the rebuild.",
+   "fix": "ardından, her çeyreğin başlangıcında mevcut olan ve en az 1.000 sats içeren her coin'i ölçmek için tüm zinciri yeniden kurdu.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 35,
+   "problem": "“Çalışmanın çıkarılan veri kümesi” can suggest a dataset that was removed. The limitation is that the data extracted for the study did not contain what the size-scaled test needed.",
+   "fix": "Yuvarlak bitcoin tutarlarına ilişkin ve tutarın büyüklüğüne göre ölçeklenen bir test için gereken veriler, çalışma için alınan veri kesitinde yer almıyor; bu yüzden sorunun o kısmı daha sonraki bir taramaya kadar sınanmamış kalıyor.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 42,
+   "problem": "“Tesadüf düşüldükten sonra” does not say what was subtracted. The reported percentages are net of the share expected to be round by chance.",
+   "fix": "Küçük çıktılar içinde dolar cinsinden yuvarlak olanların payı, tesadüfen yuvarlak olması beklenen pay çıkarıldığında, 2025'in en sakin günlerinde %5,5, en oynak günlerindeyse %1,2'ydi.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 42,
+   "problem": "“Gözden kaçan tespit” suggests that a detection went unnoticed, rather than that some round amounts were not detected. “Bitcoin cinsinden yuvarlak payı” can be read as a rounded share denominated in bitcoin, rather than the share of outputs with round bitcoin amounts.",
+   "fix": "Bu farkın bir kısmı dolar cinsinden yuvarlak tutarların tespit edilememesinden, bir kısmı ise faaliyetlerin farklı olmasından kaynaklanır; çünkü oynak günlerde bitcoin cinsinden yuvarlak tutarlı çıktıların payı da arttı.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 42,
+   "problem": "“Her saat ya da her blok için fiyatlar ayırabilir” leaves it unclear what would be separated and can be read as allocating prices. The English says finer-grained price data could separate the two effects.",
+   "fix": "Günlük fiyatlarla bu iki etki tam olarak ayrılamaz; saatlik ya da blok başına fiyat verileri, bu iki etkiyi birbirinden ayırmaya olanak verebilir.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 55,
+   "problem": "“Daha çok mu, daha az mı harcanıyor?” can be read as asking how much bitcoin is spent. The very next sentence identifies frequency as the subject of the study.",
+   "fix": "[Bitcoin eskisine göre daha sık mı, daha seyrek mi harcanıyor?]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 70,
+   "problem": "The citation replaces “Which Bitcoin questions can the public record answer?” with the Turkish title. Citations to The Economic Node pages must retain the exact English title and put the translation in square brackets.",
+   "fix": "The Economic Node (2026). Which Bitcoin questions can the public record answer? [Bitcoin'in herkese açık kaydı hangi soruları yanıtlayabilir?]. Yöntem notu. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -82,7 +162,17 @@
   "F3": "rejected: round 3, same as F2: 'Bu çalışma' continues the pricing-study paragraph; no change.",
   "F4": "rejected: round 3, 'ayrılabilir hale gelebilir' keeps the conditional ('could'); the linked study states the limit. Not a clear number/meaning error.",
   "F5": "rejected: round 3, the Turkish keeps that some limits are only suspected from how the data is made; 'yalnızca' attaches to the basis of suspicion as in the English.",
-  "F6": "rejected: round 3, 'o anda' is natural Turkish for 'at that moment' and the sentence is about price precision for that moment; no meaning change."
+  "F6": "rejected: round 3, 'o anda' is natural Turkish for 'at that moment' and the sentence is about price precision for that moment; no meaning change.",
+  "F7": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F8": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F9": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F10": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F11": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F12": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F13": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F14": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F15": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F16": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -104,7 +194,132 @@
     62,
     70
    ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "b84fa898062f8a5874c5bae97f8f4abde371154642cc11b2dc1c04e2de5eec71",
+   "date": "2026-12-28",
+   "segments": 6,
+   "delta": [
+    5,
+    30,
+    35,
+    42,
+    55,
+    70
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "9498ebdea4db",
+  "391335840e51",
+  "f9deee1bc853",
+  "aad178491d51",
+  "1b459dfcf9e9",
+  "710e567f0b59",
+  "f992e606b7b9",
+  "737fde34e565",
+  "b7281ae455cd",
+  "43dc40cf6c90",
+  "476eda6bdf24",
+  "64fd4080430b",
+  "3c879af8df80",
+  "89cfbc832316",
+  "5f785430a7ae",
+  "1582cd16d69e",
+  "48084588c9eb",
+  "d0e8c3bcdf55",
+  "4b9c8c82bdbe",
+  "7fc2c491d092",
+  "ea5eda12b8be",
+  "2e764afeaaab",
+  "7185a5e1b61a",
+  "485f1b080193",
+  "c523ae55b76b",
+  "50e8c88b19a2",
+  "cdb1584ebd0f",
+  "5c557c18f2ba",
+  "e73a8846200b",
+  "e4492ae9baac",
+  "254c73fa3c9b",
+  "d24b14c786d8",
+  "0df53500c4fe",
+  "68525401aa88",
+  "1ee3bd849e9d",
+  "f38e0d1fef03",
+  "475f67c1b233",
+  "9920225c0bc3",
+  "52272a424948",
+  "e04b2fde3ea3",
+  "421a6dacc4b2",
+  "c4a37689d0d2",
+  "0152bcd4211c",
+  "d2b7e64d61ef",
+  "52697aae2506",
+  "2a7f045ee212",
+  "323e3cad9405",
+  "f3691bbd9042",
+  "df521b5c661a",
+  "8254608e636c",
+  "9931f8094b1c",
+  "3ea649461011",
+  "9c9aba95c567",
+  "ad494fa72dac",
+  "0f8a580c9f2d",
+  "25739e73c84d",
+  "505930d64460",
+  "53a1e482274b",
+  "a41f44efdace",
+  "16a7ae0d6ac3",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "714f66d4158c"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    1,
+    4,
+    5,
+    6,
+    8,
+    30,
+    35,
+    38,
+    42,
+    55,
+    61,
+    62,
+    70
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14453,
+   "tokens_out": 5029,
+   "cost_usd": 0.0396,
+   "verdict": "Only after the fixes below. The changed segments need to preserve the limits of what the record shows, make the measurement timing and statistical adjustment clear, and retain the English title in the citation.",
+   "findings": [
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16"
+   ]
   }
  ]
 }

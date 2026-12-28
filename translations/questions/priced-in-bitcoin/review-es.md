@@ -22,3 +22,18 @@ Solo después de aplicar las correcciones indicadas y cotejar la descripción co
 ## Could not verify
 
 - El final de la descripción inglesa del segmento 2, truncado después de «round fig», incluido si menciona allí la salvedad sobre los incrementos pequeños.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Solo después de aplicar las correcciones indicadas. La descripción conserva la limitación y la debilidad del indicio. Los cambios necesarios están en el bloque de servicios: qué se volvería a poner a prueba, en qué se basa el análisis y qué se entrega.
+
+- **F6** (major, segment 13): «Otro recorte de los datos» puede entenderse como una reducción del conjunto de datos, cuando el original ofrece repetir la prueba con una selección distinta.  
+  Proposed fix: ¿Quiere que pongamos esto a prueba para otro periodo o con otra selección de los datos?
+- **F7** (major, segment 14): «Sobre la cadena de bloques pública de Bitcoin» presenta la cadena como el tema de los análisis, cuando el original la identifica como la fuente de datos.  
+  Proposed fix: Hacemos análisis de una sola pregunta con datos de la cadena de bloques pública de Bitcoin.
+- **F8** (major, segment 14): «Con una nota breve del método, los datos y el código» no dice explícitamente que los tres materiales se entregan con el análisis. Además, «nota breve del método» no usa el término del glosario «nota metodológica».  
+  Proposed fix: Un análisis enfocado aborda una sola pregunta con un solo método, que se especifica. Se entrega con una nota metodológica breve, los datos y el código.
+- **F9** (major, segment 15): «Vea los tamaños» no deja claro que el enlace lleva a las opciones de servicio según el alcance del análisis.  
+  Proposed fix: <a href="/work-with-us/">Consulte las opciones de alcance y ejemplos de preguntas</a>

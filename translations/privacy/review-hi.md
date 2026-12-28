@@ -32,3 +32,12 @@ Only after the fixes below. The translation changes how the description characte
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [8] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. The privacy notice should make clear that GoatCounter records the site a visitor came from, not just a site that mentions or recommends the page.
+
+- **F11** (major, segment 8): “रेफ़र करने वाली साइट” can be read as a site that mentions or recommends the page. Here “the referring site” means the site from which the visitor arrived.  
+  Proposed fix: Replace “रेफ़र करने वाली साइट” with “वह साइट जहाँ से विज़िटर इस पन्ने पर आया”.

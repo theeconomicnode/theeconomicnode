@@ -85,6 +85,14 @@
    "segment": 18,
    "problem": "After 「もう一度ダウンロードし」, 「それでも失敗する場合」 can refer to the download failing. The instruction is to contact the project if the newly downloaded copy still fails verification.",
    "fix": "このサイトにある該当する研究の資料ページからもう一度ダウンロードし、再ダウンロードしたファイルも検証に失敗する場合は、<a href=\"/contact/\">ご連絡</a>ください。"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 12,
+   "problem": "「以前の鍵で確認します」 tells readers which key to use but does not state the result conveyed by “checks against the previous key”: the older signature verifies against that key.",
+   "fix": "その日付より前に署名されたコピー（Zenodoに保管されたものなど）は、以前の鍵で署名の検証が通ります。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -96,7 +104,8 @@
   "F5": "rejected: 検証が通る一覧 means a list whose signature verifies, as the English says; 当サイトのものです keeps 'came from us unchanged'; wording preference",
   "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
-  "F8": "rejected: それでも失敗する場合 follows 'if it still fails' in the same sentence as the new download; meaning preserved"
+  "F8": "rejected: それでも失敗する場合 follows 'if it still fails' in the same sentence as the new download; meaning preserved",
+  "F9": "fixed: segment 12 now says the older signature passes verification with the previous key (署名の検証が通ります)"
  },
  "carried_over": [
   {
@@ -107,7 +116,45 @@
     5,
     12
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "ef0143e3a40c",
+  "edfbeaa8543b",
+  "236ef19d2c03",
+  "871f868a36c6",
+  "c8992bfe2e5d",
+  "a88a0c3d7cbd",
+  "781980a9fbd7",
+  "c498dd93d932",
+  "5db32ec21675",
+  "293559c5f1ac",
+  "1b4ce1711c99",
+  "3e965a62f72f",
+  "dd51951a1448",
+  "97e2fa381e4c",
+  "77e39783278e",
+  "beeac5fc6e6e",
+  "c775ea8d1f93",
+  "cdc1558adc99"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    5,
+    12
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12490,
+   "tokens_out": 1284,
+   "cost_usd": 0.0189,
+   "verdict": "Only after the fix below. Segment 12 should state that the older signature verifies against the previous key, not just direct readers to use that key.",
+   "findings": [
+    "F9"
+   ]
   }
  ]
 }

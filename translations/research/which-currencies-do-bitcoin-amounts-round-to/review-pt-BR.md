@@ -25,3 +25,22 @@ Only after the fixes below. The title obscures the comparison, the measure shift
 
 - The supplied excerpts do not establish whether the 16 null results came from artificial exchange rates or whether the stricter measure estimated expected counts from neighboring amounts.
 - The excerpts do not establish whether segment 106 is the page's first use of the terms it glosses.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 3, 6, 7, 8, 12, 15, 16, 24, 25, 27, 33, 39, 53, 66, 69, 114, 310, 311, 312, 315, 334, 339, 368] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The description drops the comparison with four currencies, and several other passages obscure what was counted, how it was compared, or what the record cannot tell us.
+
+- **F6** (critical, segment 2): “Sobretudo em números redondos em dólares” omits the explicit finding that the concentration was far greater at round dollar figures than at round figures in euros, yen, pounds or yuan.  
+  Proposed fix: De 2020 a novembro de 2026, valores em Bitcoin abaixo de US$ 10.000 se concentraram muito mais em números redondos em dólares do que em números redondos em euros, ienes, libras ou yuans. Não se sabe quem fez a escolha.
+- **F7** (major, segment 6): “Somados, números redondos” suggests adding the round figures themselves rather than looking at millions of cases together. “Contar os acúmulos” can likewise suggest counting distinct clusters rather than counting the values that make up each concentration.  
+  Proposed fix: Agora imagine milhões de casos assim. Quando se consideram todos esses casos em conjunto, o uso de números redondos em uma moeda, como US$ 50 ou € 100, poderia fazer os valores se concentrarem nesses números. Um valor isolado não basta para identificar sua moeda. Mas o registro é público, então qualquer pessoa pode medir essas concentrações contando os valores. Foi o que fizemos para cinco moedas: o dólar, o euro, o iene, a libra e o yuan.
+- **F8** (major, segment 7): “Do que os valores logo acima e abaixo dariam” leaves unclear what the neighboring amounts are used to estimate. The 2.7 is an excess count per 100, relative to the count expected from nearby amounts.  
+  Proposed fix: De cada 100 valores abaixo de US$ 10.000, cerca de 2,7 a mais do que se esperaria com base nos valores logo acima e logo abaixo coincidiram com um número redondo em dólares, como US$ 50.
+- **F9** (major, segment 12): “Caíram em números redondos” can sound like a drop in value, and “atraíram um excesso bem menor” does not make clear that the excess is in the number of matches, not in the amount of money.  
+  Proposed fix: <b>De 2020 a novembro de 2026, os valores em Bitcoin abaixo de US$ 10.000 coincidiram mais vezes com números redondos em dólares do que com valores próximos; em euros, ienes, libras e yuans, o excesso de ocorrências nos números redondos foi bem menor.</b>
+- **F10** (major, segment 69): “Proporção de saídas” introduces transaction outputs as the unit in a label that refers only to amounts. It also adds technical jargon that the English label does not require.  
+  Proposed fix: Quanto a proporção de valores redondos em dólares ficou acima do esperado
+- **F11** (major, segment 368): “O registro não permite saber qual” can point back to the currency rather than to the two possible sources of the choice. The limitation here is that the record cannot distinguish between the sender and the software.  
+  Proposed fix: O registro não permite distinguir entre essas duas possibilidades: a escolha por quem enviou ou pelo software.

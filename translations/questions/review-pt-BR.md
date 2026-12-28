@@ -44,3 +44,24 @@ Only after the fixes below. The translation needs to clarify several measured co
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [17, 37, 44, 45, 55, 56] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The frequency comparisons, the safety limitation, and the fee-model wording need to be unambiguous before publication.
+
+- **F17** (critical, segment 17): “Cerca de 39 vezes mais vezes do que” garbles the comparison. The English gives a ratio of spending frequencies: about 39 times as often.  
+  Proposed fix: Ao longo de doze anos, o bitcoin em moedas de 100 bitcoin ou mais foi gasto com cerca de 39 vezes a frequência com que foi gasto o bitcoin nas menores moedas.
+- **F18** (critical, segment 37): “Mais de quatro vezes mais do que” makes the frequency ratio ambiguous. “Moedas de tamanho médio” and “moedas minúsculas” also invite a physical-size reading, although the groups are defined by the value of the coins.  
+  Proposed fix: De 2017 a 2025, a frequência com que as moedas de bitcoin de valor intermediário exibiam uma trava que listava várias chaves foi mais de quatro vezes a observada nas moedas de valor muito baixo.
+- **F19** (critical, segment 37): “Não mostra segurança” can read as a negative result about safety. The English says the count does not tell us how safe anything is.  
+  Proposed fix: Essa contagem não indica o grau de segurança.
+- **F20** (major, segment 44): In a standalone question, “atualização quântica” can sound like an upgrade that uses quantum technology, rather than one meant to protect against quantum computers. “Moedas ... caras demais” also leaves room to read this as the price of the coins rather than the cost of spending them.  
+  Proposed fix: <a href="/questions/new-signatures-small-coins/">Uma atualização para resistir a ataques com computadores quânticos tornaria caro demais gastar moedas de bitcoin de baixo valor?</a>
+- **F21** (critical, segment 45): “Um preço fixo de taxa” can be read as a fixed total fee. The model fixes the price per unit of block space, not what it costs to spend each coin.  
+  Proposed fix: Em um modelo com preço fixo por unidade de espaço de bloco,
+- **F22** (major, segment 45): “Todas minúsculas” can attach to “moedas do Bitcoin” as a whole. It describes only the nearly half of coins for which the fee exceeds the value of the individual coin.  
+  Proposed fix: para quase metade das moedas de bitcoin, a assinatura que ocupa menos espaço faz com que a taxa para gastar cada moeda supere o valor que ela contém. Todas as moedas nessa situação são de valor muito baixo.
+- **F23** (major, segment 56): “Uma meta de preço” does not make clear that the question is about a price target already set, rather than any price target.  
+  Proposed fix: <span>O bitcoin vai atingir uma meta de preço já definida este ano?</span><span class="qst qst-out-of-scope">Não estudamos isso</span>

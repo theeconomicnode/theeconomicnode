@@ -1,7 +1,7 @@
 {
  "page": "/questions/small-coins-fees/",
  "lang": "id",
- "translation_sha256": "61f286ed8ac57cb48bb5e2e10f231ffce54fd2c525906b74dfe99eebd4d66a5e",
+ "translation_sha256": "b7c296e8e4f00e91679949f096c75afc54d45957ae2bc42afb64756363db4ee6",
  "source_sha256": "6da9214e66e3a3738ed005287edd090db47da086d510de21dd7faddadef5cc94",
  "round": 1,
  "reviewer": "openai",
@@ -106,6 +106,86 @@
    "segment": 13,
    "problem": "“Koin kecil menanggung biaya jauh lebih banyak daripada nilainya” makes the coins bear the fees and can be read as saying that the fees exceed the coins’ value. The comparison is between the share of fees allocated to small coins and their share of all bitcoin.",
    "fix": "Ditulis berdasarkan studi <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a> [Di jaringan Bitcoin, porsi biaya yang dialokasikan ke koin kecil jauh lebih besar daripada porsi koin kecil dari seluruh bitcoin], 24 Desember 2026."
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "In the standalone description, “koin di bawah 0,01 bitcoin dialokasikan sekitar 57% biaya Bitcoin” makes the coins sound like what was allocated. The study allocated a share of fees to coins, and the cutoff applies to the value of each coin.",
+   "fix": "Pada 2025, sekitar 57% dari biaya Bitcoin dialokasikan ke koin yang masing-masing bernilai kurang dari 0,01 bitcoin, meskipun koin-koin tersebut memuat kurang dari setengah persen dari seluruh bitcoin pada tahun itu.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“Pada tiap dari lima tahun yang diuji sebelumnya” reads as a reference to five previously tested years. It does not clearly convey that the testing was done in advance or that the fee split was calculated for each year.",
+   "fix": "Untuk masing-masing dari lima tahun yang diuji terlebih dahulu, setiap biaya dibagi di antara koin yang dibelanjakan dalam transaksi terkait, secara proporsional menurut nilai masing-masing koin.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Koin di bawah 0,01 bitcoin dialokasikan sekitar 16% biaya” puts the coins in the grammatical role of what was allocated. The percentages are shares of fees allocated to those coins, not shares of the coins themselves.",
+   "fix": "Sekitar 16% dari biaya pada 2018 dan sekitar 57% pada 2025 dialokasikan ke koin yang masing-masing bernilai kurang dari 0,01 bitcoin.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 9,
+   "problem": "“Apa yang tidak ditunjukkan” means “What it does not show.” The English sets a higher evidentiary bar: the study may show something relevant without establishing a conclusion.",
+   "fix": "Apa yang tidak dapat dipastikan dari studi ini",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“Pemegang besar” leaves unclear what makes the holders large, and “uang siapa yang membayar suatu biaya” is a literal construction that obscures the question of whose funds were used to pay any given fee.",
+   "fix": "Bursa, layanan pembayaran, dan pemegang bitcoin dalam jumlah besar juga membelanjakan koin bernilai kurang dari 0,01 bitcoin, sehingga studi ini tidak dapat menentukan uang siapa yang digunakan untuk membayar biaya mana pun.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“Sebuah biaya milik sebuah transaksi” sounds like a statement of ownership. The point is that the fee is associated with the transaction as a whole; the split assigns it to coins for the analysis.",
+   "fix": "Biaya melekat pada transaksi, sehingga membaginya menurut nilai koin menunjukkan ke koin mana biaya dialokasikan, bukan siapa yang menanggungnya.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Ke mana biaya jatuh menurut ukuran koin” is an opaque literal rendering that does not plainly convey allocation by coin value. “Bukan sebagai pemegang kecil yang membayar lebih” also fails to express that the result should not be read as a conclusion about people who hold small amounts of bitcoin.",
+   "fix": "Bacalah hasil ini sebagai gambaran tentang bagaimana biaya dialokasikan menurut nilai koin, bukan sebagai kesimpulan bahwa pemegang bitcoin dalam jumlah kecil membayar lebih.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Pemotongan data” suggests cutting or truncating the data rather than selecting or grouping it differently for the analysis.",
+   "fix": "Ingin hal ini diuji untuk periode lain atau dengan cara lain untuk memilah data?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Melakukan analisis satu pertanyaan pada blockchain Bitcoin” can sound as if the analysis itself is performed on-chain. The English describes analyses that use the public Bitcoin blockchain as their data source, with one question per analysis.",
+   "fix": "Setiap analisis kami membahas satu pertanyaan dengan menggunakan data dari blockchain publik Bitcoin.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Lihat ukuran” does not tell readers that the link lists options for the scope of commissioned analyses; “ukuran” can be read as a physical size.",
+   "fix": "<a href=\"/work-with-us/\">Lihat pilihan cakupan analisis dan contoh pertanyaan</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -123,7 +203,17 @@
   "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
-  "F10": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F10": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F12": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F13": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F14": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F15": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F16": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F17": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F18": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F19": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F20": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F21": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -137,7 +227,8 @@
     10,
     12
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "bdabd70ded79dfe9a039c3aff309285291cd2db2b1ac0e0628b7e7c709b1d332",
@@ -146,7 +237,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "ba631eb338aedd03fd4c15166030b0b049e4ea3686f50cf0387758dea6a5eb6c",
@@ -157,7 +249,76 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "61f286ed8ac57cb48bb5e2e10f231ffce54fd2c525906b74dfe99eebd4d66a5e",
+   "date": "2026-12-28",
+   "segments": 8,
+   "delta": [
+    2,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    15
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "461b23592b41",
+  "e94a773fb48e",
+  "07674c4c87b2",
+  "ebaad0ace6cc",
+  "3578d06692dc",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "a82db905ef49",
+  "4ef529c93f7d",
+  "309e8770eaff",
+  "645a29a2ee0b",
+  "83516693ddf7",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "6d0dd6299f08",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12357,
+   "tokens_out": 4877,
+   "cost_usd": 0.0367,
+   "verdict": "Only after the fixes below. The translation needs to make clear that the study allocated shares of transaction fees to coins for the analysis; it did not identify who paid or bore those fees.",
+   "findings": [
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21"
+   ]
   }
  ]
 }

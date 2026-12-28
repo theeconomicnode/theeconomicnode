@@ -44,3 +44,40 @@ Only after the fixes below. The Vietnamese needs to distinguish spending frequen
 ## Could not verify
 
 - Whether the required first-use glosses for coin, spending, sats, coinbase and chain appear at the right points on the full page; intervening segments were not supplied.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [98] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 98 is faithful enough to publish as part of the labelled Vietnamese translation.
+
+None.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 3, 14, 15, 16, 26, 29, 43, 59, 73, 103, 244, 272, 289, 291, 300, 319, 322, 332, 353, 359, 383, 425, 429] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.06.
+
+Only after the fixes below. The 2026 comparison is ambiguous, the turnover formula needs to identify its denominator unambiguously, and two passages need to keep the absence of a change in spending habits inside the hypothesis. Several standalone texts also need clearer wording so readers do not mistake coin movement for payment.
+
+- **F16** (major, segment 2): In the standalone description, “coin bitcoin lớn có được chi tiêu” can read as a question about using bitcoin for purchases rather than moving separate pieces of bitcoin. “Chênh lệch ước tính” also drops the attribution in “our estimate.”  
+  Proposed fix: Các coin bitcoin (những phần bitcoin riêng lẻ) có kích cỡ lớn có được chi tiêu (tức được di chuyển) thường xuyên hơn các coin nhỏ không? Có, từ năm 2014 đến năm 2025. Nhưng theo ước tính của chúng tôi, tỷ số giữa hai tần suất giảm từ 54 lần trong giai đoạn 2014–19 xuống 6,5 lần trong giai đoạn 2023–25.
+- **F17** (major, segment 26): In standalone alt text, “mô hình khớp với số liệu” can sound like a claim that the model agrees with the data. The English says how the ratio was estimated: by fitting across all eight size groups.  
+  Proposed fix: Biểu đồ hai cột so sánh tần suất chi tiêu (tức di chuyển) của các coin bitcoin lớn nhất và nhỏ nhất. Tỷ số giữa hai tần suất được ước tính bằng một đường xu hướng qua cả tám nhóm kích cỡ: khoảng 54 lần trong giai đoạn 2014–19 và 6,5 lần trong giai đoạn 2023–25. Kết quả cho giai đoạn 2020–22 phụ thuộc vào cách tính chênh lệch.
+- **F18** (major, segment 29): In standalone alt text, “mô hình khớp với số liệu” can sound like a claim that the model agrees with the data. The English says how the ratio was estimated: by fitting across all eight size groups.  
+  Proposed fix: Biểu đồ hai cột so sánh tần suất chi tiêu (tức di chuyển) của các coin bitcoin lớn nhất và nhỏ nhất. Tỷ số giữa hai tần suất được ước tính bằng một đường xu hướng qua cả tám nhóm kích cỡ: khoảng 54 lần trong giai đoạn 2014–19 và 6,5 lần trong giai đoạn 2023–25. Kết quả cho giai đoạn 2020–22 phụ thuộc vào cách tính chênh lệch.
+- **F19** (critical, segment 43): “Ít thường xuyên hơn trong 2020–22” can be read as saying that the lower frequency occurred in 2020–22, rather than that 2020–22 is the period against which the lower 2026 frequency is compared.  
+  Proposed fix: Từ đầu năm 2026 đến ngày 8 tháng 12, các coin bitcoin lớn được chi tiêu (di chuyển) ít thường xuyên hơn so với giai đoạn 2020–22
+- **F20** (critical, segment 59): After the comma, “mà tần suất chi tiêu của mọi người không hề thay đổi” can read as a separate finding that spending frequency did not change, or as referring only to people's collective rate. The English makes no change by any individual part of the hypothetical explanation.  
+  Proposed fix: Một khả năng khác là lượng bitcoin trong các coin cỡ trung được giữ lại đã tăng lên mà không ai thay đổi tần suất chi tiêu.
+- **F21** (critical, segment 103): “Tổng lượng tồn cuối ngày tính bằng sats trong giai đoạn đó” can be read as a single end-of-day stock total. The denominator is the sum of the stock measured at the end of each day in the period.  
+  Proposed fix: Vòng quay giá trị = 365,25 × số sats được chi tiêu trong một giai đoạn ÷ tổng các mức tồn tính bằng sats vào cuối từng ngày trong giai đoạn đó.
+- **F22** (major, segment 244): As a short label, “Tuổi trung bình khi chi tiêu” can read as the average age of the people doing the spending. The measured age is that of the coins when they move.  
+  Proposed fix: Tuổi trung bình của coin bitcoin khi được chi tiêu (tức được di chuyển)
+- **F23** (critical, segment 291): After the comma, “mà tần suất chi tiêu của mọi người không hề thay đổi” can read as a separate finding that spending frequency did not change, or as referring only to people's collective rate. The English makes no change by any individual part of the hypothetical explanation.  
+  Proposed fix: Một khả năng khác là lượng bitcoin trong các coin cỡ trung được giữ lại đã tăng lên mà không ai thay đổi tần suất chi tiêu.
+- **F24** (major, segment 322): The standalone alt text says “mỗi cột là một cỡ coin” without identifying coins as separate pieces of bitcoin, and “được chi tiêu” can be read as payments. That leaves readers unsure what is being grouped and what the color measures.  
+  Proposed fix: Biểu đồ màu có một hàng cho mỗi năm từ 2014 đến 2025 và một hàng cho năm 2026 đến ngày 8 tháng 12. Mỗi cột là một nhóm coin (những phần bitcoin riêng lẻ) theo kích cỡ. Màu càng đậm thì các coin được chi tiêu (tức được di chuyển) càng thường xuyên, tính trên mỗi bitcoin có trong nhóm. Nhóm coin lớn nhất (từ 100 bitcoin trở lên) có màu đậm nhất trong đa số các năm và đạt tần suất cao nhất là 106,8 lần trong năm 2022.
+- **F25** (major, segment 332): The standalone alt text says “mỗi cột là một cỡ coin” without identifying coins as separate pieces of bitcoin, and “được chi tiêu” can be read as payments. That leaves readers unsure what is being grouped and what the color measures.  
+  Proposed fix: Biểu đồ màu có một hàng cho mỗi năm từ 2014 đến 2025 và một hàng cho năm 2026 đến ngày 8 tháng 12. Mỗi cột là một nhóm coin (những phần bitcoin riêng lẻ) theo kích cỡ. Màu càng đậm thì các coin được chi tiêu (tức được di chuyển) càng thường xuyên, tính trên mỗi bitcoin có trong nhóm. Nhóm coin lớn nhất (từ 100 bitcoin trở lên) có màu đậm nhất trong đa số các năm và đạt tần suất cao nhất là 106,8 lần trong năm 2022.
+- **F26** (major, segment 383): Read alone, “được chi tiêu … rồi ít hơn hẳn” can suggest that the amount used for payments fell. The comparison is about how often large coins moved.  
+  Proposed fix: Các coin bitcoin lớn được chi tiêu (tức được di chuyển) thường xuyên hơn trong giai đoạn 2020–22, nhưng đến giai đoạn 2023–25 thì tần suất đã giảm mạnh

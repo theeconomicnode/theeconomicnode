@@ -1,8 +1,8 @@
 {
  "page": "/questions/",
  "lang": "tr",
- "translation_sha256": "428df509274f24830c0ed818c035d86589ba1233c90b75a29c66da9dc1d4a7a6",
- "source_sha256": "e4f889cfd6332b1499dd172f0a4cdff93b8867a47bf2ff5ffa71a82657d40328",
+ "translation_sha256": "e3157f4cf16e45641308a772ef819c7cf74c69c6ea0c6e75de7d5aa4f81ce366",
+ "source_sha256": "02dce54bd7987087a67b581fb42371f4a542001cfa6e44f4e26f468889be1ed8",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -148,6 +148,38 @@
    "segment": 48,
    "problem": "“Halving” is left as an unexplained English term in a standalone question. “Güvenliğini karşılayabilir mi?” also obscures the financial question: whether fees can cover what it costs to secure Bitcoin.",
    "fix": "<span>Blok başına verilen yeni bitcoin miktarı yarıya indikten sonra, ücretler Bitcoin ağını güvende tutmanın maliyetini karşılayabilir mi?</span><span class=\"qst qst-planned\">Planlandı</span>"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 37,
+   "problem": "“Birden çok anahtarı adlandıran bir kilit” says the lock gives names to the keys. The English says the lock specifies several keys.",
+   "fix": "2017'den 2025'e kadar, birden çok anahtarın belirtildiği bir kilidin orta büyüklükteki coin'lerde görülme sıklığı, çok küçük coin'lerdekinin dört katından fazlaydı.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 44,
+   "problem": "“Kuantum yükseltmesi” can read as an upgrade that uses quantum technology rather than one intended to protect Bitcoin against quantum computers. “Çok pahalı” also says spending would be very expensive without conveying that the fee could exceed the coin's value.",
+   "fix": "<a href=\"/questions/new-signatures-small-coins/\">Kuantum bilgisayarlara karşı bir güncelleme yapılsa küçük Bitcoin coin'lerini harcamanın ücreti, içerdikleri bitcoin miktarını aşar mı?</a>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 45,
+   "problem": "“Harcayabileceğinizi kanıtlar” can mean that the signature proves you are able to spend the coin. The English says it proves you are authorized to spend it.",
+   "fix": "İmza, bir coin'i harcama yetkiniz olduğunu kanıtlar.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 45,
+   "problem": "“Sabit ücret fiyatı” can be read as a fixed total fee rather than a fixed price per unit of block space. “Ücrete mal olmasına” also leaves unclear that the model compares the fee to spend each coin with the amount of bitcoin that coin contains.",
+   "fix": "Blokta kaplanan alan başına ücretin sabit tutulduğu bir modelde, taslak imzalardan en az yer kaplayanı kullanıldığında Bitcoin coin'lerinin neredeyse yarısında harcama için gereken ücret, ilgili coin'in içerdiği bitcoin miktarını aşar. Bu gruptaki coin'lerin hepsi çok küçüktür.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -168,7 +200,11 @@
   "F14": "rejected: meaning preserved; \"dört katından fazla sıklıkta\" renders the English \"over four times as often\", comparing how often the coins show a lock naming several keys",
   "F15": "rejected: wording preference; \"ücretlerini fazla öder\" renders \"overpay fees\" in the English question",
   "F16": "rejected: wording preference; \"eski bir Bitcoin cüzdanı hareket ettiğinde\" renders the English question and no number or claim changes",
-  "F17": "rejected: wording preference; \"halving\" is the established term kept as in the English question"
+  "F17": "rejected: wording preference; \"halving\" is the established term kept as in the English question",
+  "F18": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
+  "F19": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F20": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F21": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -179,7 +215,8 @@
     17,
     37
    ],
-   "reason": "Reworded big-coins and multisig cards (PR 1194)"
+   "reason": "Reworded big-coins and multisig cards (PR 1194)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "75bc5c8071fbb38b265048ed32f59100f0709fb416f9e2330c1d6e99edc3219e",
@@ -198,7 +235,115 @@
    "delta": [
     44
    ],
-   "reason": "quantum wording PR 1303"
+   "reason": "quantum wording PR 1303",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "428df509274f24830c0ed818c035d86589ba1233c90b75a29c66da9dc1d4a7a6",
+   "date": "2026-12-28",
+   "segments": 6,
+   "delta": [
+    17,
+    37,
+    44,
+    45,
+    55,
+    56
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "428df509274f24830c0ed818c035d86589ba1233c90b75a29c66da9dc1d4a7a6",
+   "date": "2026-12-28",
+   "segments": 1,
+   "delta": [
+    37
+   ],
+   "reason": "Triage audit Dec 28, 2026: scope words added to one sentence (spent alone / on average)"
+  }
+ ],
+ "read_segments": [
+  "bf5383024fa2",
+  "fc6b005566e5",
+  "7e9c0772a3bb",
+  "d0dddbf54ecb",
+  "a552e7aefb4a",
+  "a5c77b07cbbb",
+  "578a0fbbaf9e",
+  "642539aa494b",
+  "017855c40e05",
+  "f31cea5e3087",
+  "578a0fbbaf9e",
+  "ecd9ad8281d1",
+  "aa9eb0a370a6",
+  "f31cea5e3087",
+  "ebaad0ace6cc",
+  "57f4d81d1afa",
+  "f83bcbaab664",
+  "f31cea5e3087",
+  "578a0fbbaf9e",
+  "a5cea14c450b",
+  "46212ccc4061",
+  "f31cea5e3087",
+  "1fb6a6a6adeb",
+  "1a23339ba32e",
+  "1cbb27fcb1e6",
+  "f31cea5e3087",
+  "831a0d1022af",
+  "68eec1d4ab20",
+  "3928c12223c2",
+  "f31cea5e3087",
+  "ebaad0ace6cc",
+  "8d10de217f5c",
+  "e7394a30d0a3",
+  "f31cea5e3087",
+  "578a0fbbaf9e",
+  "f0b7e89475d8",
+  "7a1790232625",
+  "f31cea5e3087",
+  "ebaad0ace6cc",
+  "9c57f3c85d8a",
+  "2fe71ec9f32f",
+  "f31cea5e3087",
+  "ebaad0ace6cc",
+  "34199f52a06f",
+  "207d214ac7b5",
+  "f31cea5e3087",
+  "bde280b9d4a5",
+  "7460832d1366",
+  "7d2f5d3eefcb",
+  "18696ffa333e",
+  "015e474fc09d",
+  "334d5f1cb0d2",
+  "9c01e1dee799",
+  "a7b208c28bf4",
+  "71ac2de89e53",
+  "2a80e87370bd"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    17,
+    37,
+    44,
+    45,
+    55,
+    56
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12711,
+   "tokens_out": 4797,
+   "cost_usd": 0.0367,
+   "verdict": "Only after the fixes below. The Turkish needs to clarify what the lock specifies, what the proposed upgrade is for, and what the fee model holds constant and compares.",
+   "findings": [
+    "F18",
+    "F19",
+    "F20",
+    "F21"
+   ]
   }
  ]
 }

@@ -30,3 +30,11 @@ Only after the fixes below. The warranty disclaimer must make clear that neither
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [12] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 12 is faithful enough to publish as a labelled translation.
+
+None.

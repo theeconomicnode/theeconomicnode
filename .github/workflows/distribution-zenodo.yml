@@ -96,9 +96,10 @@ jobs:
           branch="zenodo/doi-${{ github.run_id }}"
           git checkout --quiet -b "$branch"
           git add studies.json studies/
+          sign=$(git diff --cached --name-only -- studies/ | cut -d/ -f2 | sort -u | tr '\n' ' ')
           git commit --quiet -m "Add Zenodo DOIs to published studies (tools/distribute/zenodo_deposit.py)"
           git push --quiet origin "$branch"
-          body="DOIs minted by the Zenodo deposit workflow (run ${{ github.run_id }}), written into study.json and studies.json, with zenodo.json and CITATION.cff regenerated. An agent merges this once checks pass (RUNBOOK.md, \"Publish a study\", step 8). If no checks ran (pull requests opened by the workflow token do not start other workflows), run \`python3 tools/release_check.py studies/<slug>\` and \`python3 build.py --check\` on the branch first."
+          body="DOIs minted by the Zenodo deposit workflow (run ${{ github.run_id }}), written into study.json and studies.json, with zenodo.json and CITATION.cff regenerated for every study, because studies cite each other's DOIs. Sign these again before merging (sign-release.yml): $sign. An agent merges this once checks pass (RUNBOOK.md, \"Publish a study\", step 8). If no checks ran (pull requests opened by the workflow token do not start other workflows), run \`python3 tools/release_check.py studies/<slug>\` and \`python3 build.py --check\` on the branch first."
           if ! gh api "repos/${{ github.repository }}/pulls" -f title="Add Zenodo DOIs to published studies" \
                 -f head="$branch" -f base=main -f body="$body" --jq .html_url; then
             gh api "repos/${{ github.repository }}/issues" -f title="Merge Zenodo DOIs from branch $branch" \

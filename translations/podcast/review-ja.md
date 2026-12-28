@@ -32,3 +32,14 @@ Only after the fixes below. The episode links preserve the English study titles 
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [12, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 12 needs to make clear that the comparison is with the amount of bitcoin in very low-value coins, and segment 16 needs a Japanese title alongside the English.
+
+- **F11** (major, segment 12): 「小さなコインが持つ価値」 can suggest physically small coins and their worth, rather than the amount of bitcoin they contain. Use the glossary’s 「少額のコイン」 and make the comparison explicit. The link to the study should also retain its exact English title before the bracketed translation.  
+  Proposed fix: <a class="pt" href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold? [ビットコインで新しい署名方式を使うと、その費用はごく少額のコインに含まれるビットコインの金額を上回るのでしょうか？]</a>
+- **F12** (major, segment 16): “Do Bitcoin amounts match round dollar figures, like $50?” is left entirely in English. Keep the original title, but add a Japanese translation that makes clear that 50 is an example of a round US-dollar amount.  
+  Proposed fix: <a class="pt" href="/research/which-currencies-do-bitcoin-amounts-round-to/">Do Bitcoin amounts match round dollar figures, like $50? [ビットコインの金額は、米ドルに換算すると、50ドルのようなきりのよい金額と一致しますか？]</a>

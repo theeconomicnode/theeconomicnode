@@ -148,6 +148,54 @@
    "segment": 58,
    "problem": "The citation replaces the English title with the Turkish title. The glossary requires the exact English title followed by its Turkish translation in square brackets.",
    "fix": "The Economic Node (2026). Why isn&#x27;t every Bitcoin transaction a payment? [Bir Bitcoin işlemi neden her zaman ödeme değildir?]. Yöntem notu. https://theeconomicnode.com/methods/notes/when-a-transaction-is-not-a-payment/"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“Her Bitcoin işlemi neden her zaman” adds “always” and shifts the question from why some Bitcoin transactions are not payments to why each transaction is not a payment every time.",
+   "fix": "Neden her Bitcoin işlemi bir ödeme değildir?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“göndericiye geri gönderebilir” leaves out what is sent back and does not explicitly identify the recipient as the transaction’s own sender.",
+   "fix": "parayı işlemin kendi göndericisine geri gönderebilir",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 2,
+   "problem": "The comma before “kendi coin'lerinizi taşıyabilir” drops “or just,” obscuring that a transaction can do nothing more than move the reader’s own bitcoin.",
+   "fix": "Replace “, kendi” with “ ya da yalnızca kendi”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“coin'lerinizi” is unexplained in the standalone description, so readers may take it to mean whole bitcoins or types of cryptocurrency rather than separate pieces of bitcoin.",
+   "fix": "Replace “coin'lerinizi taşıyabilir” with “coin'lerinizi (ayrı bitcoin parçalarını) aktarabilir”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Her Bitcoin işlemi neden her zaman” introduces a frequency claim instead of asking why not every Bitcoin transaction qualifies as a payment.",
+   "fix": "Neden her Bitcoin işlemi bir ödeme değildir?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 58,
+   "problem": "The citation replaces the official English title with “Her Bitcoin işlemi neden her zaman bir ödeme değildir?”, which also adds “always.” The English title must be retained and followed by the corrected Turkish title in square brackets.",
+   "fix": "The Economic Node (2026). Why isn&#x27;t every Bitcoin transaction a payment? [Neden her Bitcoin işlemi bir ödeme değildir?]. Yöntem notu. https://theeconomicnode.com/methods/notes/when-a-transaction-is-not-a-payment/",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -171,7 +219,13 @@
   "F17": "rejected: wording preference; citation title kept in Turkish, not a number, hedge or result claim, one-round policy Dec 23 2026",
   "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
-  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F18": "fixed: segment 1 title now 'Neden her Bitcoin işlemi bir ödeme değildir?', without the added 'her zaman' (always).",
+  "F19": "fixed: segment 2 now says the transaction can send the money back to 'göndericisine' (its own sender); tightened to stay within the 160-character description cap.",
+  "F20": "fixed: segment 2 now has 'ya da yalnızca kendi coin'lerinizi taşır', restoring 'or just'.",
+  "F21": "rejected: segment 2 is a 160-character-capped description; a bracketed gloss of coin would push it over the cap (the first attempt measured 223 characters). It still says Bitcoin next to coin as the glossary requires, and the body glosses coin at first use.",
+  "F22": "fixed: segment 4 uses the same corrected title as segment 1.",
+  "F23": "fixed: segment 58 citation now keeps the exact English title followed by the corrected Turkish title in square brackets."
  },
  "carried_over": [
   {
@@ -184,7 +238,8 @@
     4,
     58
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "5192ebeaf4567d97d751533327bb2e9274d491f80509e09be08813e83644b403",
@@ -196,7 +251,8 @@
     4,
     58
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "f6b26eca6797cc1b92033f96c20a200ade0d34ef22c8386f1e890d57c143ee08",
@@ -208,7 +264,92 @@
     4,
     58
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "a6d1028eac7f",
+  "c999b0ac65e1",
+  "505eb13f1714",
+  "5c2a7be38ae6",
+  "a134f052e900",
+  "a08751a90500",
+  "f992e606b7b9",
+  "737fde34e565",
+  "8dbb1fd55ba5",
+  "f18494ed1a07",
+  "a29dfe39b6ca",
+  "949fd3f6afc7",
+  "a43d2dcace93",
+  "f8aa5bed627f",
+  "fdc5f77a216e",
+  "65394027e707",
+  "acaac5fc9442",
+  "898c2a7d9b99",
+  "27c324a76bc2",
+  "c4ee074c2aa5",
+  "a28716be2806",
+  "1984bb553786",
+  "f99470d8ef87",
+  "a7eb81e1382b",
+  "d5577e9b0445",
+  "7cc5078c5932",
+  "3f5434cac12d",
+  "acd86b5afab3",
+  "df22fbe6cd3a",
+  "85bebcb39350",
+  "5be47db84213",
+  "bf0c6be9211a",
+  "2dcb18cd60b0",
+  "dc61caccc20c",
+  "4b01d6ac29a3",
+  "a5a1bd06e98d",
+  "4775f9e74e19",
+  "840cae0096b3",
+  "1b7fe8d3f824",
+  "8ec2649b372f",
+  "9c9aba95c567",
+  "a5c3634d8f00",
+  "075790f4c36d",
+  "25739e73c84d",
+  "505930d64460",
+  "53a1e482274b",
+  "a41f44efdace",
+  "49bc5b54e6be",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "317d9fbe67ea"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    1,
+    2,
+    4,
+    58
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12827,
+   "tokens_out": 1538,
+   "cost_usd": 0.0205,
+   "verdict": "Only after the fixes below. The title and repeated question shift the scope, the description obscures two of the transaction examples and leaves a technical term unexplained, and the citation does not preserve the English title.",
+   "findings": [
+    "F18",
+    "F19",
+    "F20",
+    "F21",
+    "F22",
+    "F23"
+   ]
   }
  ]
 }

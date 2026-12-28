@@ -1,7 +1,7 @@
 {
  "page": "/questions/slow-blocks-fees/",
  "lang": "zh-Hans",
- "translation_sha256": "47b2440d0f82bd016956dc104767bfe29676badc5d3a58f01eb9b140ce2a260c",
+ "translation_sha256": "99bf20c4f50ea2083af59a9db7dc390ac2354eddba938ea98fa48cf3bae38033",
  "source_sha256": "8d90de8f1e0046ea633412969945cf1743a9f2cc359192084fedaef25c78b3f1",
  "round": 1,
  "reviewer": "openai",
@@ -106,6 +106,22 @@
    "segment": 13,
    "problem": "“比特币有时会变慢” turns the cited title’s past observation into a general tendency. The English title asks what happened on past occasions.",
    "fix": "根据研究 <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a> [比特币过去有时运行较慢。运行较慢时，手续费上涨了吗？] 写成，2026 年 12 月 15 日。"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“在另一个时期……来检验” can mean doing the test at a different time, rather than testing data from a different period. “用数据的另一种切分” also leaves it unclear that the reader can request a different selection or grouping of the data.",
+   "fix": "想换用另一时段的数据，或用不同的方式选取或分组数据，再做一次检验吗？",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“针对比特币公开区块链” makes the blockchain sound like the subject of the analysis rather than its data source. “只回答一个问题” describes what the analysis answers, while “one-question” defines what it investigates.",
+   "fix": "我们使用比特币公开区块链上的数据开展分析，每项分析只针对一个问题。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -120,7 +136,9 @@
   "F9": "rejected: \"changes in demand could explain part of the pattern\" is rendered 可能解释了这一规律的一部分, keeping \"could\" and \"part\"",
   "F10": "rejected: \"This is a pattern from 2016 to 2024, not a forecast\" is rendered 2016 年至 2024 年的一种规律 and the Chinese ends with 并不说明较早的规律消失了, the same non-claim",
   "F11": "rejected: the cited title \"Bitcoin sometimes ran slow. Did its fees go up when it did?\" is rendered 比特币有时会变慢, with \"sometimes\" kept as in the English",
-  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F12": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F13": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -130,7 +148,8 @@
    "delta": [
     6
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "4d4b31ef3ec75851fcdcfe32aa547db14bd5f9c12956b24715750cb2f495c96d",
@@ -139,7 +158,8 @@
    "delta": [
     6
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "4d4b31ef3ec75851fcdcfe32aa547db14bd5f9c12956b24715750cb2f495c96d",
@@ -150,7 +170,58 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "47b2440d0f82bd016956dc104767bfe29676badc5d3a58f01eb9b140ce2a260c",
+   "date": "2026-12-28",
+   "segments": 2,
+   "delta": [
+    13,
+    14
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "a54fb39bba4c",
+  "edd4859411c9",
+  "07674c4c87b2",
+  "578a0fbbaf9e",
+  "cdbdf4210484",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "d749f655fd3a",
+  "4ef529c93f7d",
+  "83d1606214ed",
+  "645a29a2ee0b",
+  "2c354c04f62f",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "65b48cfa83d9",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    6,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12171,
+   "tokens_out": 2120,
+   "cost_usd": 0.0228,
+   "verdict": "Only after the fixes below. Segment 13 should make clear that the alternative period applies to the data, and segment 14 should distinguish the data source from the scope of the analysis.",
+   "findings": [
+    "F12",
+    "F13"
+   ]
   }
  ]
 }

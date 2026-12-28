@@ -81,3 +81,52 @@ Only after the fixes below. One study title is missing its Portuguese translatio
 
 - Segment 177: The destination heading for “Validation” was not supplied, so I could not verify whether this is the exact heading used in the Portuguese cross-reference.
 - Segments 218, 220, 222, 224, 226 and 228: The English ends mid-identifier at “adds bt”. The rest of the rule for multiples of 1,000 sats cannot be checked from the supplied text.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 6, 9, 10, 11, 12, 13, 19, 21, 25, 27, 31, 33, 35, 39, 41, 45, 47, 49, 53, 55, 65, 68, 69, 73, 97, 154, 155, 178, 180, 182, 184, 185, 187, 188, 189, 204, 210, 214, 215, 230, 240, 253, 263, 267, 268, 295] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The changed segments need corrections to a study title and its date range, several measurement definitions, and wording that obscures what is being compared or counted.
+
+- **F35** (major, segment 2): “Dados ... cada um” can make the question sound like it belongs to each data point rather than each dataset. “Colunas explicadas” also drops the explicit promise that every column is explained.  
+  Proposed fix: Conjuntos de dados gratuitos sobre a economia do Bitcoin, sob CC0, para aulas de economia e estatística: cada conjunto traz sua pergunta, uma explicação de cada coluna e código em Python e R.
+- **F36** (major, segment 9): The linked study title replaces the English title instead of retaining it with a bracketed translation. “Moedas minúsculas” suggests physically tiny coins rather than separate pieces of bitcoin with very low value, and “As novas assinaturas” suggests a specific set of new signatures.  
+  Proposed fix: <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold?</a> [Novas assinaturas do Bitcoin custariam mais do que o valor contido em moedas de bitcoin de valor muito baixo? Aqui, uma moeda é uma porção individual de bitcoin.]
+- **F37** (major, segment 10): “As novas assinaturas” makes the hypothetical signatures sound like a specific set already identified, while “uma moeda pequena” can mean a physically small coin rather than a low-value piece of bitcoin.  
+  Proposed fix: <strong>A pergunta.</strong> Novas assinaturas do Bitcoin fariam com que acrescentar uma moeda de bitcoin de baixo valor a uma transação custasse mais do que o valor contido nela?
+- **F38** (major, segment 11): “Cada uma avaliada com uma taxa fixa por mais uma entrada” can be read as valuing the coin itself using a fee. The fee is used to price the cost of adding one input. “Não gastas” also needs the on-chain meaning made clear at its first supplied prose use.  
+  Proposed fix: <strong>O que é medido.</strong> Moedas (saídas de transação ainda não gastas, ou seja, ainda não usadas como entradas em outra transação) por tipo de saída e faixa de valor, com o custo de acrescentar mais uma entrada calculado para cada moeda com base em uma taxa fixa; valores registrados das saídas por formato e faixa
+- **F39** (major, segment 69): “Como um custo único” can suggest a single combined charge. The question asks for a nonrecurring cost calculated separately for each coin.  
+  Proposed fix: Quanto custaria migrar as moedas antigas de bitcoin para novas assinaturas, calculando por moeda um custo que não se repete?
+- **F40** (major, segment 97): “Faixa de tamanho da moeda” can be read as a size in bytes in a description of transaction inputs. The band is based on the coin’s value.  
+  Proposed fix: por faixa de valor da moeda e por período
+- **F41** (major, segment 155): “Percentis calculados sobre o peso do bloco” does not make clear that weight is used to calculate percentiles of fee rates within the block, rather than being the quantity whose percentiles are taken.  
+  Proposed fix: (sats por byte virtual, percentis ponderados pelo peso das transações no bloco, excluída a transação coinbase)
+- **F42** (major, segment 184): “Se testarmos” turns the specified 2027 test into a question conditional on whether the test is run. “Os blocos chegam mais devagar” can also suggest slower propagation rather than longer intervals between blocks.  
+  Proposed fix: No teste com os períodos de 2027, que ninguém viu ainda, as taxas ainda sobem quando os blocos chegam com intervalos maiores?
+- **F43** (critical, segment 187): The Portuguese title omits “In 2014–25,” so when read on its own it presents the finding without the period it covers.  
+  Proposed fix: <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [Em 2014–25, as moedas grandes de bitcoin foram gastas com mais frequência, mas a diferença diminuiu nos últimos anos]
+- **F44** (major, segment 210): “A quantia mantida em moedas” suggests bitcoin being deliberately kept in those coins. The question concerns the quantity of bitcoin those coins contained, not anyone’s holding decision.  
+  Proposed fix: Por que a quantidade de bitcoin contida em moedas de 0,001 a 1 BTC cresceu tanto entre 2016 e 2025?
+- **F45** (major, segment 214): “Com mais frequência para a sua idade” obscures that the comparison takes the coins’ age into account. “Moedas pequenas” also leaves the reader to infer that size refers to bitcoin value.  
+  Proposed fix: <strong>A pergunta.</strong> Gasta-se menos do bitcoin existente do que antes. Então por que as moedas de bitcoin de baixo valor são gastas com mais frequência quando se leva em conta a idade delas?
+- **F46** (critical, segment 230): “Potências de dez de sats, de 0 a 2” can be read as the individual values 1, 10 and 100 sats. The codes identify ranges by order of magnitude.  
+  Proposed fix: abaixo de 1.000 sats (0-2: faixas por ordem de grandeza em sats, de 0 a 2)
+- **F47** (major, segment 240): “Com as saídas gastas em 2009 deduzidas” can imply that the outputs themselves were removed from the aggregate. The correction described in English deducts the spending activity in 2009.  
+  Proposed fix: O mesmo agregado, construído a partir dos mesmos arquivos por faixa, mas descontando as movimentações de saídas ocorridas em 2009.
+- **F48** (critical, segment 253): “Potências de dez de sats, de 0 a 2” can be read as the individual values 1, 10 and 100 sats. The codes identify ranges by order of magnitude.  
+  Proposed fix: abaixo de 1.000 sats (0-2: faixas por ordem de grandeza em sats, de 0 a 2)
+- **F49** (major, segment 263): “Condições de taxa” is unclear in Brazilian Portuguese, and “essas moedas se movem” obscures that the question refers to coins being moved in transactions.  
+  Proposed fix: Que tipos de transações gastam moedas de bitcoin de baixo valor com mais frequência do que antes, e o cenário das taxas muda quando essas moedas são movidas?
+- **F50** (critical, segment 268): “Não coinbase” leaves the sample exclusion unclear: it applies to outputs in a coinbase transaction, not to a separate output type called “coinbase.”  
+  Proposed fix: saídas de transação de 1.000 sats ou mais, que não sejam OP_RETURN nem estejam em uma transação coinbase
+- **F51** (critical, segment 295): “Cerca de duas vezes mais largas” can be read as 200% wider. The English gives a total width of about twice that of the comparison bands.  
+  Proposed fix: saídas nas faixas de referência a 3–5% de distância desses níveis (com cerca do dobro da largura), usadas para descontar o que se esperaria por acaso: proporção líquida de saídas com valor próximo de um valor redondo em dólares = (usd_near − usd_bg / 2) / n
+
+## Minimal-diff review, 2026-12-28
+
+Segments [70] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 70 is faithful enough to publish as a labelled translation.
+
+None.

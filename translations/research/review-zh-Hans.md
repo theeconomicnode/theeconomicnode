@@ -26,3 +26,16 @@ Only after the fixes below. The translation blurs the distinction between null r
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [4, 10, 12, 29] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segments 4 and 29 need corrections to preserve what the English says about source attribution, which results are listed, and what the public protocol ledger records.
+
+- **F8** (major, segment 4): “注明我们所用的数据和前人的研究” says the data and studies are identified, but does not clearly say their sources are credited. “前人的研究” also narrows “earlier work” to other people's research, excluding the project's own prior work and work other than studies.  
+  Proposed fix: 并注明所用数据的来源，以及所用既有工作的出处。
+- **F9** (major, segment 4): “发现不如预期的研究” can mean studies whose findings were disappointing or inferior. The English says that results are listed even when the researchers found less than they expected.  
+  Proposed fix: 按时间从新到旧排列；没有任何发现或实际发现少于我们预期的研究结果也一并列出。
+- **F10** (major, segment 29): “每项已发布研究方案的指纹” can be read as the fingerprint of each published protocol. In the English, it is the study that has been published; the ledger lists the fingerprint of that study's protocol.  
+  Proposed fix: 我们的公开方案账本列出每项已发布研究所用方案的指纹和该方案的实际日期，并注明该方案的比特币时间戳是在运行之前还是之后打下的。

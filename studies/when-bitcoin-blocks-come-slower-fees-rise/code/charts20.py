@@ -156,7 +156,7 @@ def descs(d):
     return {
         'supply': f'Line chart of blocks per day in each two-week difficulty period, 2016 to 2024, against the target of 144. Periods range from {min(q["bpd"] for q in per):.0f} to {max(q["bpd"] for q in per):.0f} blocks a day.',
         'scatter': f'Scatter of {d["n_pairs"]} pairs of consecutive difficulty periods, 2016 to 2024: change in the pace of blocks across, slower to the right, and change in the median fee rate up. Points slope up to the right; the fitted line, controlling for the bitcoin price change, has a slope of {p["slope_fr50"]:.1f} (95% interval {c["slope_fr50"][0]:.1f} to {c["slope_fr50"][1]:.1f}).',
-        'ends': 'Bar chart with 95% intervals of how much higher the fee rate was when blocks came 10% slower: ' + ', '.join(
+        'ends': 'Bar chart with 95% intervals of how much higher the fee rate was with 10% fewer blocks a day, 2016 to 2024: ' + ', '.join(
             f'{lab} +{slower10(p["slope_" + q]):.0f}% ({min(slower10(e) for e in c["slope_" + q]):.0f}% to {max(slower10(e) for e in c["slope_" + q]):.0f}%)'
             for q, lab in (('fr10', 'cheap end'), ('fr50', 'middle (median)'), ('fr90', 'dear end'))) + '.',
         'open': f'Dot chart with 95% intervals, as shares of the usual fee response, with a shaded zone from -25% to +25%: fuller blocks {p["full_diff_rel"] * 100:.0f}% ({c["full_diff_rel"][0] * 100:.0f}% to {c["full_diff_rel"][1] * 100:+.0f}%); concentration, low bound {p["hhi_rel_hl"] * 100:+.0f}% ({c["hhi_rel_hl"][0] * 100:.0f}% to {c["hhi_rel_hl"][1] * 100:+.0f}%); concentration, high bound {p["hhi_rel_hu"] * 100:+.0f}% ({c["hhi_rel_hu"][0] * 100:+.0f}% to {c["hhi_rel_hu"][1] * 100:+.0f}%). None settles its question.'}

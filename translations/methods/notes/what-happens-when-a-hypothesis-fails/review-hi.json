@@ -1,7 +1,7 @@
 {
  "page": "/methods/notes/what-happens-when-a-hypothesis-fails/",
  "lang": "hi",
- "translation_sha256": "3e00743faf26a2c6aee3f0b34470aaacea6b43495962d09bbfb17a3ad4de406c",
+ "translation_sha256": "df91da71fc73c97f92267abb0d7254913014c58d1e11837129849d42e429553f",
  "source_sha256": "f3e777527b8cc364525c3aa8dfab36400909658efd1e0a7095782c628fb054f5",
  "round": 3,
  "reviewer": "openai",
@@ -43,12 +43,84 @@
    "segment": 16,
    "problem": "“इसके पहले फ़्रीज़ किए गए परीक्षण” can mean a test frozen earlier, rather than the study’s first frozen test.",
    "fix": "इस अध्ययन में जिस परीक्षण को सबसे पहले फ़्रीज़ किया गया था, उसमें bitcoin के लिए भी यही पूर्वानुमान था: छोटे आकार के कॉइन बड़े आकार के कॉइन की तुलना में अधिक बार खर्च होंगे।"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“दोनों स्थितियों में” can be read as covering only right and wrong predictions, leaving the explicitly mentioned unclear outcome outside the publication rule.",
+   "fix": "परिणाम जो भी हो, हम उसे प्रकाशित करते हैं।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“क्या सही, गलत या अस्पष्ट माना जाता” reads like an unfinished statement about customary classification. The English says the team writes down in advance what result will count in each category.",
+   "fix": "हर परीक्षण से पहले हम लिख लेते हैं कि हमें किस परिणाम की उम्मीद है और किस परिणाम पर पूर्वानुमान को सही, गलत या अस्पष्ट माना जाएगा।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“बड़ी राशियों में bitcoin छोटी राशियों के bitcoin की तुलना में” obscures that the comparison is between how often large and small amounts were moved. The explanation also introduces “चेन” without the required first-use gloss.",
+   "fix": "डेटा में इसका उलटा दिखा: बिटकॉइन की बड़ी राशियाँ छोटी राशियों की तुलना में अधिक बार खर्च हुईं (यानी चेन—बिटकॉइन के सार्वजनिक लेनदेन रिकॉर्ड—पर आगे भेजी गईं; ज़रूरी नहीं कि किसी को भुगतान हुआ हो)।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 18,
+   "problem": "The bracketed title uses “कॉइन” instead of the fixed term “सिक्के” and renders “move faster” as “ज़्यादा तेज़ी से खर्च होते हैं,” which can be read as faster payment rather than faster movement.",
+   "fix": "[बिटकॉइन के बड़े सिक्के ज़्यादा जल्दी आगे भेजे जाते हैं, लेकिन अंतर घटा है]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“इसके पहले फ़्रीज़ किए गए परीक्षण” can mean a previously frozen test rather than the first frozen test. “छोटे आकार के कॉइन” also uses the wrong fixed term and can suggest physical size rather than the amount in each separate piece of bitcoin.",
+   "fix": "इस अध्ययन में सबसे पहले फ़्रीज़ किए गए परीक्षण का पूर्वानुमान था कि बिटकॉइन में भी यही होगा: कम राशि वाले सिक्के (बिटकॉइन के अलग-अलग हिस्से) ज़्यादा राशि वाले सिक्कों की तुलना में अधिक बार खर्च होंगे।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 22,
+   "problem": "In the bracketed title, “bitcoin में आँका जाता है” can mean being valued or appraised in bitcoin. “Priced in bitcoin” specifically asks what currency prices are set in.",
+   "fix": "[क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सभी कीमतें डॉलर में तय होती हैं?]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 22,
+   "problem": "“राउंड होती हैं,” “डॉलर की गोलाई आगे है,” and “bitcoin अब भी आगे है” obscure what was measured. The study counts how often recorded amounts are round in each currency, not how often someone rounds them. Which currency leads among small outputs in 2025 depends on the bitcoin threshold.",
+   "fix": "में पूछा गया कि क्या छोटी ऑन-चेन राशियों में अब गोल संख्याएँ बिटकॉइन की तुलना में डॉलर में अधिक बार दिखती हैं। जवाब इस पर निर्भर करता है कि किसी राशि को बिटकॉइन में कब गोल माना जाए। अगर बिटकॉइन में गोल राशि की कसौटी 10,000 sats (एक sat बिटकॉइन का सौ मिलियनवाँ हिस्सा है) के ठीक गुणज हैं, तो 2025 के छोटे आउटपुट में डॉलर में गोल राशियाँ अधिक बार दिखती हैं। 1,000 sats के गुणजों वाली अधिक बारीक कसौटी पर बिटकॉइन में गोल राशियाँ अब भी अधिक बार दिखती हैं।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 34,
+   "problem": "The bracketed title uses the correct “सिक्के,” but “ज़्यादा तेज़ी से खर्च होते हैं” still suggests faster spending or payment, rather than the faster movement named in the English title.",
+   "fix": "[बिटकॉइन के बड़े सिक्के ज़्यादा जल्दी आगे भेजे जाते हैं, लेकिन अंतर घटा है]",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
  "responses": {
   "F1": "rejected: longer description would exceed the length limit; 'सीमित' is the glossary-consistent rendering of narrower; round 3.",
-  "F2": "rejected: 'पहले फ़्रीज़ किए गए परीक्षण' is a direct rendering of 'first frozen test' and is clear in context; round 3."
+  "F2": "rejected: 'पहले फ़्रीज़ किए गए परीक्षण' is a direct rendering of 'first frozen test' and is clear in context; round 3.",
+  "F3": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F4": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F5": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F6": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F7": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F8": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F9": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F10": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -67,7 +139,8 @@
     41,
     49
    ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "a53b701017e7d2f32492c8ba2d469f43f8e0ae2b1400ca2604fa76faabdc715d",
@@ -76,7 +149,106 @@
    "delta": [
     5
    ],
-   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)"
+   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "3e00743faf26a2c6aee3f0b34470aaacea6b43495962d09bbfb17a3ad4de406c",
+   "date": "2026-12-28",
+   "segments": 5,
+   "delta": [
+    5,
+    6,
+    18,
+    22,
+    34
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "d5232f77bb1f",
+  "898fbd513fec",
+  "a00f4622c98c",
+  "45194e6f810b",
+  "2a3d2881e685",
+  "cbc543844782",
+  "f992e606b7b9",
+  "737fde34e565",
+  "3d3d640df04a",
+  "5dd63e714fa5",
+  "fa9d816c7a39",
+  "897426747fa7",
+  "72db42e220ef",
+  "980f97b931c6",
+  "0707c9b1bcef",
+  "17de448d15bb",
+  "1f1b2623e685",
+  "46a5cf9192f6",
+  "82f15b3665e0",
+  "88d7d8ca63c1",
+  "7a374f5ad406",
+  "f3d9f54f5271",
+  "3dedf80824ba",
+  "2bb864db0a4a",
+  "12c7f51a2a80",
+  "f74df71283d5",
+  "df56b9980b5c",
+  "815ebf929421",
+  "b86b86b55149",
+  "55968c2ab54f",
+  "9b861aad11b7",
+  "9c9aba95c567",
+  "707d4ec57238",
+  "82cc429a3492",
+  "25739e73c84d",
+  "505930d64460",
+  "53a1e482274b",
+  "a41f44efdace",
+  "67e8651336f0",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "9792c7d6a47d"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    1,
+    4,
+    5,
+    6,
+    8,
+    18,
+    22,
+    34,
+    40,
+    41,
+    49
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13711,
+   "tokens_out": 4613,
+   "cost_usd": 0.0368,
+   "verdict": "Only after the fixes below. The Hindi needs to preserve the rule for publishing results regardless of outcome, describe the dollar and bitcoin comparisons as measurements of recorded amounts, and use the fixed terminology for bitcoin coins.",
+   "findings": [
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9",
+    "F10"
+   ]
   }
  ]
 }

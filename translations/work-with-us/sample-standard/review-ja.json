@@ -1,0 +1,401 @@
+{
+ "page": "/work-with-us/sample-standard/",
+ "lang": "ja",
+ "translation_sha256": "34b86c5095882e41fcd2f70aba439d1751a0d86962a9c26910e17ebbf9bc131d",
+ "source_sha256": "c44bb54890c461c08f01402a727533ffd22d968dda1d69cc9aaf751e212a9e64",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-28",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 79028,
+ "tokens_in": 19799,
+ "tokens_out": 11167,
+ "cost_usd": 0.0756,
+ "usage": {
+  "prompt_tokens": 19799,
+  "completion_tokens": 11167,
+  "total_tokens": 30966,
+  "prompt_tokens_details": {
+   "cached_tokens": 10943,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5993,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. Several passages turn a bitcoin amount into a count of coins. The translation also needs to distinguish comparisons between size groups from changes over time, and visible lock patterns from actual key use.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "「複数鍵ロック」 is an unexplained compound in a standalone title. It does not tell a general reader what makes the lock multi-key.",
+   "fix": "標準調査のサンプル：額の大きいビットコインのコインと、複数の鍵を指定するロック"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "The standalone description uses 「ビットコインのコインが大きさによって」 without explaining what a coin is or that its size is the amount of bitcoin it contains. A reader could take it to mean a whole bitcoin.",
+   "fix": "標準調査の報告書サンプルです。クライアントは、コイン（ビットコインの個別のひとまとまり）に含まれるビットコインの量によって、どのようなロックが使われているかを尋ねます。根拠となるのは、公開ブロックチェーンを分析した当方の公表済みの研究です。"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "「額の大きいコインほど、…ロックを使う傾向」 drops “Bitcoin” from the heading and makes the coins the users of the locks.",
+   "fix": "額の大きいビットコインのコインほど、複数の鍵を指定するロックが使われている割合は高いのでしょうか？"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "「0.1〜1コイン」 counts coins instead of specifying how much bitcoin each coin contains. 「割合が高くなりました」 can also read as an increase over time rather than a higher share within each period.",
+   "fix": "<strong>1. 中程度のコインでは、複数の鍵を指定するロックがより高い割合で見られました。</strong>検証した三つの期間すべてで、複数の鍵を指定するロックが見られた割合は、0.01ビットコイン未満のコインよりも、0.1〜1ビットコインのコインのほうが高い値でした。"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 13,
+   "problem": "「見えにくくなる」 weakens the measurement limitation: the English says newer formats can hide some locks, not merely make them harder to see.",
+   "fix": "新しい形式のコインでは、複数の鍵を指定するロックの一部が見えなくなることがあるため、差が縮まったことは、こうしたロックの使用が減ったことを測定した結果ではありません。"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 15,
+   "problem": "「単独コインの使用」 sounds like use of a type of coin called a 「単独コイン」. “Single-coin” describes how the coins were spent, not what kind of coin they were.",
+   "fix": "主な比較：単独で使われたコインのうち、複数の鍵を指定するロックが見られた割合。極小のコインは0.01ビットコイン未満、中程度のコインは0.1〜1ビットコインです。"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 20,
+   "problem": "「割合が高くなりました」 makes the standalone chart title sound as though the share increased. The finding is that it was higher for mid-sized coins than for tiny coins in each period.",
+   "fix": "ビットコインでは、三つの期間すべてで、極小のコインよりも中程度のコインで、複数の鍵を指定するロックが高い割合で見られました"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 22,
+   "problem": "The standalone alt text omits “Bitcoin” from 「単独で使われたコイン」, and its final sentence weakens “may hide” to 「見えにくくなっているかもしれません」. The limitation is that some locks may not have been visible at all.",
+   "fix": "単独で使われたビットコインのコインのうち、複数の鍵を指定するロックが見られた割合を示す棒グラフ。極小のコイン（0.01ビットコイン未満）：2017〜2019年は5.0%、2020〜2022年は4.1%、2023〜2025年は0.5%。中程度のコイン（0.1〜1ビットコイン）：同じ順に21.0%、23.7%、11.1%。2023〜2025年には、新しい形式のコインでは一部のロックが見えていなかったかもしれません。"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 26,
+   "problem": "The standalone caption starts with 「極小のコイン」 and never identifies them as Bitcoin coins. 「それがより多く見られました」 can also suggest a larger absolute count rather than a higher share.",
+   "fix": "ビットコインの極小のコインでは、複数の鍵を指定するロックはほとんど見られませんでした。2017年から2025年にかけて、そうしたロックが見られた割合は中程度のコインのほうが高い値でした。2023〜25年は、新しい形式のために一部のロックが見えていなかったかもしれません。人や富ではなく、2025年12月17日までに単独で使われたコインを数えています。"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 29,
+   "problem": "「より複雑な鍵の構成を使うのは、額の大きいコインのほうでしょうか」 omits Bitcoin and asks which coins use complex arrangements rather than whether those arrangements are more common among larger Bitcoin coins.",
+   "fix": "「額の大きいビットコインのコインほど、より複雑な鍵の構成が使われている割合は高いのでしょうか。その関係は時間とともにどう変わっていますか？」"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 31,
+   "problem": "「単独コインの使用」 obscures which observations the question is about: cases where a coin was spent on its own.",
+   "fix": "単独で使われたコインのうち、複数の鍵を指定するロックが見られた割合は、コインの大きさによってどう異なり、ある期間から次の期間へとどう変わりましたか？"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 37,
+   "problem": "The parenthetical 「単独コインの使用」 introduces a misleading label at the definition of the unit of analysis. It is the spend that involves just one coin; 「単独コイン」 is not a coin type.",
+   "fix": "単独で使われたコイン（コイン1個だけが使われたケース）"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 39,
+   "problem": "「複数の鍵（マルチシグ）」 attaches the technical name to the keys themselves. “Multisig” describes the lock.",
+   "fix": "そうして単独で使われたコインのうち、複数の鍵を指定するロック（マルチシグ）が見られた割合"
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 43,
+   "problem": "「0.1〜1コイン」 makes the first test compare against a count of coins rather than the group containing 0.1 to 1 bitcoin per coin.",
+   "fix": "一つ目は、最小のグループから0.1〜1ビットコインのコインのグループにかけて、割合が上がるかどうかを調べる検証です。"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 46,
+   "problem": "「単独コインの使用を分類しました」 presents the object of classification as uses of a coin type, not observations involving coins spent on their own.",
+   "fix": "<strong>公開ブロックチェーンをスキャンし、単独で使われたコインを分類しました。</strong>分類の基準は、コインの大きさ、期間、各コインで見られたロックです。"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 47,
+   "problem": "「ロックを見えにくくする」 understates why Taproot is an alternative measurement case: it can make a multi-key lock unobservable.",
+   "fix": "<strong>結果を検証しました。</strong>各期間に加え、コインの大きさをビットコインではなくドルで測る場合や、複数の鍵を指定するロックが見えなくなることのある新しい形式（Taproot）を考慮する場合についても検証しました。"
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 50,
+   "problem": "「割合が高くなりました」 describes a rise, not the higher share reported for the mid-sized group. The heading also leaves out Bitcoin.",
+   "fix": "ビットコインでは、中程度のコインで複数の鍵を指定するロックがより高い割合で見られました"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 51,
+   "problem": "「0.1〜1コインの21.0%」 attaches 21.0% to a count of coins rather than to the group whose individual coins contain 0.1 to 1 bitcoin. 「検証は…成り立ちました」 also makes the test itself, rather than the prediction it tested, sound as though it held.",
+   "fix": "2017〜19年には、0.1〜1ビットコインのコインの21.0%に複数の鍵を指定するロックが見られ、0.01ビットコイン未満のコインでは5.0%でした。2020〜22年の割合は23.7%と4.1%、2023〜25年は11.1%と0.5%でした。研究の一つ目の検証で調べた予測は、三つの期間すべてで成り立ちました。"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 52,
+   "problem": "「単独コインの使用」 obscures the denominator in the table heading, and the heading does not identify Bitcoin as the subject.",
+   "fix": "単独で使われたビットコインのコインのうち、複数の鍵を指定するロックが見られた割合（コインの大きさ別・期間別）"
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 58,
+   "problem": "「1〜10コイン」 changes the size group of 1 to 10 bitcoin per coin into a count of 1 to 10 coins.",
+   "fix": "1〜10ビットコインのコインでロックが見られた割合は、中程度のコインでの割合に近く、それより大きいグループでは概して低い値でした。"
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 60,
+   "problem": "「複数の鍵による使用が一つの鍵による使用に見える」 can be read as a comparison of how many keys actually signed. The limitation concerns what kind of lock the spend appears to show.",
+   "fix": "新しいコインの形式であるTaprootでは、複数の鍵を指定するロックが使われていても、コインが使われたときに鍵を一つだけ指定するロックのように見えることがあります。そのため、2023〜25年の割合は下限です。"
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 63,
+   "problem": "「単独コインの使用」 obscures what is counted. The heading should identify Bitcoin and distinguish the denominator from the grouping variable, the coin’s dollar value on the day.",
+   "fix": "単独で使われたビットコインのコインのうち、複数の鍵を指定するロックが見られた割合（コインのその日のドル換算額別）"
+  },
+  {
+   "id": "F23",
+   "severity": "critical",
+   "segment": 72,
+   "problem": "「極小のコインの、2017〜19年が4.2倍」 leaves the denominator of the ratios unclear. 「極小のコインの割合が0.5%に下がった」 can likewise be read as a drop in the prevalence of tiny coins, rather than a drop in the share of tiny coins showing a multi-key lock.",
+   "fix": "<strong>比率。</strong>複数の鍵を指定するロックが見られた割合は、中程度のコインでは極小のコインに比べ、2017〜19年に4.2倍（95%区間3.4〜5.0）、2020〜22年に5.8倍（5.2〜6.3）、2023〜25年に23.7倍（20.0〜28.4）でした。研究は、意味のある差とみなす条件を、比率が少なくとも2であることと定めていました。2023〜25年の比率が大きいのは、極小のコインでこうしたロックが見られた割合が0.5%に下がったためです。この期間の比率が大きいからといって、パターンが強まったわけではありません。"
+  },
+  {
+   "id": "F24",
+   "severity": "critical",
+   "segment": 75,
+   "problem": "「1〜10コイン」 and 「10〜100コイン」 are counts, not amounts of bitcoin per coin. 「この最後の数値0.30」 also calls 0.30 the last value even though it is the second value listed for the last size group.",
+   "fix": "<strong>中程度より上。</strong>1〜10ビットコインのコインでの割合は、三つの期間で中程度のコインの割合の1.06倍、1.03倍、0.96倍で、上限は1.0〜1.2付近でした。10〜100ビットコインのコインでは0.6〜0.8倍でした。100ビットコイン以上のコインでは1.01倍、0.30倍、0.79倍でした。この最後のグループの2020〜22年の比率（0.30）の区間は0.21〜0.42でした。"
+  },
+  {
+   "id": "F25",
+   "severity": "critical",
+   "segment": 76,
+   "problem": "「Taprootによる一つの鍵の使用」 obscures that the scenario starts with spends observed as one-key spends. The percentages are shares within the size groups, and 「差がないことを含みます」 should say explicitly that the interval includes zero. Finally, 「パターンは変わりません」 suggests no change at all; the English says the pattern still holds under the scenario.",
+   "fix": "<strong>Taprootの仮定シナリオ。</strong>このシナリオは上限を見る感度テストであり、隠れていたロックの数の推定ではなく、逆転を確立するものでもありません。2023〜25年に、Taprootで鍵が一つだけのように見えた使用のすべてで、実際には複数の鍵を指定するロックが隠れていたとすると、そのようなロックの割合は極小のコインで18.4%、中程度のコインで15.9%に達することになります。その差は−2.6パーセントポイントで、区間は−8.1〜2.4パーセントポイントと、差がないことを示すゼロを含みます。したがって、2023〜25年の結果は、実際の変化ではなく測定の限界を反映しているかもしれません。2017〜2022年については、この仮定を置いても同じパターンが見られます。"
+  },
+  {
+   "id": "F26",
+   "severity": "critical",
+   "segment": 78,
+   "problem": "「コインは保有ではありません」 contrasts a coin with the act of holding. The limitation is that a single recorded coin does not represent an owner's holdings.",
+   "fix": "<strong>所有と総保有量。</strong>コイン1個は、所有者の保有分全体を表すものではありません。一人の所有者が複数のコインを保有することも、取引所やウォレットサービスが多くの人に代わってコインを使うこともあります。"
+  },
+  {
+   "id": "F27",
+   "severity": "critical",
+   "segment": 81,
+   "problem": "「ビットコイン全体の割合」 drops “held” and leaves the denominator of the limitation unclear.",
+   "fix": "<strong>一度も使われていないコイン。</strong>数えているのは使われたコインだけなので、この割合は保有されているビットコイン全体に対する割合ではありません。"
+  },
+  {
+   "id": "F28",
+   "severity": "critical",
+   "segment": 82,
+   "problem": "「複数の鍵として数え」 suggests that the classifier counts keys. It counts the one-of-many lock pattern as a multi-key pattern. The Bitcoin term “script” must also remain unchanged.",
+   "fix": "<strong>技術メモ。</strong>分類器は、複数の鍵のうち一つで足りるパターンも、複数の鍵を指定するロックとして数えます。一方、Taprootのscriptの一種は検出しません。"
+  },
+  {
+   "id": "F29",
+   "severity": "major",
+   "segment": 84,
+   "problem": "「観察された大きさのパターン」 can mean the distribution of coin sizes rather than the observed relationship between size and lock type. 「コインを管理する」 also loses the distinction between services that hold coins for people and the service-controlled coins that the proposed investigation would need to identify.",
+   "fix": "さらなる調査では、コインの大きさと観察されたロックの種類との関係が、多くの人に代わってコインを保有する取引所などのサービスとどの程度関連しているかを調べられるかもしれません。そのためには、サービスが管理するコインとそれ以外のコインを分けられる証拠が必要ですが、ブロックチェーンだけでは確実には得られません。この問いは、この研究では検証していません。"
+  },
+  {
+   "id": "F30",
+   "severity": "critical",
+   "segment": 87,
+   "problem": "「どの大きさのコインも、中程度のコインより50%以上上がらない」 makes the criterion sound as though the coins or their value must not rise. The 50% threshold compares multi-key-lock shares. 「区間が差なしを上回り」 should also make clear that the entire interval is above the no-difference value.",
+   "fix": "<strong>実行の前に固定した検証。</strong>中程度のコインの割合が極小のコインの割合の少なくとも二倍で、区間全体が差なしを示す値を上回り、かつ、1ビットコインを超えるどのグループでも、複数の鍵を指定するロックが見られた割合が中程度のコインの割合を50%以上上回らないこと。書面のプロトコルのタイムスタンプ記録の日付は2026年12月19日で、実行より前です。研究は2026年12月22日に公表されました。"
+  },
+  {
+   "id": "F31",
+   "severity": "major",
+   "segment": 94,
+   "problem": "「区間は…再実行できません」 treats the intervals as something that can be run. The limitation is that their calculation cannot be reproduced from the package alone. 「チェーン」 also needs to be identified as the blockchain on first use.",
+   "fix": "スキャンが書き出した日ごとの件数は公表されていないため、パッケージだけでは区間を再計算できません。コードとフルノードがあれば、チェーン（ブロックチェーン）のデータからスキャン全体を再実行できます。"
+  },
+  {
+   "id": "F32",
+   "severity": "major",
+   "segment": 96,
+   "problem": "「任意の30分の通話」 can read as any 30-minute call rather than a call the client may choose to have.",
+   "fix": "数字は公表済みの研究のものです。クライアント向け報告書には、コード、データの抜粋、出典が付きます。ご希望に応じて30分の通話も行います。報告書には、ブロックチェーンでは答えられない点も明記します。"
+  },
+  {
+   "id": "F33",
+   "severity": "critical",
+   "segment": 97,
+   "problem": "「早い時期に」 leaves the trigger for immediate publication vague. “Sooner” means before the stated six-month publication point.",
+   "fix": "納品から六か月が経つ前にクライアントが結果を公に引用または使用した場合は、直ちに公表します。"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: the fix is longer and would break the 40/110 title and description limits; the term is already glossed in the body",
+  "F2": "rejected: the fix is longer and would break the 40/110 title and description limits; the term is already glossed in the body",
+  "F3": "rejected: heading already says コイン and the question keeps the English hedge (傾向がある); bitcoin is named in the title and first paragraph",
+  "F6": "rejected: 'single-coin spend' is rendered 単独で使われたコイン/単独コインの使用 consistently across the page; the meaning is stated in the definition segment, so no change",
+  "F10": "rejected: quoted reader question; kept close to the English wording",
+  "F11": "rejected: 'single-coin spend' is rendered 単独で使われたコイン/単独コインの使用 consistently across the page; the meaning is stated in the definition segment, so no change",
+  "F12": "rejected: 'single-coin spend' is rendered 単独で使われたコイン/単独コインの使用 consistently across the page; the meaning is stated in the definition segment, so no change",
+  "F13": "rejected: マルチシグ is the glossary term and the lock is named in the same phrase; no change in meaning",
+  "F15": "rejected: 'single-coin spend' is rendered 単独で使われたコイン/単独コインの使用 consistently across the page; the meaning is stated in the definition segment, so no change",
+  "F19": "rejected: 'single-coin spend' is rendered 単独で使われたコイン/単独コインの使用 consistently across the page; the meaning is stated in the definition segment, so no change",
+  "F21": "rejected: the sentence already says the spend looks like a one-key spend, which is the English; no change in scope",
+  "F22": "rejected: 'single-coin spend' is rendered 単独で使われたコイン/単独コインの使用 consistently across the page; the meaning is stated in the definition segment, so no change",
+  "F23": "rejected: wording preference; the Japanese keeps the English meaning and the glossary term, and a longer rewrite adds no accuracy",
+  "F26": "rejected: wording preference; the Japanese keeps the English meaning and the glossary term, and a longer rewrite adds no accuracy",
+  "F28": "rejected: 'script' stays untranslated per glossary; the sentence keeps the English counting rule",
+  "F29": "rejected: wording preference; the Japanese keeps the English meaning and the glossary term, and a longer rewrite adds no accuracy",
+  "F32": "rejected: 任意 reads as 'optional' in Japanese business use; no change in meaning",
+  "F4": "fixed: wording corrected in the Japanese text",
+  "F5": "fixed: wording corrected in the Japanese text",
+  "F7": "fixed: wording corrected in the Japanese text",
+  "F8": "fixed: wording corrected in the Japanese text",
+  "F9": "fixed: wording corrected in the Japanese text",
+  "F14": "fixed: wording corrected in the Japanese text",
+  "F16": "fixed: wording corrected in the Japanese text",
+  "F17": "fixed: wording corrected in the Japanese text",
+  "F18": "fixed: wording corrected in the Japanese text",
+  "F20": "fixed: wording corrected in the Japanese text",
+  "F24": "fixed: wording corrected in the Japanese text",
+  "F25": "fixed: wording corrected in the Japanese text",
+  "F27": "fixed: wording corrected in the Japanese text",
+  "F30": "fixed: wording corrected in the Japanese text",
+  "F31": "fixed: wording corrected in the Japanese text",
+  "F33": "fixed: wording corrected in the Japanese text"
+ },
+ "read_segments": [
+  "2e3e820e033d",
+  "c6f8f98c53f2",
+  "1075c41feaa1",
+  "dc52fbff1893",
+  "b39f55e09b8f",
+  "d2d8214064d1",
+  "cf11ae66cbdc",
+  "a2c088f4381b",
+  "2998563d0cb5",
+  "75f9fe164856",
+  "223a4a12d614",
+  "a4514489d17b",
+  "138055004941",
+  "99986ad99fdd",
+  "dd0bb2db4ce2",
+  "8318ef6c7fc2",
+  "016f72a7dea1",
+  "676d210b81b4",
+  "83097d04144c",
+  "0d64a78b2c32",
+  "820c95d9efa2",
+  "5dddd29221c4",
+  "5d0db9e13187",
+  "cde30e762269",
+  "d575fd519ba3",
+  "6a8c18cdc5a0",
+  "5a09982090bc",
+  "6adc82b4b4df",
+  "c501462d30dc",
+  "4c419f050aac",
+  "2df2337a6ec7",
+  "8bc10a8788ca",
+  "2832c37c1388",
+  "8318ef6c7fc2",
+  "756e1edaaaf4",
+  "545529762e9c",
+  "41e87f33ab2d",
+  "0204f788f51b",
+  "4a8b4d1c7cbb",
+  "82faab0314a8",
+  "6db405e833a1",
+  "cb59288d49aa",
+  "dc4c03cff027",
+  "de28cbbfa491",
+  "5eb57e48a591",
+  "ddea4d5c627c",
+  "1bba92b669c8",
+  "aeaa1441e8d1",
+  "39d97db3e67b",
+  "492ced5aa69d",
+  "c9aa86848a15",
+  "275a8a08a560",
+  "279a18f72d49",
+  "bfef7744de12",
+  "c7d4ba92680c",
+  "a89c952d3702",
+  "bd77779795df",
+  "c331e6c9e16d",
+  "28d17437c7a0",
+  "6534326ff7d2",
+  "bbc16a55b4a5",
+  "b683024b58f2",
+  "4391efd6b132",
+  "f6981c878deb",
+  "c3ed528cc55b",
+  "71739e747de2",
+  "471d38c7070e",
+  "93d01c13ab10",
+  "b2296f317966",
+  "a56284ff5c1b",
+  "392ebda41758",
+  "912a9be70735",
+  "85dbfc29e07a",
+  "c8cf685d822b",
+  "8dd257fc37b4",
+  "b2e6e7c2f020",
+  "8db963e76d4c",
+  "c425cb506b23",
+  "cf70de46c474",
+  "6bffc8ec1cba",
+  "24f3677b194e",
+  "a7ca0334112c",
+  "df1b9e8aff92",
+  "e638ddf32fd4",
+  "13a07375cab4",
+  "8e669c2d7fe5",
+  "3cd341ebb8fa",
+  "b4b0bb35357e",
+  "be9d3f7e53b0",
+  "c838015995b2",
+  "5f0dd3e3140f",
+  "14a35de121d8",
+  "8b5cd6d4f6f4",
+  "f3411458481a",
+  "4ea23ef01047",
+  "a11cf9429cb4",
+  "09c14b465bc2",
+  "816bfc2578c7"
+ ]
+}

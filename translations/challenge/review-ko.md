@@ -24,3 +24,12 @@ Outside AI review, not peer review. Round 1 of at most 1. Reviewer gpt-6.2-sol (
 ## Could not verify
 
 - 16번의 “volume”이 제출 건수와 목소리의 크기 중 한쪽만을 뜻하는지는 원문만으로 확정할 수 없습니다.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [5] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Only after the fix below. Segment 5 makes a general invitation to write to the team sound like a request to send a letter.
+
+- **F7** (major, segment 5): “편지를 보내 주십시오” asks readers to send a letter. “Write to us” does not specify a letter or any particular format.  
+  Proposed fix: Replace “본인의 말로 편지를 보내 주십시오” with “본인의 말로 적어 저희에게 보내 주십시오”.

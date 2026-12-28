@@ -24,3 +24,12 @@ Only after the fixes below. The MIT notice requirement is tied to the amount of 
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [13] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Only after the fix below. The translation makes the placement requirement more restrictive than the English does.
+
+- **F7** (major, segment 13): “在……副本中保留” suggests that the notice must be inside the copy. The English says to keep it “with” the copy, so a separate accompanying notice is also allowed.  
+  Proposed fix: 请将版权和许可声明与包含代码实质性部分的副本一并保留。

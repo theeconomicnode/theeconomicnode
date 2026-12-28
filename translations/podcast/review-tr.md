@@ -30,3 +30,16 @@ Only after the fixes below. The Turkish episode titles must preserve the fee-sha
 ## Could not verify
 
 - The English titles in segments 18 and 19 do not specify the exact measure behind “more” or “less”. The proposed fixes keep that comparison general.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [12, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 12 needs to preserve the hypothetical question and the required English-title citation format. Segment 16 needs to retain the numeral in the Turkish title itself.
+
+- **F10** (critical, segment 12): “Daha pahalıya mal olur mu?” can read as a general question about cost rather than the hypothetical comparison in “Would … cost more than …?” The phrase “küçücük coin'lerin içerdiğinden” also leaves the quantity being compared implicit.  
+  Proposed fix: Bitcoin'de yeni imzalar kullanılsaydı, bunların maliyeti çok düşük tutarlı coin'lerde (ayrı bitcoin parçalarında) bulunan bitcoin miktarını aşar mıydı?
+- **F11** (major, segment 12): The study link gives only the Turkish title. References to the project's own pages must keep the exact English title followed by the Turkish translation in square brackets, as the other episode links do.  
+  Proposed fix: Set the link text to: Would new Bitcoin signatures cost more than tiny coins hold? [Bitcoin'de yeni imzalar kullanılsaydı, bunların maliyeti çok düşük tutarlı coin'lerde (ayrı bitcoin parçalarında) bulunan bitcoin miktarını aşar mıydı?]
+- **F12** (major, segment 16): “Elli dolar” spells out the example written as “$50” in the source. The numeral appears in the retained English title but must also appear in the standalone Turkish title.  
+  Proposed fix: Replace the bracketed translation with [Bitcoin tutarları, 50 ABD doları gibi yuvarlak dolar tutarlarına denk geliyor mu?]
