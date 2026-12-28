@@ -2829,7 +2829,7 @@ def study_head(entry, sj, files, head_doc=''):
            'about': entry.get('territory', ''), 'inLanguage': 'en-GB', 'isAccessibleForFree': True, 'license': LICENCE_URL,
            'author': {'@id': b + '/#org'}, 'publisher': {'@id': b + '/#org'},
            # The study's own big-number card (1200x675, also its og:image), so Google's article image matches the share image.
-           'image': {'@type': 'ImageObject', 'url': url + 'cards/discovery.png', 'width': png_size(os.path.join(dest, 'cards', 'discovery.png'))[0], 'height': png_size(os.path.join(dest, 'cards', 'discovery.png'))[1]} if 'cards/discovery.png' in files else b + S['og_image'],
+           'image': {'@type': 'ImageObject', 'url': url + 'cards/discovery.png', 'width': png_size(os.path.join(ROOT, 'studies', sj['slug'], 'cards', 'discovery.png'))[0], 'height': png_size(os.path.join(ROOT, 'studies', sj['slug'], 'cards', 'discovery.png'))[1]} if 'cards/discovery.png' in files else b + S['og_image'],
            'isBasedOn': {'@id': url + '#dataset'}, 'mainEntityOfPage': url, 'isPartOf': {'@id': b + '/#website'}}
     ids = []
     if doi:
