@@ -258,7 +258,7 @@ class DiscoveryTests(unittest.TestCase):
         doc, size, alt = card.discovery_card({'number': 'N', 'sentence': 'S.', 'caveat': 'C.', 'title': 'Why?', 'takeaway': 'A short takeaway.',
                                               'url': 'https://theeconomicnode.com/research/s/', 'shape': 'link'})
         self.assertEqual(size, (1200, 630))
-        self.assertIn('Read the full study', doc)
+        self.assertIn('Full study here', doc)
         self.assertIn('A short takeaway.', alt)
         self.assertIn("What it doesn't show: C.", alt)
 

@@ -367,7 +367,7 @@ def short_url(study_dir):
     import shortlink
     code = shortlink.code(os.path.basename(os.path.normpath(study_dir)))
     if not code: sys.exit(f'{study_dir}: no short address yet (the study is not in studies.json); a card would print /s/None. Register it first.')
-    return SITE_HOST + f'/s/{code}'
+    return SITE_HOST + f'/{code}'   # no "/s/" since Dec 28, 2026
 
 
 def link_strip(study_dir):

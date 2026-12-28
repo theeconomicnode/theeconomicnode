@@ -245,13 +245,13 @@ def validate(spec):
 def article_link(url):
     """What a card prints bottom left: the address of the article it was drawn from (founder, December 24, 2026: the grey
     line on every new graphic is a link to the article, not a note). A study page gives its short address,
-    theeconomicnode.com/s/<code> (tools/shortlink.py; build.py short_links() serves the redirect); any other page gives its
+    theeconomicnode.com/<code> (tools/shortlink.py; build.py short_links() serves the redirect); any other page gives its
     own address without the scheme. The alt text still names the source by its title."""
     m = re.fullmatch(re.escape(SITE['base_url']) + r'/research/([^/]+)/?', url or '')
     if m:
         code = SHORTLINK.code(m.group(1))
         if code:
-            return SITE['base_url'].split('://', 1)[1] + f'/s/{code}'
+            return SITE['base_url'].split('://', 1)[1] + f'/{code}'   # no "/s/" since Dec 28, 2026; /s/<code> still redirects
     return re.sub(r'^https?://', '', url or '').rstrip('/')
 
 def chart_card(spec):
@@ -324,11 +324,11 @@ def link_cue_card(spec):
   <div data-fit="question" data-min="44" style="flex:none;margin-top:26px;max-height:200px;overflow:hidden;font:650 66px/1.08 {SERIF};color:{INK};letter-spacing:-0.01em">{esc(q)}</div>
   <div data-fit="takeaway" data-min="28" style="flex:1 1 0;min-height:0;overflow:hidden;margin-top:26px;font-size:40px"><div style="font:500 1em/1.28 {SANS};color:{INK2};border-left:6px solid {BTC_BRAND};padding-left:22px;height:100%;display:flex;align-items:center;text-wrap:balance"><span>{esc(spec['takeaway'])}</span></div></div>
   <div style="flex:none;margin-top:18px;display:flex;align-items:center;gap:22px;border-top:1px solid {LINE};padding-top:18px">
-    <div style="flex:none;background:{INK};color:#fff;font:700 28px/1 {SANS};padding:15px 26px;border-radius:999px">Read the full study →</div>
+    <div style="flex:none;background:{INK};color:#fff;font:700 28px/1 {SANS};padding:15px 26px;border-radius:999px">Full study here →</div>
     <div data-fit="link" data-min="22" style="font:600 28px/1 {SANS};color:{INK};white-space:nowrap;overflow:hidden">{html.escape(article_link(spec["url"]))}</div></div>
 </div>'''
     alt = (f'Link card from The Economic Node. Study: {q} {spec["takeaway"]} '
-           + (f'What it doesn\'t show: {spec["caveat"]} ' if spec.get('caveat') else '') + 'Read the full study at ' + article_link(spec['url']) + '.')[:1000]
+           + (f'What it doesn\'t show: {spec["caveat"]} ' if spec.get('caveat') else '') + 'Full study at ' + article_link(spec['url']) + '.')[:1000]
     return shell(1200, 630, body), (1200, 630), alt
 
 
