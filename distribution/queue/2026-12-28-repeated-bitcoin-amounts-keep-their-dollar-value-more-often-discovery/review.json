@@ -7,51 +7,53 @@
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "af86f543174b76a5d7c8e483153fc8218c84a280d7020ecbd749f3fa08435140",
  "source_sent": true,
- "reviewed_with": 5,
- "cost_usd": 0.0062,
+ "reviewed_with": 8,
+ "cost_usd": 0.0048,
  "usage": {
-  "prompt_tokens": 30950,
-  "completion_tokens": 6275,
-  "total_tokens": 37225,
+  "prompt_tokens": 33536,
+  "completion_tokens": 8649,
+  "total_tokens": 42185,
   "prompt_tokens_details": {
    "cached_tokens": 9583,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4608,
+   "reasoning_tokens": 6089,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The figures are supported, but the first parts need an address explanation and a limit; the second parts also need to stand alone.",
+ "verdict": "The figures are supported, but the first part needs to stand on its own with a limit and a plain explanation of the address.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 8,
-   "where": "Bluesky, Nostr and X, part 1; Bluesky and Nostr image alt",
-   "problem": "“One Bitcoin address” is not explained for a newcomer.",
-   "fix": "Replace “one Bitcoin address that is used again and again” with “one Bitcoin address, the code that bitcoin is sent to”."
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“One Bitcoin address” is unexplained, and the limit on interpreting the finding appears only in the later part.",
+   "fix": "Say “Bitcoin is sent twice to the same code, with a big price swing between. In 2024–26, both amounts matched in dollars about 9 times in 100. That doesn't show anyone thinks in dollars.”"
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The first part gives the finding without the limit that dollar matches do not show how anyone thinks; that limit sits in part 2 and, where present, the card.",
-   "fix": "Shorten part 1 and add: “Keeping a dollar value does not show that anyone thinks in dollars.”"
+   "rule": 8,
+   "where": "Bluesky, Nostr and X part 2",
+   "problem": "“What it doesn't show” points outside the part, and “keeping a dollar value” does not identify Bitcoin. This is a limit sentence, not a pointer-only part.",
+   "fix": "Say “Keeping a dollar value on Bitcoin's record does not show that anyone thinks in dollars.”"
   },
   {
    "id": "F3",
-   "severity": "major",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“What it doesn't show” points outside the part, and the limit does not name Bitcoin.",
-   "fix": "Replace the limit with: “Matching bitcoin amounts in dollars does not show that anyone thinks in dollars.”"
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "The opening gives three separate results: “about 9,” “about 3” and “under 1.” The social format calls for at most one or two numbers.",
+   "fix": "Cut “In 2011–15, under 1.”"
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "The visible discovery card was not supplied separately from its alt text."
+ ],
  "responses": {}
 }
