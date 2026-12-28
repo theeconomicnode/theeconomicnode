@@ -27,33 +27,36 @@ function named(L,pos,W,H,dim){const hot=near(),ph=phone();let h='';
   h+=dot(s,p.x,p.y,ph?8:9,ph?18:20,txt(T,p.x+(p.right?17:-17),p.y+4-7.5*(T.length-1),p.right?'start':'end'),s.id==sel?'on':off?'dim':'')});return h}
 // a theme's studies in link order, so linked ones sit together
 function chain(L){const o=[],left=new Set(L);let c=L.slice().sort((a,b)=>nb(b).length-nb(a).length)[0];while(left.size){o.push(c);left.delete(c);c=nb(c).find(s=>left.has(s))||[...left][0]}return o}
+// a theme too big for readable names: the map keeps its most linked studies (and the chosen one), the panel lists them all
+const shown=L=>L.length<=FIT?L:L.slice().sort((a,b)=>(b.id==sel)-(a.id==sel)||nb(b).length-nb(a).length).slice(0,FIT);
 function ringNamed(W,H){const pos=oval(ALL,W,H);let h='';
  TH.forEach(t=>{const p=t.s.map(s=>pos[s.id]);h+=`<path class="band${th&&th!=t.n?' dim':''}" data-t="${E(t.n)}" style="stroke:${col(t.q)}" d="M${p.map(a=>a.x+','+a.y).join(' L')}${p.length==1?` l.01,0`:''}"/>`});
  return h+named(ALL,pos,W,H,th&&(id=>by[id].idea!=th))}
 function ringDots(W,H){const ph=phone(),cx=W/2,cy=H/2,r=ph?Math.min(W,H)/2-34:Math.min(W/2-140,H/2-62),gap=Math.min(.045,1.5/TH.length),tot=2*Math.PI-gap*TH.length,pos={},hot=near();let a=-Math.PI/2,h='',arcs='';
  TH.forEach(t=>{const w=tot*t.s.length/S.length,a0=a+gap/2,a1=a0+w,pt=q=>`${cx+(r+14)*Math.cos(q)},${cy+(r+14)*Math.sin(q)}`,m=(a0+a1)/2,c=Math.cos(m),L=wrap(t.n,15),k=r+27,anc=Math.abs(c)<.18?'middle':c>0?'start':'end',y=cy+k*Math.sin(m)+11-15*(L.length+1)*(1-Math.sin(m))/2;
   t.s.forEach((s,i)=>{const q=a0+w*(i+.5)/t.s.length;pos[s.id]={x:cx+r*Math.cos(q),y:cy+r*Math.sin(q)}});
-  arcs+=`<g class="arc" data-t="${E(t.n)}" tabindex="0" role="button" aria-label="${E(t.n)}, ${nst(t.s.length)}"><path d="M${pt(a0)} A${r+14},${r+14} 0 0 1 ${pt(a1)}" fill="none" style="stroke:${col(t.q)}" stroke-width="${ph?14:9}"/>${ph?'':txt(L,cx+k*c,y,anc,'t')+txt([nst(t.s.length)],cx+k*c,y+15*L.length,anc,'c')}</g>`;a=a1+gap/2});
- [...U].sort((x,y)=>(x.a==sel||x.b==sel)-(y.a==sel||y.b==sel)).forEach(l=>{const on=l.a==sel||l.b==sel;h+=curve(pos[l.a],pos[l.b],cx,cy,.72,on?(l.kind=='open'?'open on':'on'):sel?'dim':'',on||sel?'':`stroke:${col(by[l.a].q)};opacity:.32`)});
+  arcs+=`<g class="arc" data-t="${E(t.n)}" tabindex="0" role="button" aria-label="${E(t.n)}, ${nst(t.s.length)}"><path d="M${pt(a0)} A${r+14},${r+14} 0 ${w>Math.PI?1:0} 1 ${pt(a1)}" fill="none" style="stroke:${col(t.q)}" stroke-width="${ph?14:9}"/>${ph?'':txt(L,cx+k*c,y,anc,'t')+txt([nst(t.s.length)],cx+k*c,y+15*L.length,anc,'c')}</g>`;a=a1+gap/2});
+ [...U].sort((x,y)=>(x.a==sel||x.b==sel)-(y.a==sel||y.b==sel)).forEach(l=>{const on=l.a==sel||l.b==sel;h+=curve(pos[l.a],pos[l.b],cx,cy,.72,(l.kind=='open'?'open ':'')+(on?'on':sel?'dim':''),on||sel?'':`stroke:${col(by[l.a].q)};opacity:.32`)});
  return h+arcs+ALL.map(s=>dot(s,pos[s.id].x,pos[s.id].y,s.id==sel?6:ph?2.6:3.6,ph?5:6,'',s.id==sel?'on':hot&&!hot.has(s.id)?'dim':'')).join('')}
 function draw(){const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
- if(small)svg.innerHTML=ringNamed(W,H);else if(th){const L=chain(tb[th].s);svg.innerHTML=named(L,oval(L,W,H),W,H)}else svg.innerHTML=ringDots(W,H)}
+ if(small)svg.innerHTML=ringNamed(W,H);else if(th){const L=chain(shown(tb[th].s));svg.innerHTML=named(L,oval(L,W,H),W,H)}else svg.innerHTML=ringDots(W,H)}
 const item=(at,q,name,n)=>`<li><button ${at}><i class="dot d${q}"></i><span>${E(name)}</span>${n?`<b>${n}</b>`:''}</button></li>`;
 const list=L=>`<ul class="all">${L.map(s=>item(`data-id="${E(s.id)}"`,s.q,s.title)).join('')}</ul>`;
 const themes=()=>`<h3>Themes</h3><ul class="all">${TH.map(t=>item(`data-t="${E(t.n)}"`,t.q,t.n,nst(t.s.length))).join('')}</ul>`;
-function study(s){const sec=(k,h)=>{const x=s.l.filter(l=>l.kind==k);return x.length?`<h3><span class="ln${k=='open'?' dash':''}"></span>${h}</h3>`+x.map(l=>{const o=by[oth(l,s.id)];return `<div class="why"><button class="lk" data-id="${E(o.id)}">${E(o.title)}</button><p>${E(l.text)}</p></div>`}).join(''):''};
+function study(s){const sec=(k,h)=>{const x=s.l.filter(l=>l.kind==k);return x.length?`<h3><span class="ln${k=='open'?' dash':''}"></span>${h}</h3>`+x.map(l=>{const o=by[oth(l,s.id)];return `<div class="why"><button class="lk" data-id="${E(o.id)}">${E(o.title)}</button><p>${k=='stated'&&l.b==s.id?'<b>From that study:</b> ':''}${E(l.text)}</p></div>`}).join(''):''};
  return `<p class="th"><i class="dot d${s.q}"></i><button class="lk" data-t="${E(s.idea)}">${E(s.idea)}</button></p><h2>${E(s.title)}</h2><p class="fs">${E(s.finding)}</p><p><a href="${E(s.url)}">Read the study</a></p>${sec('stated','Links the studies state')}${sec('open','Open questions, not findings')}${s.l.length?'':'<p class="muted">No link to another study yet.</p>'}`}
 function show(){draw();const s=sel&&by[sel];
- P.innerHTML=s?study(s):th?`<h2>${E(th)}</h2><p class="muted">${nst(tb[th].s.length)}. Tap one to see its links.</p>${list(tb[th].s)}`:`<h2>${nst(S.length)}</h2><p class="muted">Tap a study to see what it found and what it connects to.</p>${small&&phone()?list(ALL):themes()}`;
- P.scrollTop=0;C.innerHTML=th||sel?`<button class="lk" data-home>All ${nst(S.length)}</button><span>›</span>${th&&sel?`<button class="lk" data-t="${E(th)}">${E(th)}</button>`:`<b>${E(th||by[sel].idea)}</b>`}`:`<b>All ${nst(S.length)}</b>`}
+ P.innerHTML=s?study(s):th?`<h2>${E(th)}</h2><p class="muted">${nst(tb[th].s.length)}. ${!small&&tb[th].s.length>FIT?`The map shows the ${FIT} with the most links. `:''}Tap one to see its links.</p>${list(tb[th].s)}`:`<h2>${nst(S.length)}</h2><p class="muted">Tap a study to see what it found and what it connects to.</p>${small&&phone()?list(ALL):themes()}`;
+ P.scrollTop=0;C.innerHTML=th||sel?`<button class="lk" data-home>All ${nst(S.length)}</button><span>›</span>${th&&sel?`<button class="lk" data-t="${E(th)}">${E(th)}</button>`:`<b>${E(th||by[sel].idea)}</b>`}`+(phone()&&sel?`<b class="pick">${E(by[sel].title)}</b>`:''):`<b>All ${nst(S.length)}</b>`}
 function go(id,list){if(sel==id&&!list)sel=null;else{sel=id;if(th)th=by[id].idea}show();
  if(phone()&&list)document.querySelector('.rx .stage').scrollIntoView({block:'start'})}
 document.querySelector('.rx').addEventListener('click',e=>{const b=e.target.closest('[data-id],[data-t],[data-home]');
  if(!b){if(e.target==svg&&(sel||small&&th)){if(!sel)th=null;sel=null;show()}return}
- hits.hidden=true;if('home' in b.dataset){sel=th=null;show()}else if(b.dataset.t){th=b.dataset.t;sel=null;show()}else go(b.dataset.id,!svg.contains(b))});
+ hits.hidden=true;if('home' in b.dataset){sel=th=null;show()}else if(b.dataset.t){th=b.dataset.t;sel=null;show()}else if(!small&&!th&&phone()&&svg.contains(b)){th=by[b.dataset.id].idea;show()}   // dots too close for a finger: open the theme
+ else go(b.dataset.id,!svg.contains(b))});
 svg.addEventListener('keydown',e=>{const b=e.target.closest('[data-id],[data-t]');if(b&&(e.key=='Enter'||e.key==' ')){e.preventDefault();const {id,t}=b.dataset;b.dispatchEvent(new MouseEvent('click',{bubbles:true}));
  const f=[...svg.querySelectorAll('[tabindex]')];(f.find(x=>id&&x.dataset.id==id||t&&x.dataset.t==t)||f[0])?.focus()}});
-svg.addEventListener('pointermove',e=>{const b=e.pointerType!='touch'&&e.target.closest('[data-id]');if(!b||small){tip.hidden=true;return}const r=svg.parentNode.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;tip.hidden=false;tip.textContent=by[b.dataset.id].title;tip.style.left=Math.min(x+14,r.width-240)+'px';tip.style.top=y+16+'px'});
+svg.addEventListener('pointermove',e=>{const b=e.pointerType!='touch'&&e.target.closest('[data-id]');if(!b||(small||th)&&!phone()){tip.hidden=true;return}const r=svg.parentNode.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;tip.hidden=false;tip.textContent=by[b.dataset.id].title;tip.style.left=Math.min(x+14,r.width-240)+'px';tip.style.top=y+16+'px'});
 svg.addEventListener('pointerleave',()=>tip.hidden=true);
 $('q').addEventListener('input',e=>{const v=e.target.value.trim().toLowerCase(),H=v?S.filter(s=>(s.title+' '+s.idea).toLowerCase().includes(v)).slice(0,8):[];hits.hidden=!v;hits.innerHTML=H.map(s=>`<li><button data-id="${E(s.id)}">${E(s.title)}<small>${E(s.idea)}</small></button></li>`).join('')||'<li><button disabled>No match</button></li>'});
 document.addEventListener('click',e=>{if(!e.target.closest('.find'))hits.hidden=true});
