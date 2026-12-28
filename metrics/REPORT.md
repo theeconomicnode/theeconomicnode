@@ -11,17 +11,23 @@ Founder Dec 18: 1 post a day is provisional, to be reviewed against reach (impre
 | Platform | Period | Posts | Median interactions | Median impressions (X) | Engagement rate (X) |
 |---|---|---|---|---|---|
 | bluesky | before | 17 | 0 |  |  |
-| bluesky | after | 25 | 1 |  |  |
-| nostr | before | 13 | 2 |  |  |
-| nostr | after | 23 | 2 |  |  |
+| bluesky | after | 27 | 1 |  |  |
+| nostr | before | 13 | 3 |  |  |
+| nostr | after | 25 | 2 |  |  |
 | x | before | 17 | 0 | 5.5 | 13.6% |
-| x | after | 25 | 0 | 2 | 13.7% |
+| x | after | 27 | 0 | 1.5 | 12.7% |
 
-Cadence since the standard: 32 post(s) over 9 day(s) with a post.
+Cadence since the standard: 36 post(s) over 10 day(s) with a post.
 
 ### Visitors to the site from social platforms (GoatCounter)
 
-Not connected: GOATCOUNTER_API_TOKEN is not set for this workflow. Link clicks per post are on the public GoatCounter dashboard (Campaigns).
+| Platform | Last 7 days | 7 days before |
+|---|---|---|
+| Bluesky | 8 | 0 |
+| X | 0 | 0 |
+| Nostr | 0 | 0 |
+| YouTube | 40 | 3 |
+| Mastodon and the fediverse | 0 | 0 |
 
 Profile visits: no free public API reports them, so they are not here.
 
@@ -33,7 +39,7 @@ Profile visits: no free public API reports them, so they are not here.
 | [2026-12-hello](https://njump.me/note1xxa704pznmtfl9cnevwycl7qea7jw42702dauu7ss7g3qmh4m6pspjhye3) | nostr | Wed 2026-12-09 00:00 | 0 | 0 | 1 |  |  |  |
 | [2026-12-hello](https://x.com/i/web/status/2130754577897300366) | x | Wed 2026-12-09 00:00 | 0 | 0 | 0 | 0 | 6 |  |
 | [2026-12-10-does-anyone-price-in-bitcoin-thread](https://bsky.app/profile/theeconomicnode.com/post/3n4dosf66ot2q) | bluesky | Thu 2026-12-10 14:45 |  |  |  |  |  | angle=finding, format=thread, hook=finding, link_position=last, slot=launch, visual=chart |
-| [2026-12-10-does-anyone-price-in-bitcoin-thread](https://njump.me/naddr1qqjhyetnv4shycmg94jx7etn94sku7t0dejj6urjd93k2ttfdckky6t5vdhkjmszyr29ej3ze4hxdhvgj006gadng0swu7wuex2sc9ae4dlha08dfhrkcqcyqqq823ctsdm03) | nostr | Thu 2026-12-10 14:45 | 0 | 0 | 1 |  |  | angle=finding, format=thread, hook=finding, link_position=last, slot=launch, visual=chart |
+| [2026-12-10-does-anyone-price-in-bitcoin-thread](https://njump.me/naddr1qqjhyetnv4shycmg94jx7etn94sku7t0dejj6urjd93k2ttfdckky6t5vdhkjmszyr29ej3ze4hxdhvgj006gadng0swu7wuex2sc9ae4dlha08dfhrkcqcyqqq823ctsdm03) | nostr | Thu 2026-12-10 14:45 | 2 | 0 | 1 |  |  | angle=finding, format=thread, hook=finding, link_position=last, slot=launch, visual=chart |
 | [2026-12-10-does-anyone-price-in-bitcoin-thread](https://x.com/i/web/status/2131119834570105326) | x | Thu 2026-12-10 14:45 |  |  |  |  |  | angle=finding, format=thread, hook=finding, link_position=last, slot=launch, visual=chart |
 | [2026-12-methods-note-timestamping](https://bsky.app/profile/theeconomicnode.com/post/3n4dcnonirb2j) | bluesky | Thu 2026-12-10 15:10 | 0 | 0 | 0 | 0 |  | format=single, hook=method, link_position=last |
 | [2026-12-methods-note-timestamping](https://njump.me/note1zaru0zcy9mfq5ed7ntgnyyfh36yspjcjyll7l9jmq20eeg05gu9q8nvmsd) | nostr | Thu 2026-12-10 15:10 | 0 | 0 | 0 |  |  | format=single, hook=method, link_position=last |
@@ -87,7 +93,7 @@ Profile visits: no free public API reports them, so they are not here.
 | [2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-discovery](https://x.com/i/web/status/2134757941412528329) | x | Sun 2026-12-20 21:00 | 0 | 0 | 3 | 0 | 9 | angle=discovery, format=thread, hook=number, link_position=last, slot=follow-up, visual=card |
 | [2026-12-21-pinned-site-intro](https://bsky.app/profile/theeconomicnode.com/post/3n56njdlj4x2d) | bluesky | Mon 2026-12-21 13:30 | 0 | 0 | 0 | 0 |  |  |
 | [2026-12-21-pinned-site-intro](https://njump.me/note1y48n6uacect07euyna644zlghu56678w2ctdf6uht82fkafu7c0q0yr0ka) | nostr | Mon 2026-12-21 13:30 | 1 | 0 | 4 |  |  |  |
-| [2026-12-21-pinned-site-intro](https://x.com/i/web/status/2135005141061231025) | x | Mon 2026-12-21 13:30 | 0 | 0 | 0 | 0 | 10 |  |
+| [2026-12-21-pinned-site-intro](https://x.com/i/web/status/2135005141061231025) | x | Mon 2026-12-21 13:30 | 0 | 0 | 0 | 0 | 12 |  |
 | [2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-thread](https://bsky.app/profile/theeconomicnode.com/post/3n56xiqjbfg2n) | bluesky | Mon 2026-12-21 14:45 | 0 | 0 | 1 | 0 |  | angle=finding, format=thread, hook=finding, link_position=last, slot=launch, visual=chart |
 | [2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-thread](https://njump.me/naddr1qqlhyetnv4shycmg943xjarrda5kuuedwd5hsttrdahxv6tjd4shg6t0dckkyatwvd5xjmn894eksunpde4j6ar094sj6um9wejkuargqgsdghx2ytxkueka3zfalfr4kdp7pmnemnye2rqhhx4h7l4ua4xuwmqrqsqqqa28j90xd8) | nostr | Mon 2026-12-21 14:45 | 0 | 0 | 0 |  |  | angle=finding, format=thread, hook=finding, link_position=last, slot=launch, visual=chart |
 | [2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-thread](https://x.com/i/web/status/2135050105367736653) | x | Mon 2026-12-21 14:45 | 0 | 0 | 1 | 0 | 4 | angle=finding, format=thread, hook=finding, link_position=last, slot=launch, visual=chart |
@@ -145,10 +151,16 @@ Profile visits: no free public API reports them, so they are not here.
 | [2026-12-27-no-sign-of-miners-gaming-bitcoins-difficulty-clock-short-finding-social](https://x.com/i/web/status/2137205057288601992) | x | Sun 2026-12-27 15:00 | 0 | 0 | 0 | 0 | 0 | format=short, hook=finding, visual=chart |
 | [2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-discovery](https://bsky.app/profile/theeconomicnode.com/post/3n5o7omso5c2b) | bluesky | Sun 2026-12-27 17:30 | 0 | 0 | 1 | 0 |  | angle=discovery, format=thread, hook=number, link_position=last, slot=follow-up, visual=card |
 | [2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-discovery](https://njump.me/note1nmtn6uwz6y9lnrpkcdfxe6tk6zy5efgf5k55srx60mjdr605r70sl7n3ek) | nostr | Sun 2026-12-27 17:30 | 1 | 0 | 1 |  |  | angle=discovery, format=thread, hook=number, link_position=last, slot=follow-up, visual=card |
-| [2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-discovery](https://x.com/i/web/status/2137248676502450593) | x | Sun 2026-12-27 17:30 | 0 | 0 | 0 | 0 | 0 | angle=discovery, format=thread, hook=number, link_position=last, slot=follow-up, visual=card |
+| [2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-discovery](https://x.com/i/web/status/2137248676502450593) | x | Sun 2026-12-27 17:30 | 0 | 0 | 0 | 0 | 1 | angle=discovery, format=thread, hook=number, link_position=last, slot=follow-up, visual=card |
 | [2026-12-13-small-bitcoin-coins-are-spent-more-often-discovery](https://bsky.app/profile/theeconomicnode.com/post/3n5ok3gvszo2g) | bluesky | Sun 2026-12-27 21:00 | 1 | 0 | 1 | 0 |  | angle=discovery, format=thread, hook=number, link_position=last, slot=follow-up, visual=chart |
 | [2026-12-13-small-bitcoin-coins-are-spent-more-often-discovery](https://njump.me/note1pe9lzdculgwaa9ex3jkz54th8c2jjc4pkwhhmu09qz2zpz0lqfwqfhgzrh) | nostr | Sun 2026-12-27 21:00 | 0 | 0 | 0 |  |  | angle=discovery, format=thread, hook=number, link_position=last, slot=follow-up, visual=chart |
-| [2026-12-13-small-bitcoin-coins-are-spent-more-often-discovery](https://x.com/i/web/status/2137295516505383381) | x | Sun 2026-12-27 21:00 | 0 | 0 | 0 | 0 | 0 | angle=discovery, format=thread, hook=number, link_position=last, slot=follow-up, visual=chart |
+| [2026-12-13-small-bitcoin-coins-are-spent-more-often-discovery](https://x.com/i/web/status/2137295516505383381) | x | Sun 2026-12-27 21:00 | 0 | 0 | 0 | 0 | 1 | angle=discovery, format=thread, hook=number, link_position=last, slot=follow-up, visual=chart |
+| [2026-12-28-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-thread](https://bsky.app/profile/theeconomicnode.com/post/3n5qjtbdijd2p) | bluesky | Mon 2026-12-28 14:45 | 0 | 0 | 1 | 0 |  | angle=finding, format=thread, hook=finding, link_position=last, slot=launch, visual=chart |
+| [2026-12-28-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-thread](https://njump.me/naddr1qpz8yetnv4shycmg94ex2ur9v96x2epdvf5hgcm0d9hz6ctdda6kuarn944k2ets946xsetfwgkkgmmvd3shyttkv9k82efdd4hhyefddan8getwqgsdghx2ytxkueka3zfalfr4kdp7pmnemnye2rqhhx4h7l4ua4xuwmqrqsqqqa28yktr6u) | nostr | Mon 2026-12-28 14:45 | 0 | 0 | 3 |  |  | angle=finding, format=thread, hook=finding, link_position=last, slot=launch, visual=chart |
+| [2026-12-28-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-thread](https://x.com/i/web/status/2137582603603521933) | x | Mon 2026-12-28 14:45 | 0 | 0 | 0 | 0 | 0 | angle=finding, format=thread, hook=finding, link_position=last, slot=launch, visual=chart |
+| [2026-12-28-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-link-reply](https://x.com/i/web/status/2137614142458794477) | x | Mon 2026-12-28 17:00 |  |  |  |  |  |  |
+| [2026-12-22-bitcoin-do-bigger-coins-more-often-show-multisig-locks-bank-services-not-owners](https://bsky.app/profile/theeconomicnode.com/post/3n5qqttolou2b) | bluesky | Mon 2026-12-28 17:30 | 0 | 0 | 1 | 0 |  | angle=implication, format=single, hook=finding, link_position=last, slot=follow-up, visual=none |
+| [2026-12-22-bitcoin-do-bigger-coins-more-often-show-multisig-locks-bank-services-not-owners](https://njump.me/note1xj8xme7ltq9drykr6zf8zjmxacz4dyscz8n74egfv3g3kua6ylxshrsa5d) | nostr | Mon 2026-12-28 17:30 | 0 | 0 | 1 |  |  | angle=implication, format=single, hook=finding, link_position=last, slot=follow-up, visual=none |
 
 ## By label (interactions per post, within each platform)
 
@@ -156,38 +168,38 @@ Profile visits: no free public API reports them, so they are not here.
 |---|---|---|---|---|---|
 | bluesky | angle | change | 1 (too few) | 1 | 1.0 |
 | bluesky | angle | discovery | 5 (too few) | 2 | 1.6 |
-| bluesky | angle | finding | 14 | 1 | 1.0 |
-| bluesky | angle | implication | 3 (too few) | 1 | 1.0 |
+| bluesky | angle | finding | 15 | 1 | 1.0 |
+| bluesky | angle | implication | 4 (too few) | 1 | 1.0 |
 | bluesky | angle | limits | 1 (too few) | 0 | 0.0 |
 | bluesky | angle | method | 1 (too few) | 0 | 0.0 |
 | bluesky | angle | myth | 1 (too few) | 1 | 1.0 |
 | bluesky | angle | next-question | 1 (too few) | 1 | 1.0 |
 | bluesky | angle | secondary | 2 (too few) | 1 | 1.0 |
 | bluesky | format | short | 4 (too few) | 1 | 1.2 |
-| bluesky | format | single | 11 | 1 | 0.7 |
-| bluesky | format | thread | 19 | 1 | 1.2 |
+| bluesky | format | single | 12 | 1 | 0.8 |
+| bluesky | format | thread | 20 | 1 | 1.1 |
 | bluesky | format | video | 6 (too few) | 0.5 | 0.5 |
 | bluesky | hook | comparison | 1 (too few) | 1 | 1.0 |
-| bluesky | hook | finding | 23 | 1 | 0.9 |
+| bluesky | hook | finding | 25 | 1 | 0.9 |
 | bluesky | hook | method | 1 (too few) | 0 | 0.0 |
 | bluesky | hook | number | 13 | 1 | 1.2 |
 | bluesky | hook | question | 2 (too few) | 0.5 | 0.5 |
 | bluesky | hour_utc | 00:00 | 1 (too few) | 1 | 1.0 |
 | bluesky | hour_utc | 13:00 | 1 (too few) | 0 | 0.0 |
-| bluesky | hour_utc | 14:00 | 15 | 0 | 0.5 |
+| bluesky | hour_utc | 14:00 | 16 | 0 | 0.6 |
 | bluesky | hour_utc | 15:00 | 10 | 1 | 0.7 |
-| bluesky | hour_utc | 17:00 | 5 (too few) | 1 | 1.8 |
+| bluesky | hour_utc | 17:00 | 6 (too few) | 1 | 1.7 |
 | bluesky | hour_utc | 20:00 | 1 (too few) | 1 | 1.0 |
 | bluesky | hour_utc | 21:00 | 9 | 1 | 1.4 |
-| bluesky | link_position | last | 30 | 1 | 1.0 |
-| bluesky | slot | follow-up | 13 | 1 | 1.2 |
-| bluesky | slot | launch | 10 | 0.5 | 0.6 |
+| bluesky | link_position | last | 32 | 1 | 1.0 |
+| bluesky | slot | follow-up | 14 | 1 | 1.1 |
+| bluesky | slot | launch | 11 | 1 | 0.6 |
 | bluesky | slot | update | 4 (too few) | 1 | 1.0 |
 | bluesky | visual | card | 3 (too few) | 1 | 1.3 |
-| bluesky | visual | chart | 32 | 1 | 0.9 |
-| bluesky | visual | none | 4 (too few) | 1 | 1.0 |
+| bluesky | visual | chart | 33 | 1 | 0.9 |
+| bluesky | visual | none | 5 (too few) | 1 | 1.0 |
 | bluesky | weekday | Fri | 6 (too few) | 1 | 1.0 |
-| bluesky | weekday | Mon | 6 (too few) | 0.5 | 0.7 |
+| bluesky | weekday | Mon | 8 | 1 | 0.8 |
 | bluesky | weekday | Sat | 6 (too few) | 1 | 1.0 |
 | bluesky | weekday | Sun | 6 (too few) | 1.5 | 1.3 |
 | bluesky | weekday | Thu | 8 | 1 | 1.1 |
@@ -195,44 +207,44 @@ Profile visits: no free public API reports them, so they are not here.
 | bluesky | weekday | Wed | 6 (too few) | 1 | 0.7 |
 | nostr | angle | change | 1 (too few) | 2 | 2.0 |
 | nostr | angle | discovery | 5 (too few) | 1 | 1.2 |
-| nostr | angle | finding | 14 | 1.5 | 1.7 |
-| nostr | angle | implication | 3 (too few) | 4 | 2.7 |
+| nostr | angle | finding | 15 | 2 | 1.9 |
+| nostr | angle | implication | 4 (too few) | 2.5 | 2.2 |
 | nostr | angle | limits | 1 (too few) | 3 | 3.0 |
 | nostr | angle | method | 1 (too few) | 4 | 4.0 |
 | nostr | angle | myth | 1 (too few) | 5 | 5.0 |
 | nostr | angle | next-question | 1 (too few) | 7 | 7.0 |
 | nostr | angle | secondary | 2 (too few) | 1.5 | 1.5 |
 | nostr | format | short | 4 (too few) | 2 | 2.5 |
-| nostr | format | single | 11 | 3 | 2.9 |
-| nostr | format | thread | 19 | 1 | 1.6 |
+| nostr | format | single | 12 | 3 | 2.8 |
+| nostr | format | thread | 20 | 2 | 1.8 |
 | nostr | hook | comparison | 1 (too few) | 2 | 2.0 |
-| nostr | hook | finding | 17 | 2 | 1.9 |
+| nostr | hook | finding | 19 | 2 | 2.0 |
 | nostr | hook | method | 1 (too few) | 0 | 0.0 |
 | nostr | hook | number | 13 | 2 | 2.1 |
 | nostr | hook | question | 2 (too few) | 5.5 | 5.5 |
 | nostr | hour_utc | 00:00 | 1 (too few) | 1 | 1.0 |
 | nostr | hour_utc | 13:00 | 1 (too few) | 5 | 5.0 |
-| nostr | hour_utc | 14:00 | 15 | 3 | 2.3 |
+| nostr | hour_utc | 14:00 | 16 | 3 | 2.4 |
 | nostr | hour_utc | 15:00 | 5 (too few) | 2 | 2.0 |
-| nostr | hour_utc | 17:00 | 5 (too few) | 2 | 2.8 |
+| nostr | hour_utc | 17:00 | 6 (too few) | 2 | 2.5 |
 | nostr | hour_utc | 21:00 | 9 | 1 | 1.6 |
-| nostr | link_position | last | 30 | 2 | 2.1 |
-| nostr | slot | follow-up | 13 | 2 | 1.9 |
-| nostr | slot | launch | 10 | 1.5 | 1.9 |
+| nostr | link_position | last | 32 | 2 | 2.1 |
+| nostr | slot | follow-up | 14 | 2 | 1.9 |
+| nostr | slot | launch | 11 | 3 | 2.2 |
 | nostr | slot | update | 4 (too few) | 4 | 3.8 |
 | nostr | visual | card | 3 (too few) | 2 | 1.7 |
-| nostr | visual | chart | 26 | 2 | 2.0 |
-| nostr | visual | none | 4 (too few) | 3.5 | 3.5 |
+| nostr | visual | chart | 27 | 2 | 2.1 |
+| nostr | visual | none | 5 (too few) | 3 | 3.0 |
 | nostr | weekday | Fri | 5 (too few) | 2 | 2.0 |
-| nostr | weekday | Mon | 5 (too few) | 0 | 1.2 |
+| nostr | weekday | Mon | 7 (too few) | 1 | 1.4 |
 | nostr | weekday | Sat | 6 (too few) | 2.5 | 2.8 |
 | nostr | weekday | Sun | 6 (too few) | 1.5 | 1.5 |
-| nostr | weekday | Thu | 7 (too few) | 3 | 2.4 |
+| nostr | weekday | Thu | 7 (too few) | 3 | 2.7 |
 | nostr | weekday | Tue | 3 (too few) | 2 | 1.7 |
 | nostr | weekday | Wed | 4 (too few) | 3 | 3.5 |
 | x | angle | change | 1 (too few) | 0 | 0.0 |
 | x | angle | discovery | 5 (too few) | 0 | 0.8 |
-| x | angle | finding | 14 | 0 | 0.4 |
+| x | angle | finding | 15 | 0 | 0.4 |
 | x | angle | implication | 3 (too few) | 0 | 0.0 |
 | x | angle | limits | 1 (too few) | 0 | 0.0 |
 | x | angle | method | 1 (too few) | 0 | 0.0 |
@@ -241,29 +253,29 @@ Profile visits: no free public API reports them, so they are not here.
 | x | angle | secondary | 2 (too few) | 0 | 0.0 |
 | x | format | short | 4 (too few) | 0 | 0.0 |
 | x | format | single | 11 | 0 | 0.0 |
-| x | format | thread | 19 | 0 | 0.5 |
+| x | format | thread | 20 | 0 | 0.5 |
 | x | format | video | 6 (too few) | 0 | 0.0 |
 | x | hook | comparison | 1 (too few) | 0 | 0.0 |
-| x | hook | finding | 23 | 0 | 0.3 |
+| x | hook | finding | 24 | 0 | 0.2 |
 | x | hook | method | 1 (too few) | 0 | 0.0 |
 | x | hook | number | 13 | 0 | 0.3 |
 | x | hook | question | 2 (too few) | 0 | 0.0 |
 | x | hour_utc | 00:00 | 1 (too few) | 0 | 0.0 |
 | x | hour_utc | 13:00 | 1 (too few) | 0 | 0.0 |
-| x | hour_utc | 14:00 | 15 | 0 | 0.2 |
+| x | hour_utc | 14:00 | 16 | 0 | 0.2 |
 | x | hour_utc | 15:00 | 10 | 0 | 0.0 |
-| x | hour_utc | 17:00 | 5 (too few) | 0 | 0.6 |
+| x | hour_utc | 17:00 | 6 (too few) | 0 | 0.5 |
 | x | hour_utc | 20:00 | 1 (too few) | 0 | 0.0 |
 | x | hour_utc | 21:00 | 9 | 0 | 0.4 |
-| x | link_position | last | 30 | 0 | 0.3 |
+| x | link_position | last | 31 | 0 | 0.3 |
 | x | slot | follow-up | 13 | 0 | 0.4 |
-| x | slot | launch | 10 | 0 | 0.3 |
+| x | slot | launch | 11 | 0 | 0.3 |
 | x | slot | update | 4 (too few) | 0 | 0.0 |
 | x | visual | card | 3 (too few) | 1 | 1.3 |
-| x | visual | chart | 32 | 0 | 0.2 |
+| x | visual | chart | 33 | 0 | 0.2 |
 | x | visual | none | 4 (too few) | 0 | 0.0 |
 | x | weekday | Fri | 6 (too few) | 0 | 0.2 |
-| x | weekday | Mon | 6 (too few) | 0 | 0.2 |
+| x | weekday | Mon | 8 | 0 | 0.1 |
 | x | weekday | Sat | 6 (too few) | 0 | 0.5 |
 | x | weekday | Sun | 6 (too few) | 0 | 0.5 |
 | x | weekday | Thu | 8 | 0 | 0.2 |
