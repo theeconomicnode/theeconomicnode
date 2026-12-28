@@ -1,7 +1,7 @@
 {
  "page": "/questions/bitcoin-spent-less/",
  "lang": "pt-BR",
- "translation_sha256": "52ba9b1a770f4574747fb29068ee8b0a6465cf4d80fc8c6cd95d140cd8bc92e7",
+ "translation_sha256": "51fca12477124983bd8632649ba0cd389761f26a0884b8c8d5c1795b6c47ad86",
  "source_sha256": "d74c26e174e017f006b16c1b68d1ee5c6b55996ef2aba5e2dc018ec9f06bf8df",
  "round": 1,
  "reviewer": "openai",
@@ -71,6 +71,38 @@
    "segment": 12,
    "problem": "“Se a idade explica a maior parte, isso não está estabelecido” can be read as a conditional. In the English, whether age explains most of the decline is itself the unresolved question.",
    "fix": "Não está estabelecido se a idade explica a maior parte da queda."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 2,
+   "problem": "On its own, “Moedas pequenas foram gastas” can read as ordinary small-denomination coins used for purchases. The description needs to identify separate pieces of bitcoin and make clear that spending means movement, not necessarily payment.",
+   "fix": "Moedas pequenas de bitcoin (porções separadas de bitcoin) foram gastas (isto é, movidas, não necessariamente em pagamentos) com um pouco mais de frequência recentemente do que moedas pequenas de bitcoin da mesma idade no período de 2013 a 2016.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Sobre a blockchain pública do Bitcoin” makes the blockchain the subject of every analysis rather than identifying it as the source of the data.",
+   "fix": "Fazemos análises com dados da blockchain pública do Bitcoin, cada uma voltada a uma única pergunta.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Uma nota curta sobre o método, os dados e o código” can be read as one note covering all three topics. The English lists three deliverables: a short methods note, the data, and the code. The note also needs the glossary term “nota metodológica”.",
+   "fix": "Uma análise focada aborda uma única pergunta com um único método explicitado. A entrega inclui uma breve nota metodológica, além dos dados e do código.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Veja os tamanhos” does not tell readers that “sizes” refers to the available scopes of commissioned analyses, not to physical sizes.",
+   "fix": "<a href=\"/work-with-us/\">Veja as opções de escopo das análises e exemplos de perguntas</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -82,7 +114,11 @@
   "F4": "rejected: \"um resultado estreito\" mirrors \"a narrow result\" in the English and keeps the hedge; wording preference.",
   "F5": "rejected: \"quanto da oferta existente se moveu\" renders \"how much of the existing supply moved\"; meaning preserved.",
   "F6": "rejected: \"se a idade explica a maior parte, isso não está estabelecido\" mirrors \"Whether age explains most is not settled\"; the open question and the hedge are kept.",
-  "F1": "fixed: text edited 2026-12-25 (\"a cada ano\" and \"existente\" are added, as in the English \"each year ... all existing bitcoin\"); the edited segment goes to the next minimal-diff review"
+  "F1": "fixed: text edited 2026-12-25 (\"a cada ano\" and \"existente\" are added, as in the English \"each year ... all existing bitcoin\"); the edited segment goes to the next minimal-diff review",
+  "F7": "rejected: the longer wording breaks the title or description length limit; the reviewed text is kept (one review round, founder Dec 23, 2026)",
+  "F8": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F9": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F10": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -92,7 +128,8 @@
    "delta": [
     2
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "aa7854409a96055e28a8b5411c91e38282ed64da789efdbe1199e85419b6fb4e",
@@ -101,7 +138,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "e4951590e0a1679980461f1abc369cdd64965d596934efbadb07c1648763796a",
@@ -112,7 +150,60 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "52ba9b1a770f4574747fb29068ee8b0a6465cf4d80fc8c6cd95d140cd8bc92e7",
+   "date": "2026-12-28",
+   "segments": 2,
+   "delta": [
+    14,
+    15
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "bf6156c19bac",
+  "6ec0dbd0a7f5",
+  "07674c4c87b2",
+  "578a0fbbaf9e",
+  "e18198192c06",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "031958b3fb9e",
+  "4ef529c93f7d",
+  "c14845bdecd7",
+  "645a29a2ee0b",
+  "858012ae45c9",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "0c299fd0b1f8",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12123,
+   "tokens_out": 1251,
+   "cost_usd": 0.0184,
+   "verdict": "Only after the fixes below. The standalone description needs to identify what was measured, and the offer text needs to distinguish the data source, the deliverables, and the available scopes of analysis.",
+   "findings": [
+    "F7",
+    "F8",
+    "F9",
+    "F10"
+   ]
   }
  ]
 }

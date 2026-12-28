@@ -1,0 +1,51 @@
+{
+ "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-bank-yen-pound",
+ "post_sha256": "0b436a58c5fb308cef235d9835fa59726b39a66c2f61425c29d0a65316e96ecf",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-28",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "962f88e1b1f1415023d0bfb120bde5139c9c5c27e665845dbe11316bafab43da",
+ "source_sent": true,
+ "reviewed_with": 3,
+ "cost_usd": 0.0099,
+ "usage": {
+  "prompt_tokens": 32553,
+  "completion_tokens": 5413,
+  "total_tokens": 37966,
+  "prompt_tokens_details": {
+   "cached_tokens": 9583,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4416,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The finding and its qualification are supported. The opening and card alt text have minor presentation issues.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“We looked for round yen and round pound figures” opens with the research process rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Use: “The yen and pound are among the most traded currencies. Neither left a detectable round-number pattern in Bitcoin amounts from 2020 to November 2026, though a small one could be missed. The record shows amounts, not people or where anyone lives.”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 5,
+   "where": "Bluesky and Nostr, part 1 image alt",
+   "problem": "“Yen or pound: none found a small one could be missed” runs two thoughts together.",
+   "fix": "Use: “Yen or pound: no pattern we could pick out, though a small one could be missed.”"
+  }
+ ],
+ "could_not_verify": [
+  "The card image itself was not supplied, so its visible bars, labels and source line cannot be checked."
+ ],
+ "responses": {}
+}

@@ -32,3 +32,24 @@ Only after the fixes below. The German description drops a limitation, and sever
 ## Could not verify
 
 - Segment 2 ends mid-sentence in the supplied English («This counts»). The missing continuation is needed to check what was counted and to complete the German description.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 10, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The description blurs what was counted, the limitations paragraph loses a qualification about the listed keys, and the offer text contains wording that can mislead readers about the analysis and its terms.
+
+- **F11** (critical, segment 2): “eine Sperre mit mehreren Schlüsseln” can imply that several keys were required. The finding counts locks that listed several keys, without establishing how many were needed.  
+  Proposed fix: Von 2017 bis 2025 waren bei Bitcoin-Coins mittlerer Größe mehr als viermal so oft mehrere Schlüssel in der Sperre angegeben wie bei sehr kleinen Bitcoin-Coins.
+- **F12** (critical, segment 10): “nur eine Unterschrift verlangen” gives the signature count but omits that one of the listed keys can suffice.  
+  Proposed fix: Eine Sperre kann mehrere Schlüssel nennen und trotzdem nur eine Unterschrift mit einem dieser Schlüssel verlangen.
+- **F13** (major, segment 13): “mit einem anderen Datenschnitt” can be read as using a snapshot from another date. The English separately offers to test a different selection of the data.  
+  Proposed fix: Möchten Sie das für einen anderen Zeitraum oder anhand einer anderen Auswahl der Daten prüfen lassen?
+- **F14** (major, segment 14): “Analysen … auf der öffentlichen Bitcoin-Blockchain durch” suggests that the analyses run on the blockchain rather than using its public data.  
+  Proposed fix: Wir analysieren Daten aus der öffentlichen Bitcoin-Blockchain und gehen dabei jeweils einer Frage nach.
+- **F15** (critical, segment 15): “2 bis 3 Werktage” can count Saturdays in German, changing the unit of the quoted turnaround from business days.  
+  Proposed fix: Eine fokussierte Analyse beginnt bei 1.000 US-Dollar und dauert in der Regel 2 bis 3 Arbeitstage.
+- **F16** (major, segment 15): In “Umfang und endgültige Gebühr,” only the fee is described as final. The English also specifies that the final scope is agreed in writing.  
+  Proposed fix: Der endgültige Leistungsumfang und die endgültige Gebühr werden schriftlich vereinbart.
+- **F17** (major, segment 15): “Größen” leaves the link’s subject unclear and can refer back to coin sizes. It refers to the available scopes of commissioned analysis.  
+  Proposed fix: <a href="/work-with-us/">Analyseangebote und Beispielfragen ansehen</a>

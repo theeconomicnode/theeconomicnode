@@ -24,3 +24,18 @@ Only after the fixes below. The Korean title does not clearly say that blocks ar
 ## Could not verify
 
 - Segment 13: The English does not make clear whether December 15, 2026 dates the cited study or the answer page. The cited study’s Korean title was not supplied for comparison with the bracketed translation.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [8, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The Korean needs to make clear that the 10% comparison is based on daily block counts over two-week periods, and it needs to describe the testing offer and its deliverables accurately.
+
+- **F7** (critical, segment 8): “두 주 기간에서 하루 블록 수가 10% 적었던 때에는” can be read as referring to individual days within a two-week period, rather than comparing daily block counts averaged over two-week periods. “더 높은 것과 함께 나타났습니다” also leaves the relationship between the two measurements unclear.  
+  Proposed fix: 두 주 단위로 보면, 하루 평균 블록 수가 10% 적었던 기간에는 블록 공간 단위당 일반적인 수수료가 약 삼분의 일 더 높았습니다.
+- **F8** (major, segment 13): “확인해 보고 싶으신가요?” asks whether readers want to check the result themselves, rather than whether they want it tested. “데이터를 다르게 나눈 방식” also limits a different cut of the data to a different way of partitioning it.  
+  Proposed fix: 기간이나 데이터를 살펴보는 기준을 바꿔도 같은 관계가 나타나는지 점검해 드릴까요?
+- **F9** (major, segment 14): “비트코인의 공개 블록체인에 대해” makes the blockchain the topic of the analysis. The English identifies the public blockchain as the source of the data used to answer each question.  
+  Proposed fix: 비트코인의 공개 블록체인 데이터를 바탕으로 분석마다 질문 하나를 다룹니다.
+- **F10** (major, segment 14): “짧은 방법 설명” promises a brief explanation but does not identify the methods note as a distinct deliverable. The glossary term is “방법론 노트”.  
+  Proposed fix: 짧은 방법론 노트, 데이터, 코드를 함께 드립니다.

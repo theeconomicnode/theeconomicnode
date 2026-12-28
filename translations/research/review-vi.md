@@ -16,3 +16,18 @@ Only after the fixes below. The standalone description should clearly name chang
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [4, 10, 12, 29] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Clarify which studies found nothing or less than expected, distinguish publications that do not report findings from studies with null results, and make the protocol timing disclosure clear.
+
+- **F3** (major, segment 4): “Những kết quả không tìm thấy gì, hoặc ít hơn chúng tôi dự kiến” makes the results the things doing the finding and leaves “ít hơn” without a clear verb. The point is that the list also reports results from studies that found nothing or found less than expected.  
+  Proposed fix: Danh sách xếp các nghiên cứu mới nhất trước và cũng liệt kê kết quả của những nghiên cứu không tìm thấy gì hoặc tìm thấy ít hơn chúng tôi dự kiến.
+- **F4** (major, segment 10): “Không có phát hiện nào” can read as saying the research yielded no findings. The English says the methods note does not report findings.  
+  Proposed fix: Ghi chú phương pháp không trình bày phát hiện nào.
+- **F5** (major, segment 12): “Không có phát hiện nào” does not say what contains no findings. The English limits that statement to the guide.  
+  Proposed fix: Hướng dẫn không trình bày phát hiện nào.
+- **F6** (major, segment 29): “Cùng ngày thật và việc dấu thời gian Bitcoin của nó có trước hay sau lần chạy” obscures which dates and timestamp the ledger records. “Lần chạy” can also sound like an unspecified software run rather than the “đợt kiểm định” named elsewhere on the page.  
+  Proposed fix: Sổ cái giao thức công khai của chúng tôi liệt kê dấu vân tay số của giao thức cho từng nghiên cứu đã công bố, ghi các ngày thực tế của giao thức và cho biết dấu thời gian Bitcoin của giao thức được tạo trước hay sau đợt kiểm định.

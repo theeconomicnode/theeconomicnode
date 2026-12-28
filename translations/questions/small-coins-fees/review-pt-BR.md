@@ -26,3 +26,20 @@ Only after the fixes below. The title and heading need to identify the coins as 
 ## Could not verify
 
 - Segment 2: The English description ends mid-sentence after “That shows where,” so the content and scope of the rest of that sentence cannot be verified.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The standalone description needs to identify what the coins are, and the offer needs to make clear what can be tested, what is delivered, and what the link leads to.
+
+- **F8** (major, segment 2): In the standalone description, “as moedas abaixo de 0,01 bitcoin” can be read as currencies priced in bitcoin rather than separate pieces of bitcoin. Bitcoin is named as the unit and the network, but not explicitly as what the coins consist of.  
+  Proposed fix: Em 2025, cerca de 57% das taxas do Bitcoin foram atribuídas a moedas de bitcoin (porções separadas de bitcoin) com valor inferior a 0,01 bitcoin, embora essas moedas detivessem menos de meio por cento de todo o bitcoin naquele ano.
+- **F9** (major, segment 13): “Testado em outro período” can mean performing the test at another time, whereas the English offers to test data from a different period.  
+  Proposed fix: Quer que isso seja testado com dados de outro período ou com outro recorte dos dados?
+- **F10** (major, segment 14): “Uma única pergunta sobre a blockchain pública do Bitcoin” makes the blockchain the topic of the question. The English identifies it as the source of data for the analysis.  
+  Proposed fix: Fazemos análises com dados da blockchain pública do Bitcoin, cada uma voltada a uma única pergunta.
+- **F11** (major, segment 14): “Uma nota curta sobre o método, os dados e o código” reads as a note covering three topics rather than a short methods note delivered alongside the data and code. It also misses the glossary term “nota metodológica”.  
+  Proposed fix: Uma análise focada trata de uma única pergunta, segue um único método explicitado e é entregue com uma breve nota metodológica, além dos dados e do código.
+- **F12** (major, segment 15): “Veja os tamanhos” does not tell Brazilian readers that the link shows options for the scope of the commissioned work.  
+  Proposed fix: <a href="/work-with-us/">Veja as opções de escopo e exemplos de perguntas</a>

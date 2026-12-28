@@ -92,6 +92,70 @@
    "segment": 13,
    "problem": "“Penambang Bitcoin bisa melambat bersama” says the miners themselves could slow down; the source says they could slow something down by acting together. The citation also replaces the English title instead of retaining it and adding the translation in square brackets.",
    "fix": "Ditulis berdasarkan studi <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they? [Penambang Bitcoin bisa memperlambatnya jika bertindak bersama. Apakah mereka melakukannya?]</a>, 17 Desember 2026."
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Dari 235 periode, kami tidak menemukan …, rata-rata” leaves “rata-rata” dangling. A standalone reader could take this to mean that none of the 235 periods had a meaningful slowdown, rather than that the average across them showed none.",
+   "fix": "Bitcoin menyesuaikan tingkat kesulitan untuk menemukan blok setiap dua minggu. Berdasarkan rata-rata dari 235 periode tersebut, kami tidak menemukan perlambatan yang cukup besar untuk dianggap berarti.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 9,
+   "problem": "“Apa yang tidak ditunjukkan” means what the study did not show, rather than what the evidence does not establish. The distinction matters because the study did see a result above the threshold in one half of the data without establishing it separately.",
+   "fix": "Apa yang tidak dapat disimpulkan dari studi ini",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 10,
+   "problem": "In “kemungkinan satu penambang atau satu kelompok yang bertindak sendiri,” the relative clause can attach only to the group. The study cannot rule out either a miner or a group acting alone. “Pengaruh yang lebih kecil daripada ukuran” also leaves unclear that the preset size is a threshold for the magnitude of the effect.",
+   "fix": "Studi ini tidak dapat mengesampingkan kemungkinan bahwa satu penambang atau satu kelompok bertindak sendiri, atau bahwa ada efek yang lebih kecil daripada ambang yang kami tetapkan sebelumnya.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“Satu rentang, 2018 sampai 2021, berada di atas batas pada satu separuh data” makes the date range itself sound as though it exceeded the threshold. It was the result for that period in one half of the data that exceeded it.",
+   "fix": "Untuk rentang 2018 sampai 2021, hasilnya melampaui ambang tersebut pada salah satu paruh data, dan rentang itu tidak diuji secara terpisah.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Pemotongan data” suggests truncating or removing data. “A different cut of the data” means selecting or grouping the data differently for the test.",
+   "fix": "Ingin hal ini diuji untuk periode lain atau dengan data yang dipilih atau dikelompokkan secara berbeda?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Melakukan analisis satu pertanyaan pada blockchain” can sound as if the analysis itself is performed on the blockchain. The service uses the public blockchain as its data source.",
+   "fix": "Kami menggunakan data dari blockchain publik Bitcoin untuk melakukan analisis yang masing-masing berfokus pada satu pertanyaan.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Lihat ukuran” reads as a reference to physical dimensions or measurements, not to the available scopes of commissioned work.",
+   "fix": "<a href=\"/work-with-us/\">Lihat pilihan cakupan dan contoh pertanyaan</a>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 16,
+   "problem": "The link gives only “Penambang Bitcoin bisa bersama-sama memperlambat Bitcoin. Apakah mereka melakukannya?” A citation to the project's own study must retain the exact English title and append the Indonesian title in square brackets.",
+   "fix": "Ditulis berdasarkan studi <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they? [Penambang Bitcoin bisa bersama-sama memperlambat Bitcoin. Apakah mereka melakukannya?]</a>, 17 Desember 2026.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -106,7 +170,15 @@
   "F8": "rejected: 'melihat semua penambang secara bersama' mirrors 'looks at all miners together' and the next sentence says what a group could still have done; meaning preserved",
   "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
-  "F9": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F9": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F10": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F11": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F12": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F13": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F14": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F15": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F16": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F17": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -118,7 +190,8 @@
     10,
     13
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "e8be0ad174a06a119d5e7ca51cd698210b9eafde39c0b1b8d4559a1b2d073a01",
@@ -127,7 +200,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "4ae425f5a4ef5d57d966ea45a099d23c95355aa271cc7af2e183f3b129e6be11",
@@ -136,7 +210,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1216: complete-sentence description"
+   "reason": "English fix PR 1216: complete-sentence description",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "7ae49d7239ca5d4562c25681cf64a268e9c14b9ff5c36412f5e3c6335e7d35a2",
@@ -147,7 +222,56 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "d43a2d60f30c",
+  "8c9b8dc86f65",
+  "07674c4c87b2",
+  "1fb6a6a6adeb",
+  "819d490d5c13",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "325f48c9ebc5",
+  "4ef529c93f7d",
+  "7d14eb7cded7",
+  "645a29a2ee0b",
+  "4371d10b3226",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "33852dea9fa0",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    9,
+    10,
+    13,
+    14,
+    15,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12252,
+   "tokens_out": 3203,
+   "cost_usd": 0.0283,
+   "verdict": "Only after the fixes below. The description needs to make clear that the finding concerns the average across 235 periods, the limitations must state what the study did not establish, and the study citation must retain the English title.",
+   "findings": [
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17"
+   ]
   }
  ]
 }

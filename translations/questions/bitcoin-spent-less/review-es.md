@@ -27,3 +27,20 @@ Publicable como traducción identificada solo después de aplicar las correccion
 
 - El original del segmento 2 se corta después de «was». No se puede verificar el final de la frase ni si contenía alguna precisión adicional.
 - El segmento 8 no especifica si «a narrow result» se refiere al alcance del resultado o al margen con que se obtuvo.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The standalone description needs to identify the coins as pieces of bitcoin, the results paragraph needs to preserve the narrow margin without implying a statistical adjustment, and the offer needs clearer wording about the data selection, deliverables, and analysis options.
+
+- **F8** (major, segment 2): On its own, “Las monedas pequeñas se gastaron” can read as a statement about spending small-denomination currency. It does not identify the coins as pieces of bitcoin or make clear that spending here means movement, not necessarily payment.  
+  Proposed fix: Las monedas pequeñas de bitcoin —piezas separadas que contienen poco bitcoin— se gastaron (se movieron en la cadena de bloques, no necesariamente como pago) algo más a menudo últimamente que las monedas pequeñas de bitcoin de la misma antigüedad entre 2013 y 2016.
+- **F9** (critical, segment 8): “Un resultado ajustado” can mean a statistically adjusted result. The English qualifies the result as narrow; it does not say that an adjustment was applied.  
+  Proposed fix: Las monedas pequeñas se gastaron algo más a menudo entre 2023 y 2025 que las monedas pequeñas de la misma antigüedad entre 2013 y 2016, aunque por un margen estrecho.
+- **F10** (major, segment 13): “Otro recorte de los datos” can suggest trimming or reducing the data. “A different cut” asks about testing a different selection, which need not be smaller.  
+  Proposed fix: ¿Quiere que pongamos esto a prueba para otro periodo o con otra selección de los datos?
+- **F11** (major, segment 14): “Con una nota breve del método, los datos y el código” leaves the delivery commitment implicit. The English explicitly says these materials are delivered with the analysis, and the glossary term for the note is “nota metodológica”.  
+  Proposed fix: Un análisis enfocado aborda una sola pregunta con un solo método, que se indica explícitamente. El análisis se entrega con una breve nota metodológica, los datos y el código.
+- **F12** (major, segment 15): “Vea los tamaños” does not tell a Spanish reader that the link leads to analysis options that differ in scope.  
+  Proposed fix: <a href="/work-with-us/">Vea las opciones según el alcance del análisis y ejemplos de preguntas</a>

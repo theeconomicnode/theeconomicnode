@@ -36,3 +36,20 @@ Only after the fixes below. The translation needs to distinguish quoting from ci
 ## Could not verify
 
 - The exact label displayed for “Cite this study” on the localized study page was not provided, so the cross-references in segments 5, 10 and 15 could not be checked against it.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [19, 35, 37, 39] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The translation needs to distinguish the study identifier from a study count, make clear which outputs the result applies to, and clarify the guidance on quoting, batched transfers, and citation corrections.
+
+- **F13** (critical, segment 19): “Số nghiên cứu” can mean the number of studies. The 1 in the citation key is the identifier of this particular study, not a count.  
+  Proposed fix: Khóa trích dẫn gồm số hiệu của nghiên cứu và mã phiên bản (1 và v15 cho phiên bản 1.5), nên phiên bản sau có khóa khác và trích dẫn cũ không tự động dẫn đến những con số mới.
+- **F14** (major, segment 35): In “Nghiên cứu thấy rằng các đầu ra (output) nhỏ, tỷ lệ…”, the clause before the comma can be read as a separate claim that the outputs are small. The English limits both rate comparisons to outputs with small amounts.  
+  Proposed fix: Nghiên cứu cho thấy rằng trong số các đầu ra (output) có số tiền nhỏ, tỷ lệ có giá trị tròn theo đô la cao hơn tỷ lệ có giá trị là bội số của 10.000 sats (mỗi sat là một phần trăm triệu của một bitcoin), nhưng không cao hơn tỷ lệ có giá trị là bội số của 1.000 sats.
+- **F15** (major, segment 35): “Chỉ trích nửa đầu” reads as “criticizing the first half,” not “quoting only the first half.”  
+  Proposed fix: Nếu chỉ trích dẫn nửa đầu, người đọc sẽ hiểu ngược một phần kết quả.
+- **F16** (major, segment 37): “Các khoản chuyển gộp” can suggest that several transfers were merged into a single transfer. The English refers to outputs for separate transfers carried out together in one transaction.  
+  Proposed fix: Các thước đo của chúng tôi đếm đầu ra của giao dịch, kể cả đầu ra trả lại tiền thừa và đầu ra tương ứng với các khoản chuyển được thực hiện chung trong một giao dịch.
+- **F17** (major, segment 39): “Các đính chính … được sửa” says that the corrections themselves are fixed. The English says that errors in how the project can be cited are corrected like other errors.  
+  Proposed fix: Nếu một tệp trích dẫn có lỗi hoặc thiếu thông tin, <a href="/contact/">hãy cho chúng tôi biết</a>: lỗi về cách trích dẫn chúng tôi được sửa như bất kỳ lỗi nào khác.

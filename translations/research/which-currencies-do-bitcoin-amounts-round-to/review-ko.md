@@ -38,3 +38,44 @@ Only after the fixes below. The translation needs to distinguish the measured ex
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 3, 6, 7, 8, 12, 15, 16, 24, 25, 27, 33, 39, 53, 66, 114, 310, 311, 312, 315, 334, 339, 368] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The translation obscures the comparison in the description, implies that a person chose the currency unit, and misstates what the yuan exchange-rate check found. Several chart texts also need to say more clearly what was counted and compared.
+
+- **F13** (critical, segment 2): “유로, 엔, 파운드, 위안보다” compares round dollar figures with the other currencies generally. The English compares round figures in dollars with round figures in each of those currencies.  
+  Proposed fix: 2020년부터 2026년 11월까지 10,000달러 미만의 비트코인 금액은 유로, 엔, 파운드, 위안으로 딱 떨어지는 값보다 달러로 딱 떨어지는 값에 훨씬 많이 몰렸습니다.
+- **F14** (critical, segment 2): “고른 이” implies that a person made the choice and only their identity is unknown. The study does not establish that a person, rather than software, chose the currency unit.  
+  Proposed fix: 통화 단위를 누가 또는 무엇이 정했는지는 알 수 없습니다.
+- **F15** (major, segment 6): “모두 더하면” suggests adding up the monetary values. The point is to look at millions of amounts together and count how often they fall on particular values.  
+  Proposed fix: 그런 사례를 한데 모아 보면, 50달러나 100유로처럼 특정 통화로 딱 떨어지는 값에 금액이 몰릴 수 있습니다.
+- **F16** (major, segment 12): “바로 옆의 값” does not clearly identify the comparison as slightly smaller or larger amounts, and “초과분” can be read as an excess in monetary value rather than in the number of observations.  
+  Proposed fix: <b>2020년부터 2026년 11월까지 10,000달러 미만의 비트코인 금액은 달러로 딱 떨어지는 값에서 그보다 조금 작거나 큰 값에서보다 더 자주 나타났습니다. 유로, 엔, 파운드, 위안으로 딱 떨어지는 값에서는 주변 값과 비교한 초과 건수가 훨씬 적었습니다.</b>
+- **F17** (major, segment 27): “이웃한 금액” leaves the comparison unclear in standalone alt text. “지어낸 환율” can suggest fabricated data rather than hypothetical rates used as a check, and the text does not say that these were the yuan’s own comparison rates.  
+  Proposed fix: 2023년부터 2026년 11월까지 10,000달러 미만의 비트코인 금액을 보여 주는 막대 차트입니다. 각 통화에서 딱 떨어지는 값에 해당하는 실제 건수에서 그보다 조금 작거나 큰 값을 바탕으로 예상한 건수를 빼면, 금액 100건당 달러 2.57건, 유로 0.19건, 위안 0.15건, 엔 −0.01건, 파운드 −0.09건입니다. 위안에 적용한 가상의 환율 16개 중 3개에서도 같거나 더 큰 초과분이 나왔으므로 위안 수치는 패턴으로 보지 않았습니다. 엔과 파운드에서는 초과분이 발견되지 않았습니다.
+- **F18** (major, segment 33): “이웃한 금액” leaves the comparison unclear in standalone alt text. “지어낸 환율” can suggest fabricated data rather than hypothetical rates used as a check, and the text does not say that these were the yuan’s own comparison rates.  
+  Proposed fix: 2023년부터 2026년 11월까지 10,000달러 미만의 비트코인 금액을 보여 주는 막대 차트입니다. 각 통화에서 딱 떨어지는 값에 해당하는 실제 건수에서 그보다 조금 작거나 큰 값을 바탕으로 예상한 건수를 빼면, 금액 100건당 달러 2.57건, 유로 0.19건, 위안 0.15건, 엔 −0.01건, 파운드 −0.09건입니다. 위안에 적용한 가상의 환율 16개 중 3개에서도 같거나 더 큰 초과분이 나왔으므로 위안 수치는 패턴으로 보지 않았습니다. 엔과 파운드에서는 초과분이 발견되지 않았습니다.
+- **F19** (critical, segment 39): “3개가 같은 크기를 보였습니다” reports three exact ties. The check counted results at least as large as the observed yuan result. “환율 16개를 모두 넘어섰습니다” also makes the euro’s excess sound as though it was compared with exchange-rate values rather than with the results obtained using those rates.  
+  Proposed fix: 유로의 0.19는 작지만, 점검을 위해 유로에 적용한 가상의 환율 16개에서 나온 초과분을 모두 웃돌았습니다. 위안의 0.15는 그렇지 못했습니다. 위안에 적용한 가상의 환율 16개 중 3개에서는 이와 같거나 더 큰 초과분이 나왔습니다.
+- **F20** (critical, segment 66): “그 크기 구간 금액 중의 비율” can be read as a share of monetary value. The denominator for 0.04 is the number of amount observations in that size range.  
+  Proposed fix: 30,000달러 이상 구간의 0.04는 그 구간에 속하는 금액의 전체 건수를 기준으로 한 비율이지, 그 구간에서 딱 떨어지는 금액의 건수 자체가 아닙니다.
+- **F21** (major, segment 114): “짧은 이메일을 보냅니다” leaves the quantity implicit where the English explicitly promises one email each Monday. In the privacy promise, bare “주소” can be read as a postal address.  
+  Proposed fix: 매주 월요일, 그 주의 새로운 비트코인 연구를 담은 짧은 이메일 한 통을 보냅니다. 한 번의 클릭으로 구독을 해지할 수 있습니다. 이메일 주소는 절대 판매하지 않습니다.
+- **F22** (major, segment 310): “달러 금액은 … 비트코인에서” makes the standalone title sound as if dollar amounts appeared inside Bitcoin. The chart counts Bitcoin amounts whose dollar equivalents were round.  
+  Proposed fix: 비트코인 금액 가운데 50달러처럼 달러로 딱 떨어지는 금액은 해마다 예상보다 더 많았습니다
+- **F23** (major, segment 311): “이웃한 금액과 비교한 딱 떨어지는 달러 금액” can be read as a comparison of monetary values. The chart compares how often amounts fell on round dollar figures with how often they fell just above or below those figures.  
+  Proposed fix: 달러로 딱 떨어지는 금액과 그보다 조금 작거나 큰 금액의 건수 비교, 연도별, 2020년부터 2026년 11월까지
+- **F24** (major, segment 312): “유로로 딱 떨어지는 금액의 선은 0.4개 미만” reads like a raw count. The euro line uses the same excess-per-100 scale as the dollar line.  
+  Proposed fix: 유로로 딱 떨어지는 금액의 초과분은 금액 100개당 0.4개 미만입니다. 2020~2022년의 점은 이 방법이 그 기간의 유로 결과를 왜곡하기 때문에 해석할 수 없습니다.
+- **F25** (major, segment 315): “유로로 딱 떨어지는 금액의 선은 0.4개 미만” reads like a raw count. The euro line uses the same excess-per-100 scale as the dollar line.  
+  Proposed fix: 유로로 딱 떨어지는 금액의 초과분은 금액 100개당 0.4개 미만입니다. 2020~2022년의 점은 이 방법이 그 기간의 유로 결과를 왜곡하기 때문에 해석할 수 없습니다.
+- **F26** (major, segment 334): “환율 16개를 모두 넘었습니다” and “환율보다 낮았습니다” compare the measured excess with exchange-rate values rather than with the excess obtained under those rates. “지어낸 환율” also departs from the reviewed chart’s clearer “가상의 환율”.  
+  Proposed fix: 점검을 위해 통화마다 가상의 환율 16개를 적용해 다시 검정했습니다. 유로의 초과분은 100개당 0.19개로, 유로에 적용한 가상의 환율 16개에서 나온 결과를 모두 웃돌았습니다. 위안과 엔은 각 통화에 적용한 가상의 환율에서 나온 결과를 모두 웃돌지는 못했고, 파운드는 파운드에 적용한 가상의 환율에서 나온 결과보다 낮았습니다.
+- **F27** (major, segment 339): “환율 16개를 모두 넘었습니다” and “환율보다 낮았습니다” compare the measured excess with exchange-rate values rather than with the excess obtained under those rates. “지어낸 환율” also departs from the reviewed chart’s clearer “가상의 환율”.  
+  Proposed fix: 점검을 위해 통화마다 가상의 환율 16개를 적용해 다시 검정했습니다. 유로의 초과분은 100개당 0.19개로, 유로에 적용한 가상의 환율 16개에서 나온 결과를 모두 웃돌았습니다. 위안과 엔은 각 통화에 적용한 가상의 환율에서 나온 결과를 모두 웃돌지는 못했고, 파운드는 파운드에 적용한 가상의 환율에서 나온 결과보다 낮았습니다.
+- **F28** (major, segment 368): “어떤 국가 단위” can suggest a country-level grouping rather than the national currency unit in which some amounts may have been set.  
+  Proposed fix: 비트코인의 공개 기록을 보면 누구의 신원도 모르는 상태에서 일부 금액이 어느 나라의 통화 단위로 정해졌을 수 있는지에 대한 단서를 찾을 수 있습니다.
+- **F29** (major, segment 368): “일부 금액을 보내는 사람이나 소프트웨어가 달러로 정했을” can attach “일부 금액” to the act of sending, leaving unclear what was set in dollars. The hypothesis is about how some amounts were set, regardless of who or what set them.  
+  Proposed fix: 이는 일부 금액이 달러로 정해졌을 가능성과 부합합니다. 그렇다면 보낸 사람이 정했는지 소프트웨어가 정했는지는 기록만으로 알 수 없습니다.

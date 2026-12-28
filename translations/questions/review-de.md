@@ -42,3 +42,22 @@ Only after the fixes below. The German translation leaves some measurements and 
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [17, 37, 44, 45, 55, 56] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The translation needs to preserve the security limitation, make the fee model and its per-coin comparison unambiguous, and clarify two standalone questions.
+
+- **F16** (major, segment 37): “Eine Sperre, die mehrere Schlüssel nennt” can sound as though the coins were blocked. The study counted visible conditions for spending that listed several keys.  
+  Proposed fix: Von 2017 bis 2025 war bei mittelgroßen Bitcoin-Coins mehr als viermal so häufig wie bei winzigen Coins eine Bedingung für das Ausgeben zu sehen, in der mehrere Schlüssel angegeben waren.
+- **F17** (critical, segment 37): “Es zeigt nicht, wie sicher die Coins sind” narrows the limitation to the degree of safety. The English says the count does not show safety at all.  
+  Proposed fix: Aus dieser Zählung lässt sich nichts über die Sicherheit der Coins ableiten.
+- **F18** (major, segment 44): “Quantenupgrade” is opaque in a standalone question and can suggest that Bitcoin would adopt quantum technology. In context, the upgrade is meant to protect against attacks using quantum computers.  
+  Proposed fix: <a href="/questions/new-signatures-small-coins/">Würde eine Umstellung zum Schutz vor Angriffen mit Quantencomputern das Ausgeben kleiner Bitcoin-Coins zu teuer machen?</a>
+- **F19** (critical, segment 45): “Mit festem Gebührenpreis” can imply a flat fee. The model holds the fee rate fixed, not the total fee for spending a coin.  
+  Proposed fix: In einem Modell mit festem Gebührensatz
+- **F20** (critical, segment 45): In “die leichteste … fast die Hälfte der Bitcoin-Coins, alle winzig, mehr an Gebühren kostet, als sie enthält,” “die leichteste” does not make clear that the draft takes up the least space, and the singular “sie” can refer to the entire half. The comparison is between each affected coin’s spending fee and the amount it contains; only the coins in that group are all tiny.  
+  Proposed fix: führt der Entwurf mit dem geringsten Platzbedarf dazu, dass bei fast der Hälfte aller Bitcoin-Coins – durchweg Coins mit sehr kleinen Beträgen – die Gebühren für das Ausgeben höher sind als der jeweils im Coin enthaltene Bitcoin-Betrag.
+- **F21** (major, segment 55): “Lassen Fed-Zinssenkungen den Bitcoin steigen?” can read as a question about what Fed rate cuts generally do, rather than the forward-looking question in the English.  
+  Proposed fix: <span>Werden Zinssenkungen der US-Notenbank Fed den Bitcoin-Kurs nach oben treiben?</span><span class="qst qst-out-of-scope">Das untersuchen wir nicht</span>

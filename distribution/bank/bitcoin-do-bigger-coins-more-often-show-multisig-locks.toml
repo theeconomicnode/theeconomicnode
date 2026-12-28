@@ -4,6 +4,8 @@
 # and READING-ORDER.md (everyday comparison first, no units in part 1, subject the coin, never holders). Re-read Dec 21 2026
 # against the short version of WRITING-STANDARD.md: supports quote the rebuilt page; charts that are page-only are not attached.
 # Wording rules: "coin" (never "piece" or "UTXO"); "revealed a multisig lock", never "used" or "chose";
+# (Dec 28 2026: "spent alone" beside every comparison by size; "can hide", never "hides"; a lock names several keys, never "needs" them;
+# never say or imply that bigger coins are better protected: a lock is not a measure of safety.)
 # a coin is not a holding; never "people protect bigger savings better"; 2023-25 always with the Taproot limit;
 # the leveling above 0.1-1 bitcoin only "grouped by size in bitcoin".
 slug = "bitcoin-do-bigger-coins-more-often-show-multisig-locks"
@@ -12,22 +14,22 @@ standard = "3f41e43b0126"   # writing rules this bank was last read against (ban
 [announcement]
 [[announcement.part]]
 chart = "gap.svg"
-text = """Few tiny Bitcoin coins showed a lock naming several keys in 2020 to 2022, but nearly a quarter of mid-sized ones did."""
-x_text = """Few tiny Bitcoin coins showed a lock naming several keys in 2020 to 2022, but nearly a quarter of mid-sized ones did."""
+text = """Few tiny Bitcoin coins spent alone showed a lock naming several keys in 2020 to 2022, but nearly a quarter of mid-sized ones did."""
+x_text = """Few tiny Bitcoin coins spent alone showed a lock naming several keys in 2020 to 2022, but nearly a quarter of mid-sized ones did."""
 [[announcement.part]]
 text = """Measured in bitcoin, coins above mid size did not more often show a lock naming several keys. Measured in dollars, they did, from 2020 to 2025. This counts coins, not people."""
 x_text = """Measured in bitcoin, coins above mid size did not more often show a lock naming several keys. Measured in dollars, they did, from 2020 to 2025. This counts coins, not people."""
 [[announcement.part]]
-text = """The record counts coins, not owners, so it can't say whether people with more at stake protect it better. A newer coin type hides its keys from 2023 to 2025.
+text = """The record counts coins, not owners, so it can't say whether people with more at stake protect it better. A newer coin type may hide some of these locks.
 
 https://theeconomicnode.com/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/"""
-x_text = """The record counts coins, not owners, so it can't say whether people with more at stake protect it better. A newer coin type hides its keys from 2023 to 2025."""
+x_text = """The record counts coins, not owners, so it can't say whether people with more at stake protect it better. A newer coin type may hide some of these locks."""
 [[announcement.claims]]
-claim = """Few tiny Bitcoin coins showed a lock naming several keys in 2020 to 2022, but nearly a quarter of mid-sized ones did."""
-support = """In 30 seconds: 'Nearly a quarter of mid-sized coins showed a lock naming several keys from 2020 to 2022. Few tiny coins did.'"""
+claim = """Few tiny Bitcoin coins spent alone showed a lock naming several keys in 2020 to 2022, but nearly a quarter of mid-sized ones did."""
+support = """In 30 seconds: 'Mid-sized coins showed several-key locks (multisig) much more often than tiny coins did from 2020 to 2022.' Main chart table, 2020–22: '4.1%' and '23.7%'."""
 [[announcement.claims]]
 claim = """Measured in bitcoin, coins above mid size did not more often show a lock naming several keys. Measured in dollars, they did, """
-support = """In 30 seconds: 'Sorting by dollar value changes the picture. By bitcoin size the share stopped rising above mid-sized coins; by dollar value it kept rising from 2020 to 2025.'"""
+support = """In 30 seconds: 'Coin size measured in dollars told a different story from size measured in bitcoin from 2020 to 2025.' The surprising part: 'Group coins by their size in bitcoin, and locks showed no big further rise above mid-sized coins. That holds only in that grouping. Group them instead by what each coin was worth in US dollars on the day, and the climb carried on in 2020–25.'"""
 [[announcement.claims]]
 claim = """The record counts coins, not owners, so it can't say whether people with more at stake protect it better. A newer coin t"""
 support = """In 30 seconds: 'What it doesn't show: who is behind a coin or how safe it is. Some several-key locks are hidden in 2023 to 2025.'"""
@@ -37,75 +39,69 @@ id = "dollar-groups-keep-climbing"
 type = "unexpected"
 priority = "essential"
 status = "initial"
-text = """Measured in bitcoin, coins above mid size did not more often show a lock naming several keys. Measured in dollars, they did, from 2020 to 2025. This counts coins, not people.
-
-https://theeconomicnode.com/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/"""
-x_text = """Measured in bitcoin, coins above mid size did not more often show a lock naming several keys. Measured in dollars, they did, from 2020 to 2025. This counts coins, not people."""
+link_part = true
+text = """Among coins spent alone, grouped by size in bitcoin, those above mid size did not much more often show a lock naming several keys. Grouped by dollar value, bigger ones did, up to $100,000, from 2020 to 2025. This counts coins, not people."""
+x_text = """Among coins spent alone, grouped by size in bitcoin, those above mid size did not much more often show a lock naming several keys. Grouped by dollar value, bigger ones did, up to $100,000, from 2020 to 2025. This counts coins, not people."""
 [[post.claims]]
-claim = """Measured in bitcoin, coins above mid size did not more often show a lock naming several keys. Measured in dollars, they did, """
-support = """In 30 seconds: 'sorted by size in bitcoin, the share stopped climbing above mid-sized coins. Sorted by dollar value, it kept climbing in 2020–25.' Surprising part: 'Above mid-sized coins, the lack of a further climb holds only when coins are grouped by their size in bitcoin.' Main chart source line: 'This counts coins, not people or wealth.'"""
+claim = """Among coins spent alone, grouped by size in bitcoin, those above mid size did not much more often show a lock naming several keys. Grouped by dollar value, bigger ones did, up to $100,000, from 2020 to 2025. This counts coins, not people."""
+support = """The surprising part: 'Group coins by their size in bitcoin, and locks showed no big further rise above mid-sized coins. That holds only in that grouping. Group them instead by what each coin was worth in US dollars on the day, and the climb carried on in 2020–25.' Main chart source line: 'This counts coins, not people or wealth.'"""
 
 [[post]]
 id = "hidden-locks"
 type = "limitation"
 priority = "essential"
 status = "initial"
-text = """Some Bitcoin locks can't be seen. A newer coin type hides how many keys are needed, so 2023 to 2025 can't settle whether small coins really changed.
-
-https://theeconomicnode.com/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/"""
-x_text = """Some Bitcoin locks can't be seen. A newer coin type hides how many keys are needed, so 2023 to 2025 can't settle whether small coins really changed."""
+link_part = true
+text = """Some Bitcoin locks name several keys, like a check with room for two signatures. A newer coin type can hide that. So for 2023 to 2025, we can't tell whether locks on small coins really changed or just went out of sight."""
+x_text = """Some Bitcoin locks name several keys, like a check with room for two signatures. A newer coin type can hide that. So for 2023 to 2025, we can't tell whether locks on small coins really changed or just went out of sight."""
 [[post.claims]]
-claim = """Some Bitcoin locks can't be seen. A newer coin type hides how many keys are needed, so 2023 to 2025 can't settle whether"""
-support = """What we can't tell: 'Since late 2021, a format called Taproot can make a multisig spend look like a one-key spend. If every such spend in 2023–25 had hidden a multisig lock, tiny coins would show more than mid-sized ones.'"""
+claim = """Some Bitcoin locks name several keys, like a check with room for two signatures. A newer coin type can hide that. So for 2023 to 2025, we can't tell whether locks on small coins really changed or just went out of sight."""
+support = """What we can't tell: 'Since late 2021, a newer coin format called Taproot can make a multisig spend look like a one-key spend, so we cannot see that lock. If every such spend in 2023–25 had hidden a multisig lock, tiny coins would show more than mid-sized ones.'"""
 
 [[post]]
 id = "services-not-owners"
 type = "implication"
 priority = "high"
 status = "initial"
-text = """The pattern may not be about people. Mid-sized Bitcoin coins showed a lock naming several keys more often than tiny ones, and one service's habits could look like a pattern across sizes.
-
-https://theeconomicnode.com/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/"""
-x_text = """The pattern may not be about people. Mid-sized Bitcoin coins showed a lock naming several keys more often than tiny ones, and one service's habits could look like a pattern across sizes."""
+link_part = true
+text = """The pattern may not be about people. Among Bitcoin coins spent alone, mid-sized ones showed a lock naming several keys more often than tiny ones. One service's habits could look like a pattern across sizes."""
+x_text = """The pattern may not be about people. Among Bitcoin coins spent alone, mid-sized ones showed a lock naming several keys more often than tiny ones. One service's habits could look like a pattern across sizes."""
 [[post.claims]]
-claim = """The pattern may not be about people. Mid-sized Bitcoin coins showed a lock naming several keys more often than tiny ones, and"""
-support = """Strongest counterargument: 'The pattern may come from services and software, not from owners choosing stricter locks for bigger sums. Exchanges and other services can move coins for many customers at once, so one service's habits could look like a pattern across sizes.'"""
+claim = """The pattern may not be about people. Among Bitcoin coins spent alone, mid-sized ones showed a lock naming several keys more often than tiny ones. One service's habits could look like a pattern across sizes."""
+support = """The strongest counterargument: 'The pattern may come from services and software, not from owners choosing stricter locks for bigger sums: services and wallet software can shape which coin sizes get spent. Exchanges and other services can move coins for many customers at once, so one service's habits could look like a pattern across sizes.'"""
 
 [[post]]
 id = "visible-share-fell"
 type = "historical-change"
 priority = "high"
 status = "reserve"
-text = """Bitcoin spends showed several keys less often in later years. That is what is visible, not what happened: a newer coin type hides some.
-
-https://theeconomicnode.com/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/"""
-x_text = """Bitcoin spends showed several keys less often in later years. That is what is visible, not what happened: a newer coin type hides some."""
+link_part = true
+text = """Locks naming several keys were seen less often on Bitcoin coins spent alone in 2023 to 2025 than from 2017 to 2022. That is what we could see, not proof that fewer were used: a newer coin type can hide them."""
+x_text = """Locks naming several keys were seen less often on Bitcoin coins spent alone in 2023 to 2025 than from 2017 to 2022. That is what we could see, not proof that fewer were used: a newer coin type can hide them."""
 [[post.claims]]
-claim = """Bitcoin spends showed several keys less often in later years. That is what is visible, not what happened: a newer coin t"""
-support = """Methods, 'The visible share of multisig locks fell over time': 'From 2017–19 to 2023–25, fewer spends revealed multisig locks at every coin size ... a fall in what spending reveals is not a measured fall in how often multisig locks were used'."""
+claim = """Locks naming several keys were seen less often on Bitcoin coins spent alone in 2023 to 2025 than from 2017 to 2022. That is what we could see, not proof that fewer were used: a newer coin type can hide them."""
+support = """Methods, 'The visible share of multisig locks fell over time': 'From 2017–19 to 2023–25, fewer spends showed multisig locks at every coin size.' and 'a fall in what spending reveals is not a measured fall in how often multisig locks were used'."""
 
 [[post]]
 id = "how-a-lock-shows"
 type = "method"
 priority = "optional"
 status = "reserve"
-text = """Before a Bitcoin coin is spent, its lock is hidden. Spending reveals one key or several. This study counted how often it was several.
-
-https://theeconomicnode.com/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/"""
-x_text = """Before a Bitcoin coin is spent, its lock is hidden. Spending reveals one key or several. This study counted how often it was several."""
+link_part = true
+text = """For many Bitcoin coins, the lock stays hidden until the coin is spent. Then you can see whether it names one key or several. This study counted how often it was several, in transactions that spent just one coin. It counts locks, not people: one person can hold several keys."""
+x_text = """For many Bitcoin coins, the lock stays hidden until the coin is spent. Then you can see whether it names one key or several. This study counted how often it was several, in transactions that spent just one coin. It counts locks, not people: one person can hold several keys."""
 [[post.claims]]
-claim = """Before a Bitcoin coin is spent, its lock is hidden. Spending reveals one key or several. This study counted how often it"""
-support = """Methods, 'What we counted': 'For most coins, the record holds only a short code standing for the lock until the coin is spent, and spending lays out the lock'; 'A multisig lock names several keys, and usually needs more than one of them, for example any 2 of 3.'"""
+claim = """For many Bitcoin coins, the lock stays hidden until the coin is spent. Then you can see whether it names one key or several. This study counted how often it was several, in transactions that spent just one coin. It counts locks, not people: one person can hold several keys."""
+support = """Methods, 'What we counted': 'For many coins, the record holds only a short code standing for the lock until the coin is spent, and spending lays out the lock, or at least the route used to open it.' and 'A multisig lock names several keys, and usually needs more than one of them, for example any 2 of 3.'"""
 
 [[post]]
 id = "after-thefts"
 type = "open-question"
 priority = "optional"
 status = "reserve"
-text = """We don't know whether a Bitcoin theft or wallet flaw leads more coins to need several keys, or whether that lasts. This study didn't test it.
-
-https://theeconomicnode.com/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/"""
-x_text = """We don't know whether a Bitcoin theft or wallet flaw leads more coins to need several keys, or whether that lasts. This study didn't test it."""
+link_part = true
+text = """After a big Bitcoin theft or a wallet flaw, do more coins get a lock naming several keys? And does that last? We don't know. This study didn't test it."""
+x_text = """After a big Bitcoin theft or a wallet flaw, do more coins get a lock naming several keys? And does that last? We don't know. This study didn't test it."""
 [[post.claims]]
-claim = """We don't know whether a Bitcoin theft or wallet flaw leads more coins to need several keys, or whether that lasts. This """
+claim = """After a big Bitcoin theft or a wallet flaw, do more coins get a lock naming several keys? And does that last? We don't know. This study didn't test it."""
 support = """Next questions: 'After a well-publicized Bitcoin theft or wallet flaw, do more coins of a given size get moved into multisig locks, and does the change last?'"""

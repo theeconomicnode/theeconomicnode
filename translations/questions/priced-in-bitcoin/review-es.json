@@ -1,7 +1,7 @@
 {
  "page": "/questions/priced-in-bitcoin/",
  "lang": "es",
- "translation_sha256": "c109aedd54002fd1fa75bc99a5acfe4386a1966531e60a35c18b6afc58750321",
+ "translation_sha256": "84397b4b2b609446956ba5aaacabaf33eb55c013ca8a1d411e60aab078e563aa",
  "source_sha256": "f32f140dd95befc1db9d0c53de84e50c107780ed9a6028bd3d43afeda5fd9df7",
  "round": 1,
  "reviewer": "openai",
@@ -64,6 +64,38 @@
    "segment": 12,
    "problem": "«La de los tramos grandes de bitcoin» y «la de los tramos pequeños» hacen pensar que las pruebas se hicieron con grupos de importes de distinto tamaño, cuando la diferencia está en los incrementos usados para evaluar el redondeo.",
    "fix": "En 2025, la prueba del dólar superó a la prueba con incrementos grandes en bitcoin, pero no a la prueba con incrementos pequeños."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 13,
+   "problem": "«Otro recorte de los datos» puede entenderse como una reducción del conjunto de datos, cuando el original ofrece repetir la prueba con una selección distinta.",
+   "fix": "¿Quiere que pongamos esto a prueba para otro periodo o con otra selección de los datos?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 14,
+   "problem": "«Sobre la cadena de bloques pública de Bitcoin» presenta la cadena como el tema de los análisis, cuando el original la identifica como la fuente de datos.",
+   "fix": "Hacemos análisis de una sola pregunta con datos de la cadena de bloques pública de Bitcoin.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 14,
+   "problem": "«Con una nota breve del método, los datos y el código» no dice explícitamente que los tres materiales se entregan con el análisis. Además, «nota breve del método» no usa el término del glosario «nota metodológica».",
+   "fix": "Un análisis enfocado aborda una sola pregunta con un solo método, que se especifica. Se entrega con una nota metodológica breve, los datos y el código.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 15,
+   "problem": "«Vea los tamaños» no deja claro que el enlace lleva a las opciones de servicio según el alcance del análisis.",
+   "fix": "<a href=\"/work-with-us/\">Consulte las opciones de alcance y ejemplos de preguntas</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -74,7 +106,11 @@
   "F2": "rejected: the English has no gloss of spent here; meaning preserved",
   "F3": "rejected: meaning preserved; 'tramos' follows the English 'steps'",
   "F4": "rejected: meaning preserved; 'no es un recuento limpio' is the English 'not a clean count'",
-  "F5": "rejected: repeat of F3; meaning preserved"
+  "F5": "rejected: repeat of F3; meaning preserved",
+  "F6": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F7": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F8": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F9": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -84,7 +120,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "1740fb5c8aec46e62f34e8c22abfef804142d6e60bf7b6e6ffec49fffc331330",
@@ -93,7 +130,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1216: complete-sentence description"
+   "reason": "English fix PR 1216: complete-sentence description",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "d36f68d4ab4470d3195bcf47e19cccf64cb3ed9dd445f52fd093618715813e16",
@@ -104,7 +142,61 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "c109aedd54002fd1fa75bc99a5acfe4386a1966531e60a35c18b6afc58750321",
+   "date": "2026-12-28",
+   "segments": 3,
+   "delta": [
+    13,
+    14,
+    15
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "9bed3c535b20",
+  "18771c01f60e",
+  "07674c4c87b2",
+  "578a0fbbaf9e",
+  "452439c7b056",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "562982de641b",
+  "4ef529c93f7d",
+  "8df8f3edc4c3",
+  "645a29a2ee0b",
+  "8d9e8737b53f",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "dc7d7be3fa41",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11906,
+   "tokens_out": 1682,
+   "cost_usd": 0.0203,
+   "verdict": "Solo después de aplicar las correcciones indicadas. La descripción conserva la limitación y la debilidad del indicio. Los cambios necesarios están en el bloque de servicios: qué se volvería a poner a prueba, en qué se basa el análisis y qué se entrega.",
+   "findings": [
+    "F6",
+    "F7",
+    "F8",
+    "F9"
+   ]
   }
  ]
 }
