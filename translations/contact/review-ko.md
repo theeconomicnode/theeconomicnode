@@ -33,3 +33,20 @@ Only after the fix below.
 
 - **F7** (major, segment 18): The link to the site’s own “Work With Us” page gives only the English title. It omits the Korean title required by the glossary and does not match the established wording “함께 일하기” in segment 17.  
   Proposed fix: <a href="/work-with-us/">Work With Us</a> [함께 일하기]에는
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 18] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The search description should distinguish published studies, paid research commissions, and research funding, and the body should present the services as alternatives and identify the linked page in Korean.
+
+- **F8** (major, segment 2): “공개된 연구” means research made public, which can include publicly shared drafts. The English says “a published study,” rendered as “발표된 연구” elsewhere on this page.  
+  Proposed fix: 발표된 연구나 그 데이터
+- **F9** (major, segment 2): “유료 연구 작업” does not make clear in the standalone description that readers can contact The Economic Node to commission paid research; it can also read as paid research employment.  
+  Proposed fix: 유료 연구 의뢰
+- **F10** (major, segment 2): “연구 후원” can be read as sponsorship rather than the broader “research funding,” which also covers institutional funding and grants.  
+  Proposed fix: 연구 자금 지원
+- **F11** (major, segment 18): “질문을 조사하고, … 검증하고, … 브리핑하거나 … 자문해 드릴 수 있습니다” can read as bundling investigation and testing with either a briefing or advice. The English lists all four as separate options.  
+  Proposed fix: 비트코인 경제에 관한 질문을 조사하거나, 근거로 삼으시는 주장이나 지표가 타당한지 검증하거나, 팀에 브리핑하거나, 조직에 자문해 드릴 수 있습니다.
+- **F12** (major, segment 18): The link gives only “Work With Us,” omitting the required Korean title in brackets. The page’s Korean heading already supplies “함께 일하기.”  
+  Proposed fix: <a href="/work-with-us/">Work With Us</a> [함께 일하기]에는

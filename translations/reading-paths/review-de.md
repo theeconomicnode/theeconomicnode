@@ -79,3 +79,20 @@ Only after the fixes below. The signature-cost title should make clear that the 
   Proposed fix: [Würden neue Bitcoin-Signaturen mehr kosten, als sehr kleine Bitcoin-Coins jeweils enthalten?]
 - **F25** (critical, segment 67): „Bestimmen“ asks whether rewards and rules determine what happens, which is stronger than “shape.” Segment 15 translates the identical English question with „Beeinflussen“.  
   Proposed fix: Beeinflussen Belohnungen und Regeln, was im Bitcoin-Netzwerk geschieht?
+
+## Minimal-diff review, 2026-12-28
+
+Segments [15, 21, 24, 29, 33, 42, 49, 50, 56, 57, 59, 60, 61, 63, 64, 65, 66, 85] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The German title in segment 24 does not state the study period on its own, and several other passages leave the comparison or timing less clear than in English.
+
+- **F26** (major, segment 21): In „häufiger als ein runder Bitcoin-Betrag bei einer Schrittgröße“, the placement of „bei einer Schrittgröße“ makes it unclear whether the step size applies to both sides of the comparison or only to the Bitcoin amount.  
+  Proposed fix: Bei einer bestimmten Abstufung für runde Beträge kamen 2025 runde Dollarbeträge häufiger vor als runde Bitcoin-Beträge; bei einer feineren Abstufung war es umgekehrt.
+- **F27** (major, segment 24): „Über den genannten Zeitraum“ makes the German title depend on the English link text for the dates. The English title states the period directly: „In 2014–25“.  
+  Proposed fix: Replace the bracketed title with: [2014–25 wurden große Bitcoin-Coins häufiger ausgegeben, zuletzt war der Unterschied aber geringer]
+- **F28** (major, segment 50): „Die Blöcke langsamer kamen“ can suggest that individual blocks took longer to arrive. The comparison is about the spacing between blocks, expressed as „in größeren Abständen aufeinanderfolgten“ for the same English phrase in segment 75.  
+  Proposed fix: <b>Warum sie in diesem Pfad steht:</b> Sie zeigt, dass die Gebührensätze von 2016 bis 2024 in zweiwöchigen Zeiträumen tendenziell höher lagen, wenn die Blöcke in größeren Abständen aufeinanderfolgten als im jeweils vorangegangenen Zeitraum. Bei niedrigen Gebührensätzen war der prozentuale Anstieg am größten.
+- **F29** (major, segment 57): „Eine Stunde nach dem Eintreffen“ leaves the starting event unspecified. The English „an hour after it arrived“ explicitly measures the hour from the arrival of the bitcoin being tracked.  
+  Proposed fix: <b>Warum sie in diesem Pfad steht:</b> Sie prüft diese Frage: Wurde Bitcoin eine Stunde nach seinem Eintreffen ungewöhnlich oft ausgegeben, und hielt das an?
+- **F30** (major, segment 63): „Der Bitcoin-Betrag in winzigen Coins“ can be read as the total amount in all such coins. The question is whether the fee would exceed the amount in an individual coin.  
+  Proposed fix: Replace the bracketed title with: [Würden neue Bitcoin-Signaturen mehr kosten als der jeweilige Bitcoin-Betrag in einem sehr kleinen Coin?]

@@ -347,6 +347,54 @@
    "problem": "«Determinan» asks whether rewards and rules dictate what happens, which is stronger than asking whether they shape it. The identical English question in segment 15 is already translated with «influyen».",
    "fix": "¿Las recompensas y las reglas influyen en lo que ocurre en Bitcoin?",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F43",
+   "severity": "major",
+   "segment": 2,
+   "problem": "The standalone description’s «¿Primera vez?» leaves out “here,” and «los estudios» drops the attribution in “our studies.”",
+   "fix": "¿Es su primera vez aquí? Empiece por una pregunta sencilla sobre dinero, como «¿Se gasta o se ahorra el bitcoin?», y vea qué hallaron nuestros estudios y qué no pueden mostrar.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F44",
+   "severity": "major",
+   "segment": 21,
+   "problem": "«Con un tamaño de escalón» and «con uno más fino» do not make clear that the comparison changes when the interval between round amounts is smaller.",
+   "fix": "En 2025, con un intervalo de redondeo, los importes redondos en dólares fueron más frecuentes que los redondos en bitcoin; con un intervalo más pequeño, ocurrió lo contrario.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F45",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "The bracketed Spanish title omits “In 2014–25.” Its «se gastaron más» can also be read as a greater amount of bitcoin spent rather than a higher frequency of spending, which is the comparison stated in segment 25.",
+   "fix": "[En 2014–25, las monedas grandes de bitcoin se gastaron con más frecuencia, pero últimamente la diferencia se ha reducido]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F46",
+   "severity": "critical",
+   "segment": 33,
+   "problem": "«Gastadas por separado» does not clearly say that each coin was spent without other coins in the same transaction. «Un bloqueo con varias claves» also loses the distinction between a spending condition that names several keys and one that merely uses them.",
+   "fix": "En Bitcoin, en 2017–25, las monedas de tamaño mediano gastadas sin otras monedas en la misma transacción mostraron una condición de gasto que especificaba varias claves con más de cuatro veces la frecuencia observada en las monedas diminutas; puede haber casos de ese tipo que queden ocultos.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F47",
+   "severity": "major",
+   "segment": 42,
+   "problem": "«Cayeron en cifras redondas […] más que en los importes vecinos» leaves the frequency comparison implicit, and «atrajeron un exceso mucho menor» does not tell readers that the smaller excess is relative to nearby amounts in each currency.",
+   "fix": "De 2020 a noviembre de 2026, entre los importes de bitcoin inferiores a 10 000 dólares, las cifras redondas en dólares fueron más frecuentes que las cifras cercanas. En euros, yenes, libras y yuanes, esa diferencia de frecuencia fue mucho menor.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F48",
+   "severity": "major",
+   "segment": 63,
+   "problem": "The link replaces the official English title with the Spanish title, rather than keeping the English title and adding Spanish in brackets. In the Spanish title, «de Bitcoin» modifies only «firmas», leaving «monedas diminutas» without the required identification as pieces of bitcoin.",
+   "fix": "<a class=\"pt\" href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a> [¿Costarían las nuevas firmas de Bitcoin más de lo que contienen las monedas diminutas de bitcoin?]",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -413,7 +461,8 @@
     2,
     24
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "c912e02a23344762c11903cc160485efcc58f044fe642c40a13ce69ea1d76e3c",
@@ -689,6 +738,47 @@
     "F40",
     "F41",
     "F42"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    15,
+    21,
+    24,
+    29,
+    33,
+    35,
+    42,
+    49,
+    50,
+    51,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    63,
+    64,
+    65,
+    66,
+    73,
+    85
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14200,
+   "tokens_out": 5318,
+   "cost_usd": 0.0408,
+   "verdict": "Only after the fixes below. The translation drops a study period, blurs what two comparisons measure, and omits the required English title from one study citation.",
+   "findings": [
+    "F43",
+    "F44",
+    "F45",
+    "F46",
+    "F47",
+    "F48"
    ]
   }
  ]

@@ -112,3 +112,35 @@ Only after the fixes below. The translation needs to distinguish shares of the t
   Proposed fix: <b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu kiểm tra câu hỏi này: Trên Bitcoin, tỷ trọng phí gán cho các coin chứa dưới 0,01 bitcoin có lớn hơn tỷ trọng bitcoin nằm trong các coin đó không?
 - **F43** (critical, segment 66): “Nếu Bitcoin áp dụng loại chữ ký mới” adds a condition about adoption by Bitcoin. The English limits what the modeled scenario can tell us about people’s actions and fee responses without making that limitation conditional on network adoption.  
   Proposed fix: <b>Điều nghiên cứu không cho thấy:</b> người ta sẽ làm gì, ai sở hữu các coin, hay phí sẽ thay đổi ra sao.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 21, 24, 29, 32, 33, 34, 35, 42, 49, 50, 56, 57, 59, 60, 61, 63, 64, 65, 66, 83, 85] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The translation needs to restore the period in one study title, clarify what several comparisons measure, and preserve the scope of the studies’ limitations.
+
+- **F44** (major, segment 2): “Mới đến?” reads like a question about physically arriving rather than being new to the site. “Nghiên cứu” omits “our studies,” and the first-use gloss “chuyển đi” does not make clear that spending need not involve a payment.  
+  Proposed fix: Bạn mới ghé trang này? Hãy bắt đầu bằng một câu hỏi đơn giản về tiền, chẳng hạn bitcoin được chi tiêu (tức là được di chuyển, không nhất thiết để thanh toán) hay để dành, rồi xem các nghiên cứu của chúng tôi đã phát hiện được gì và không thể cho thấy điều gì.
+- **F45** (major, segment 21): “Ở một cỡ bước” and “ở một bước mịn hơn” obscure the fact that the comparison reverses when the round-number marks are spaced more closely.  
+  Proposed fix: Năm 2025, với một khoảng cách nhất định giữa các mốc số tròn, số tiền tròn theo đô la phổ biến hơn số tiền tròn theo bitcoin; với khoảng cách nhỏ hơn giữa các mốc, điều ngược lại xảy ra.
+- **F46** (critical, segment 24): “Trong cả giai đoạn khảo sát” removes the explicit 2014–25 period from the Vietnamese title and makes it depend on surrounding text. “Được chi tiêu nhiều hơn” can also be read as a greater amount rather than a higher frequency.  
+  Proposed fix: Replace only the bracketed translation with: [Trong giai đoạn 2014–25, các coin chứa nhiều bitcoin được chi tiêu thường xuyên hơn các coin chứa ít bitcoin, nhưng gần đây chênh lệch đã thu hẹp]
+- **F47** (critical, segment 33): “Không hiện rõ trong dữ liệu” suggests the locks are visible but hard to make out. “Some may be hidden” leaves open that some locks are not visible in the data at all.  
+  Proposed fix: Replace the final clause with: một số cơ chế khóa như vậy có thể không nhìn thấy được trong dữ liệu.
+- **F48** (critical, segment 35): “Không phải là thước đo tài sản” recasts “is not anyone’s wealth” as a claim about whether coin size can serve as a measure. The English makes the measurement claim only about the lock, and limits it to how safe the coin was.  
+  Proposed fix: <b>Điều nghiên cứu không cho thấy:</b> Lượng bitcoin trong một coin không đồng nghĩa với tổng tài sản của bất kỳ ai, và cơ chế khóa không phải là thước đo mức độ an toàn của coin đó vào thời điểm được nghiên cứu.
+- **F49** (major, segment 42): “Nhiều hơn các giá trị ngay lân cận” can read as a comparison of monetary values rather than frequencies. “Phần vượt” does not say what the other currencies’ round figures are being compared with.  
+  Proposed fix: Từ năm 2020 đến tháng 11 năm 2026, các khoản bitcoin trị giá dưới 10.000 đô la xuất hiện ở các mốc tròn theo đô la thường xuyên hơn ở các mức giá trị ngay lân cận; mức chênh lệch về tần suất so với các mức lân cận nhỏ hơn nhiều ở các mốc tròn theo euro, yên, bảng Anh và nhân dân tệ.
+- **F50** (major, segment 50): “Nhóm có mức phí trên mỗi đơn vị thấp nhất” turns “at the cheap end” into a claim about a specific lowest-rate group. It also switches away from “đơn giá phí,” the term used for the same measure in segment 75.  
+  Proposed fix: <b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu cho thấy từ năm 2016 đến năm 2024, đơn giá phí (phí trên mỗi đơn vị không gian khối) có xu hướng cao hơn trong những giai đoạn hai tuần mà các khối xuất hiện chậm hơn so với giai đoạn liền trước; mức tăng tính theo phần trăm lớn nhất nằm ở dải đơn giá phí thấp.
+- **F51** (critical, segment 56): “Một giờ sau khi xuất hiện trên Bitcoin” shifts the start of the one-hour interval from the coins’ arrival to their appearance on the network, which can be read as when they first came into existence.  
+  Proposed fix: Trên Bitcoin, trong bốn năm bắt đầu từ năm 2015, số coin được chi tiêu (tức là được di chuyển, không nhất thiết để thanh toán) khoảng một giờ sau khi được chuyển đến cao hơn dự kiến; đến năm 2025, mức vượt dự kiến này chỉ còn một phần nhỏ so với trước.
+- **F52** (major, segment 57): “Thường xuyên một cách bất thường một giờ sau khi đến” makes it hard to tell what the hour is measured from and that the unusual result concerns spending frequency at that point.  
+  Proposed fix: <b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu kiểm tra câu hỏi này: Bitcoin có được chi tiêu với tần suất cao bất thường một giờ sau khi được chuyển đến không, và hiện tượng đó có kéo dài không?
+- **F53** (critical, segment 60): “Trong toàn bộ bitcoin” drops “held” from the denominator and can be read as referring to all bitcoin ever issued.  
+  Proposed fix: Trên Bitcoin, trong năm năm được kiểm tra thuộc giai đoạn 2018–25, tỷ trọng phí gán cho các coin dưới 0,01 bitcoin gấp khoảng 60 đến 140 lần tỷ trọng mà các coin đó chiếm trong tổng lượng bitcoin có trong các coin.
+- **F54** (major, segment 63): The Vietnamese title replaces the English citation title instead of following it in square brackets. “Số tiền mà các coin siêu nhỏ chứa” also leaves the unit unclear: the comparison is with the amount of bitcoin in each coin.  
+  Proposed fix: <span class="badge b-study">Nghiên cứu</span> <span class="muted">ngày 26 tháng 12 năm 2026</span>
+<a class="pt" href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold?</a> [Nếu dùng chữ ký mới trên Bitcoin, phí để đưa một coin rất nhỏ vào giao dịch có cao hơn lượng bitcoin trong coin đó không?]
+- **F55** (critical, segment 66): “Nếu Bitcoin áp dụng loại chữ ký mới” adds a network-adoption condition to the limitations about what people would do and how fees would respond. The English does not restrict those limitations to that scenario.  
+  Proposed fix: <b>Điều nghiên cứu không cho thấy:</b> người ta sẽ làm gì, ai sở hữu các coin, hay phí sẽ phản ứng ra sao.

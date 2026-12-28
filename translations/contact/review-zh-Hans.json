@@ -79,6 +79,38 @@
    "problem": "The link label “Work With Us” appears only in English. The glossary requires the Chinese title in square brackets after the exact English title so readers can identify the destination.",
    "fix": "<a href=\"/work-with-us/\">Work With Us</a> [与我们合作] 列出了",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 7,
+   "problem": "“没有人能买到什么” reads like a malformed question or an indefinite statement, rather than a heading that introduces a list of things nobody can buy.",
+   "fix": "<b>谁也买不到的东西：</b>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 7,
+   "problem": "“是否发表的决定” means a decision whether to publish, including a decision not to publish. The English specifies an affirmative decision to publish.",
+   "fix": "一项发现、一个标题，或一项同意发表的决定。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“Work With Us” appears without the required Chinese title for an internal page, leaving the link label untranslated for Chinese readers.",
+   "fix": "<a href=\"/work-with-us/\">Work With Us</a> [与我们合作]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“哪些内容会公开” refers to what will be made public by any means. The English refers specifically to what is published, translated elsewhere on the page as “发表”.",
+   "fix": "以及关于哪些内容会发表、哪些内容不公开的规则。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -98,7 +130,8 @@
    "delta": [
     7
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "43a799174e45f35c78dcf418d709529e98881a346eca14340121c8207837715a",
@@ -107,7 +140,8 @@
    "delta": [
     7
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "43a799174e45f35c78dcf418d709529e98881a346eca14340121c8207837715a",
@@ -165,6 +199,24 @@
    "verdict": "Only after the fix below. The link to the site's own Work With Us page needs its Chinese title alongside the English title.",
    "findings": [
     "F7"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    7,
+    18
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11933,
+   "tokens_out": 1402,
+   "cost_usd": 0.0189,
+   "verdict": "Only after the fixes below. Segment 7 needs to state the prohibition directly and preserve the scope of the publication decision. Segment 18 needs the Chinese title alongside the English link text and should distinguish publication from disclosure more generally.",
+   "findings": [
+    "F8",
+    "F9",
+    "F10",
+    "F11"
    ]
   }
  ]

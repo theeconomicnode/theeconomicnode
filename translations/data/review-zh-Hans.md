@@ -155,3 +155,12 @@ Segments [6, 9, 10, 11, 12, 13, 19, 21, 25, 27, 31, 33, 35, 39, 41, 45, 47, 49, 
   Proposed fix: <strong>问题。</strong>在现有的比特币中，被花费的比特币数额比以前少了。那么，考虑到币龄（自创建以来的时间），为什么小额币被花费得更频繁？
 - **F67** (major, segment 267): “以美元标价……还是以比特币标价”容易让人以为研究看到了明示的价格标签。英文问的是从金额本身看起来像是按哪种货币定的，并没有说观察到了标价。  
   Proposed fix: <strong>问题。</strong>2025 年，较小的金额看起来是按美元定出的（例如 $20.00），还是按比特币定出的？
+
+## Minimal-diff review, 2026-12-28
+
+Segments [70] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. The Kaggle reference should make clear that the notebook contains runnable code.
+
+- **F68** (major, segment 70): “可复现该研究图表的笔记本” leaves “notebook” ambiguous: in ordinary Chinese, “笔记本” can mean a paper notebook or a laptop, rather than a document containing runnable code.  
+  Proposed fix: （附有一份代码笔记本，运行其中的代码可复现该研究的图表）

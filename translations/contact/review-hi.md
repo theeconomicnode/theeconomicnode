@@ -43,3 +43,20 @@ Only after the fixes below. Segment 18 narrows what readers do not need from The
   Proposed fix: यह परख सकते हैं कि जिस दावे या माप पर आप भरोसा करते हैं, वह जाँच में खरा उतरता है या नहीं
 - **F12** (major, segment 18): “<a href="/work-with-us/">Work With Us</a>” leaves the linked page title in English only. The glossary requires the English title followed by its Hindi translation in square brackets.  
   Proposed fix: Replace “<a href="/work-with-us/">Work With Us</a> में” with “<a href="/work-with-us/">Work With Us</a> [हमारे साथ काम करें] पेज पर”.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [14, 18, 21] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The changed segments need to preserve the scope of unrestricted research support, make clear that clients need neither The Economic Node’s data nor its metrics, and distinguish tracing from simply locating someone or something.
+
+- **F13** (critical, segment 14): “बिना शर्त शोध सहायता” says the support comes with no conditions of any kind. In this funding context, “unrestricted” means that the support is not earmarked for a particular use.  
+  Proposed fix: ऐसी शोध सहायता जिसके इस्तेमाल पर कोई पाबंदी न हो, संस्थागत वित्तपोषण और अनुदानों के प्रस्ताव।
+- **F14** (major, segment 18): “हमारे डेटा” narrows “ours” to data, even though it refers to both data and metrics in the preceding question.  
+  Proposed fix: तब आपको न हमारे डेटा की ज़रूरत है, न हमारे मेट्रिक्स की।
+- **F15** (major, segment 18): “जिस दावे या माप पर आप भरोसा करते हैं वह टिकता है या नहीं” is a literal rendering of “holds up.” Applied to a measure, “टिकता है” does not clearly convey that the measure is being tested to see whether it withstands scrutiny.  
+  Proposed fix: यह परख सकते हैं कि जिस दावे या माप पर आप भरोसा करते हैं, वह जाँच में खरा उतरता है या नहीं
+- **F16** (major, segment 18): The link label “Work With Us” omits the required bracketed Hindi title, leaving the destination untranslated even though “हमारे साथ काम करें” is already used on this page.  
+  Proposed fix: <a href="/work-with-us/">Work With Us [हमारे साथ काम करें]</a>
+- **F17** (major, segment 21): “उनका पता लगाना” can read as finding or locating the people, companies, or addresses. “Tracing” also covers following their trail, including that of an address already known.  
+  Proposed fix: लोगों, कंपनियों या पतों की पहचान करना या उन्हें ट्रेस करना। हम केवल समग्र आँकड़े प्रकाशित करते हैं।

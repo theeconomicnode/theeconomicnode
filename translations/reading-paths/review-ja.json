@@ -399,6 +399,110 @@
    "problem": "「マイナー一人」 restricts “one miner” to an individual person. The English also leaves open the possibility that a single mining organization acted alone.",
    "fix": "単独のマイナー、または一つのマイナーのグループが、ほかと協調せずに行動した可能性は排除できません。",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F50",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "The Japanese title replaces “In 2014–25” with “この期間,” which has no referent when the title stands alone. “大きなコイン” does not say that size means bitcoin amount, and “より多く使われた” can mean a greater quantity was moved rather than that the coins were moved more often.",
+   "fix": "Replace the bracketed Japanese title with “［ビットコインでは2014–25年に、金額の大きいコインのほうが頻繁に使われましたが、最近はその差が縮まっています］”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F51",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "“使われた分は減りました” can read as a decline during 2023–25. The English contrasts the amount of already-existing bitcoin moved in 2023–25 with that in 2013–16.",
+   "fix": "一方、すでに存在していたビットコインのうち、使われた分は2013–16年より少なかったです。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F52",
+   "severity": "critical",
+   "segment": 42,
+   "problem": "“出現頻度の差” gives an unsigned difference. “Drew far less extra” compares how much more often round figures appeared than nearby figures, not simply how far apart the two frequencies were.",
+   "fix": "ユーロ、円、ポンド、人民元では、切りのよい額がそのすぐ前後の額より多く見られる度合いは、米ドルの場合よりはるかに小さかったです。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F53",
+   "severity": "critical",
+   "segment": 50,
+   "problem": "“直前の期間より遅かった二週間には” reads as one particular two-week stretch. The finding concerns multiple two-week periods, each compared with the immediately preceding period.",
+   "fix": "<b>このパスに入っている理由：</b>2016年から2024年までを2週間単位で見ると、ブロックが追加されるペースが直前の2週間より遅かった期間では、手数料率が高い傾向にありました。上昇率が最も大きかったのは、手数料率の低い層でした。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F54",
+   "severity": "major",
+   "segment": 57,
+   "problem": "“いつになく” suggests that the frequency was unusual compared with other historical periods. The question is whether spending was unusually frequent at the one-hour mark after arrival, and then whether that pattern persisted.",
+   "fix": "<b>このパスに入っている理由：</b>次の問いを検証しています。ビットコインの記録に現れてから一時間後に使われる頻度は、予想より高かったのでしょうか。また、その傾向は続いたのでしょうか。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F55",
+   "severity": "critical",
+   "segment": 59,
+   "problem": "“上回っていました” restricts the standalone title to an unspecified past period, whereas the English title states the comparison in the present.",
+   "fix": "In the bracketed title, replace “はるかに上回っていました” with “はるかに上回っています”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F56",
+   "severity": "major",
+   "segment": 63,
+   "problem": "The Japanese replaces “Would new Bitcoin signatures cost more than tiny coins hold?” inside the link instead of retaining the exact English title and appending the Japanese in brackets. “小さなコインが持つ価値” also obscures that the comparison is with the coin's bitcoin amount.",
+   "fix": "<a class=\"pt\" href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>［ビットコインで新しい署名を使うと、ごく少額のコインでは手数料がコイン自体の金額を上回るのでしょうか］",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F57",
+   "severity": "critical",
+   "segment": 64,
+   "problem": "“コインの半数近く” omits “of Bitcoin’s coins.” The standalone result no longer identifies the population to which nearly half refers.",
+   "fix": "ビットコインについて、手数料の単価を一つに固定したモデルで、データ量が最も少ない新しい署名を使うと仮定すると、全コインの半数近くで手数料がコイン自体の金額を上回ることになります。該当するコインはすべてごく少額です。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F58",
+   "severity": "major",
+   "segment": 65,
+   "problem": "“小さなコイン” leaves the kind of size unstated, and “そのコインの持つ価値” can suggest a valuation rather than the amount of bitcoin in the coin. That amount is what the English compares with the cost of adding the coin to a transaction.",
+   "fix": "<b>このパスに入っている理由：</b> この問いを検証しています。ビットコインで新しい署名を使うと、少額のコインをトランザクションに加えるのにかかる費用が、そのコイン自体の金額を上回るのでしょうか。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F59",
+   "severity": "critical",
+   "segment": 70,
+   "problem": "“遅らせることができました” can be read as saying the miners succeeded in slowing block production. “Could” states that slowing it together was possible; the next question leaves open whether they did it.",
+   "fix": "［ビットコインのマイナーが協力すれば、ブロックの生成を遅らせることは可能でした。実際にそうしたのでしょうか］",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F60",
+   "severity": "critical",
+   "segment": 73,
+   "problem": "“マイナー一人” narrows “one miner” to one individual person. The limitation also applies to a single mining actor that is not an individual.",
+   "fix": "単独のマイナー、またはマイナーの一グループが、ほかと協調せずに行動した可能性は排除できません。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F61",
+   "severity": "critical",
+   "segment": 75,
+   "problem": "“手数料率のほうが高くなっていました” can be read as a claim that fee rates went up. The English compares fee-rate levels when blocks came at different speeds; it does not say that the rates rose.",
+   "fix": "ブロックが追加されるペースが遅かった時期のほうが、手数料率は高かったです。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F62",
+   "severity": "critical",
+   "segment": 85,
+   "problem": "“短いメールをお送りします” gives the weekly schedule but does not explicitly preserve the promise of exactly one email each Monday.",
+   "fix": "毎週月曜日に、その週の新しいビットコイン研究をまとめた短いメールを1通お送りします。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -468,7 +572,8 @@
     24,
     71
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "3bc4218b5f308a256f86afe0c9269f83d12d9ee917e50f8f8350524f2cea2663",
@@ -478,7 +583,8 @@
     24,
     71
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "348e7714016b914cef8222188b8a7387326a4d26cd2ff1955b96aac37e2e99fb",
@@ -761,6 +867,53 @@
     "F47",
     "F48",
     "F49"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    21,
+    24,
+    29,
+    32,
+    34,
+    35,
+    42,
+    49,
+    50,
+    51,
+    56,
+    57,
+    59,
+    61,
+    63,
+    64,
+    65,
+    66,
+    70,
+    73,
+    75,
+    85
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 15278,
+   "tokens_out": 6413,
+   "cost_usd": 0.0473,
+   "verdict": "Only after the fixes below. The Japanese drops the study period from one title, loses the Bitcoin-specific denominator in a model result, and blurs several distinctions between frequency, amount, and change over time.",
+   "findings": [
+    "F50",
+    "F51",
+    "F52",
+    "F53",
+    "F54",
+    "F55",
+    "F56",
+    "F57",
+    "F58",
+    "F59",
+    "F60",
+    "F61",
+    "F62"
    ]
   }
  ]

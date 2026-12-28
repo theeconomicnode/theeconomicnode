@@ -962,6 +962,334 @@
    "problem": "“以当时已存在的比特币量为基准……对应的一年内花费量” limits the denominator to already existing bitcoin, but leaves newly created bitcoin in scope for the spending numerator. The English counts spending from the already existing bitcoin itself, including repeat spends.",
    "fix": "折线图显示 2012 年至 2026 年的下降趋势。只计算原有比特币的花费（即转移，不一定是付款）：每 100 份原有比特币中，一年内被花费的量在 2016–17 年约为 99 份，在 2023–25 年约为 63 份。同一份比特币在一年内被花费不止一次的，每次都计入。币龄较长的币可能解释部分降幅。",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F128",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“新的比特币签名……更贵” sounds like the price of the signature itself. The question is whether the fee to move a tiny coin would exceed its value. The citation also omits the English title required for links to the project's own pages.",
+   "fix": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a> [如果采用新的比特币签名，转移极小额币所需的手续费会超过这些币所含比特币的价值吗？]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F129",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“固定手续费价格” can mean a fixed total fee rather than a fixed fee rate. “最轻” does not say that the signature takes up the least space, and “全都极小” does not say that the coins contain very little bitcoin.",
+   "fix": "在手续费费率固定的模型中，如果采用占用区块空间最少的新签名，比特币上近一半的币在转移时所需的手续费会超过各自所含比特币的价值；这些币的数额都极小。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F130",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“固定手续费价格” obscures what the model holds fixed. “最轻” and “全都极小” leave the relevant kinds of size unstated in the finding.",
+   "fix": "<b>发现。</b> 在手续费费率固定的模型中，如果采用占用区块空间最少的新签名，比特币上近一半的币在转移时所需的手续费会超过各自所含比特币的价值；这些币的数额都极小。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F131",
+   "severity": "critical",
+   "segment": 18,
+   "problem": "“分摊给小额币……的手续费份额，远高于……” inserts a different study's finding into a segment containing only navigation links.",
+   "fix": "Delete the bracketed sentence and its preceding space after “阅读研究”; leave all four links unchanged.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F132",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“图中所示比例的币” drops the explicit population, “Bitcoin’s coins,” from the standalone caption.",
+   "fix": "在手续费费率固定的情况下，比特币上有图中所示比例的币，其转移手续费会超过各自所含比特币的价值。各柱比较不同的新签名类型。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F133",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“分摊给小额币” can read as fees charged to the coins rather than fees attributed to them in the analysis. “这类币所含比特币的份额” also leaves the denominator unclear in the standalone title.",
+   "fix": "Replace only the bracketed translation with “[在比特币上，归入小额币（币指一份单独的比特币）的手续费占全部手续费的比例，远高于小额币所含比特币占全部比特币的比例]”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F134",
+   "severity": "critical",
+   "segment": 35,
+   "problem": "“分摊给小额币……的手续费份额，远高于……” adds a finding that is not in the English navigation text.",
+   "fix": "Delete the bracketed sentence and its preceding space after “阅读研究”; leave all four links unchanged.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F135",
+   "severity": "major",
+   "segment": 49,
+   "problem": "“其锁会指明更多密钥吗” asks whether the lock explicitly lists more keys. The title asks more broadly whether the lock has more keys. “所含数额” also leaves what the coins contain unstated.",
+   "fix": "Replace only the bracketed translation with “[所含比特币数额较大的币，其锁定条件涉及的密钥更多吗？]”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F136",
+   "severity": "major",
+   "segment": 55,
+   "problem": "“[在比特币上，所含数额较大的币，其锁会指明更多密钥吗？]” adds a title question to a navigation segment where the English has none.",
+   "fix": "Delete the bracketed question and its preceding space after “阅读研究”; leave all four links unchanged.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F137",
+   "severity": "major",
+   "segment": 56,
+   "problem": "“比特币币” and “中等大小的币” make the chart categories hard to place. These are groups of Bitcoin coins classified by the amount of bitcoin they contain, not by physical size.",
+   "fix": "三个时期各有两根柱。在比特币上单独被花费的币中，能看到列出多个密钥的锁定条件的比例，极小额币分别为 5.0%、4.1% 和 0.5%，中等金额的币分别为 21.0%、23.7% 和 11.1%。最后一个时期可能有些锁定条件看不到。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F138",
+   "severity": "critical",
+   "segment": 57,
+   "problem": "“中等大小的币出现的频率是其四倍多” says the mid-sized coins appeared over four times as often. The fourfold comparison is about how often coins showed a lock naming several keys.",
+   "fix": "在比特币上单独被花费的币中，极小额币很少显示列出多个密钥的锁定条件。2017 年至 2025 年，中等金额的币显示这类锁定条件的频率是极小额币的四倍多。一种较新的格式可能会让其中一些锁定条件无法看见。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F139",
+   "severity": "major",
+   "segment": 69,
+   "problem": "“[一小时之后，比特币被花费的频率比平时更高吗？]” adds a title question to a navigation segment where the English has none.",
+   "fix": "Delete the bracketed question and its preceding space after “阅读研究”; leave all four links unchanged.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F140",
+   "severity": "critical",
+   "segment": 73,
+   "problem": "“比特币的花费在币到账……后会跃升” can mean an amount of bitcoin spent after receipt into an account and reads as a general tendency. The chart shows a historical jump in the number of coins moved at about one hour old.",
+   "fix": "一条折线，逐月显示 2015 年至 2026 年的数据。早些年，币在比特币链上出现约一小时后，被花费的枚数会出现一个跃升。折线随时间下降，到 2026 年，这一跃升只剩下一小部分。一条虚线标出 2018 年 11 月。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F141",
+   "severity": "critical",
+   "segment": 74,
+   "problem": "“币到账……后比特币花费的跃升” can be read as a jump in the amount spent after an account was credited, rather than a jump in the number of coins moved at that age. “把各月分成两个水平” also obscures that the line marks the best split between two stretches of months.",
+   "fix": "在比特币链上，币出现约一小时后被花费的枚数曾有一个跃升；到 2026 年，这一跃升已比 2015 年小得多。若用前后两个水平来概括月度数据，以虚线标出的 2018 年 11 月为分界最贴合数据。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F142",
+   "severity": "major",
+   "segment": 82,
+   "problem": "“我们清楚地发现了美元” does not tell the reader what was found. “比上下相邻金额所能给出的” obscures that nearby amounts are used to estimate an expected count.",
+   "fix": "美元整额更常见，这一点很清楚：在低于 10,000 美元的比特币金额中，每 100 笔里，恰好落在 50 美元这类美元整额上的，比根据略高和略低的相邻金额估算的多约 2.7 笔。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F143",
+   "severity": "major",
+   "segment": 85,
+   "problem": "“[比特币金额会落在五十美元这样的美元整额上吗？]” adds a title question to a navigation segment where the English has none.",
+   "fix": "Delete the bracketed question and its preceding space after “阅读研究”; leave all four links unchanged.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F144",
+   "severity": "major",
+   "segment": 89,
+   "problem": "“每种大小的每 100 笔” makes the denominator sound like 100 observations of each exact amount, not 100 within each amount range. “比偶然所能给出的” obscures the expected count under chance.",
+   "fix": "柱状图显示，2020 年至 2026 年 11 月，各金额区间每 100 笔比特币金额中，按美元计恰好为整额的笔数比随机情况下预期的多多少：不足 3,000 美元，多 2.81 笔；3,000 至 10,000 美元，多 1.06 笔；10,000 至 30,000 美元，多 1.18 笔；30,000 美元及以上，多 0.04 笔。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F145",
+   "severity": "major",
+   "segment": 93,
+   "problem": "“金额都偏向整额美元金额” presents a measured difference in frequency as a preference and makes the comparison with neighboring amounts hard to follow.",
+   "fix": "自 2020 年以来，每一年低于 10,000 美元的比特币金额都更常落在美元整额上，而不是相邻金额上；欧元整额相对于相邻金额多出的幅度则小得多。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F146",
+   "severity": "critical",
+   "segment": 96,
+   "problem": "“处于整额欧元金额的金额高于……虚构货币” compares monetary amounts with currencies. What exceeded the comparison results was the excess frequency at round euro figures.",
+   "fix": "在比特币区块链上，欧元整额比相邻金额多出现的幅度，高于对全部 16 种虚构货币做同样检验时得到的结果。人民币、日元和英镑的整额结果则没有超过各自全部虚构货币的结果。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F147",
+   "severity": "major",
+   "segment": 102,
+   "problem": "“联手拖慢它” leaves a standalone reader guessing what would slow down: block production, transactions, or something else.",
+   "fix": "Replace only the bracketed translation with “[比特币矿工如果联手，就可能放慢区块产生的速度。他们这么做了吗？]”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F148",
+   "severity": "major",
+   "segment": 108,
+   "problem": "“[比特币的矿工有可能联手拖慢它。他们这样做了吗？]” adds the study's premise and question to navigation links that do not include them in English.",
+   "fix": "Delete the bracketed text and its preceding space after “阅读研究”; leave all four links unchanged.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F149",
+   "severity": "major",
+   "segment": 109,
+   "problem": "“区块……比平常慢 1.4%” can be read as slower processing of existing blocks. The figure refers to how slowly new blocks were produced.",
+   "fix": "在我们检验的两周周期中，第 14 天产生比特币区块（成批的交易）的速度平均比平常慢 1.4%，是 14 天中最慢的一天。虚线仅供比较幅度。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F150",
+   "severity": "major",
+   "segment": 110,
+   "problem": "“区块比平常慢 1.4%” does not say what the 1.4% measures: the rate at which new blocks were produced.",
+   "fix": "在我们检验的两周周期中，最后一天产生比特币区块的速度平均比平常慢 1.4%。5% 处的虚线仅供比较幅度。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F151",
+   "severity": "major",
+   "segment": 112,
+   "problem": "“显示什么会有影响” suggests an unspecified effect. The dashed line marks how large the timestamp difference would have to be to matter.",
+   "fix": "Replace the final sentence with “600 秒处的虚线标出具有实际意义的时间偏差门槛。”",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F152",
+   "severity": "critical",
+   "segment": 119,
+   "problem": "“比特币有时会变慢” turns the past observation “sometimes ran slow” into a general tendency. “变慢” also does not say what slowed.",
+   "fix": "Replace only the bracketed translation with “[过去，比特币产生区块的速度有时较慢。那时手续费上涨了吗？]”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F153",
+   "severity": "critical",
+   "segment": 124,
+   "problem": "“[比特币有时会变慢。变慢时，它的手续费涨了吗？]” adds a claim and question to navigation text that contains neither in English.",
+   "fix": "Delete the bracketed text and its preceding space after “阅读研究”; leave all four links unchanged.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F154",
+   "severity": "critical",
+   "segment": 138,
+   "problem": "The Chinese title omits “In 2014–25.” It also renders the frequency comparison as “被花费得更多,” which can be read as a greater amount spent.",
+   "fix": "Replace only the bracketed translation with “[2014–25 年，比特币上的大额币比小额币更常被花费，但近来差距缩小了]”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F155",
+   "severity": "critical",
+   "segment": 143,
+   "problem": "“[所含比特币数额较大的币被花费得更多，但近来差距缩小]” inserts a finding into a segment containing only navigation links.",
+   "fix": "Delete the bracketed finding and its preceding space after “阅读研究”; leave all four links unchanged.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F156",
+   "severity": "critical",
+   "segment": 147,
+   "problem": "“106.8 倍” turns the 2022 peak into a multiple of an unspecified reference value. It is a frequency of 106.8 spends in that year per unit of bitcoin. “每种币的大小一列” can also be read as grouping different currencies.",
+   "fix": "热力图，2014 年至 2025 年每年一行，另有一行是 2026 年截至 12 月 8 日的数据；每列代表一个币的金额组。颜色越深，表示按所含比特币的数额计算，被花费得越频繁。每枚含至少 100 比特币的币在大多数年份颜色最深，2022 年达到峰值：每单位比特币一年被花费 106.8 次。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F157",
+   "severity": "major",
+   "segment": 148,
+   "problem": "“中等大小的币被花费得较少” and “最小的币被花费得较多” can be read as less or more bitcoin spent. Both comparisons concern frequency.",
+   "fix": "2014 年至 2025 年的 12 年中，有 8 年是每枚含至少 100 比特币的币被花费得最频繁。从 2020 年起，中等金额的币被花费的频率降低；2023–25 年，研究中金额最小的币被花费的频率有所上升。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F158",
+   "severity": "critical",
+   "segment": 157,
+   "problem": "“占 2020–22 年所花费比特币的一半以上” can be read as more than half of all bitcoin spent. The denominator is bitcoin spent from coins containing at least 100 bitcoin.",
+   "fix": "2020–22 年，在每枚含至少 100 比特币的币所花费的比特币中，一半以上来自每枚含至少 10,000 比特币的币。后者平均在创建后不到一天就被花费了。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F159",
+   "severity": "major",
+   "segment": 172,
+   "problem": "“[比特币被花费得比以前更多还是更少？]” adds a title question to a navigation segment where the English has none.",
+   "fix": "Delete the bracketed question and its preceding space after “阅读研究”; leave all four links unchanged.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F160",
+   "severity": "critical",
+   "segment": 179,
+   "problem": "“以当时已存在的比特币量为基准……一年内花费量” restricts the denominator but leaves the numerator open to including newly created bitcoin. The English counts spending from bitcoin that already existed.",
+   "fix": "折线图，2012 年至 2026 年，呈下降趋势。每 100 单位已经存在的比特币中，来自这些比特币的一年内花费量在 2016–17 年约为 99 单位，在 2023–25 年约为 63 单位。同一单位比特币一年内被花费不止一次的，每次都计入。币龄较长的币可能解释部分降幅。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F161",
+   "severity": "critical",
+   "segment": 180,
+   "problem": "“一年内被花费的比特币占已经存在的比特币的份额” can make the numerator sound like all bitcoin spent in the year, rather than spending from the already-existing bitcoin.",
+   "fix": "以已经存在的比特币总量为基准，只计算这些比特币在一年内的花费量，所得比例在 2023–25 年低于 2016–17 年；较长时间未被花费的币可能是部分原因。统计的是币。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F162",
+   "severity": "major",
+   "segment": 192,
+   "problem": "“一种步长” and “更细的步长” are unexplained jargon in the standalone finding. The reader needs to know that the unit determines which bitcoin amounts count as round.",
+   "fix": "<b>发现。</b>2025 年，若把某一比特币金额单位的整数倍算作比特币整额，美元整额更常见；改用更小的比特币金额单位后，比特币整额更常见。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F163",
+   "severity": "major",
+   "segment": 193,
+   "problem": "“它没有显示什么” can mean that the study showed little or nothing, rather than introducing a specific limitation. It also uses a different heading from segment 17 for the same English label.",
+   "fix": "Replace the heading with “<b>这项研究没有说明的事项。</b>”; leave the limitation that follows unchanged.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F164",
+   "severity": "major",
+   "segment": 194,
+   "problem": "“[有什么是用比特币定价的，还是全部以美元定价？]” adds a title question to a navigation segment where the English has none.",
+   "fix": "Delete the bracketed question and its preceding space after “阅读研究”; leave all four links unchanged.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F165",
+   "severity": "major",
+   "segment": 195,
+   "problem": "“较大的比特币步长” and “较小的步长” do not tell a standalone alt-text reader what 0.0001 and 0.00001 mean or how they define a round amount.",
+   "fix": "三条折线显示 2014 年至 2026 年小额金额中整额所占的比例（2026 年为部分数据）。若把 0.0001 比特币的整数倍算作整额，2014 年为 30.5%，2025 年为 2.0%；若改用 0.00001 比特币，分别为 37.5% 和 5.6%。按美元计为整额的比例在 2025 年为 3.9%，始终在 1.7% 至 5.1% 之间。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F166",
+   "severity": "major",
+   "segment": 199,
+   "problem": "“按比特币较细的步长计算” leaves the standalone reader guessing what is calculated differently and why the comparison reverses.",
+   "fix": "2025 年，在大额金额中，按比特币计为整额的比例远高于按美元计为整额的比例。美元整额只在小额金额中领先；若把更小的比特币金额单位的整数倍也算作整额，美元在小额金额中也不领先。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F167",
+   "severity": "major",
+   "segment": 201,
+   "problem": "“比特币按 0.0001 的步长计算” does not explain that 0.0001 is a bitcoin amount and that the chart counts its exact multiples as round.",
+   "fix": "Replace the final sentence with “按比特币计时，0.0001 比特币的整数倍算作整额。”",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F168",
+   "severity": "major",
+   "segment": 204,
+   "problem": "“比特币按 0.0001 的步长计算” leaves the definition of a round bitcoin amount unclear in the standalone alt text.",
+   "fix": "Replace the final sentence with “按比特币计时，0.0001 比特币的整数倍算作整额。”",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -1119,7 +1447,8 @@
     184,
     185
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "22b95c9015054ffb250e104146e5145c7a737de9b3277878aa0c5055bd6dbea8",
@@ -1160,7 +1489,8 @@
     184,
     185
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "0b5dd03e404c9622f7e84a4f9dce0ed786b8521e2c2035d3453d19c83598f192",
@@ -1202,7 +1532,8 @@
     184,
     185
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "52c71b2e362fb29b21651ffc203c5311d74092990663348d653c2ba68c41c318",
@@ -1244,7 +1575,8 @@
     184,
     185
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "52c71b2e362fb29b21651ffc203c5311d74092990663348d653c2ba68c41c318",
@@ -1256,7 +1588,8 @@
     24,
     28
    ],
-   "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated"
+   "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "d5cf7c884fb80b31df2aa0981b15345849423add615f5c636dc9d5406ad00fe0",
@@ -1771,6 +2104,151 @@
     "F125",
     "F126",
     "F127"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    22,
+    23,
+    29,
+    30,
+    35,
+    49,
+    50,
+    52,
+    53,
+    55,
+    56,
+    57,
+    63,
+    64,
+    65,
+    69,
+    73,
+    74,
+    80,
+    81,
+    82,
+    83,
+    85,
+    86,
+    87,
+    89,
+    90,
+    92,
+    93,
+    95,
+    96,
+    102,
+    103,
+    108,
+    109,
+    110,
+    112,
+    113,
+    119,
+    120,
+    121,
+    122,
+    124,
+    125,
+    126,
+    128,
+    129,
+    131,
+    132,
+    138,
+    139,
+    140,
+    143,
+    145,
+    147,
+    148,
+    154,
+    157,
+    160,
+    166,
+    167,
+    169,
+    170,
+    172,
+    173,
+    174,
+    176,
+    179,
+    180,
+    183,
+    189,
+    190,
+    192,
+    193,
+    194,
+    195,
+    196,
+    198,
+    199,
+    201,
+    202,
+    204,
+    205
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 24824,
+   "tokens_out": 11968,
+   "cost_usd": 0.0847,
+   "verdict": "Only after the fixes below. The changed segments include added text absent from the English, an omitted study period, and errors or ambiguities in what several figures measure or compare.",
+   "findings": [
+    "F128",
+    "F129",
+    "F130",
+    "F131",
+    "F132",
+    "F133",
+    "F134",
+    "F135",
+    "F136",
+    "F137",
+    "F138",
+    "F139",
+    "F140",
+    "F141",
+    "F142",
+    "F143",
+    "F144",
+    "F145",
+    "F146",
+    "F147",
+    "F148",
+    "F149",
+    "F150",
+    "F151",
+    "F152",
+    "F153",
+    "F154",
+    "F155",
+    "F156",
+    "F157",
+    "F158",
+    "F159",
+    "F160",
+    "F161",
+    "F162",
+    "F163",
+    "F164",
+    "F165",
+    "F166",
+    "F167",
+    "F168"
    ]
   }
  ]

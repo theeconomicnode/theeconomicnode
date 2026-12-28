@@ -125,3 +125,11 @@ Only after the fixes below. The translation needs to distinguish a coin’s valu
   Proposed fix: ¿Por qué creció tanto entre 2016 y 2025 la cantidad de bitcoin contenida en monedas de 0.001 a 1 BTC?
 - **F52** (major, segment 214): «Con más frecuencia para su antigüedad» does not clearly convey that the frequency is assessed taking coin age into account. «Las monedas pequeñas» also leaves the subject of the standalone question open to misreading.  
   Proposed fix: <strong>La pregunta.</strong> Se gasta menos del bitcoin existente que antes. Entonces, ¿por qué se gastan con más frecuencia las monedas de bitcoin de bajo valor cuando se tiene en cuenta su antigüedad?
+
+## Minimal-diff review, 2026-12-28
+
+Segments [70] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 70 is faithful enough to publish as part of the labelled Spanish translation. No critical or major fixes are needed.
+
+None.

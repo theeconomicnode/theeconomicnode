@@ -94,6 +94,22 @@
    "problem": "The link label “Work With Us” lacks the required bracketed Japanese title, so it does not clearly identify the page for Japanese readers or connect it to the preceding 「ご依頼」 heading.",
    "fix": "<a href=\"/work-with-us/\">Work With Us</a> [ご依頼] に、提供内容、料金と納期、サンプルレポート、何を公開し、何を非公開とするかのルールをまとめています。",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 18,
+   "problem": "「ご利用中の主張や指標が成り立つかどうか」 describes claims or metrics currently in use, not claims or measures the client relies on. 「成り立つ」 also reads oddly with 「指標」 and obscures that the service tests whether the measure is sound.",
+   "fix": "拠り所にしている主張や指標が妥当かどうかの検証",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 18,
+   "problem": "The link label “Work With Us” lacks the Japanese title required for references to the site’s own pages. It does not identify the destination in Japanese using the wording 「ご依頼」 used for this service in the surrounding text.",
+   "fix": "<a href=\"/work-with-us/\">Work With Us</a> [ご依頼] に、提供内容、料金と納期、サンプルレポート、公開するものと非公開のままにするものの規則をまとめています。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -117,7 +133,8 @@
     16,
     20
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "a6defe2933f1992170de78ae63ad6036d6f5607d5a5c9736e4e7e4e9a0e39ba4",
@@ -176,6 +193,23 @@
    "findings": [
     "F8",
     "F9"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    16,
+    18,
+    20
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12068,
+   "tokens_out": 1976,
+   "cost_usd": 0.0219,
+   "verdict": "Only after the fixes below. Segment 18 blurs what the service can test and does not give the linked page’s title in Japanese. Segments 16 and 20 need no publication-blocking fixes.",
+   "findings": [
+    "F10",
+    "F11"
    ]
   }
  ]

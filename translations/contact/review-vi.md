@@ -39,3 +39,20 @@ Only after the fixes below. Segment 18 narrows the kinds of measures The Economi
   Proposed fix: cung cấp thông tin tóm tắt cho đội ngũ của bạn
 - **F10** (major, segment 18): The link label “Work With Us” is left in English only. The glossary requires the exact English title followed by its Vietnamese translation in brackets; the page already uses “Làm việc với chúng tôi” for this heading.  
   Proposed fix: <a href="/work-with-us/">Work With Us [Làm việc với chúng tôi]</a>
+
+## Minimal-diff review, 2026-12-28
+
+Segments [12, 18] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The translation should make clear how to submit an objection, where to find published corrections, and what commissioned services are offered.
+
+- **F11** (major, segment 12): The link text “phản bác nghiên cứu của chúng tôi” reads as an invitation to refute the research, rather than to submit an objection through the designated channel. It also misses the glossary term “ý kiến phản bác”.  
+  Proposed fix: Nếu bạn cho rằng một phát hiện là sai, thay vì viết qua kênh này, vui lòng <a href="/challenge/">gửi ý kiến phản bác về nghiên cứu của chúng tôi</a> để phản hồi đối với ý kiến của bạn được công bố.
+- **F12** (major, segment 12): “Hiệu chỉnh” suggests adjustment or calibration, not a page that publishes corrections to confirmed errors.  
+  Proposed fix: Các lỗi đã được xác nhận được liệt kê trên trang <a href="/corrections/">đính chính</a> của chúng tôi.
+- **F13** (major, segment 18): In “một nhận định hay chỉ số”, translating “measure” as “chỉ số” narrows the offer to testing numerical indicators. The English also covers other measures.  
+  Proposed fix: kiểm tra xem một nhận định hay thước đo mà bạn dựa vào có đứng vững không
+- **F14** (major, segment 18): “Trình bày cho đội ngũ của bạn” describes a presentation in general and loses the specific offer to brief the team.  
+  Proposed fix: trình bày tóm tắt thông tin cho đội ngũ của bạn
+- **F15** (major, segment 18): The link leaves “Work With Us” unexplained in English. The glossary requires the English title followed by its Vietnamese translation in brackets, and segment 17 supplies the Vietnamese wording.  
+  Proposed fix: <a href="/work-with-us/">Work With Us [Làm việc với chúng tôi]</a>

@@ -102,3 +102,11 @@ Only after the fixes below. The changed segments need corrections to the linked 
   Proposed fix: Por que a quantidade de bitcoin contida em moedas de 0,001 a 1 BTC cresceu tanto entre 2016 e 2025?
 - **F41** (major, segment 214): “Com mais frequência para a sua idade” does not make clear that spending frequency is compared at similar coin ages. It can sound like a comparison with how often the same coins moved before.  
   Proposed fix: Então, na comparação entre moedas de bitcoin de idade semelhante, por que as de baixo valor são gastas com mais frequência?
+
+## Minimal-diff review, 2026-12-28
+
+Segments [70] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 70 is faithful enough to publish as part of the labelled translation; no critical or major fixes are needed.
+
+None.

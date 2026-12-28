@@ -437,6 +437,14 @@
    "problem": "“$20,00 gibi dolarla mı” does not clearly make $20.00 an example of a price expressed in dollars. It can instead read as a description of the small amounts being studied.",
    "fix": "<strong>Soru.</strong> 2025'te küçük tutarlar dolar cinsinden mi (örneğin $20,00), yoksa bitcoin cinsinden mi fiyatlanmış gibi görünüyordu?",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F58",
+   "severity": "major",
+   "segment": 70,
+   "problem": "“Bir not defteriyle” can be read as referring to ordinary written notes rather than an executable Kaggle notebook. This obscures how readers can reproduce the charts.",
+   "fix": "(çalışmanın grafiklerini yeniden üreten çalıştırılabilir bir kod defteriyle)",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -453,7 +461,8 @@
    "delta": [
     70
    ],
-   "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated"
+   "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "785e34e0bdcb0984af158ad4d93ff684c4fc84d1fd70b483da944573e39d4af2",
@@ -847,6 +856,20 @@
     "F55",
     "F56",
     "F57"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    70
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12056,
+   "tokens_out": 551,
+   "cost_usd": 0.0148,
+   "verdict": "Only after the fix below. The Turkish should make clear that the Kaggle notebook contains runnable code that reproduces the study’s charts.",
+   "findings": [
+    "F58"
    ]
   }
  ]

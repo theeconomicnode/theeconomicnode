@@ -35,3 +35,14 @@ Only after the fixes below. Clarify that the service evaluates a claim or a metr
   Proposed fix: comprobar si se sostiene una afirmación en la que usted se basa o si es fiable una métrica en la que usted se basa
 - **F8** (major, segment 18): The link label “Work With Us” leaves the destination in English only. The fixed rule for naming the site's own pages requires the English title followed by its Spanish translation in brackets, using the wording already shown in segment 17.  
   Proposed fix: <a href="/work-with-us/">Work With Us [Trabaje con nosotros]</a>
+
+## Minimal-diff review, 2026-12-28
+
+Segments [14, 18] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 18 needs to make clear what the team can test and identify the linked page by both its English and Spanish titles.
+
+- **F9** (major, segment 18): In «una afirmación o una medida en la que usted se apoya», «medida» can mean an action or policy rather than a metric, and «en la que usted se apoya» can be read as applying only to «medida». The English refers to either a claim or a measure the reader relies on.  
+  Proposed fix: comprobar si se sostiene una afirmación en la que usted se basa o una métrica que utiliza como referencia
+- **F10** (major, segment 18): The link label «Work With Us» omits the required Spanish title, «Trabaje con nosotros», which is also the heading used immediately above. A Spanish reader may not recognize that the link points to the corresponding page.  
+  Proposed fix: <a href="/work-with-us/">Work With Us [Trabaje con nosotros]</a>

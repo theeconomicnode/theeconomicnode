@@ -135,3 +135,12 @@ Only after the fixes below. The translation needs to distinguish the amount of b
   Proposed fix: <strong>Soru.</strong> Mevcut bitcoin'in eskisine göre daha azı harcanıyor. Peki yaşları hesaba katıldığında küçük coin'ler neden daha sık harcanıyor?
 - **F57** (major, segment 267): “$20,00 gibi dolarla mı” does not clearly make $20.00 an example of a price expressed in dollars. It can instead read as a description of the small amounts being studied.  
   Proposed fix: <strong>Soru.</strong> 2025'te küçük tutarlar dolar cinsinden mi (örneğin $20,00), yoksa bitcoin cinsinden mi fiyatlanmış gibi görünüyordu?
+
+## Minimal-diff review, 2026-12-28
+
+Segments [70] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Only after the fix below. The Turkish should make clear that the Kaggle notebook contains runnable code that reproduces the study’s charts.
+
+- **F58** (major, segment 70): “Bir not defteriyle” can be read as referring to ordinary written notes rather than an executable Kaggle notebook. This obscures how readers can reproduce the charts.  
+  Proposed fix: (çalışmanın grafiklerini yeniden üreten çalıştırılabilir bir kod defteriyle)

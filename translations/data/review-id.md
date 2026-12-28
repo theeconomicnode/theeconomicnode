@@ -160,3 +160,11 @@ Only after the fixes below. The translation needs to preserve the hypothetical s
   Proposed fix: Lalu mengapa koin bitcoin bernilai kecil lebih sering dibelanjakan setelah usia koin diperhitungkan?
 - **F69** (major, segment 267): “Jumlah kecil … tampak dihargai dalam dolar AS” can suggest that small quantities were valued in dollars. The question is whether the observed bitcoin amounts looked as though they had been set in dollars or in bitcoin.  
   Proposed fix: <strong>Pertanyaannya.</strong> Apakah jumlah bitcoin yang kecil pada 2025 tampak ditetapkan dalam dolar AS, misalnya $20,00, atau dalam bitcoin?
+
+## Minimal-diff review, 2026-12-28
+
+Segments [70] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 70 is faithful enough to publish as part of the labelled Indonesian translation.
+
+None.

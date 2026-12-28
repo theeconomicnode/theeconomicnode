@@ -37,3 +37,16 @@ Only after the fixes below. Segment 18 should make clear that the service tests 
   Proposed fix: esas aldığınız bir iddianın ya da ölçütün sağlam olup olmadığını sınayabilir
 - **F9** (major, segment 18): The link label “Work With Us” is English-only, leaving Turkish readers without a clear label for the page and omitting the bracketed translation required for references to the site's own pages. Use “Bizimle çalışın,” as in segment 17.  
   Proposed fix: <a href="/work-with-us/">Work With Us [Bizimle çalışın]</a>
+
+## Minimal-diff review, 2026-12-28
+
+Segments [14, 18] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The translation narrows the independence guarantee, obscures what the commissioned analysis can test, and leaves an internal page title untranslated.
+
+- **F10** (critical, segment 14): “Asla belirleyemezler” says funders cannot determine the method, findings or publication decision. The English rules out funder control, not just the ability to make the final decision.  
+  Proposed fix: Fon sağlayanlar bir soru önerebilir; ancak yöntem, bulgular ve bir çalışmanın yayımlanıp yayımlanmayacağı hiçbir zaman fon sağlayanların kontrolünde değildir.
+- **F11** (major, segment 18): “Güvendiğiniz bir iddianın ya da ölçütün ayakta kalıp kalmadığını” shifts reliance to personal trust and renders “holds up” literally, obscuring that the service tests whether the claim or measure withstands scrutiny.  
+  Proposed fix: dayanak olarak kullandığınız bir iddianın ya da ölçütün geçerli olup olmadığını sınayabilir
+- **F12** (major, segment 18): The English-only link label “Work With Us” omits the required bracketed Turkish translation, making the destination less clear to Turkish readers.  
+  Proposed fix: <a href="/work-with-us/">Work With Us [Bizimle çalışın]</a>

@@ -790,6 +790,270 @@
    "problem": "„Waren Vielfache von“ setzt exakte Teilbarkeit voraus. Der englische Alt-Text sagt nur, dass die Beträge bei der jeweiligen Bitcoin-Schrittweite als rund galten; er legt die genaue Zählregel nicht fest.",
    "fix": "Bei Beträgen unter 100 $ galten 3,9 % in Dollar als rund, 2,0 % bei der gröberen Bitcoin-Schrittweite (0,0001 Bitcoin) und 5,6 % bei der feineren Schrittweite (0,00001 Bitcoin).",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F105",
+   "severity": "major",
+   "segment": 4,
+   "problem": "„Diagramme, die Sie verwenden können“ can mean that the charts are usable; the English explicitly gives permission to use them. „Grenzen“ also departs from the page’s established term „Einschränkungen“.",
+   "fix": "Für Reporter und Autoren: Hier finden Sie unsere Befunde mit ihren Einschränkungen, Diagramme, die Sie verwenden dürfen, und Hinweise dazu, wie Sie uns als Quelle angeben und kontaktieren.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F106",
+   "severity": "major",
+   "segment": 12,
+   "problem": "The link replaces the study’s English title instead of retaining it and adding the German title in brackets. „Winzige Coins“ also leaves it unclear to a reader seeing the title alone that the coins contain very small amounts of bitcoin.",
+   "fix": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold? [Würden neue Bitcoin-Signaturen mehr kosten, als Bitcoin-Coins mit sehr kleinen Beträgen enthalten?]</a>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F107",
+   "severity": "major",
+   "segment": 22,
+   "problem": "„Gebührenpreis“ obscures what the model holds fixed: the fee rate, not the fee itself. „Gebühr auf einen … Betrag“ sounds like a levy on the amount rather than a fee expressed as a share of it, and „beim schwersten“ does not tell a standalone reader what makes that type heavier.",
+   "fix": "Balkendiagramm zu sieben Signaturtypen. In einem Modell mit einem einzigen festen Gebührensatz beträgt die Gebühr beim neuesten bereits eingesetzten Typ 3 % eines typischen kleinen erfassten Betrags, bei ML-DSA 23 % und beim Typ mit dem größten Platzbedarf 96 %.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F108",
+   "severity": "major",
+   "segment": 23,
+   "problem": "„Mit einem festen Gebührenpreis“ can be read as saying that the transaction fee is fixed, even though the chart compares fees across signature types at one fixed rate.",
+   "fix": "Für sieben Signaturtypen zeigt das Modell mit einem einzigen festen Gebührensatz, welchen Anteil die Gebühr für eine Standard-Bitcoin-Transaktion an einem typischen kleinen Betrag von etwa 11 $ ausmacht.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F109",
+   "severity": "major",
+   "segment": 52,
+   "problem": "„Für sich allein ausgegebene Coins“ does not make clear that each was the only coin spent in its transaction. „Wie winzige“ leaves the comparison group implicit, and „eine Sperre, die mehrere Schlüssel nennt“ does not clearly describe what was observed.",
+   "fix": "Unter den Bitcoin-Coins, die als einziger Coin in ihrer jeweiligen Transaktion ausgegeben wurden, war 2017–25 bei Coins mit mittleren Beträgen mehr als viermal so oft eine Sperre erkennbar, in der mehrere Schlüssel angegeben waren, wie bei Coins mit sehr kleinen Beträgen. Manche dieser Sperren könnten verdeckt sein.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F110",
+   "severity": "major",
+   "segment": 53,
+   "problem": "„Für sich allein ausgegebene Coins“ obscures the transaction-level restriction, and „wie winzige“ does not name the small-amount comparison group.",
+   "fix": "<b>Der Befund.</b> Unter den Bitcoin-Coins, die als einziger Coin in ihrer jeweiligen Transaktion ausgegeben wurden, war 2017–25 bei Coins mit mittleren Beträgen mehr als viermal so oft eine Sperre erkennbar, in der mehrere Schlüssel angegeben waren, wie bei Coins mit sehr kleinen Beträgen. Manche dieser Sperren könnten verdeckt sein.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F111",
+   "severity": "major",
+   "segment": 56,
+   "problem": "„Für sich allein ausgegebenen Bitcoin-Coins“ does not clearly identify the denominator for the percentages: coins that were the only coin spent in their respective transaction.",
+   "fix": "Zwei Balken für jeden von drei Zeiträumen. Berücksichtigt wurden nur Bitcoin-Coins, die als einziger Coin in ihrer jeweiligen Transaktion ausgegeben wurden. Eine Sperre, in der mehrere Schlüssel angegeben waren, war bei 5,0 %, 4,1 % und 0,5 % der Coins mit sehr kleinen Beträgen erkennbar, gegenüber 21,0 %, 23,7 % und 11,1 % der Coins mit mittleren Beträgen. Im letzten Zeitraum könnten manche Sperren verdeckt sein.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F112",
+   "severity": "major",
+   "segment": 57,
+   "problem": "„Für sich allein ausgegebenen“ obscures the sample restriction. „Zeigten winzige“ and „taten das“ make the standalone caption’s groups and observation harder to identify.",
+   "fix": "Unter den Bitcoin-Coins, die als einziger Coin in ihrer jeweiligen Transaktion ausgegeben wurden, war bei Coins mit sehr kleinen Beträgen selten eine Sperre erkennbar, in der mehrere Schlüssel angegeben waren. Bei Coins mit mittleren Beträgen kam das von 2017 bis 2025 mehr als viermal so oft vor. Ein neueres Format könnte manche Sperren verdecken.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F113",
+   "severity": "major",
+   "segment": 73,
+   "problem": "„Das Ausgeben bei Bitcoin sprang … nach oben“ can be read as a jump in expenditure or in the amount of bitcoin spent, rather than a jump in the number of coins moved, as described in segment 67.",
+   "fix": "Eine Linie, Monat für Monat von 2015 bis 2026. In den frühen Jahren stieg die Zahl der ausgegebenen Bitcoin-Coins etwa eine Stunde nach ihrem Eintreffen sprunghaft an. Die Linie fällt mit der Zeit; bis 2026 war nur noch ein kleiner Teil dieses Anstiegs übrig. Eine gestrichelte Linie markiert November 2018.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F114",
+   "severity": "major",
+   "segment": 74,
+   "problem": "„Beim Ausgeben von Bitcoin“ can suggest expenditure or a volume of bitcoin rather than a count of coins. „Die gestrichelte Linie im November 2018“ also obscures that November 2018 marks the best-fitting split in the series.",
+   "fix": "Der sprunghafte Anstieg der Zahl ausgegebener Bitcoin-Coins etwa eine Stunde nach ihrem Eintreffen war bis 2026 viel kleiner geworden als 2015. Die gestrichelte Linie markiert November 2018: Dort passt eine Aufteilung der Monatswerte in zwei Abschnitte mit je einem eigenen Niveau am besten zu den Daten.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F115",
+   "severity": "major",
+   "segment": 86,
+   "problem": "„Als anhand der benachbarten Werte zu erwarten war“ introduces an expectation where the English states a comparison with nearby amounts. In the yuan parenthesis, „mindestens ebenso viel“ makes the comparator more explicit than the source’s „as much“.",
+   "fix": "Balkendiagramm zu Bitcoin-Beträgen unter 10.000 $, 2023 bis November 2026. Im Vergleich zu benachbarten Beträgen gab es je 100 Beträge 2,57 zusätzliche runde Dollarbeträge. Beim Euro betrug der Überschuss 0,19, beim Yuan 0,15 (nicht als Muster gewertet: 3 der 16 erfundenen Wechselkurse für den Yuan ergaben einen ebenso großen Überschuss). Beim Yen (−0,01) und beim Pfund (−0,09) wurde kein Überschuss gefunden.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F116",
+   "severity": "major",
+   "segment": 95,
+   "problem": "„Yuan und Yen übertrafen ihre erfundenen Kurse nicht“ reads as comparing currencies with exchange-rate levels, rather than comparing the measured excess with the excesses calculated using those rates. It can also imply that neither beat any of its control values; the contrast is with the euro beating all 16.",
+   "fix": "Der Überschuss des Euro von 0,19 je 100 lag über den Vergleichswerten aus allen 16 für den Euro erfundenen Wechselkursen. Beim Yuan und beim Yen lag der gemessene Überschuss nicht über allen jeweiligen Vergleichswerten; beim Pfund lag der gemessene Wert unter seinen Vergleichswerten.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F117",
+   "severity": "major",
+   "segment": 105,
+   "problem": "„Für alle Miner derselbe“ adds that the incentive is identical for every miner. The English says the miners share the incentive, not that it is identical for each of them.",
+   "fix": "Die Miner haben einen gemeinsamen Anreiz, der sich alle zwei Wochen wiederholt.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F118",
+   "severity": "critical",
+   "segment": 105,
+   "problem": "„Innerhalb von 2 % seines Trends“ does not express the reported bound: the adjusted value deviated from its trend by no more than 2% on average in either half of the data.",
+   "fix": "Doch über die 470 infrage kommenden Zeiträume seit Dezember 2009 wich der Wert für den letzten Tag vor der Neufestsetzung in beiden Datenhälften im Mittel um höchstens 2 % von seinem Trend ab. Dabei wurde die auf dieselbe Weise berechnete Abweichung aus der Mitte der Zeiträume abgezogen (−0,8 % in der einen Hälfte, +1,6 % in der anderen).",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F119",
+   "severity": "major",
+   "segment": 109,
+   "problem": "„Liefen Bitcoins Blöcke … langsamer“ can mean the blocks took longer to process. The chart reports how slowly new blocks arrived. „Gibt nur ein Gefühl für die Größe“ also leaves the purpose of the dashed line unclear.",
+   "fix": "Über die untersuchten zweiwöchigen Zeiträume hinweg kamen neue Bitcoin-Blöcke (Bündel von Transaktionen) an Tag 14 im Durchschnitt um 1,4 % langsamer hinzu als üblich. Damit kamen sie an diesem Tag am langsamsten von allen 14 Tagen hinzu. Die gestrichelte Linie dient nur der Einordnung der Größenordnung.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F120",
+   "severity": "major",
+   "segment": 110,
+   "problem": "„Liefen Bitcoins Blöcke … langsamer“ can be read as slower processing rather than slower arrival of new blocks. „Dient dem Maßstab“ does not clearly say that the line is there for scale.",
+   "fix": "Am letzten Tag der untersuchten zweiwöchigen Zeiträume kamen neue Bitcoin-Blöcke im Durchschnitt um 1,4 % langsamer hinzu als üblich. Die gestrichelte 5-%-Linie dient zur Einordnung der Größenordnung.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F121",
+   "severity": "major",
+   "segment": 121,
+   "problem": "„Gebührenrate“ can be read as a percentage charged on an amount. The measured rate is the fee per unit of block space, not a percentage fee or the total fee.",
+   "fix": "Von 2016 bis 2024 lag die typische Gebühr pro Einheit Blockplatz (der Median) bei 10 % weniger Blöcken pro Tag als im vorherigen Zeitraum nach unserer Schätzung etwa 36 % höher, mit einer Spanne von 21 % bis 46 %.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F122",
+   "severity": "major",
+   "segment": 126,
+   "problem": "„Gebühr je Platzeinheit“ leaves a standalone reader without a referent for „Platz“. The unit is space in a Bitcoin block.",
+   "fix": "Von 2016 bis 2024 war die typische Gebühr pro Einheit Blockplatz nach unserer Schätzung etwa 36 % höher, wenn pro Tag 10 % weniger Bitcoin-Blöcke (Bündel von Transaktionen) hinzukamen als im vorherigen Zeitraum.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F123",
+   "severity": "major",
+   "segment": 128,
+   "problem": "„Je Einheit Speicherplatz im Block“ can suggest data storage rather than the space available for transactions in a block.",
+   "fix": "Von 124 zweiwöchigen Zeiträumen zwischen 2016 und 2024, in denen pro Tag weniger Bitcoin-Blöcke (Bündel von Transaktionen) hinzukamen, stieg in 78 die typische Gebühr pro Einheit Blockplatz. Punkte weiter rechts stehen für Zeiträume, in denen neue Blöcke langsamer hinzukamen.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F124",
+   "severity": "major",
+   "segment": 129,
+   "problem": "„Gebühr je Platzeinheit“ does not identify the space being priced in this standalone caption.",
+   "fix": "In 78 von 124 zweiwöchigen Zeiträumen, in denen von 2016 bis 2024 pro Tag weniger Bitcoin-Blöcke (Bündel von Transaktionen) hinzukamen, stieg die typische Gebühr pro Einheit Blockplatz.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F125",
+   "severity": "critical",
+   "segment": 131,
+   "problem": "„Dass tatsächliche zweiwöchige Perioden … deutlich darüber und deutlich darunter lagen“ makes the periods themselves the thing above or below 144. The comparison is with the number of blocks per day in those periods.",
+   "fix": "Die Bitcoin-Regeln zielen auf konstant 144 Blöcke (Bündel von Transaktionen) pro Tag. Die Linie zeigt, dass die tatsächliche Zahl der Blöcke pro Tag in den zweiwöchigen Zeiträumen von 2016 bis 2024 teils deutlich über und teils deutlich unter diesem Ziel lag.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F126",
+   "severity": "critical",
+   "segment": 154,
+   "problem": "„44-mal im Jahr 2014–19 auf 74-mal 2020–22“ does not clearly carry the annual unit through the three periods. „Bitcoin für Bitcoin“ does not convey that the comparison is normalized to equal amounts of bitcoin, not that each individual coin moved that many times.",
+   "fix": "Bei gleicher Bitcoin-Menge stieg die Häufigkeit, mit der die größten Bitcoin-Coins ausgegeben wurden, von 44-mal pro Jahr in 2014–19 auf 74-mal pro Jahr in 2020–22 und fiel dann in 2023–25 auf 17-mal pro Jahr. Die kleinsten untersuchten Coins wurden gegen Ende häufiger ausgegeben.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F127",
+   "severity": "critical",
+   "segment": 157,
+   "problem": "„Mehr als die Hälfte des 2020–22 ausgegebenen Bitcoins“ can be read as half of one bitcoin or half of all bitcoin spent. The denominator is the quantity of bitcoin spent within the group of coins containing at least 100 bitcoin.",
+   "fix": "Von der Bitcoin-Menge, die 2020–22 in Coins mit mindestens 100 Bitcoin ausgegeben wurde, entfiel mehr als die Hälfte auf Coins mit mindestens 10.000 Bitcoin. Diese wurden im Durchschnitt weniger als einen Tag nach ihrer Erzeugung ausgegeben.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F128",
+   "severity": "critical",
+   "segment": 160,
+   "problem": "„18-mal im Jahr … Bitcoin für Bitcoin“ can read as an observed count for the year or for each coin. The English gives an annual rate based on data through December 8, with the comparison made for equal amounts of bitcoin.",
+   "fix": "2026 bis zum 8. Dezember wurden Coins mit mindestens 100 Bitcoin, bezogen auf die enthaltene Bitcoin-Menge, auf ein Jahr umgerechnet etwa 18-mal ausgegeben. Das lag nahe am Wert für 2023–25.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F129",
+   "severity": "critical",
+   "segment": 170,
+   "problem": "„Vom bereits vorhandenen Bitcoin weniger ausgegeben“ can be read as a lower absolute amount. The study’s summary in segment 180 identifies the finding as a lower share of the bitcoin that already existed.",
+   "fix": "<b>Der Befund.</b> 2023–25 wurden kleine Coins häufiger ausgegeben als gleich alte Coins in den Jahren 2013–16. Zugleich wurde ein geringerer Anteil der bereits vorhandenen Bitcoin-Menge ausgegeben; der Grund ist nicht geklärt.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F130",
+   "severity": "critical",
+   "segment": 176,
+   "problem": "„Anteil des gesamten vorhandenen Bitcoin in Coins, die …“ can attach the restriction to the denominator. The denominator is all existing bitcoin; only the numerator is restricted to bitcoin in coins unspent for at least four years.",
+   "fix": "Diagramm mit übereinanderliegenden Bändern, 2012 bis 2026. Der Anteil an der gesamten vorhandenen Bitcoin-Menge, der auf seit mindestens vier Jahren nicht ausgegebene Coins entfiel, stieg von 21 % im Jahr 2016 auf 39 % im Jahr 2025 (19 % und 37 %, wenn die 2009 ausgegebenen Coins herausgerechnet werden). Erfasst werden Coins, nicht Menschen.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F131",
+   "severity": "major",
+   "segment": 180,
+   "problem": "„Das in einem Jahr ausgegebene Bitcoin war als Anteil … niedriger“ does not clearly identify the numerator as an amount of bitcoin and the result as a share. „Länger unausgegeben liegen“ obscures the plain hypothesis that coins remained unspent longer.",
+   "fix": "Gemessen an der bereits vorhandenen Bitcoin-Menge wurde 2023–25 pro Jahr ein geringerer Anteil ausgegeben als 2016–17. Dass Coins länger nicht ausgegeben wurden, könnte ein Teil des Grundes sein. Gezählt werden Coins.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F132",
+   "severity": "major",
+   "segment": 192,
+   "problem": "„Bei einer Schrittgröße und seltener bei einer feineren“ leaves it unclear what the step size applies to. Only the criterion for which bitcoin amounts count as round changes.",
+   "fix": "<b>Der Befund.</b> 2025 waren runde Dollarbeträge häufiger als Bitcoin-Beträge, die bei der gröberen Schrittweite als rund galten, aber seltener als Bitcoin-Beträge, die bei der feineren Schrittweite als rund galten.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F133",
+   "severity": "major",
+   "segment": 195,
+   "problem": "„Für kleine Beträge, die rund waren“ does not say that the lines show shares of small amounts. „Größerer Bitcoin-Schritt“ and „kleinerer Schritt“ leave the standalone reader to guess how the two numbers determine which amounts count as round.",
+   "fix": "Drei Linien zeigen von 2014 bis 2026 den Anteil kleiner Beträge, die als rund galten (2026 nur teilweise erfasst). Vielfache von 0,0001 Bitcoin: 30,5 % im Jahr 2014 und 2,0 % im Jahr 2025. Vielfache von 0,00001 Bitcoin: zunächst 37,5 %, dann 5,6 %. Runde Dollarbeträge: 3,9 % im Jahr 2025, stets zwischen 1,7 % und 5,1 %.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F134",
+   "severity": "major",
+   "segment": 199,
+   "problem": "„Es sei denn, Bitcoin wurde in seinem feineren Schritt gezählt“ does not explain what is counted and can be read as allowing round dollar amounts to lead in other size groups. The exception is to the dollar lead among small amounts.",
+   "fix": "2025 waren bei großen Beträgen runde Bitcoin-Beträge deutlich häufiger. Runde Dollarbeträge lagen nur bei kleinen Beträgen vorn, und auch dort nur, wenn für Bitcoin die gröbere Schrittweite dafür galt, welche Beträge als rund zählten.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F135",
+   "severity": "major",
+   "segment": 201,
+   "problem": "„Bitcoin wird in Schritten von 0,0001 gezählt“ suggests that the chart counts bitcoin in increments. The increment instead defines which bitcoin amounts count as round.",
+   "fix": "Als rund in Bitcoin gelten hier Beträge, die ein Vielfaches von 0,0001 Bitcoin sind.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F136",
+   "severity": "major",
+   "segment": 204,
+   "problem": "„Bitcoin in Schritten von 0,0001 gezählt“ obscures the criterion for a round bitcoin amount, which is needed to interpret what a bar above zero means.",
+   "fix": "Als rund in Bitcoin gelten hier Beträge, die ein Vielfaches von 0,0001 Bitcoin sind.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F137",
+   "severity": "major",
+   "segment": 221,
+   "problem": "„Börsenprodukte“ can mean exchange-traded financial instruments rather than products for exchange or trading. The link labelled only „About“ also omits the German title required for a reference to the project’s own page.",
+   "fix": "<b>Nichts zu verkaufen.</b> Wir untersuchen Finanzprodukte, Produkte für den Börsenhandel, Verwahrprodukte und Analyseprodukte, verkaufen aber keines davon und haben keinen Token. Das Projekt wird aus eigenen Mitteln finanziert und ist redaktionell unabhängig: siehe unsere <a href=\"/independence/\">Unabhängigkeitsrichtlinie</a> und die Seite <a href=\"/about/\">About [Über uns]</a>.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -910,7 +1174,8 @@
     197,
     207
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "1ec4365d398cdf094c39c7c794075f12fd57b60bdb8abf5b593a7b0f2be1527d",
@@ -922,7 +1187,8 @@
     24,
     28
    ],
-   "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated"
+   "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "fa4486869d6a7683e3098cea7ffb56d0b66370af4d266133257c88bb281eff4e",
@@ -1410,6 +1676,126 @@
     "F102",
     "F103",
     "F104"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    4,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    22,
+    23,
+    30,
+    50,
+    52,
+    53,
+    54,
+    56,
+    57,
+    64,
+    65,
+    73,
+    74,
+    81,
+    83,
+    86,
+    87,
+    90,
+    92,
+    95,
+    103,
+    105,
+    107,
+    109,
+    110,
+    112,
+    113,
+    120,
+    121,
+    122,
+    125,
+    126,
+    128,
+    129,
+    131,
+    132,
+    139,
+    140,
+    145,
+    147,
+    148,
+    154,
+    157,
+    160,
+    167,
+    170,
+    173,
+    174,
+    176,
+    179,
+    180,
+    183,
+    190,
+    192,
+    195,
+    196,
+    198,
+    199,
+    201,
+    202,
+    204,
+    205,
+    214,
+    215,
+    221,
+    224
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 21075,
+   "tokens_out": 11037,
+   "cost_usd": 0.0763,
+   "verdict": "Publish as a labelled translation only after the fixes below. The German needs to distinguish permission from possibility, clarify several chart measures and comparisons, and preserve the scope of the findings.",
+   "findings": [
+    "F105",
+    "F106",
+    "F107",
+    "F108",
+    "F109",
+    "F110",
+    "F111",
+    "F112",
+    "F113",
+    "F114",
+    "F115",
+    "F116",
+    "F117",
+    "F118",
+    "F119",
+    "F120",
+    "F121",
+    "F122",
+    "F123",
+    "F124",
+    "F125",
+    "F126",
+    "F127",
+    "F128",
+    "F129",
+    "F130",
+    "F131",
+    "F132",
+    "F133",
+    "F134",
+    "F135",
+    "F136",
+    "F137"
    ]
   }
  ]

@@ -131,6 +131,30 @@
    "problem": "“Work With Us” is left without the bracketed Indonesian title required for references to the site's own pages. The wording in segment 17 supplies the translation.",
    "fix": "<a href=\"/work-with-us/\">Work With Us</a> [Bekerja sama dengan kami]",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“Memang kuat” asks whether the claim or measure is genuinely strong. “Holds up” asks whether it remains defensible or reliable when examined, not whether it meets a higher standard of strength.",
+   "fix": "menguji apakah klaim atau ukuran yang menjadi acuan Anda tetap dapat diandalkan setelah diperiksa",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“Memberi pengarahan kepada tim Anda” can be read as giving the team instructions. The English offers to brief the team, not to direct its work.",
+   "fix": "memberi penjelasan singkat kepada tim Anda",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“Apa yang tetap pribadi” can mean material that remains personal. Here “what stays private” means material that is not made public, whether or not it is personal.",
+   "fix": "aturan tentang apa yang dipublikasikan dan apa yang tetap tertutup untuk umum",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -157,7 +181,8 @@
     6,
     22
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "cf6b0be265856bec9e92c9bcee97574baeddba8c0d424e179e352ee3d04dd0e1",
@@ -218,6 +243,24 @@
     "F12",
     "F13",
     "F14"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    6,
+    18,
+    22
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12043,
+   "tokens_out": 1651,
+   "cost_usd": 0.0203,
+   "verdict": "Only after the fixes below. Segment 18 needs to distinguish testing whether a claim or measure holds up from judging whether it is strong, briefing a team from directing it, and keeping material private from treating it as personal.",
+   "findings": [
+    "F15",
+    "F16",
+    "F17"
    ]
   }
  ]

@@ -282,3 +282,92 @@ Only after the fixes below. In the changed segments, some wording obscures what 
   Proposed fix: <b>发现。</b> 2023–25 年，小额币被花费的频率高于 2013–16 年币龄相同的币，但按原有比特币总量计算，花费量反而更低；原因尚未弄清。
 - **F127** (critical, segment 179): “以当时已存在的比特币量为基准……对应的一年内花费量” limits the denominator to already existing bitcoin, but leaves newly created bitcoin in scope for the spending numerator. The English counts spending from the already existing bitcoin itself, including repeat spends.  
   Proposed fix: 折线图显示 2012 年至 2026 年的下降趋势。只计算原有比特币的花费（即转移，不一定是付款）：每 100 份原有比特币中，一年内被花费的量在 2016–17 年约为 99 份，在 2023–25 年约为 63 份。同一份比特币在一年内被花费不止一次的，每次都计入。币龄较长的币可能解释部分降幅。
+
+## Minimal-diff review, 2026-12-28
+
+Segments [12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 23, 29, 30, 35, 49, 50, 52, 53, 55, 56, 57, 63, 64, 65, 69, 73, 74, 80, 81, 82, 83, 85, 86, 87, 89, 90, 92, 93, 95, 96, 102, 103, 108, 109, 110, 112, 113, 119, 120, 121, 122, 124, 125, 126, 128, 129, 131, 132, 138, 139, 140, 143, 145, 147, 148, 154, 157, 160, 166, 167, 169, 170, 172, 173, 174, 176, 179, 180, 183, 189, 190, 192, 193, 194, 195, 196, 198, 199, 201, 202, 204, 205] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.08.
+
+Only after the fixes below. The changed segments include added text absent from the English, an omitted study period, and errors or ambiguities in what several figures measure or compare.
+
+- **F128** (major, segment 12): “新的比特币签名……更贵” sounds like the price of the signature itself. The question is whether the fee to move a tiny coin would exceed its value. The citation also omits the English title required for links to the project's own pages.  
+  Proposed fix: <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold?</a> [如果采用新的比特币签名，转移极小额币所需的手续费会超过这些币所含比特币的价值吗？]
+- **F129** (major, segment 15): “固定手续费价格” can mean a fixed total fee rather than a fixed fee rate. “最轻” does not say that the signature takes up the least space, and “全都极小” does not say that the coins contain very little bitcoin.  
+  Proposed fix: 在手续费费率固定的模型中，如果采用占用区块空间最少的新签名，比特币上近一半的币在转移时所需的手续费会超过各自所含比特币的价值；这些币的数额都极小。
+- **F130** (major, segment 16): “固定手续费价格” obscures what the model holds fixed. “最轻” and “全都极小” leave the relevant kinds of size unstated in the finding.  
+  Proposed fix: <b>发现。</b> 在手续费费率固定的模型中，如果采用占用区块空间最少的新签名，比特币上近一半的币在转移时所需的手续费会超过各自所含比特币的价值；这些币的数额都极小。
+- **F131** (critical, segment 18): “分摊给小额币……的手续费份额，远高于……” inserts a different study's finding into a segment containing only navigation links.  
+  Proposed fix: Delete the bracketed sentence and its preceding space after “阅读研究”; leave all four links unchanged.
+- **F132** (major, segment 20): “图中所示比例的币” drops the explicit population, “Bitcoin’s coins,” from the standalone caption.  
+  Proposed fix: 在手续费费率固定的情况下，比特币上有图中所示比例的币，其转移手续费会超过各自所含比特币的价值。各柱比较不同的新签名类型。
+- **F133** (major, segment 29): “分摊给小额币” can read as fees charged to the coins rather than fees attributed to them in the analysis. “这类币所含比特币的份额” also leaves the denominator unclear in the standalone title.  
+  Proposed fix: Replace only the bracketed translation with “[在比特币上，归入小额币（币指一份单独的比特币）的手续费占全部手续费的比例，远高于小额币所含比特币占全部比特币的比例]”.
+- **F134** (critical, segment 35): “分摊给小额币……的手续费份额，远高于……” adds a finding that is not in the English navigation text.  
+  Proposed fix: Delete the bracketed sentence and its preceding space after “阅读研究”; leave all four links unchanged.
+- **F135** (major, segment 49): “其锁会指明更多密钥吗” asks whether the lock explicitly lists more keys. The title asks more broadly whether the lock has more keys. “所含数额” also leaves what the coins contain unstated.  
+  Proposed fix: Replace only the bracketed translation with “[所含比特币数额较大的币，其锁定条件涉及的密钥更多吗？]”.
+- **F136** (major, segment 55): “[在比特币上，所含数额较大的币，其锁会指明更多密钥吗？]” adds a title question to a navigation segment where the English has none.  
+  Proposed fix: Delete the bracketed question and its preceding space after “阅读研究”; leave all four links unchanged.
+- **F137** (major, segment 56): “比特币币” and “中等大小的币” make the chart categories hard to place. These are groups of Bitcoin coins classified by the amount of bitcoin they contain, not by physical size.  
+  Proposed fix: 三个时期各有两根柱。在比特币上单独被花费的币中，能看到列出多个密钥的锁定条件的比例，极小额币分别为 5.0%、4.1% 和 0.5%，中等金额的币分别为 21.0%、23.7% 和 11.1%。最后一个时期可能有些锁定条件看不到。
+- **F138** (critical, segment 57): “中等大小的币出现的频率是其四倍多” says the mid-sized coins appeared over four times as often. The fourfold comparison is about how often coins showed a lock naming several keys.  
+  Proposed fix: 在比特币上单独被花费的币中，极小额币很少显示列出多个密钥的锁定条件。2017 年至 2025 年，中等金额的币显示这类锁定条件的频率是极小额币的四倍多。一种较新的格式可能会让其中一些锁定条件无法看见。
+- **F139** (major, segment 69): “[一小时之后，比特币被花费的频率比平时更高吗？]” adds a title question to a navigation segment where the English has none.  
+  Proposed fix: Delete the bracketed question and its preceding space after “阅读研究”; leave all four links unchanged.
+- **F140** (critical, segment 73): “比特币的花费在币到账……后会跃升” can mean an amount of bitcoin spent after receipt into an account and reads as a general tendency. The chart shows a historical jump in the number of coins moved at about one hour old.  
+  Proposed fix: 一条折线，逐月显示 2015 年至 2026 年的数据。早些年，币在比特币链上出现约一小时后，被花费的枚数会出现一个跃升。折线随时间下降，到 2026 年，这一跃升只剩下一小部分。一条虚线标出 2018 年 11 月。
+- **F141** (critical, segment 74): “币到账……后比特币花费的跃升” can be read as a jump in the amount spent after an account was credited, rather than a jump in the number of coins moved at that age. “把各月分成两个水平” also obscures that the line marks the best split between two stretches of months.  
+  Proposed fix: 在比特币链上，币出现约一小时后被花费的枚数曾有一个跃升；到 2026 年，这一跃升已比 2015 年小得多。若用前后两个水平来概括月度数据，以虚线标出的 2018 年 11 月为分界最贴合数据。
+- **F142** (major, segment 82): “我们清楚地发现了美元” does not tell the reader what was found. “比上下相邻金额所能给出的” obscures that nearby amounts are used to estimate an expected count.  
+  Proposed fix: 美元整额更常见，这一点很清楚：在低于 10,000 美元的比特币金额中，每 100 笔里，恰好落在 50 美元这类美元整额上的，比根据略高和略低的相邻金额估算的多约 2.7 笔。
+- **F143** (major, segment 85): “[比特币金额会落在五十美元这样的美元整额上吗？]” adds a title question to a navigation segment where the English has none.  
+  Proposed fix: Delete the bracketed question and its preceding space after “阅读研究”; leave all four links unchanged.
+- **F144** (major, segment 89): “每种大小的每 100 笔” makes the denominator sound like 100 observations of each exact amount, not 100 within each amount range. “比偶然所能给出的” obscures the expected count under chance.  
+  Proposed fix: 柱状图显示，2020 年至 2026 年 11 月，各金额区间每 100 笔比特币金额中，按美元计恰好为整额的笔数比随机情况下预期的多多少：不足 3,000 美元，多 2.81 笔；3,000 至 10,000 美元，多 1.06 笔；10,000 至 30,000 美元，多 1.18 笔；30,000 美元及以上，多 0.04 笔。
+- **F145** (major, segment 93): “金额都偏向整额美元金额” presents a measured difference in frequency as a preference and makes the comparison with neighboring amounts hard to follow.  
+  Proposed fix: 自 2020 年以来，每一年低于 10,000 美元的比特币金额都更常落在美元整额上，而不是相邻金额上；欧元整额相对于相邻金额多出的幅度则小得多。
+- **F146** (critical, segment 96): “处于整额欧元金额的金额高于……虚构货币” compares monetary amounts with currencies. What exceeded the comparison results was the excess frequency at round euro figures.  
+  Proposed fix: 在比特币区块链上，欧元整额比相邻金额多出现的幅度，高于对全部 16 种虚构货币做同样检验时得到的结果。人民币、日元和英镑的整额结果则没有超过各自全部虚构货币的结果。
+- **F147** (major, segment 102): “联手拖慢它” leaves a standalone reader guessing what would slow down: block production, transactions, or something else.  
+  Proposed fix: Replace only the bracketed translation with “[比特币矿工如果联手，就可能放慢区块产生的速度。他们这么做了吗？]”.
+- **F148** (major, segment 108): “[比特币的矿工有可能联手拖慢它。他们这样做了吗？]” adds the study's premise and question to navigation links that do not include them in English.  
+  Proposed fix: Delete the bracketed text and its preceding space after “阅读研究”; leave all four links unchanged.
+- **F149** (major, segment 109): “区块……比平常慢 1.4%” can be read as slower processing of existing blocks. The figure refers to how slowly new blocks were produced.  
+  Proposed fix: 在我们检验的两周周期中，第 14 天产生比特币区块（成批的交易）的速度平均比平常慢 1.4%，是 14 天中最慢的一天。虚线仅供比较幅度。
+- **F150** (major, segment 110): “区块比平常慢 1.4%” does not say what the 1.4% measures: the rate at which new blocks were produced.  
+  Proposed fix: 在我们检验的两周周期中，最后一天产生比特币区块的速度平均比平常慢 1.4%。5% 处的虚线仅供比较幅度。
+- **F151** (major, segment 112): “显示什么会有影响” suggests an unspecified effect. The dashed line marks how large the timestamp difference would have to be to matter.  
+  Proposed fix: Replace the final sentence with “600 秒处的虚线标出具有实际意义的时间偏差门槛。”
+- **F152** (critical, segment 119): “比特币有时会变慢” turns the past observation “sometimes ran slow” into a general tendency. “变慢” also does not say what slowed.  
+  Proposed fix: Replace only the bracketed translation with “[过去，比特币产生区块的速度有时较慢。那时手续费上涨了吗？]”.
+- **F153** (critical, segment 124): “[比特币有时会变慢。变慢时，它的手续费涨了吗？]” adds a claim and question to navigation text that contains neither in English.  
+  Proposed fix: Delete the bracketed text and its preceding space after “阅读研究”; leave all four links unchanged.
+- **F154** (critical, segment 138): The Chinese title omits “In 2014–25.” It also renders the frequency comparison as “被花费得更多,” which can be read as a greater amount spent.  
+  Proposed fix: Replace only the bracketed translation with “[2014–25 年，比特币上的大额币比小额币更常被花费，但近来差距缩小了]”.
+- **F155** (critical, segment 143): “[所含比特币数额较大的币被花费得更多，但近来差距缩小]” inserts a finding into a segment containing only navigation links.  
+  Proposed fix: Delete the bracketed finding and its preceding space after “阅读研究”; leave all four links unchanged.
+- **F156** (critical, segment 147): “106.8 倍” turns the 2022 peak into a multiple of an unspecified reference value. It is a frequency of 106.8 spends in that year per unit of bitcoin. “每种币的大小一列” can also be read as grouping different currencies.  
+  Proposed fix: 热力图，2014 年至 2025 年每年一行，另有一行是 2026 年截至 12 月 8 日的数据；每列代表一个币的金额组。颜色越深，表示按所含比特币的数额计算，被花费得越频繁。每枚含至少 100 比特币的币在大多数年份颜色最深，2022 年达到峰值：每单位比特币一年被花费 106.8 次。
+- **F157** (major, segment 148): “中等大小的币被花费得较少” and “最小的币被花费得较多” can be read as less or more bitcoin spent. Both comparisons concern frequency.  
+  Proposed fix: 2014 年至 2025 年的 12 年中，有 8 年是每枚含至少 100 比特币的币被花费得最频繁。从 2020 年起，中等金额的币被花费的频率降低；2023–25 年，研究中金额最小的币被花费的频率有所上升。
+- **F158** (critical, segment 157): “占 2020–22 年所花费比特币的一半以上” can be read as more than half of all bitcoin spent. The denominator is bitcoin spent from coins containing at least 100 bitcoin.  
+  Proposed fix: 2020–22 年，在每枚含至少 100 比特币的币所花费的比特币中，一半以上来自每枚含至少 10,000 比特币的币。后者平均在创建后不到一天就被花费了。
+- **F159** (major, segment 172): “[比特币被花费得比以前更多还是更少？]” adds a title question to a navigation segment where the English has none.  
+  Proposed fix: Delete the bracketed question and its preceding space after “阅读研究”; leave all four links unchanged.
+- **F160** (critical, segment 179): “以当时已存在的比特币量为基准……一年内花费量” restricts the denominator but leaves the numerator open to including newly created bitcoin. The English counts spending from bitcoin that already existed.  
+  Proposed fix: 折线图，2012 年至 2026 年，呈下降趋势。每 100 单位已经存在的比特币中，来自这些比特币的一年内花费量在 2016–17 年约为 99 单位，在 2023–25 年约为 63 单位。同一单位比特币一年内被花费不止一次的，每次都计入。币龄较长的币可能解释部分降幅。
+- **F161** (critical, segment 180): “一年内被花费的比特币占已经存在的比特币的份额” can make the numerator sound like all bitcoin spent in the year, rather than spending from the already-existing bitcoin.  
+  Proposed fix: 以已经存在的比特币总量为基准，只计算这些比特币在一年内的花费量，所得比例在 2023–25 年低于 2016–17 年；较长时间未被花费的币可能是部分原因。统计的是币。
+- **F162** (major, segment 192): “一种步长” and “更细的步长” are unexplained jargon in the standalone finding. The reader needs to know that the unit determines which bitcoin amounts count as round.  
+  Proposed fix: <b>发现。</b>2025 年，若把某一比特币金额单位的整数倍算作比特币整额，美元整额更常见；改用更小的比特币金额单位后，比特币整额更常见。
+- **F163** (major, segment 193): “它没有显示什么” can mean that the study showed little or nothing, rather than introducing a specific limitation. It also uses a different heading from segment 17 for the same English label.  
+  Proposed fix: Replace the heading with “<b>这项研究没有说明的事项。</b>”; leave the limitation that follows unchanged.
+- **F164** (major, segment 194): “[有什么是用比特币定价的，还是全部以美元定价？]” adds a title question to a navigation segment where the English has none.  
+  Proposed fix: Delete the bracketed question and its preceding space after “阅读研究”; leave all four links unchanged.
+- **F165** (major, segment 195): “较大的比特币步长” and “较小的步长” do not tell a standalone alt-text reader what 0.0001 and 0.00001 mean or how they define a round amount.  
+  Proposed fix: 三条折线显示 2014 年至 2026 年小额金额中整额所占的比例（2026 年为部分数据）。若把 0.0001 比特币的整数倍算作整额，2014 年为 30.5%，2025 年为 2.0%；若改用 0.00001 比特币，分别为 37.5% 和 5.6%。按美元计为整额的比例在 2025 年为 3.9%，始终在 1.7% 至 5.1% 之间。
+- **F166** (major, segment 199): “按比特币较细的步长计算” leaves the standalone reader guessing what is calculated differently and why the comparison reverses.  
+  Proposed fix: 2025 年，在大额金额中，按比特币计为整额的比例远高于按美元计为整额的比例。美元整额只在小额金额中领先；若把更小的比特币金额单位的整数倍也算作整额，美元在小额金额中也不领先。
+- **F167** (major, segment 201): “比特币按 0.0001 的步长计算” does not explain that 0.0001 is a bitcoin amount and that the chart counts its exact multiples as round.  
+  Proposed fix: Replace the final sentence with “按比特币计时，0.0001 比特币的整数倍算作整额。”
+- **F168** (major, segment 204): “比特币按 0.0001 的步长计算” leaves the definition of a round bitcoin amount unclear in the standalone alt text.  
+  Proposed fix: Replace the final sentence with “按比特币计时，0.0001 比特币的整数倍算作整额。”

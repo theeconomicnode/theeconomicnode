@@ -872,6 +872,206 @@
    "problem": "“106,8 katla” turns an annual spending frequency into a multiple of an unspecified comparison value. “Elde bulunan bitcoin başına” also leaves the denominator unclear: it is the bitcoin contained in the coins of the relevant size, not what people hold.",
    "fix": "Isı haritasında 2014'ten 2025'e kadar her yıl için bir satır, 2026 için 8 Aralık'a kadar olan verileri gösteren bir satır ve her coin büyüklüğü için bir sütun var. Daha koyu renk, o büyüklükteki coin'lerde bulunan bitcoin başına daha yüksek harcanma sıklığını gösteriyor. En büyük coin'lerin (100 veya daha fazla bitcoin içerenlerin) sütunu çoğu yıl en koyuydu. Bu grupta harcanma sıklığı 2022'de bitcoin başına yılda 106,8 kezle zirveye ulaştı.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F115",
+   "severity": "major",
+   "segment": 12,
+   "problem": "The link replaces the exact English title of a TEN study instead of retaining it and adding the Turkish title in brackets. In the Turkish, “coin'lerin içerdiğinden daha pahalıya mal olur mu?” also leaves unclear that the comparison is between the fee to spend a coin and the amount of bitcoin it contains.",
+   "fix": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a> [Yeni Bitcoin imzaları kullanılsaydı Bitcoin'in çok küçük coin'lerini harcamanın ücreti, bu coin'lerin içerdiği bitcoin miktarını aşar mıydı?]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F116",
+   "severity": "critical",
+   "segment": 17,
+   "problem": "“İnsanların ne yapacağını” and “ücretlerin nasıl değişeceğini” can read as statements about what will happen. The English limitation concerns what anyone would do and how fees would respond under the hypothetical signature change.",
+   "fix": "<b>Neyi göstermiyor?</b> Yeni imzalar kullanılsaydı herhangi birinin ne yapacağını ya da ücretlerin buna nasıl tepki vereceğini göstermiyor. Coin'lerin kime ait olduğunu da göstermiyor.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F117",
+   "severity": "major",
+   "segment": 23,
+   "problem": "“Sabit ücret fiyatlı” can be read as fixing the total transaction fee rather than the fee rate. The trailing “yedi imza türü için” also obscures what the chart compares across the seven types.",
+   "fix": "Grafik, tek bir sabit ücret oranı kullanılan modelde, standart bir Bitcoin işleminin ücretinin yaklaşık 11 dolarlık tipik bir küçük tutarın yüzde kaçına denk geldiğini yedi imza türü için gösteriyor.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F118",
+   "severity": "major",
+   "segment": 56,
+   "problem": "“Birden çok anahtarı adlandıran bir kilit gösterenler” reads as if the lock gives names to keys. The chart counts coins for which the record shows a lock that specifies multiple keys.",
+   "fix": "Üç dönemin her biri için ikişer çubuk. Bitcoin'de tek başına harcanan coin'ler arasında birden çok anahtar belirten bir kilidin görüldüğü coin'lerin oranı, çok küçük coin'lerde sırasıyla %5,0, %4,1 ve %0,5; orta büyüklükteki coin'lerde %21,0, %23,7 ve %11,1'di. Son dönemde bazı kilitler gizli olabilir.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F119",
+   "severity": "major",
+   "segment": 57,
+   "problem": "“Anahtarı adlandıran bir kilidi ... gösterdi” does not clearly convey what was observed: a lock specifying multiple keys appeared in the record for the coin.",
+   "fix": "Bitcoin'de tek başına harcanan çok küçük coin'lerde birden çok anahtar belirten kilitler nadiren görüldü. 2017'den 2025'e kadar bu tür kilitler orta büyüklükteki coin'lerde dört kattan daha sık görüldü. Daha yeni bir biçim bazı kilitleri gizleyebilir.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F120",
+   "severity": "critical",
+   "segment": 73,
+   "problem": "“Bitcoin harcamaları ... sıçrıyordu” reads as a jump in purchases or expenditure. The study observed a jump in the number of coins moved on Bitcoin, not in purchases.",
+   "fix": "2015'ten 2026'ya kadar ay ay ilerleyen tek bir çizgi. İlk yıllarda, coin'lerin zincir kaydında belirmesinden yaklaşık bir saat sonra harcanan coin'lerin sayısında bir sıçrama görülüyordu. Burada harcanmak, zincirde taşınmak demektir; mutlaka bir ödeme yapılmış değildir. Çizgi zamanla düşüyor ve 2026'ya gelindiğinde bu sıçramanın yalnızca küçük bir kısmı kalıyor. Kesik çizgi Kasım 2018'i gösteriyor.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F121",
+   "severity": "critical",
+   "segment": 74,
+   "problem": "“Bitcoin harcamalarında ... görülen sıçrama” implies expenditure rather than a jump in the number of coins moved on-chain. “Ayları iki düzeye bölmenin en iyi uyduğu yer” also leaves unclear that November 2018 is the split that best fits the monthly values.",
+   "fix": "Bitcoin'de, coin'lerin zincir kaydında belirmesinden yaklaşık bir saat sonra harcanan coin'lerin sayısındaki sıçrama 2026'da 2015'e göre çok daha küçüktü. Aylık değerler iki gruba ayrılıp her grup için tek bir düzey alındığında, verilere en iyi uyan ayrım noktası kesik çizgiyle gösterilen Kasım 2018'di.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F122",
+   "severity": "major",
+   "segment": 80,
+   "problem": "The Turkish title spells out “elli” where the English uses digits in “$50”. Retaining the digits in the English link does not preserve them in the bracketed translation.",
+   "fix": "[Bitcoin tutarları, 50 dolar gibi yuvarlak dolar tutarlarına denk geliyor mu?]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F123",
+   "severity": "critical",
+   "segment": 86,
+   "problem": "“En az bu kadarını verdi” explicitly turns “gave as much” into a lower-bound comparison. The Turkish also leaves implicit that the 16 comparison rates were constructed for the yuan.",
+   "fix": "yuan 0,15 (örüntü olarak yorumlanmadı: yuan için oluşturulan 16 yapay döviz kurunun 3'ü bu kadar fazlalık verdi)",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F124",
+   "severity": "major",
+   "segment": 92,
+   "problem": "“Yuvarlak dolar çizgisi” and “yuvarlak euro çizgisi” do not clearly identify what the lines measure. “Yöntem ... euroyu çarpıtıyor” says the method distorts the currency itself rather than the results for that currency.",
+   "fix": "2020'den Kasım 2026'ya kadar 10.000 doların altındaki Bitcoin tutarlarını yıllara göre gösteren grafik. Dolar cinsinden yuvarlak tutarlardaki fazlalık her yıl açıkça sıfırın üzerinde, her 100 tutarda 1,9 ile 3,2 arasında. Euro cinsinden yuvarlak tutarlardaki fazlalık her 100 tutarda 0,4'ün altında. Yöntem 2020–2022'de euroya ilişkin sonuçları çarpıttığı için bu yılların noktaları yorumlanamıyor.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F125",
+   "severity": "major",
+   "segment": 95,
+   "problem": "“Yuan ve yen kendi uydurma kurlarını geçemedi” compares currencies to exchange rates. The comparison is between the results measured using the actual rates and those measured using the constructed rates.",
+   "fix": "2023'ten Kasım 2026'ya kadar 10.000 doların altındaki Bitcoin tutarlarını gösteren nokta grafiği. Kontrol için her para birimi, karşılaştırma amacıyla oluşturulan 16 yapay döviz kuruyla yeniden sınandı. Euro için her 100 tutarda ölçülen 0,19'luk fazlalık, 16 yapay kurla elde edilen sonuçların tamamından yüksekti. Yuan ve yen için ölçülen sonuçlar kendi yapay kurlarıyla elde edilen sonuçların tamamını aşmadı; sterlin için ölçülen sonuç ise kendi yapay kurlarıyla elde edilen sonuçların altında kaldı.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F126",
+   "severity": "major",
+   "segment": 109,
+   "problem": "“Bitcoin'in blokları ... daha yavaştı” leaves open whether block production or the processing of transactions within blocks was slower. The measurement concerns how quickly new blocks were produced.",
+   "fix": "Sınadığımız iki haftalık dönemlerde Bitcoin blokları (işlem grupları) 14. günde ortalama olarak olağandan %1,4 daha yavaş üretildi; blok üretiminin en yavaş olduğu gün, 14 gün içinde bu gündü. Kesik çizgi yalnızca farkın büyüklüğü hakkında fikir veriyor.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F127",
+   "severity": "major",
+   "segment": 110,
+   "problem": "“Bitcoin'in blokları ... daha yavaştı” does not identify block production as what slowed. “Kesik %5 çizgisi” also does not clearly identify %5 as the reference value marked by the dashed line.",
+   "fix": "Sınadığımız iki haftalık dönemlerin son gününde Bitcoin blokları ortalama olarak olağandan %1,4 daha yavaş üretildi. Kesik çizgi, farkın büyüklüğünü değerlendirmek için %5'i gösteriyor.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F128",
+   "severity": "major",
+   "segment": 112,
+   "problem": "“Her iki haftayı kapatan blok” can mean the block closing both weeks, not the last block of each two-week period. “Geç tarihlendi” also leaves unclear that the measurement is based on the time recorded on the block.",
+   "fix": "Çubuk grafik. İki haftalık her dönemin son bloğundaki zaman damgası, beklenenden ortalama olarak şu kadar ilerideydi: 2012'ye kadar 35 saniye, 2013–2017'de 73 saniye, 2018–2021'de 32 saniye ve 2022–2026'da 131 saniye (yıllar yaklaşıktır). 600 saniyedeki kesik çizgi, önemli sayılacak farkı gösteriyor.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F129",
+   "severity": "major",
+   "segment": 113,
+   "problem": "“Her iki haftayı kapatan blok ... geç tarihlendi” obscures both which block was measured and what was later than expected: the recorded time on the last block of each two-week period.",
+   "fix": "Her çubuk bir yıl grubunu gösteriyor. Blok, bir işlem grubudur. İki haftalık her dönemin son bloğundaki zaman damgası beklenenden ortalama 32 ila 131 saniye ilerideydi. Bu fark önem taşıyacak kadar büyük değildi.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F130",
+   "severity": "major",
+   "segment": 128,
+   "problem": "“Sağa daha uzak noktalar” can be read as points farther away from the right, reversing the direction given in the English.",
+   "fix": "Daha sağdaki noktalar, blokların daha yavaş üretildiği dönemleri gösteriyor.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F131",
+   "severity": "critical",
+   "segment": 138,
+   "problem": "“On iki yıl boyunca” gives the duration but drops the specific 2014–25 period. “Daha çok harcandı” can also be read as a greater amount spent rather than more frequent spending.",
+   "fix": "[2014–25'te Bitcoin'in büyük coin'leri daha sık harcandı, ancak son dönemde fark azaldı]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F132",
+   "severity": "major",
+   "segment": 140,
+   "problem": "“Coin'lerde bulunan miktar başına” does not clearly say that the frequencies are compared for equal amounts of bitcoin, rather than per coin.",
+   "fix": "Sekiz büyüklük grubunun tamamından tek bir çizgi geçirilerek yapılan tahmine göre, eşit bitcoin miktarları karşılaştırıldığında en büyük coin'lerdeki bitcoin, en küçük coin'lerdeki bitcoine göre 2014–19'da yaklaşık 54 kat, 2020–22'de 38 kat ve 2023–25'te 6,5 kat daha sık harcandı.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F133",
+   "severity": "major",
+   "segment": 147,
+   "problem": "“Koyu, elde bulunan bitcoin başına daha sık harcandı demektir” is hard to parse and “elde bulunan” suggests someone holding the bitcoin. The color encodes spending frequency relative to the bitcoin contained in the coins.",
+   "fix": "Isı haritasında 2014'ten 2025'e kadar her yıl için bir satır, 2026'nın 8 Aralık'a kadarki bölümü için de bir satır var. Her sütun bir coin büyüklüğünü gösteriyor. Daha koyu renk, eşit bitcoin miktarları karşılaştırıldığında daha sık harcanma anlamına geliyor. En büyük coin'ler (100 veya daha fazla bitcoin içerenler) çoğu yıl en koyu renkteydi; oran 2022'de 106,8 katla zirveye ulaştı.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F134",
+   "severity": "major",
+   "segment": 192,
+   "problem": "“Bir adım büyüklüğünde” and “daha ince bir adımda” do not tell a standalone reader that changing the increment changes which bitcoin amounts count as round.",
+   "fix": "<b>Bulgu.</b> 2025'te, bitcoin tutarları belirli bir aralığın katıysa yuvarlak sayıldığında dolar cinsinden yuvarlak tutarlara daha sık rastlandı. Bitcoin için daha küçük bir aralık kullanıldığında ise dolar cinsinden yuvarlak tutarlara daha seyrek rastlandı.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F135",
+   "severity": "major",
+   "segment": 195,
+   "problem": "“Yuvarlak olan küçük tutarları gösteren üç çizgi” describes the lines as showing amounts rather than the share of small amounts that were round. “Büyük bitcoin adımı” and “küçük adım” do not make clear what the numbers are used for.",
+   "fix": "2014'ten 2026'ya kadar küçük tutarların ne kadarının yuvarlak olduğunu gösteren üç çizgi (2026 verileri yılın bir bölümünü kapsıyor). Bitcoin'de 0,0001 bitcoin'in katları yuvarlak sayıldığında oran 2014'te %30,5, 2025'te %2,0; 0,00001 bitcoin'in katları yuvarlak sayıldığında sırasıyla %37,5 ve %5,6'ydı. Dolar cinsinden oran 2025'te %3,9'du ve dönem boyunca %1,7 ile %5,1 arasında kaldı.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F136",
+   "severity": "major",
+   "segment": 196,
+   "problem": "“Düzgün dolar değerleri büyük bitcoin adımını geçti” can mean that dollar values themselves exceeded a bitcoin increment. The finding compares how common round amounts were under each rounding rule.",
+   "fix": "2025'te dolar cinsinden yuvarlak tutarlar, bitcoin cinsinden yuvarlak tutarlardan daha yaygındı, ancak yalnızca bitcoin için daha büyük aralığın katları yuvarlak sayıldığında. Daha küçük aralık kullanıldığında bitcoin cinsinden yuvarlak tutarlar daha yaygındı. Başlıktaki yıllık ortalamalar, bitcoin için daha küçük aralık kullanılarak hesaplandı.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F137",
+   "severity": "major",
+   "segment": 199,
+   "problem": "“Bitcoin daha ince adımıyla sayıldığında” sounds like a different way of counting bitcoin itself. The condition is a different rule for which amounts qualify as round.",
+   "fix": "2025'te büyük tutarlarda, bitcoin cinsinden yuvarlak tutarlar dolar cinsinden yuvarlak tutarlardan çok daha yaygındı. Dolar cinsinden yuvarlak tutarlar yalnızca küçük tutarlarda öndeydi; bitcoin için daha küçük aralığın katları yuvarlak sayıldığında bu üstünlük de ortadan kalktı.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F138",
+   "severity": "major",
+   "segment": 204,
+   "problem": "“Bitcoin 0,0001 adımıyla sayılır” reads as an instruction for counting bitcoin in increments. The number defines which bitcoin amounts are classified as round in this chart.",
+   "fix": "Bitcoin cinsinden 0,0001 bitcoin'in katları yuvarlak sayıldı.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F139",
+   "severity": "major",
+   "segment": 217,
+   "problem": "“Çalışmamızı nasıl kullandığınızı onayladığımızı” narrows the request to endorsement of the manner of use. The English asks readers not to imply endorsement of their use at all.",
+   "fix": "Lütfen çalışmamızı kullanmanızı desteklediğimizi ima etmeyin.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -989,7 +1189,8 @@
     63,
     200
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "9be4f568495d3c9b14d4386849749933303142eed1482fd4a5aa1bdd9a8a9108",
@@ -999,7 +1200,8 @@
     63,
     200
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "89470c5e0382478994e8a4ed15d6656b0a9432f4af1cd8aca51afbbfaf033c72",
@@ -1011,7 +1213,8 @@
     24,
     28
    ],
-   "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated"
+   "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "a65948c59c9d6b019a77f1706267a896c928f71740f2b1ed14b3cb58ebfc066e",
@@ -1529,6 +1732,111 @@
     "F112",
     "F113",
     "F114"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    22,
+    23,
+    30,
+    50,
+    56,
+    57,
+    64,
+    65,
+    73,
+    74,
+    80,
+    81,
+    83,
+    86,
+    87,
+    90,
+    92,
+    95,
+    103,
+    109,
+    110,
+    112,
+    113,
+    120,
+    121,
+    122,
+    125,
+    126,
+    128,
+    129,
+    131,
+    132,
+    138,
+    139,
+    140,
+    145,
+    147,
+    148,
+    154,
+    157,
+    160,
+    167,
+    170,
+    173,
+    174,
+    176,
+    179,
+    180,
+    183,
+    190,
+    192,
+    195,
+    196,
+    198,
+    199,
+    201,
+    202,
+    204,
+    205,
+    217
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 21267,
+   "tokens_out": 10057,
+   "cost_usd": 0.0716,
+   "verdict": "Only after the fixes below. The Turkish needs to preserve the scope of the hypothetical findings, distinguish on-chain coin movements from purchases, and make several chart comparisons clear when read on their own.",
+   "findings": [
+    "F115",
+    "F116",
+    "F117",
+    "F118",
+    "F119",
+    "F120",
+    "F121",
+    "F122",
+    "F123",
+    "F124",
+    "F125",
+    "F126",
+    "F127",
+    "F128",
+    "F129",
+    "F130",
+    "F131",
+    "F132",
+    "F133",
+    "F134",
+    "F135",
+    "F136",
+    "F137",
+    "F138",
+    "F139"
    ]
   }
  ]

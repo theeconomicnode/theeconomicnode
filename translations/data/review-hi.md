@@ -140,3 +140,11 @@ Only after the fixes below. Several Hindi questions turn hypothetical costs or e
   Proposed fix: <strong>प्रश्न।</strong> पहले के मुकाबले, मौजूद बिटकॉइन में से कम बिटकॉइन खर्च होता है। तो बनने के बाद बीते समय को ध्यान में रखने पर छोटे सिक्के ज़्यादा बार क्यों खर्च होते हैं?
 - **F60** (major, segment 267): “20.00 डॉलर जैसी डॉलर कीमतों में तय लगीं” obscures the comparison: 20.00 dollars is an example of an amount that looks dollar-priced, not a separate kind of price.  
   Proposed fix: <strong>प्रश्न।</strong> क्या 2025 की छोटी राशियों को देखकर ऐसा लगता था कि वे डॉलर में तय की गई थीं (जैसे 20.00 डॉलर), या बिटकॉइन में?
+
+## Minimal-diff review, 2026-12-28
+
+Segments [70] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Yes. Segment 70 is faithful enough to publish as a labelled translation. No critical or major problems were found.
+
+None.

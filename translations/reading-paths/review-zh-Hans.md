@@ -127,3 +127,29 @@ Only after the fixes below. The translation needs to clarify which period the sp
   Proposed fix: 奖励和规则会影响比特币系统中发生的事情吗？
 - **F50** (major, segment 73): “本研究未显示的：” breaks the recurring label “它没有说明的：”. It can read as a heading for material the study did not display rather than for conclusions the study does not support.  
   Proposed fix: <b>它没有说明的：</b>
+
+## Minimal-diff review, 2026-12-28
+
+Segments [15, 21, 25, 29, 33, 35, 41, 42, 49, 50, 57, 59, 60, 61, 63, 64, 65, 66, 70, 73, 85] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The translation needs to distinguish equal totals from equal-sized coins, make the time comparison explicit, and restore the exact English title and the fee comparison in the signature study.
+
+- **F51** (major, segment 21): “一种步长” and “更细的步长” read like algorithm settings in this standalone summary. They do not tell a general reader that the comparison uses two different intervals for deciding what counts as a round amount.  
+  Proposed fix: 2025 年，用一种金额间隔来判断是否为整额时，以美元计的整额比以比特币计的整额更常见；换用更小的金额间隔时，情况则相反。
+- **F52** (critical, segment 25): “在所含比特币数额相同的情况下” can mean that the individual coins contained the same amount, contradicting the comparison between big and small coins. The English compares equal total amounts of bitcoin across the two groups.  
+  Proposed fix: 近来这一差距已缩小，但从十二年整体来看，按相同的比特币总量比较，大额币被花费的频率高于小额币。
+- **F53** (major, segment 29): “当时已存在的比特币中，被花费的部分更少” follows “2013–16 年” closely enough that “当时” can attach to the earlier period. The English says less of the bitcoin already in existence was spent in 2023–25 than in 2013–16.  
+  Proposed fix: 2023–25 年，小额币被花费的频率高于 2013–16 年同龄的币，但与 2013–16 年相比，2023–25 年已有的比特币中，被花费的部分更少；原因尚未弄清。
+- **F54** (major, segment 33): “带有列出多个密钥的锁” is a literal rendering that makes the standalone summary sound as if coins carry a separate lock. What the study observed was a locking condition that listed several keys.  
+  Proposed fix: 2017–25 年，在比特币上单独被花费的币中，金额中等的币的锁定条件列有多个密钥的比例，是金额极小的币的四倍多；有些这样的锁定条件可能无法从记录中看出来。
+- **F55** (major, segment 49): “添加交易批次” reads like adding batches to a queue or creating more batches, rather than Bitcoin recording batches of transactions more slowly.  
+  Proposed fix: 2016 年至 2024 年，比特币成批记入交易的速度较慢时，手续费往往较高，其中较低的手续费按百分比计算涨幅最大。
+- **F56** (major, segment 57): “到账” can imply that funds were credited to someone's account. The question concerns when bitcoin arrived on-chain, not whether anyone received a payment.  
+  Proposed fix: <b>为什么列入此路径：</b>它检验这样一个问题：比特币在链上转入一小时后被花费的情况是否异常频繁？这种情况是否持续了下去？
+- **F57** (critical, segment 63): “新的比特币签名，会比小额币本身的价值更贵吗？” reads as a comparison with the price of the signature itself and broadens “tiny coins” to “小额币.” The question is whether using the new signatures would make the fee for spending a tiny coin exceed the bitcoin it contains. The citation also replaces the exact English title instead of retaining it and appending the translation.  
+  Proposed fix: <span class="badge b-study">研究</span> <span class="muted">2026 年 12 月 26 日</span>
+<a class="pt" href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold?</a>［若采用新的比特币签名，花费极小额币所需的手续费会超过币中所含的比特币数额吗？］
+- **F58** (major, segment 70): “联手拖慢它” leaves readers of the standalone Chinese title to guess what the miners could slow. Name the arrival of new blocks without suggesting the miners actually slowed them.  
+  Proposed fix: Replace the bracketed translation with “［比特币矿工若联手，可能让新区块来得更慢。他们这样做了吗？］”.
+- **F59** (major, segment 73): “本研究未显示的” changes the repeated limitation label “它没有说明的” and can sound like a heading about effects the study did not observe, rather than effects it could not rule out.  
+  Proposed fix: Replace “<b>本研究未显示的：</b>” with “<b>它没有说明的：</b>”.

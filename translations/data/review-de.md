@@ -134,3 +134,11 @@ Only after the fixes below. The translation needs to distinguish the fee used to
   Proposed fix: Warum werden kleine Bitcoin-Coins dann bei vergleichbarem Alter häufiger ausgegeben?
 - **F56** (major, segment 267): “Sahen kleine Beträge 2025 in Dollar bepreist aus, wie 20,00 $, oder in Bitcoin?” obscures the contrast in German: 20,00 $ is an example of an amount apparently set in US dollars, not a separate alternative.  
   Proposed fix: <strong>Die Frage.</strong> Wirkten kleine Beträge 2025 so, als wären sie in US-Dollar (etwa 20,00 $) oder in Bitcoin festgelegt worden?
+
+## Minimal-diff review, 2026-12-28
+
+Segments [70] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 70 is faithful enough to publish as a labelled translation without changes.
+
+None.

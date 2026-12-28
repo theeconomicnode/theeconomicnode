@@ -111,3 +111,22 @@ Only after the fixes below. The translation needs to preserve what the study cou
   Proposed fix: Replace only the bracketed translation with «[La proporción de las comisiones asignada a las monedas pequeñas de bitcoin es mucho mayor que la proporción del valor total que esas monedas representan]».
 - **F42** (critical, segment 67): «Determinan» asks whether rewards and rules dictate what happens, which is stronger than asking whether they shape it. The identical English question in segment 15 is already translated with «influyen».  
   Proposed fix: ¿Las recompensas y las reglas influyen en lo que ocurre en Bitcoin?
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 15, 21, 24, 29, 33, 35, 42, 49, 50, 51, 56, 57, 58, 59, 60, 61, 63, 64, 65, 66, 73, 85] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The translation drops a study period, blurs what two comparisons measure, and omits the required English title from one study citation.
+
+- **F43** (major, segment 2): The standalone description’s «¿Primera vez?» leaves out “here,” and «los estudios» drops the attribution in “our studies.”  
+  Proposed fix: ¿Es su primera vez aquí? Empiece por una pregunta sencilla sobre dinero, como «¿Se gasta o se ahorra el bitcoin?», y vea qué hallaron nuestros estudios y qué no pueden mostrar.
+- **F44** (major, segment 21): «Con un tamaño de escalón» and «con uno más fino» do not make clear that the comparison changes when the interval between round amounts is smaller.  
+  Proposed fix: En 2025, con un intervalo de redondeo, los importes redondos en dólares fueron más frecuentes que los redondos en bitcoin; con un intervalo más pequeño, ocurrió lo contrario.
+- **F45** (critical, segment 24): The bracketed Spanish title omits “In 2014–25.” Its «se gastaron más» can also be read as a greater amount of bitcoin spent rather than a higher frequency of spending, which is the comparison stated in segment 25.  
+  Proposed fix: [En 2014–25, las monedas grandes de bitcoin se gastaron con más frecuencia, pero últimamente la diferencia se ha reducido]
+- **F46** (critical, segment 33): «Gastadas por separado» does not clearly say that each coin was spent without other coins in the same transaction. «Un bloqueo con varias claves» also loses the distinction between a spending condition that names several keys and one that merely uses them.  
+  Proposed fix: En Bitcoin, en 2017–25, las monedas de tamaño mediano gastadas sin otras monedas en la misma transacción mostraron una condición de gasto que especificaba varias claves con más de cuatro veces la frecuencia observada en las monedas diminutas; puede haber casos de ese tipo que queden ocultos.
+- **F47** (major, segment 42): «Cayeron en cifras redondas […] más que en los importes vecinos» leaves the frequency comparison implicit, and «atrajeron un exceso mucho menor» does not tell readers that the smaller excess is relative to nearby amounts in each currency.  
+  Proposed fix: De 2020 a noviembre de 2026, entre los importes de bitcoin inferiores a 10 000 dólares, las cifras redondas en dólares fueron más frecuentes que las cifras cercanas. En euros, yenes, libras y yuanes, esa diferencia de frecuencia fue mucho menor.
+- **F48** (major, segment 63): The link replaces the official English title with the Spanish title, rather than keeping the English title and adding Spanish in brackets. In the Spanish title, «de Bitcoin» modifies only «firmas», leaving «monedas diminutas» without the required identification as pieces of bitcoin.  
+  Proposed fix: <a class="pt" href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold?</a> [¿Costarían las nuevas firmas de Bitcoin más de lo que contienen las monedas diminutas de bitcoin?]

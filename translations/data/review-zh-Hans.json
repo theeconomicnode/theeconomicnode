@@ -510,6 +510,14 @@
    "problem": "“以美元标价……还是以比特币标价”容易让人以为研究看到了明示的价格标签。英文问的是从金额本身看起来像是按哪种货币定的，并没有说观察到了标价。",
    "fix": "<strong>问题。</strong>2025 年，较小的金额看起来是按美元定出的（例如 $20.00），还是按比特币定出的？",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F68",
+   "severity": "major",
+   "segment": 70,
+   "problem": "“可复现该研究图表的笔记本” leaves “notebook” ambiguous: in ordinary Chinese, “笔记本” can mean a paper notebook or a laptop, rather than a document containing runnable code.",
+   "fix": "（附有一份代码笔记本，运行其中的代码可复现该研究的图表）",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -526,7 +534,8 @@
    "delta": [
     70
    ],
-   "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated"
+   "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "45b46d1be310a343462d07ddaa8be39428695d75f46b3c2ce7afa27494345c4f",
@@ -923,6 +932,20 @@
     "F65",
     "F66",
     "F67"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    70
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12001,
+   "tokens_out": 780,
+   "cost_usd": 0.0159,
+   "verdict": "Only after the fix below. The Kaggle reference should make clear that the notebook contains runnable code.",
+   "findings": [
+    "F68"
    ]
   }
  ]

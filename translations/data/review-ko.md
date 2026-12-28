@@ -146,3 +146,12 @@ Only after the fixes below. The translation needs to distinguish the amount of b
   Proposed fix: <strong>질문.</strong> 기존 비트코인 가운데 지출되는(즉, 옮겨지는) 양은 예전보다 적습니다. 그렇다면 코인이 만들어진 뒤 얼마나 지났는지를 감안했을 때, 작은 코인은 왜 더 자주 지출되나요?
 - **F63** (major, segment 267): “$20.00 같은 달러로” attaches the example to “달러,” making $20.00 sound like a kind of dollar. It is an example of a small amount that looks as though it was set in dollars. “소액 금액” also makes the standalone question harder to parse.  
   Proposed fix: <strong>질문.</strong> 2025년의 소액은 달러를 기준으로 정해진 것처럼 보였나요(예: $20.00), 아니면 비트코인을 기준으로 정해진 것처럼 보였나요?
+
+## Minimal-diff review, 2026-12-28
+
+Segments [70] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Only after the fix below. The Korean wording should make clear that Kaggle includes a code notebook for reproducing the study’s charts, not a laptop.
+
+- **F64** (major, segment 70): “노트북 포함” usually means “laptop included” in Korean. Here “notebook” refers to a code notebook that reproduces the study’s charts.  
+  Proposed fix: Replace “(연구의 차트를 재현하는 노트북 포함)” with “(연구의 차트를 재현하는 코드 노트북 포함)”.

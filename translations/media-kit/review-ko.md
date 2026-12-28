@@ -279,3 +279,66 @@ Only after the fixes below. The translation changes what several charts appear t
   Proposed fix: 가장 큰 코인(100 비트코인 이상)은 대부분의 해에 색이 가장 짙었고, 담긴 비트코인 양을 기준으로 한 지출 빈도는 2022년에 106.8회로 가장 높았습니다.
 - **F125** (critical, segment 157): ‘지출된 비트코인의 절반 넘게’ can be read as over half of all bitcoin spent. The denominator is bitcoin spent from coins of 100 bitcoin or more, not all bitcoin spent.  
   Proposed fix: 2020–22년에 100 비트코인 이상인 코인에서 지출된 비트코인 가운데, 10,000 비트코인 이상인 코인에서 나온 양이 절반을 넘었습니다. 10,000 비트코인 이상인 코인은 생성된 뒤 평균적으로 하루도 지나지 않아 지출되었습니다.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 12, 13, 14, 15, 16, 17, 19, 20, 22, 23, 30, 36, 37, 50, 56, 57, 64, 65, 73, 74, 81, 83, 86, 87, 90, 92, 95, 103, 109, 110, 112, 113, 120, 121, 122, 125, 126, 128, 129, 131, 132, 138, 139, 140, 145, 147, 148, 154, 157, 160, 167, 170, 173, 174, 176, 179, 180, 183, 190, 192, 195, 196, 198, 199, 201, 202, 204, 205] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.09.
+
+Only after the fixes below. In the changed segments, some captions misstate what the numbers measure, and several standalone texts obscure the distinction between movements recorded on Bitcoin and economic spending.
+
+- **F126** (major, segment 2): “언론 연락처” can mean contact details for media organizations rather than the project's contact for media inquiries. “출처 표시와 인용 방법” also leaves unstated whose work readers are to credit and cite.  
+  Proposed fix: 기자와 필자를 위한 자료입니다. 저희가 비트코인 경제를 연구하며 얻은 주요 발견과 이를 해석할 때 유의할 점, 자유롭게 쓸 수 있는 차트, 저희 자료의 출처를 표시하고 인용하는 방법, 언론 문의처를 안내합니다.
+- **F127** (major, segment 12): In the translated title, “새 서명을 쓰면” can mean using a freshly generated signature rather than switching to a new Bitcoin signature type.  
+  Proposed fix: <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold? [비트코인에 새 서명 방식을 쓰면 아주 작은 코인에 담긴 금액보다 수수료가 더 많이 들까요?]</a>
+- **F128** (major, segment 15): “가장 가벼운 새 서명” does not tell a standalone Korean reader what makes the signature light; it can suggest less computation rather than a smaller signature.  
+  Proposed fix: 수수료율을 한 값으로 고정한 모델에서 데이터 크기가 가장 작은 새 서명 방식을 쓴다면, 옮기는 데 드는 수수료가 코인에 담긴 금액보다 많은 코인이 전체 비트코인 코인의 거의 절반에 이를 것입니다. 이 코인들은 모두 담긴 비트코인 양이 아주 적습니다.
+- **F129** (major, segment 16): “가장 가벼운 새 서명” leaves the basis of the signature comparison unclear in this finding.  
+  Proposed fix: <b>발견.</b> 수수료율을 한 값으로 고정한 모델에서 데이터 크기가 가장 작은 새 서명 방식을 쓴다면, 옮기는 데 드는 수수료가 코인에 담긴 금액보다 많은 코인이 전체 비트코인 코인의 거의 절반에 이를 것입니다. 이 코인들은 모두 담긴 비트코인 양이 아주 적습니다.
+- **F130** (critical, segment 19): “비트코인 코인의 46%에서 67%가 옮기는 데” grammatically makes that share of coins the agent doing the moving and obscures what the percentages count. The range is the share of individual coins whose fee to move would meet or exceed their own value.  
+  Proposed fix: 여섯 가지 새 서명 유형을 비교한 막대그래프입니다. 수수료율을 고정한 모델에서, 옮기는 데 드는 수수료가 코인에 담긴 금액 이상인 코인은 서명 유형에 따라 전체 비트코인 코인의 46%에서 67%를 차지할 것입니다. 이 코인들에는 각각 아주 적은 양의 비트코인이 담겨 있습니다.
+- **F131** (major, segment 22): “가장 무거운 유형” leaves a standalone reader to guess whether the comparison is about signature size or some other burden, such as computation.  
+  Proposed fix: “가장 무거운 유형에서 96%”를 “데이터 크기가 가장 큰 유형에서 96%”로 바꿉니다.
+- **F132** (critical, segment 23): “수수료 가격을 하나로 고정한” can be read as fixing the total transaction fee. The model fixes the fee rate, as in the adjacent alt text, so the fee can still differ by signature type.  
+  Proposed fix: 수수료율을 한 값으로 고정한 모델에서, 표준 비트코인 트랜잭션의 수수료가 전형적인 소액(약 11달러)에서 차지하는 비율을 일곱 가지 서명 유형별로 보여 줍니다.
+- **F133** (critical, segment 36): “전체 수수료의 약 12%에서 57%를 담았습니다” says the fees were contained in the coins. The figure is the share of fees assigned to those coins, not part of their bitcoin contents.  
+  Proposed fix: 비트코인에서 2015년부터 2026년 12월 20일까지 매년, 0.01 비트코인 미만 코인에 담긴 양은 전체 비트코인의 반 퍼센트 미만이었지만, 이 코인에 배정된 수수료는 전체 수수료의 약 12%에서 57%를 차지했습니다. 코인은 소유자가 아닙니다.
+- **F134** (critical, segment 37): “전체 수수료의 약 12%에서 57%를 담았습니다” confuses fees assigned to the coins with bitcoin contained in them.  
+  Proposed fix: 비트코인에서 2015년부터 2026년 12월 20일까지 매년, 0.01 비트코인 미만 코인에 담긴 양은 전체 비트코인의 반 퍼센트 미만이었지만, 이 코인에 배정된 수수료는 전체 수수료의 약 12%에서 57%를 차지했습니다. 코인은 소유자가 아닙니다.
+- **F135** (major, segment 56): “세 기간마다 막대 두 개” can read as two bars for every three periods rather than two in each period. “여러 키를 지정한 잠금을 보인” also leaves it unclear that the chart counts coins for which a locking condition naming several keys was visible in the record.  
+  Proposed fix: 세 기간에 각각 막대가 두 개씩 있습니다. 단독으로 지출(옮겨짐)된 비트코인 코인 중 기록에서 여러 암호 키가 명시된 잠금 조건을 볼 수 있었던 비율은 기간 순서대로 아주 작은 코인에서 5.0%, 4.1%, 0.5%, 중간 크기 코인에서 21.0%, 23.7%, 11.1%였습니다. 마지막 기간에는 일부 잠금 조건이 가려져 있을 수 있습니다.
+- **F136** (critical, segment 57): “중간 크기 코인은 … 네 배 넘게 자주 보였습니다” says the mid-sized coins themselves appeared more than four times as often. The comparison is between the shares showing the specified locking condition.  
+  Proposed fix: 단독으로 지출(옮겨짐)된 비트코인 코인 중 아주 작은 코인은 기록에서 여러 암호 키가 명시된 잠금 조건을 볼 수 있는 경우가 드물었습니다. 2017년부터 2025년까지 중간 크기 코인에서 그런 조건을 볼 수 있었던 비율은 아주 작은 코인의 네 배를 넘었습니다. 더 새로운 형식이 일부 잠금 조건을 가릴 수 있습니다.
+- **F137** (critical, segment 73): “비트코인 지출이 껑충 늘었습니다” can mean that people spent more bitcoin on purchases or that the amount spent rose. The chart concerns a jump in recorded coin movements at about one hour.  
+  Proposed fix: 2015년부터 2026년까지의 월별 변화를 선 하나로 보여 줍니다. 초기 몇 년에는 비트코인에서 코인이 도착한 지 약 한 시간 되는 시점에 지출(옮겨짐)된 코인 수가 크게 늘었습니다. 선은 시간이 지나면서 내려가고, 2026년에는 그 증가분의 작은 일부만 남았습니다. 파선은 2018년 11월을 표시합니다.
+- **F138** (critical, segment 74): “비트코인 지출의 급증” suggests an increase in expenditure rather than a spike in recorded coin movements. “달들을 두 수준으로 나눌 때” also obscures that the two levels are fitted to monthly observations before and after the marked date.  
+  Proposed fix: 비트코인에서 코인이 도착한 지 약 한 시간 되는 시점에 지출(옮겨짐)된 코인 수가 늘어나는 폭은 2026년에 2015년보다 훨씬 작았습니다. 파선으로 표시한 2018년 11월은 월별 관측값을 그 전후의 두 수준으로 나누었을 때 데이터에 가장 잘 맞는 분할 시점입니다.
+- **F139** (major, segment 86): “지어낸 환율” can suggest fabricated data rather than hypothetical rates used for comparison, and the parenthesis does not explicitly identify the 16 rates as the yuan's comparison rates.  
+  Proposed fix: “위안 0.15개(패턴으로 해석하지 않음: 위안에 적용한 가상의 환율 16개 중 3개에서 그만큼의 초과분이 나옴)”
+- **F140** (major, segment 87): “딱 떨어지는 금액이 더 많이 나타난 건수” can mean the number of instances in which round amounts were more common. The ratio compares the excess counts above nearby amounts.  
+  Proposed fix: 2023년부터 2026년 11월까지 10,000달러 미만의 비트코인 금액에서, 주변 금액을 기준으로 한 딱 떨어지는 금액의 초과분은 달러가 유로의 약 13배였습니다. 엔과 파운드에서는 초과분이 발견되지 않았지만, 작은 초과분은 놓쳤을 수 있습니다.
+- **F141** (critical, segment 92): “0.4개 미만” reads as an absolute count rather than a value on the same per-100 scale as the dollar line. “예상보다” also introduces an unspecified expectation where this alt text describes the plotted line relative to zero.  
+  Proposed fix: 2020년부터 2026년 11월까지 10,000달러 미만의 비트코인 금액을 연도별로 보여 주는 차트입니다. 달러로 딱 떨어지는 금액의 선은 해마다 영보다 뚜렷이 위에 있었고, 금액 100개당 1.9~3.2개였습니다. 유로로 딱 떨어지는 금액의 선은 같은 기준으로 0.4개 미만에 머물렀습니다. 2020–2022년의 점은 이 방법이 그 기간의 유로 결과를 왜곡하기 때문에 해석할 수 없습니다.
+- **F142** (major, segment 109): “비트코인의 블록 … 1.4% 느렸으며” leaves readers to infer what was slower and can suggest slower processing of blocks. The measurement is how slowly blocks arrived.  
+  Proposed fix: 분석한 두 주 단위 기간을 평균하면, 비트코인에서 블록(트랜잭션 묶음)이 생성되는 속도는 14일째에 평소보다 1.4% 느렸습니다. 14일 중 이날이 가장 느렸습니다. 파선은 차이의 크기를 가늠하기 위한 것일 뿐입니다.
+- **F143** (major, segment 110): “비트코인의 블록은 … 느렸습니다” can suggest slower processing of individual blocks rather than a slower rate of block creation.  
+  Proposed fix: 분석한 두 주 단위 기간의 마지막 날에는 비트코인 블록이 생성되는 속도가 평균적으로 평소보다 1.4% 느렸습니다. 5%를 표시한 파선은 차이의 크기를 가늠하기 위한 것입니다.
+- **F144** (major, segment 138): The Korean title replaces “2014–25” with “그 기간 동안,” so it depends on the English title beside it. “더 많이 지출” can also read as a larger amount spent rather than greater frequency.  
+  Proposed fix: <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [2014–25년에는 큰 비트코인 코인이 더 자주 지출(옮겨짐)됐지만, 최근에는 그 차이가 줄었습니다]
+- **F145** (major, segment 140): “여덟 가지 크기 전체를 지나는 선” can be read as a line that passes through each plotted value. The point is that one fitted line uses data from all eight size groups.  
+  Proposed fix: “여덟 크기 집단의 데이터를 모두 사용해 선 하나를 맞춰 추정한 결과,”
+- **F146** (critical, segment 147): “106.8배” turns a frequency of 106.8 times into a multiplier and leaves readers looking for a comparison group or baseline. The figure is the frequency per amount of bitcoin held.  
+  Proposed fix: 색의 진하기로 값을 나타낸 차트입니다. 2014년부터 2025년까지 해마다 한 행이 있고, 2026년은 12월 8일까지 한 행으로 표시했습니다. 열은 코인 크기별로 나뉩니다. 색이 짙을수록 코인에 담긴 비트코인 양을 기준으로 더 자주 지출(옮겨짐)됐다는 뜻입니다. 가장 큰 코인(100 비트코인 이상)은 대부분의 해에 색이 가장 짙었고, 2022년에 연 106.8회로 정점에 이르렀습니다.
+- **F147** (critical, segment 157): “2020~22년에 지출된 비트코인의 절반 넘게” can make all bitcoin spent in those years the denominator. The denominator is only the bitcoin spent from coins of at least 100 bitcoin.  
+  Proposed fix: 2020–22년에 지출(옮겨짐)된 100 비트코인 이상 코인에 담긴 비트코인 양을 기준으로 보면, 10,000 비트코인 이상 코인에 담긴 양이 절반을 넘었습니다. 이 10,000 비트코인 이상 코인은 생성된 뒤 지출되기까지 평균 하루가 채 걸리지 않았습니다.
+- **F148** (critical, segment 160): “2026년 12월 8일까지” gives an end date without clearly restricting the observations to 2026. “일 년에 약 18번” should read as an annualized rate for that partial year, not as the count observed over a full year.  
+  Proposed fix: 2026년에는 12월 8일까지의 자료를 기준으로, 100 비트코인 이상 코인은 같은 양의 비트코인당 연간 약 18회 지출(옮겨짐)된 것으로 환산됩니다. 2023–25년의 빈도와 비슷한 수준입니다.
+- **F149** (critical, segment 176): “기존 비트코인 전체” can suggest a previously existing subset that excludes newly created bitcoin. The denominator here is all bitcoin in existence at the time.  
+  Proposed fix: 2012년부터 2026년까지의 변화를 띠를 쌓아 보여 주는 차트입니다. 당시 존재하던 전체 비트코인 중 네 해 이상 지출(옮겨짐)되지 않은 코인에 담긴 비중은 2016년의 21%에서 2025년의 39%로 올랐습니다(2009년에 지출된 코인을 빼면 각각 19%와 37%). 여기서 보는 것은 사람이 아니라 코인입니다.
+- **F150** (major, segment 192): “한 단위 크기에서는” can read as referring to an amount of one unit, not the interval used to decide whether a bitcoin amount is round. That makes the finding hard to interpret on its own.  
+  Proposed fix: <b>발견.</b> 2025년에 비트코인 금액이 딱 떨어지는지를 더 큰 단위로 판단했을 때는 달러로 딱 떨어지는 금액이 더 흔했고, 더 작은 단위로 판단했을 때는 비트코인으로 딱 떨어지는 금액이 더 흔했습니다.
+- **F151** (major, segment 199): “비트코인을 더 촘촘한 단위로 세면” sounds like counting bitcoin in smaller denominations. The finer interval changes which recorded amounts qualify as round, not how bitcoin itself is counted.  
+  Proposed fix: 2025년에 큰 금액에서는 비트코인으로 딱 떨어지는 금액이 훨씬 더 흔했습니다. 달러로 딱 떨어지는 금액은 소액에서만 앞섰으며, 비트코인 금액이 딱 떨어지는지를 더 작은 단위로 판단했을 때는 소액에서도 앞서지 못했습니다.
+- **F152** (major, segment 201): “비트코인은 0.0001 단위로 셉니다” reads as a counting denomination rather than the interval used to classify an amount as round.  
+  Proposed fix: 비트코인 금액은 0.0001 비트코인의 배수일 때 딱 떨어지는 것으로 보았습니다.
+- **F153** (major, segment 204): “비트코인은 0.0001 단위로 셉니다” does not make clear that this value defines which amounts are counted as round.  
+  Proposed fix: 비트코인 금액은 0.0001 비트코인의 배수일 때 딱 떨어지는 것으로 보았습니다.

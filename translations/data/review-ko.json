@@ -478,6 +478,14 @@
    "problem": "“$20.00 같은 달러로” attaches the example to “달러,” making $20.00 sound like a kind of dollar. It is an example of a small amount that looks as though it was set in dollars. “소액 금액” also makes the standalone question harder to parse.",
    "fix": "<strong>질문.</strong> 2025년의 소액은 달러를 기준으로 정해진 것처럼 보였나요(예: $20.00), 아니면 비트코인을 기준으로 정해진 것처럼 보였나요?",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F64",
+   "severity": "major",
+   "segment": 70,
+   "problem": "“노트북 포함” usually means “laptop included” in Korean. Here “notebook” refers to a code notebook that reproduces the study’s charts.",
+   "fix": "Replace “(연구의 차트를 재현하는 노트북 포함)” with “(연구의 차트를 재현하는 코드 노트북 포함)”.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -493,7 +501,8 @@
    "delta": [
     70
    ],
-   "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated"
+   "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "6132dd2d5329565bd3b9046ce8a3d26001114c5109a7291e785b7997f2983db5",
@@ -886,6 +895,20 @@
     "F61",
     "F62",
     "F63"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    70
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12047,
+   "tokens_out": 442,
+   "cost_usd": 0.0143,
+   "verdict": "Only after the fix below. The Korean wording should make clear that Kaggle includes a code notebook for reproducing the study’s charts, not a laptop.",
+   "findings": [
+    "F64"
    ]
   }
  ]

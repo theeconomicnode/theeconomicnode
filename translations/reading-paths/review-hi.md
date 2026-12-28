@@ -125,3 +125,34 @@ Only after the fixes below. The translation needs to preserve the comparison of 
   Proposed fix: एक ही स्थिर शुल्क दर वाले मॉडल में
 - **F49** (critical, segment 67): “तय करते हैं” means “determine,” which is stronger than “shape.” The same English question in segment 15 correctly asks whether rewards and rules have an effect.  
   Proposed fix: क्या इनाम और नियम इस बात पर असर डालते हैं कि बिटकॉइन पर क्या होता है?
+
+## Minimal-diff review, 2026-12-28
+
+Segments [15, 20, 21, 24, 29, 33, 34, 35, 38, 41, 42, 49, 50, 51, 56, 57, 59, 60, 61, 63, 64, 65, 66, 73, 85] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Publish as a labelled Hindi translation only after the fixes below. Two translated titles omit a date range or a numerical example that remains visible in the English link, and several other segments make the comparison or limitation less clear than in the English.
+
+- **F50** (major, segment 20): “क्या कुछ भी बिटकॉइन में तय होता है” omits what is being set: prices. On its own, the translated title could be asking about anything decided in bitcoin.  
+  Proposed fix: [क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सभी कीमतें डॉलर में तय होती हैं?]
+- **F51** (major, segment 21): “एक क़दम-आकार” and “बारीक क़दम” do not make clear that the comparison uses two different intervals between round amounts.  
+  Proposed fix: 2025 में, गोल राशियों के बीच एक तय अंतर लेकर तुलना करने पर डॉलर में गोल राशियाँ बिटकॉइन में गोल राशियों से ज़्यादा आम थीं। उससे छोटा अंतर लेने पर डॉलर में गोल राशियाँ बिटकॉइन में गोल राशियों से कम आम थीं।
+- **F52** (critical, segment 24): The Hindi title drops “In 2014–25.” It also says “ज़्यादा खर्च हुए,” which can mean a greater amount was spent rather than that larger coins were spent more often.  
+  Proposed fix: [2014–25 में बिटकॉइन के बड़े सिक्के छोटे सिक्कों से ज़्यादा बार खर्च हुए, लेकिन हाल में यह अंतर घटा है]
+- **F53** (major, segment 38): “क्या कुछ भी बिटकॉइन में तय होता है” omits the reference to prices, leaving the subject of the translated title unclear.  
+  Proposed fix: [क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सभी कीमतें डॉलर में तय होती हैं?]
+- **F54** (critical, segment 41): The Hindi title omits “like $50,” the concrete example of what counts as a round dollar amount. “गोल डॉलर आँकड़े” can also suggest statistical figures rather than amounts.  
+  Proposed fix: [क्या बिटकॉइन की राशियाँ डॉलर में $50 जैसी गोल राशियों से मेल खाती हैं?]
+- **F55** (major, segment 42): “गोल संख्याओं पर ज़्यादा बार दर्ज हुईं” can imply that the amounts were recorded in dollars. The English reports that bitcoin amounts matched round dollar figures more often than nearby figures, not that they were recorded in dollars.  
+  Proposed fix: 2020 से नवंबर 2026 तक, $10,000 से कम मूल्य वाली बिटकॉइन राशियाँ डॉलर में आसपास की राशियों के मुकाबले गोल राशियों से ज़्यादा बार मेल खाती थीं। यूरो, येन, पाउंड और युआन में आसपास की राशियों के मुकाबले गोल राशियों से मेल खाने की यह बढ़त कहीं कम थी।
+- **F56** (major, segment 49): “लेनदेन के अपने जत्थे ज़्यादा धीरे जोड़े” uses a word normally associated with groups of people and can suggest that adding each batch took longer. The comparison is about longer intervals between batches.  
+  Proposed fix: 2016 से 2024 तक, जब बिटकॉइन पर लेनदेन के समूह ज़्यादा लंबे अंतराल पर जोड़े गए, तब शुल्क ज़्यादा होने का रुझान था, और प्रतिशत के हिसाब से सबसे बड़ी बढ़त कम शुल्कों में थी।
+- **F57** (critical, segment 51): “अगर किसी एक समूह ने ऐसा किया होता” can read as counterfactual, suggesting that no group did it. The English leaves that possibility open and says the totals might miss it.  
+  Proposed fix: अगर किसी एक समूह ने ऐसा किया हो, तो हो सकता है कि इन कुल आँकड़ों में यह न दिखे।
+- **F58** (major, segment 56): “बिटकॉइन पर आने” attaches “on Bitcoin” to the coins’ arrival rather than to their spending. It can make the one-hour interval sound as though it starts when coins first enter the Bitcoin network.  
+  Proposed fix: 2015 से शुरू हुए चार वर्षों में, आने के लगभग एक घंटे बाद बिटकॉइन पर खर्च हुए सिक्कों की संख्या अपेक्षा से ज़्यादा थी। 2025 तक इस बढ़त का केवल एक छोटा हिस्सा बचा था।
+- **F59** (major, segment 57): “बिटकॉइन आने के एक घंटे बाद” can read as an hour after Bitcoin itself appeared. The question concerns how often amounts of bitcoin were spent an hour after those amounts arrived.  
+  Proposed fix: <b>यह इस रास्ते में क्यों है:</b> यह इस सवाल को परखता है: क्या बिटकॉइन की राशियाँ आने के एक घंटे बाद असामान्य रूप से ज़्यादा बार खर्च होती थीं, और क्या यह रुझान बना रहा?
+- **F60** (major, segment 63): “उन पर लगने वाला शुल्क” can suggest a separate fee levied on signatures. The comparison is between what it would cost to include tiny coins in a transaction using the new signatures and the value those coins contain.  
+  Proposed fix: [अगर बिटकॉइन में नए हस्ताक्षर इस्तेमाल किए जाते, तो क्या बहुत कम राशि वाले सिक्कों को लेनदेन में शामिल करने का शुल्क उनमें मौजूद मूल्य से ज़्यादा होता?]
+- **F61** (major, segment 85): “हम पते कभी नहीं बेचते” leaves the privacy promise open to being read as referring to postal or Bitcoin addresses. In the English signup text, “addresses” refers to subscribers’ email addresses.  
+  Proposed fix: हम ईमेल पते कभी नहीं बेचते।

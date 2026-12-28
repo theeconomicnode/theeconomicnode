@@ -47,3 +47,16 @@ Only after the fixes below. Segment 18 needs to distinguish testing whether a cl
   Proposed fix: aturan tentang apa yang dipublikasikan dan apa yang tetap tidak dibuka untuk umum
 - **F14** (major, segment 18): “Work With Us” is left without the bracketed Indonesian title required for references to the site's own pages. The wording in segment 17 supplies the translation.  
   Proposed fix: <a href="/work-with-us/">Work With Us</a> [Bekerja sama dengan kami]
+
+## Minimal-diff review, 2026-12-28
+
+Segments [6, 18, 22] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 18 needs to distinguish testing whether a claim or measure holds up from judging whether it is strong, briefing a team from directing it, and keeping material private from treating it as personal.
+
+- **F15** (major, segment 18): “Memang kuat” asks whether the claim or measure is genuinely strong. “Holds up” asks whether it remains defensible or reliable when examined, not whether it meets a higher standard of strength.  
+  Proposed fix: menguji apakah klaim atau ukuran yang menjadi acuan Anda tetap dapat diandalkan setelah diperiksa
+- **F16** (major, segment 18): “Memberi pengarahan kepada tim Anda” can be read as giving the team instructions. The English offers to brief the team, not to direct its work.  
+  Proposed fix: memberi penjelasan singkat kepada tim Anda
+- **F17** (major, segment 18): “Apa yang tetap pribadi” can mean material that remains personal. Here “what stays private” means material that is not made public, whether or not it is personal.  
+  Proposed fix: aturan tentang apa yang dipublikasikan dan apa yang tetap tertutup untuk umum

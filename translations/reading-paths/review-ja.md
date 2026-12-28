@@ -124,3 +124,36 @@ Only after the fixes below. The translation needs to clarify the periods and pop
   Proposed fix: <b>示していないこと：</b>人々がどう行動し、手数料がどう変わることになるのかは示していません。また、コインを誰が所有しているのかも示していません。
 - **F49** (critical, segment 73): 「マイナー一人」 restricts “one miner” to an individual person. The English also leaves open the possibility that a single mining organization acted alone.  
   Proposed fix: 単独のマイナー、または一つのマイナーのグループが、ほかと協調せずに行動した可能性は排除できません。
+
+## Minimal-diff review, 2026-12-28
+
+Segments [21, 24, 29, 32, 34, 35, 42, 49, 50, 51, 56, 57, 59, 61, 63, 64, 65, 66, 70, 73, 75, 85] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The Japanese drops the study period from one title, loses the Bitcoin-specific denominator in a model result, and blurs several distinctions between frequency, amount, and change over time.
+
+- **F50** (critical, segment 24): The Japanese title replaces “In 2014–25” with “この期間,” which has no referent when the title stands alone. “大きなコイン” does not say that size means bitcoin amount, and “より多く使われた” can mean a greater quantity was moved rather than that the coins were moved more often.  
+  Proposed fix: Replace the bracketed Japanese title with “［ビットコインでは2014–25年に、金額の大きいコインのほうが頻繁に使われましたが、最近はその差が縮まっています］”.
+- **F51** (critical, segment 29): “使われた分は減りました” can read as a decline during 2023–25. The English contrasts the amount of already-existing bitcoin moved in 2023–25 with that in 2013–16.  
+  Proposed fix: 一方、すでに存在していたビットコインのうち、使われた分は2013–16年より少なかったです。
+- **F52** (critical, segment 42): “出現頻度の差” gives an unsigned difference. “Drew far less extra” compares how much more often round figures appeared than nearby figures, not simply how far apart the two frequencies were.  
+  Proposed fix: ユーロ、円、ポンド、人民元では、切りのよい額がそのすぐ前後の額より多く見られる度合いは、米ドルの場合よりはるかに小さかったです。
+- **F53** (critical, segment 50): “直前の期間より遅かった二週間には” reads as one particular two-week stretch. The finding concerns multiple two-week periods, each compared with the immediately preceding period.  
+  Proposed fix: <b>このパスに入っている理由：</b>2016年から2024年までを2週間単位で見ると、ブロックが追加されるペースが直前の2週間より遅かった期間では、手数料率が高い傾向にありました。上昇率が最も大きかったのは、手数料率の低い層でした。
+- **F54** (major, segment 57): “いつになく” suggests that the frequency was unusual compared with other historical periods. The question is whether spending was unusually frequent at the one-hour mark after arrival, and then whether that pattern persisted.  
+  Proposed fix: <b>このパスに入っている理由：</b>次の問いを検証しています。ビットコインの記録に現れてから一時間後に使われる頻度は、予想より高かったのでしょうか。また、その傾向は続いたのでしょうか。
+- **F55** (critical, segment 59): “上回っていました” restricts the standalone title to an unspecified past period, whereas the English title states the comparison in the present.  
+  Proposed fix: In the bracketed title, replace “はるかに上回っていました” with “はるかに上回っています”.
+- **F56** (major, segment 63): The Japanese replaces “Would new Bitcoin signatures cost more than tiny coins hold?” inside the link instead of retaining the exact English title and appending the Japanese in brackets. “小さなコインが持つ価値” also obscures that the comparison is with the coin's bitcoin amount.  
+  Proposed fix: <a class="pt" href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold?</a>［ビットコインで新しい署名を使うと、ごく少額のコインでは手数料がコイン自体の金額を上回るのでしょうか］
+- **F57** (critical, segment 64): “コインの半数近く” omits “of Bitcoin’s coins.” The standalone result no longer identifies the population to which nearly half refers.  
+  Proposed fix: ビットコインについて、手数料の単価を一つに固定したモデルで、データ量が最も少ない新しい署名を使うと仮定すると、全コインの半数近くで手数料がコイン自体の金額を上回ることになります。該当するコインはすべてごく少額です。
+- **F58** (major, segment 65): “小さなコイン” leaves the kind of size unstated, and “そのコインの持つ価値” can suggest a valuation rather than the amount of bitcoin in the coin. That amount is what the English compares with the cost of adding the coin to a transaction.  
+  Proposed fix: <b>このパスに入っている理由：</b> この問いを検証しています。ビットコインで新しい署名を使うと、少額のコインをトランザクションに加えるのにかかる費用が、そのコイン自体の金額を上回るのでしょうか。
+- **F59** (critical, segment 70): “遅らせることができました” can be read as saying the miners succeeded in slowing block production. “Could” states that slowing it together was possible; the next question leaves open whether they did it.  
+  Proposed fix: ［ビットコインのマイナーが協力すれば、ブロックの生成を遅らせることは可能でした。実際にそうしたのでしょうか］
+- **F60** (critical, segment 73): “マイナー一人” narrows “one miner” to one individual person. The limitation also applies to a single mining actor that is not an individual.  
+  Proposed fix: 単独のマイナー、またはマイナーの一グループが、ほかと協調せずに行動した可能性は排除できません。
+- **F61** (critical, segment 75): “手数料率のほうが高くなっていました” can be read as a claim that fee rates went up. The English compares fee-rate levels when blocks came at different speeds; it does not say that the rates rose.  
+  Proposed fix: ブロックが追加されるペースが遅かった時期のほうが、手数料率は高かったです。
+- **F62** (critical, segment 85): “短いメールをお送りします” gives the weekly schedule but does not explicitly preserve the promise of exactly one email each Monday.  
+  Proposed fix: 毎週月曜日に、その週の新しいビットコイン研究をまとめた短いメールを1通お送りします。

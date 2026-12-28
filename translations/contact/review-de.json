@@ -65,6 +65,14 @@
    "problem": "“Work With Us” appears only in English, omitting the required German title in square brackets that identifies the page for German readers.",
    "fix": "<a href=\"/work-with-us/\">Work With Us</a> [Mit uns arbeiten]",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 18,
+   "problem": "The link label “Work With Us” gives only the English title. It omits the required German title and does not match the nearby German heading “Mit uns arbeiten”.",
+   "fix": "<a href=\"/work-with-us/\">Work With Us [Mit uns arbeiten]</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -83,7 +91,8 @@
     6,
     14
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "1d651eea1cb0c009308d46b4bde8503fcf1b176ac70ea0a80f2d3a32c5cb44fc",
@@ -141,6 +150,22 @@
    "verdict": "Only after the fix below. The link to the project’s own page needs the German title alongside the English one.",
    "findings": [
     "F5"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    6,
+    14,
+    18
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12014,
+   "tokens_out": 1166,
+   "cost_usd": 0.0178,
+   "verdict": "Only after the fix below. The three revised segments preserve the English meaning, but the link to the project’s paid research page needs its German title alongside the English title.",
+   "findings": [
+    "F6"
    ]
   }
  ]

@@ -116,6 +116,46 @@
    "problem": "“<a href=\"/work-with-us/\">Work With Us</a>” leaves the linked page title in English only. The glossary requires the English title followed by its Hindi translation in square brackets.",
    "fix": "Replace “<a href=\"/work-with-us/\">Work With Us</a> में” with “<a href=\"/work-with-us/\">Work With Us</a> [हमारे साथ काम करें] पेज पर”.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 14,
+   "problem": "“बिना शर्त शोध सहायता” says the support comes with no conditions of any kind. In this funding context, “unrestricted” means that the support is not earmarked for a particular use.",
+   "fix": "ऐसी शोध सहायता जिसके इस्तेमाल पर कोई पाबंदी न हो, संस्थागत वित्तपोषण और अनुदानों के प्रस्ताव।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“हमारे डेटा” narrows “ours” to data, even though it refers to both data and metrics in the preceding question.",
+   "fix": "तब आपको न हमारे डेटा की ज़रूरत है, न हमारे मेट्रिक्स की।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“जिस दावे या माप पर आप भरोसा करते हैं वह टिकता है या नहीं” is a literal rendering of “holds up.” Applied to a measure, “टिकता है” does not clearly convey that the measure is being tested to see whether it withstands scrutiny.",
+   "fix": "यह परख सकते हैं कि जिस दावे या माप पर आप भरोसा करते हैं, वह जाँच में खरा उतरता है या नहीं",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 18,
+   "problem": "The link label “Work With Us” omits the required bracketed Hindi title, leaving the destination untranslated even though “हमारे साथ काम करें” is already used on this page.",
+   "fix": "<a href=\"/work-with-us/\">Work With Us [हमारे साथ काम करें]</a>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 21,
+   "problem": "“उनका पता लगाना” can read as finding or locating the people, companies, or addresses. “Tracing” also covers following their trail, including that of an address already known.",
+   "fix": "लोगों, कंपनियों या पतों की पहचान करना या उन्हें ट्रेस करना। हम केवल समग्र आँकड़े प्रकाशित करते हैं।",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -139,7 +179,8 @@
     14,
     21
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "8565633c52b597e46645cfa43cc6948634f7706446615a6c7404dc73e74cb7d2",
@@ -199,6 +240,26 @@
     "F10",
     "F11",
     "F12"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    14,
+    18,
+    21
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12090,
+   "tokens_out": 1862,
+   "cost_usd": 0.0214,
+   "verdict": "Only after the fixes below. The changed segments need to preserve the scope of unrestricted research support, make clear that clients need neither The Economic Node’s data nor its metrics, and distinguish tracing from simply locating someone or something.",
+   "findings": [
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17"
    ]
   }
  ]

@@ -130,3 +130,11 @@ Only after the fixes below. The translation needs to preserve the hypothetical q
   Proposed fix: <strong>Câu hỏi.</strong> Các coin bitcoin có giá trị lớn đã được chi tiêu thường xuyên hơn các coin có giá trị nhỏ hay không, và chênh lệch đó có kéo dài không?
 - **F55** (critical, segment 214): «Lượng bitcoin hiện có được chi tiêu ít hơn» can be read as lower spending frequency rather than a smaller amount of existing bitcoin being spent. «Thường xuyên hơn so với độ tuổi» compares frequency directly with age instead of saying that age is taken into account.  
   Proposed fix: <strong>Câu hỏi.</strong> Trong tổng lượng bitcoin hiện có, lượng được chi tiêu nay ít hơn trước. Vậy vì sao các coin bitcoin có giá trị nhỏ lại được chi tiêu thường xuyên hơn khi xét đến thời gian kể từ lúc chúng được tạo ra?
+
+## Minimal-diff review, 2026-12-28
+
+Segments [70] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 70 is faithful to the English and can be published as a labelled translation without changes.
+
+None.

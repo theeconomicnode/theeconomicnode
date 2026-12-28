@@ -29,3 +29,12 @@ Only after the fix below. The link to the project’s own page needs the German 
 
 - **F5** (major, segment 18): “Work With Us” appears only in English, omitting the required German title in square brackets that identifies the page for German readers.  
   Proposed fix: <a href="/work-with-us/">Work With Us</a> [Mit uns arbeiten]
+
+## Minimal-diff review, 2026-12-28
+
+Segments [6, 14, 18] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. The three revised segments preserve the English meaning, but the link to the project’s paid research page needs its German title alongside the English title.
+
+- **F6** (major, segment 18): The link label “Work With Us” gives only the English title. It omits the required German title and does not match the nearby German heading “Mit uns arbeiten”.  
+  Proposed fix: <a href="/work-with-us/">Work With Us [Mit uns arbeiten]</a>

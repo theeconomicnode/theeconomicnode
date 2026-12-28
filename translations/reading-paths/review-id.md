@@ -97,3 +97,30 @@ Only after the fixes below. The changed segments need to make the comparison gro
   Proposed fix: <b>Mengapa ada di jalur ini:</b> Studi ini menguji pertanyaan berikut: Apakah bitcoin dibelanjakan lebih sering daripada biasanya satu jam setelah tercatat masuk, dan apakah pola itu bertahan?
 - **F35** (critical, segment 66): “Bagaimana biaya akan berubah” assumes that fees would change if the new signatures were used. The English leaves the response unknown, including whether there would be any change.  
   Proposed fix: <b>Yang tidak ditunjukkannya:</b> apa yang akan dilakukan orang jika tanda tangan baru digunakan, siapa pemilik koin, atau apa dampak penggunaan tanda tangan baru terhadap biaya.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [10, 21, 29, 33, 35, 36, 42, 44, 49, 50, 51, 53, 56, 57, 59, 60, 61, 63, 64, 65, 66, 73, 85] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The translation needs to distinguish individual amounts from the total supply, keep the reported fee comparison tied to recorded bitcoin value, and preserve the limits of what the studies show.
+
+- **F36** (major, segment 10): In this standalone link, “jumlah bitcoin ditetapkan” can sound like a question about how the total supply is fixed. The English asks which currency is used to set individual amounts expressed in bitcoin.  
+  Proposed fix: <a href="#dollars">Dalam mata uang apa jumlah yang dinyatakan dalam bitcoin ditetapkan?</a>
+- **F37** (major, segment 21): “Ukuran langkah” and “langkah yang lebih halus” do not tell a standalone reader that the comparison uses two rounding intervals, with the second interval smaller than the first.  
+  Proposed fix: Pada 2025, jumlah bulat dalam dolar lebih sering ditemukan daripada jumlah bulat dalam bitcoin pada satu interval pembulatan, tetapi lebih jarang ditemukan pada interval yang lebih kecil.
+- **F38** (major, segment 33): “Terlihat memiliki pengunci yang mencantumkan beberapa kunci” can read as an apparent feature of a physical lock. The comparison is based on which transaction records visibly listed several keys in the conditions for spending a coin.  
+  Proposed fix: Pada 2017–25 di jaringan Bitcoin, di antara koin yang dibelanjakan tanpa koin lain dalam transaksi yang sama, proporsi koin bernilai menengah dengan catatan yang memperlihatkan syarat untuk membelanjakan koin itu dan mencantumkan beberapa kunci lebih dari empat kali proporsi koin bernilai sangat kecil dengan ciri tersebut; sebagian syarat seperti itu mungkin tersembunyi.
+- **F39** (critical, segment 35): “Tidak menunjukkan kekayaan siapa pun” says that a coin's value gives no indication of anyone's wealth. The English makes the narrower point that the value of one coin is not itself someone's wealth.  
+  Proposed fix: <b>Yang tidak ditunjukkannya:</b> Nilai satu koin tidak dapat disamakan dengan kekayaan seseorang, dan penguncinya bukan ukuran tingkat keamanan koin tersebut saat itu.
+- **F40** (major, segment 36): As a standalone heading, “jumlah bitcoin ditetapkan” can be read as referring to the fixed total supply rather than to the currency used to set individual amounts.  
+  Proposed fix: Dalam mata uang apa jumlah yang dinyatakan dalam bitcoin ditetapkan?
+- **F41** (major, segment 53): “Setiap pembelanjaan” ordinarily suggests a purchase or expenditure. Here a spend means a recorded movement of bitcoin, not necessarily a payment.  
+  Proposed fix: <b>Mengapa ada di jalur ini:</b> Studi ini menunjukkan seberapa sering koin kecil dibelanjakan (dipindahkan). Setiap kali koin dibelanjakan, ada biaya, tetapi studi ini tidak mengukur biaya.
+- **F42** (critical, segment 57): “Luar biasa sering” turns a comparison with usual frequency into an intensifier meaning extraordinarily often. The question also asks whether that frequency pattern persisted, which “apakah itu bertahan?” leaves unclear.  
+  Proposed fix: <b>Mengapa ada di jalur ini:</b> Studi ini menguji apakah bitcoin dibelanjakan lebih sering daripada biasanya satu jam setelah tercatat masuk dan apakah pola itu bertahan.
+- **F43** (critical, segment 60): “Total bitcoin yang dipegang” makes the denominator sound like bitcoin known to be held by people. The ratio compares the assigned fee share with the share of recorded bitcoin value contained in those coins, not with identified holdings.  
+  Proposed fix: Di jaringan Bitcoin, dalam lima tahun yang diuji dalam rentang 2018–25, porsi biaya yang dialokasikan ke koin bernilai kurang dari 0,01 bitcoin sekitar 60 hingga 140 kali porsi nilai koin-koin itu dari jumlah bitcoin secara keseluruhan.
+- **F44** (critical, segment 64): “Biaya untuk membelanjakan” leaves the result open to being read as a comparison with the total cost of spending. The English says that transaction fees alone would exceed the value of the affected coins under the model's fixed fee price.  
+  Proposed fix: Dalam model dengan satu tarif biaya tetap, jika tanda tangan baru yang paling sedikit memerlukan ruang digunakan, biaya transaksi untuk membelanjakan masing-masing dari hampir separuh koin Bitcoin—semuanya bernilai sangat kecil—akan melebihi nilai koin tersebut.
+- **F45** (critical, segment 66): “Bagaimana biaya akan berubah” takes a change in fees for granted. The English leaves the fee response open, including whether fees would change at all.  
+  Proposed fix: <b>Yang tidak ditunjukkannya:</b> apa yang akan dilakukan orang jika tanda tangan baru digunakan, siapa pemilik koin, atau apa yang akan terjadi pada biaya jika tanda tangan itu digunakan.

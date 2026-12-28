@@ -126,3 +126,11 @@ Only after the fixes below. The study link needs the exact English title alongsi
   Proposed fix: 0.001 BTCから1 BTCまでのコインに含まれるビットコインの量は、なぜ2016年から2025年にかけてこれほど増えたのですか。
 - **F52** (major, segment 214): 「その年齢のわりに」 can read as surprise that the coins are used despite being old. The question asks about frequency after taking into account the time since the coins were created. 「それなのに」 also makes the link more adversarial than the English 「So」.  
   Proposed fix: <strong>問い。</strong>既存のビットコインが使われる量は以前より減っています。では、コインが作られてからの経過時間を考慮しても、なぜ少額のコインはより頻繁に使われるのでしょうか。
+
+## Minimal-diff review, 2026-12-28
+
+Segments [70] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 70 is faithful enough to publish as a labelled translation.
+
+None.
