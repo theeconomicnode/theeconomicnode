@@ -62,10 +62,10 @@ Two outside AI reviews (OpenAI) read the rebuilt page. They checked its text aga
 
 Before release we compared every public sentence of this study with its frozen protocol and result tables. No result changed. The changes below narrow or correct wording, and one figure was added.
 
-- **The finding's unit.** Corrected: each figure is a design's total space in a year divided by its total equal coins, compared with the average simple transaction of the same year, then averaged over the design's tested years, weighted by its transactions. The earlier sentence could be read as the space of a whole transaction. The finding, summary, share card, chart titles and captions now say "for each equal coin".
+- **The finding's unit.** Corrected: for each year, a design's total size (vsize) is divided by its number of equal coins, meaning outputs at each transaction's most common amount. That is divided by the average size of a simple transaction in the same year. The yearly figures are then averaged over the design's tested years, weighted by its transactions. The earlier sentence could be read as the space of a whole transaction. The finding, summary, share card, chart titles and captions now say "for each equal coin".
 - **The years.** Corrected: each design was tested in its own years (Whirlpool-like 2019 to 2024, JoinMarket-like 2019 to 2026, Wasabi-2-like 2022 to 2026). Sentences that gave 2019 to 2026 for all three now say "in the years tested".
 - **Transactions that look like data storage.** Added: our rule flagged about a third of the JoinMarket-like transactions in the headline figure, and about 60% of those in 2024. With the flagged ones left out of that one group, its figure is about 1.43 instead of 1.34, still between the other two, which were not filtered. This check was not set in advance, has no interval, and is labeled that way on the page. The figure comes from the published result file, not from a new run.
-- **The rule changes that alter a result.** Added to the robustness list: the 2024 share comparison is inconclusive under the main rules, but would pass its test if any repeated value counted (ratio 4.27) or if two input types were required (8.94). The input-script test (H4, mostly Taproot inputs) would pass under the two-input-type rule (77%).
+- **The rule changes that alter a result.** Added to the robustness list: the 2024 share comparison is inconclusive under the main rules, but would pass its test if the JoinMarket-like rule counted any repeated value (ratio 4.27) or if at least two different input script types were required (8.94). H4 asks what share of the 2024 transactions in the comparison had Taproot as their most common input type. It would pass under the rule of at least two input script types (77% of those transactions).
 - **The 2024 comparison.** Corrected: the short version now says that this comparison leaves out transactions that probably store data.
 - **Shapes, not software.** Corrected: remaining wording that could suggest we counted people's use of named software now names transaction shapes.
 - **Dates.** Corrected: the two outside reviews of the second round ran on December 21, 2026; the page and file names had December 22.
@@ -82,5 +82,17 @@ An outside AI review (OpenAI) read only the changed texts, with the result table
 - **6, yearly chart texts.** Kept: the title says "in every year compared", and the chart marks untested years, the 2022 to 2024 overlap and the partial 2026.
 - **7, allocation B.** Applied: the open question no longer calls a shape costly; it says it takes the most space per equal output.
 - **8, benchmark and fees.** Kept: the page defines the ordinary payment as a group picked by shape, not a verified payment, and reports the aggregate fee figures separately.
-- **9, our wording checks.** Applied: the rules now catch decimals, both word orders and "-like rounds", and were tried on correct and incorrect sentences.
+- **9, our wording checks.** Applied: the rules now catch decimals, both word orders and "-like rounds", and were tried on correct and incorrect sentences. They are pattern checks and can miss a wrong sentence, so each text is also read.
 - **10, records.** Applied: the run records confirm the December 21 dates, and the note on related studies now says only that no directly comparable measure exists.
+
+## Second outside review of these changes (outside-methods-openai-2026-12-28-r4.md)
+
+The same reviewer read the changes made after the review above. It found no critical problem and matched the headline figures, the flagged shares and the 1.43 again.
+
+- **1, outcome labels.** Kept: each preset test carries its own result (supported or inconclusive), and that field is the outcome. The robustness list uses fixed words for every study; each entry marked "fails" says in its note which way the result would change.
+- **2, the 1.43 figure.** Kept: the page says it was not set in advance and has no interval.
+- **3, the finding's unit.** Applied above: the numerator, the counted outputs and the yearly comparison are named.
+- **4, the rule changes.** Applied above: H4's share is a share of transactions, the rule says at least two input script types, and "any repeated value" is limited to the JoinMarket-like rule.
+- **5, allocation B.** Kept: the question sits beside the measure it names, and the tested years are given on the page.
+- **6, our wording checks.** Applied in part: they now catch any decimal of seven and years joined by a dash. They stay pattern checks, and the response above now says so.
+- **7 and 8, records and related studies.** Kept: the review file, model, cost and date match the run record, and the note on related studies speaks only of a directly comparable measure.
