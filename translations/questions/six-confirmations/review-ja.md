@@ -29,3 +29,26 @@ Only after the fixes below. The title and heading leave the six-confirmation thr
 
 - The English description in segment 2 is cut off after “than just before o”. Segment 8 supports the translation’s 「その直前や直後」, but the exact ending of the English description was not supplied.
 - The Japanese title used on the linked study page was not supplied, so the proposed title in segment 13 could not be checked against that page.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 9, 13, 14, 15, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The standalone description needs to make clear what was counted, and the answer needs to preserve the timing comparison and the limits of the evidence.
+
+- **F9** (major, segment 2): Read on its own, 「使われたビットコインのコイン」 leaves the counting unit unclear and can sound as though the study counted coins used for purchases. It counted separate pieces of bitcoin that moved on the blockchain.  
+  Proposed fix: 2015年から2018年には、ビットコインのコイン（ビットコインの個々の断片）のうち、届いてから約一時間後（六〜七ブロック後）に使われた（ブロックチェーン上で移動した）ものは、その直前や直後に使われたものより数が多く、その傾向はおおむね薄れました。
+- **F10** (major, segment 8): 「その直前や直後より多くなっていました」 can suggest that the count had risen over time. The English compares counts at different intervals after arrival within the same study period.  
+  Proposed fix: 2015年から2018年には、届いてから約一時間後（六〜七ブロック後）に使われたコインの数は、その直前や直後に使われたコインの数を上回っていました。
+- **F11** (critical, segment 8): 「ほとんど薄れていました」 can imply that the excess had nearly disappeared. “Mostly faded” says it had diminished for the most part, without that stronger implication.  
+  Proposed fix: 2022年から2025年には、約一時間後に使われたコインがその前後より多いという傾向は、おおむね薄れていました。
+- **F12** (critical, segment 9): 「確立できない」 says the study cannot establish something. The English says what this study does not establish, without claiming that it could not.  
+  Proposed fix: この研究で明らかになっていないこと
+- **F13** (major, segment 13): 「確かめたいですか」 reads as asking whether readers want to check for themselves. “Want this tested” asks whether they want the same question tested for them.  
+  Proposed fix: 別の期間や、データの別の切り口でも、同じ問いの検証をご希望ですか？
+- **F14** (major, segment 14): 「公開ブロックチェーンについて」 presents the blockchain as the subject of every analysis. The English identifies the public Bitcoin blockchain as the data source for the analyses.  
+  Proposed fix: ビットコインの公開ブロックチェーンのデータを使い、一つの問いに絞った分析を行っています。
+- **F15** (major, segment 14): 「方法メモ」 suggests an informal memo rather than the methods note supplied with the analysis. The glossary term is 「方法ノート」.  
+  Proposed fix: 短い方法ノート、データ、コードを添えてお届けします。
+- **F16** (major, segment 16): 「研究…から書いています」 reads as an ongoing act of writing rather than a source credit for the finished page.  
+  Proposed fix: このページは、研究 <a href="/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/">After an hour, was bitcoin spent more often than usual?</a> [一時間後、ビットコインは通常より頻繁に使われたのでしょうか]（2026年12月21日）に基づいて作成しました。

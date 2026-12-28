@@ -1,0 +1,340 @@
+{
+ "page": "/work-with-us/sample-focused/",
+ "lang": "id",
+ "translation_sha256": "12cefee5eda05898de44320376dcb2e19ef23d63ddde69070dfe405e07382ac4",
+ "source_sha256": "3dc961b26d6c4d79bb5a95db900607fb9a3720616701e7096d57ec53e489563a",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-28",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 67383,
+ "tokens_in": 16029,
+ "tokens_out": 10954,
+ "cost_usd": 0.0708,
+ "usage": {
+  "prompt_tokens": 16029,
+  "completion_tokens": 10954,
+  "total_tokens": 26983,
+  "prompt_tokens_details": {
+   "cached_tokens": 10943,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6754,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The current translation reverses the direction of the clock allowance, blurs the distinction between slower mining and later recorded times, and weakens several disclosures about the evidence and how it was tested.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "In the standalone title, “penyesuaian kesulitan” gives no clear indication of what difficulty is being adjusted and loses the sense of a reset.",
+   "fix": "Contoh analisis terfokus: penambang dan penyesuaian ulang tingkat kesulitan penambangan"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Buktinya studi kami” omits that the study has been published. “Seberapa banyak” does not clearly ask how large the slowdown is.",
+   "fix": "Contoh laporan analisis terfokus: seorang klien bertanya apakah penambang melambat sebelum penyesuaian ulang tingkat kesulitan penambangan, dan seberapa besar perlambatannya. Bukti yang digunakan berasal dari studi yang telah kami terbitkan sendiri."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Pertanyaan riset yang dipesan” sounds as though the client ordered a question rather than commissioned research to answer one.",
+   "fix": "Analisis terfokus · Contoh laporan · Contoh pertanyaan yang diteliti atas permintaan klien"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Memesan sebuah pertanyaan riset” misstates what the client commissions. The link's “ukuran” can also be read as physical dimensions rather than the sizes of research engagements on offer.",
+   "fix": "Contoh laporan analisis terfokus dari The Economic Node. Laporan ini memperlihatkan apa yang diterima klien ketika menugaskan kami untuk meneliti suatu pertanyaan. Klien dan penugasannya fiktif; studi yang mendasari laporan ini dan temuannya nyata. <a href=\"/work-with-us/\">Lihat pilihan skala penugasan dan cara pelaksanaannya</a>."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Pertanyaan yang dipesan klien” says the client ordered the question itself.",
+   "fix": "Pertanyaan yang diminta klien untuk diteliti"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 7,
+   "problem": "“Seberapa banyak” leaves the quantity unclear; the English asks how much slower mining becomes, not how many miners do it or how often.",
+   "fix": "Apakah mereka melakukannya, dan jika ya, seberapa besar perlambatannya?"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“Klien ilustratif” is an opaque calque in a byline that is meant to disclose that the client is part of the example.",
+   "fix": "Disusun oleh The Economic Node untuk klien fiktif dalam contoh ini · Tanggal laporan 24 Desember 2026"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“Ekstrak data dan sumbernya” narrows the promised sources to the sources of the extracts, whereas the English lists the data extracts and the sources as separate deliverables.",
+   "fix": "Laporan untuk klien diserahkan bersama kode, ekstrak data, dan sumber yang digunakan, serta opsi panggilan selama 30 menit."
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 13,
+   "problem": "In “cukup besar untuk berarti secara rata-rata,” the position of “secara rata-rata” makes it qualify what matters rather than the scope of the finding. The finding is about the average slowdown.",
+   "fix": "<strong>Secara rata-rata, tidak ada perlambatan yang cukup besar untuk dianggap penting.</strong>"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 14,
+   "problem": "“Waktu tercatat yang lebih lambat” blurs the difference between a slower mining pace and recorded times shifted later. These are two separate results.",
+   "fix": "Secara rata-rata di seluruh jaringan, kami tidak menemukan tanda perlambatan ataupun pergeseran waktu yang tercatat dalam blok ke waktu yang lebih akhir yang mencapai ambang yang dianggap penting. Ini tidak menunjukkan bahwa tidak pernah ada penambang atau kelompok yang melakukannya."
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“Kode yang dibekukan pada waktu blok” can read as if the code was frozen at those times, rather than rerun using the published times. “Waktu blok” also leaves the input unclear: it was the recorded times, not the time it took to produce each block.",
+   "fix": "Dengan menggunakan waktu yang tercatat pada blok, pertanyaan ini dapat dijawab untuk jaringan secara keseluruhan. Catatan waktu itu tidak dapat menunjukkan apa yang dilakukan penambang atau kelompok tertentu. Ketika kode yang telah dibekukan dijalankan ulang dengan memakai waktu tercatat pada blok yang telah dipublikasikan, berkas hasilnya sama persis dengan berkas hasil yang diterbitkan, byte demi byte; rantai blok (blockchain) tidak dibaca secara independen untuk laporan ini."
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 18,
+   "problem": "“Hari terakhir rata-rata berjalan” obscures that 1.6% measures mining pace. “Bertanggal 74 detik lebih lambat” presents the other result as a date or speed rather than a later recorded time. “Kami menetapkan” also loses the prior timing of the thresholds.",
+   "fix": "Singkatnya: pertanyaannya adalah apakah penambang melambat bersama-sama tepat sebelum penyesuaian ulang tingkat kesulitan yang dilakukan setiap dua minggu. Insentifnya ada, karena laju penambangan yang lebih lambat selama suatu periode membuat penambangan lebih mudah bagi setiap penambang. Dalam 235 periode yang kami uji, laju penambangan pada hari terakhir rata-rata 1,6% lebih lambat daripada pada lima hari sebelumnya, setelah hasil perbandingan itu dikurangi dengan hasil perbandingan yang sama di tengah periode. Untuk blok terakhir tiap periode, waktu yang tercatat bergeser 74 detik lebih akhir daripada perkiraan berdasarkan selang waktu ke blok sebelum dan sesudahnya, setelah selisih itu dikurangi dengan rata-rata selisih yang dihitung dengan cara yang sama untuk blok-blok lain dalam periode tersebut. Sebelumnya kami telah menetapkan 5% dan 600 detik sebagai ambang efek terkecil yang dianggap penting."
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 19,
+   "problem": "In the alt text, “74 detik lebih lambat” reads as another slowdown rather than a shift to a later recorded time. “Laju hari terakhir” also fails to name what is moving more slowly when the text is read on its own.",
+   "fix": "Dua hasil dibandingkan dengan ambang efek yang ditetapkan sebelumnya. Laju penambangan pada hari terakhir: 1,6% lebih lambat, dengan interval −0,7% sampai +3,9%, dibandingkan dengan ambang 5%. Waktu yang tercatat pada blok terakhir: 74 detik lebih akhir, dengan interval 18 sampai 132 detik, dibandingkan dengan ambang 600 detik."
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“Laju hari terakhir” sounds like the pace of the day itself. The chart label needs to name the pace being compared.",
+   "fix": "Laju penambangan pada hari terakhir dibandingkan dengan laju pada lima hari sebelumnya"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 23,
+   "problem": "“Waktu tercatat blok terakhir, pergeseran” leaves “pergeseran” dangling, so the chart label does not clearly say that it measures a shift rather than the recorded time itself.",
+   "fix": "Pergeseran waktu yang tercatat pada blok terakhir"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“74 detik lebih lambat” describes slowness where the value gives a shift to a later recorded time.",
+   "fix": "74 detik lebih akhir (interval 18 sampai 132 detik)"
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 31,
+   "problem": "“Waktu tercatat yang lebih lambat” confuses clock time with pace. “Membuat penyesuaian ulang ... lebih mudah” also suggests that the reset procedure would become easier, rather than that the reset would make subsequent mining easier.",
+   "fix": "<strong>Pertanyaan.</strong> Apakah blok menjelang akhir setiap periode dua minggu menunjukkan perlambatan laju penambangan atau pergeseran waktu tercatat ke waktu yang lebih akhir yang, jika terjadi, akan membuat penambangan lebih mudah setelah penyesuaian ulang tingkat kesulitan berikutnya? Jika ada, seberapa besar perlambatan atau pergeseran waktunya? Yang diuji adalah rata-rata seluruh jaringan, bukan perilaku penambang tertentu."
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 33,
+   "problem": "“Setiap rentang dua minggu yang berselang-seling” does not clearly say that the sampling skips one eligible period between selected periods.",
+   "fix": "<strong>Periode.</strong> Desember 2009 sampai akhir November 2026, dengan mengambil satu periode dua minggu, melewati periode berikutnya, dan seterusnya (235 dari 470 periode yang memenuhi syarat)."
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 34,
+   "problem": "“Dikurangi perbandingan yang sama” does not clearly identify what is subtracted from what. “Selang menuju blok terakhir dan selang keluar darinya” obscures the endpoints of the two time gaps used in the calculation.",
+   "fix": "<strong>Ukuran.</strong> Perbandingan laju penambangan pada hari terakhir (satu hari dihitung sebagai 144 blok) dengan tren laju pada lima hari sebelumnya, setelah hasil perbandingan itu dikurangi dengan hasil perbandingan yang sama di tengah periode; serta pergeseran waktu yang tercatat pada blok terakhir, dalam detik, berdasarkan selang antarblok. Pergeseran itu dihitung sebagai separuh selisih antara selang waktu dari blok sebelumnya ke blok terakhir dan selang waktu dari blok terakhir ke blok berikutnya, lalu dikurangi dengan rata-rata besaran yang sama untuk blok-blok lain dalam periode tersebut."
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 36,
+   "problem": "In “efek terkecil yang akan berarti sebelum data yang diuji dijalankan,” the timing clause can attach to when the effects would matter. The English says that the tests and thresholds were fixed before the tests were run on the data.",
+   "fix": "<strong>Membaca protokol yang dibekukan</strong>, yang menetapkan pengujian dan ambang efek terkecil yang dianggap penting sebelum pengujian dijalankan pada data tersebut: laju penambangan 5% lebih lambat pada hari terakhir, atau pergeseran 600 detik pada waktu yang tercatat pada blok terakhir."
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 37,
+   "problem": "“Dua-duanya kolom yang dipakai pengujian” says both columns were used but drops “only,” which rules out the use of any other columns.",
+   "fix": "<strong>Memeriksa paket data.</strong> Paket ini memuat tinggi blok dan waktu yang tercatat pada header blok, yang dibaca dari node kami sendiri. Hanya dua kolom itu yang digunakan dalam pengujian."
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 40,
+   "problem": "“Memeriksa kata-kata ... terhadap angkanya” reads like a literal check of individual words. The check was whether the wording of the published result matched the numbers.",
+   "fix": "<strong>Memeriksa rumusan</strong> hasil yang diterbitkan dengan mencocokkannya dengan angka-angkanya."
+  },
+  {
+   "id": "F23",
+   "severity": "critical",
+   "segment": 42,
+   "problem": "“Hari terakhir berjalan 1,6% lebih lambat” makes the day itself the thing that slows. “Dikurangi perbandingan yang sama” leaves it unclear that the middle-of-period comparison is subtracted from the last-day comparison.",
+   "fix": "<strong>Tidak ada perlambatan yang cukup besar untuk dianggap penting.</strong> Laju penambangan pada hari terakhir 1,6% lebih lambat daripada pada lima hari sebelumnya, setelah hasil perbandingan itu dikurangi dengan hasil perbandingan yang sama di tengah periode. Intervalnya dari −0,7% sampai +3,9%. Angka 5% yang kami tetapkan sebelumnya berada di luar interval itu."
+  },
+  {
+   "id": "F24",
+   "severity": "critical",
+   "segment": 43,
+   "problem": "“Dorongan pada waktu tercatat” does not clearly identify a measurable time shift, and “bertanggal ... lebih lambat” obscures that 74 seconds is the average shift to a later recorded time, not a slowdown.",
+   "fix": "<strong>Tidak ada pergeseran waktu tercatat yang cukup besar untuk dianggap penting.</strong> Berdasarkan selang waktu ke blok sebelum dan sesudahnya, waktu yang tercatat pada blok terakhir suatu periode rata-rata 74 detik lebih akhir daripada yang diperkirakan, setelah selisih itu dikurangi dengan rata-rata selisih yang dihitung dengan cara yang sama untuk blok-blok lain dalam periode tersebut. Intervalnya dari 18 sampai 132 detik. Angka 600 detik yang kami tetapkan berada jauh di luar interval itu."
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 44,
+   "problem": "“Menurut tahun” implies a separate result for each year, while the table shows results for groups of years.",
+   "fix": "Pergeseran waktu yang tercatat pada blok terakhir setiap periode, menurut kelompok tahun (detik)"
+  },
+  {
+   "id": "F26",
+   "severity": "critical",
+   "segment": 53,
+   "problem": "“Kami tidak menguji kelompok itu sendiri” can mean the authors did not perform the test themselves. The limitation is that the group of years was not tested separately.",
+   "fix": "Kami tidak menguji kelompok tahun itu secara terpisah, sehingga angka tersebut tidak memiliki interval dan bukan temuan."
+  },
+  {
+   "id": "F27",
+   "severity": "critical",
+   "segment": 54,
+   "problem": "“Condong lebih lambat 74 detik” casts the result as slowness and obscures the contrast between later recorded times in one half and earlier recorded times in the other. Bare “pool” also leaves the alternative explanation unclear.",
+   "fix": "<strong>Pergeseran kecil itu bukan temuan tentang niat.</strong> Pada separuh data yang diuji, waktu tercatat cenderung lebih akhir, dengan selisih 74 detik; pada separuh lainnya, waktu tercatat cenderung lebih awal. Perangkat lunak penambangan atau praktik yang lazim di pool penambangan pada akhir suatu periode bisa saja menghasilkan pergeseran kecil tanpa ada yang mengubah setelan jam."
+  },
+  {
+   "id": "F28",
+   "severity": "major",
+   "segment": 57,
+   "problem": "“Kedua pengujian menghasilkan ‘disingkirkan’” leaves it unclear whether the tests, the results, or the threshold-sized effects were discarded. The English rules out effects of the pre-set sizes, not all effects.",
+   "fix": "Kedua pengujian memberikan hasil “dikesampingkan” untuk efek sebesar ambang yang ditetapkan: efeknya lebih kecil daripada ambang yang kami anggap penting."
+  },
+  {
+   "id": "F29",
+   "severity": "critical",
+   "segment": 62,
+   "problem": "“Dua jam lebih awal” reverses the direction: a block can be dated up to about two hours ahead of the network clock, not behind it.",
+   "fix": "Waktu yang tepat. Waktu suatu blok dapat diatur hingga sekitar dua jam lebih maju daripada waktu pada jam jaringan, dan kesalahan pada awal dan akhir satu hari belum tentu saling meniadakan."
+  },
+  {
+   "id": "F30",
+   "severity": "critical",
+   "segment": 63,
+   "problem": "“Yang akan mengujinya lebih lanjut” reads as a statement about what will be done. The heading introduces a possible follow-up test, not a plan or commitment.",
+   "fix": "7. Pengujian lanjutan yang bisa dilakukan"
+  },
+  {
+   "id": "F31",
+   "severity": "major",
+   "segment": 64,
+   "problem": "“Ditetapkan sebelumnya” can read as if this follow-up test has already been specified. “Pola di tingkat pool tetap memerlukan” also fails to mark that the caution would apply if the proposed test found such a pattern.",
+   "fix": "Salah satu caranya adalah menetapkan terlebih dahulu pengujian yang mengikuti masing-masing pool penambangan selama periode-periode yang sama. Pengujian itu memerlukan data tentang pool mana yang menambang setiap blok, yang tidak digunakan dalam laporan ini. Satu pool bukan satu penambang, jadi jika ditemukan pola di tingkat pool, pola itu tetap perlu ditafsirkan dengan hati-hati."
+  },
+  {
+   "id": "F32",
+   "severity": "major",
+   "segment": 68,
+   "problem": "“Memalsukan tanggal blok” narrows “misdate blocks” to falsifying calendar dates. The limitation concerns incorrect recorded block times, which need not change the calendar date.",
+   "fix": "Laporan ini tidak menguji skenario serangan yang diusulkan, yaitu penambang yang menguasai sebagian besar daya komputasi mencatat waktu yang keliru pada blok. Laporan ini juga tidak menguji apakah, jika diterapkan, perubahan aturan yang diusulkan akan menghentikan serangan tersebut."
+  },
+  {
+   "id": "F33",
+   "severity": "major",
+   "segment": 69,
+   "problem": "“Apa yang harus diinvestasikan” refers to what assets or money to commit, not what to invest in. It changes the scope of the disclaimer.",
+   "fix": "Laporan ini bukan audit, sertifikasi, pemeringkatan, atau saran mengenai pilihan investasi. Laporan ini tidak menjanjikan bahwa sesuatu aman atau benar."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 32: “its frozen protocol, code and data” does not unambiguously say whether “frozen” also modifies “data.” The Indonesian wording can be read as applying it to all three."
+ ],
+ "responses": {},
+ "read_segments": [
+  "b9978765a4c5",
+  "7a577c6929df",
+  "1075c41feaa1",
+  "d1e21844c188",
+  "da23b181fb32",
+  "5b3cc5424bb8",
+  "3f33ac8ef8c2",
+  "dfe58a27bb72",
+  "75f9fe164856",
+  "dde72adf3f1f",
+  "7e9a47629f9f",
+  "485c03ddf335",
+  "37314e39e2b1",
+  "95a2b13e6c03",
+  "523b12e3e207",
+  "2302fd4462bf",
+  "aae80cec6607",
+  "df278131ec1a",
+  "939665ee771e",
+  "7c618e9776fa",
+  "db8b7495cad4",
+  "890baf12e315",
+  "5cfa648683e3",
+  "fb266a9d162f",
+  "208163cdb754",
+  "5d35da9078e0",
+  "122d31b93389",
+  "1c8b1840c765",
+  "b761324e350c",
+  "895e32b65acd",
+  "15ee64ee77ed",
+  "87d96bf92bee",
+  "6439adcbf29a",
+  "874e30f7ae0a",
+  "cb4fbab6bf6f",
+  "4af67147bae6",
+  "1b880cf714bd",
+  "9dbf992ede8f",
+  "01507bd7be9b",
+  "eac9d1c45810",
+  "cecce1aa2bd6",
+  "cf3354295666",
+  "76cf2c0d93b9",
+  "0068fbc95aea",
+  "98cf0467c6ff",
+  "2a1ca1158b2c",
+  "00d98dc5f0a8",
+  "f8683c503443",
+  "5f82e4b62c13",
+  "8c249a7a1fcd",
+  "41cac555e9f2",
+  "115138d17b1d",
+  "d26312a08db2",
+  "84f5724deca7",
+  "fcf88d51c3f5",
+  "ce6626669f24",
+  "bdf8bae27639",
+  "6a03ef96be59",
+  "1d7f5128ece6",
+  "49e279b07c8b",
+  "311b701d3e44",
+  "b24ab2d0ce65",
+  "65c5f324e463",
+  "d399e5d763e4",
+  "6fe662ecfb66",
+  "fcffd8fb8b2a",
+  "fb4323fd1244",
+  "05dbbd64e16a",
+  "95905bef6a1f"
+ ]
+}

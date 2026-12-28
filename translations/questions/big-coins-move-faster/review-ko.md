@@ -30,3 +30,22 @@ Only after the fixes below. The Korean needs to distinguish how often bitcoin mo
 ## Could not verify
 
 - The intended ending of the English description in segment 2, which stops after “Big coins still”.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The description must compare the frequency with which bitcoin was moved in both coin groups, and the service offer must accurately describe what is tested, what is delivered, and what fee is agreed.
+
+- **F10** (critical, segment 2): “100 비트코인 이상 코인의 비트코인은 가장 작은 코인보다” compares bitcoin in the larger coins with the smallest coins themselves. The English compares bitcoin in the two groups.  
+  Proposed fix: Replace “100 비트코인 이상 코인의 비트코인은 가장 작은 코인보다 약 39배 더 자주” with “100 비트코인 이상인 코인에 담긴 비트코인은 가장 작은 코인에 담긴 비트코인보다 약 39배 자주”.
+- **F11** (major, segment 2): Read on its own, the description leaves “코인” and “지출되었습니다” unexplained. A reader could take them to mean whole bitcoins and payments rather than separate pieces of bitcoin and movements.  
+  Proposed fix: Add “(비트코인의 개별 조각)” after the first “코인” and end with “지출되었습니다(다른 곳으로 옮겨졌다는 뜻입니다).”
+- **F12** (major, segment 13): “데이터를 다르게 나눈 방식으로도 확인해 보고 싶으신가요?” can read as asking whether the reader wants to try a different way of dividing the data. The offer is to test the same pattern using a different period or a different selection of the data.  
+  Proposed fix: 다른 기간의 데이터나 다른 기준으로 나눈 데이터로 이 패턴을 검증해 드릴까요?
+- **F13** (major, segment 14): “비트코인의 공개 블록체인에 대해” makes the blockchain the subject of each analysis. The English says the analyses use the public blockchain to answer individual questions.  
+  Proposed fix: 비트코인의 공개 블록체인 데이터를 사용해 질문 하나를 다루는 분석을 해 드립니다.
+- **F14** (major, segment 14): “짧은 방법 설명” promises a generic explanation rather than the named deliverable, a short methods note. The glossary term is “방법론 노트”.  
+  Proposed fix: 짧은 방법론 노트, 데이터, 코드를 함께 드립니다.
+- **F15** (major, segment 15): “비용” can refer to overall costs. The English specifies the service fee that the parties agree in writing, for which the glossary uses “수수료”.  
+  Proposed fix: 최종 범위와 수수료는 서면으로 합의합니다.

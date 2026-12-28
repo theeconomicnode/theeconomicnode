@@ -28,3 +28,14 @@ Only after the fixes below. The description cannot be cleared for publication un
 ## Could not verify
 
 - Segment 2: The final sentence of the English description is truncated, so the intended limitation cannot be verified.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The description should make clear what slowed down and how the 235 periods were combined, and the offer link should refer to analysis options rather than physical dimensions.
+
+- **F9** (major, segment 2): “235 dönemde ortalamada önemli olacak bir yavaşlama” leaves it unclear whether the result is an average across all 235 periods and what slowed down. The English reports no slowdown in finding blocks large enough to matter when averaged across those periods.  
+  Proposed fix: Bitcoin, blokların bulunma zorluğunu iki haftada bir ayarlar. 235 dönemin ortalamasına baktığımızda, blokların bulunmasında önem taşıyacak büyüklükte bir yavaşlama saptamadık.
+- **F10** (major, segment 15): “Boyutlara” suggests physical dimensions and does not tell readers that the link lists options for the scope of a commissioned analysis.  
+  Proposed fix: <a href="/work-with-us/">Analiz kapsamı seçeneklerine ve örnek sorulara bakın</a>

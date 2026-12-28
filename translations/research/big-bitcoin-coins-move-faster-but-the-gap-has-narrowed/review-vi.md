@@ -44,3 +44,11 @@ Only after the fixes below. The Vietnamese needs to distinguish spending frequen
 ## Could not verify
 
 - Whether the required first-use glosses for coin, spending, sats, coinbase and chain appear at the right points on the full page; intervening segments were not supplied.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [98] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 98 is faithful enough to publish as part of the labelled Vietnamese translation.
+
+None.

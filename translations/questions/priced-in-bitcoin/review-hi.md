@@ -30,3 +30,22 @@ Only after the fixes below. The translation changes the comparison in the search
 ## Could not verify
 
 - Segment 2: The supplied English description ends at “round fig”. Its exact ending and any qualification after that point could not be verified.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 10, 13, 14, 15, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The standalone description and cited title need to make the pricing question explicit, and the body needs clearer wording for one study limitation and the commissioned-analysis offer.
+
+- **F10** (major, segment 2): “कीमत किसमें तय हुई” drops the scope of “what anything is priced in” and leaves “किसमें” to be inferred. On its own, the description should say that the blockchain cannot identify the currency in which anything is priced.  
+  Proposed fix: ब्लॉकचेन यह नहीं बता सकता कि किसी चीज़ की कीमत किस मुद्रा में तय है; 2025 में 100 डॉलर से कम की राशियों से बस एक कमज़ोर संकेत मिलता है।
+- **F11** (major, segment 10): “दुकानों की कीमतें” can mean the prices of the shops themselves. The limitation concerns prices in shops.  
+  Proposed fix: अध्ययन यह नहीं देख सकता कि दुकानों में क्या कीमतें हैं या ब्लॉकचेन से बाहर कौन-से भुगतान हुए।
+- **F12** (major, segment 13): “डेटा को किसी और तरह बाँटकर” limits a “different cut of the data” to repartitioning the data, leaving out testing a different selection.  
+  Proposed fix: क्या आप यही जाँच किसी दूसरी अवधि के लिए या डेटा को किसी दूसरे आधार पर चुनकर या समूहों में बाँटकर करवाना चाहेंगे?
+- **F13** (major, segment 15): “लिखित में तय किए जाते हैं” says the scope and fee are set in writing but does not make clear that both sides agree to them.  
+  Proposed fix: अंतिम दायरे और शुल्क पर दोनों पक्ष लिखित रूप से सहमत होते हैं।
+- **F14** (major, segment 15): “आकार और उदाहरण प्रश्न” does not tell readers that “sizes” refers to options for the scope of commissioned analyses, not physical dimensions.  
+  Proposed fix: <a href="/work-with-us/">विश्लेषण के दायरे के विकल्प और प्रश्नों के उदाहरण देखें</a>
+- **F15** (major, segment 16): The bracketed title “क्या कुछ भी बिटकॉइन में तय होता है, या सब कुछ डॉलर में?” omits pricing, leaving it unclear what is being set in bitcoin or dollars.  
+  Proposed fix: [क्या किसी चीज़ की कीमत बिटकॉइन में तय है, या सभी कीमतें डॉलर में हैं?]

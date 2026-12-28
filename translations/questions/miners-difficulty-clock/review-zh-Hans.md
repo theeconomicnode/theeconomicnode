@@ -35,3 +35,20 @@ Only after the fixes below. The description is not ready to publish: its English
 
 - Segment 2: The intended ending of the English description and whether it supports either limitation supplied in the translation.
 - Segment 8: Whether “about 74 seconds” is meant as an average across the tested periods or as a description of each tested period. The translation preserves the English wording, and the supplied text does not resolve the distinction.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 6, 13, 14, 15, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The description should make clear that the finding applies to the average, not to each period. The other fixes clarify what was added, who would run the proposed test, what the commissioned analysis uses, and which publication the date refers to.
+
+- **F12** (critical, segment 2): “在 235 个周期中，我们没有发现……减速，就平均而言” leaves the averaging qualifier dangling. A standalone reader could take the main clause to mean that no individual period showed a slowdown large enough to matter, whereas the English finding applies to the average.  
+  Proposed fix: 比特币每两周调整一次寻找区块的难度。我们考察了 235 个这样的周期；平均来看，没有发现幅度大到足以产生影响的放缓。
+- **F13** (major, segment 6): “一批比特币交易，大约每十分钟添加一次” can be read as saying that transactions are added to a block every ten minutes. The English says that a block is what gets added.  
+  Proposed fix: 区块是一批比特币交易，大约每十分钟新增一个区块。
+- **F14** (major, segment 13): “想……来检验这个问题吗？” can sound like an invitation for the reader to run the test. The English asks whether the reader wants the test done. “用数据的另一种切分” also obscures the option of slicing the data differently.  
+  Proposed fix: 您希望我们换一个时段，或换一种方式划分数据，再检验一次这个问题吗？
+- **F15** (major, segment 14): “针对比特币公开区块链做只回答一个问题的分析” makes the blockchain itself the subject of the analysis rather than the source of the records used. “只回答一个问题” also frames the scope as an answer delivered rather than a question examined.  
+  Proposed fix: 我们利用比特币公开区块链上的数据开展分析，每项分析聚焦一个问题。每项“聚焦分析”围绕一个问题，采用一种明确说明的方法，交付时附上简短的方法说明、数据和代码。
+- **F16** (critical, segment 16): “写成，2026 年 12 月 17 日” makes the date read as the date this page was written. In the English citation, the date follows the study title and identifies the cited study.  
+  Proposed fix: 本文根据研究 <a href="/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/">Bitcoin&#x27;s miners could slow it down together. Did they?</a> [比特币的矿工有可能一起让它变慢。他们这样做了吗？]（2026 年 12 月 17 日）写成。

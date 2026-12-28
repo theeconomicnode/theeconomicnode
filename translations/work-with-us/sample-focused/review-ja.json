@@ -1,0 +1,268 @@
+{
+ "page": "/work-with-us/sample-focused/",
+ "lang": "ja",
+ "translation_sha256": "cbfb00ec76f6da131f7b1fb87723a6089d319821e02440964b1659d31a3717cd",
+ "source_sha256": "3dc961b26d6c4d79bb5a95db900607fb9a3720616701e7096d57ec53e489563a",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-28",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 68933,
+ "tokens_in": 16691,
+ "tokens_out": 10224,
+ "cost_usd": 0.0678,
+ "usage": {
+  "prompt_tokens": 16691,
+  "completion_tokens": 10224,
+  "total_tokens": 26915,
+  "prompt_tokens_details": {
+   "cached_tokens": 10943,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6891,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Japanese needs to distinguish mining pace from recorded block times, preserve the scope and strength of the findings, and state the publication condition and methodological limitations precisely. The standalone title, description and chart title also need clearer references to what was studied.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "Read on its own, 「マイナーと難易度のリセット」 does not identify Bitcoin mining. 「マイナー」 has unrelated common meanings in Japanese, and 「リセット」 can suggest restoring an original setting rather than adjusting mining difficulty.",
+   "fix": "フォーカス分析のサンプル：ビットコインの採掘を担うマイナーと難易度の再調整"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, 「マイナーは難易度のリセット前に減速するのか」 leaves both the activity and what slows down unstated.",
+   "fix": "フォーカス分析の報告書のサンプルです。クライアントは、ビットコインの採掘難易度が調整される前に、マイナーが採掘のペースを落とすのか、落とすとすればどの程度かを尋ねます。根拠は、私たちが公表した研究です。"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "「研究の問いを依頼した」 can sound as if the client commissioned the formulation of a question, rather than research into a question.",
+   "fix": "ある問いを調べるよう依頼すると、クライアントに何が提供されるかを示します。"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 7,
+   "problem": "「業界としてのマイナーには…動機がある」 can attribute a motive to miners. The English says there appears to be an industry-wide incentive, then asks whether miners act on it.",
+   "fix": "採掘業界全体で見ると、マイナーには、採掘難易度の調整前に採掘のペースを落とすメリットがあるように見えます。実際にペースを落とすのでしょうか。落とすとすれば、どの程度でしょうか。"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 10,
+   "problem": "「任意の30分の通話」 does not clearly say that the client can choose whether to have the call; 「任意の」 can also mean an arbitrary call.",
+   "fix": "クライアント向けの報告書は、コード、データの抜粋と出典を添えて納品します。希望に応じて30分の通話も行います。"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 10,
+   "problem": "「早い時期に」 leaves the trigger for immediate publication undefined. “Sooner” means before the scheduled publication six months after delivery.",
+   "fix": "クライアントが納品から六か月が経過する前に結果を公に引用または使用した場合は、直ちに公表します。"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 14,
+   "problem": "In 「問題になるほどの減速も、記録時刻の遅れも見つかりませんでした」, the size qualification reads as applying only to the slowdown, so the sentence can deny any recorded-time shift. It also drops “no sign of.”",
+   "fix": "ネットワーク全体の平均では、意味のある大きさの減速も、意味のある大きさの記録時刻の後ずれも、その兆候は見られませんでした。"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 17,
+   "problem": "「チェーンの独立した読み取り」 introduces 「チェーン」 without identifying it as the blockchain, obscuring the distinction between independently reading the source and rerunning the published data.",
+   "fix": "ここでは、チェーン（ブロックチェーン）を独立に読み取る作業は行っていません。"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 18,
+   "problem": "「動機は存在します」 presents an incentive as an actual motive. 「遅い期間」 and 「最終日の平均は…遅く」 leave the measured pace unnamed, and 「各区切りの最後のブロックの時刻は…74秒遅く」 can make the average shift sound like the result in every period. Segment 43 identifies it as an average.",
+   "fix": "要点：問いは、二週間ごとの採掘難易度の調整直前に、マイナーがそろって採掘のペースを落とすかどうかです。ペースを落とすメリットはあります。ブロックの生成ペースが落ちると、その後はすべてのマイナーにとって採掘が容易になるからです。検証した235期間では、最終日のブロック生成ペースは、その前の五日間より平均で1.6%遅くなっていました。これは、各期間の中ほどで同じ比較をして得た値を差し引いた結果です。また、各期間の最後のブロックに記録された時刻は、その前後の間隔から予想される時刻より平均で74秒遅くなっていました。これは、同じ期間のほかのブロックについて同じ指標を求め、その平均を差し引いた結果です。意味があるとみなす最小の効果は、事前に5%と600秒に定めていました。"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 31,
+   "problem": "「次の難易度のリセットを容易にする」 makes the reset procedure itself easier, rather than making mining easier after the adjustment. The qualifier can also be read as describing only the slowdown, not the later recorded times.",
+   "fix": "<strong>問い。</strong>各二週間の期間の終盤に、次の難易度調整後の採掘を容易にするような変化、つまりブロックの生成ペースの低下や記録時刻の後ずれは見られるでしょうか。見られるとすれば、どの程度でしょうか。特定のマイナーではなく、ネットワーク全体の平均として検証しました。"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 32,
+   "problem": "「凍結したプロトコル、コード、データとともに読み取った」 makes the data sound like an instrument used to read the blockchain and can imply that the data were frozen. The source distinguishes the blockchain read from the study materials that accompany it.",
+   "fix": "<strong>証拠。</strong>私たちが公表した研究で読み取った公開ブロックチェーンです。その研究には、凍結済みのプロトコル、コード、データが付属しています。実際の案件では、範囲をクライアントと合意し、公開データから何が確立できるかを見極めます。"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 34,
+   "problem": "「最後のブロックに入る間隔と出る間隔」 does not identify the endpoints of the two intervals used in the calculation.",
+   "fix": "一つ前のブロックから最後のブロックまでの間隔と、最後のブロックから次のブロックまでの間隔との差の半分を求め、そこから同じ期間内のほかのブロックについて同じ方法で求めた値の平均を引きます。"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 36,
+   "problem": "「検証するデータを実行する前」 makes data the thing executed and obscures the order of operations: the protocol fixed the tests and thresholds before the tests were run on the data. 「最終日が5%遅い」 also fails to name the pace to which 5% applies.",
+   "fix": "<strong>凍結したプロトコルを読みました。</strong>検証対象のデータに検証手順を適用する前に、検証内容と、意味があるとみなす最小の効果を定めたものです。最終日のブロック生成ペースが5%遅いこと、または最後のブロックの記録時刻が600秒ずれることです。"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 37,
+   "problem": "「検証が使う二つの列だけ…入っています」 can say the package contains only two columns. The English says only that the tests use no other columns.",
+   "fix": "データパッケージには、私たち自身のノードから読み取ったブロック高とブロックヘッダーの時刻が入っています。検証で使う列はこの二つだけです。"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 42,
+   "problem": "「最終日は…1.6%遅く」 describes the day itself as later or slower. The percentage refers to the pace of block production, not to the timing of the day.",
+   "fix": "最終日のブロック生成ペースは、その前の五日間より1.6%遅くなっていました。これは、同じ期間の中ほどで同じ比較をして得た値を差し引いた結果で、区間は−0.7%〜+3.9%でした。"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 43,
+   "problem": "「その前後の間隔から…同じ指標を引いた」 says the adjustment was subtracted from the flanking gaps. It was subtracted from the recorded-time shift estimated using those gaps.",
+   "fix": "各期間の最後のブロックに記録された時刻は、その前後のブロック間隔から予想される時刻より平均で74秒遅くなっていました。この値は、同じ期間のほかのブロックについて同じ指標を求め、その平均を差し引いたものです。区間は18〜132秒でした。"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 44,
+   "problem": "In the standalone chart title, 「各区切り」 can mean division points rather than periods, and 「年のグループ」 does not clearly say that years are grouped for the comparison.",
+   "fix": "ビットコインの採掘難易度が調整される直前のブロック：記録時刻のずれ（複数年ごとの集計、秒）"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 53,
+   "problem": "「最終日が遅く見えました」 and 「最終日が5.1%遅く」 make it sound as though the last day occurred later. Both percentages refer to the slowdown in block production, not to a date or recorded-time shift.",
+   "fix": "<strong>ある複数年の区分では、最終日のブロック生成ペースが遅く見えました。</strong>2018〜2021年について同じ調整後の指標で見ると、最終日のブロック生成ペースは、検証対象の半分（49期間）で5.1%、もう半分で0.8%遅くなっていました。"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 54,
+   "problem": "「検証した半分は74秒遅い側に傾き」 leaves it unclear whether the halves differed in mining pace or recorded time. The result concerns recorded block times.",
+   "fix": "検証対象の半分では、ブロックの記録時刻は74秒後ろにずれる傾向を示し、もう半分では逆に早いほうにずれる傾向を示しました。"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 57,
+   "problem": "The result label 「除外」 can mean that the tests or observations were excluded. “Ruled out” refers specifically to effects at or above the chosen thresholds.",
+   "fix": "二つの検証はいずれも「基準以上の効果は除外できる」という結果でした。効果は、意味があると定めた大きさを下回るということです。"
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 61,
+   "problem": "「単発の」 limits “isolated” to one-off events. The limitation also covers effects confined to part of the network, even if they recur.",
+   "fix": "一部に限られた効果や、より小さな効果があるかどうか。"
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
+   "segment": 64,
+   "problem": "「事前に定めた検証です」 reads as if the follow-up test has already been specified. The English describes a possible test whose method would be set in advance.",
+   "fix": "検証方法を事前に定めたうえで、同じ期間を対象に、個々のマイニングプールを追跡する方法です。"
+  },
+  {
+   "id": "F23",
+   "severity": "critical",
+   "segment": 67,
+   "problem": "「どう依存するか」 can presuppose that successive periods are dependent. The English leaves that dependence possible, not established.",
+   "fix": "ある期間が次の期間と依存関係にある可能性はモデルに組み込んでいないため、そのような依存関係が区間にどの程度影響するかはわかりません。"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {},
+ "read_segments": [
+  "b9978765a4c5",
+  "7a577c6929df",
+  "1075c41feaa1",
+  "d1e21844c188",
+  "da23b181fb32",
+  "5b3cc5424bb8",
+  "3f33ac8ef8c2",
+  "dfe58a27bb72",
+  "75f9fe164856",
+  "dde72adf3f1f",
+  "7e9a47629f9f",
+  "485c03ddf335",
+  "37314e39e2b1",
+  "95a2b13e6c03",
+  "523b12e3e207",
+  "2302fd4462bf",
+  "aae80cec6607",
+  "df278131ec1a",
+  "939665ee771e",
+  "7c618e9776fa",
+  "db8b7495cad4",
+  "890baf12e315",
+  "5cfa648683e3",
+  "fb266a9d162f",
+  "208163cdb754",
+  "5d35da9078e0",
+  "122d31b93389",
+  "1c8b1840c765",
+  "b761324e350c",
+  "895e32b65acd",
+  "15ee64ee77ed",
+  "87d96bf92bee",
+  "6439adcbf29a",
+  "874e30f7ae0a",
+  "cb4fbab6bf6f",
+  "4af67147bae6",
+  "1b880cf714bd",
+  "9dbf992ede8f",
+  "01507bd7be9b",
+  "eac9d1c45810",
+  "cecce1aa2bd6",
+  "cf3354295666",
+  "76cf2c0d93b9",
+  "0068fbc95aea",
+  "98cf0467c6ff",
+  "2a1ca1158b2c",
+  "00d98dc5f0a8",
+  "f8683c503443",
+  "5f82e4b62c13",
+  "8c249a7a1fcd",
+  "41cac555e9f2",
+  "115138d17b1d",
+  "d26312a08db2",
+  "84f5724deca7",
+  "fcf88d51c3f5",
+  "ce6626669f24",
+  "bdf8bae27639",
+  "6a03ef96be59",
+  "1d7f5128ece6",
+  "49e279b07c8b",
+  "311b701d3e44",
+  "b24ab2d0ce65",
+  "65c5f324e463",
+  "d399e5d763e4",
+  "6fe662ecfb66",
+  "fcffd8fb8b2a",
+  "fb4323fd1244",
+  "05dbbd64e16a",
+  "95905bef6a1f"
+ ]
+}

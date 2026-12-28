@@ -35,3 +35,22 @@ Only after the fixes below. The Hindi needs to distinguish ready-made references
 
 - The official Hindi title on the linked study page and the exact label shown for “Cite this study” on Hindi study pages were not supplied.
 - The bibliography entry and the Python example and its output, introduced in segments 18 and 28–29, were not included in the numbered material.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [10, 19, 26, 35] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The Hindi needs to make clear who can cite the research, that the RIS download replaces the copy-and-paste steps, and that the study counted amounts that were already round rather than amounts that someone rounded.
+
+- **F12** (major, segment 10): “शिक्षाविद” commonly means an education specialist. “Academic” here refers more broadly to someone in academia, regardless of field.  
+  Proposed fix: <b>इसके लिए आपका अकादमिक जगत से जुड़ा होना ज़रूरी नहीं है।</b>
+- **F13** (major, segment 10): “उसे साक्ष्य तक वापस खोज सकते हैं” is a literal calque that obscures what the citation does: it lets readers reach the evidence behind the finding.  
+  Proposed fix: अगर आप किसी लेख, रिपोर्ट, प्रस्तुति या पोस्ट में कोई निष्कर्ष इस्तेमाल करते हैं, तो उद्धरण की मदद से पाठक उस निष्कर्ष के पीछे के साक्ष्य तक पहुँच सकते हैं।
+- **F14** (major, segment 10): “तो उसी जगह से <b>RIS</b> फ़ाइल डाउनलोड करें” omits “instead,” leaving it unclear whether downloading the file replaces the preceding copy-and-paste steps or comes after them.  
+  Proposed fix: Zotero, Mendeley या EndNote इस्तेमाल करते हैं? तो उद्धरण कॉपी करके चिपकाने के बजाय उसी जगह से <b>RIS</b> फ़ाइल डाउनलोड करें।
+- **F15** (major, segment 26): “बिना किसी पूर्व पुष्टि-डिज़ाइन के देखा या खंगाला गया था” obscures the defining distinction: the finding was noticed or investigated without a plan for confirming it having been set beforehand.  
+  Proposed fix: कोई <b>अन्वेषणात्मक</b> निष्कर्ष ऐसा निष्कर्ष है जिस पर ध्यान गया या जिसकी पड़ताल की गई, लेकिन जिसकी पुष्टि के लिए पहले से कोई योजना तय नहीं थी।
+- **F16** (major, segment 26): “एक सावधान अध्ययन” is a literal calque: the English refers to a study conducted carefully, not to the study itself exercising caution.  
+  Proposed fix: किसी व्याख्या को ऐसे उद्धृत करना मानो वह जाँचा हुआ परिणाम हो, सावधानी से किए गए किसी अध्ययन को ग़लत ढंग से उद्धृत करने का सबसे आम तरीका है।
+- **F17** (major, segment 35): “राशियों के डॉलर में गोल होने की दर” can sound like a rate at which amounts become round in dollars. The study counts observed amounts that are round in dollars and compares how often they occur with amounts at each sat increment.  
+  Proposed fix: अध्ययन में पाया गया कि छोटे आउटपुट में डॉलर के हिसाब से गोल राशियाँ उन राशियों से ज़्यादा बार मिलीं जो 10,000 sat के गुणज थीं, लेकिन उन राशियों से ज़्यादा बार नहीं मिलीं जो 1,000 sat के गुणज थीं।

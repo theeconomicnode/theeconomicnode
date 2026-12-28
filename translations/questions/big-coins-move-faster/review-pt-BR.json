@@ -78,6 +78,46 @@
    "segment": 13,
    "problem": "The citation keeps “In 2014–25, big coins were spent more, but less so lately” in English but omits the required Portuguese title in square brackets, leaving Portuguese readers without the meaning of the linked headline.",
    "fix": "Escrito a partir do estudo <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately [Em 2014–25, as moedas grandes de bitcoin foram gastas com mais frequência, mas a diferença diminuiu no período mais recente]</a>, 14 de dezembro de 2026."
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Cerca de 39 vezes mais vezes” does not clearly express a frequency ratio. The English says the frequency was about 39 times the comparison frequency, not 39 times more than it.",
+   "fix": "Replace “cerca de 39 vezes mais vezes do que o das menores moedas” with “com cerca de 39 vezes a frequência observada para o bitcoin nas menores moedas”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “foi gasto” can be read as payment or expenditure. Here it means the bitcoin was moved, whether or not anyone was paid.",
+   "fix": "Replace “foi gasto” with “foi gasto (isto é, movimentado, não necessariamente em um pagamento)”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Sobre a blockchain pública do Bitcoin” makes the blockchain sound like the subject of every analysis rather than the source of the data.",
+   "fix": "Usamos dados da blockchain pública do Bitcoin para fazer análises voltadas a uma única pergunta.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Uma nota curta sobre o método, os dados e o código” reads as one note about all three. The English promises three deliverables: a short methods note, the data, and the code.",
+   "fix": "Uma análise focada trata de uma única pergunta, segue um método explicitado e é entregue com uma breve nota metodológica, os dados e o código.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Veja os tamanhos” does not tell Brazilian readers what is being sized. The link is to options for the scope of the commissioned work.",
+   "fix": "<a href=\"/work-with-us/\">Veja as opções de escopo e exemplos de perguntas</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -90,7 +130,12 @@
   "F5": "rejected: repeat of F3 on the same sentence; mirrors the English definition.",
   "F6": "rejected: \"39 vezes mais vezes\" renders \"39 times as often\" and \"para a mesma quantidade de bitcoin\" is kept; numbers 39 and 100 match.",
   "F7": "rejected: the link text keeps the English study title as published and the date, as the English page does; adding a bracketed gloss is a style choice, with no claim or number affected.",
-  "F1": "fixed: text edited 2026-12-25 (\"39 vezes mais vezes\" now says frequency, as the English \"39 times as often\", so the ratio is not read as an amount); the edited segment goes to the next minimal-diff review"
+  "F1": "fixed: text edited 2026-12-25 (\"39 vezes mais vezes\" now says frequency, as the English \"39 times as often\", so the ratio is not read as an amount); the edited segment goes to the next minimal-diff review",
+  "F10": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F11": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F12": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F8": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
+  "F9": "rejected: superseded, this string has changed since this review; the changed text gets its own review"
  },
  "carried_over": [
   {
@@ -100,7 +145,8 @@
    "delta": [
     2
    ],
-   "reason": "Reworded card text (PR 1194)"
+   "reason": "Reworded card text (PR 1194)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "76b6b941fda99c0b2053fed4ceeb633412de70c39ed0d562af1b06aba197c384",
@@ -109,7 +155,8 @@
    "delta": [
     2
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "fc28b653068632e1449a2810b28b187b6694b3d591f3d1fae89dc412965dc2e0",
@@ -118,7 +165,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "b4f42daba6f0e95879e1425df736623dd37623aa547bd7b9341f017a09cbd750",
@@ -129,7 +177,50 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "44e33a190102",
+  "61a3407bf872",
+  "07674c4c87b2",
+  "ebaad0ace6cc",
+  "32117a3da997",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "0301748d946d",
+  "4ef529c93f7d",
+  "5b202f0e1f86",
+  "645a29a2ee0b",
+  "7f1047c462e9",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "f93d82af9e6d",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12036,
+   "tokens_out": 1776,
+   "cost_usd": 0.0209,
+   "verdict": "Only after the fixes below. The description needs to state the frequency ratio unambiguously and distinguish bitcoin movement from payment. The offer also needs to make clear what data the analyses use, what clients receive, and what options the link leads to.",
+   "findings": [
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12"
+   ]
   }
  ]
 }

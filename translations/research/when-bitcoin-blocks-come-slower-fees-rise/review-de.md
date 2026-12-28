@@ -30,3 +30,30 @@ Only after the fixes below. The German description omits where the fee response 
 - The excerpts do not define exactly what the lower and upper H3 bounds in segment 130 represent.
 - Segment 197 does not explicitly say that 2.9 is an absolute value; segment 130 reports the signed estimate as −2.89, which supports the German reading.
 - The excerpts do not show whether «sats» was glossed at its first use on the page.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 3, 10, 13, 14, 15, 17, 21, 23, 24, 26, 27, 28, 31, 32, 33, 35, 38, 40, 44, 48, 53, 68, 79, 87, 117, 118, 119, 120, 121, 122, 123, 124, 125, 133, 143, 166, 174, 214, 230, 232, 239, 241, 243, 249, 250, 251, 257, 278, 283, 284] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Publish as a labelled German translation only after the fixes below. The current wording changes what is counted in two places, obscures an unresolved question in the standalone description, and makes some statistical qualifications harder to recover.
+
+- **F8** (major, segment 2): “Bei langsameren Blöcken” can suggest that individual blocks were slower to process. The finding concerns how often new blocks arrived.  
+  Proposed fix: 2016–2024 lagen die Bitcoin-Gebühren tendenziell höher, wenn seltener neue Blöcke hinzukamen; niedrige Gebühren stiegen prozentual am stärksten.
+- **F9** (critical, segment 2): “Volle Blöcke, große Mining-Gruppen: offen” names two topics but omits what remained unresolved: whether either played a role. The description must convey that limitation on its own.  
+  Proposed fix: Ob volle Blöcke oder große Gruppen von Minern eine Rolle spielten, blieb ungeklärt.
+- **F10** (major, segment 23): In a standalone chart title, “mittlere Gebühr” can be read as the arithmetic mean. “Mid-range” refers to the typical fee, as the chart labels specify.  
+  Proposed fix: Die typische Bitcoin-Gebühr lag bei 10 % weniger Transaktionsbündeln pro Tag etwa 36 % höher
+- **F11** (major, segment 119): “Bitcoins Miner könnten gemeinsam bremsen” leaves out what they could slow down. In the English title, “it” refers to Bitcoin, not to the miners’ own activity.  
+  Proposed fix: [Die Miner von Bitcoin könnten das Netzwerk gemeinsam verlangsamen. Haben sie es getan?]
+- **F12** (major, segment 120): The link replaces “On Bitcoin, small coins carry far more fees than value” with German. The glossary requires the exact English title followed by the German translation in square brackets. The current German wording can also be read as saying that the fees exceed the coins’ value, rather than comparing shares.  
+  Proposed fix: <b>Gibt Kontext zu:</b> <a href="/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/">On Bitcoin, small coins carry far more fees than value</a> [Bei Bitcoin ist der Anteil kleiner Coins an den Gebühren weit größer als ihr Anteil am Wert].
+- **F13** (critical, segment 124): “Mehr Bitcoin ausgegeben” changes a finding about how often large coins were spent into a finding about the amount of bitcoin spent. “Im genannten Zeitraum” also drops 2014–25 from the German title and can point to 2023–25 in the preceding question.  
+  Proposed fix: [2014–25 wurden große Bitcoin-Coins häufiger ausgegeben, zuletzt war der Unterschied aber geringer].
+- **F14** (critical, segment 125): “Coins unter 0,01 BTC” replaces the specified unit of analysis, transaction outputs, with coins.  
+  Proposed fix: Werden Outputs unter 0,01 BTC in den zweiwöchigen Perioden mit den niedrigsten Gebührensätzen häufiger ausgegeben, wenn man ihr Alter berücksichtigt?
+- **F15** (major, segment 239): “Nacheinander jedes Jahr … weggelassen” can suggest that removals accumulated. “Die gemeinsame Schätzung” does not make clear that the check concerns the estimate for the full period, not separate annual estimates.  
+  Proposed fix: Auch wenn wir jeweils eines der Jahre von 2016 bis 2024 wegließen, lagen die Gebührensätze weiterhin höher, wenn Blöcke langsamer kamen. Damit prüfen wir die Schätzung für den gesamten Untersuchungszeitraum; das sind keine Schätzungen für einzelne Jahre.
+- **F16** (critical, segment 278): “Eine Reaktion nahe null und unsicher” makes “unsicher” sound like a quality of the fee’s actual response. The English qualifies the estimate: it was near zero and uncertain.  
+  Proposed fix: In diesen beiden Jahren wurde die Reaktion der typischen Gebühr auf das Blocktempo auf einen Wert nahe null geschätzt, allerdings mit Unsicherheit (26 Periodenpaare; etwa 0 % je 1 % Änderung, grob −1 bis +1), und 24 der 26 Paare stammen aus 2025.
+- **F17** (major, segment 278): “Keine der beiden Zahlen” leaves readers to pick two values from several counts and percentage estimates. The English refers specifically to the two counts. “Es zeigt nicht” then leaves the subject of the limitation unclear.  
+  Proposed fix: Keine der beiden Zählungen zeigt, dass eine Untergrenze bindend war. Aus den Zählungen geht weder hervor, dass die Gebühren nicht hätten reagieren können, noch dass die Untergrenze die geschätzte Reaktion nahe null verursacht hat.

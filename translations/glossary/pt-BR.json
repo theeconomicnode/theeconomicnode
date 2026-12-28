@@ -965,7 +965,7 @@
   {
    "kind": "text",
    "en": "Fee share to held share, by coin size<a class=\"perm\" href=\"#fee-share-to-held-share-ratio\" aria-label=\"Link to Fee share to held share, by coin size\">#</a>",
-   "tr": "Parcela das taxas em relação à parcela detida, por tamanho de moeda<a class=\"perm\" href=\"#fee-share-to-held-share-ratio\" aria-label=\"Link to Fee share to held share, by coin size\">#</a>"
+   "tr": "Razão entre a parcela das taxas e a parcela do total de bitcoin, por faixa de valor das moedas de bitcoin<a class=\"perm\" href=\"#fee-share-to-held-share-ratio\" aria-label=\"Link to Fee share to held share, by coin size\">#</a>"
   },
   {
    "kind": "attr",
@@ -980,7 +980,7 @@
   {
    "kind": "text",
    "en": "If a group of coins holds 1 in every 100 bitcoin, you might expect it to account for 1 in every 100 of the fees. This number says how many times more than that it did: 100 means 100 times as many.",
-   "tr": "Se um grupo de moedas detém 1 em cada 100 bitcoin, seria de esperar que respondesse por 1 em cada 100 das taxas. Este número diz quantas vezes mais do que isso ele respondeu: 100 significa 100 vezes mais."
+   "tr": "Se um grupo de moedas de bitcoin contém 1 de cada 100 unidades de bitcoin, poderíamos esperar que a ele correspondesse 1 de cada 100 unidades do valor total das taxas. Este número indica a razão entre a proporção observada e a esperada: 100 significa que a proporção observada foi 100 vezes a esperada."
   },
   {
    "kind": "text",
@@ -1010,7 +1010,7 @@
   {
    "kind": "text",
    "en": "A coin is not an owner and a fee belongs to a transaction. The fee side counts spending and the holding side counts sitting, so the ratio is not a fee bill per person.",
-   "tr": "Uma moeda não é um dono, e uma taxa pertence a uma transação. O lado das taxas conta gastos e o lado do valor detido conta moedas paradas, então a razão não é uma conta de taxas por pessoa."
+   "tr": "Uma moeda de bitcoin não é um proprietário, e a taxa pertence à transação. O lado das taxas considera as movimentações das moedas, enquanto o outro lado considera o valor em bitcoin contido nas moedas ainda não gastas. Por isso, a razão não indica quanto cada pessoa pagou em taxas."
   },
   {
    "kind": "text",
@@ -1020,7 +1020,7 @@
   {
    "kind": "text",
    "en": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a>",
-   "tr": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">No Bitcoin, as moedas de bitcoin pequenas carregam muito mais taxas do que valor</a>"
+   "tr": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a> [Às moedas de bitcoin de baixo valor corresponde uma proporção muito maior das taxas do que do valor total]"
   },
   {
    "kind": "text",
@@ -1560,7 +1560,7 @@
   {
    "kind": "text",
    "en": "Revealed multisig share, by coin size<a class=\"perm\" href=\"#revealed-multisig-share\" aria-label=\"Link to Revealed multisig share, by coin size\">#</a>",
-   "tr": "Proporção multisig revelada, por tamanho de moeda<a class=\"perm\" href=\"#revealed-multisig-share\" aria-label=\"Link to Revealed multisig share, by coin size\">#</a>"
+   "tr": "Por faixa de valor das moedas de bitcoin: proporção em que se revelou uma regra de assinatura com várias chaves<a class=\"perm\" href=\"#revealed-multisig-share\" aria-label=\"Link to Revealed multisig share, by coin size\">#</a>"
   },
   {
    "kind": "attr",
@@ -1569,8 +1569,8 @@
   },
   {
    "kind": "text",
-   "en": "Spending · Registry <a href=\"/methods/measures/#revealed-multisig-share-by-coin-size\">version 1</a>, December 29, 2026",
-   "tr": "Gasto · Registro <a href=\"/methods/measures/#revealed-multisig-share-by-coin-size\">versão 1</a>, 29 de dezembro de 2026"
+   "en": "Spending · Registry <a href=\"/methods/measures/#revealed-multisig-share-by-coin-size\">version 1</a>, December 22, 2026",
+   "tr": "Gasto · Registro <a href=\"/methods/measures/#revealed-multisig-share-by-coin-size\">versão 1</a>, 22 de dezembro de 2026"
   },
   {
    "kind": "text",
@@ -1585,7 +1585,7 @@
   {
    "kind": "text",
    "en": "For each period and size band: the share of single-coin spends whose revealed lock is classified as multisig (2-of-2, 2-of-3 or another m-of-n pattern) by the study&#x27;s frozen classifier. Bands by the coin&#x27;s value in bitcoin: under 0.01, 0.01 to 0.1, 0.1 to 1, 1 to 10, 10 to 100, and 100 or more. Each spend counts once.",
-   "tr": "Para cada período e faixa de tamanho: a proporção dos gastos de uma única moeda cujo bloqueio revelado é classificado como multisig (2 de 2, 2 de 3 ou outro padrão m de n) pelo classificador congelado do estudo. Faixas pelo valor da moeda em bitcoin: abaixo de 0,01, de 0,01 a 0,1, de 0,1 a 1, de 1 a 10, de 10 a 100 e 100 ou mais. Cada gasto conta uma vez."
+   "tr": "Para cada período e faixa de tamanho: entre as moedas de bitcoin gastas em transações que gastaram uma única moeda, a proporção com regra de gasto revelada que o classificador congelado do estudo classifica como multisig (2 de 2, 2 de 3 ou outro padrão m de n). As faixas são definidas pelo valor da moeda em bitcoin: abaixo de 0,01, de 0,01 a 0,1, de 0,1 a 1, de 1 a 10, de 10 a 100 e 100 ou mais. Cada ocorrência é contada uma vez."
   },
   {
    "kind": "text",
@@ -1605,7 +1605,7 @@
   {
    "kind": "text",
    "en": "It reads the written lock, not how many keys signed. Taproot can hide multisig spends, most in 2023 to 2025. A coin is not a holding, and only spent coins are seen.",
-   "tr": "Ela lê o bloqueio escrito, não quantas chaves assinaram. O Taproot pode ocultar gastos multisig, sobretudo de 2023 a 2025. Uma moeda não é uma posse, e só se veem as moedas gastas."
+   "tr": "A medida lê a regra de gasto registrada, não quantas chaves assinaram. O Taproot pode ocultar gastos multisig, sobretudo de 2023 a 2025. Uma moeda de bitcoin não equivale ao total de bitcoin de um detentor, e só se veem as moedas gastas."
   },
   {
    "kind": "text",
@@ -1645,7 +1645,7 @@
   {
    "kind": "text",
    "en": "Out of every 100 coins counted, how many are worth close to a round figure (like 500 or 5,000) in a given currency, after taking away the number that luck alone would give.",
-   "tr": "De cada 100 moedas contadas, quantas valem quase um valor redondo (como 500 ou 5.000) em uma determinada moeda, depois de descontar o número que o acaso sozinho daria."
+   "tr": "De cada 100 moedas de bitcoin contadas, quantas têm um valor próximo de um número redondo (como 500 ou 5.000) na moeda de referência, depois de descontar o número esperado apenas pelo acaso."
   },
   {
    "kind": "text",
@@ -1675,7 +1675,7 @@
   {
    "kind": "text",
    "en": "Coins, not payments. A net excess over chance, not a count of coins we identified. Setting aside dollar look-alikes removes part of each currency&#x27;s window, which the chance estimate corrects for.",
-   "tr": "Moedas, não pagamentos. Um excesso líquido sobre o acaso, não uma contagem de moedas que identificamos. Pôr de lado os semelhantes do dólar remove parte da janela de cada divisa, o que a estimativa do acaso corrige."
+   "tr": "Moedas de bitcoin, não pagamentos. Trata-se de um excedente em relação ao esperado pelo acaso, não de uma contagem de moedas identificadas individualmente. Excluir as moedas cujo valor em dólares está próximo de um número redondo elimina parte da faixa analisada em cada moeda de referência, e a estimativa do que ocorreria por acaso leva essa exclusão em conta."
   },
   {
    "kind": "text",
@@ -1965,7 +1965,7 @@
   {
    "kind": "text",
    "en": "Share of coins costing more to add than they hold<a class=\"perm\" href=\"#share-of-coins-costing-more-than-they-hold\" aria-label=\"Link to Share of coins costing more to add than they hold\">#</a>",
-   "tr": "Proporção de moedas que custam mais para acrescentar do que contêm<a class=\"perm\" href=\"#share-of-coins-costing-more-than-they-hold\" aria-label=\"Link to Share of coins costing more to add than they hold\">#</a>"
+   "tr": "Proporção de moedas de bitcoin cujo custo de inclusão como entrada em uma transação supera o valor que contêm<a class=\"perm\" href=\"#share-of-coins-costing-more-than-they-hold\" aria-label=\"Link to Share of coins costing more to add than they hold\">#</a>"
   },
   {
    "kind": "attr",
@@ -1980,7 +1980,7 @@
   {
    "kind": "text",
    "en": "For each signature type and fee rate: the share of coins whose value is at most the fee for adding one input of that type to a transaction (fee rate times input virtual size), counted from the unspent-output set at one block, with each coin priced at one fixed fee rate; also the share of all bitcoin those coins hold, and the share newly past that line compared with every coin priced as Taproot or at its own current type.",
-   "tr": "Para cada tipo de assinatura e valor de taxa: a proporção de moedas cujo valor é, no máximo, a taxa para acrescentar a uma transação uma entrada desse tipo (taxa por unidade de tamanho vezes o tamanho virtual da entrada), contada a partir do conjunto de saídas não gastas em um bloco, com cada moeda avaliada a uma única taxa fixa; também a proporção de todo o bitcoin que essas moedas contêm, e a proporção que passa pela primeira vez dessa linha em comparação com avaliar todas as moedas como Taproot ou pelo seu próprio tipo atual."
+   "tr": "Para cada tipo de assinatura e taxa por byte: a proporção de moedas cujo valor é, no máximo, a taxa para acrescentar uma entrada desse tipo a uma transação (taxa por byte multiplicada pelo tamanho virtual da entrada). A proporção é calculada a partir do conjunto de saídas não gastas em um bloco, com cada moeda avaliada a uma única taxa por byte fixa. A medida também inclui a proporção de todo o bitcoin contida nessas moedas e a proporção de moedas que passam a atender ao critério em relação a cada cenário de referência: avaliar todas como Taproot ou avaliar cada uma segundo seu tipo atual."
   },
   {
    "kind": "text",
@@ -2000,7 +2000,7 @@
   {
    "kind": "text",
    "en": "<code class=\"f\">share(scheme, fee rate) = #coins with value &lt;= fee rate x input virtual size / #coins at the snapshot (coins inside a value band placed evenly on a log scale)</code>",
-   "tr": "<code class=\"f\">proporção(esquema, taxa) = nº de moedas com valor &lt;= taxa x tamanho virtual da entrada / nº de moedas no instantâneo (moedas dentro de uma faixa de valor distribuídas de modo uniforme em escala logarítmica)</code>"
+   "tr": "<code class=\"f\">share(scheme, fee rate) = #coins with value &lt;= fee rate x input virtual size / #coins at the snapshot (coins inside a value band placed evenly on a log scale)</code>"
   },
   {
    "kind": "text",
@@ -2010,7 +2010,7 @@
   {
    "kind": "text",
    "en": "The marginal input cost of one more input, not the cost of spending a coin alone; one fixed fee price; draft signature sizes and an assumed spend layout; a coin is not an owner.",
-   "tr": "O custo marginal de mais uma entrada, não o custo de gastar uma moeda sozinha; um único preço de taxa fixo; tamanhos de assinatura provisórios e um formato de gasto presumido; uma moeda não é um dono."
+   "tr": "O custo marginal de acrescentar uma entrada, não o custo de uma transação que gasta apenas uma moeda; uma única taxa por byte, mantida fixa; tamanhos provisórios de assinatura e uma estrutura presumida para a transação de gasto; uma moeda não é um proprietário."
   },
   {
    "kind": "text",
@@ -2095,17 +2095,17 @@
   {
    "kind": "text",
    "en": "Six-confirmation bunching<a class=\"perm\" href=\"#six-confirmation-bunching\" aria-label=\"Link to Six-confirmation bunching\">#</a>",
-   "tr": "Agrupamento em seis confirmações<a class=\"perm\" href=\"#six-confirmation-bunching\" aria-label=\"Link to Six-confirmation bunching\">#</a>"
+   "tr": "Concentração de moedas de bitcoin gastas por volta de seis confirmações<a class=\"perm\" href=\"#six-confirmation-bunching\" aria-label=\"Link to Six-confirmation bunching\">#</a>"
   },
   {
    "kind": "attr",
    "en": "Link to Six-confirmation bunching",
-   "tr": "Link para Agrupamento em seis confirmações"
+   "tr": "Link para Concentração de moedas de bitcoin gastas por volta de seis confirmações"
   },
   {
    "kind": "text",
-   "en": "Spending · Registry <a href=\"/methods/measures/#six-confirmation-bunching\">version 1</a>, December 29, 2026",
-   "tr": "Gasto · Registro <a href=\"/methods/measures/#six-confirmation-bunching\">versão 1</a>, 29 de dezembro de 2026"
+   "en": "Spending · Registry <a href=\"/methods/measures/#six-confirmation-bunching\">version 1</a>, December 21, 2026",
+   "tr": "Gasto · Registro <a href=\"/methods/measures/#six-confirmation-bunching\">versão 1</a>, 21 de dezembro de 2026"
   },
   {
    "kind": "text",

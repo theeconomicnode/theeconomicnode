@@ -1,7 +1,7 @@
 {
  "page": "/research/",
  "lang": "ko",
- "translation_sha256": "e2dfbbfd106ed19b8f6eb7b03f969cf290a7930bec3f8fba8a9a42b75c329c0f",
+ "translation_sha256": "c3b4b58c9794dff876aaa6bffede4dff82fd9941e18b40a51dd729dc77000f62",
  "source_sha256": "9bdb61c4aa6ced784f999f016f8d241f5eb34a096d29777ec4b0381f63ea9d2d",
  "round": 1,
  "reviewer": "openai",
@@ -92,6 +92,22 @@
    "segment": 26,
    "problem": "“노트 자체에 있다고 밝힌 경우” makes the note the place where the materials are said to be. In the English, the note itself is where their inclusion must be disclosed.",
    "fix": "프로토콜, 데이터 또는 코드는 노트 자체에서 제공한다고 명시한 경우에만 포함됩니다."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“기대보다 적게 나온 결과” can be read as meaning that fewer results came out than expected. In the English, “less than we expected” describes what the studies found, not how many results they produced.",
+   "fix": "아무것도 발견하지 못했거나 발견한 바가 예상에 못 미친 결과도 함께 실려 있습니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“프로토콜에 따라 점검한” says the check followed the protocol, but does not say that the findings were tested against the criteria set in it before the run.",
+   "fix": "실행 전에 확정한 프로토콜의 기준으로 검증한 독자적인 실증 발견입니다.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -104,7 +120,9 @@
   "F7": "rejected: the Korean lists the aggregate data sets and the code that rebuilds every chart and table in the same order as the English; meaning preserved",
   "F8": "rejected: the Korean keeps the English structure (notes are checked against public sources and approved); meaning preserved, wording preference",
   "F9": "rejected: \"노트 자체에 있다고 밝힌 경우\" renders \"only where the note itself says so\"; meaning preserved, wording preference",
-  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F10": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F11": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -114,7 +132,8 @@
    "delta": [
     8
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "ecb9e9b7bc2de02b427f1fe58f7d2e3d3a6f8f5e449cd06152b3a9fba8321e7f",
@@ -124,7 +143,70 @@
     10,
     12
    ],
-   "reason": "Not findings reworded to It holds no findings (writing-tells fix)"
+   "reason": "Not findings reworded to It holds no findings (writing-tells fix)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "e2dfbbfd106ed19b8f6eb7b03f969cf290a7930bec3f8fba8a9a42b75c329c0f",
+   "date": "2026-12-28",
+   "segments": 2,
+   "delta": [
+    4,
+    8
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "cb1e7ef8ffba",
+  "56795de3d3da",
+  "b2684c5cd71c",
+  "42f6fa6cabf4",
+  "ac587c382437",
+  "78e1f767cc31",
+  "f3277f9f3eaa",
+  "417ace406d12",
+  "1836e998e15c",
+  "c19148c8ed69",
+  "5e9b78a7aa91",
+  "b1c7250fd4b5",
+  "67adfee28421",
+  "cf09e6d471e5",
+  "deda9e7e5236",
+  "80281e96262a",
+  "07b97b0a7fee",
+  "42a76ce8d71c",
+  "f4afe404309e",
+  "903e5dac9f93",
+  "9be029ddd459",
+  "83a8cac7f0e9",
+  "d04fdaee6453",
+  "b21e301398b3",
+  "6792ef0a77cf",
+  "611fbf33af08",
+  "b4f59ece9d0f",
+  "6ebeb213d1f0",
+  "8f97f56572b0"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    4,
+    8,
+    10,
+    12
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12072,
+   "tokens_out": 1535,
+   "cost_usd": 0.0197,
+   "verdict": "Only after the fixes below. The translation should clarify which below-expectation results are listed and how the pre-set protocol was used to test findings.",
+   "findings": [
+    "F10",
+    "F11"
+   ]
   }
  ]
 }

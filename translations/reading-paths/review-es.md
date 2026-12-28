@@ -49,3 +49,48 @@ Only after the fixes below. The translation weakens a disclosure about what the 
 
 - Whether the separately translated attributes in segments 13–15 replace the English tooltips shown in segment 12 on the rendered page.
 - Whether the cited study titles and the repeated section label «Lo que no muestra» exactly match the titles and headings on the destination pages, which were not supplied.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [12, 15, 21, 29, 32, 33, 34, 35, 42, 44, 49, 50, 51, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 73, 85] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The translation overstates the role of rewards and rules, obscures several measured comparisons, and weakens a limitation about what the blockchain record can show.
+
+- **F19** (critical, segment 15): “Determinan” asks whether rewards and rules dictate what happens. “Shape” asks whether they influence it.  
+  Proposed fix: ¿Las recompensas y las reglas influyen en lo que ocurre en Bitcoin?
+- **F20** (major, segment 21): “Con un tamaño de escalón” does not tell a standalone reader that the comparison changes with the interval used to identify round amounts.  
+  Proposed fix: En 2025, con un determinado intervalo de redondeo, los importes redondos en dólares fueron más frecuentes que los importes redondos en bitcoin; con un intervalo más pequeño, fueron menos frecuentes.
+- **F21** (major, segment 32): “Bloqueos con más claves” can suggest that the coins are blocked, rather than that the conditions for spending them specify more keys.  
+  Proposed fix: [¿Las monedas de bitcoin de mayor importe tienen condiciones de gasto que especifican más claves?]
+- **F22** (critical, segment 33): “Más de cuatro veces más a menudo” can be read as an increase of more than four times the comparison frequency. The English says the frequency itself was more than four times as high.  
+  Proposed fix: con una frecuencia superior a cuatro veces la observada en las monedas de importe diminuto
+- **F23** (major, segment 33): “Gastadas por separado” does not make clear that each coin was spent without other coins in the same transaction. “Un bloqueo con varias claves” also drops the observable feature: the spending condition named the keys.  
+  Proposed fix: En Bitcoin, las monedas de importe mediano que se gastaron sin otras monedas en la misma transacción mostraron una condición de gasto que especificaba varias claves
+- **F24** (major, segment 34): “Un bloqueo que nombra varias claves” obscures what the study looks for: a condition for spending the coin that specifies multiple keys.  
+  Proposed fix: ¿las monedas de bitcoin de mayor importe tienen con más frecuencia una condición de gasto que especifica varias claves?
+- **F25** (major, segment 35): “Su bloqueo” can be read as a state in which the coin was blocked. The limitation concerns whether its spending condition measures how secure the coin was.  
+  Proposed fix: y su condición de gasto no mide qué tan segura estaba la moneda.
+- **F26** (major, segment 42): “Cayeron en cifras redondas” and “atrajeron un exceso mucho menor” obscure what was more frequent and what it was compared with. The second clause should carry forward the comparison with nearby amounts.  
+  Proposed fix: Entre 2020 y noviembre de 2026, los importes de bitcoin inferiores a 10 000 dólares estadounidenses coincidieron más a menudo con cifras redondas en dólares que con cifras cercanas a ellas. En euros, yenes, libras y yuanes, la diferencia de frecuencia a favor de las cifras redondas fue mucho menor.
+- **F27** (major, segment 50): “En el extremo barato” does not identify what was low. The largest percentage increase was at the low end of the fee-rate distribution.  
+  Proposed fix: y el mayor aumento porcentual se observó en las tasas de comisión más bajas.
+- **F28** (critical, segment 51): “No podemos mostrar que ningún minero retenga” can be read as saying the study cannot show that any miner withheld space. The English says the study cannot rule out withholding.  
+  Proposed fix: <b>Lo que no muestra:</b> No podemos descartar que algún minero retenga espacio de bloque. Si un grupo de mineros lo hiciera, estos totales podrían no reflejarlo.
+- **F29** (major, segment 56): “Ese repunte” can suggest a rise over calendar time. The finding is about an excess over the expected number of coins spent at about one hour, and how much of that excess remained by 2025.  
+  Proposed fix: Durante los cuatro años a partir de 2015, en Bitcoin se gastaron más monedas de lo esperado alrededor de una hora después de que llegaran. Para 2025, solo quedaba una pequeña parte de ese exceso.
+- **F30** (critical, segment 58): “No puede demostrar” frames the limitation as an inability to prove that people waited. The English says the finding cannot show whether anyone waited at all.  
+  Proposed fix: <b>Lo que no muestra:</b> El registro de Bitcoin muestra monedas, no personas, así que este hallazgo no permite determinar si alguien esperó alguna vez una hora ni si ahora alguien espera menos.
+- **F31** (critical, segment 59): “Soportan muchas más comisiones que valor” can be read as saying that the fees exceeded the coins’ value or that the coins bore the cost. The finding compares the share of fees assigned to small coins with their share of total value.  
+  Proposed fix: [En Bitcoin, la proporción de las comisiones asignada a las monedas pequeñas fue mucho mayor que la proporción del valor total que representaban]
+- **F32** (critical, segment 60): “En cinco años analizados, 2018–25” can make 2018–25 look like the five-year sample itself, rather than the span containing the five tested years. “El bitcoin mantenido” also leaves the denominator unclear: the comparison is with the coins’ share of bitcoin held.  
+  Proposed fix: En Bitcoin, en cinco años analizados dentro del periodo 2018–25, la proporción de las comisiones asignada a las monedas de menos de 0.01 bitcoin fue de aproximadamente 60 a 140 veces la proporción del total de bitcoin en tenencia que contenían esas monedas.
+- **F33** (major, segment 61): “Soportan más que su parte de las comisiones” sounds like a claim about who bore the fees or what would be fair. The question compares an assigned fee share with a share of bitcoin held.  
+  Proposed fix: En Bitcoin, ¿a las monedas de menos de 0.01 bitcoin se les asigna una proporción de las comisiones mayor que la proporción del total de bitcoin en tenencia que representan?
+- **F34** (major, segment 63): The linked Spanish question replaces the publication’s English title. Citations to the project’s own studies must retain the exact English title and append the translation in square brackets.  
+  Proposed fix: <a class="pt" href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold?</a> [¿Costarían las nuevas firmas de Bitcoin más de lo que contienen las monedas diminutas?]
+- **F35** (major, segment 64): “Un único precio fijo de comisión” can sound like one flat total fee, while “la firma nueva más ligera” does not make clear that the comparison is about space. Together they obscure the model assumption and the signature being compared.  
+  Proposed fix: En un modelo con una sola tasa de comisión fija, la nueva firma que menos espacio ocuparía haría que, para casi la mitad de las monedas de bitcoin, todas diminutas, la comisión superara el importe que contienen.
+- **F36** (critical, segment 67): “Determinan” asks whether rewards and rules dictate what happens, a stronger claim than whether they shape it.  
+  Proposed fix: ¿Las recompensas y las reglas influyen en lo que ocurre en Bitcoin?
+- **F37** (major, segment 73): “Efectos menores que el tamaño que decidimos de antemano que importaría” leaves it unclear what “tamaño” refers to. The threshold is the magnitude of an effect judged meaningful in advance.  
+  Proposed fix: Tampoco puede descartar efectos de una magnitud inferior a la que fijamos de antemano como relevante.
