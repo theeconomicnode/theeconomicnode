@@ -128,7 +128,7 @@ def main():
     st = sub.add_parser('settle', help='record that a published page has settled (cold read done, nothing pending)')
     st.add_argument('path'); st.add_argument('--note', required=True, help='the cold read: who/what read it, and the outcome')
     c = sub.add_parser('check'); c.add_argument('--strict', action='store_true'); c.add_argument('--no-build', action='store_true')
-    c.add_argument('--base', help='ref of the base branch: translations that were complete there and went out of date only because this branch edits the English are WAIT (offline until retranslated), not FAIL (founder, Dec 21, 2026)')
+    c.add_argument('--base', help='ref of the base branch: translations that were complete there and went out of date only because this branch edits the English are WAIT (offline until retranslated), not FAIL (founder, Dec 21, 2026); so are translations already out of date on the base that this branch does not edit')
     ch = sub.add_parser('changes', help='the changed strings of a prepared page, before and after, for the translator')
     ch.add_argument('path'); ch.add_argument('--lang', nargs='+', default=list(T.LANGS)); ch.add_argument('--since', metavar='REF', default='origin/main')
     rs = sub.add_parser('resend', help='live translations whose changed strings no review has read'); rs.add_argument('--write', action='store_true')
@@ -205,10 +205,11 @@ def main():
                   f'{path} {" ".join(late)}')
         return
     if not a.no_build: build()
-    stale = set()
+    stale, behind = set(), set()
     if getattr(a, 'base', None):
-        res = english_changes(a.base)
+        res = english_changes(a.base, behind)
         if res: stale = {(pg, lg) for pg, langs in res[0] for lg in langs}
+    touched = touched_files(a.base) if getattr(a, 'base', None) else None
     fail = soft = 0
     for path in T.pages_with_translations():
         doc = T.source_doc(os.path.join(T.ROOT, 'dist'), path)
@@ -222,6 +223,8 @@ def main():
                 word = 'WAIT'; details = [held_note(path, lang)] + list(details)
             elif st == 'incomplete' and (path, lang) in stale:
                 word = 'WAIT'; details = ['English changed on this branch: the translation goes offline until the next translation pass'] + list(details)
+            elif st == 'incomplete' and T.tr_path(path, lang) in behind and touched is not None and os.path.relpath(T.tfile(path, lang), T.ROOT) not in touched:
+                word = 'WAIT'; details = ['already out of date on the base branch, and this branch does not edit the translation: the next translation pass refreshes it'] + list(details)
             if st in ('unreviewed', 'blocked') and lang in T.interim_langs(path): details = ['published as an INTERIM page (machine-translated, reviewed once; English is the official version; translations/interim.json)'] + list(details)
             print(f'{word} {T.tr_path(path, lang)}: {st}')
             for d in details[:8]: print('     ' + d)
@@ -235,6 +238,15 @@ def main():
         print('WAIT a review batch is pending (translations/_batch.json); the hourly workflow collects it'); soft = 1
     if fail: print('Mechanical check failed: fix the translations above (numbers, links, formatting or missing text).')
     sys.exit(1 if fail or (a.strict and soft) else 0)
+
+def touched_files(base):
+    """The files under translations/ this branch changes since it left base, or None when git cannot say (then nothing
+    is excused). A translation that is out of date and not in this set went out of date on the base branch, usually
+    because a study correction merged there: it must not turn every other pull request red (Dec 28, 2026)."""
+    r = subprocess.run(['git', '-c', 'core.quotePath=false', 'diff', '--name-only', '--no-renames', f'{base}...HEAD', '--', 'translations'],
+                       cwd=T.ROOT, capture_output=True, text=True)
+    if r.returncode: print(f'Cannot compare with {base}: {r.stderr.strip()[:200]}'); return None
+    return set(r.stdout.splitlines())
 
 def held_rules():
     """translations/held.json: languages whose study pages are held on purpose (founder, audit item T3, Dec 20, 2026, kept
@@ -270,7 +282,14 @@ def settle(path, note):
 
 ROUNDS_FACTOR = 1.0    # one review round only since Dec 23, 2026 (rounds 2-3 used to add about 45%; daily API audits, Dec 2026)
 
-def english_changes(base):
+def incomplete_at(root):
+    """The translations the checkout at root itself reports as out of date, judged by its own tools and its own build, as
+    a set of page paths (/es/data/); None when that check did not finish."""
+    r = subprocess.run([sys.executable, 'tools/translate/translate.py', 'check', '--no-build'], cwd=root, capture_output=True, text=True)
+    if r.returncode not in (0, 1) or not re.search(r'^(PASS|WAIT|FAIL) ', r.stdout, re.M) or 'Traceback' in r.stderr: return None
+    return set(re.findall(r'^(?:FAIL|WAIT) (\S+): incomplete$', r.stdout, re.M))
+
+def english_changes(base, behind=None):
     """Builds the English site at base and at this branch. Returns (lost, kept, cost) or None when the base cannot be
     built: lost = [(page, [langs])] for every translation complete at base that goes out of date here; kept = how many
     translations carried over (spelling, link or spacing edits only); cost = rough USD to review the lost ones again."""
@@ -283,6 +302,7 @@ def english_changes(base):
         if r.returncode: print(f'English-edit guard skipped: cannot check out {base} ({r.stderr.strip()[:200]})'); return None
         b = subprocess.run([sys.executable, 'build.py'], cwd=wt, capture_output=True, text=True)
         if b.returncode: print('English-edit guard skipped: build.py fails at the base'); return None
+        if behind is not None: behind |= incomplete_at(wt) or set()   # the caller wants what was already out of date there
         home = T.HOME_SRC
         lost, kept, cost = [], 0, 0.0
         for path in T.pages_with_translations():
