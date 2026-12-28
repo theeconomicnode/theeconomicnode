@@ -965,7 +965,7 @@
   {
    "kind": "text",
    "en": "Fee share to held share, by coin size<a class=\"perm\" href=\"#fee-share-to-held-share-ratio\" aria-label=\"Link to Fee share to held share, by coin size\">#</a>",
-   "tr": "Gebührenanteil zu Bestandsanteil, nach Coin-Größe<a class=\"perm\" href=\"#fee-share-to-held-share-ratio\" aria-label=\"Link to Fee share to held share, by coin size\">#</a>"
+   "tr": "Gebührenanteil im Verhältnis zum Anteil am Bitcoin-Bestand, nach Coin-Wert<a class=\"perm\" href=\"#fee-share-to-held-share-ratio\" aria-label=\"Link to Fee share to held share, by coin size\">#</a>"
   },
   {
    "kind": "attr",
@@ -980,7 +980,7 @@
   {
    "kind": "text",
    "en": "If a group of coins holds 1 in every 100 bitcoin, you might expect it to account for 1 in every 100 of the fees. This number says how many times more than that it did: 100 means 100 times as many.",
-   "tr": "Hält eine Gruppe von Coins 1 von je 100 Bitcoin, würde man erwarten, dass sie auch 1 von je 100 der Gebühren ausmacht. Diese Zahl sagt, wie viel mal mehr es tatsächlich war: 100 bedeutet das 100-Fache."
+   "tr": "Wenn Coins einer Gruppe 1 von je 100 Bitcoin enthalten, könnte man erwarten, dass auf diese Gruppe auch 1 von je 100 gleich großen Teilen der gesamten Gebühren entfällt. Die Kennzahl gibt an, wie groß der tatsächliche Gebührenanteil im Verhältnis zum erwarteten Anteil war: 100 bedeutet das 100-Fache des erwarteten Anteils."
   },
   {
    "kind": "text",
@@ -990,7 +990,7 @@
   {
    "kind": "text",
    "en": "For each calendar year: the share of the year&#x27;s transaction fees assigned to coins under 0.01 bitcoin, divided by those coins&#x27; share of all bitcoin held. Each transaction&#x27;s fee is split across the coins it spends in proportion to their value. Held value is counted at the end of every block and averaged over the year.",
-   "tr": "Für jedes Kalenderjahr: der Anteil der Transaktionsgebühren des Jahres, der Coins unter 0,01 Bitcoin zugeordnet wird, geteilt durch den Anteil dieser Coins an allem gehaltenen Bitcoin. Die Gebühr jeder Transaktion wird im Verhältnis zu ihrem Wert auf die Coins verteilt, die sie ausgibt. Der gehaltene Wert wird am Ende jedes Blocks gezählt und über das Jahr gemittelt."
+   "tr": "Für jedes Kalenderjahr: der Anteil der Transaktionsgebühren des Jahres, der Coins unter 0,01 Bitcoin zugeordnet wird, geteilt durch den Anteil dieser Coins am gesamten Bitcoin-Bestand. Die Gebühr jeder Transaktion wird auf die dabei ausgegebenen Coins aufgeteilt, und zwar im Verhältnis zu deren jeweiligem Wert. Der Wert im Bestand wird am Ende jedes Blocks erfasst und über das Jahr gemittelt."
   },
   {
    "kind": "text",
@@ -1020,7 +1020,7 @@
   {
    "kind": "text",
    "en": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a>",
-   "tr": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">Bei Bitcoin tragen kleine Coins weit mehr Gebühren als Wert</a>"
+   "tr": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a> [Auf kleine Bitcoin-Coins entfällt ein weit größerer Anteil an den Gebühren als am Bitcoin-Bestand.]"
   },
   {
    "kind": "text",
@@ -1560,12 +1560,12 @@
   {
    "kind": "text",
    "en": "Revealed multisig share, by coin size<a class=\"perm\" href=\"#revealed-multisig-share\" aria-label=\"Link to Revealed multisig share, by coin size\">#</a>",
-   "tr": "Anteil offengelegter Multisig-Sperren, nach Coin-Größe<a class=\"perm\" href=\"#revealed-multisig-share\" aria-label=\"Link to Revealed multisig share, by coin size\">#</a>"
+   "tr": "Anteil der Bitcoin-Coins mit offengelegter Sperrregel für mehrere Schlüssel (Multisig), nach Coin-Wert<a class=\"perm\" href=\"#revealed-multisig-share\" aria-label=\"Link to Revealed multisig share, by coin size\">#</a>"
   },
   {
    "kind": "attr",
    "en": "Link to Revealed multisig share, by coin size",
-   "tr": "Link zu Anteil offengelegter Multisig-Sperren, nach Coin-Größe"
+   "tr": "Link zum Anteil der Bitcoin-Coins mit offengelegter Sperrregel für mehrere Schlüssel (Multisig), nach Coin-Wert"
   },
   {
    "kind": "text",
@@ -1575,7 +1575,7 @@
   {
    "kind": "text",
    "en": "Of the coins spent on their own in a size group, the share whose lock named several keys. A lock is the rule a coin must satisfy to be spent.",
-   "tr": "Von den Coins einer Größengruppe, die einzeln ausgegeben wurden, der Anteil, dessen Sperre mehrere Schlüssel nannte. Eine Sperre ist die Regel, die ein Coin erfüllen muss, um ausgegeben zu werden."
+   "tr": "Unter den einzeln ausgegebenen Coins einer Größenklasse: der Anteil der Coins, deren Sperrregel mehrere Schlüssel nennt. Eine Sperrregel legt fest, welche Bedingung erfüllt sein muss, damit ein Coin ausgegeben werden kann."
   },
   {
    "kind": "text",
@@ -1585,7 +1585,7 @@
   {
    "kind": "text",
    "en": "For each period and size band: the share of single-coin spends whose revealed lock is classified as multisig (2-of-2, 2-of-3 or another m-of-n pattern) by the study&#x27;s frozen classifier. Bands by the coin&#x27;s value in bitcoin: under 0.01, 0.01 to 0.1, 0.1 to 1, 1 to 10, 10 to 100, and 100 or more. Each spend counts once.",
-   "tr": "Für jeden Zeitraum und jedes Größenband: der Anteil der Einzel-Coin-Ausgaben, deren offengelegte Sperre vom eingefrorenen Klassifikator der Studie als Multisig eingestuft wird (2-von-2, 2-von-3 oder ein anderes m-von-n-Muster). Die Bänder nach dem Wert des Coins in Bitcoin: unter 0,01, 0,01 bis 0,1, 0,1 bis 1, 1 bis 10, 10 bis 100 und 100 oder mehr. Jede Ausgabe zählt einmal."
+   "tr": "Für jeden Zeitraum und jede Größenklasse: Unter den Vorgängen, bei denen genau ein Coin ausgegeben wurde, der Anteil der Vorgänge, bei denen der eingefrorene Klassifikator der Studie die offengelegte Sperrregel als Multisig einstuft (2-von-2, 2-von-3 oder ein anderes m-von-n-Muster). Die Größenklassen richten sich nach dem Wert des Coins in Bitcoin: unter 0,01, 0,01 bis 0,1, 0,1 bis 1, 1 bis 10, 10 bis 100 und 100 oder mehr. Jeder solche Vorgang zählt einmal."
   },
   {
    "kind": "text",
@@ -1605,7 +1605,7 @@
   {
    "kind": "text",
    "en": "It reads the written lock, not how many keys signed. Taproot can hide multisig spends, most in 2023 to 2025. A coin is not a holding, and only spent coins are seen.",
-   "tr": "Gelesen wird die niedergeschriebene Sperre, nicht, wie viele Schlüssel unterschrieben haben. Taproot kann Multisig-Ausgaben verbergen, am meisten in den Jahren 2023 bis 2025. Ein Coin ist kein Bestand, und sichtbar sind nur ausgegebene Coins."
+   "tr": "Ausgewertet wird die festgeschriebene Sperrregel, nicht die Zahl der Schlüssel, mit denen tatsächlich signiert wurde. Taproot kann beim Ausgeben eines Coins die Multisig-Sperrregel verbergen, vor allem in den Jahren 2023 bis 2025. Ein einzelner Coin ist nicht mit einem Bestand gleichzusetzen, und sichtbar sind nur ausgegebene Coins."
   },
   {
    "kind": "text",
@@ -1630,7 +1630,7 @@
   {
    "kind": "text",
    "en": "Round in a currency (net of chance)<a class=\"perm\" href=\"#round-in-currency-net\" aria-label=\"Link to Round in a currency (net of chance)\">#</a>",
-   "tr": "Rund in einer Währung (abzüglich des Zufalls)<a class=\"perm\" href=\"#round-in-currency-net\" aria-label=\"Link to Round in a currency (net of chance)\">#</a>"
+   "tr": "Nahe an einem runden Betrag in einer Währung (abzüglich der durch Zufall erwarteten Treffer)<a class=\"perm\" href=\"#round-in-currency-net\" aria-label=\"Link to Round in a currency (net of chance)\">#</a>"
   },
   {
    "kind": "attr",
@@ -1655,7 +1655,7 @@
   {
    "kind": "text",
    "en": "For a currency and size bins: coins within 1% of a round figure (1, 2, 2.5 or 5 × 10ⁿ units) at the day&#x27;s price, minus the number we would expect by chance, as a share of all eligible coins. For currencies other than the dollar, coins near a round dollar figure or a round multiple of 0.001 bitcoin are set aside first.",
-   "tr": "Für eine Währung und Größenklassen: Coins, die beim Preis des Tages innerhalb von 1 % einer runden Zahl (1, 2, 2,5 oder 5 × 10ⁿ Einheiten) liegen, abzüglich der Zahl, die wir zufällig erwarten würden, als Anteil aller infrage kommenden Coins. Bei anderen Währungen als dem Dollar werden zuerst Coins nahe einer runden Dollar-Zahl oder einem runden Vielfachen von 0,001 Bitcoin ausgesondert."
+   "tr": "Für eine Währung und Größenklassen: Man zählt die Coins, deren Wert in dieser Währung zum Tagespreis höchstens 1 % von einem runden Betrag (1, 2, 2,5 oder 5 × 10ⁿ Einheiten) abweicht, und zieht die allein durch Zufall erwartete Anzahl ab. Das Ergebnis wird als Anteil aller infrage kommenden Coins angegeben. Bei anderen Währungen als dem Dollar werden zuerst Coins beiseitegelassen, deren Wert nahe an einem runden Dollarbetrag oder an einem runden Vielfachen von 0,001 Bitcoin liegt."
   },
   {
    "kind": "text",
@@ -1675,7 +1675,7 @@
   {
    "kind": "text",
    "en": "Coins, not payments. A net excess over chance, not a count of coins we identified. Setting aside dollar look-alikes removes part of each currency&#x27;s window, which the chance estimate corrects for.",
-   "tr": "Es geht um Coins, nicht um Zahlungen. Es ist ein Nettoüberschuss über den Zufall, keine Zählung von Coins, die wir erkannt hätten. Das Aussondern von Dollar-Doppelgängern entfernt einen Teil des Fensters jeder Währung, was die Zufallsschätzung ausgleicht."
+   "tr": "Es geht um Coins, nicht um Zahlungen. Angegeben wird der Überschuss gegenüber der allein durch Zufall erwarteten Anzahl, nicht die Zahl einzeln identifizierter Coins. Werden Coins mit einem Wert nahe an einem runden Dollarbetrag beiseitegelassen, fällt ein Teil des betrachteten Wertebereichs der jeweiligen Währung weg. Die Schätzung der durch Zufall erwarteten Anzahl berücksichtigt das."
   },
   {
    "kind": "text",
@@ -1965,7 +1965,7 @@
   {
    "kind": "text",
    "en": "Share of coins costing more to add than they hold<a class=\"perm\" href=\"#share-of-coins-costing-more-than-they-hold\" aria-label=\"Link to Share of coins costing more to add than they hold\">#</a>",
-   "tr": "Anteil der Coins, die beim Hinzufügen mehr kosten, als sie enthalten<a class=\"perm\" href=\"#share-of-coins-costing-more-than-they-hold\" aria-label=\"Link to Share of coins costing more to add than they hold\">#</a>"
+   "tr": "Anteil der Bitcoin-Coins, bei denen die Gebühr für das Hinzufügen zu einer Transaktion höher ist als ihr Wert<a class=\"perm\" href=\"#share-of-coins-costing-more-than-they-hold\" aria-label=\"Link to Share of coins costing more to add than they hold\">#</a>"
   },
   {
    "kind": "attr",
@@ -1980,7 +1980,7 @@
   {
    "kind": "text",
    "en": "For each signature type and fee rate: the share of coins whose value is at most the fee for adding one input of that type to a transaction (fee rate times input virtual size), counted from the unspent-output set at one block, with each coin priced at one fixed fee rate; also the share of all bitcoin those coins hold, and the share newly past that line compared with every coin priced as Taproot or at its own current type.",
-   "tr": "Für jeden Signaturtyp und Gebührensatz: der Anteil der Coins, deren Wert höchstens der Gebühr für das Hinzufügen eines Inputs dieses Typs zu einer Transaktion entspricht (Gebührensatz mal virtuelle Größe des Inputs), gezählt aus dem Bestand nicht ausgegebener Outputs in einem Block, wobei jeder Coin mit einem festen Gebührensatz bewertet wird; außerdem der Anteil des gesamten Bitcoin, den diese Coins enthalten, und der Anteil, der neu über diese Linie fällt, verglichen damit, dass jeder Coin als Taproot oder mit seinem eigenen aktuellen Typ bewertet wird."
+   "tr": "Für jeden Signaturtyp und jede Gebührenrate: der Anteil der Coins, deren Wert höchstens so hoch ist wie die Gebühr für das Hinzufügen eines Inputs dieses Typs zu einer Transaktion (Gebührenrate mal virtuelle Größe des Inputs). Grundlage ist der Bestand nicht ausgegebener Outputs zum Stand eines bestimmten Blocks; alle Coins werden dabei mit derselben festen Gebührenrate bewertet. Angegeben werden außerdem der Anteil am gesamten Bitcoin-Bestand, der auf diese Coins entfällt, und der Anteil der Coins, die diese Bedingung erst bei dieser Bewertung erfüllen, verglichen mit der Bewertung aller Coins als Taproot bzw. aller Coins nach ihrem jeweils aktuellen Typ."
   },
   {
    "kind": "text",
@@ -2010,7 +2010,7 @@
   {
    "kind": "text",
    "en": "The marginal input cost of one more input, not the cost of spending a coin alone; one fixed fee price; draft signature sizes and an assumed spend layout; a coin is not an owner.",
-   "tr": "Die Grenzkosten eines weiteren Inputs, nicht die Kosten, einen Coin allein auszugeben; ein fester Gebührenpreis; Entwurfsgrößen der Signaturen und ein angenommenes Ausgabe-Layout; ein Coin ist kein Eigentümer."
+   "tr": "Die zusätzlichen Kosten für genau einen weiteren Input, nicht die Kosten dafür, einen Coin allein auszugeben; eine feste Gebührenrate; Signaturgrößen laut Entwurf und eine angenommene Struktur der Transaktion, in der ein Coin ausgegeben wird; ein Coin ist kein Eigentümer."
   },
   {
    "kind": "text",
@@ -2095,7 +2095,7 @@
   {
    "kind": "text",
    "en": "Six-confirmation bunching<a class=\"perm\" href=\"#six-confirmation-bunching\" aria-label=\"Link to Six-confirmation bunching\">#</a>",
-   "tr": "Bündelung bei sechs Bestätigungen<a class=\"perm\" href=\"#six-confirmation-bunching\" aria-label=\"Link to Six-confirmation bunching\">#</a>"
+   "tr": "Häufung beim Ausgeben von Bitcoin-Coins bei sechs Bestätigungen<a class=\"perm\" href=\"#six-confirmation-bunching\" aria-label=\"Link to Six-confirmation bunching\">#</a>"
   },
   {
    "kind": "attr",
@@ -2110,7 +2110,7 @@
   {
    "kind": "text",
    "en": "How many more coins were spent six or seven blocks after they were created than the ages on either side predict, in percentage points.",
-   "tr": "Um wie viel mehr Coins sechs oder sieben Blöcke nach ihrer Entstehung ausgegeben wurden, als die Alter auf beiden Seiten erwarten lassen, in Prozentpunkten."
+   "tr": "Um wie viele Prozentpunkte häufiger Coins sechs oder sieben Blöcke nach ihrer Entstehung ausgegeben wurden, als anhand der Zahlen für die Blockabstände unmittelbar davor und danach zu erwarten war."
   },
   {
    "kind": "text",
@@ -2120,7 +2120,7 @@
   {
    "kind": "text",
    "en": "For each year or month: the excess of spends at ages six and seven blocks over the counts that ages five and eight predict, minus the same excess measured at the placebo ages 4, 9, 10 and 11. A placebo age is one where no bunching is expected.",
-   "tr": "Für jedes Jahr oder jeden Monat: der Überschuss der Ausgaben im Alter von sechs und sieben Blöcken gegenüber den Zahlen, die die Alter fünf und acht erwarten lassen, abzüglich desselben Überschusses, gemessen bei den Placebo-Altern 4, 9, 10 und 11. Ein Placebo-Alter ist ein Alter, bei dem keine Bündelung erwartet wird."
+   "tr": "Für jedes Jahr oder jeden Monat: der Überschuss der Zahl der Coins, die sechs oder sieben Blöcke nach ihrer Entstehung ausgegeben wurden, gegenüber der anhand der Zahlen für fünf und acht Blöcke erwarteten Zahl, abzüglich des entsprechenden Überschusses bei den Kontrollabständen von 4, 9, 10 und 11 Blöcken. Ein solcher Kontrollabstand dient als Placebo: Dort wird keine Häufung erwartet. Ein Placebo-Alter ist ein Alter, bei dem keine Bündelung erwartet wird."
   },
   {
    "kind": "text",
@@ -2140,7 +2140,7 @@
   {
    "kind": "text",
    "en": "Spends, not decisions. It depends on the baseline: a second baseline sits 3 to 4 points lower in 2022 to 2025. One large automated spender can create bunching, and coin value is not payment value.",
-   "tr": "Es geht um Ausgaben, nicht um Entscheidungen. Der Wert hängt von der Basislinie ab: Eine zweite Basislinie liegt in den Jahren 2022 bis 2025 um 3 bis 4 Punkte niedriger. Ein einzelner großer automatisierter Ausgeber kann Bündelung erzeugen, und der Wert eines Coins ist nicht der Wert einer Zahlung."
+   "tr": "Erfasst wird das Ausgeben von Coins, nicht die Entscheidung dazu. Der Wert hängt von der Vergleichsbasis ab: Mit einer zweiten Vergleichsbasis liegt er in den Jahren 2022 bis 2025 um 3 bis 4 Prozentpunkte niedriger. Ein einzelner Akteur, der in großem Umfang automatisiert Coins ausgibt, kann eine Häufung verursachen. Der Wert eines Coins ist nicht der Wert einer Zahlung."
   },
   {
    "kind": "text",
