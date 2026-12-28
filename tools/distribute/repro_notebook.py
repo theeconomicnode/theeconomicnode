@@ -26,7 +26,7 @@ COLAB_PILOT = {'does-anyone-price-in-bitcoin'}   # founder decision, December 10
 
 def repo_data_file(root, slug):
     """A published table to open in the notebook when the study has no plain CSV on the data API (the confirmation-run
-    studies keep gzipped or JSON data): the first gzipped CSV or CSV in data/, else the first CSV in outputs/. None if none."""
+    studies keep gzipped CSVs, or a CSV in a subfolder; a study with JSON only still has no notebook): the first gzipped CSV or CSV in data/, else the first CSV in outputs/. None if none."""
     d = os.path.join(root, 'studies', slug)
     for folder in ('data', 'outputs'):
         found = []
@@ -95,8 +95,9 @@ def build(root, entry):
                [_md('## 1. Load the published data', '', 'This study\'s tables are published in its repository folder (the same files as in the study '
                     f'download), not on the data API. Lines starting with `#` are notes, so the reader skips them.'),
                 _code('import pandas as pd', f'df = pd.read_csv("{raw}{fallback}", comment="#")', 'print(df.shape)', 'df.head()'),
-                _md('## 2. What each column means', '', 'The data folder\'s README describes every file and column.'),
-                _code('import urllib.request', f'print(urllib.request.urlopen("{raw}data/README.md").read().decode())')]),
+                *([_md('## 2. What each column means', '', 'The data folder\'s README describes every file and column.'),
+                   _code('import urllib.request', f'print(urllib.request.urlopen("{raw}data/README.md").read().decode())')]
+                  if os.path.isfile(os.path.join(root, 'studies', slug, 'data', 'README.md')) else [])]),
              _md('## 3. Rerun the study\'s own code', '',
                  'Fetches the study folder (data, frozen test script and rebuild script) from the public repository and runs '
                  '`code/rebuild.py`, which writes the published tables and charts. The results should match the study page.'),
