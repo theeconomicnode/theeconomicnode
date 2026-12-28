@@ -1,107 +1,149 @@
 {
  "page": "/methods/notes/when-is-a-result-economically-meaningful/",
  "lang": "tr",
- "translation_sha256": "f79d308df19e2b9175281d7659b93d501532d148ac3ad853f4dbbda66ae821bf",
- "source_sha256": "e729fcea08e5004cbac2ec1893e4e31b22d21ea804903d92fe5e5af2fc5fc9ed",
- "round": 3,
+ "translation_sha256": "852413803d0a1ca5331c362fc016cfd2c64022ed024546fe5cf1e8605996a1e3",
+ "source_sha256": "51c7d3e2acdf9cbd46f000f98e3acc40919916f86d1bcbb650d95f033516c5a6",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-19",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 34132,
- "tokens_in": 8440,
- "tokens_out": 3450,
- "cost_usd": 0.0257,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 65403,
+ "tokens_in": 15656,
+ "tokens_out": 6641,
+ "cost_usd": 0.0977,
  "usage": {
-  "prompt_tokens": 8440,
-  "completion_tokens": 3450,
-  "total_tokens": 11890,
+  "prompt_tokens": 15656,
+  "completion_tokens": 6641,
+  "total_tokens": 22297,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2636,
+   "reasoning_tokens": 4907,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to distinguish the economic threshold from statistical significance, state the numerical range unambiguously, and make clear that the threshold itself is chosen in advance.",
+ "verdict": "Only after the fixes below. The Turkish needs to preserve the conditional wording of the thresholds, distinguish a test’s failure to detect an effect from evidence that the effect is absent, and clarify what the reported ratios and test outcomes refer to.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 13,
-   "problem": "After a sentence whose subject is an effect below the threshold, “Veriden değil, sorudan seçilir” leaves it unclear what is chosen. The English says the threshold itself is chosen from the research question, not from the data.",
-   "fix": "<b>Ekonomik olarak anlamlı en küçük etki.</b> Etki bu büyüklüğün altında kaldığında, sonuç istatistiksel açıdan ne kadar güçlü olursa olsun, okurun davranışı nasıl tanımlaması gerektiğini değiştirmez. Bu eşik, verilerden değil, araştırma sorusundan hareketle belirlenir."
+   "segment": 5,
+   "problem": "“Bir farkın sayılması” can mean counting the difference. Here, “to count” means to qualify as important, not to be included in a tally.",
+   "fix": "Bu yüzden, testi uygulamadan önce, bir farkın önemli sayılması için ne kadar büyük olması gerektiğini belirleriz."
   },
   {
    "id": "F2",
    "severity": "critical",
-   "segment": 14,
-   "problem": "“Anlamlı etkiyi” can be read as a statistically significant effect. The rule limits what can be inferred from a failure to detect an effect when the test cannot detect an effect of economically meaningful size.",
-   "fix": "Bir test ekonomik olarak anlamlı büyüklükteki bir etkiyi saptayamıyorsa, bir etki bulunamaması, böyle bir etkinin olmadığına kanıt olarak yorumlanamaz."
+   "segment": 6,
+   "problem": "“En az iki kat değişmesi” can be read as a twofold increase rather than a factor-of-two comparison in either direction. “Ölçülen değişim yaklaşık sekiz kat oldu” leaves the same ambiguity in the reported result.",
+   "fix": "<b>Örneğin:</b> bir çalışmada, farkın önemli sayılması için karşılaştırılan iki değerinden büyüğünün küçüğünün en az iki katı olması gerektiği önceden belirlendi. Ölçülen oran yaklaşık sekiz kattı, dolayısıyla ölçüt karşılandı."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 17,
-   "problem": "“Anlamlı etkiyi” can make the factor of 2 sound like a statistical significance criterion rather than the study’s threshold for economic importance.",
-   "fix": "Dönem testi, ekonomik olarak anlamlı en küçük etkiyi hem farklı büyüklükteki coin'lerin devir hızları arasındaki fark hem de bu farkın dönemler arasındaki değişimi için <b>2 kat</b> olarak belirledi."
+   "segment": 6,
+   "problem": "“Eşiğe bu kadar yakın kalan sonuç, karşılanmadı olarak bildirildi” makes the result, rather than the threshold, the thing that was not met.",
+   "fix": "Sonuç eşiğe yakın olsa da raporda eşiğin karşılanmadığı belirtildi."
   },
   {
    "id": "F4",
    "severity": "critical",
-   "segment": 24,
-   "problem": "“Yaklaşık 8 ile 100'ün üzerinde değişmesi” does not clearly express a range from about 8 to above 100. “Beklenen etkiyi göstermemesi” also introduces a specific expected effect where the English refers to the test failing to find an effect that clears the threshold.",
-   "fix": "Protokol, keşifte görülen etkilerin (coin büyüklüğü grupları arasındaki devir hızı oranlarının yaklaşık 8'den 100'ün üzerine kadar uzandığı göz önüne alındığında) 2 katlık eşiği çok aştığını, dolayısıyla test bu eşiği karşılayan bir etki saptamasaydı bunun bilgi verici olacağını belirtir."
+   "segment": 9,
+   "problem": "“Önemli olacak en küçük etki” makes “would matter” sound like a future claim. The English defines a threshold for judging a possible effect.",
+   "fix": "önemli sayılmak için gereken en küçük etki ve testin saptayabileceği en küçük etki."
   },
   {
    "id": "F5",
-   "severity": "critical",
-   "segment": 29,
-   "problem": "“Önceden yapılan değerlendirmelerle belirlenir” explicitly places the evaluations in advance, but not the threshold decision itself. The English says the thresholds are judgment calls made in advance.",
-   "fix": "Eşikler evrensel sabitler değildir; değerlendirmeye dayalı olarak önceden belirlenir ve bir okurun farklı bir eşiği tercih etmesi de makul olabilir."
-  }
- ],
- "could_not_verify": [
-  "In segment 24, the English shorthand “size ratios” does not name the quantity being compared. Segments 17–19 support the reading that these are turnover ratios across coin-size groups, but the underlying protocol was not provided."
- ],
- "responses": {
-  "F1": "rejected: round 3, 'Veriden değil, sorudan seçilir' follows the sentence defining the smallest meaningful effect, so the subject is clear in context.",
-  "F2": "rejected: round 3, 'Anlamlı etkiyi' here is the economically meaningful effect defined earlier on the page, not statistical significance.",
-  "F3": "rejected: round 3, 'Anlamlı etkiyi' is the page's defined economic term; the two results are explicitly tied to the bar (eşik).",
-  "F4": "rejected: round 3, 'Yaklaşık 8 ile 100'ün üzerinde' keeps the numbers (roughly 8 to over 100) unchanged; wording preference only.",
-  "F5": "rejected: round 3, 'Önceden yapılan değerlendirmelerle belirlenir' keeps that the thresholds are judgment calls made in advance; wording preference."
- },
- "carried_over": [
-  {
-   "from_translation_sha256": "1823ea3120f7530ac363d512bce60e91ab77b39a06e84c1bf066418106a05318",
-   "date": "2026-12-21",
-   "segments": 9,
-   "delta": [
-    5,
-    6,
-    8,
-    17,
-    26,
-    27,
-    32,
-    38,
-    39
-   ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "severity": "major",
+   "segment": 11,
+   "problem": "“Zincirdeki her coin'i” introduces both terms without the required first-use explanations. In particular, the reader needs to know that the study counts separate pieces of bitcoin, not whole bitcoins or currencies.",
+   "fix": "Bir çalışma, Bitcoin işlemlerinin kaydedildiği zincirdeki (blokzincirdeki) her coin'i (ayrı bir bitcoin parçasını) saydığında, bu coin'lerin örneklem olarak alındığı daha geniş bir evren yoktur: 2015 ile 2025 arasındaki fark, doğrudan farkın kendisidir."
   },
   {
-   "from_translation_sha256": "47495efe12ce30440a6bb98b1ea883b9faf609bea4e524b6a2ff0cc5b47d1aaa",
-   "date": "2026-12-22",
-   "segments": 1,
-   "delta": [
-    5
-   ],
-   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)"
+   "id": "F6",
+   "severity": "critical",
+   "segment": 15,
+   "problem": "“Değiştirmez” turns the hypothetical “would not change” into a categorical statement. The translation also makes the effect, rather than the result, what would not change the reader’s description.",
+   "fix": "Etki bu büyüklüğün altında kalsaydı, istatistiksel kanıt ne kadar güçlü olursa olsun, sonuç okurun davranışı nasıl tanımlaması gerektiğini değiştirmezdi."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "“Var olmadığının kanıtı olarak okunamaz” can be read as saying that non-detection does not prove absence. The English goes further: when the test cannot detect the meaningful effect, non-detection cannot even be taken as evidence of absence.",
+   "fix": "Bir test anlamlı etkiyi saptayamıyorsa, bir şey bulunamaması o etkinin yokluğuna işaret eden bir bulgu olarak yorumlanamaz."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“Yoksa her şey dolar mı?” can be read as asking whether everything is dollars, rather than whether everything is priced in dollars.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlanıyor?]"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“Coin büyüklüğü ve devir hızı” leaves the heading’s subject unclear on its own. A heading using “coin” must also name bitcoin.",
+   "fix": "Sayısal bir örnek: bitcoin coin'lerinin büyüklüğü ve devir hızı"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“Coin'lerde tutulan bitcoin'in ne kadar hızlı harcandığını” can suggest that people deliberately hold the bitcoin and then use it to make purchases. The study measures how quickly bitcoin contained in the coins moves. The first use of “harcanmak” lacks the required explanation.",
+   "fix": "farklı büyüklükteki coin'lerde bulunan bitcoin'in ne kadar hızlı harcandığını (burada harcanmak, zincir üzerinde taşınmak demektir; bu hareketin bir ödeme olması gerekmez)"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 22,
+   "problem": "“En büyük coin'leri … çıkarmanın” does not say what the coins are removed from and can suggest taking them out of circulation. The test leaves them out of the calculation.",
+   "fix": "İkinci bir test, en büyük coin'leri (oluşturulduklarında en az 10.000 BTC içerenleri) hesaplama dışında bırakmanın 2020–22'de 100+ BTC tutarındaki coin'lerin devir hızını en az yarı yarıya düşürüp düşürmeyeceğini sordu."
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“Önemli olacak bir etki” sounds like a prediction that an effect will be important. The reporting rule is conditional on whether the test can detect an effect large enough to matter.",
+   "fix": "Kuralımız şudur: Test, önem eşiğini karşılayan bir etkiyi saptayamıyorsa, sıfır sonuç (null) hiçbir zaman \"etki yok\" diye değil, \"belirlenemedi\" diye bildirilir."
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 26,
+   "problem": "“Yaklaşık 8 ile 100'ün üzerinde değişen büyüklük oranları” can be read as ratios of coin amounts, rather than turnover ratios between size groups. It also obscures that the range runs from roughly 8 to over 100. “2 katını” leaves the comparison point unclear: 2 is the threshold, not a multiplier of another figure.",
+   "fix": "Protokol, keşif aşamasında görülen etkilerin (coin büyüklüğü grupları arasındaki devir hızı oranları yaklaşık 8'den 100'ün üzerine kadar uzanıyordu) 2 kat eşiğini çok aştığını belirtir."
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 26,
+   "problem": "“Bir başarısızlık bilgi verici olurdu” could refer to a test malfunction or a failure of the study. In context, the informative outcome would have been not meeting the meaningful-effect threshold.",
+   "fix": "Bu yüzden testte eşik karşılanmasaydı, bu sonuç da bilgi verirdi."
   }
- ]
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "fixed",
+  "F2": "rejected: the English 'change at least twofold' is kept as written; the fix rewrites it as a ratio of two values, which the English does not say. 'önemli sayıldı' now makes the meaning of 'count' clear.",
+  "F3": "fixed",
+  "F4": "fixed",
+  "F5": "fixed",
+  "F6": "fixed",
+  "F7": "rejected: the Turkish already says a null result cannot be read as evidence of absence, with the same strength as the English; the proposed wording is longer and not closer.",
+  "F8": "rejected: the bracketed title translation follows the translation of that study's own title on other pages; the English title is ambiguous in the same way.",
+  "F9": "rejected: heading kept as in the English; the first-use gloss of coin is given in the body text.",
+  "F10": "fixed (bulunan, per glossary: a coin is never the subject of 'hold'); the longer gloss of 'harcanmak' declined, as it is glossed elsewhere and the English adds none here.",
+  "F11": "rejected: the English says only 'removing', and the Turkish keeps that; the added object is not in the English.",
+  "F12": "fixed",
+  "F13": "fixed in part: 2 katlık eşiği; the rest of the proposed rewrite goes beyond the English.",
+  "F14": "rejected: the English says only 'a failure would have been informative'; the Turkish keeps that without adding what failed."
+ }
 }

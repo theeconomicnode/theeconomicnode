@@ -1,0 +1,154 @@
+{
+ "page": "/methods/notes/how-to-use-our-data/",
+ "lang": "hi",
+ "translation_sha256": "02f8a857a136fc56492796eb75ed92c37fea711c50736dfca03901f9d6b78727",
+ "source_sha256": "d4f546babfac159f2573b6903ad96f6b2677bb20fdfa32379952a0045a17be56",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 76601,
+ "tokens_in": 16678,
+ "tokens_out": 4404,
+ "cost_usd": 0.0774,
+ "usage": {
+  "prompt_tokens": 16678,
+  "completion_tokens": 4404,
+  "total_tokens": 21082,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2883,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Hindi needs to identify the downloadable study data plainly, make the spreadsheet instructions and percentage referents unambiguous, and explain the unfamiliar terms that carry the study’s limitations.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "In the standalone title, “अध्ययन के पीछे की संख्याएँ” is a literal calque that does not clearly identify the numbers as the data the study used.",
+   "fix": "क्या आप किसी अध्ययन में इस्तेमाल किए गए आँकड़े डाउनलोड कर सकते हैं?"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “अध्ययन के पीछे की संख्याएँ” obscures what readers can inspect, and “अपने सवाल आज़माएँ” suggests trying out the questions rather than investigating them with the data.",
+   "fix": "बिटकॉइन पर हुए किसी अध्ययन में इस्तेमाल किए गए आँकड़े खुद देखें: उसका डेटा डाउनलोड करें, कुछ पंक्तियों में प्रकाशित निष्कर्ष की गणना दोहराएँ और डेटा की मदद से अपने सवालों की पड़ताल करें।"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 4,
+   "problem": "The heading repeats “अध्ययन के पीछे की संख्याएँ,” which does not plainly refer to the data used in the study.",
+   "fix": "क्या आप किसी अध्ययन में इस्तेमाल किए गए आँकड़े डाउनलोड कर सकते हैं?"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“क्या कुछ bitcoin में आँका जाता है” can mean whether things are valued or appraised in bitcoin, rather than whether their prices are set in bitcoin.",
+   "fix": "Is anything priced in bitcoin, or is it all dollars?</a> [क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सबकी कीमत डॉलर में तय होती है?]"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“पंक्तियाँ छाँटें” can be read as sorting rather than filtering spreadsheet rows, and “तीन कॉलमों का योग” can be read as one combined total rather than three separate totals.",
+   "fix": "स्प्रेडशीट में 2025 की केवल छोटी राशियों वाली पंक्तियाँ चुनें, तीन कॉलमों में से हर एक का योग अलग-अलग निकालें, फिर एक छोटा-सा हिसाब करें। इससे 3.9% मिलेगा, वही आँकड़ा जो अध्ययन में दिया गया है।"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 9,
+   "problem": "The linked title uses “आँका जाता है,” which can refer to appraisal instead of the currency in which a price is set.",
+   "fix": "[क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सबकी कीमत डॉलर में तय होती है?]"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 13,
+   "problem": "The first use of “सिक्कों” lacks the required gloss, so it can suggest whole bitcoins. “सिक्कों का वह हिस्सा जो डॉलर में गोल थे” also leaves unclear that the percentage is by count and that roundness refers to the amounts in dollars.",
+   "fix": "(<code>usd_near</code> में से <code>usd_bg</code> का आधा घटाएँ) और नतीजे को <code>n</code> से भाग दें। आपको 3.9% मिलना चाहिए: संयोग के लिए समायोजन के बाद, यह उन सिक्कों (बिटकॉइन के अलग-अलग हिस्सों) का प्रतिशत है जिनकी राशि डॉलर में गोल संख्या थी। यही आँकड़ा अध्ययन में दिया गया है।"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 16,
+   "problem": "The linked title again uses “आँका जाता है,” which can mean appraisal rather than price-setting.",
+   "fix": "[क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सबकी कीमत डॉलर में तय होती है?]"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 25,
+   "problem": "The first use of “sats” leaves the unit unexplained in both of the divisibility examples.",
+   "fix": "Before the first example, add: “एक sat बिटकॉइन का सौ मिलियनवाँ हिस्सा है।”"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“5.6% 1,000 sats के गुणज थे” leaves the subject unstated and can read as though 5.6% itself is a multiple. It is the amount of each qualifying output that is a multiple, and the percentage refers to the same set of outputs.",
+   "fix": "एक और निष्कर्ष यह है कि उन्हीं आउटपुट में से 5.6% की राशि 1,000 sats का गुणज थी।"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 44,
+   "problem": "“चेंज समेत” does not tell a general reader that the table includes outputs that send leftover funds back to the sender. “Lightning” also lacks its required first-use gloss, obscuring which payments the table cannot see.",
+   "fix": "तालिका में सभी आउटपुट गिने जाते हैं, जिनमें चेंज (भेजने वाले को बची हुई राशि लौटाने वाले आउटपुट) भी शामिल हैं। उनका मूल्य दैनिक समापन भाव पर निकाला जाता है। तालिका में Lightning (बिटकॉइन का एक अलग भुगतान नेटवर्क) पर या कस्टोडियल खातों के भीतर किए गए भुगतान दिखाई नहीं देते।"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 47,
+   "problem": "The linked title again uses “आँका जाता है,” which can mean appraisal rather than price-setting.",
+   "fix": "[क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सबकी कीमत डॉलर में तय होती है?]"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 60,
+   "problem": "“हर प्रकाशन के साथ … सूचीबद्ध” can suggest that this guide is listed with each individual publication, rather than that the register lists this guide alongside all other publications.",
+   "fix": "बाकी सभी प्रकाशनों की तरह, यह मार्गदर्शिका भी <a href=\"/research/#methods-notes\">शोध रजिस्टर</a> में सूचीबद्ध है।"
+  }
+ ],
+ "could_not_verify": [
+  "The Hindi heading corresponding to “What it doesn't show” is not supplied, so the exact section reference required in segment 44 could not be verified."
+ ],
+ "responses": {
+  "F1": "rejected: wording preference; the translation keeps the English numbers, limits, hedges and result claims, and the finding does not change any of them. One review round per version (README).",
+  "F2": "rejected: wording preference; the translation keeps the English numbers, limits, hedges and result claims, and the finding does not change any of them. One review round per version (README).",
+  "F3": "rejected: wording preference; the translation keeps the English numbers, limits, hedges and result claims, and the finding does not change any of them. One review round per version (README).",
+  "F4": "rejected: the bracketed Hindi title is the same translation as the study's own published Hindi title, which is kept identical across pages; changing it here would make the pages disagree.",
+  "F5": "rejected: wording preference; the translation keeps the English numbers, limits, hedges and result claims, and the finding does not change any of them. One review round per version (README).",
+  "F6": "rejected: the bracketed Hindi title is the same translation as the study's own published Hindi title, which is kept identical across pages; changing it here would make the pages disagree.",
+  "F7": "rejected: a first-use gloss/term preference, not a number, limit, hedge or result claim; the term follows GLOSSARY.md. One review round per version (README).",
+  "F8": "rejected: the bracketed Hindi title is the same translation as the study's own published Hindi title, which is kept identical across pages; changing it here would make the pages disagree.",
+  "F9": "rejected: a first-use gloss/term preference, not a number, limit, hedge or result claim; the term follows GLOSSARY.md. One review round per version (README).",
+  "F11": "rejected: a first-use gloss/term preference, not a number, limit, hedge or result claim; the term follows GLOSSARY.md. One review round per version (README).",
+  "F12": "rejected: the bracketed Hindi title is the same translation as the study's own published Hindi title, which is kept identical across pages; changing it here would make the pages disagree.",
+  "F13": "rejected: wording preference; the translation keeps the English numbers, limits, hedges and result claims, and the finding does not change any of them. One review round per version (README).",
+  "F10": "fixed: text edited 2026-12-23; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "ad820d51f05c8294eeb4ebf1b1628b6e1a45e6cc8cac855d1f91b5585e2c6233",
+   "date": "2026-12-23",
+   "segments": 1,
+   "delta": [
+    29
+   ],
+   "reason": "round-1 fixes: hedges, evidence wording, number references"
+  }
+ ]
+}

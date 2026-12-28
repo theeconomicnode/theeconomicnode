@@ -1,93 +1,175 @@
 {
  "page": "/methods/notes/when-a-transaction-is-not-a-payment/",
  "lang": "id",
- "translation_sha256": "cf52a625cf7ff346fcd6d9a554024d9fcd59f29194444679e37939f41916678f",
- "source_sha256": "5d45784438aacde74eb5cf1aa64b91ed80215489b89cbffc84936e358e842311",
- "round": 3,
+ "translation_sha256": "61552e12b8d69eb80541621dd630b95a010e618960ccaabed45452cd08fce592",
+ "source_sha256": "51ce55dabcea20cb5bb559f8759ad406aabaccef7e3421682d037eee772e5563",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-19",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 35040,
- "tokens_in": 8490,
- "tokens_out": 2329,
- "cost_usd": 0.0201,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 66562,
+ "tokens_in": 15728,
+ "tokens_out": 6907,
+ "cost_usd": 0.1005,
  "usage": {
-  "prompt_tokens": 8490,
-  "completion_tokens": 2329,
-  "total_tokens": 10819,
+  "prompt_tokens": 15728,
+  "completion_tokens": 6907,
+  "total_tokens": 22635,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1924,
+   "reasoning_tokens": 4851,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description omits who handles the measurement issue, and two passages need clearer wording about what classification does and how the published counts are grouped.",
+ "verdict": "Only after the fixes below. The search description drops part of the explanation, the first uses of several Bitcoin terms need glosses, and some wording obscures the distinction between transaction structure and payment activity. Both conditional claims about the consequences of using change-detection rules also need to be explicit.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "\"cara itu mendistorsi metrik Bitcoin dan penanganannya\" makes the four patterns sound like a single method and omits that the description covers how the authors’ studies handle those patterns.",
-   "fix": "Mengapa output on-chain bukan pembayaran: kembalian, batching, konsolidasi, dan transfer ke diri sendiri; bagaimana pola-pola ini mendistorsi metrik Bitcoin dan bagaimana studi kami menanganinya."
+   "problem": "“Mengirim balik ke pengirim” leaves out what is sent back: money. “Memindahkan koin sendiri” omits “just” and leaves “koin” unexplained in a description that must stand alone. “Jumlah di catatan publik” can also be read as a count rather than an amount of bitcoin.",
+   "fix": "Mengapa jumlah bitcoin yang tercatat dalam catatan publik Bitcoin bukanlah pembayaran: satu transaksi bisa membayar banyak orang, mengembalikan dana kepada pengirimnya, atau sekadar memindahkan koin milik Anda sendiri (bagian bitcoin yang tercatat secara terpisah)."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 26,
-   "problem": "\"mempersempit campuran aktivitas dalam tiap kelompok\" adds a claim about every group. The English says that knowing the shape narrows the mix of possible activities, not that every class necessarily has a narrower mix.",
-   "fix": "Bentuk transaksi mempersempit ragam aktivitas yang mungkin tercakup, tetapi tidak menunjukkan tujuan transaksi."
+   "segment": 6,
+   "problem": "“Memiliki bitcoin senilai $100 dalam satu bagian” does not clearly say that the entire $100 is in one separate piece of bitcoin. That is the starting point for the example in which the transaction creates two new amounts.",
+   "fix": "<b>Contoh:</b> Anda memiliki satu bagian bitcoin yang tercatat tersendiri dan bernilai $100, lalu membayar $30 kepada sebuah toko."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 37,
-   "problem": "\"menghitung output per hari UTC, bentuk transaksi, dan kategori nilai dalam dolar\" leaves it unclear whether the file gives counts for each combination of the three dimensions or separate counts by each dimension.",
-   "fix": "yang mencatat jumlah output untuk setiap kombinasi hari UTC, bentuk transaksi, dan kategori nilai dalam dolar"
+   "segment": 10,
+   "problem": "“Rantai” is introduced without the required first-use gloss. A reader new to Bitcoin may not know that the heading refers to its public record.",
+   "fix": "Apa yang sebenarnya dicatat oleh rantai blok (blockchain) Bitcoin"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 11,
+   "problem": "“Membelanjakan” is introduced without explaining that it means moving bitcoin, not necessarily paying anyone. The ordinary purchase sense would obscure the note’s main distinction. “Dikunci pada suatu syarat” also leaves unclear that the condition must be met to spend the output.",
+   "fix": "Dalam transaksi Bitcoin, output sebelumnya (input transaksi itu) dibelanjakan (artinya, bitcoinnya dipindahkan, tidak selalu sebagai pembayaran), dan output baru dibuat. Setiap output memuat sejumlah bitcoin yang hanya dapat dibelanjakan jika syarat tertentu dipenuhi, biasanya dengan menggunakan kunci."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Sats” is unexplained at first use, so a newcomer cannot place the unit in the worked example.",
+   "fix": "Untuk membayar 30.000 sats (satu satoshi adalah seperseratus juta bagian dari satu bitcoin) dari sebuah koin yang berisi 100.000 sats, dompet membuat dua output: 30.000 untuk penerima dan sisanya, dikurangi biaya, dikembalikan ke dompet itu sendiri."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 14,
+   "problem": "The unexplained English label “Batching” does not tell Indonesian readers what is being grouped. Here it is the practice of putting outputs for multiple payments in one transaction, not consolidation.",
+   "fix": "<b>Pengelompokan pembayaran (batching).</b>"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“Penyimpanan dingin” is a literal calque that can suggest temperature rather than keeping access to the bitcoin offline.",
+   "fix": "Replace “ke penyimpanan dingin” with “ke penyimpanan luring”."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“Lightning” appears without the required first-use explanation. Without it, a newcomer cannot tell how it is an example of payments outside the blockchain.",
+   "fix": "Sebagian pembayaran sama sekali tidak tercatat di rantai: pembayaran melalui Lightning (jaringan pembayaran Bitcoin di luar rantai) atau di dalam akun kustodian hanya terlihat melalui transaksi yang mendanai atau menyelesaikan pembayaran tersebut."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“Coinbase, yaitu transaksi yang membuat bitcoin baru bagi penambang” defines the excluded transaction by new issuance alone. The filter excludes outputs in coinbase transactions as a class, including amounts attributable to transaction fees.",
+   "fix": "Replace “dan bukan dalam transaksi coinbase, yaitu transaksi yang membuat bitcoin baru bagi penambang” with “dan tidak berasal dari transaksi coinbase, yaitu transaksi pertama dalam satu blok yang digunakan untuk memberikan imbalan kepada penambang”."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 26,
+   "problem": "“Kenaikan ‘output berjumlah dolar bulat’” can be read as an increase in the dollar amounts themselves, rather than those outputs becoming more common. “Penarikan batch” also leaves unclear that the withdrawals are processed together.",
+   "fix": "Jika output dengan jumlah bulat dalam dolar makin sering muncul, itu bisa berarti lebih banyak orang memilih jumlah dalam dolar, atau sekadar lebih banyak penarikan dalam jumlah dolar yang diproses secara berkelompok."
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 28,
+   "problem": "“Pengelompokan berdasarkan bentuk mempersempit campuran aktivitas dalam tiap kelompok” can imply that classifying transactions changes the activities in each group. The English says that shape narrows the possibilities without identifying the purpose.",
+   "fix": "Bentuk transaksi mempersempit kemungkinan jenis aktivitas yang tercakup, tetapi tidak menunjukkan tujuan transaksi tersebut."
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“Membuang kembalian” suggests throwing away the funds returned as change. The heading is about excluding change outputs from the analysis.",
+   "fix": "Mengapa kami tidak sekadar mengecualikan output kembalian dari penghitungan"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 31,
+   "problem": "“Yang akan menimbulkan tren tersendiri” and “aturan itulah yang akan menentukan hasilnya” can read as predictions. In English, both consequences are conditional on using the rules, which the researchers did not use.",
+   "fix": "End the first reason with “dan tingkat kesalahannya berubah seiring waktu ketika perangkat lunak dompet berubah. Jika aturan seperti itu dipakai, perubahan tingkat kesalahan tersebut akan menimbulkan tren tersendiri.” Replace “; aturan itulah yang akan menentukan hasilnya” with “. Jika aturan itu dipakai, aturan itu sendiri yang akan menentukan hasilnya.”"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 36,
+   "problem": "“Pembayaran off-chain” leaves a technical term in English instead of using the fixed term “di luar rantai”, obscuring one of the stated limits.",
+   "fix": "Replace “termasuk kembalian dan pembayaran off-chain bila relevan” with “termasuk kembalian dan pembayaran di luar rantai bila relevan”."
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 39,
+   "problem": "“Menghitung output per hari UTC, bentuk transaksi, dan kategori nilai dalam dolar” does not clearly say that the file counts outputs for each combination of the three fields. It can be read as describing separate breakdowns.",
+   "fix": "Tabel di atas berasal dari berkas data yang diterbitkan bersama studi, <a href=\"/data/does-anyone-price-in-bitcoin/v1/econ_shape.csv\">econ_shape.csv</a> (CC0), yang mencatat jumlah output untuk setiap kombinasi hari (UTC), bentuk transaksi, dan kategori nilai dalam dolar."
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 42,
+   "problem": "“Ukuran on-chain” uses unexplained English jargon in the statement of scope, even though the glossary supplies the Indonesian term. The limitation concerns what a measure based on the blockchain record can mean.",
+   "fix": "Catatan ini menjelaskan bagaimana struktur transaksi membatasi makna ukuran yang didasarkan pada data di rantai."
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 43,
+   "problem": "“Studi itu menghitung jumlah” can be read as saying that the study calculates a total. The English identifies what it counts: separately recorded amounts, not payments.",
+   "fix": "Angka-angka dari studi itu digunakan dalam tabel di halaman ini. Studi itu menghitung berapa banyak jumlah bitcoin yang tercatat secara terpisah, bukan berapa banyak pembayaran."
   }
  ],
  "could_not_verify": [
-  "The annual table rows and Python script are not included in the supplied segments, so their translation and preservation could not be checked."
+  "Whether “Apa yang tidak ditunjukkan” in segment 36 exactly matches the heading used on the Indonesian study pages.",
+  "The official Indonesian title of the linked study. Segments 9 and 43 give different bracketed translations (“dolar AS” and “dolar”); both should use the published Indonesian title."
  ],
  "responses": {
-  "F1": "rejected: the fix lengthens the description beyond the limit; round 3.",
-  "F2": "rejected: wording nuance; the translation matches the English meaning of narrowing the mix; round 3.",
-  "F3": "rejected: the file counts outputs per day/shape/bin as the English says; round 3 wording only."
- },
- "carried_over": [
-  {
-   "from_translation_sha256": "950b61a43c5d50461731507c199bb452f431fc81e0daed452ec1389638981fc6",
-   "date": "2026-12-21",
-   "segments": 11,
-   "delta": [
-    1,
-    4,
-    5,
-    6,
-    8,
-    9,
-    19,
-    43,
-    49,
-    50,
-    58
-   ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
-  },
-  {
-   "from_translation_sha256": "20ece3e399a5e72c03336072edcf97643b288cf756ccd79fad12fd238348ddba",
-   "date": "2026-12-22",
-   "segments": 1,
-   "delta": [
-    5
-   ],
-   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)"
-  }
- ]
+  "F1": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
+  "F2": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
+  "F3": "rejected: a first-use gloss is a clarity preference; the term is defined elsewhere on the page and no number, limit, hedge or result claim is affected",
+  "F4": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
+  "F5": "rejected: a first-use gloss is a clarity preference; the term is defined elsewhere on the page and no number, limit, hedge or result claim is affected",
+  "F6": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
+  "F7": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
+  "F8": "rejected: a first-use gloss is a clarity preference; the term is defined elsewhere on the page and no number, limit, hedge or result claim is affected",
+  "F9": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
+  "F10": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
+  "F11": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
+  "F12": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
+  "F14": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
+  "F15": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
+  "F16": "rejected: a first-use gloss is a clarity preference; the term is defined elsewhere on the page and no number, limit, hedge or result claim is affected",
+  "F17": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)"
+ }
 }

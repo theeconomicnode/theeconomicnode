@@ -120,6 +120,18 @@ class SlotTests(unittest.TestCase):
         self.assertTrue(any('d was due 2027-01-04' in e for e in E))
         self.assertFalse(any(' e ' in e for e in E))
 
+    def test_live_study_is_never_stale_scheduled(self):
+        import tempfile, os
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d:
+            f = os.path.join(d, 'releases.toml')
+            open(f, 'w').write('[[release]]\nslug = "live-one"\ntitle = "T"\ndate = 2026-12-26\nstatus = "scheduled"\n')
+            with mock.patch.object(q, 'published_slugs', return_value={'live-one'}):
+                self.assertEqual(q.load_releases(f)[0]['status'], 'released')
+                self.assertEqual(q.check_releases(q.load_releases(f), today=dt.date(2027, 1, 10)), [])
+            with mock.patch.object(q, 'published_slugs', return_value=set()):
+                self.assertTrue(q.check_releases(q.load_releases(f), today=dt.date(2027, 1, 10)))
+
     def test_launch_moves_follow_ups(self):
         import package
         with tempfile.TemporaryDirectory() as root:
@@ -610,6 +622,34 @@ class HookShortTests(unittest.TestCase):
             sc = shorts.scripts(dict(self.SJ), 'X did not rise. It cannot rule out small cases.')
         self.assertEqual(sc['finding']['lines'][0][0], 'Does X rise?')
         self.assertEqual(sc['finding']['outro'], shorts.OUTRO)
+
+
+class KaggleCreateFallback(unittest.TestCase):
+    def test_existing_dataset_gets_a_version(self):
+        import subprocess, datasets
+        from unittest import mock
+        calls = []
+        def fake(cmd, **kw):
+            calls.append(cmd[2])
+            if cmd[2] == 'create':
+                return subprocess.CompletedProcess(cmd, 1, '', 'The requested slug "x" is already in use by a dataset.')
+            return subprocess.CompletedProcess(cmd, 0, '', '')
+        with mock.patch('subprocess.run', fake):
+            datasets.upload_kaggle('/tmp/x', 'a-study', {'KAGGLE_API_TOKEN': 't', 'KAGGLE_USERNAME': 'u'}, True)
+        self.assertEqual(calls, ['create', 'version'])
+
+    def test_other_errors_still_fail(self):
+        import subprocess, datasets
+        from unittest import mock
+        calls = []
+        def fake(cmd, **kw):
+            calls.append(cmd[2])
+            return subprocess.CompletedProcess(cmd, 1, '', '401 Unauthorized')
+        with mock.patch('subprocess.run', fake):
+            with self.assertRaises(subprocess.CalledProcessError):
+                datasets.upload_kaggle('/tmp/x', 'a-study', {'KAGGLE_API_TOKEN': 't', 'KAGGLE_USERNAME': 'u'}, True)
+        self.assertEqual(calls, ['create'])
+
 
 if __name__ == '__main__':
     unittest.main()

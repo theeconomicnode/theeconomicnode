@@ -629,6 +629,42 @@ def link_errors(page):
         errs.append(f'GitHub browse link {m.group(0)[6:80]}…: link the file on this site instead (/research/<slug>/materials/)')
     return errs[:5]
 
+def undeclared_link_warnings(meta):
+    """Earlier published studies in the same explorer theme that this study neither relates to nor connects to, so a genuine
+    link is not forgotten. Never links anything by itself (a link needs a typed, explained relation); the study page, the other
+    study's page, relations.json and the research map then show it both ways automatically."""
+    try:
+        et = json.load(open(os.path.join(ROOT, 'explorer-themes.json'), encoding='utf-8'))['studies']
+        reg = json.load(open(os.path.join(ROOT, 'studies.json'), encoding='utf-8'))['studies']
+    except (OSError, ValueError, KeyError):
+        return []
+    me = et.get(meta.get('slug'))
+    if not me: return []
+    if len((meta.get('link_review') or '').strip()) >= 20: return []   # the release thread decided and recorded why (founder, Dec 24, 2026)
+    declared = {str(r.get('study')) for r in (meta.get('related') or []) + (meta.get('connections') or []) if isinstance(r, dict)}
+    out = []
+    for x in reg:
+        if x.get('published') and x['slug'] != meta.get('slug') and et.get(x['slug']) == me and str(x['id']) not in declared and x['slug'] not in declared:
+            out.append(f'{x["id"]} ({x["title"][:60]}) shares the theme "{me}" but is not in related or connections: the release thread decides with its own judgement (never the founder): add a typed relation with a note, or an untested connection, or record in study.json "link_review" (one plain sentence, 20+ characters) why none fits')
+    return out[-5:]   # the five most recent: with hundreds of studies a longer list would only be noise
+
+
+def question_entry_warnings(meta):
+    """Question layer (/questions/): every published study gets its question page by itself. tools/questions.py makes an entry
+    from study.json (reader_question, short_answer, finding_sentence, does_not_show, for_you) unless questions.json has a
+    hand-written one. WARN only if that automatic entry cannot be made, or when it is the cautious default status."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import questions as Q
+    slug = meta.get('slug')
+    if slug in (Q.load(ROOT).get('studies') or {}): return []
+    e = Q.auto_entry(ROOT, slug)
+    if not e:
+        return ['no question page: the automatic entry needs study.json reader_question (a plain question naming Bitcoin, ending with ?), short_answer, finding_sentence, '
+                'does_not_show and for_you; fix those fields (or add a hand-written entry to questions.json)']
+    return [f'automatic question page /questions/{Q.slug_of(e["id"])}/ with status "{e["status"]}"' + ('' if meta.get('question_status') else
+            ' (the cautious default; set study.json "question_status" to answered, partly, null or record_cannot_say if the study supports another)')]
+
+
 def connection_errors(meta, reg=None):
     """Check 20: connections stated (an empty list means none). Entries starting 'WARN ' are warnings."""
     if 'connections' not in meta:
@@ -1067,6 +1103,36 @@ def main(d):
     sa = standalone_check.check_study(d)
     sa_f = [m for l, m in sa if l == 'FAIL']; sa_w = [m for l, m in sa if l == 'WARN']
     ew = [f'{f}: "{h}" (say {w})' for f, h, w in evidence_words.scan_studies(os.path.dirname(os.path.abspath(d)) or '.') if f.startswith('studies/' + os.path.basename(os.path.abspath(d)) + '/')]
+    _root = os.path.dirname(os.path.dirname(os.path.abspath(d)))
+    _slug = os.path.basename(os.path.abspath(d))
+    import chart_title_source
+    cts_r = chart_title_source.check_study(d)
+    out('FAIL' if any(l == 'FAIL' for l, _ in cts_r) else ('WARN' if cts_r else 'PASS'), 'chart title source' + (': ' + '; '.join(m for _, m in cts_r[:3]) if cts_r else ': every chart image carries the title set in code/standalone.py'))
+    import review_fix_check
+    rf_r = review_fix_check.check_study(d)
+    out('FAIL' if any(l == 'FAIL' for l, _ in rf_r) else ('WARN' if rf_r else 'PASS'), 'review responses checked by search' + (': ' + '; '.join(m for _, m in rf_r[:3]) if rf_r else ': no wording a response calls removed still stands in the package'))
+    import required_words
+    rq_hits = [h for h in required_words.scan(_root) if h[1] == _slug]
+    out('FAIL' if any(h[0] == 'FAIL' for h in rq_hits) else ('WARN' if rq_hits else 'PASS'), 'words the finding cannot travel without' + (': ' + '; '.join(required_words.fmt(h) for h in rq_hits[:3]) if rq_hits else ': every text that makes a listed claim carries its scope words'))
+    import card_check
+    cd_r = card_check.check_study(d) + [('FAIL', f'{p}: prints the link "/s/None"') for p in card_check.none_links(_root)]
+    out('FAIL' if any(l == 'FAIL' for l, _ in cd_r) else ('WARN' if cd_r else 'PASS'), 'cards match their sources' + (': ' + '; '.join(m for _, m in cd_r[:3]) if cd_r else ': every card was drawn from the current chart and text'))
+    import outcome_label_check
+    ol_r = outcome_label_check.check_study(d)
+    out('FAIL' if any(l == 'FAIL' for l, _ in ol_r) else ('WARN' if ol_r else 'PASS'), 'outcome label matches the preset tests' + (': ' + '; '.join(m for _, m in ol_r[:3]) if ol_r else ': "confirmed" only where every preset test was met'))
+    import calendar_words
+    cw_hits = [h for h in calendar_words.scan(_root) if h[1] == _slug]
+    cw_h = [calendar_words.fmt(h) for h in cw_hits]
+    cw_f = [h for h in cw_hits if h[0] == 'FAIL']
+    out('FAIL' if cw_f else ('WARN' if cw_h else 'PASS'), 'calendar words' + (': ' + '; '.join(cw_h[:3]) if cw_h else ': every "now", "lately", "last year" names its period'))
+    import claim_check
+    cc_r = claim_check.check_study(d)
+    out('FAIL' if any(l == 'FAIL' for l, _ in cc_r) else ('WARN' if cc_r else 'PASS'), 'claim check (finding, short answer, quote line)' + (': ' + '; '.join(m for _, m in cc_r[:4]) if cc_r else ': figures are in the study record, no unrecorded tie, review stamp current'))
+    import vocabulary_check
+    _vh = [h for h in vocabulary_check.scan_studies(_root) if h[1] == _slug]
+    vw = [vocabulary_check.fmt(h) for h in _vh]
+    vw_f = [vocabulary_check.fmt(h) for h in _vh if h[0] == 'FAIL']
+    out('FAIL' if vw_f else ('WARN' if vw else 'PASS'), 'study vocabulary' + (': ' + '; '.join(vw[:4]) if vw else ': no word the protocol does not use appears in chart, card, reused or post text'))
     out('FAIL' if sa_f or ew else ('WARN' if sa_w else 'PASS'), 'standalone reused texts' + (': ' + '; '.join(sa_f + ew + sa_w) if sa_f or ew or sa_w else ': headline, finding, search text and reader question each make sense on their own'))
     # 37. Newcomer comprehension (founder, Dec 21, 2026; tools/comprehension_gate.py): every short public text of the study
     # (chart titles, subtitles, captions, alt texts, search titles, title, finding, short answer, reader question, "In 30 seconds"
@@ -1126,6 +1192,10 @@ def main(d):
     if rw: out('WARN', 'related research: ' + '; '.join(rw))
     out('FAIL' if re_ else 'PASS', 'related research' + (': ' + '; '.join(re_[:6]) if re_ else
         f': themes stated, {len(meta.get("related") or [])} typed relation(s)' + (' (none genuinely relate)' if meta.get('related') == [] else '')))
+    qe = question_entry_warnings(meta)
+    out('WARN' if qe and qe[0].startswith('no question page') else 'PASS', 'question page' + (': ' + qe[0] if qe else ': hand-written entry in questions.json'))
+    ul = undeclared_link_warnings(meta)
+    if ul: out('WARN', 'study links: ' + '; '.join(ul))
     xe = explorer_theme_errors(meta)
     out('FAIL' if xe else 'PASS', 'explorer theme' + (': ' + '; '.join(xe) if xe else f': {json.load(open(os.path.join(ROOT, "explorer-themes.json")))["studies"][meta["slug"]]}'))
     ce = connection_errors(meta)

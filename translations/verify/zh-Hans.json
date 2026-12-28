@@ -1,0 +1,96 @@
+{
+ "lang": "zh-Hans",
+ "source": "/verify/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Check a file came from us",
+   "tr": "核实文件来自我们"
+  },
+  {
+   "kind": "description",
+   "en": "How to verify that a study&#x27;s data, code or protocol file really came from The Economic Node and has not been changed, using our public signing key.",
+   "tr": "如何使用我们的公开签名密钥，核实某项研究的数据、代码或方案文件确实来自 The Economic Node 且没有被改动。"
+  },
+  {
+   "kind": "text",
+   "en": "Check a file came from us",
+   "tr": "核实文件来自我们"
+  },
+  {
+   "kind": "text",
+   "en": "Every study's data, code and plan are signed by us. You can check a copy you found anywhere against our signature to see if it was changed.",
+   "tr": "每项研究的数据、代码和计划都由我们签名。你可以把在任何地方找到的副本与我们的签名对照，看它是否被改动过。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>In short:</b> this page shows how to prove that a file is ours and has not been changed. It takes a few typed computer commands, and most readers will never need it. If you only want to know whether we fix mistakes, see the <a href=\"/corrections/\">corrections page</a>.",
+   "tr": "<b>简言之：</b>本页说明如何证明一个文件是我们的、且没有被改动。这需要输入几条计算机命令，大多数读者永远不会用到。如果你只想知道我们是否会纠正错误，见<a href=\"/corrections/\">更正页面</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "How it works",
+   "tr": "它如何运作"
+  },
+  {
+   "kind": "text",
+   "en": "Each study's research materials include <code>SHA256SUMS</code>, a list of every file with its SHA-256 fingerprint, and <code>SHA256SUMS.sig</code>, our signature of that list. A file whose fingerprint is on a list that verifies came from us unchanged. The signature covers the files, not the web page around them.",
+   "tr": "每项研究的研究材料中，都包含 <code>SHA256SUMS</code>，即列出每个文件及其 SHA-256 指纹的清单，以及 <code>SHA256SUMS.sig</code>，即我们对该清单的签名。某个文件的指纹出现在一份验证通过的清单上，就说明它来自我们且没有被改动。签名涵盖的是文件，不是它周围的网页。"
+  },
+  {
+   "kind": "text",
+   "en": "Our public key",
+   "tr": "我们的公钥"
+  },
+  {
+   "kind": "text",
+   "en": "Download <a href=\"/allowed_signers\" download>allowed_signers</a> (the key in the form the check below reads) or the bare key, <a href=\"/signing-key.pub\" download>signing-key.pub</a>. Its fingerprint is:",
+   "tr": "下载 <a href=\"/allowed_signers\" download>allowed_signers</a>（下面的核实所读取的密钥格式），或单独的密钥 <a href=\"/signing-key.pub\" download>signing-key.pub</a>。它的指纹是："
+  },
+  {
+   "kind": "text",
+   "en": "<code>SHA256:cKxwXlsIZI5tzzH0pKzHHUxznkdjHHKBE87URjIp35c</code>",
+   "tr": "<code>SHA256:cKxwXlsIZI5tzzH0pKzHHUxznkdjHHKBE87URjIp35c</code>"
+  },
+  {
+   "kind": "text",
+   "en": "Older copies and the key change",
+   "tr": "较早的副本与密钥更换"
+  },
+  {
+   "kind": "text",
+   "en": "We replaced our signing key on December 19, 2026, as a precaution after a security review, and signed every study again with the new one. No file was found changed. A copy signed before that date, such as one archived on Zenodo, checks against the previous key: use <a href=\"/retired_signers\" download>retired_signers</a> in place of <code>allowed_signers</code> in the command below. The previous key's fingerprint was <code>SHA256:FojFNbbLeX8CYdst68igdp5KRhIM+U5l2buxK0pLe78</code>.",
+   "tr": "我们在 2026 年 12 月 19 日更换了签名密钥，作为一次安全审查之后的预防措施，并用新密钥为每项研究重新签名。没有发现任何文件被改动。在该日期之前签名的副本，例如存档在 Zenodo 上的副本，要用之前的密钥核对：在下面的命令中，用 <a href=\"/retired_signers\" download>retired_signers</a> 代替 <code>allowed_signers</code>。之前密钥的指纹是 <code>SHA256:FojFNbbLeX8CYdst68igdp5KRhIM+U5l2buxK0pLe78</code>。"
+  },
+  {
+   "kind": "text",
+   "en": "Check a study",
+   "tr": "核实一项研究"
+  },
+  {
+   "kind": "text",
+   "en": "You need only the <code>ssh-keygen</code> that comes with macOS, Linux and Windows 10 or later. From a study's research materials page, download <code>SHA256SUMS</code>, <code>SHA256SUMS.sig</code> and the files you want to check into one folder with <code>allowed_signers</code>, then run:",
+   "tr": "你只需要 macOS、Linux 以及 Windows 10 或更高版本自带的 <code>ssh-keygen</code>。在某项研究的研究材料页面，把 <code>SHA256SUMS</code>、<code>SHA256SUMS.sig</code> 和你想核实的文件，与 <code>allowed_signers</code> 一起下载到同一个文件夹，然后运行："
+  },
+  {
+   "kind": "text",
+   "en": "It should say <code>Good \"file\" signature for theeconomicnode.com</code>. Then compare each file with the list:",
+   "tr": "它应当显示 <code>Good \"file\" signature for theeconomicnode.com</code>。然后把每个文件与清单对照："
+  },
+  {
+   "kind": "text",
+   "en": "On macOS use <code>shasum -a 256 -c --ignore-missing SHA256SUMS</code>; on Windows, <code>certutil -hashfile &lt;file&gt; SHA256</code> prints a file's fingerprint to compare with its line in the list. Every file you downloaded should show <code>OK</code>.",
+   "tr": "在 macOS 上使用 <code>shasum -a 256 -c --ignore-missing SHA256SUMS</code>；在 Windows 上，<code>certutil -hashfile &lt;file&gt; SHA256</code> 会打印出文件的指纹，用来与清单中它那一行对照。你下载的每个文件都应显示 <code>OK</code>。"
+  },
+  {
+   "kind": "text",
+   "en": "If a check fails",
+   "tr": "如果核实失败"
+  },
+  {
+   "kind": "text",
+   "en": "Don't rely on the file. Download it again from the study's materials page on this site, and if it still fails, please <a href=\"/contact/\">tell us</a>. If we ever replace this key, we will announce it here and on the <a href=\"/corrections/\">corrections page</a>.",
+   "tr": "不要依赖该文件。从本网站上该研究的材料页面重新下载，如果仍然失败，请<a href=\"/contact/\">告诉我们</a>。如果我们更换这个密钥，会在这里和<a href=\"/corrections/\">更正页面</a>上公布。"
+  }
+ ]
+}

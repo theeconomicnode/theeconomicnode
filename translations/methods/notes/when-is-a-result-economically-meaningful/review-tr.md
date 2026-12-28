@@ -1,24 +1,42 @@
 # Translation review: /tr/methods/notes/when-is-a-result-economically-meaningful/
 
-Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `1823ea3120f7530ac363d512bce60e91ab77b39a06e84c1bf066418106a05318`; 8440 tokens in, 3450 out; about $0.03.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `852413803d0a1ca5331c362fc016cfd2c64022ed024546fe5cf1e8605996a1e3`; 15656 tokens in, 6641 out; about $0.10.
 
 ## Verdict
 
-Only after the fixes below. The translation needs to distinguish the economic threshold from statistical significance, state the numerical range unambiguously, and make clear that the threshold itself is chosen in advance.
+Only after the fixes below. The Turkish needs to preserve the conditional wording of the thresholds, distinguish a test’s failure to detect an effect from evidence that the effect is absent, and clarify what the reported ratios and test outcomes refer to.
 
 ## Findings
 
-- **F1** (major, segment 13): After a sentence whose subject is an effect below the threshold, “Veriden değil, sorudan seçilir” leaves it unclear what is chosen. The English says the threshold itself is chosen from the research question, not from the data.  
-  Proposed fix: <b>Ekonomik olarak anlamlı en küçük etki.</b> Etki bu büyüklüğün altında kaldığında, sonuç istatistiksel açıdan ne kadar güçlü olursa olsun, okurun davranışı nasıl tanımlaması gerektiğini değiştirmez. Bu eşik, verilerden değil, araştırma sorusundan hareketle belirlenir.
-- **F2** (critical, segment 14): “Anlamlı etkiyi” can be read as a statistically significant effect. The rule limits what can be inferred from a failure to detect an effect when the test cannot detect an effect of economically meaningful size.  
-  Proposed fix: Bir test ekonomik olarak anlamlı büyüklükteki bir etkiyi saptayamıyorsa, bir etki bulunamaması, böyle bir etkinin olmadığına kanıt olarak yorumlanamaz.
-- **F3** (major, segment 17): “Anlamlı etkiyi” can make the factor of 2 sound like a statistical significance criterion rather than the study’s threshold for economic importance.  
-  Proposed fix: Dönem testi, ekonomik olarak anlamlı en küçük etkiyi hem farklı büyüklükteki coin'lerin devir hızları arasındaki fark hem de bu farkın dönemler arasındaki değişimi için <b>2 kat</b> olarak belirledi.
-- **F4** (critical, segment 24): “Yaklaşık 8 ile 100'ün üzerinde değişmesi” does not clearly express a range from about 8 to above 100. “Beklenen etkiyi göstermemesi” also introduces a specific expected effect where the English refers to the test failing to find an effect that clears the threshold.  
-  Proposed fix: Protokol, keşifte görülen etkilerin (coin büyüklüğü grupları arasındaki devir hızı oranlarının yaklaşık 8'den 100'ün üzerine kadar uzandığı göz önüne alındığında) 2 katlık eşiği çok aştığını, dolayısıyla test bu eşiği karşılayan bir etki saptamasaydı bunun bilgi verici olacağını belirtir.
-- **F5** (critical, segment 29): “Önceden yapılan değerlendirmelerle belirlenir” explicitly places the evaluations in advance, but not the threshold decision itself. The English says the thresholds are judgment calls made in advance.  
-  Proposed fix: Eşikler evrensel sabitler değildir; değerlendirmeye dayalı olarak önceden belirlenir ve bir okurun farklı bir eşiği tercih etmesi de makul olabilir.
+- **F1** (major, segment 5): “Bir farkın sayılması” can mean counting the difference. Here, “to count” means to qualify as important, not to be included in a tally.  
+  Proposed fix: Bu yüzden, testi uygulamadan önce, bir farkın önemli sayılması için ne kadar büyük olması gerektiğini belirleriz.
+- **F2** (critical, segment 6): “En az iki kat değişmesi” can be read as a twofold increase rather than a factor-of-two comparison in either direction. “Ölçülen değişim yaklaşık sekiz kat oldu” leaves the same ambiguity in the reported result.  
+  Proposed fix: <b>Örneğin:</b> bir çalışmada, farkın önemli sayılması için karşılaştırılan iki değerinden büyüğünün küçüğünün en az iki katı olması gerektiği önceden belirlendi. Ölçülen oran yaklaşık sekiz kattı, dolayısıyla ölçüt karşılandı.
+- **F3** (major, segment 6): “Eşiğe bu kadar yakın kalan sonuç, karşılanmadı olarak bildirildi” makes the result, rather than the threshold, the thing that was not met.  
+  Proposed fix: Sonuç eşiğe yakın olsa da raporda eşiğin karşılanmadığı belirtildi.
+- **F4** (critical, segment 9): “Önemli olacak en küçük etki” makes “would matter” sound like a future claim. The English defines a threshold for judging a possible effect.  
+  Proposed fix: önemli sayılmak için gereken en küçük etki ve testin saptayabileceği en küçük etki.
+- **F5** (major, segment 11): “Zincirdeki her coin'i” introduces both terms without the required first-use explanations. In particular, the reader needs to know that the study counts separate pieces of bitcoin, not whole bitcoins or currencies.  
+  Proposed fix: Bir çalışma, Bitcoin işlemlerinin kaydedildiği zincirdeki (blokzincirdeki) her coin'i (ayrı bir bitcoin parçasını) saydığında, bu coin'lerin örneklem olarak alındığı daha geniş bir evren yoktur: 2015 ile 2025 arasındaki fark, doğrudan farkın kendisidir.
+- **F6** (critical, segment 15): “Değiştirmez” turns the hypothetical “would not change” into a categorical statement. The translation also makes the effect, rather than the result, what would not change the reader’s description.  
+  Proposed fix: Etki bu büyüklüğün altında kalsaydı, istatistiksel kanıt ne kadar güçlü olursa olsun, sonuç okurun davranışı nasıl tanımlaması gerektiğini değiştirmezdi.
+- **F7** (critical, segment 16): “Var olmadığının kanıtı olarak okunamaz” can be read as saying that non-detection does not prove absence. The English goes further: when the test cannot detect the meaningful effect, non-detection cannot even be taken as evidence of absence.  
+  Proposed fix: Bir test anlamlı etkiyi saptayamıyorsa, bir şey bulunamaması o etkinin yokluğuna işaret eden bir bulgu olarak yorumlanamaz.
+- **F8** (major, segment 17): “Yoksa her şey dolar mı?” can be read as asking whether everything is dollars, rather than whether everything is priced in dollars.  
+  Proposed fix: <a href="/research/does-anyone-price-in-bitcoin/">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlanıyor?]
+- **F9** (major, segment 18): “Coin büyüklüğü ve devir hızı” leaves the heading’s subject unclear on its own. A heading using “coin” must also name bitcoin.  
+  Proposed fix: Sayısal bir örnek: bitcoin coin'lerinin büyüklüğü ve devir hızı
+- **F10** (major, segment 19): “Coin'lerde tutulan bitcoin'in ne kadar hızlı harcandığını” can suggest that people deliberately hold the bitcoin and then use it to make purchases. The study measures how quickly bitcoin contained in the coins moves. The first use of “harcanmak” lacks the required explanation.  
+  Proposed fix: farklı büyüklükteki coin'lerde bulunan bitcoin'in ne kadar hızlı harcandığını (burada harcanmak, zincir üzerinde taşınmak demektir; bu hareketin bir ödeme olması gerekmez)
+- **F11** (major, segment 22): “En büyük coin'leri … çıkarmanın” does not say what the coins are removed from and can suggest taking them out of circulation. The test leaves them out of the calculation.  
+  Proposed fix: İkinci bir test, en büyük coin'leri (oluşturulduklarında en az 10.000 BTC içerenleri) hesaplama dışında bırakmanın 2020–22'de 100+ BTC tutarındaki coin'lerin devir hızını en az yarı yarıya düşürüp düşürmeyeceğini sordu.
+- **F12** (critical, segment 24): “Önemli olacak bir etki” sounds like a prediction that an effect will be important. The reporting rule is conditional on whether the test can detect an effect large enough to matter.  
+  Proposed fix: Kuralımız şudur: Test, önem eşiğini karşılayan bir etkiyi saptayamıyorsa, sıfır sonuç (null) hiçbir zaman "etki yok" diye değil, "belirlenemedi" diye bildirilir.
+- **F13** (critical, segment 26): “Yaklaşık 8 ile 100'ün üzerinde değişen büyüklük oranları” can be read as ratios of coin amounts, rather than turnover ratios between size groups. It also obscures that the range runs from roughly 8 to over 100. “2 katını” leaves the comparison point unclear: 2 is the threshold, not a multiplier of another figure.  
+  Proposed fix: Protokol, keşif aşamasında görülen etkilerin (coin büyüklüğü grupları arasındaki devir hızı oranları yaklaşık 8'den 100'ün üzerine kadar uzanıyordu) 2 kat eşiğini çok aştığını belirtir.
+- **F14** (major, segment 26): “Bir başarısızlık bilgi verici olurdu” could refer to a test malfunction or a failure of the study. In context, the informative outcome would have been not meeting the meaningful-effect threshold.  
+  Proposed fix: Bu yüzden testte eşik karşılanmasaydı, bu sonuç da bilgi verirdi.
 
 ## Could not verify
 
-- In segment 24, the English shorthand “size ratios” does not name the quantity being compared. Segments 17–19 support the reading that these are turnover ratios across coin-size groups, but the underlying protocol was not provided.
+Nothing listed.

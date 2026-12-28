@@ -21,7 +21,7 @@ prepare and check build the site first (python3 build.py), because segments are 
 After prepare, fill every empty "tr" in the .json files (keep "en" untouched), following translations/README.md and
 translations/GLOSSARY.md, then run check. The outside review runs in CI on the pull request (tools/translate/review.py).
 """
-import argparse, os, re, subprocess, sys
+import argparse, json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import translation as T
 
@@ -140,8 +140,11 @@ def main():
             st, details = T.status(path, doc, lang)
             if st == 'missing': continue
             word = {'ready': 'PASS', 'unreviewed': 'WAIT', 'blocked': 'WAIT'}.get(st, 'FAIL')
-            if st == 'incomplete' and (path, lang) in stale:
+            if st == 'incomplete' and is_held(path, lang):
+                word = 'WAIT'; details = [held_note(path, lang)] + list(details)
+            elif st == 'incomplete' and (path, lang) in stale:
                 word = 'WAIT'; details = ['English changed on this branch: the translation goes offline until the next translation pass'] + list(details)
+            if st in ('unreviewed', 'blocked') and lang in T.interim_langs(path): details = ['published as an INTERIM page (machine-translated, reviewed once; English is the official version; translations/interim.json)'] + list(details)
             print(f'{word} {T.tr_path(path, lang)}: {st}')
             for d in details[:8]: print('     ' + d)
             if len(details) > 8: print(f'     ... and {len(details) - 8} more')
@@ -154,6 +157,23 @@ def main():
         print('WAIT a review batch is pending (translations/_batch.json); the hourly workflow collects it'); soft = 1
     if fail: print('Mechanical check failed: fix the translations above (numbers, links, formatting or missing text).')
     sys.exit(1 if fail or (a.strict and soft) else 0)
+
+def held_rules():
+    """translations/held.json: languages whose study pages are held on purpose (founder, audit item T3, Dec 20, 2026, kept
+    Dec 22, 2026). {"study_pages": {"langs": [...], "reason": "..."}}. Returns ({lang}, reason)."""
+    import json
+    try: d = json.load(open(os.path.join(T.TDIR, 'held.json'), encoding='utf-8')).get('study_pages', {})
+    except (OSError, ValueError): return set(), ''
+    return set(d.get('langs', [])), d.get('reason', '')
+
+def is_held(path, lang):
+    """True for an incomplete study-page translation in a held language: it stays offline (build.py refuses incomplete
+    pages) but is reported as WAIT, not FAIL, so the held languages never turn the check red on other languages' pull requests."""
+    langs, _ = held_rules()
+    return lang in langs and path.startswith('/research/') and path != '/research/'
+
+def held_note(path, lang):
+    return 'held on purpose, not a failure: ' + (held_rules()[1] or 'study pages in this language wait for the founder')
 
 def settle(path, note):
     """Checks what a tool can check before a page's first translation (published; for a study, its reusable texts pass
@@ -170,7 +190,7 @@ def settle(path, note):
     T.record_settled(path, note.strip())
     print(f'{path} settled; `todo` lists it from now on.')
 
-ROUNDS_FACTOR = 1.45   # rounds 2-3 cost about 45% on top of round 1 (daily API audits, Dec 2026)
+ROUNDS_FACTOR = 1.0    # one review round only since Dec 23, 2026 (rounds 2-3 used to add about 45%; daily API audits, Dec 2026)
 
 def english_changes(base):
     """Builds the English site at base and at this branch. Returns (lost, kept, cost) or None when the base cannot be
@@ -239,15 +259,15 @@ def impact(base):
     if os.environ.get('GITHUB_STEP_SUMMARY'):
         with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as fh: fh.write('\n'.join(lines) + '\n')
 
-WINDOW_DAY = 0   # Monday, New York time (datetime.weekday())
+WINDOW_DAY = 0   # Dec 27, 2026: the Monday-only window (0 = Monday, New York time) is back (founder, cost); lifted Dec 23, 2026, restored Dec 27, 2026. None = any day
 
 def window_open(now=None):
-    """English edits to translated pages merge on one day a week (founder, Dec 20, 2026, to cut review cost: each restart
+    """Restored Dec 27, 2026 (founder): open on Mondays only while WINDOW_DAY = 0 (None = always open; it was lifted Dec 23, 2026). English edits to translated pages merge on one day a week (founder, Dec 20, 2026, to cut review cost: each restart
     of a page sends every language back to round 1; a full restart of all pages costs about $15-20). Open on Mondays,
     New York time, so the edits ride in that night's batch. Returns (open, day name)."""
     import datetime, zoneinfo
     now = now or datetime.datetime.now(zoneinfo.ZoneInfo('America/New_York'))
-    return now.weekday() == WINDOW_DAY, now.strftime('%A')
+    return WINDOW_DAY is None or now.weekday() == WINDOW_DAY, now.strftime('%A')
 
 def frozen_pages(lost, batches):
     """English-freeze rule (founder, Dec 19, 2026, to cut review cost). lost = [(page, [langs])] this branch takes offline;
@@ -278,6 +298,22 @@ def pending_batches(repo, exclude=''):
         out[pr['head']['ref']] = [(i['page'], i['lang']) for i in items]
     return out
 
+def adds_new_study(base):
+    """True when this branch publishes a study that is not at base: a new studies/<slug>/index.html, or a new entry in
+    studies.json. A release makes the generated index pages (research, reading paths, data, glossary and so on) change, but
+    that is a publication, not an English correction, so the Monday window does not apply to it (founder, Dec 27, 2026)."""
+    r = subprocess.run(['git', 'diff', '--name-only', '--diff-filter=A', f'{base}...HEAD', '--', 'studies/*/index.html'],
+                       cwd=T.ROOT, capture_output=True, text=True)
+    if r.returncode == 0 and r.stdout.strip(): return True
+    def slugs(text):
+        try: return {x.get('slug') or x.get('id') for x in json.loads(text).get('studies', []) if x.get('published')}
+        except (ValueError, AttributeError, TypeError): return set()
+    old = subprocess.run(['git', 'show', f'{base}:studies.json'], cwd=T.ROOT, capture_output=True, text=True)
+    if old.returncode: return False
+    try: new = open(os.path.join(T.ROOT, 'studies.json'), encoding='utf-8').read()
+    except OSError: return False
+    return bool(slugs(new) - slugs(old.stdout))
+
 def freeze(base, repo, branch, override):
     """English-freeze gate (CI, pull requests to main). Fails when this branch edits the English of a page whose
     translations are in a review batch that has not been collected. Pass the pull request label english-correction
@@ -288,7 +324,9 @@ def freeze(base, repo, branch, override):
     hits = frozen_pages(lost, pending_batches(repo, exclude=branch)) if lost else []
     lines, extra = ['## English-freeze gate (translations)', ''], []
     is_open, day = window_open()
-    off_window = bool(lost) and not is_open
+    new_study = bool(lost) and not is_open and adds_new_study(base)
+    if new_study: print('This branch publishes a new study: the Monday English window does not apply to a release (founder, Dec 27, 2026).')
+    off_window = bool(lost) and not is_open and not new_study
     if off_window:
         n = sum(len(l) for _, l in lost)
         lines += [f'This branch edits the English of {len(lost)} translated page(s) ({n} translations restart review) and today is {day}: '

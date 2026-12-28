@@ -1,0 +1,84 @@
+{
+ "page": "/about/",
+ "lang": "es",
+ "translation_sha256": "0bcc79c00eba9133d78b5fdda6f6e1a39ffeabb339a59a43d52f2f0839b82225",
+ "source_sha256": "e0c7e9d8b92293fdcbecbb3307fc73c2704e7d06b99a6fc0bebd3f7650f4e414",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 65946,
+ "tokens_in": 15096,
+ "tokens_out": 4121,
+ "cost_usd": 0.0714,
+ "usage": {
+  "prompt_tokens": 15096,
+  "completion_tokens": 4121,
+  "total_tokens": 19217,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3526,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Publicable como traducción identificada como tal solo después de aplicar las correcciones indicadas y confirmar la lectura del segmento 18.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 18,
+   "problem": "«En etapas iniciales en Bitcoin y en empresas de tecnología» presenta Bitcoin como una inversión directa distinta de la inversión en empresas. En «Bitcoin and technology companies», la lectura más probable es que «companies» se aplica a ambos sectores; además, en esta página el activo se escribe «bitcoin».",
+   "fix": "Si se confirma que ambos términos modifican «companies»: «y experiencia como inversor en empresas vinculadas a Bitcoin y en empresas tecnológicas, en ambos casos en sus etapas iniciales»."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 26,
+   "problem": "«Los resultados que no encontraron nada» atribuye la búsqueda a los resultados y puede dar a entender que no se obtuvo ningún resultado. El inglés dice que sí hubo resultados y que se publican aunque no se detectara lo que se buscaba.",
+   "fix": "<b>También se publican los resultados cuando no se detecta lo que se buscaba.</b> El <a href=\"/research/\">registro de investigaciones</a> enumera todos los resultados, incluidos aquellos en los que no se detectó lo que se buscaba, los más acotados y los no concluyentes."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 43,
+   "problem": "«Aprobada por personas» sugiere que intervienen varias personas en la aprobación. «Human-approved» solo distingue la aprobación humana del trabajo dirigido por IA, y el texto especifica que un editor aprueba cada publicación.",
+   "fix": "<b>Dirigida por IA, con aprobación humana</b>"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 46,
+   "problem": "«El nivel de exigencia de la evidencia» no deja claro que lo que debe seguir siendo exigente es el estándar aplicado a la evidencia, no la evidencia en sí. Esa condición limita la afirmación sobre lo que puede hacer la IA.",
+   "fix": "«pero solo si se mantiene un estándar de evidencia exigente:»"
+  }
+ ],
+ "could_not_verify": [
+  "Segmento 18: el texto no permite confirmar si «Bitcoin and technology companies» se refiere a empresas de dos sectores o si «Bitcoin» designa una inversión directa separada."
+ ],
+ "responses": {
+  "F1": "rejected: wording or glossary preference that does not touch a number, limit, hedge or result claim; one review round only",
+  "F2": "rejected: wording or glossary preference that does not touch a number, limit, hedge or result claim; one review round only",
+  "F3": "rejected: wording or glossary preference that does not touch a number, limit, hedge or result claim; one review round only",
+  "F4": "rejected: wording or glossary preference that does not touch a number, limit, hedge or result claim; one review round only"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "ef6af512827c5f8274801ac454d1b7cd9844c4dec745ffa750a6bbf5dbb25210",
+   "date": "2026-12-24",
+   "segments": 3,
+   "delta": [
+    5,
+    24,
+    43
+   ],
+   "reason": "About: founder is also the editor; not a company selling bitcoin or trading product; timestamp record lists plan behind each published study"
+  }
+ ]
+}

@@ -1,0 +1,359 @@
+{
+ "id": "F113",
+ "slug": "bitcoin-do-small-coins-pay-more-than-their-share-of-fees",
+ "kind": "study",
+ "title": "On Bitcoin, small coins carry far more fees than value",
+ "version": "1.0",
+ "date": "2026-12-24",
+ "reader_question": "On Bitcoin, do coins under 0.01 bitcoin carry more than their share of fees?",
+ "question": "From 2015 to December 20, 2026, when each Bitcoin transaction fee is split by value across the coins the transaction spends, how does the share of fees assigned to coins under 0.01 bitcoin compare with their share of all bitcoin held, and does the ratio stay above a fixed bar in five years chosen in advance?",
+ "short_answer": "In five years tested in advance (2018, 2020, 2022, 2024, 2025), Bitcoin fees split by value assigned coins under 0.01 bitcoin about 60 to 140 times their share of bitcoin held. Coins are not owners, so this does not show who paid.",
+ "finding_sentence": "On Bitcoin in five tested years, 2018–25, the share of fees assigned to coins under 0.01 bitcoin was about 60 to 140 times their share of bitcoin held.",
+ "does_not_show": "who owns the small coins, or who bore the fees.",
+ "why_it_matters": "A charge for recording transactions does not have to fall in proportion to the value being recorded.",
+ "for_you": "A charge for recording transactions does not have to fall in proportion to the value being recorded. This study can't say who paid any fee; it shows how fees, shared out by value, line up against the value held in coins of each size. Measured this way, coins under 0.01 bitcoin were assigned far more than their share of fees, compared with the bitcoin held in those coins. That is a difference in where fees fall by coin size, not evidence that small holders paid more. It also helps when reading how Bitcoin is funded: the fee part of miners' pay is assigned far more to coins under 0.01 bitcoin than their share of the bitcoin held in coins that size. The study measures that difference; it does not identify the people or services behind the transactions. This is a dated picture of where fees were assigned from 2015 to 2026, not a forecast of anyone's next fee, and not advice.",
+ "discovery": {
+  "number": "60 to 140 times",
+  "sentence": "On Bitcoin in five tested years, 2018–25, the share of fees assigned to coins under 0.01 bitcoin was about 60 to 140 times their share of bitcoin held."
+ },
+ "quote_line": {
+  "finding": "On Bitcoin in five tested years, 2018–25, the share of fees assigned to coins under 0.01 bitcoin was about 60 to 140 times their share of bitcoin held.",
+  "limit": "Coins are not owners, and a fee belongs to a transaction, so this does not show who paid."
+ },
+ "surprise": {
+  "text": "Their share of the bitcoin held stayed under half a percent, while their share of fees more than tripled, so the ratio rose from about 63 to about 140.",
+  "chart": "shares.svg"
+ },
+ "counterargument": "This is just how fees work, the objection goes: fees pay for room in a block, not for value, so small coins will always carry more for their value.",
+ "finding_type": "confirmed",
+ "outcome": "Supported",
+ "unit": "Coins (spent transaction outputs), by value band, with each fee split across the coins its transaction spends in proportion to value; one ratio per calendar year",
+ "population": "Every block from 0 to 980,955 (block time to December 20, 2026), read once by a frozen full-chain pass from our own node; tests in five years chosen in advance",
+ "period": "2015-01-01 to 2026-12-20",
+ "claim_type": "descriptive",
+ "territory": "Human economic behavior",
+ "provenance": {
+  "block_range": [
+   0,
+   980955
+  ],
+  "block_range_note": "every block from genesis to the end height of the full pass; 2026 is partial",
+  "scan_script": "extraction/full113.py",
+  "scan_script_sha256": "cb9d1affbadea1d94340519453cf8631a6f415dc56884000c1082ba4d9aa5939",
+  "test_code_sha256": "bf1835ed770c6b79cead072d6cbfd007d71dc376c90630330297288d604fe601",
+  "results_sha256": "f25e584870eaf646bbe37492ca012ff77b7cdcbf053bd47f7b745dc9d5d7e2fc",
+  "run_utc": "2026-12-21T11:59Z",
+  "node_data_note": "fees and holdings computed from our own full node; held value cross-checked at the end height against the node's own unspent-coin list"
+ },
+ "protocol": {
+  "file": "protocol/protocol.md",
+  "sha256": "cbb6e6a342e6cbc233eb213f4c816e2d10a0b25f23dd3fbd0e3c9e5883188d33",
+  "manifest": "protocol/MANIFEST-PF113.txt",
+  "manifest_sha256": "1710d3d15340f50bc8a3a324a908db887b234cb6f8faba1cd281bd6fdd9fbb75",
+  "timestamped_utc": "2026-12-17T00:00Z"
+ },
+ "freshness_pending": {
+  "reason": "The archived results run to December 20, 2026; 2026 is a partial year and never a test year.",
+  "needs": "A rerun with later blocks, published as a separate dated update."
+ },
+ "limitations": [
+  "A coin is not a person: exchanges, payment services and large holders also create and spend small coins, so the study cannot say whose money paid any fee.",
+  "A fee belongs to a transaction, not to a coin; splitting by value (or equally) shows where fees were assigned, not who bore them.",
+  "The fee side counts coins as they are spent and the holding side counts coins as they sit, so the gap partly reflects how often small coins move; it is not a fee bill per person or per bitcoin owned.",
+  "The study does not explain the gap: coin selection, batching, fee timing and transaction types were not isolated.",
+  "A fixed line at 0.01 bitcoin stood for very different amounts of money in 2015 and 2025, so years are not comparisons of equivalent small transfers.",
+  "Only the fee part of miners' pay is covered; who bears the cost of newly created bitcoin is not measured.",
+  "The interval is a block-concentration sensitivity interval, not a sampling interval: the pass reads the whole population.",
+  "Evidence status: the test was set after exploring a 1-in-100 sample, and the final pass read the whole record, that sample included; it is a full count checked against a rule set in advance, not a test on unseen data."
+ ],
+ "references": [
+  {
+   "citation": "Cambridge Centre for Alternative Finance (2026), Funding Bitcoin's Future: Paying for Security as the Block Subsidy Fades",
+   "url": "https://www.jbs.cam.ac.uk/faculty-research/centres/alternative-finance/publications/funding-bitcoins-future-paying-for-security-as-the-block-subsidy-fades/"
+  },
+  {
+   "citation": "Buterin (2016), On Inflation, Transaction Fees and Cryptocurrency Monetary Policy",
+   "url": "https://blog.ethereum.org/2016/07/27/inflation-transaction-fees-cryptocurrency-monetary-policy/"
+  },
+  {
+   "citation": "Möser and Böhme (2015), Trends, Tips, Tolls: A Longitudinal Study of Bitcoin Transaction Fees",
+   "url": "https://maltemoeser.de/paper/transaction-fees.pdf"
+  }
+ ],
+ "keywords": [
+  "fees",
+  "fee incidence",
+  "coin size",
+  "security budget",
+  "miners"
+ ],
+ "charts": [
+  {
+   "file": "panels.svg",
+   "figure": "chart-panels",
+   "caption": "On Bitcoin, each year from 2015 to December 20, 2026, coins under 0.01 bitcoin held under half a percent of all bitcoin, yet carried about 12% to 57% of all fees. Coins are not owners.",
+   "alt": "On Bitcoin, each year from 2015 to December 20, 2026, coins under 0.01 bitcoin held under half a percent of all bitcoin, yet carried about 12% to 57% of all fees. Coins are not owners."
+  },
+  {
+   "file": "shares.svg",
+   "figure": "chart-shares",
+   "caption": "For each year from 2015 to December 20, 2026: the share of all Bitcoin fees carried by coins under 0.01 bitcoin, and the share of all bitcoin held in them. Bigger coins take a bigger part of each fee. Coins are not owners.",
+   "alt": "For each year from 2015 to December 20, 2026: the share of all Bitcoin fees carried by coins under 0.01 bitcoin, and the share of all bitcoin held in them. Bigger coins take a bigger part of each fee. Coins are not owners."
+  },
+  {
+   "file": "feeshare.svg",
+   "figure": "chart-feeshare",
+   "caption": "For each year from 2015 to 2025, and 2026 to December 20, transaction fees as a share of everything Bitcoin paid its miners: fees plus newly created coins.",
+   "alt": "For each year from 2015 to 2025, and 2026 to December 20, transaction fees as a share of everything Bitcoin paid its miners: fees plus newly created coins."
+  }
+ ],
+ "key_chart": {
+  "file": "panels.svg",
+  "figure": "chart-panels",
+  "caption": "On Bitcoin, each year from 2015 to December 20, 2026, coins under 0.01 bitcoin held under half a percent of all bitcoin, yet carried about 12% to 57% of all fees. Coins are not owners.",
+  "alt": "On Bitcoin, each year from 2015 to December 20, 2026, coins under 0.01 bitcoin held under half a percent of all bitcoin, yet carried about 12% to 57% of all fees. Coins are not owners."
+ },
+ "measures": [
+  "fee-share-to-held-share-ratio-by-coin-size"
+ ],
+ "open_questions": [
+  {
+   "id": "fee-share-services",
+   "text": "On Bitcoin, how many fees on small coins come from one payment that pays many receivers at once?",
+   "origin": {
+    "type": "measurement_limit",
+    "note": "Coins are not owners; the study cannot separate services from individual holders."
+   }
+  },
+  {
+   "id": "fee-share-subsidy-shrinks",
+   "text": "As the new bitcoin issued to miners keeps shrinking, does the share of fees assigned to small coins rise or fall?",
+   "origin": {
+    "type": "literature",
+    "ref": "Cambridge Centre for Alternative Finance (2026)",
+    "note": "The fee part of miners' pay is small today; the study measures its assignment by coin size, not what happens as issuance falls."
+   }
+  }
+ ],
+ "what_it_adds": "In the work we read, we found no comparison of the fees assigned to coins of each size with the bitcoin those coins held, measured across every block of each year.",
+ "changelog": [
+  {
+   "date": "2026-12-24",
+   "version": "1.0",
+   "type": "revision",
+   "text": "First published.",
+   "why": "First release.",
+   "affects_conclusion": false,
+   "affects": "Nothing earlier: first version."
+  }
+ ],
+ "reviews": [
+  {
+   "reviewer": "outside methods review (OpenAI)",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-21",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/outside-methods-openai-2026-12-21.md"
+  },
+  {
+   "reviewer": "outside editorial review (OpenAI)",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-21",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/outside-editorial-openai-2026-12-21.md"
+  }
+ ],
+ "prior_work": [
+  {
+   "citation": "Cambridge Centre for Alternative Finance (2026), Funding Bitcoin's Future: Paying for Security as the Block Subsidy Fades",
+   "status": "read",
+   "how": "full text, read December 21, 2026",
+   "url": "https://www.jbs.cam.ac.uk/faculty-research/centres/alternative-finance/publications/funding-bitcoins-future-paying-for-security-as-the-block-subsidy-fades/",
+   "relation": "context",
+   "data": "fee market, attack economics, policy options",
+   "period": "to October 2026",
+   "finding": "Fees were 0.67% of miners' revenue in the 90 days to October 4, 2026.",
+   "comparison": "Sizes the fee part of the security bill; does not split fees by coin size. Our fee share for 2026 to December 20 is 0.65%."
+  },
+  {
+   "citation": "Buterin (2016), On Inflation, Transaction Fees and Cryptocurrency Monetary Policy",
+   "status": "read",
+   "how": "full text, read December 21, 2026",
+   "url": "https://blog.ethereum.org/2016/07/27/inflation-transaction-fees-cryptocurrency-monetary-policy/",
+   "relation": "context",
+   "data": "none (argument with rough estimates)",
+   "period": "n/a",
+   "finding": "Security can be paid by issuance, a charge on holding, or by fees, a charge on transacting.",
+   "comparison": "Frames the choice; we measure where the fee side falls by coin size."
+  },
+  {
+   "citation": "Möser and Böhme (2015), Trends, Tips, Tolls: A Longitudinal Study of Bitcoin Transaction Fees",
+   "status": "read",
+   "how": "full text, read December 21, 2026",
+   "url": "https://maltemoeser.de/paper/transaction-fees.pdf",
+   "relation": "context",
+   "data": "Bitcoin transaction fees",
+   "period": "2011 to 2014",
+   "finding": "Fees followed fixed conventions and transaction size in bytes, not the amount moved.",
+   "comparison": "Names the mechanism behind a gap by coin size; does not split fees by coin size."
+  }
+ ],
+ "literature_search": {
+  "date": "2026-12-21",
+  "where": [
+   "stage B reading before the final text (December 21, 2026)"
+  ],
+  "terms": [
+   "who pays for bitcoin security",
+   "fee incidence by coin or output size",
+   "fee share of value held"
+  ],
+  "not_included": []
+ },
+ "robustness": [
+  {
+   "finding": "F1",
+   "alternative": "Fee split equally across inputs instead of by value",
+   "result": "holds",
+   "note": "R 102.0 to 159.5 in the five years."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Freshly mined coins that cannot yet be spent left out of the holdings",
+   "result": "holds",
+   "note": "Same R in every tested year."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Size line at 0.001 bitcoin",
+   "result": "holds",
+   "note": "R higher in every tested year (75.1 to 505.7)."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Size line at 0.1 bitcoin",
+   "result": "weakens",
+   "note": "R 27.7 to 33.2, still far above the bar of 1.5."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Holdings counted at the year end instead of averaged over blocks",
+   "result": "holds",
+   "note": "R 67.0 to 138.2."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Other endpoints: 2015 (set aside, fees under 1% of miners' pay) and 2026 (partial year)",
+   "result": "weakens",
+   "note": "R 158.7 in 2015 and 119.9 in 2026: the rise is between two chosen years, not a steady trend."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Change outputs and consolidation: wallets returning change to themselves or merging many small coins",
+   "result": "not tested",
+   "note": "Both would raise the fees assigned to small coins; how much of the gap they explain is not known."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Exchange consolidation and batching: services moving coins for many customers",
+   "result": "not tested",
+   "note": "Could raise small-coin fees if services spend many small coins; named as an open question."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Transaction type and size in bytes (fees follow room, not value)",
+   "result": "not tested",
+   "note": "Room likely explains part of the gap; the study measures the gap, not its causes."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Top 1% of fee-paying blocks dropped (stress test, outside the pass rule)",
+   "result": "holds",
+   "note": "R 66.5 to 139.3."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "kind": "observation",
+   "status": "supported",
+   "text": "In each of the five years chosen in advance (2018, 2020, 2022, 2024, 2025), the share of fees assigned to coins under 0.01 bitcoin was 62.6, 70.9, 81.4, 112.6, 139.6 times their share of bitcoin held, against a bar of 3.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "PF113 primary years"
+   }
+  },
+  {
+   "id": "F2",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Between the 2018 and 2025 endpoints the ratio rose from about 63 to about 140, a comparison of two chosen years, not a measured trend.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "PF113 descriptive"
+   }
+  }
+ ],
+ "themes": {
+  "question": "The economics of Bitcoin transactions",
+  "mechanism": [
+   "fees",
+   "block space"
+  ],
+  "measurement": [
+   "fee share by coin size against held share"
+  ]
+ },
+ "related": [
+  {
+   "study": "20",
+   "relation": "provides_context",
+   "note": "Both measure Bitcoin fees from the blockchain: this study splits fees by coin size, and that one links the typical fee to how often blocks arrive."
+  }
+ ],
+ "connections": [],
+ "depends_on": [],
+ "mentions": [
+  {
+   "name": "Cambridge Centre for Alternative Finance",
+   "text": [
+    "The Cambridge Centre for Alternative Finance (2026)"
+   ],
+   "url": "https://www.jbs.cam.ac.uk/faculty-research/centres/alternative-finance/publications/funding-bitcoins-future-paying-for-security-as-the-block-subsidy-fades/"
+  },
+  {
+   "name": "Buterin (2016)",
+   "text": [
+    "Buterin (2016)"
+   ],
+   "url": "https://blog.ethereum.org/2016/07/27/inflation-transaction-fees-cryptocurrency-monetary-policy/"
+  },
+  {
+   "name": "Möser and Böhme (2015)",
+   "text": [
+    "Möser and Böhme (2015)"
+   ],
+   "url": "https://maltemoeser.de/paper/transaction-fees.pdf"
+  }
+ ],
+ "search_title": "Bitcoin fees: do small coins carry more than their share?",
+ "search_description": "On Bitcoin in 2018–25, coins under 0.01 bitcoin were assigned about 60 to 140 times their share of fees against bitcoin held. Coins are not owners.",
+ "at_a_glance": {
+  "question": "On Bitcoin, when each fee is split by value across the coins a transaction spends, do coins under 0.01 bitcoin carry more than their share of fees, set against the bitcoin they hold?",
+  "data": "Every block from 0 to 980,955 (to December 20, 2026), read once by a frozen full-chain pass from our own node, plus the node's unspent-coin set at the end height",
+  "sample": "The whole record, no sample; five test years (2018, 2020, 2022, 2024, 2025) with 107,365,111 to 328,800,941 coins under 0.01 bitcoin spent per year",
+  "measure": "R = (share of the year's fees assigned to coins under 0.01 BTC) ÷ (time-weighted share of bitcoin held in coins under 0.01 BTC), each fee split across inputs in proportion to input value",
+  "result": "R = 62.6, 70.9, 81.4, 112.6, 139.6 in the five test years against a bar of 3; 5th percentile of a block-concentration interval above 60 in every year (a sensitivity interval, not a sampling interval). The size depends on the size line: in 2025 the ratio runs from 33.2 (line at 0.1 BTC) to 505.7 (line at 0.001 BTC); the direction holds in every case",
+  "set_in_advance": "Protocol, the pass bar (R of at least 3, interval floor above 1.5, at least 4 of 5 years) and the five years fixed and timestamped on Bitcoin December 17, 2026, after exploring a 1-in-100 sample; two code amendments timestamped December 20 before the run. The run read the whole record, that sample included",
+  "verdicts": [
+   "Supported: 5 of 5 chosen years pass",
+   "Sensitivities (equal split, immature coinbase out, size line at 0.001 or 0.1 BTC, year-end holdings) all stay above 1.5 in every test year",
+   "2015 not eligible (fees under 1% of miners' pay); 2026 partial; both description only"
+  ],
+  "main_threat": "A coin is not a person, and the fee side counts spending while the holding side counts sitting, so part of the gap is how often small coins move"
+ },
+ "doi": "10.5281/zenodo.25601649",
+ "concept_doi": "10.5281/zenodo.25601648"
+}

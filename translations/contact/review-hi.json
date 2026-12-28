@@ -1,0 +1,128 @@
+{
+ "page": "/contact/",
+ "lang": "hi",
+ "translation_sha256": "029f3a38e0042023977b288cdbca6042ea0817372fc2e325504039faa54ab646",
+ "source_sha256": "7666014d0e7431479832e8cba4ccb052286fb6dda517d65d107ba0424327ac5b",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 54457,
+ "tokens_in": 12155,
+ "tokens_out": 2572,
+ "cost_usd": 0.025,
+ "usage": {
+  "prompt_tokens": 12155,
+  "completion_tokens": 2572,
+  "total_tokens": 14727,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1663,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Hindi needs to state more clearly what readers can contact The Economic Node about, who funds the research, and what work the project will not do.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "The shared phrase “के लिए” makes the standalone description sound like an invitation to request a study or its data, rather than to contact the project about them. “मीडिया पूछताछ” also leaves unclear that the inquiries come from the media.",
+   "fix": "किसी प्रकाशित अध्ययन या उसके डेटा, सशुल्क शोध कार्य, शोध के वित्तपोषण या मीडिया की ओर से किसी सवाल या अनुरोध के सिलसिले में The Economic Node से संपर्क करें।"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“शोध अपने खर्च पर चलता है” makes the research itself the subject of “अपने खर्च” and leaves unclear who bears the cost. The English discloses that the project funds its own research.",
+   "fix": "शोध का खर्च हम खुद उठाते हैं।"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“वह पता चुनें” tells readers to choose an address. The English tells them to choose the relevant line or topic below, not an email address.",
+   "fix": "नीचे दी गई पंक्तियों में से वह चुनें जो आप पर लागू होती है।"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“हमारे शोध को चुनौती दें” followed by “का उपयोग करें” obscures the action: readers should use the linked route to file a formal objection. The glossary term is “आपत्ति”.",
+   "fix": "अगर आपको लगता है कि कोई निष्कर्ष गलत है, तो कृपया इसके बजाय <a href=\"/challenge/\">हमारे शोध पर आपत्ति दर्ज करें</a>, ताकि आपकी आपत्ति का प्रकाशित उत्तर मिले।"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“अप्रतिबंधित शोध सहायता” can be read as research support that is not prohibited. In this funding context, “unrestricted” means support without conditions attached.",
+   "fix": "बिना शर्त शोध सहायता, संस्थागत वित्तपोषण और अनुदान के प्रस्ताव।"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“किसी अध्ययन के प्रकाशित होने को कभी नियंत्रित नहीं करते” leaves the decision not to publish implicit. The English explicitly puts both publishing and withholding a study outside funders’ control.",
+   "fix": "वित्तपोषक कोई प्रश्न सुझा सकते हैं; पद्धति, निष्कर्ष या किसी अध्ययन को प्रकाशित करने या न करने का फ़ैसला कभी उनके नियंत्रण में नहीं होता।"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“मीडिया पूछताछ” can suggest questioning or investigating the media rather than receiving inquiries from media outlets or reporters.",
+   "fix": "मीडिया की ओर से सवाल और अनुरोध"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“कीमतें और समय” omits what the times refer to. The English says the page gives delivery times, not appointment times or hours.",
+   "fix": "कीमतें और काम पूरा करके देने में लगने वाला समय"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 21,
+   "problem": "“पहचान या खोज” rules out identifying or searching for people, companies or addresses, but does not clearly rule out tracing them once they are known. The English explicitly excludes tracing.",
+   "fix": "लोगों, कंपनियों या पतों की पहचान करना या उन्हें ट्रेस करना। हम केवल समग्र आँकड़े प्रकाशित करते हैं।"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: wording preference; the description follows the English wording and stays within the 160-character limit",
+  "F2": "rejected: meaning preserved; the English says the research is self-funded and the Hindi says it runs at its own expense, the next sentence says nobody has paid for a result",
+  "F3": "rejected: meaning preserved; the lines below are the contact addresses and the Hindi tells readers to pick the one that suits them",
+  "F4": "rejected: meaning preserved; \"चुनौती\" is the term for the challenge page, used consistently with its own link text; wording preference",
+  "F6": "rejected: meaning preserved; the Hindi \"किसी अध्ययन के प्रकाशित होने को कभी नियंत्रित नहीं करते\" covers whether a study is published, as the English does",
+  "F7": "rejected: meaning preserved; \"पूछताछ\" is the plain Hindi for inquiries; wording preference",
+  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F9": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "ab4ce291ce88a121e0ec76bad7c5f21f2839e9802c60ade0d0c9c8e97d8bf42f",
+   "date": "2026-12-25",
+   "segments": 3,
+   "delta": [
+    14,
+    18,
+    21
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "8565633c52b597e46645cfa43cc6948634f7706446615a6c7404dc73e74cb7d2",
+   "date": "2026-12-26",
+   "segments": 1,
+   "reason": "English changed only in spelling, link addresses or spacing"
+  }
+ ]
+}

@@ -1,0 +1,259 @@
+{
+ "page": "/independence/",
+ "lang": "hi",
+ "translation_sha256": "58c76e106b84cc97a43e190e82a7cec60e023961cb4e1c7adb621dfc37aa435b",
+ "source_sha256": "49c766e7487da103713357b8c454458635272562377b44e9de0cc0d8f9def45a",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 69695,
+ "tokens_in": 14221,
+ "tokens_out": 8134,
+ "cost_usd": 0.0549,
+ "usage": {
+  "prompt_tokens": 14221,
+  "completion_tokens": 8134,
+  "total_tokens": 22355,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5610,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Hindi changes several policy commitments, including when paid work stays private, what triggers early publication, what conflicts must be disclosed, and what visitor data is not stored.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“स्वतंत्रता नीति” can read as a policy about freedom in general. As a standalone title, it does not identify research independence as the subject.",
+   "fix": "शोध की स्वतंत्रता पर नीति"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“पाठकों की माँग” limits “audience demand” to readers, leaving out the rest of the audience.",
+   "fix": "The Economic Node अपने शोध को वित्तपोषकों, ग्राहकों, निजी हितों और अपने पाठकों, श्रोताओं व दर्शकों की माँग से स्वतंत्र कैसे रखता है।"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 3,
+   "problem": "“स्वतंत्रता नीति” can be read as a general policy about freedom rather than a policy on research independence.",
+   "fix": "शोध की स्वतंत्रता पर नीति"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 5,
+   "problem": "“काफ़ी हद तक निर्भर” suggests dependence to a large degree. “Materially relies” is about whether the dependence matters, even if little private data is used.",
+   "fix": "अगर ग्राहक का निजी डेटा उस काम में अहम भूमिका निभाता है, तो वह काम निजी रहता है।"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“तय हो जाता है” says the matter is settled before work starts, but does not convey that it is agreed.",
+   "fix": "ग्राहक का निजी डेटा ही एकमात्र कारण है जिससे कोई नतीजा निजी रहता है, और इस पर काम शुरू होने से पहले सहमति होती है।"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "In “नतीजे का हवाला या सार्वजनिक उपयोग”, “सार्वजनिक” modifies use but not citation. The English triggers immediate publication only if the early citation or use is public.",
+   "fix": "अगर ग्राहक यह अवधि पूरी होने से पहले सार्वजनिक रूप से नतीजे का हवाला देता है या सार्वजनिक रूप से उसका उपयोग करता है, तो हम नतीजा तुरंत प्रकाशित कर देते हैं।"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 13,
+   "problem": "“काफ़ी हद तक निर्भर” makes confidentiality depend on the degree of reliance, rather than on whether the private data plays a material role in the investigation.",
+   "fix": "अगर ग्राहक का निजी डेटा किसी जाँच में अहम भूमिका निभाता है, तो नतीजा निजी रहता है: उसे बिल्कुल प्रकाशित नहीं किया जाता, और उस काम को प्रकाशित शोध के रूप में कभी पेश नहीं किया जाता।"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“कमीशन की गई रिपोर्ट” is an opaque calque. In this paid-work section, “कमीशन” may be read as a fee rather than as someone assigning the work of preparing a report.",
+   "fix": "जिस रिपोर्ट को तैयार करने का काम हमें सौंपा जाता है, वह साक्ष्य का आकलन है।"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“आकार” suggests physical dimensions rather than the scale of the work offered, and “कार्य कैसे होता है” does not clearly refer to how an engagement works.",
+   "fix": "काम के अलग-अलग पैमानों, नमूनों और काम की व्यवस्था के बारे में जानने के लिए <a href=\"/review/\">Work With Us</a> [हमारे साथ काम करें] देखें।"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“अंडरराइटिंग” suggests insurance or securities underwriting to a Hindi reader familiar with the loanword. Here it means financial backing for research.",
+   "fix": "प्रायोजक और शोध के लिए वित्तीय सहायता"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 21,
+   "problem": "“शुरुआती निष्कर्ष” means preliminary findings. The policy bars sponsors from receiving findings early, including finished findings before publication.",
+   "fix": "प्रायोजकों को न तो वीटो का अधिकार मिलता है, न मसौदों की समीक्षा करने का मौका। उन्हें प्रकाशन से पहले निष्कर्ष नहीं दिए जाते, गोपनीय निष्कर्ष नहीं बताए जाते और हमारी निजी कार्य-सामग्री तक पहुँच नहीं दी जाती।"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 22,
+   "problem": "“पहले से तय धन” can mean that the amount was decided. The protection applies to funding that has already been promised.",
+   "fix": "जिस वित्तपोषण का पहले ही वादा किया जा चुका है, उसे किसी निष्कर्ष के कारण वापस नहीं लिया जा सकता।"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“ऑडियो में कभी नहीं दिखते” makes the bar sound visual and does not clearly rule out speaking a sponsor's name in study audio.",
+   "fix": "अध्ययन के पन्नों, डेटा, चार्टों या अध्ययन की ऑडियो सामग्री में प्रायोजकों के नाम या लोगो कभी शामिल नहीं किए जाते।"
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 26,
+   "problem": "“भौतिक टकराव” means a physical conflict, not a material conflict of interest. “उचित रूप से प्रभावित” can also suggest that the influence would be proper, rather than that there is a reasonable basis to think it could occur.",
+   "fix": "हम हितों के महत्त्वपूर्ण टकरावों का खुलासा करते हैं: ऐसे हित जिनके बारे में यह मानने का वाजिब आधार हो कि वे किसी विशेष अध्ययन, उसकी व्याख्या या किसी सिफ़ारिश को प्रभावित कर सकते हैं।"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 26,
+   "problem": "“सामने आने पर” places disclosure when a conflict comes to light. The English says to disclose it when it arises.",
+   "fix": "ऐसा हर टकराव पैदा होने पर उसका खुलासा उस अध्ययन के साथ किया जाता है जिस पर उसका असर पड़ सकता है।"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 27,
+   "problem": "“भौतिक टकराव नहीं है” drops the conflict-of-interest standard from the qualification about owning bitcoin.",
+   "fix": "Bitcoin पर शोध के लिए बिटकॉइन का मालिक होना अपने आप में हितों का महत्त्वपूर्ण टकराव नहीं है, जैसे डॉलर पर शोध के लिए डॉलर रखना अपने आप में ऐसा टकराव नहीं है।"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 28,
+   "problem": "“दायरा, गोपनीयता और टकराव ... तय होते हैं” makes it sound as if the conflicts themselves are set. The English requires agreement on these matters before work starts.",
+   "fix": "सलाह और परामर्श का काम सार्वजनिक शोध कार्यक्रम से अलग है और उसे कभी प्रकाशित शोध के रूप में पेश नहीं किया जाता। काम शुरू होने से पहले उसके दायरे, गोपनीयता और हितों के टकराव पर सहमति होती है।"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 28,
+   "problem": "“सलाहकार ग्राहक” can mean clients who are advisers rather than clients who receive advice. “ग्राहक के साथ कार्य ... बताया जाता है” also fails to state clearly that the engagement itself is disclosed alongside the study.",
+   "fix": "जिन ग्राहकों को हम सलाह देते हैं, उन्हें कभी अप्रकाशित निष्कर्ष या उन निष्कर्षों का आधार बना डेटा नहीं दिखाया जाता। अगर हम किसी ऐसे ग्राहक के लिए सलाह या परामर्श का काम करते हैं जो किसी अध्ययन में शामिल क्षेत्र में सक्रिय है, तो हम उस काम का खुलासा उसी अध्ययन के साथ करते हैं।"
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 31,
+   "problem": "“ध्यान खींचने वाला है” states that the conclusion is attention-grabbing. The English also bars strengthening it based on the likelihood that it will draw attention.",
+   "fix": "हम किसी निष्कर्ष को इसलिए कभी मज़बूत नहीं करते कि वह व्यावसायिक रूप से आकर्षक है, राजनीतिक रूप से सुविधाजनक है या उसके लोगों का ध्यान खींचने की संभावना है।"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 32,
+   "problem": "“पाठकों की माँग” narrows “audience demand” to readers, although the English deliberately uses “Readers” only in the second sentence.",
+   "fix": "पाठकों, श्रोताओं और दर्शकों की माँग कभी किसी पद्धति, फ़ैसले या निष्कर्ष को नहीं बदलती।"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 32,
+   "problem": "“शोध की योग्यता” suggests the quality or qualifications of the research itself. The English says the suggested questions are selected on their merits as research questions.",
+   "fix": "पाठक प्रश्न सुझा सकते हैं; हम प्रश्न इस आधार पर चुनते हैं कि वे शोध की दृष्टि से कितने सार्थक हैं।"
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 34,
+   "problem": "“पहले का ... डेटा” reads as historical data rather than data made available early. “विशेषाधिकार वाला डेटा” also obscures that the privilege is in who gets access.",
+   "fix": "हम डेटा तक समय से पहले पहुँच कभी नहीं बेचते, न ही हम अधिक विस्तृत डेटा या ऐसा डेटा बेचते हैं जो केवल चुनिंदा लोगों के लिए उपलब्ध हो।"
+  },
+  {
+   "id": "F23",
+   "severity": "critical",
+   "segment": 37,
+   "problem": "“सार्वजनिक कंपनियाँ” can be read as public-sector companies. The exception is for publicly held companies, not for government-owned companies as a class.",
+   "fix": "जिन कंपनियों के शेयर आम निवेशकों के लिए उपलब्ध हैं, उनके नाम उनके अपने सार्वजनिक खुलासों के आधार पर दिए जा सकते हैं।"
+  },
+  {
+   "id": "F24",
+   "severity": "critical",
+   "segment": 37,
+   "problem": "“कोई निजी डेटा नहीं रखता” says no private data is stored. The English says no personal data is stored, whether or not it is private.",
+   "fix": "हम <a href=\"https://www.goatcounter.com/\">GoatCounter</a> से विज़िट गिनते हैं, जो कुकी का उपयोग नहीं करता और कोई व्यक्तिगत डेटा संग्रहीत नहीं करता, ताकि जान सकें कि कौन-से पन्ने और लिंक पाठकों को लाते हैं।"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: meaning preserved; \"स्वतंत्रता नीति\" is the site-wide name of this page and its link text on every Hindi page, and the title is followed by the research subject in the description; wording preference",
+  "F3": "rejected: duplicate of F1 on the same title; meaning preserved, kept consistent with the page name",
+  "F8": "rejected: meaning preserved; \"कमीशन की गई रिपोर्ट\" is the usual Hindi term for a commissioned report and the next sentence says what it is not; wording preference",
+  "F9": "rejected: meaning preserved; \"आकार\" renders \"sizes\" as the English does; wording preference",
+  "F10": "rejected: meaning preserved; \"अंडरराइटिंग\" is the English heading's loanword and the section text explains it as funding; wording preference",
+  "F11": "rejected: meaning preserved; \"शुरुआती या गोपनीय निष्कर्ष\" renders \"early or confidential findings\" and \"कोई\" covers all of them; no weaker than the English",
+  "F21": "rejected: meaning preserved; \"शोध की योग्यता\" renders \"research merit\"; wording preference",
+  "F23": "rejected: meaning preserved; \"सार्वजनिक कंपनियाँ\" is the standard Hindi term for public companies, as the English \"public companies\"; wording preference",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F12": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F13": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F14": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F15": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F16": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F17": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F18": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F19": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F20": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F22": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F24": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "ef48b711781b7bfcbc61a8f62954e4b37c274c2ddeab2a2cafc7b71dcbb8b48d",
+   "date": "2026-12-25",
+   "segments": 14,
+   "delta": [
+    2,
+    5,
+    8,
+    12,
+    13,
+    22,
+    24,
+    26,
+    27,
+    28,
+    31,
+    32,
+    34,
+    37
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "924af8a95d4119fbb26cc3ef7c2adf7efa8144190bc6698c35f5cac4ec95872e",
+   "date": "2026-12-26",
+   "segments": 1,
+   "reason": "English changed only in spelling, link addresses or spacing"
+  }
+ ]
+}

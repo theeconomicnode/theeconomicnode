@@ -25,7 +25,8 @@ Integrity is enforced here and in check.py, not left to style:
 
 Bank file (TOML): slug, and one [[post]] per candidate:
   id (short, unique), type (one of TYPES), priority (essential|high|optional), status (initial|reserve),
-  text (Bluesky/Nostr, ends with the link), x_text (optional; X without the link, X is text only),
+  text (Bluesky/Nostr, ends with the link; or link_part = true and no link in the text: the link goes in a second part),
+  x_text (optional; X without the link, X is text only),
   reshare_of (optional): the bank post id, "announcement" or "discovery" this post gives a second life to (reshare.py
   picks the post; the new text is written afresh, says something the first did not, and carries a chart; status reserve)
   graphic: chart = "<file in outputs/>" or card = {card.py chart spec}; or use = "announcement" / "discovery" when the
@@ -343,7 +344,12 @@ def check(b, page=None, ann=None):
         if p.get('use') in CARRIED:
             continue
         text, xt = p.get('text', ''), p.get('x_text', '')
-        if not text.rstrip().endswith(url):
+        if p.get('link_part'):
+            # link_part = true (Dec 23, 2026): the standard two-part layout. The text carries no link, so it has the whole
+            # length for the finding; the queued post gets a second part with LINK_LINE and the study link.
+            if 'http' in text:
+                E.append(f'{w}: with link_part = true the text carries no link; the link goes in the second part')
+        elif not text.rstrip().endswith(url):
             E.append(f'{w}: text must end with the study link {url}')
         if q.text_length('bluesky', text) > q.LIMITS['bluesky']:
             E.append(f'{w}: text is {q.text_length("bluesky", text)} characters on Bluesky (limit {q.LIMITS["bluesky"]})')
@@ -430,6 +436,10 @@ def render_graphic(b, p, url, folder):
     return None
 
 
+LINK_LINE = ("This post comes from a study by The Economic Node. You can read all of it for free, with its data and what it "
+             "can't show, here:")
+
+
 def write_post(b, p, when, slot, launch, at=None):
     import package as P
     slug = b['slug']
@@ -450,6 +460,8 @@ def write_post(b, p, when, slot, launch, at=None):
     L += ['', '[[parts]]', f'text = {P.toml_str(p["text"].strip())}']
     if img:
         L += img
+    if p.get('link_part'):
+        L += ['', '[[parts]]', f'text = {P.toml_str(LINK_LINE + chr(10) + chr(10) + url)}']
     if p.get('x_text'):
         L += ['', '[[variants.x.parts]]', f'text = {P.toml_str(p["x_text"].strip())}'] + [
             x.replace('[[parts.images]]', '[[variants.x.parts.images]]') for x in (img or [])]

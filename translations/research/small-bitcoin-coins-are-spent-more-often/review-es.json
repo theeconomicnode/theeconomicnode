@@ -1,0 +1,123 @@
+{
+ "page": "/research/small-bitcoin-coins-are-spent-more-often/",
+ "lang": "es",
+ "translation_sha256": "74fdd26bf3f0c392394d2dcf53f12b19f2f15fa3db8769ce0003a8e300bb7d23",
+ "source_sha256": "0645220e1e5c1a26f37d1dfb5c7214f3b9448bdd5240fc9ee97300c55cb0219d",
+ "round": 4,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 62490,
+ "tokens_in": 14807,
+ "tokens_out": 4914,
+ "cost_usd": 0.0788,
+ "usage": {
+  "prompt_tokens": 14807,
+  "completion_tokens": 4914,
+  "total_tokens": 19721,
+  "prompt_tokens_details": {
+   "cached_tokens": 10691,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4214,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The description needs to identify the coins as bitcoin and preserve the uncertainty about how much age explains. Two translated citations omit the period in the English title, and a heading does not identify the kind of coin it refers to.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "«Las monedas pequeñas» does not identify them as pieces of bitcoin. In a standalone description, readers can take the phrase to mean small-denomination currency coins.",
+   "fix": "Últimamente, las monedas pequeñas de bitcoin se gastaron (se movieron) más a menudo que las de la misma edad en 2013–16."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "«El papel de la edad, abierto» leaves the role of age generally open. The English says specifically that how much age explains is not settled.",
+   "fix": "Se gastó menos bitcoin; no está zanjado cuánto explica la edad."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 101,
+   "problem": "«Las monedas grandes de bitcoin se gastaron más» omits the 2014–25 period from the bracketed translation. The period appears only in the English title.",
+   "fix": "[En 2014–25, las monedas grandes de bitcoin se gastaron más, pero últimamente la diferencia se redujo]."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 105,
+   "problem": "«Las monedas grandes de bitcoin se gastaron más» omits the 2014–25 period from the bracketed translation. The preceding «después de 2022» refers to a different comparison.",
+   "fix": "[En 2014–25, las monedas grandes de bitcoin se gastaron más, pero últimamente la diferencia se redujo]."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 137,
+   "problem": "The bold heading «Monedas, no personas» does not say that «monedas» means pieces of bitcoin, not currency coins.",
+   "fix": "<b>Monedas de bitcoin, no personas.</b>"
+  }
+ ],
+ "could_not_verify": [
+  "The excerpts do not establish where the required first-use glosses occur on the full page, or whether «Límites de la validación» in segment 118 matches the destination heading exactly.",
+  "In segment 118, the English «the larger of the other sizes» does not establish whether the comparison is with the largest coin-size group or with the group that has the larger residual. «El mayor de los otros tamaños» reads as the former.",
+  "In segment 253, the English «which barely differ» does not establish whether it refers to the minimum sizes, the settings more generally, or the results of the runs. The Spanish «que apenas difieren» leaves that reference open too."
+ ],
+ "responses": {
+  "F3": "rejected: the English title link just before the gloss already carries the digits; repeating them in the gloss fails the number check",
+  "F4": "rejected: the English title link just before the gloss already carries the digits; repeating them in the gloss fails the number check",
+  "F1": "rejected: meaning preserved; 'monedas' is the glossary word for coin and the description is already at the 160 limit",
+  "F5": "rejected: meaning preserved; heading follows the English 'coins, not people'; coin is explained in the body",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "scope_segments": [
+  2,
+  25,
+  30,
+  101,
+  105,
+  118,
+  120,
+  137,
+  197,
+  253
+ ],
+ "carried_over": [
+  {
+   "from_translation_sha256": "05766343be919cc24db941cc89a516edbe716f9be17996da03513c7acdeba6b7",
+   "date": "2026-12-23",
+   "segments": 2,
+   "delta": [
+    124,
+    201
+   ],
+   "reason": "Added a sentence: the H3 bound also moves with the random draws"
+  },
+  {
+   "from_translation_sha256": "caa35ee4c150a30df9e73d379c07b7e29b506b34caec6214c51b71dd260e0337",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "05e75e5d8c91d72a02ca00df71763a4efefbb7a780ec620766f89532fcc94df5",
+   "date": "2026-12-27",
+   "segments": 1,
+   "delta": [
+    113
+   ],
+   "reason": "Email promise line reworded (founder pick Dec 27)"
+  }
+ ]
+}

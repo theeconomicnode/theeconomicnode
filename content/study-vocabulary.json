@@ -1,0 +1,81 @@
+{
+  "_about": "Per-study words a study's own protocol or glossary does not use for what it measures (founder, Dec 27-28, 2026: 'make sure that doesn't happen again on charts vs study language'). tools/vocabulary_check.py fails when a chart title, chart image text, caption, alt text, reused text, queued post or outreach text for that study uses one, unless the hit is allowed (a sentence that says the study does NOT mean it) or was already live on Dec 28 (content/vocabulary-grandfathered.json, warning only). Kept outside the signed study package on purpose, so adding a word needs no re-sign. Add a study here when its protocol bans a word. Fields: avoid = list of {pattern (regex), say, source}; allow = regexes for phrasings that state the boundary. `require` (founder, Dec 28, 2026, triage pattern 1, scope dropped as a sentence travels): {when, must, say, source}: a text of the study that makes the claim matched by `when` must also carry the words matched by `must` (tools/required_words.py).",
+  "does-anyone-price-in-bitcoin": {
+    "avoid": [
+      {
+        "pattern": "payments?",
+        "say": "outputs, amounts or coins",
+        "source": "protocol.md: \"Payments\" is not used for any group, because no group excludes change or self-transfers"
+      }
+    ]
+  },
+  "which-currencies-do-bitcoin-amounts-round-to": {
+    "avoid": [
+      {
+        "pattern": "payments?",
+        "say": "outputs or amounts",
+        "source": "protocol.md question: Outputs, not payments, people or places"
+      }
+    ]
+  },
+  "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed": {
+    "avoid": [
+      {
+        "pattern": "payments?",
+        "say": "outputs or spends of coins",
+        "source": "protocol/COMMON.md rule 7: Outputs are not payments, people or owners"
+      }
+    ]
+  },
+  "bitcoins-six-confirmation-bunching-shrank-to-a-seventh": {
+    "avoid": [
+      {
+        "pattern": "payments?",
+        "say": "spent coins or transactions",
+        "source": "protocol.md: coin value is the spent coin's value, never the payment's value"
+      }
+    ]
+  },
+  "_allow": [
+    "\\b(?:not|never|nor|than|isn't|aren't|rather than)\\s+(?:a\\s+|the\\s+)?payments?\\b",
+    "\\bpayments?\\s+(?:is|are|was|were)\\s+not\\b",
+    "\\bnot\\s+(?:people|owners|persons),?\\s+(?:or\\s+)?payments?\\b",
+    "\\bpayments?,\\s+people\\b",
+    "\\b(?:lightning|custodial|second-layer|layer-two|off-chain|card|mobile)\\s+(?:and\\s+\\w+\\s+)?payments?\\b",
+    "\\bpayments?\\s+(?:over|on|inside)\\s+(?:lightning|second|custodial)",
+    "\\bpayments?\\s+(?:services?|processors?|networks?|apps?|rails?)\\b",
+    "\\bpayment's\\b",
+    "\\bnothing about\\b[^.]{0,50}\\bpayments?\\b",
+    "\\bsavings, payments\\b"
+  ],
+  "bitcoin-do-bigger-coins-more-often-show-multisig-locks": {
+    "require": [
+      {
+        "when": "(?:four|4)\\s*(?:times|x|×)",
+        "must": "spent alone|spent on their own|alone in a transaction",
+        "say": "say the coins were spent alone",
+        "source": "triage Dec 28: the 4x holds for coins spent alone only; over all spends it is 1.8 to 3.0 times"
+      }
+    ]
+  },
+  "would-new-bitcoin-signatures-cost-more-than-small-coins-hold": {
+    "require": [
+      {
+        "when": "nearly half|about half|half of (?:bitcoin's )?coins",
+        "must": "fee price|sats? per|per vbyte|fixed fee|at \\d+ sats",
+        "say": "name the fee price (5 sats per vbyte) beside the share",
+        "source": "triage Dec 28: holds at one of four preset fee prices; at 1 sat it is under 1%"
+      }
+    ]
+  },
+  "small-bitcoin-coins-are-spent-more-often": {
+    "require": [
+      {
+        "when": "spent more often (?:now|lately|than|today)|more often than (?:in|before|coins)|(?:are|were) spent more often",
+        "must": "of the same age|same age|that waited unspent|waited unspent|coins that waited",
+        "say": "say which coins (of the same age, or that waited unspent)",
+        "source": "triage Dec 28: the comparison holds for coins of the same age, not for all small coins"
+      }
+    ]
+  }
+}

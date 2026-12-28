@@ -1,0 +1,95 @@
+{
+ "page": "/ai/",
+ "lang": "ja",
+ "translation_sha256": "ea24f832f65e6532369c4dce233b20c4e6be908055a07d239c1a7f8f86ec7cb7",
+ "source_sha256": "92780d1dc3d27092bb2f641b63c57ece401e9f5a88025421681300d15badd64c",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 56045,
+ "tokens_in": 13306,
+ "tokens_out": 4704,
+ "cost_usd": 0.0368,
+ "usage": {
+  "prompt_tokens": 13306,
+  "completion_tokens": 4704,
+  "total_tokens": 18010,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3712,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to clarify what users can connect and cite, what the research examples ask for, and which service the no-storage assurance applies to.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "「Claude、ChatGPT、コーディングアシスタントを」 can read as a list of tools to connect together rather than alternatives. In this standalone description, 「コーディングアシスタント」 also leaves the tool’s role unexplained, and 「出典として示します」 leaves unclear that readers can cite the underlying studies.",
+   "fix": "Claude、ChatGPT、またはコード作成を支援するAIツールを、ビットコインの経済を扱う当サイトの研究資料に接続すると、研究を検索し、知見をその限界とともに引用し、元の研究を出典として示せます。"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 18,
+   "problem": "「少額のコイン」 is the first use of コイン on the page, but it does not say that a coin is a separate piece of bitcoin. A reader could take it to mean a low-value currency or token.",
+   "fix": "「少額のコイン（ビットコインの一つひとつのまとまり）を調べた研究の元データから、2025年の行を見せてください。」"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 19,
+   "problem": "「ブロックが遅くなること」 can suggest that blocks themselves slow down rather than that the intervals between blocks are longer. 「BibTeX形式の引用」 also blurs the distinction between a quotation and a bibliographic entry.",
+   "fix": "「ブロックの生成間隔が長い場合の手数料を調べた研究について、BibTeX形式の文献情報を示してください。」"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 20,
+   "problem": "「各研究はどう応えていますか」 adds a requirement to explain the response of each individual study. The English asks how The Economic Node’s research responds without requiring a study-by-study account.",
+   "fix": "「マイニングに関する外部の論文のうち、The Economic Nodeが読んだのはどれですか。また、同プロジェクトの研究は、それらの論文にどのように応答していますか。」"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 23,
+   "problem": "「各数字の正確な定義」 makes the definition sound as though it applies to the number itself. What the assistant receives is the exact definition of what each published figure measures.",
+   "fix": "<b>指標</b>：公表した数値がそれぞれ何を表すのか、その正確な定義を当サイトの<a href=\"/methods/measures/\">指標のページ</a>から提供します。"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 25,
+   "problem": "The label 「引用」 can be read as quoted excerpts. The items offered in plain text, BibTeX and RIS are bibliographic references, not excerpts from the studies.",
+   "fix": "<b>出典情報</b>：プレーンテキスト、BibTeX、RISの各形式で、DOI付きです。"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 28,
+   "problem": "「送った内容は何も保存しません」 omits where the content was sent and who does not store it. Readers could take this as an assurance about what their AI assistant stores, whereas the English limits the assurance to content sent to The Economic Node’s connection.",
+   "fix": "この接続先では、そこに送信された内容を一切保存しません。"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the Japanese study pages display the button label 「Ask your AI」 exactly as quoted, and whether the English menu labels in the instructions match what users see in Japanese-language interfaces."
+ ],
+ "responses": {
+  "F1": "rejected: 'Claude, ChatGPT or a coding assistant' is a list of alternatives in the English as in the Japanese; the description is near the 110-character limit",
+  "F2": "rejected: wording preference; the quoted example prompt follows the English and コイン is explained elsewhere on the page and in the glossary",
+  "F3": "rejected: the example prompt follows the English wording; 引用 as citation is acceptable and no number or claim changed",
+  "F4": "rejected: the example prompt follows the English 'how do their studies respond'; meaning preserved",
+  "F5": "rejected: 各数字の正確な定義 follows 'the exact definition behind each published number'; wording preference",
+  "F6": "rejected: 引用 is the standard label for the 'Citations' item and the items listed (BibTeX, RIS, DOI) make clear they are references; wording preference",
+  "F7": "rejected: 送った内容は何も保存しません follows 'It stores nothing you send it' in the sentence about this tool; meaning and hedges preserved"
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "page": "/ai/",
+ "lang": "vi",
+ "translation_sha256": "08f6844d5f251608c6b6fe63d6738624d79ea0b7156c899d6dc9e8bf3c09c40e",
+ "source_sha256": "92780d1dc3d27092bb2f641b63c57ece401e9f5a88025421681300d15badd64c",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 55929,
+ "tokens_in": 13152,
+ "tokens_out": 3627,
+ "cost_usd": 0.0313,
+ "usage": {
+  "prompt_tokens": 13152,
+  "completion_tokens": 3627,
+  "total_tokens": 16779,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2559,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Vietnamese description collapses quoting findings and citing their sources into one action, and several passages obscure what data, evidence, or limitations the connection provides.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“trích dẫn phát hiện kèm hạn chế” merges two separate functions: quoting findings with their limitations and citing the sources.",
+   "fix": "Kết nối Claude, ChatGPT hoặc trợ lý lập trình với nghiên cứu của chúng tôi về kinh tế học Bitcoin để tìm kiếm các nghiên cứu, trích nguyên văn các phát hiện kèm theo những hạn chế và dẫn nguồn."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“web và máy tính” names a device rather than the desktop app, so it does not clearly identify which Claude clients the instructions apply to. “một kết nối tùy chỉnh” also describes a connection rather than the custom connector that free accounts can add.",
+   "fix": "<b>Claude</b> (bản web và ứng dụng trên máy tính): mở <b>Customize</b>, rồi <b>Connectors</b>, chọn <b>Add custom connector</b>, dán địa chỉ và chọn <b>No sign-in</b> nếu được hỏi. Tài khoản miễn phí có thể thêm một trình kết nối tùy chỉnh. <a href=\"https://claude.com/docs/connectors/custom/add-unlisted\">Hướng dẫn của Claude</a>."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“các hàng năm 2025” makes it unclear that 2025 identifies which data rows to retrieve. “coin nhỏ” also lacks the first-use gloss and could be read as referring to minor cryptocurrencies rather than separate pieces containing small amounts of bitcoin.",
+   "fix": "\"Cho tôi xem các dòng dữ liệu thuộc năm 2025 trong bộ dữ liệu làm cơ sở cho nghiên cứu về các coin chứa ít bitcoin (mỗi coin là một phần bitcoin riêng biệt).\""
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“các khối chậm hơn” does not say what is slower and can suggest that blocks themselves are slow to process. The study prompt refers to blocks arriving more slowly.",
+   "fix": "\"Cho tôi một trích dẫn BibTeX cho nghiên cứu về phí và việc các khối Bitcoin xuất hiện chậm hơn.\""
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“bài báo bên ngoài” can mean articles in the news media rather than research papers by other authors, and the bare “khai thác” does not clearly identify Bitcoin mining.",
+   "fix": "\"Họ đã đọc những bài báo nghiên cứu nào của các tác giả khác về khai thác Bitcoin, và các nghiên cứu của họ phản hồi những bài báo đó như thế nào?\""
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 22,
+   "problem": "“đặt trước, hoặc khám phá” does not clearly distinguish checks specified in advance from exploratory checks. After “từng phát hiện riêng lẻ,” the pronoun in “điều nó không cho thấy, và các hạn chế của nó” can also make the study-wide limitations sound as though they apply only to individual findings.",
+   "fix": "<b>Nghiên cứu và phát hiện</b>: với mỗi nghiên cứu, công cụ cung cấp câu hỏi nghiên cứu, phát hiện được trình bày trong một câu, từng phát hiện riêng lẻ kèm cách kiểm tra (kiểm tra định trước hoặc kiểm tra mang tính khám phá), những điều nghiên cứu không cho thấy và các hạn chế của nghiên cứu."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“dùng lại miễn phí” states that reuse costs nothing, but does not clearly convey that the data are free to reuse under CC0.",
+   "fix": "<b>Dữ liệu</b>: mọi cột trong <a href=\"/data/\">dữ liệu mở</a> của từng nghiên cứu (được tự do sử dụng lại theo CC0) và các dòng dữ liệu, mỗi lần 200 dòng."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 27,
+   "problem": "“Nó không thể làm gì” can be read as “It cannot do anything,” rather than as a heading introducing specific limitations.",
+   "fix": "Những việc kết nối này không thể làm"
+  }
+ ],
+ "could_not_verify": [
+  "The exact label displayed for the “Ask your AI” button on Vietnamese study pages was not provided."
+ ],
+ "responses": {
+  "F2": "rejected: 'một kết nối tùy chỉnh' mirrors English 'one custom connector'; 'web và máy tính' mirrors 'web and desktop'; wording preference.",
+  "F3": "rejected: 'các hàng năm 2025' mirrors English 'the 2025 rows'; the coin gloss is a wording preference in a quoted example prompt.",
+  "F4": "rejected: 'các khối chậm hơn' mirrors English 'slower blocks' inside a quoted example prompt.",
+  "F5": "rejected: 'bài báo bên ngoài' mirrors English 'outside papers'; wording preference.",
+  "F6": "rejected: 'đặt trước, hoặc khám phá' mirrors English 'set in advance, or exploratory'; meaning preserved.",
+  "F7": "rejected: 'dùng lại miễn phí, CC0' mirrors English 'free to reuse, CC0'; the licence is named.",
+  "F8": "rejected: heading 'Nó không thể làm gì' mirrors 'What it cannot do'; it introduces a list.",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "f264986f6838c8ada1aad6518fdcd676be8ed0b99aac2bac645df87e54667aeb",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
+}

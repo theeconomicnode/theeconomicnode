@@ -45,11 +45,28 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(1, os.path.dirname(HERE))
 import postqueue as q  # noqa: E402
+import usdates  # noqa: E402
 
 SITE = q.SITE
 SITE_HOST = re.sub(r"^https?://", "", SITE).rstrip("/")
 RESULT = {'confirmed': 'Confirmed', 'confirmed-narrower': 'Confirmed, narrower than first stated', 'null': 'Null result',
           'inconclusive': 'Inconclusive'}
+
+
+
+# One label per video format (founder, December 26, 2026, decision card "Add a short format label": two videos of one
+# study with the same title looked like the same video posted twice on YouTube and TikTok). The limits Short keeps its
+# own heading as its label. check.py same_video_title blocks two videos with one title on a platform.
+# A narrated video that reads only the top of the page (every one so far) must not say "full study".
+VIDEO_LABELS = {'finding': 'The finding', 'video': 'In charts', 'narrated': 'Full study, read aloud',
+                'narrated-top': 'Summary, read aloud'}
+
+
+def video_title(fmt, title, label=None):
+    """'<label>: <study title>', cut to YouTube's 100 characters by shortening the study title, never the label."""
+    label = label or VIDEO_LABELS[fmt]
+    room = 100 - len(label) - 2
+    return f'{label}: {title if len(title) <= room else title[:room - 3].rstrip() + "..."}'
 
 
 def shared(st):
@@ -318,7 +335,7 @@ def article(st, entry, url, ed=None):
     lims = '\n'.join(f'- {x}' for x in st['limitations'])
     body = (f'**Question.** {st["question"]}\n\n**Short answer.** {st["short_answer"]}\n\n'
             f"**What it doesn't show.** {caveat(st, ed)}\n\n"
-            f'**Result.** {RESULT.get(st["finding_type"], st["finding_type"])} (version {st["version"]}, {st["date"]}).\n\n'
+            f'**Result.** {RESULT.get(st["finding_type"], st["finding_type"])} (published {usdates.long(st["date"])}).\n\n'
             f'**What we counted.** {st["unit"]}. Population: {st["population"]}. Period: {st["period"]}.\n\n'
             f'**What this evidence cannot tell us.**\n\n{lims}\n\n'
             f'The full study, with its frozen, timestamped protocol, aggregate data, code, reviews and our '
@@ -346,7 +363,9 @@ def short_url(study_dir):
     """theeconomicnode.com/s/<code>: the short address (a redirect page built by build.py short_links()) of the study;
     letters only, never an internal study number (tools/shortlink.py, founder Dec 16, 2026)."""
     import shortlink
-    return SITE_HOST + f'/s/{shortlink.code(os.path.basename(os.path.normpath(study_dir)))}'
+    code = shortlink.code(os.path.basename(os.path.normpath(study_dir)))
+    if not code: sys.exit(f'{study_dir}: no short address yet (the study is not in studies.json); a card would print /s/None. Register it first.')
+    return SITE_HOST + f'/s/{code}'
 
 
 def link_strip(study_dir):
@@ -461,7 +480,8 @@ def narrated_lead(st):
         [narrated]
         description = "..."
 
-    Use that for a wording that has passed the newcomer read, the feed test and the outside review as a post of its own,
+    The captioned video's YouTube description and the finding Short's description open the same way (Dec 23, 2026), so
+    one read wording serves all three. Use that for a wording that has passed the newcomer read, the feed test and the outside review as a post of its own,
     when the page's finding sentence does not pass as a description (F96, Dec 22, 2026: eight reads of the finding
     sentence scored 1 to 5 of 6; the launch post's wording scored 5 of 6). Otherwise: the finding and its limit."""
     f = q.media_file(st.get('slug', ''))
@@ -476,14 +496,14 @@ def narrated_video_text(M, ep, st, entry, url):
     page top (episode.json "video"); the podcast has the whole article."""
     v = ep.get('video') or {}
     top = v.get('cut') == 'top'
+    title = video_title('narrated-top' if top else 'narrated', entry['title'])
     chs = v.get('chapters', ep.get('chapters', [])) if v else ep.get('chapters', [])
     chap = '\n'.join(f'{M.clock(t)} {c}' for t, c in chs)
     # The chapters go last (Dec 22, 2026): they are navigation, and with them above the sign-off readers lost the limit.
     desc = (f'{narrated_lead(st)}\n\n{full_study(url)}\n\n{AI_VOICE}\n\n' + q.SIGNOFF
             + (f'\n\nChapters\n{chap}' if len(chs) >= 3 else ''))
-    # The title is the study's own (founder, Dec 16, 2026: no "(narrated summary)"); the AI voice is disclosed in the
-    # description and by YouTube's altered-or-synthetic label (containsSyntheticMedia).
-    title = entry['title'] if len(entry['title']) <= 100 else entry['title'][:97] + '...'
+    # The title is the study's own behind its format label (founder, Dec 26, 2026, replacing the Dec 16 "no label" rule);
+    # the AI voice is disclosed in the description and by YouTube's altered-or-synthetic label (containsSyntheticMedia).
     dur = M.clock(v.get('duration_s', ep['duration_s']))
     alt = (f'Narrated video, {dur} long. An AI-generated voice reads the top of the study "{entry["title"]}" (its finding, '
            'summary and what it means) over a title card, one card per section and the study\'s key chart, with subtitles of '
@@ -857,13 +877,13 @@ def main(argv):
             charts = [c for c in charts if c['caption'] in kept]
             slides = [x for x in slides if x['caption'] in kept]
     if slides and not a.no_video:
-        title = entry['title'] if len(entry['title']) <= 100 else entry['title'][:97] + '...'
+        title = video_title('video', entry['title'])
         alt = ('Narrated captioned video: an AI-generated voice reads the words on screen. Title card "' + entry['title'] +
                '" with the finding "' + summary + '", then ' + str(len(slides)) +
                ' charts from the study, each with its published caption: ' + ' '.join(c['alt'] for c in charts))[:1000]
         # Same shape as the narrated descriptions (Dec 22, 2026): under the question title, a repeated question line was
         # read as the answer ("bigger coins have more keys to protect them", 1 of 12 in the feed test).
-        desc = f'{lead(st, question=False)}\n\n{full_study(url)}\n\n{AI_VOICE}\n\n' + q.SIGNOFF
+        desc = f'{narrated_lead(st)}\n\n{full_study(url)}\n\n{AI_VOICE}\n\n' + q.SIGNOFF
         # Founder, Dec 14, 2026: the video post carries the finding; a second post under it links the full study (a reply on
         # Bluesky and Threads; TikTok and Instagram join the parts, so the link lands in the caption). X keeps its house
         # rule: no link (a link post costs about 13 times as much and reaches fewer people).
@@ -940,13 +960,12 @@ def main(argv):
             os.replace(os.path.join(d, 'short.new.mp4'), os.path.join(d, 'short.mp4'))
             os.remove(os.path.join(d, 'short.new.json'))   # its content is in post.toml
             head = SH.ANGLES[angle]
-            # Dec 20, 2026 (social voice audit): the finding Short carries the study's own title (a plain question under the title rule), no label first
-            title = entry['title'] if angle == 'finding' else f'{head}: {entry["title"]}'
-            title = title if len(title) <= 100 else entry['title'][:100]
+            # Dec 26, 2026: every format carries its label, so two videos of one study never share a title (VIDEO_LABELS)
+            title = video_title('finding', entry['title']) if angle == 'finding' else video_title(None, entry['title'], head)
             alt = (f'Vertical narrated Short, {meta["duration_s"]:.0f} seconds. An AI-generated voice reads published sentences from the '
                    f'study "{entry["title"]}" ({head.lower()}), shown as subtitles' + (' over the study\'s key chart' if sc['chart'] else '')
                    + ', then an end card with the link.')[:1000]
-            body = (lead(st, question=False) if angle == 'finding'
+            body = (narrated_lead(st) if angle == 'finding'
                     else '\n\n'.join([LIMITS_HEAD] + list(meta['lines'])[:LIMITS_LINES]))
             desc = f'{body}\n\n{full_study(url)}\n\n{AI_VOICE}\n\n' + q.SIGNOFF
             L = [f'# Generated by tools/distribute/package.py and tools/media/shorts.py from studies/{slug}/ (published).',

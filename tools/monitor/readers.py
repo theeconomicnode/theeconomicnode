@@ -258,7 +258,7 @@ def return_and_signup(gc, bd, mails):
          'Measured, never simulated: a simulation cannot tell how many readers sign up or come back.', '']
     if bd:
         sp = signup_places(bd.get('new_pages'))
-        L += [f'- New subscribers by place: box inside a study article {sp["mid"]}, box at the end of a study article {sp["end"]}, '
+        L += [f'- New subscribers by place: box inside a study article (removed December 26, 2026, counts only older sign-ups) {sp["mid"]}, box at the end of a study article {sp["end"]}, '
               f'other pages {sp["other"]}',
               f'- Came back by email: {bd["returning"]} of {bd["active"]} subscribers opened or clicked this month ({pct(bd["returning"], bd["active"])})']
     else:

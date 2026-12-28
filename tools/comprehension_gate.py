@@ -31,23 +31,47 @@ def load_records(path=None):
 
 
 def record_ok(r):
-    """A record blocks only when its level is 'fail' ('floor' is for posts, 'borderline' for other non-title texts; see
+    """A record blocks only when its level is 'fail' ('floor' is for posts, 'borderline' for other non-title texts, 'defendable' for captions, alts and posts with 0 misreads (Dec 25, 2026); see
     short_tabulate.level). Records made before levels existed use passed."""
     return (r.get('level') != 'fail') if 'level' in r else bool(r.get('passed'))
 
 
 def flagged(items, records):
     """Borderline items: they do not block, but the writer should rework them (4 of 6, or one misread more than the kind allows)."""
-    return [i for i in items if (records.get(i['sha256']) or {}).get('level') in ('borderline', 'floor')]
+    return [i for i in items if (records.get(i['sha256']) or {}).get('level') in ('borderline', 'floor', 'defendable')]
 
 
 def status(items, records):
     """-> (missing, failed, ok): items with no record for their current hash, with a failed record, and passing."""
     missing, failed, ok = [], [], []
+    by_id = {i['id']: i for i in items}
     for it in items:
         r = records.get(it['sha256'])
+        if r and record_ok(r) and it['kind'] == 'answer_ask' and r.get('level') == 'floor':
+            # question-line floor (founder, Dec 24, 2026): below the pass mark only while the card and page under it pass
+            qid = it['id'].rsplit(':', 1)[0]
+            sib = [by_id.get(f'{qid}:card'), by_id.get(f'{qid}:page')]
+            if not all(x and x['sha256'] in records and record_ok(records[x['sha256']]) for x in sib):
+                failed.append(it); continue
         (ok if r and record_ok(r) else failed if r else missing).append(it)
     return missing, failed, ok
+
+
+GRANDFATHERED = os.path.join(ROOT, 'content', 'comprehension-grandfathered.json')
+
+
+def load_grandfathered(path=None):
+    """sha256 of texts that were open on Dec 24, 2026 (founder: the block applies to new or changed texts from then on, so the
+    old backlog holds nothing up; each is removed when it passes). Only a text with exactly this wording is excused."""
+    try: return set(json.load(open(path or GRANDFATHERED, encoding='utf-8')))
+    except (OSError, ValueError): return set()
+
+
+def blocking(items, records, grandfathered=None):
+    """Items that block the build: no passing record for their current wording and not in the Dec 24 backlog list."""
+    gf = load_grandfathered() if grandfathered is None else grandfathered
+    missing, failed, _ = status(items, records)
+    return [i for i in missing + failed if i['sha256'] not in gf]
 
 
 def report(items, records, limit=8):

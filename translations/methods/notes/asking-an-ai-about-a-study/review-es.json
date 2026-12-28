@@ -1,0 +1,73 @@
+{
+ "page": "/methods/notes/asking-an-ai-about-a-study/",
+ "lang": "es",
+ "translation_sha256": "584faae125f6b86863c6a5103fa5a2211412c4329ff8c485efc27a3e976527be",
+ "source_sha256": "283f28b3680380b058685b54325a5e9d8e7af14e05611a1bc7e73650c08c22c3",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 70151,
+ "tokens_in": 16690,
+ "tokens_out": 4765,
+ "cost_usd": 0.081,
+ "usage": {
+  "prompt_tokens": 16690,
+  "completion_tokens": 4765,
+  "total_tokens": 21455,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4013,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The description should make clear that the reader can use AI for all the listed activities and that keeping answers faithful is a goal, not a guarantee. The guide also needs to distinguish the assistant’s context file from a summary and clarify how readers can locate cited findings.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "Read on its own, «Que una IA le explique …; pregunte, explore sus datos» explicitly connects the AI only to the explanation and leaves «sus datos» ambiguous. The English describes doing all these activities with an AI and exploring the study’s data. «Con respuestas fieles al estudio» presents fidelity as a feature of the answers rather than something to maintain.",
+   "fix": "Pida a una IA que le explique un estudio sobre Bitcoin como usted prefiera. Úsela para hacer preguntas, explorar los datos del estudio y buscar sus propios descubrimientos, manteniendo las respuestas fieles al estudio."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 6,
+   "problem": "«Un resumen breve» implies that the assistant answers from a synopsis. The English refers to the briefing published for the assistant, which also contains rules, labelled findings and limitations.",
+   "fix": "El asistente responde a partir de un breve archivo de contexto que publicamos con cada estudio, de modo que sus respuestas se mantienen cerca de lo que el estudio encontró."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 27,
+   "problem": "«Un enlace a él en la página» can be read as saying that the link is on the study page. The English says that the context file contains a link that leads to the finding on that page.",
+   "fix": "y un enlace al lugar de la página del estudio donde aparece ese hallazgo."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 49,
+   "problem": "«Siga el número hasta la página» does not clearly tell the reader how to carry out the check. It can sound as though the number in the assistant’s answer is itself a link. The instruction is to use that number to locate the corresponding finding on the study page and compare the wording.",
+   "fix": "<b>Compruebe que cada hallazgo se cite por su número.</b> Use ese número para localizar el hallazgo en la página del estudio (por ejemplo, el <a href=\"/research/does-anyone-price-in-bitcoin/#finding-F1\">Hallazgo 1 del estudio sobre los importes redondos en Bitcoin</a>) y compare la redacción."
+  }
+ ],
+ "could_not_verify": [
+  "The actual labels displayed in the Spanish study interface for «Use this study», «Ask your AI» and «Copy prompt» are not supplied, so their match to the guide’s instructions could not be checked.",
+  "In segment 31, the English «many of which» could refer to the locally run models or to the free tools. The Spanish attaches it to the models; the intended referent cannot be confirmed from the supplied text.",
+  "The example answer introduced in segment 51 and discussed in segment 52 is not included, so it could not be reviewed."
+ ],
+ "responses": {
+  "F1": "rejected: wording or glossary preference that does not touch a number, limit, hedge or result claim; one review round only",
+  "F2": "rejected: wording or glossary preference that does not touch a number, limit, hedge or result claim; one review round only",
+  "F3": "rejected: wording or glossary preference that does not touch a number, limit, hedge or result claim; one review round only",
+  "F4": "rejected: wording or glossary preference that does not touch a number, limit, hedge or result claim; one review round only"
+ }
+}

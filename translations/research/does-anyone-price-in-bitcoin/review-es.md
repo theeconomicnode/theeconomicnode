@@ -1,49 +1,53 @@
 # Translation review: /es/research/does-anyone-price-in-bitcoin/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-19; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `e164e7963b580218a8caf7efaa5c2e2f594b91e63fc96f1740f8556dbdea288d`; 38569 tokens in, 7067 out; about $0.07.
+Outside AI review, not peer review. Round 4 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `257edc9f2b9bdcbbe6e964ba701756a8acc1c4b41574371c7e887b8ba89e251f`; 20052 tokens in, 7032 out; about $0.11.
+
+Segments reviewed this round: [2, 13, 21, 30, 38, 40, 53, 55, 61, 79, 98, 107, 108, 134, 137, 174, 181, 182, 191, 243, 244, 266, 269, 277, 291, 297, 302, 303] (flagged last round or edited since; the others had no finding and were not changed).
 
 ## Verdict
 
-Only after the fixes below. The translation needs corrections to the search description, the distinction between recorded amounts and payments, and the wording of several findings and chart descriptions before it can be published as a labelled translation.
+Only after the fixes below. The description omits when the predictions were frozen, and several passages obscure what the study measured or how the comparison was made.
 
 ## Findings
 
-- **F1** (major, segment 2): The standalone description says only «los importes pequeños», omitting that these are bitcoin amounts. «Usamos todos los bloques desde 2010 y predicciones» also leaves unstated that the block data were used to test those predictions.  
-  Proposed fix: ¿Los importes pequeños en bitcoin son hoy redondos en dólares o en bitcoin? Analizamos todos los bloques desde 2010 para poner a prueba predicciones que habíamos fijado antes de abrir los datos.
-- **F2** (major, segment 5): «Cada cantidad que sus transacciones han pagado» suggests that every recorded amount is a payment. The English explicitly includes amounts that are not payments. In this context, «un cambio» can also be mistaken for a currency exchange rather than money returned to the sender.  
-  Proposed fix: El registro público de Bitcoin conserva cada importe que sale de una transacción, ya sea un pago, el vuelto o una transferencia entre billeteras de una misma persona.
-- **F3** (critical, segment 11): «Se desvanecieron» suggests the amounts vanished. The English says they became less frequent, and the figures show that they persisted.  
-  Proposed fix: <b>Los importes redondos en bitcoin se volvieron menos frecuentes:</b>
-- **F4** (major, segment 12): «Dónde están las cantidades pequeñas» reads as a question about where the amounts are located, not as a label for the 2025 comparison. «Contando también los múltiplos de 1000 sats» can also read as adding a separate group rather than applying a broader criterion that already includes multiples of 10 000 sats.  
-  Proposed fix: <b>Comparación de los importes pequeños en 2025:</b> el 3.9 % eran redondos en dólares y el 2.0 % eran múltiplos exactos de 10 000 sats. Con el criterio más amplio de los múltiplos exactos de 1000 sats, el 5.6 % eran redondos en bitcoin.
-- **F5** (major, segment 18): In the standalone alt text, «Redondo en dólares se mantiene» reads like an unexplained chart label. It does not clearly identify the percentage as a share of outputs or make that share the subject of the comparison that follows.  
-  Proposed fix: Gráfico de líneas en escala logarítmica sobre los importes de las salidas pequeñas de Bitcoin. La proporción de salidas con importes que son múltiplos exactos de 1000 sats cae del 37 % en 2014 al 2.5 % en 2026. La de múltiplos exactos de 10 000 sats cae del 31 % al 0.9 %. La proporción de salidas con importes redondos en dólares se mantiene entre el 1.7 % y el 5.1 %, sin una tendencia clara. Supera la proporción de múltiplos de 10 000 sats en 2021–22, queda por debajo en 2023–24 y vuelve a superarla en 2025 y 2026.
-- **F6** (major, segment 33): «La principal medida de bitcoin redondo» can read as a measure of bitcoin itself. The comparison is with the number of amounts that meet the main criterion for being round in bitcoin.  
-  Proposed fix: La evidencia sugiere que, entre las salidas pequeñas en la cadena, los importes redondos en bitcoin se han vuelto raros y que los importes redondos en dólares ya superan en número a los que cumplen el criterio principal para contar como redondos en bitcoin.
-- **F7** (critical, segment 70): «Los dólares se adelantaron antes, en 2020–22» makes the range sound like the date of an overtaking. The English says dollars were already ahead in those years, not that the range dates an earlier crossover.  
-  Proposed fix: En los días tranquilos, los dólares ya iban por delante en 2020–22, pero en 2023–24 las dos medidas estuvieron demasiado igualadas para determinar cuál iba por delante, así que la regla que fijamos de antemano sitúa el inicio de la ventaja duradera en 2025.
-- **F8** (major, segment 99): The citation gives only «¿En qué monedas son redondos los importes en bitcoin?», dropping the official English title. The glossary requires the English title followed by the translation in square brackets for citations of the project’s own pages.  
-  Proposed fix: <b>Estudios que se basan en este:</b> <a href="/research/which-currencies-do-bitcoin-amounts-round-to/">Which currencies do Bitcoin amounts round to? [¿En qué monedas son redondos los importes en bitcoin?]</a>.
-- **F9** (critical, segment 265): «Con precisión de un satoshi» can describe the precision available for any output amount. The percentages refer to amounts that actually used the full decimal precision down to the satoshi.  
-  Proposed fix: La proporción de salidas cuyos importes se escribían usando toda la precisión decimal, hasta el satoshi, pasó de alrededor del 40 % en 2012 a más del 70 % en los últimos años que analizó (60.1 % en el conjunto de todos los años)
+- **F1** (critical, segment 2): «Todos los bloques desde 2010, puestos a prueba con predicciones congeladas» omits that the predictions were frozen before the data was opened. It also makes the blocks, rather than the predictions, sound like what was tested.  
+  Proposed fix: Se usaron todos los bloques desde 2010 para poner a prueba predicciones que se habían congelado antes de abrir los datos.
+- **F2** (major, segment 21): «En qué está fijado el precio de nada» leaves the limitation unclear: the study cannot identify the currency in which a price is set, not merely the price itself.  
+  Proposed fix: Este estudio no permite determinar en qué moneda se fija el precio de bien o servicio alguno.
+- **F3** (major, segment 30): «Los importes redondos en bitcoin se van desvaneciendo» makes it sound as though the amounts themselves disappear. The arithmetic concerns a decline in their share.  
+  Proposed fix: Una segunda sorpresa: a largo plazo, la mayor parte de la variación de la brecha se explica, por aritmética, por la caída de la proporción de importes redondos en bitcoin.
+- **F4** (critical, segment 79): «A no más de ±1 %» combines a maximum distance with a signed range, leaving the two-sided classification rule unclear.  
+  Proposed fix: Redonda en dólares significa que el importe, valorado al precio de cierre de ese día, se sitúa dentro de un margen de ±1 % respecto de una cifra redonda de referencia (1, 2, 2.5 o 5 × 10ⁿ USD); se descuenta la proporción esperada por azar, estimada a partir de bandas situadas a un 3–5 % de esas cifras de referencia.
+- **F5** (major, segment 134): «Por encima de la cuadrícula» and «no ser elegibles para la cuadrícula» obscure the distinction between the minimum eligible amount and the exact-multiple test. An output below 10 000 sats cannot pass; above that minimum, size alone does not determine whether it passes.  
+  Proposed fix: Use «Por encima de ese mínimo, que un importe sea un múltiplo exacto depende de cómo se distribuyen los importes, no solo del tamaño». For the two references to unreported counts or shares, use «cuántas salidas pequeñas pasaron a quedar por debajo de 10 000 sats» and «la proporción de salidas pequeñas con un importe inferior a 10 000 sats».
+- **F6** (major, segment 244): «Quedó incorporada al código y registrada» says the choice was implemented and logged but does not convey that it was committed to the code's version history before the run.  
+  Proposed fix: Esa elección quedó reflejada en un commit del código y se registró antes de la ejecución, pero no figura en el texto congelado.
+- **F7** (major, segment 266): «Neto del azar en el lado del dólar» can be read as saying the dollar result was shown not to be due to chance. The English describes subtracting the share expected by chance.  
+  Proposed fix: Nosotros lo hacemos: descontamos de la proporción de importes redondos en dólares la proporción esperada por azar, separamos las salidas por forma de transacción y tamaño, y abarcamos todos los bloques desde 2010, con predicciones fijadas y selladas en el tiempo antes de la ejecución confirmatoria y una comprobación en días tranquilos frente a las oscilaciones del precio.
+- **F8** (major, segment 266): «El desvanecimiento de los importes redondos en bitcoin» suggests that the amounts disappeared rather than that they became less frequent.  
+  Proposed fix: La mayor parte de la variación aritmética a largo plazo se debe a la caída de la proporción de importes redondos en bitcoin, algo que <a href="https://farside.co.uk/bitcoin-transaction-output-value-precision/">BitMEX</a> ya había observado al analizar el redondeo en bitcoin.
+- **F9** (major, segment 291): After identifying blue as a share, «el naranja es un múltiplo exacto de 10 000 sats» makes the orange bar itself sound like an amount in sats rather than the share that meets that criterion.  
+  Proposed fix: El naranja representa la proporción de importes que son múltiplos exactos de 10 000 sats.
+- **F10** (major, segment 297): In the chart note, «monedas pequeñas» does not tell a standalone reader that these are separate pieces of bitcoin, not small-denomination currency coins. «El lado del bitcoin» also leaves unclear what may have been affected.  
+  Proposed fix: La medición del redondeo en bitcoin en 2023 puede haberse visto afectada por salidas de <dfn>inscripciones</dfn> (pequeñas porciones separadas de bitcoin, llamadas monedas, que llevan datos escritos en Bitcoin, como imágenes), una hipótesis que estos datos no pueden comprobar.
+- **F11** (major, segment 303): «Los importes redondos en bitcoin se van desvaneciendo» describes the amounts as disappearing rather than their share declining. That obscures why the change in the gap is arithmetic.  
+  Proposed fix: Una segunda sorpresa: a largo plazo, la mayor parte de la variación de la brecha se explica, por aritmética, por la caída de la proporción de importes redondos en bitcoin.
+- **F2@r3** (major, segment 11): «Escalones gruesos» and «escalones finos» do not tell a general reader that the comparison uses multiples of a larger or smaller increment in bitcoin.  
+  Proposed fix: Los importes redondos en dólares fueron más frecuentes que los múltiplos del incremento mayor en bitcoin, pero igual de frecuentes que los múltiplos del incremento menor.
+- **F3@r3** (major, segment 12): «Un valor redondo en un escalón grueso» and «en un escalón fino» obscure what qualifies in each comparison: being a multiple of the larger or smaller bitcoin increment.  
+  Proposed fix: Entre las monedas pequeñas del año pasado, los importes redondos en dólares fueron aproximadamente el doble de frecuentes que los múltiplos del incremento mayor en bitcoin. Los múltiplos del incremento menor fueron al menos igual de frecuentes que los importes redondos en dólares.
+- **F5@r3** (major, segment 14): «Escalones gruesos de bitcoin, pero no que en escalones finos» obscures the two criteria and leaves the second comparison hard to parse.  
+  Proposed fix: En 2025, entre las monedas pequeñas (menos de 100 dólares), los importes redondos en dólares fueron más frecuentes que los múltiplos del incremento mayor en bitcoin, pero no más frecuentes que los múltiplos del incremento menor.
+- **F6@r3** (major, segment 15): «Valores redondos en escalones gruesos» and «en escalones finos» do not make clear that each bitcoin measure counts multiples of a different increment.  
+  Proposed fix: Un indicio, no una prueba. En 2025, entre las monedas pequeñas (menos de 100 dólares), los importes redondos en dólares fueron más frecuentes que los múltiplos del incremento mayor en bitcoin. Los múltiplos del incremento menor fueron igual de frecuentes que los importes redondos en dólares.
+- **F8@r3** (major, segment 23): The standalone chart text leaves readers to decode «un escalón fino de bitcoin». The translation should say that coin amounts are multiples of a small increment in bitcoin.  
+  Proposed fix: Proporción anual de monedas pequeñas de bitcoin cuyos importes son múltiplos de un incremento pequeño en bitcoin, con promedios de los primeros años y de los años recientes
+- **F27@r3** (major, segment 188): «Cuántas monedas […] más […] que importes múltiplos de un escalón grueso» can sound like a comparison of a coin count with amounts. Both sides count coins, classified by their amounts. «Escalón grueso» also leaves the standalone title unclear.  
+  Proposed fix: Año por año, de cada 100 monedas pequeñas de bitcoin, ¿cuántas más tenían un importe redondo en dólares que un importe que fuera múltiplo del incremento mayor en bitcoin?
+- **F39@r3** (major, segment 319): «Archivos de prueba» adds a file-format claim and can be read as referring to test files. The English link says «proofs», not «proof files» or «test files».  
+  Proposed fix: <a href="/research/does-anyone-price-in-bitcoin/materials/#protocol">Protocolo y comprobantes</a> · <a href="/methods/timestamps/">Registro de sellos de tiempo</a>
 
 ## Could not verify
 
-- The rendered charts and any labels or other text not included in the numbered segments.
-
-## Minimal-diff review, 2026-12-20
-
-Segments [2, 5, 11, 12, 18, 33, 70, 84, 100, 106, 108, 266] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
-
-Only after the fixes below. The search description loses the subject of the amounts, and several passages need to clarify what was counted or compared.
-
-- **F10** (major, segment 2): «Los importes pequeños» drops the fact that these are bitcoin amounts. Read on its own, the description could be asking about small amounts in general. «Predicciones congeladas» also obscures the plain point that the predictions were fixed before anyone opened the data.  
-  Proposed fix: ¿En qué unidad son redondos hoy los importes pequeños de bitcoin: en dólares o en bitcoin? Usamos todos los bloques de Bitcoin desde 2010 para poner a prueba predicciones que habíamos fijado antes de abrir los datos.
-- **F11** (major, segment 11): «Las que pagan uno o dos importes» can be read as defining simple transactions by the number of payments they make. The English defines them by the number of amounts they pay out, whether or not those amounts are payments.  
-  Proposed fix: en transacciones simples (las que tienen uno o dos importes de salida)
-- **F12** (major, segment 18): «Los importes de las salidas pequeñas» introduces an unexplained technical term in standalone alt text. Without the page, a reader may take «salidas» to mean outflows rather than amounts recorded as part of Bitcoin transactions.  
-  Proposed fix: Gráfico de líneas en escala logarítmica sobre los importes pequeños que salen de las transacciones de Bitcoin. La proporción de importes que eran múltiplos exactos de 1000 sats bajó del 37 % en 2014 al 2.5 % en 2026. La de múltiplos exactos de 10 000 sats bajó del 31 % al 0.9 %. La proporción de importes redondos en dólares se mantuvo entre el 1.7 % y el 5.1 % sin una tendencia clara. Superó a la de múltiplos de 10 000 sats en 2021–22, quedó por detrás en 2023–24 y volvió a superarla en 2025 y 2026.
-- **F13** (major, segment 70): «Cuenta solo los días tranquilos» makes it sound as though the second bar tallies days rather than restricting the comparison to outputs recorded on those days. «2023–24 quedaron demasiado igualados» makes the years themselves sound tied; it was the two proportions that were too close to tell which was ahead. «Sitúa la ventaja duradera en 2025» should specify that 2025 marks the start of that lead.  
-  Proposed fix: La segunda barra de cada año incluye solo las salidas registradas en días tranquilos. En esos días, la proporción de salidas con importes redondos en dólares ya iba por delante en 2020–22, pero en 2023–24 las dos proporciones fueron demasiado parecidas para determinar cuál iba por delante. Por eso, la regla que fijamos de antemano sitúa en 2025 el inicio de la ventaja duradera.
-- **F14** (major, segment 84): «Un dinero nuevo» can suggest newly issued money, and «la unidad en la que la gente cuenta» can suggest counting objects rather than expressing monetary amounts. «El propio registro de Bitcoin» also drops the accounting sense of «ledger», for which the glossary specifies «registro contable».  
-  Proposed fix: Si no usas Bitcoin, la pregunta más amplia es cómo una nueva forma de dinero llega a ser la unidad que la gente usa para expresar importes. Este estudio sigue un rastro de ese proceso en el propio registro contable de Bitcoin.
+- Whether the chart title quoted in segment 191 and the linked section heading in segments 108 and 269 exactly match their published Spanish labels.
+- Whether the required glosses appear at the first use of their terms across the full page, since only selected segments were supplied.

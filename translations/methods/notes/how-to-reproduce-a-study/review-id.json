@@ -1,0 +1,80 @@
+{
+ "page": "/methods/notes/how-to-reproduce-a-study/",
+ "lang": "id",
+ "translation_sha256": "cbc17b52fdbefbd371728f53f14ee87a502c0099948391ee2b7751ff19810e8b",
+ "source_sha256": "9578c9ee4de568df784f629349dba0fe7c3c2a4b3ef41a25bb9a2a3134976a39",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 65783,
+ "tokens_in": 15517,
+ "tokens_out": 3768,
+ "cost_usd": 0.0687,
+ "usage": {
+  "prompt_tokens": 15517,
+  "completion_tokens": 3768,
+  "total_tokens": 19285,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3128,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The standalone description blurs the distinction between trusting the numbers without verification and trusting them immediately, the cited study title blurs price denomination, and the prerequisites use a different term for the command line than the rest of the guide.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Tak perlu langsung percaya” means readers need not believe the numbers right away; the English says they need not accept the numbers without checking. The description also ends with “lalu membandingkan” without making clear what readers compare.",
+   "fix": "Anda tidak perlu memercayai angka kami begitu saja. Berikut cara membuat ulang setiap tabel dan grafik sebuah studi Bitcoin dari data dan kode yang dipublikasikan untuk studi itu, lalu membandingkan hasilnya dengan versi yang kami publikasikan."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Dihargai dalam bitcoin” can mean valued in bitcoin rather than having a price set in bitcoin, and “semuanya dolar” does not clearly refer to prices.",
+   "fix": "[Apakah ada yang harganya ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“Dihargai dalam bitcoin” can mean valued in bitcoin rather than having a price set in bitcoin, and “semuanya dolar” does not clearly refer to prices.",
+   "fix": "[Apakah ada yang harganya ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“Sebuah command line” names the same prerequisite that segment 10 calls “baris perintah.” Switching to an unexplained English term in the requirements list can make it sound like a separate tool.",
+   "fix": "Python 3 dan baris perintah."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 34,
+   "problem": "“Dihargai dalam bitcoin” can mean valued in bitcoin rather than having a price set in bitcoin, and “semuanya dolar” does not clearly refer to prices.",
+   "fix": "[Apakah ada yang harganya ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]"
+  }
+ ],
+ "could_not_verify": [
+  "The script and sample output introduced in segments 20 and 21 were not supplied, so their preservation could not be checked.",
+  "The linked pages were not supplied, so the bracketed Indonesian titles could not be checked against the titles used on those pages."
+ ],
+ "responses": {
+  "F1": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
+  "F2": "rejected: the study title keeps the glossary wording and sits in a bracketed gloss beside the English title; no number, limit, hedge or result claim is changed",
+  "F3": "rejected: the study title keeps the glossary wording and sits in a bracketed gloss beside the English title; no number, limit, hedge or result claim is changed",
+  "F4": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
+  "F5": "rejected: the study title keeps the glossary wording and sits in a bracketed gloss beside the English title; no number, limit, hedge or result claim is changed"
+ }
+}

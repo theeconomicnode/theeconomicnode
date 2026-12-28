@@ -1,41 +1,51 @@
 {
  "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-discovery",
- "post_sha256": "d86aef56cf67cbabe71822e8942674e8962ce259e3a2a5cb6b4b94e3cd0b0b22",
+ "post_sha256": "47d7ec9a1caf639e9f2efd7db44a2d2088f5ff541756820f23d002bdf8395199",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-21",
+ "date": "2026-12-23",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "2284cfe242e8b5dfd2184c4e0784bcc4fdeac91b9445971c0278c5c6978b2ae9",
+ "source_sha256": "5ad8d09b110559d76054d3b9de81caec543e5bd43fac149a9e0cd6288ab114cc",
  "source_sent": true,
- "reviewed_with": 1,
- "cost_usd": 0.0426,
+ "reviewed_with": 2,
+ "cost_usd": 0.0266,
  "usage": {
-  "prompt_tokens": 25122,
-  "completion_tokens": 3503,
-  "total_tokens": 28625,
+  "prompt_tokens": 26198,
+  "completion_tokens": 5410,
+  "total_tokens": 31608,
   "prompt_tokens_details": {
-   "cached_tokens": 8999,
+   "cached_tokens": 9478,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3218,
+   "reasoning_tokens": 4683,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The finding and its qualification match the study. The opening needs the everyday comparison or expectation-and-turn required by the social voice rules.",
+ "verdict": "The post’s finding and limit are supported. The card uses an excluded formulation, and the claim table misattributes a quotation.",
  "findings": [
   {
    "id": "F1",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“In 2015–18, bitcoin that had just arrived was moved again about an hour later unusually often” opens directly with the finding, without an everyday comparison or an expectation and its turn.",
-   "fix": "Picture parcels leaving a warehouse. More leave three days after arriving than on nearby days. Then the bump fades. On Bitcoin, coins about an hour old were spent unusually often in 2015–18. By 2022–25 that pattern had mostly faded. The record can't show who spent them or why."
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky and Nostr, part 1 image alt",
+   "problem": "“how many extra for every 100 expected” uses the excluded per-100-expected formulation.",
+   "fix": "Replace the chart with a picture card: “In 2015–18, coins about an hour old were spent unusually often. By 2022–25, the pattern had mostly faded. Coins, not people.” Keep the study source."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 10,
+   "where": "Claim table",
+   "problem": "The quotation attributed to “study.json discovery.sentence” is not that field’s text. The figures and second measure are supported elsewhere on the page.",
+   "fix": "Quote the actual discovery.sentence field and cite “In 30 seconds” for the figures and the second measure."
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "The rendered card’s labels, scale and source line cannot be checked from the alt text alone."
+ ],
  "responses": {}
 }

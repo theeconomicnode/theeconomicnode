@@ -1,0 +1,49 @@
+{
+ "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-bank-bigger-coins-less",
+ "post_sha256": "4ba24e41c51080fdbefb082d316cb60e2adaf1eb13b71cf5874c83afbe873b3a",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-22",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "392f8834d55e45ee98b2a6f1bd22b67df1bd8062b53fc13d81eb239717216c46",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0211,
+ "usage": {
+  "prompt_tokens": 24692,
+  "completion_tokens": 3516,
+  "total_tokens": 28208,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 9396,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3167,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "No critical findings. The platform versions report the observed pattern, but do not open with the comparison or expectation-and-turn required by the social voice rules.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The versions open with “coins on Bitcoin were spent more often” rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Replace the first two sentences with: “You might expect Bitcoin’s biggest coins to show the biggest jump in spending at about an hour old. In 2015–18, they showed less of a jump than mid-size coins.”"
+  },
+  {
+   "id": "F2",
+   "severity": "note",
+   "rule": 3,
+   "where": "Bluesky and Nostr, part 1",
+   "problem": "“The biggest coins showed this less than mid-size ones” is an observed difference. The source notes that the direction of the difference was not itself tested; the posts do not say it was.",
+   "fix": "No change required."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

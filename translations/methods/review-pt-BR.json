@@ -1,0 +1,179 @@
+{
+ "page": "/methods/",
+ "lang": "pt-BR",
+ "translation_sha256": "8542d266e9c0d4e6c01ed265ffd54b61ef422373f16c00a6272193e618134c8e",
+ "source_sha256": "0e351ae55769965570f3d2fdfbbdb4f284516a539fe5a783d5a3843e4ffa80bf",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-26",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 76147,
+ "tokens_in": 17800,
+ "tokens_out": 8912,
+ "cost_usd": 0.0624,
+ "usage": {
+  "prompt_tokens": 17800,
+  "completion_tokens": 8912,
+  "total_tokens": 26712,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6434,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation omits the commitment to publish criticisms, misstates what the timestamp can verify, and obscures the distinction between bitcoin moving and ownership changing.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "The standalone description omits “criticisms” from “dados, código e correções,” replaces the AI reviewers with generic “a IA,” and uses the literal phrases “carimbamos no tempo” and “tenta quebrá-lo,” which obscure what the reviewers and authors do.",
+   "fix": "Como testamos achados sobre o Bitcoin: registramos cada teste por escrito e o carimbamos com data e hora. Modelos de IA atuam como revisores e tentam encontrar falhas nos testes, e publicamos dados, código, críticas e correções."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Revisores separados” can suggest that the reviewers are separated from one another. “Quebrar cada estudo” obscures that their role is to try to find flaws.",
+   "fix": "<b>Outros tentam encontrar falhas no estudo.</b> Essa revisão é feita à parte por modelos de IA, não por pessoas. Os modelos tentam encontrar falhas em cada estudo. Publicamos as críticas deles e nossas respostas junto com o estudo."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“Carimbamos nossos testes no tempo” is a literal rendering that does not clearly tell readers that the tests are timestamped.",
+   "fix": "<a href=\"/methods/notes/why-we-timestamp-protocols/\">Por que carimbamos nossos testes com data e hora antes de ver os resultados</a>"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Conferir o resultado com outras escolhas razoáveis” can read as comparing the result with the choices themselves, rather than checking whether the result holds when other reasonable choices are used.",
+   "fix": "<b>Executar o teste como foi escrito</b> e depois verificar se o resultado se mantém com outras escolhas razoáveis."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Submetê-lo a desafio” and “Revisores de IA tentam quebrá-lo” obscure what is scrutinized and by whom. “Revisores de IA” can mean people who review AI rather than AI models acting as reviewers.",
+   "fix": "<b>Submeter o estudo a contestação e reconstrução.</b> Modelos de IA revisam o estudo e tentam encontrar falhas. Publicamos as críticas e nossas respostas, e cada gráfico é reconstruído a partir dos dados divulgados."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“Como esperamos” can mean “as we expect,” turning the contrast with what the researchers want to see into a contrast with what they predict.",
+   "fix": "Perguntamos como a economia do Bitcoin se comporta, não se ela se comporta como gostaríamos."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“Somada a toda a atividade do estudo” says the per-transaction difference is added to the activity itself. The example is about accumulating that difference across all the activity studied.",
+   "fix": "Por exemplo, uma diferença minúscula por transação poderia continuar desprezível mesmo se acumulada em todas as transações do estudo."
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 26,
+   "problem": "“Existia naquela data” says the plan existed on that date. “Existed by that date” sets an upper bound: the plan could have existed earlier.",
+   "fix": "Qualquer pessoa pode então verificar que, até aquela data, o plano já existia, antes dos resultados."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 28,
+   "problem": "“Rodamos de novo cada achado” makes a finding something that can be executed. The procedure reruns the analysis under alternative choices to check the finding.",
+   "fix": "Para cada achado, repetimos a análise com as outras escolhas razoáveis que poderíamos ter feito: outra janela de tempo, outra amostra, outra medição, outra forma de somar os dados ou outra forma de tratar os dados ausentes."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 30,
+   "problem": "“Desafio por revisores separados” can suggest that the reviewers are kept apart from one another. The heading refers to scrutiny by reviewers separate from the study authors.",
+   "fix": "<b>Contestação por revisores externos.</b>"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 31,
+   "problem": "In “Toda crítica é respondida: corrigida...,” the thing corrected is the criticism. The English says the issue it raises is fixed, or the criticism is rejected with reasons or recorded as a limitation.",
+   "fix": "Para cada crítica, corrigimos o problema apontado, explicamos por que rejeitamos a crítica ou registramos o ponto como uma limitação."
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 40,
+   "problem": "“Pessoas trocando de mãos” says that people change hands. The point is that movement of bitcoin does not establish a change of owner. The first uses of “moeda” and “gastas” also lack the required glosses, leaving room to mistake a coin for a whole bitcoin or a spend for a payment.",
+   "fix": "<b>O movimento de uma moeda de bitcoin não significa necessariamente uma troca de dono.</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> [No Bitcoin, moedas de maior valor se movem mais rápido, mas a diferença diminuiu] conta com que frequência as moedas — porções separadas de bitcoin, de qualquer tamanho — são gastas (ou seja, movidas, não necessariamente para pagar alguém). Uma moeda também pode ser movida entre carteiras do mesmo dono. Por isso, o estudo relata a movimentação de moedas, não mudanças de dono."
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 41,
+   "problem": "“Os blocos de bitcoin ficam mais lentos” makes the blocks themselves slower, which can suggest slower processing or propagation. The historical comparison concerns how long blocks took to arrive.",
+   "fix": "<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">When bitcoin blocks come slower, fees rise</a> [Quando os blocos de bitcoin demoram mais a chegar, as taxas sobem] relata que, de 2016 a 2024, as taxas foram maiores quando os blocos demoraram mais a chegar."
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 43,
+   "problem": "“Registro público” does not identify the ledger as a “registro contábil,” the fixed term. The trailing “em um momento no tempo” also leaves unclear whether the point in time applies to recording the amount or to its locking condition.",
+   "fix": "O registro contábil público do Bitcoin contém <b>saídas</b>: valores registrados na rede do Bitcoin em um momento específico, cada um bloqueado por uma condição (um script)."
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 45,
+   "problem": "“Registro público do Bitcoin” drops “contábil” from the fixed term for the ledger, the specific source that defines this evidence label.",
+   "fix": "<b>Dados do nó:</b> observados diretamente no registro contábil público do Bitcoin ou em seu protocolo, como o momento em que um bloco chegou."
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 46,
+   "problem": "“Sinal de preço em dólares” can mean a sign that a dollar price exists or can be observed. The proxy is used to infer whether prices were set in dollars.",
+   "fix": "<b>Indicador indireto (proxy):</b> uma medida indireta usada para inferir um comportamento econômico, como tratar valores redondos em dólares como indício de que os preços foram definidos em dólares."
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 47,
+   "problem": "“De fora do registro” does not specify which record the evidence comes from outside of. The evidence label distinguishes external sources from Bitcoin’s ledger, for which the fixed term is “registro contábil.”",
+   "fix": "<b>Conjunto de dados externo:</b> evidência de fora do registro contábil do Bitcoin, como uma série de preços."
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 49,
+   "problem": "In Brazil, “empresas privadas” can mean non-state-owned companies, including publicly traded ones, which conflicts with the preceding permission to name “empresas de capital aberto.” “A própria pessoa” can also be read as limiting the address rule to individuals rather than covering companies as well.",
+   "fix": "Empresas de capital aberto podem ser citadas a partir de suas próprias divulgações públicas. Nunca identificamos pessoas físicas nem empresas de capital fechado e nunca associamos uma pessoa ou empresa a um endereço que ela própria não tenha publicado."
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 51,
+   "problem": "“Ele diz o que contribui” can mean that the study identifies what contributes, rather than stating its own contribution. “Um desafio a um resultado anterior” does not clearly convey that the contribution may be to contest that result.",
+   "fix": "Na seção de métodos, em \"O que isso acrescenta ao trabalho anterior\", o estudo explica qual é sua contribuição: evidência atualizada, uma medição diferente, uma nova comparação, uma interpretação econômica ou uma contestação de um resultado anterior."
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 59,
+   "problem": "“Quando uma nova literatura afeta a interpretação” makes an actual effect on the interpretation the trigger for a new version. The English also requires a new version when new research is relevant to the interpretation, whether or not the interpretation changes.",
+   "fix": "Um estudo ganha uma <b>nova versão</b> sempre que muda um achado, um número publicado, um gráfico ou a interpretação, ou quando surgem novos trabalhos relevantes para a interpretação."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the links in segment 8 use official page titles or descriptive link text; the destination pages were not supplied.",
+  "Whether the result labels in segment 35 and the quoted headings or page labels in segments 51 and 59 match the wording used on the relevant Portuguese pages."
+ ],
+ "responses": {}
+}

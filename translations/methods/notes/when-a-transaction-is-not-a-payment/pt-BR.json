@@ -9,8 +9,8 @@
   },
   {
    "kind": "description",
-   "en": "Why on-chain outputs are not payments: change, batching, consolidation and self-transfers, how they distort Bitcoin measures, and how our studies handle them.",
-   "tr": "Por que saídas na cadeia não são pagamentos: troco, lotes, consolidação e autotransferências; como distorcem medidas do Bitcoin e como nossos estudos os tratam."
+   "en": "Why amounts on Bitcoin&#x27;s public record are not payments: one transaction can pay many people, send money back to its sender, or just move your own coins.",
+   "tr": "Por que valores no registro do Bitcoin não são pagamentos: uma transação pode pagar muita gente, devolver dinheiro a quem enviou ou só mover moedas próprias."
   },
   {
    "kind": "text",
@@ -44,8 +44,8 @@
   },
   {
    "kind": "text",
-   "en": "The Bitcoin chain records transactions and outputs, not payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from on-chain data inherits this gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>.",
-   "tr": "A cadeia do Bitcoin registra transações e saídas, não pagamentos. Um pagamento pode criar duas saídas, uma transação pode pagar cem pessoas e muitas transações não pagam ninguém. Toda medida construída a partir de dados na cadeia herda essa lacuna, por isso nossos estudos dizem \"saídas\" e \"transações\" onde outros talvez dissessem \"pagamentos\" ou \"pessoas\". Esta nota explica por quê, usando os dados publicados do nosso estudo <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Algo tem preço em bitcoin, ou tudo é em dólares?]."
+   "en": "Bitcoin's record lists transactions and the separate amounts they create, which we call outputs or coins. It does not list payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from this record inherits the gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>.",
+   "tr": "O registro do Bitcoin lista transações e os valores separados que elas criam, que chamamos de saídas ou moedas. Ele não lista pagamentos. Um pagamento pode criar duas saídas, uma transação pode pagar cem pessoas e muitas transações não pagam ninguém. Toda medida construída a partir desse registro herda essa lacuna, por isso nossos estudos dizem \"saídas\" e \"transações\" onde outros talvez dissessem \"pagamentos\" ou \"pessoas\". Esta nota explica por quê, usando os dados publicados do nosso estudo <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Algo tem preço em bitcoin, ou tudo é em dólares?]."
   },
   {
    "kind": "text",
@@ -80,7 +80,7 @@
   {
    "kind": "text",
    "en": "<b>Self-transfers.</b> Moving coins between one's own wallets, into cold storage or between accounts at a service looks the same on chain as paying a stranger.",
-   "tr": "<b>Autotransferências.</b> Mover moedas entre as próprias carteiras, para armazenamento a frio ou entre contas de um serviço aparece na cadeia exatamente como pagar a um desconhecido."
+   "tr": "<b>Autotransferências.</b> Mover moedas entre as próprias carteiras, para armazenamento a frio ou entre contas de um serviço tem, na cadeia, a mesma aparência que pagar a um desconhecido."
   },
   {
    "kind": "text",
@@ -130,7 +130,7 @@
   {
    "kind": "text",
    "en": "The share of outputs in batch-shaped transactions rose from 16% in 2013 to 42% in 2021, then fell to 30% in 2025. Any measure averaged over all outputs mixes these groups, so it can change because the mix changed, even if nothing changed inside any group. A rise in \"round-dollar outputs\" could mean more people choosing dollar amounts, or simply more batched withdrawals of dollar amounts.",
-   "tr": "A participação das saídas em transações com formato de lote subiu de 16% em 2013 para 42% em 2021 e depois caiu para 30% em 2025. Qualquer medida cuja média seja calculada sobre todas as saídas mistura esses grupos, de modo que pode mudar porque a mistura mudou, mesmo que nada tenha mudado dentro de nenhum grupo. Um aumento das \"saídas com valor redondo em dólares\" pode significar que mais pessoas estão escolhendo valores em dólares, ou simplesmente mais saques em lote de valores em dólares."
+   "tr": "A participação das saídas em transações com formato de lote subiu de 16% em 2013 para 42% em 2021 e depois caiu para 30% em 2025. Qualquer medida cuja média seja calculada sobre todas as saídas mistura esses grupos, de modo que pode mudar porque a mistura mudou, mesmo que nada tenha mudado dentro de nenhum grupo. Um aumento das \"saídas com valor redondo em dólares\" poderia significar que mais pessoas estão escolhendo valores em dólares, ou simplesmente mais saques em lote de valores em dólares."
   },
   {
    "kind": "text",
@@ -140,7 +140,7 @@
   {
    "kind": "text",
    "en": "A transaction's shape is a structural class, not a label for what it was. A simple transaction can carry a payment, a withdrawal or a self-transfer. A batch can come from any exchange, payment processor or custodial service. Shape narrows the mix. It does not identify the purpose.",
-   "tr": "O formato de uma transação é uma classe estrutural, não um rótulo do que ela foi. Uma transação simples pode conter um pagamento, um saque ou uma autotransferência. Um lote pode vir de qualquer corretora, processador de pagamentos ou serviço custodial. O formato restringe a variedade de operações em cada grupo. Não identifica a finalidade."
+   "tr": "O formato de uma transação é uma classe estrutural, não um rótulo do que ela foi. Uma transação simples pode conter um pagamento, um saque ou uma autotransferência. Um lote pode vir de qualquer corretora, processador de pagamentos ou serviço custodial. O formato estreita a mistura de operações. Não identifica a finalidade."
   },
   {
    "kind": "text",

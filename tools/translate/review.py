@@ -6,11 +6,15 @@ hours, at most 24). Same reviewer model as tools/review/review.py.
 Runs in CI (.github/workflows/translation-review.yml) on translation pull requests:
 
   python3 tools/translate/review.py submit     send every translation that passes the mechanical check and has no review
-                                               of its exact current text (at most 3 rounds each) as one batch; the
+                                               of its exact current text (one round each) as one batch; the
                                                batch id is kept in translations/_batch.json on the branch
   python3 tools/translate/review.py collect    if that batch is finished, write translations/<page>/review-<lang>.json
                                                (machine-readable, tied to the translation's sha256) and review-<lang>.md,
                                                and remove _batch.json
+  python3 tools/translate/review.py submit --direct --max-usd 60
+                                               send the same requests one by one at full price (no batch: results in
+                                               minutes, about double the cost), write the reviews at once, stop before
+                                               the spend passes --max-usd (founder, Dec 23, 2026: "go direct")
   python3 tools/translate/review.py submit --dry-run    show what would be sent
   python3 tools/translate/review.py submit --changed-since origin/main
                                                only the translations this branch changes (CI), so parallel translation
@@ -38,8 +42,10 @@ BRIEF = os.path.join(HERE, 'brief-translation.md')
 GLOSSARY = os.path.join(T.TDIR, 'GLOSSARY.md')
 STANDARD = os.path.join(T.ROOT, 'distribution', 'WRITING-STANDARD.md')
 MAX_BYTES = 400_000
+SPEND_LIMIT = re.compile(r'insufficient_quota|exceeded your current quota|billing_hard_limit|hard limit|budget', re.I)   # a rate limit (tokens per minute) is not a spend limit
+DIRECT_FACTOR = 2     # a direct (non-batch) request costs about twice the batch price
 EFFORT = _ROUTE.get('effort') or 'high'   # reasoning effort; see tools/review-calibration/2026-12-11-effort/
-MAX_ROUNDS = 3        # founder rule, Dec 10, 2026: at most 3 review rounds per translation of one English version
+MAX_ROUNDS = 1        # founder rule, Dec 23, 2026: one review round per translation of one English version (was 3 from Dec 10; rounds 2-4 never converged)
 FLAG_MAX_SHARE = 0.6  # a round 2-3 review sends only the flagged and edited segments, unless they are more than this share of the page
 
 NO_CACHE = os.path.join(T.TDIR, '_no_cache_options')   # written by collect if OpenAI ever rejects the cache fields
@@ -183,6 +189,47 @@ def changed_since(ref):
         if name.endswith('.json') and name[:-5] in T.LANGS: out.add((d, name[:-5]))
     return out
 
+SETTLE_MAX_HOLD_H = 72   # a page is never held longer than this, however often its English keeps changing
+
+def english_change_times(path, lang, limit=40):
+    """Author times (newest first) of the commits that changed the English of this page's translation file: the segment
+    English text (source_sha), not fixes to the translation or review, rebases or amends. None if git cannot say."""
+    f = T.tfile(path, lang)
+    r = subprocess.run(['git', 'log', f'-{limit}', '--format=%H %at', '--', f], cwd=T.ROOT, capture_output=True, text=True)
+    if r.returncode: return None
+    commits = [l.split() for l in r.stdout.splitlines() if l.strip()]
+    rel = os.path.relpath(f, T.ROOT).replace(os.sep, '/')
+    shas = []
+    for h, _ in commits:
+        b = subprocess.run(['git', 'show', f'{h}:{rel}'], cwd=T.ROOT, capture_output=True, text=True)
+        try: shas.append(source_sha(json.loads(b.stdout)) if b.returncode == 0 else None)
+        except (ValueError, KeyError, TypeError): shas.append(None)
+    out = []
+    for i, (h, at) in enumerate(commits):
+        older = shas[i + 1] if i + 1 < len(shas) else None
+        if shas[i] != older: out.append(int(at))
+    return out
+
+def settled(path, lang, hours, now=None):
+    """True when the English of this page has been unchanged for `hours` hours, judged from the commit history of its
+    translation file by the time its English text last changed (founder rule, Dec 27, 2026, cost: the nightly batch sends
+    a page only once its English has settled, so a page edited three or four times in a day is reviewed once). Fixes to the
+    translation or review, rebases and amends do not restart the wait. A page whose English keeps changing is never held
+    longer than SETTLE_MAX_HOLD_H hours from the start of the chain of edits, so it cannot be skipped forever.
+    hours = 0 disables the rule (manual urgent submit). If git cannot say, the page is sent and a warning is printed."""
+    if hours <= 0: return True
+    times = english_change_times(path, lang)
+    if times is None:
+        print(f'Warning: git history unreadable for {T.tr_path(path, lang)}; settle rule skipped for it.'); return True
+    if not times: return True
+    now = time.time() if now is None else now
+    if now - times[0] >= hours * 3600: return True
+    start = times[0]                       # start of the chain of edits, each less than `hours` after the one before
+    for t in times[1:]:
+        if start - t >= hours * 3600: break
+        start = t
+    return now - start >= SETTLE_MAX_HOLD_H * 3600
+
 def pending(build_first=True):
     """Translations waiting for a review: [(path, doc, lang)]."""
     if build_first:
@@ -247,6 +294,11 @@ def submit(a, key):
         skip = [(p, l) for p, _, l in work if (os.path.relpath(os.path.dirname(T.tfile(p, l)), T.TDIR), l) not in mine]
         for p, l in skip: print(f'Left to its own pull request (unchanged here): {T.tr_path(p, l)}')
         work = [w for w in work if (w[0], w[2]) not in skip]
+    settle = getattr(a, 'settle_hours', 0) or 0
+    if not (0 <= settle < float('inf')): sys.exit('--settle-hours must be a finite number, 0 or more')
+    held = [(p, l) for p, _, l in work if not settled(p, l, settle)]
+    for p, l in held: print(f'Held for a later night (English changed in the last {settle:g} hours): {T.tr_path(p, l)}')
+    work = [w for w in work if (w[0], w[2]) not in held]
     for path, doc, lang in work:
         user, t = bundle(path, doc, lang)
         done = rounds_done(path, lang, t)
@@ -266,6 +318,8 @@ def submit(a, key):
     if getattr(a, 'changed_since', None):
         dwork = [w for w in dwork if (os.path.relpath(os.path.dirname(T.tfile(w[0], w[2])), T.TDIR), w[2]) in mine]
     for path, doc, lang, nums, done in dwork:
+        if not settled(path, lang, settle):
+            print(f'Held for a later night (English changed in the last {settle:g} hours): {T.tr_path(path, lang)} (minimal-diff review)'); continue
         if done >= MAX_ROUNDS and not a.extra_round:
             print(f'Not sent: {T.tr_path(path, lang)} has had {done} minimal-diff reviews (limit {MAX_ROUNDS}); decline the findings with reasons.'); continue
         user, t, rows = bundle_delta(path, doc, lang, nums)
@@ -277,6 +331,7 @@ def submit(a, key):
     if not items: print('Nothing to review: every complete translation has a review of its current text.'); return
     if a.dry_run: return
     if not key: print('No key (secret OPENAI_TRANSLATION_KEY not set); nothing sent.'); return
+    if getattr(a, 'direct', False): return direct(a, key, lines, items, brief)
     b = uuid.uuid4().hex
     body = (f'--{b}\r\nContent-Disposition: form-data; name="purpose"\r\n\r\nbatch\r\n'
             f'--{b}\r\nContent-Disposition: form-data; name="file"; filename="translations.jsonl"\r\nContent-Type: application/jsonl\r\n\r\n'
@@ -287,6 +342,73 @@ def submit(a, key):
     state = {'batch': batch['id'], 'submitted': time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), 'brief_sha256': T.sha(brief), 'items': items}
     with open(STATE, 'w', encoding='utf-8') as fh: fh.write(json.dumps(state, ensure_ascii=False, indent=1) + '\n')
     print(f'Submitted {len(items)} review(s) as batch {batch["id"]}.')
+
+def chat(key, body):
+    """One synchronous request at full price. Returns (status code, body); an error never stops the other reviews."""
+    req = urllib.request.Request(API + '/chat/completions', data=json.dumps(body, ensure_ascii=False).encode(), method='POST',
+                                 headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'})
+    try:
+        with urllib.request.urlopen(req, timeout=900) as r: return r.status, json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        return e.code, {'error': e.read().decode(errors='replace')[:400]}
+    except Exception as e:   # timeout, connection reset
+        return 0, {'error': str(e)[:400]}
+
+def direct(a, key, lines, items, brief):
+    """No batch: send every request now (4 at a time), write each review as it arrives. Full price is about double the
+    batch price, so the cost is counted at DIRECT_FACTOR times PRICE and sending stops once --max-usd is reached. A
+    spend-limit error from OpenAI stops the run and is printed so it reaches the founder's to-do."""
+    from concurrent.futures import ThreadPoolExecutor
+    global PRICE
+    PRICE = tuple(x * DIRECT_FACTOR for x in PRICE)
+    budget = a.max_usd if getattr(a, 'max_usd', None) is not None else 60.0; spent = 0.0; stop = []
+    by_id = {it['id']: it for it in items}
+    def one(line):
+        if stop: return None
+        req = json.loads(line)
+        for wait in (0, 20, 60, 180, 300):   # a rate-limit or server error is retried with a pause; a spend limit is not
+            time.sleep(wait); st, body = chat(key, req['body'])
+            if st == 200 or SPEND_LIMIT.search(str(body.get('error'))) or st in (400, 401, 403, 404): break
+        return req['custom_id'], st, body
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        for out in ex.map(one, lines):
+            if out is None: continue
+            cid, st, body = out
+            if st != 200:
+                print(f'No result for {T.tr_path(by_id[cid]["page"], by_id[cid]["lang"])}: HTTP {st} {str(body.get("error"))[:200]}')
+                if SPEND_LIMIT.search(str(body.get('error'))):
+                    stop.append(cid); print('DIRECT_STOPPED: OpenAI spend or rate limit reached; raise the limit on the translation project.')
+                continue
+            spent += apply_results([by_id[cid]], {cid: {'response': {'status_code': 200, 'body': body}}}, T.sha(brief))
+            if spent >= budget and not stop:
+                stop.append(cid); print(f'DIRECT_STOPPED: spend ${spent:.2f} reached the limit of ${budget:.2f}; the rest waits for the next run.')
+    print(f'DIRECT_SPEND {spent:.2f}')
+
+def apply_results(items, results, brief_sha):
+    """Write the reviews for the finished requests (batch results or direct answers). Returns the cost of the reviews written."""
+    spent = 0.0
+    for it in items:
+        t = T.load(T.tfile(it['page'], it['lang']))
+        res = results.get(it['id'])
+        if res and cache_rejected((res.get('response') or {}).get('body') or res.get('error')) and not os.path.isfile(NO_CACHE):
+            open(NO_CACHE, 'w').write('OpenAI rejected the prompt-cache fields; requests on this branch are sent without them.\n')
+            print('OpenAI rejected the prompt-cache fields; the next batch is sent without them.')
+        if not res or (res.get('response') or {}).get('status_code') != 200:
+            print(f'No result for {T.tr_path(it["page"], it["lang"])}; it will be resubmitted.'); continue
+        if not t or T.tr_hash(t) != it['translation_sha256']:
+            print(f'Translation changed since it was sent: {T.tr_path(it["page"], it["lang"])}; its new text will be reviewed next.'); continue
+        if it.get('delta'):
+            new = write_delta_review(it['page'], it['lang'], t, res['response']['body'], it['bytes'], it['delta'])
+            spent += (T.load(T.rfile(it['page'], it['lang']))['delta_reviews'][-1].get('cost_usd') or 0)
+            print(f'Minimal-diff review of {T.tr_path(it["page"], it["lang"])}: {len(new)} findings, '
+                  f'{sum(1 for x in new if x["severity"] in T.BLOCK_SEVERITIES)} critical or major'); continue
+        rec = write_review(it['page'], it['lang'], t, res['response']['body'], brief_sha, it['bytes'], it.get('scope'))
+        blocking = sum(1 for x in rec['findings'] if x['severity'] in T.BLOCK_SEVERITIES)
+        spent += rec['cost_usd'] or 0
+        print(f'Reviewed {T.tr_path(it["page"], it["lang"])} (round {rec["round"]}): {len(rec["findings"])} findings, '
+              f'{blocking} critical or major, about ${rec["cost_usd"]:.3f}')
+    return spent
+
 
 def collect(a, key):
     st = T.load(STATE)
@@ -303,24 +425,7 @@ def collect(a, key):
         if line.strip():
             x = json.loads(line); results[x['custom_id']] = x
     print(f'Collected batch {st["batch"]}: {len(results)} result(s) for {len(st["items"])} item(s).')   # read by the monthly API cost check
-    for it in st['items']:
-        t = T.load(T.tfile(it['page'], it['lang']))
-        res = results.get(it['id'])
-        if res and cache_rejected((res.get('response') or {}).get('body') or res.get('error')) and not os.path.isfile(NO_CACHE):
-            open(NO_CACHE, 'w').write('OpenAI rejected the prompt-cache fields; requests on this branch are sent without them.\n')
-            print('OpenAI rejected the prompt-cache fields; the next batch is sent without them.')
-        if not res or (res.get('response') or {}).get('status_code') != 200:
-            print(f'No result for {T.tr_path(it["page"], it["lang"])}; it will be resubmitted.'); continue
-        if not t or T.tr_hash(t) != it['translation_sha256']:
-            print(f'Translation changed since it was sent: {T.tr_path(it["page"], it["lang"])}; its new text will be reviewed next.'); continue
-        if it.get('delta'):
-            new = write_delta_review(it['page'], it['lang'], t, res['response']['body'], it['bytes'], it['delta'])
-            print(f'Minimal-diff review of {T.tr_path(it["page"], it["lang"])}: {len(new)} findings, '
-                  f'{sum(1 for x in new if x["severity"] in T.BLOCK_SEVERITIES)} critical or major'); continue
-        rec = write_review(it['page'], it['lang'], t, res['response']['body'], st['brief_sha256'], it['bytes'], it.get('scope'))
-        blocking = sum(1 for x in rec['findings'] if x['severity'] in T.BLOCK_SEVERITIES)
-        print(f'Reviewed {T.tr_path(it["page"], it["lang"])} (round {rec["round"]}): {len(rec["findings"])} findings, '
-              f'{blocking} critical or major, about ${rec["cost_usd"]:.3f}')
+    apply_results(st['items'], results, st['brief_sha256'])
     os.remove(STATE)
 
 def main():
@@ -330,6 +435,9 @@ def main():
     ap.add_argument('--changed-since', metavar='REF', help='submit only translations this branch changes against REF (CI: origin/main)')
     ap.add_argument('--full-round', action='store_true', help='send the whole page in round 2-3 instead of only its flagged and edited segments')
     ap.add_argument('--extra-round', action='store_true', help=f'allow one review beyond {MAX_ROUNDS} rounds (only for a critical fix)')
+    ap.add_argument('--settle-hours', type=float, default=0, help='send a page only when its English (translation file) has been unchanged this long; the nightly run uses 20, a manual urgent submit 0')
+    ap.add_argument('--direct', action='store_true', help='send the requests now at full price instead of as a batch')
+    ap.add_argument('--max-usd', type=float, help='with --direct: stop sending when the reviews written cost this much (default 60)')
     a = ap.parse_args()
     key = os.environ.get('OPENAI_API_KEY', '').strip()
     submit(a, key) if a.cmd == 'submit' else collect(a, key)

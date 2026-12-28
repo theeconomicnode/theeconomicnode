@@ -1,3 +1,6 @@
+# Cards for queued bank posts. PICTURE cards (picture, title, sub, limit, rows) draw the post's own numbers and are the
+# standard since December 23, 2026 (founder: "the graphic should be the most interesting part of the post").
+# A card shows the study's most interesting finding as a picture; plain-sentence cards are retired for new posts.
 # Plain-sentence cards for queued bank posts (tools/distribute/postcards.py; social voice rule S4, founder Dec 20, 2026).
 # The big line is the post's own claim. Figures must be on the study's published page. `name` is static/social/<name>.png.
 
@@ -5,7 +8,23 @@
 id = "2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-old-coins-spent-more"
 slug = "small-bitcoin-coins-are-spent-more-often"
 name = "old-coins-spent-more"
-sentence = "Bitcoin coins four to eight years old were spent far more in 2022–25 than in 2013–16."
+picture = "bars"
+scale = 100
+whole = true
+title = "Bitcoin that sat still for years began to move more"
+sub = "Of every 100 bitcoin that had not moved for four to eight years, how many moved in a year"
+limit = "Moved does not mean sold: sending it to another account of your own counts."
+[[card.rows]]
+label = "In 2013–16"
+value = 2
+big = "about 2"
+small = "of every 100"
+pale = true
+[[card.rows]]
+label = "In 2022–25"
+value = 22
+big = "about 22"
+small = "of every 100"
 
 [[card]]
 id = "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-construction"
@@ -17,13 +36,40 @@ sentence = "On Bitcoin, the smallest coins were about 14 times as old when spent
 id = "2026-12-10-does-anyone-price-in-bitcoin-bank-size-paradox"
 slug = "does-anyone-price-in-bitcoin"
 name = "big-amounts-round"
-sentence = "In 2025, among Bitcoin amounts over $10,000, round bitcoin figures were far more common than round dollar ones."
+picture = "dots"
+title = "Round bitcoin amounts faded"
+sub = "In an average year, of every 100 small bitcoin amounts (under $100), how many were round in bitcoin's units"
+limit = "A clue to how an amount was set. Not to who set it, or what it paid for."
+[[card.rows]]
+label = "2015–19"
+value = 21.5
+big = "21.5"
+small = "of every 100, yearly average"
+[[card.rows]]
+label = "2022–26"
+value = 6.7
+big = "6.7"
+small = "of every 100, yearly average"
 
 [[card]]
 id = "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-year-after-year"
 slug = "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed"
 name = "smallest-move-least"
-sentence = "The smallest bitcoin coins moved least in every year from 2014 to 2025."
+picture = "dots"
+total = 12
+title = "The smallest amounts of bitcoin moved least, every year"
+sub = "Amounts, not owners. One dot for each year from 2014 to 2025"
+limit = "One person can hold many small amounts or one large one, so this says nothing about small or big owners."
+[[card.rows]]
+label = "Smallest moved least"
+value = 12
+big = "12 of 12"
+small = "years"
+[[card.rows]]
+label = "Largest moved most"
+value = 8
+big = "8 of 12"
+small = "years"
 
 [[card]]
 id = "2026-12-20-does-anyone-price-in-bitcoin-thread-plain"
@@ -41,19 +87,62 @@ sentence = "More of Bitcoin now sits in old coins. A coin's age is not how long 
 id = "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-what-changed"
 slug = "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed"
 name = "biggest-coins-slowed"
-sentence = "Bitcoin's biggest coins moved far less in 2023–25 than in 2020–22. A coin moving is not a person spending."
+picture = "bars"
+scale = 80
+title = "The largest amounts of bitcoin were moved far less often"
+sub = "Bitcoin held in single amounts of 100 bitcoin or more: how many times a year it was moved, on average"
+limit = "This shows amounts moving. Not who owns them, and not whether a move was a sale."
+[[card.rows]]
+label = "In 2020–22"
+value = 74
+big = "about 74"
+small = "times a year"
+pale = true
+[[card.rows]]
+label = "In 2023–25"
+value = 17
+big = "about 17"
+small = "times a year"
 
 [[card]]
 id = "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-supply-drifts"
 slug = "when-bitcoin-blocks-come-slower-fees-rise"
 name = "block-pace-drifts"
-sentence = "Bitcoin aims to add a batch of transactions about every ten minutes, but its real pace drifts. That lets us compare slow times with fast ones."
+picture = "bars"
+scale = 100
+title = "When Bitcoin's batches came slower, room in them cost more"
+sub = "How much higher the price of room was when batches came 10% slower, 2016 to 2024"
+limit = "A pattern, not proof: other things changed too."
+[[card.rows]]
+label = "Cheapest room"
+value = 79
+big = "about 79%"
+small = "higher"
+[[card.rows]]
+label = "Dearest room"
+value = 16
+big = "about 16%"
+small = "higher"
+pale = true
 
 [[card]]
 id = "2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-moving-less"
 slug = "small-bitcoin-coins-are-spent-more-often"
 name = "smaller-share-spent"
-sentence = "Bitcoin that already existed was moved less in 2023–25 than in 2016–17. Part of the reason: more of it had sat still for years."
+picture = "dots"
+title = "More bitcoin now stays where it is"
+sub = "Of every 100 bitcoin, how many had not moved for at least four years"
+limit = "It stayed put. That is not the same as someone choosing to hold: we cannot see why, or who owns it."
+[[card.rows]]
+label = "In 2016"
+value = 21
+big = "about 21"
+small = "of every 100"
+[[card.rows]]
+label = "In 2025"
+value = 39
+big = "about 39"
+small = "of every 100"
 
 [[card]]
 id = "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-for-you"
@@ -68,46 +157,112 @@ name = "euro-barely-shows"
 sentence = "Among Bitcoin amounts under $10,000 from 2023 to 2026, the euro barely shows up: about a thirteenth of the dollar's pattern."
 
 [[card]]
-id = "2026-12-13-small-bitcoin-coins-are-spent-more-often-discovery"
-slug = "small-bitcoin-coins-are-spent-more-often"
-name = "small-coins-spent-more"
-sentence = "Small coins were moved a little more often in 2023–25 than small coins that had sat still just as long in 2013–16."
-
-[[card]]
 id = "2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-same-age-spending"
 slug = "small-bitcoin-coins-are-spent-more-often"
 name = "not-just-older-coins"
 sentence = "Bitcoin's fall in spending is not only older coins. Old against old, new against new, it still fell."
 
 [[card]]
-id = "2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-discovery"
-slug = "no-sign-of-miners-gaming-bitcoins-difficulty-clock"
-name = "no-sign-of-gaming"
-sentence = "We found no sign that Bitcoin's miners, together, slowed down to make mining easier. A small effect could be missed."
-
-[[card]]
 id = "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-bank-not-american"
 slug = "which-currencies-do-bitcoin-amounts-round-to"
 name = "dollars-not-americans"
-sentence = "A round dollar amount in Bitcoin is a clue to the unit, not to where anyone lives."
+picture = "bars"
+scale = 3
+title = "Round dollar amounts stand out on Bitcoin. The euro, yen and pound show little or none"
+sub = "Of every 100 bitcoin amounts under $10,000, the extra ones on a round figure, 2023 to 2026"
+limit = "A clue to the unit an amount was set in. Not to who set it, or where they live."
+[[card.rows]]
+label = "US dollar"
+value = 2.6
+big = "about 2.6"
+small = "extra of every 100"
+[[card.rows]]
+label = "Euro"
+value = 0.19
+big = "0.19"
+small = "extra of every 100"
+pale = true
+[[card.rows]]
+label = "Yen or pound"
+value = 0
+big = "none found"
+small = "a small one could be missed"
+pale = true
 
 [[card]]
 id = "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-bank-software-or-people"
 slug = "which-currencies-do-bitcoin-amounts-round-to"
 name = "software-or-people"
-sentence = "Round dollar amounts in Bitcoin could come from people or from software. We can't yet say how much from each."
+picture = "bars"
+scale = 3
+title = "Round dollar amounts stand out on Bitcoin. The euro, yen and pound show little or none"
+sub = "Of every 100 bitcoin amounts under $10,000, the extra ones on a round figure, 2023 to 2026"
+limit = "A clue to the unit an amount was set in. Not to who set it, or where they live."
+[[card.rows]]
+label = "US dollar"
+value = 2.6
+big = "about 2.6"
+small = "extra of every 100"
+[[card.rows]]
+label = "Euro"
+value = 0.19
+big = "0.19"
+small = "extra of every 100"
+pale = true
+[[card.rows]]
+label = "Yen or pound"
+value = 0
+big = "none found"
+small = "a small one could be missed"
+pale = true
 
 [[card]]
 id = "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-bank-yen-pound"
 slug = "which-currencies-do-bitcoin-amounts-round-to"
 name = "no-yen-pound"
-sentence = "From 2020 to 2026, the yen and the pound left no pattern we could find in Bitcoin amounts."
+picture = "bars"
+scale = 3
+title = "Round dollar amounts stand out on Bitcoin. The euro, yen and pound show little or none"
+sub = "Of every 100 bitcoin amounts under $10,000, the extra ones on a round figure, 2023 to 2026"
+limit = "A clue to the unit an amount was set in. Not to who set it, or where they live."
+[[card.rows]]
+label = "US dollar"
+value = 2.6
+big = "about 2.6"
+small = "extra of every 100"
+[[card.rows]]
+label = "Euro"
+value = 0.19
+big = "0.19"
+small = "extra of every 100"
+pale = true
+[[card.rows]]
+label = "Yen or pound"
+value = 0
+big = "none found"
+small = "a small one could be missed"
+pale = true
 
 [[card]]
 id = "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-discovery"
 slug = "bitcoins-six-confirmation-bunching-shrank-to-a-seventh"
 name = "one-hour-bump-faded"
-sentence = "Coins on Bitcoin used to be spent unusually often about an hour after arriving, but that has mostly faded."
+picture = "bars"
+scale = 30
+title = "The one-hour pattern in Bitcoin's record mostly faded"
+sub = "Coins spent at about an hour old: how many extra for every 100 expected"
+limit = "Coins, not people: a few services changing how they work could do this."
+[[card.rows]]
+label = "In 2015–18"
+value = 26
+big = "about 26"
+small = "extra for every 100"
+pale = true
+[[card.rows]]
+label = "In 2022–25"
+value = 4
+big = "about 4"
+small = "extra for every 100"
 
 [[card]]
 id = "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-bank-bigger-coins-less"
@@ -125,4 +280,19 @@ sentence = "Spending coins on Bitcoin after an hour stands out a little by one m
 id = "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-bank-people-stopped-waiting"
 slug = "bitcoins-six-confirmation-bunching-shrank-to-a-seventh"
 name = "coins-not-people-f17"
-sentence = "Bitcoin's record shows coins, not people. It can't show that anyone stopped waiting an hour."
+picture = "bars"
+scale = 30
+title = "The one-hour pattern in Bitcoin's record mostly faded"
+sub = "Coins spent at about an hour old: how many extra for every 100 expected"
+limit = "Coins, not people: a few services changing how they work could do this."
+[[card.rows]]
+label = "In 2015–18"
+value = 26
+big = "about 26"
+small = "extra for every 100"
+pale = true
+[[card.rows]]
+label = "In 2022–25"
+value = 4
+big = "about 4"
+small = "extra for every 100"
