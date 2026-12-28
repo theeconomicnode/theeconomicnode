@@ -3989,6 +3989,7 @@ def build():
     serve_versions()
     standardize_footers()
     add_language_menu()
+    strip_interim_alternates()
     add_lang_support()
     add_image_sizes()
     focusable_tables()
@@ -4156,6 +4157,18 @@ def add_language_menu():
         doc = doc.replace('<p class="flinks">', menu + '<p class="flinks">', 1)
         if '.flang{' not in doc: doc = doc.replace('</head>', f'<style>{FLANG_CSS}</style></head>', 1)
         open(f, 'w', encoding='utf-8').write(doc)
+
+def strip_interim_alternates():
+    """Interim translations (machine-translated, review pending) carry no hreflang links (link audit, Dec 28, 2026: about 1,290
+    pages listed alternates that did not link back, because an interim page lists the reviewed languages but no reviewed page
+    lists an interim one). Run after add_language_menu, which reads the block to build the footer menu. The page is
+    canonical to itself; once its review passes it is an ordinary page and takes part in the hreflang set."""
+    for f in glob.glob(os.path.join(DIST, '**', '*.html'), recursive=True):
+        doc = open(f, encoding='utf-8').read()
+        if '<!--interim-->' not in doc: continue
+        head, sep, rest = doc.partition('</head>')
+        new = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">', '', head)
+        if new != head: open(f, 'w', encoding='utf-8').write(new + sep + rest)
 
 def add_lang_support():
     """Keeps readers in their language (founder, Dec 16, 2026; tools/translate/lang.js): writes /lang.js with each
