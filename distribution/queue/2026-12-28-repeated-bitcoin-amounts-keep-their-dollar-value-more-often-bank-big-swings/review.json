@@ -1,59 +1,60 @@
 {
  "post": "2026-12-28-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-bank-big-swings",
- "post_sha256": "6f472c0ca9ca40230b6e736e9b7bee4e45aa6ca9f299d832d185e615c1cb3956",
+ "post_sha256": "8594ace658ce7cd25927fb911b95330ab9dda85cc30edc94c6e4466aca877c51",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-28",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "af86f543174b76a5d7c8e483153fc8218c84a280d7020ecbd749f3fa08435140",
  "source_sent": true,
- "reviewed_with": 8,
- "cost_usd": 0.0048,
+ "reviewed_with": 1,
+ "cost_usd": 0.0269,
  "usage": {
-  "prompt_tokens": 33536,
-  "completion_tokens": 8649,
-  "total_tokens": 42185,
+  "prompt_tokens": 28007,
+  "completion_tokens": 5170,
+  "total_tokens": 33177,
   "prompt_tokens_details": {
-   "cached_tokens": 9583,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 9583,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6089,
+   "reasoning_tokens": 4664,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for a correction to the stated price-swing comparison.",
+ "verdict": "Hold for correction. The post widens the price-swing comparison beyond what the study reports, and the image alt text can misstate one comparison.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 1,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "“20–30% price swings” naturally includes falls of 20–30%. The study's smaller-fall comparison instead covers falls of about 17–23%, so the stated range includes falls the comparison did not measure.",
-   "fix": "Replace “20–30% price swings” and “moved 20–30%” with “smaller price swings.”"
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“When the price had moved less” covers smaller moves generally. The study reports a comparison with specific smaller swings, not all smaller moves.",
+   "fix": "Replace the finding with: “After a big price swing, dollar matches like that were more common in 2024–26 than in 2011–15.”"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "The posts give no limit on the comparison. In particular, the result after a halving rests on only 62 pairs.",
-   "fix": "Add “Only 62 pairs followed a halving.” On X, replace “You might expect the reverse.” with that sentence."
+   "severity": "critical",
+   "rule": 4,
+   "where": "Bluesky and Nostr, part 1 image alt",
+   "problem": "“After the price halved, about 24 more” follows a comparison with a 20–30% rise, suggesting that is also the benchmark for the 24. The study compares halving with a smaller fall.",
+   "fix": "Replace the sentence with: “After the price halved, about 24 more than after a smaller fall, from only 62 pairs.”"
   },
   {
    "id": "F3",
    "severity": "major",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X image alt",
-   "problem": "“After the price halved, about 24 more” does not name the comparison. The preceding comparison is a price rise, whereas this figure compares falls.",
-   "fix": "Say “After the price halved, about 24 more than after a smaller fall, from only 62 pairs.”"
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“You might expect the reverse” leaves the post without a sentence saying what the finding cannot show.",
+   "fix": "Replace it with: “The record can't show why.”"
   }
  ],
  "could_not_verify": [
-  "The shared chart's visible source line and labels were not provided; only its alt text was supplied."
+  "The source does not establish the comparison across all smaller price moves.",
+  "The image files were not supplied, so their source lines, labels and captions cannot be checked."
  ],
  "responses": {}
 }
