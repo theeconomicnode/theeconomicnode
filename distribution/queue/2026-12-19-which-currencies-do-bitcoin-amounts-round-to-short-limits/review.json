@@ -1,67 +1,43 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-short-limits",
- "post_sha256": "0f55bf069ec85657766a9d595ccc290af1e14c39f4ca50fb799928bf4fce479a",
+ "post_sha256": "6febdb80ab32835ee1a2226dcc459bcd0b1a4bca85bb22cb5457fdf16edf6745",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-21",
+ "date": "2026-12-28",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "dd61387151123e77c159d832a4c294e0a4d318f2bd8f5754739873db92ac856b",
+ "source_sha256": "962f88e1b1f1415023d0bfb120bde5139c9c5c27e665845dbe11316bafab43da",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0258,
+ "cost_usd": 0.0141,
  "usage": {
-  "prompt_tokens": 29461,
-  "completion_tokens": 4414,
-  "total_tokens": 33875,
+  "prompt_tokens": 31640,
+  "completion_tokens": 4989,
+  "total_tokens": 36629,
   "prompt_tokens_details": {
-   "cached_tokens": 8999,
+   "cached_tokens": 9583,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3584,
+   "reasoning_tokens": 4404,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The limits are supported, but the post does not give the study’s finding. Its opening, explanation and title also need clearer context.",
+ "verdict": "The limits are supported, but the description and Short omit the finding to which those limits apply.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 8,
-   "where": "YouTube part 1",
-   "problem": "“Round dollar amounts are a clue” explains a limit without saying what the study found.",
-   "fix": "Before the limit, add: “From 2020 to 2026, small Bitcoin amounts landed on round dollar figures more often than we would expect by accident.”"
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "rule": 8,
-   "where": "YouTube part 1",
-   "problem": "“Only the dollar figure was round” assumes the reader has seen the contrasting bitcoin amount, but no such amount is described.",
-   "fix": "Replace it with: “The amount of bitcoin might not be a round number.”"
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "rule": 8,
-   "where": "YouTube part 1",
-   "problem": "“The unit an amount was set in” is abstract for a newcomer.",
-   "fix": "Use: “Round dollar amounts are a clue that an amount was set in dollars, not proof.”"
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "rule": 8,
-   "where": "Video title",
-   "problem": "“What this study does not establish” points to an unnamed study, while “which shows up most in Bitcoin?” does not identify round amounts as the subject.",
-   "fix": "Use: “What round dollar amounts in Bitcoin don’t tell us about people”"
+   "where": "YouTube description and video",
+   "problem": "“What it doesn't show” follows a hypothetical example without giving the study's finding. A reader or viewer cannot tell what “it” refers to or what the study found.",
+   "fix": "Before the limit, add the study's sentence: “From 2020 to November 2026, most of the extra round amounts, across the dollar, euro, yen, pound and yuan, were round in dollars.”"
   }
  ],
  "could_not_verify": [
-  "Whether the voice is Phonon and the recording was approved by a human editor."
+  "The Short's runtime, narration, subtitles and end card cannot be checked from the supplied description and alt text."
  ],
  "responses": {}
 }

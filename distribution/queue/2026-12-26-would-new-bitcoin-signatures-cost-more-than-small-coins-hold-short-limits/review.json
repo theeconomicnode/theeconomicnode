@@ -1,43 +1,59 @@
 {
  "post": "2026-12-26-would-new-bitcoin-signatures-cost-more-than-small-coins-hold-short-limits",
- "post_sha256": "7e6f1b5695e8fcd1b131c8535110095f5df8854c71e598e9d599304756521468",
+ "post_sha256": "7a1d58e34f296fc1adc4112046b6d7cf345715d222ca0b0f0b458e216dcb3da9",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-24",
+ "date": "2026-12-28",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "760be6a669fa1901df32d7b60c4b2efc2b1fd1412290d17c53b6c2e082eb8506",
+ "source_sha256": "f43d1131df6a6c4f3b9d7e6db3ea4f30b9682ec33b25a4c0e88c46057febfa9f",
  "source_sent": true,
- "reviewed_with": 5,
- "cost_usd": 0.0141,
+ "reviewed_with": 1,
+ "cost_usd": 0.0216,
  "usage": {
-  "prompt_tokens": 30222,
-  "completion_tokens": 8016,
-  "total_tokens": 38238,
+  "prompt_tokens": 27704,
+  "completion_tokens": 3099,
+  "total_tokens": 30803,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 9478,
+   "cached_tokens": 9583,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6702,
+   "reasoning_tokens": 2686,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The limits are supported, but the post needs a finding to stand alone.",
+ "verdict": "The limits are supported, but the Short does not state the finding they qualify. The description and title also need more context for a newcomer.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 8,
-   "where": "youtube part 1",
-   "problem": "“What this study can't tell us” points outside the post, and the post never states what the model found.",
-   "fix": "Open with: “In a model, nearly half of Bitcoin's coins would cost more to add to a transaction than they hold with the lightest new signature.”"
+   "where": "YouTube part 1",
+   "problem": "“What this study can't tell us” points to a study the reader has not seen, and the post never gives its finding.",
+   "fix": "Add: “In a model, nearly half of Bitcoin's coins would cost more in fees than they hold with the lightest new signature, yet they hold almost no bitcoin.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "YouTube part 1",
+   "problem": "“The model holds the fee price still” does not explain what Bitcoin's fees pay for.",
+   "fix": "Add: “Bitcoin charges fees by the room a transaction takes up, not by the amount it holds.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 8,
+   "where": "Video title",
+   "problem": "“New Bitcoin signatures” is unexplained in the title when it appears on its own.",
+   "fix": "Use: “Could proof that you may spend a Bitcoin coin cost more than it holds?”"
   }
  ],
  "could_not_verify": [
-  "Whether the narration reads the study’s published sentences; the audio is not supplied."
+  "The video itself was not supplied, so its duration, narration, subtitles and end card cannot be checked."
  ],
  "responses": {}
 }
