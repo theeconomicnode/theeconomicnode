@@ -7,8 +7,8 @@ standard = "aca796d25a21"   # writing rules this bank was last read against (ban
 [announcement]
 [[announcement.part]]
 chart = "coins.svg"
-text = """In a model with a fixed fee price, the lightest new Bitcoin signature would make nearly half of coins cost more to add to a transaction than they hold. Today it is about 1 in 10."""
-x_text = """In a model with a fixed fee price, the lightest new Bitcoin signature would make nearly half of coins cost more to add to a transaction than they hold. Today it is about 1 in 10."""
+text = """In a model with a fixed fee price, the lightest new Bitcoin signature would make nearly half of coins cost more to add to a transaction than they hold. With the signature types in use in December 2026, it was about 1 in 10."""
+x_text = """In a model with a fixed fee price, the lightest new Bitcoin signature would make nearly half of coins cost more to add to a transaction than they hold. With the signature types in use in December 2026, it was about 1 in 10."""
 [[announcement.part]]
 text = """Together those coins hold only about 0.002% of all bitcoin. This counts coins, not people."""
 x_text = """Together those coins hold only about 0.002% of all bitcoin. This counts coins, not people."""
@@ -18,8 +18,8 @@ text = """This model prices one coin at one fixed fee. It does not show what any
 https://theeconomicnode.com/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/"""
 x_text = """This model prices one coin at one fixed fee. It does not show what anyone would do, who owns the coins, or how fees would react."""
 [[announcement.claims]]
-claim = """In a model with a fixed fee price, the lightest new Bitcoin signature would make nearly half of coins cost more to add to a transaction than they hold. Today it is about 1 in 10."""
-support = """In 30 seconds: 'at one fixed fee price in a model, nearly half of Bitcoin's coins would cost more in fees than they hold with the lightest new signature. Without it, about 1 in 10 would.'"""
+claim = """In a model with a fixed fee price, the lightest new Bitcoin signature would make nearly half of coins cost more to add to a transaction than they hold. With the signature types in use in December 2026, it was about 1 in 10."""
+support = """In 30 seconds: 'Many tiny coins: at one fixed fee price in a model, nearly half of Bitcoin's coins would cost more in fees than they hold with the lightest new signature. Without it, about 1 in 10 would.'"""
 [[announcement.claims]]
 claim = """Together those coins hold only about 0.002% of all bitcoin. This counts coins, not people."""
 support = """In 30 seconds: 'Almost none of the money: the many coins affected together hold only about 0.002% of all bitcoin.' Main chart source line: 'This counts coins, not people.'"""
@@ -37,7 +37,7 @@ text = """In a model, at one fixed fee price, nearly half of Bitcoin's coins wou
 x_text = """In a model, at one fixed fee price, nearly half of Bitcoin's coins would cost more to add to a transaction than they hold with the lightest new signature. Those coins hold about 0.002% of all bitcoin. At a lower fee price, far fewer coins would."""
 [[post.claims]]
 claim = """In a model, at one fixed fee price, nearly half of Bitcoin's coins would cost more to add to a transaction than they hold with the lightest new signature. Those coins hold about 0.002% of all bitcoin. At a lower fee price, far fewer coins would."""
-support = """The finding in one sentence: 'In a model with one fixed fee price, the lightest new signature would make nearly half of Bitcoin's coins, all tiny, cost more in fees than they hold.' In 30 seconds: 'the many coins affected together hold only about 0.002% of all bitcoin.' The surprising part: 'At 1 sat per unit, about 1 in 100 coins cross the line with or without the lightest new signature.'"""
+support = """Finding in one sentence: 'In a model with one fixed fee price, the lightest new signature would make nearly half of Bitcoin's coins, all tiny, cost more in fees than they hold.' In 30 seconds: 'about 0.002% of all bitcoin'."""
 
 [[post]]
 id = "small-amount-fee"
@@ -45,26 +45,24 @@ type = "implication"
 priority = "high"
 status = "initial"
 chart = "payments.svg"
-text = """In a model, the fee on a small recorded Bitcoin amount, about $10.82, would be about 3% with today's signature type and about 23% with a bigger type that is not in use. Modeled fees, not bills.
-
-https://theeconomicnode.com/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/"""
-x_text = """In a model, the fee on a small recorded Bitcoin amount, about $10.82, would be about 3% with today's signature type and about 23% with a bigger type that is not in use. Modeled fees, not bills."""
+link_part = true
+text = """Postage goes by weight. Bitcoin fees go by size, and part of that is the signature, the proof that you may spend a coin. We compared two in a model with one fixed fee price. On $10.82, one in use costs about 3%. A bigger one, not in use, costs about 23%. Not a forecast."""
+x_text = """Postage goes by weight. Bitcoin fees go by size, and part of that is the signature, the proof that you may spend a coin. We compared two in a model with one fixed fee price. On $10.82, one in use costs about 3%. A bigger one, not in use, costs about 23%. Not a forecast."""
 [[post.claims]]
-claim = """In a model, the fee on a small recorded Bitcoin amount, about $10.82, would be about 3% with today's signature type and about 23% with a bigger type that is not in use. Modeled fees, not bills."""
-support = """In 30 seconds: 'in the same model, the fee on a small recorded amount is about 3% with the newest signature in use. With ML-DSA, a larger one, it is about 23%.' Second chart note: 'The bars show a modeled fee, not an observed one.'"""
+claim = """Postage goes by weight. Bitcoin fees go by size, and part of that is the signature, the proof that you may spend a coin. We compared two in a model with one fixed fee price. On $10.82, one in use costs about 3%. A bigger one, not in use, costs about 23%. Not a forecast."""
+support = """In 30 seconds: 'Small amounts: in the same model, the fee on a small recorded amount is about 3% with the newest signature in use. With ML-DSA, a larger one, it is about 23%.' Second chart note: 'The bars show a modeled fee, not an observed one.' 'The middle recorded amount under $100 was about $10.82.'"""
 
 [[post]]
 id = "one-in-ten-today"
 type = "secondary-finding"
 priority = "high"
 status = "initial"
-text = """Before any new signature, about 1 in 10 Bitcoin coins already cost more to add to a transaction than they hold, counting each at its own current type. This is a model with a fixed fee price.
-
-https://theeconomicnode.com/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/"""
-x_text = """Before any new signature, about 1 in 10 Bitcoin coins already cost more to add to a transaction than they hold, counting each at its own current type. This is a model with a fixed fee price."""
+link_part = true
+text = """Like a gift card with 20 cents left, a tiny Bitcoin coin can cost more to use than it holds. In a model with one fixed fee price, that was about 1 in 10 coins in December 2026, holding almost no bitcoin between them. At a much lower price, it was far fewer."""
+x_text = """Like a gift card with 20 cents left, a tiny Bitcoin coin can cost more to use than it holds. In a model with one fixed fee price, that was about 1 in 10 coins in December 2026, holding almost no bitcoin between them. At a much lower price, it was far fewer."""
 [[post.claims]]
-claim = """Before any new signature, about 1 in 10 Bitcoin coins already cost more to add to a transaction than they hold, counting each at its own current type. This is a model with a fixed fee price."""
-support = """The surprising part: 'In the model, at a fee price of 5 sats per unit of size, about 1 in 10 of Bitcoin's coins on December 10, 2026 would already cost more to add to a transaction than they hold, counting each at its own signature type.'"""
+claim = """Like a gift card with 20 cents left, a tiny Bitcoin coin can cost more to use than it holds. In a model with one fixed fee price, that was about 1 in 10 coins in December 2026, holding almost no bitcoin between them. At a much lower price, it was far fewer."""
+support = """Surprising part: 'In the model, at a fee price of 5 sats per unit of size, about 1 in 10 of Bitcoin's coins on December 10, 2026 would already cost more to add to a transaction than they hold, counting each at its own signature type.' 'At 1 sat per unit, about 1 in 100 coins cross the line with or without the lightest new signature.' Main chart: those coins hold 0.0003% of all bitcoin."""
 
 [[post]]
 id = "weight-not-amount"
@@ -84,13 +82,12 @@ id = "fee-price-matters"
 type = "secondary-finding"
 priority = "optional"
 status = "reserve"
-text = """The fee price changes the picture. At 20 sats per unit of size, many more Bitcoin coins already cross the line today, so the lightest new signature newly adds about 3 in 100 instead of about 37.
-
-https://theeconomicnode.com/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/"""
-x_text = """The fee price changes the picture. At 20 sats per unit of size, many more Bitcoin coins already cross the line today, so the lightest new signature newly adds about 3 in 100 instead of about 37."""
+link_part = true
+text = """A signature is the proof that you may spend a Bitcoin coin. In a model, the lightest new kind makes nearly half of coins cost more to use than they hold, all tiny. But that is at one fee price. At a price five times lower, only about 1 in 100 coins would, with or without it."""
+x_text = """A signature is the proof that you may spend a Bitcoin coin. In a model, the lightest new kind makes nearly half of coins cost more to use than they hold, all tiny. But that is at one fee price. At a price five times lower, only about 1 in 100 coins would, with or without it."""
 [[post.claims]]
-claim = """The fee price changes the picture. At 20 sats per unit of size, many more Bitcoin coins already cross the line today, so the lightest new signature newly adds about 3 in 100 instead of about 37."""
-support = """The surprising part: 'At 20 sats per unit, many more coins already cross the line today, so the lightest new signature newly adds about 3 in 100 instead of about 37.'"""
+claim = """A signature is the proof that you may spend a Bitcoin coin. In a model, the lightest new kind makes nearly half of coins cost more to use than they hold, all tiny. But that is at one fee price. At a price five times lower, only about 1 in 100 coins would, with or without it."""
+support = """Finding in one sentence: 'In a model with one fixed fee price, the lightest new signature would make nearly half of Bitcoin's coins, all tiny, cost more in fees than they hold.' The surprising part: 'At 1 sat per unit, about 1 in 100 coins cross the line with or without the lightest new signature. We chose 5 sats as the main case.'"""
 
 [[post]]
 id = "sizes-are-drafts"
