@@ -1,67 +1,51 @@
 {
  "post": "2026-12-24-bitcoin-do-small-coins-pay-more-than-their-share-of-fees-discovery",
- "post_sha256": "34673f2f88ef464b3365ec9da10749b5f6a83300f0e755cb9aadfbf3850f101b",
+ "post_sha256": "64349413243749cddcd3d7bd086290408a5907e6e32f223e864bbe7e803d5c1d",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-28",
+ "date": "2026-12-23",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "5a1059d441a59f1e13fe39e0ef726a58a5c13e6d4e543dd2bdeff89f2d7b1ee5",
+ "source_sha256": "7dbd6bc2bfae0bd8947a2640457223e1c9441258f68f3321e891e42eaf98bb84",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0124,
+ "reviewed_with": 5,
+ "cost_usd": 0.0052,
  "usage": {
-  "prompt_tokens": 23266,
-  "completion_tokens": 5258,
-  "total_tokens": 28524,
+  "prompt_tokens": 26015,
+  "completion_tokens": 7331,
+  "total_tokens": 33346,
   "prompt_tokens_details": {
-   "cached_tokens": 9583,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 9478,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4290,
+   "reasoning_tokens": 5923,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The finding and figures match the study. The opening and thread structure need work for a newcomer.",
+ "verdict": "The figures are supported, but the opening and the separated limit need revision.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 8,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The opening “60 to 140 times” requires the reader to continue before knowing what is being compared.",
-   "fix": "Replace the opening with “A small slice of value, a big slice of fees.”"
+   "where": "bluesky, nostr and x, part 1",
+   "problem": "The opening “60 to 140 times” does not say what is being compared until the reader reaches the next sentence.",
+   "fix": "Cut the opening “60 to 140 times”; the next sentence gives the figure and its meaning."
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 8,
-   "where": "Bluesky, Nostr and X, part 1; Bluesky and Nostr card alt text",
-   "problem": "“Fees” is not explained for a newcomer.",
-   "fix": "Explain fees as charges for recording transactions."
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X, part 2; X, part 1",
-   "problem": "“What it doesn't show” refers to a finding outside part 2. On X, the limit also appears only in that later part.",
-   "fix": "Move “What it doesn't show: who owns the small coins, or who bore the fees” into part 1. Leave only the study link in part 2 on Bluesky and Nostr; cut part 2 on X."
-  },
-  {
-   "id": "F4",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Five tested years, 2018–25,” “0.01 bitcoin,” and “60 to 140 times” put more numbers in the finding than the social format calls for.",
-   "fix": "Use one year's finding: “In 2025, small coins held a small slice of bitcoin but carried more than half the fees.” Update the card to match."
+   "where": "bluesky, nostr and x, parts 1–2",
+   "problem": "The limit is absent from part 1, while part 2 opens “What it doesn't show” without naming the finding it refers to.",
+   "fix": "Move the limit to part 1: “Coins are not owners, so this does not show who paid.” Keep the study link as the pointer on bluesky and nostr; cut part 2 on x."
   }
  ],
  "could_not_verify": [
-  "Whether the Bluesky and Nostr cards visually match their alt text; the images were not supplied."
+  "The rendered card's appearance cannot be checked from its alt text alone."
  ],
  "responses": {}
 }
