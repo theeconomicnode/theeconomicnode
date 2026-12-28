@@ -1,51 +1,43 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-short-limits",
- "post_sha256": "4c3a6eaf81d544ed51f44475e1eeb7f2dbbbd359e2b3064a3d335a08252ea1c6",
+ "post_sha256": "6febdb80ab32835ee1a2226dcc459bcd0b1a4bca85bb22cb5457fdf16edf6745",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-28",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "962f88e1b1f1415023d0bfb120bde5139c9c5c27e665845dbe11316bafab43da",
  "source_sent": true,
- "reviewed_with": 3,
- "cost_usd": 0.0099,
+ "reviewed_with": 2,
+ "cost_usd": 0.0141,
  "usage": {
-  "prompt_tokens": 32553,
-  "completion_tokens": 5413,
-  "total_tokens": 37966,
+  "prompt_tokens": 31640,
+  "completion_tokens": 4989,
+  "total_tokens": 36629,
   "prompt_tokens_details": {
    "cached_tokens": 9583,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4416,
+   "reasoning_tokens": 4404,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold the video: its title implies the opposite of the study’s finding. The description also needs the finding that its limitations refer to.",
+ "verdict": "The limits are supported, but the description and Short omit the finding to which those limits apply.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 1,
-   "where": "Video title",
-   "problem": "“What this study does not establish: Do Bitcoin amounts match round dollar figures, like $50?” implies that the study did not establish a round-dollar pattern, although it found one.",
-   "fix": "Use: “Do Bitcoin amounts match round dollar figures, like $50?”"
-  },
-  {
-   "id": "F2",
    "severity": "major",
    "rule": 8,
-   "where": "YouTube part 1",
-   "problem": "“What it doesn't show” follows an example without stating the study’s finding, leaving the reader to infer what “it” refers to.",
-   "fix": "Before the limitation, add: “Bitcoin amounts clustered at round dollar figures like $50 since 2020.” Change “What it doesn't show” to “What the pattern doesn't show”."
+   "where": "YouTube description and video",
+   "problem": "“What it doesn't show” follows a hypothetical example without giving the study's finding. A reader or viewer cannot tell what “it” refers to or what the study found.",
+   "fix": "Before the limit, add the study's sentence: “From 2020 to November 2026, most of the extra round amounts, across the dollar, euro, yen, pound and yuan, were round in dollars.”"
   }
  ],
  "could_not_verify": [
-  "The video narration and subtitles were not supplied; the alt text alone does not verify their full content or timing."
+  "The Short's runtime, narration, subtitles and end card cannot be checked from the supplied description and alt text."
  ],
  "responses": {}
 }
