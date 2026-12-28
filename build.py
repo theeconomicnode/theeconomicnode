@@ -175,6 +175,9 @@ def page_ld(meta, url, title):
                       'isPartOf': {'@id': url + '#page'}})
     graph.insert(2, pg)
     graph += meta.get('ld_list') or []    # e.g. /data/'s list of datasets
+    if meta.get('ld_question'):           # an answer page: the question and the finding shown on the page (tools/questions.py)
+        q = dict(meta['ld_question'], **{'@id': url + '#question'})
+        graph.append(q); pg['@type'] = 'FAQPage'; pg['mainEntity'] = [{'@id': q['@id']}]
     for n in meta.get('ld_extra') or []:  # e.g. a chart page's ImageObject (chart_pages)
         graph.append(n); pg['primaryImageOfPage'] = {'@id': n['@id']}
     return {'@context': 'https://schema.org', '@graph': graph}

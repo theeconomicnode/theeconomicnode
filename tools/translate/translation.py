@@ -766,9 +766,12 @@ def _title_tag(title, lang, name='The Economic Node'):
 def _ld(doc, en_url, url, lang, title, desc):
     skip = {'Organization', 'WebSite', 'Dataset', 'DataDownload', 'ImageObject', 'ContactPoint', 'PropertyValue'}
     def walk(x):
-        if isinstance(x, list): return [walk(v) for v in x]
+        # An answer page's Question node holds English text (tools/questions.py): a translated page drops it and stays a WebPage.
+        if isinstance(x, list): return [walk(v) for v in x if not (isinstance(v, dict) and v.get('@type') == 'Question')]
         if not isinstance(x, dict): return x
         if x.get('@type') in skip: return x
+        if x.get('@type') == 'FAQPage':
+            x = {k: v for k, v in x.items() if k != 'mainEntity'}; x['@type'] = 'WebPage'
         y = {}
         for k, v in x.items():
             if isinstance(v, str) and v.startswith(en_url) and v[len(en_url):] in ('', '#page', '#article', '#breadcrumb'):
