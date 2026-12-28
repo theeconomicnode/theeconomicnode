@@ -10,7 +10,7 @@
   {
    "kind": "description",
    "en": "How we test Bitcoin findings: we write each test down and timestamp it, AI reviewers try to break it, and we publish data, code, criticisms and corrections.",
-   "tr": "Como testamos achados sobre o Bitcoin: escrevemos cada teste e o carimbamos no tempo, a IA tenta quebrá-lo e publicamos dados, código e correções."
+   "tr": "Como testamos achados sobre o Bitcoin: escrevemos e datamos cada teste, revisores de IA tentam achar falhas e publicamos dados, código, críticas e correções."
   },
   {
    "kind": "text",
@@ -30,7 +30,7 @@
   {
    "kind": "text",
    "en": "<b>Others try to break it.</b> Separate reviewers, which are AI models and not people, try to break each study. We publish their criticisms and our answers with it.",
-   "tr": "<b>Outros tentam quebrá-lo.</b> Revisores separados, que são modelos de IA e não pessoas, tentam quebrar cada estudo. Publicamos as críticas deles e nossas respostas junto com o estudo."
+   "tr": "<b>Outros tentam encontrar falhas no estudo.</b> Essa revisão é feita à parte por modelos de IA, não por pessoas. Os modelos tentam encontrar falhas em cada estudo. Publicamos as críticas deles e nossas respostas junto com o estudo."
   },
   {
    "kind": "text",
@@ -40,7 +40,7 @@
   {
    "kind": "text",
    "en": "Want one example? <a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we timestamp our tests before looking at the results</a>. Want to try it? <a href=\"/methods/notes/how-to-reproduce-a-study/\">Check our results yourself, on your own computer</a>.",
-   "tr": "Quer um exemplo? <a href=\"/methods/notes/why-we-timestamp-protocols/\">Por que carimbamos nossos testes no tempo antes de ver os resultados</a>. Quer tentar? <a href=\"/methods/notes/how-to-reproduce-a-study/\">Confira nossos resultados por conta própria, no seu computador</a>."
+   "tr": "Quer um exemplo? <a href=\"/methods/notes/why-we-timestamp-protocols/\">Por que carimbamos nossos testes com data e hora antes de ver os resultados</a> Quer tentar? <a href=\"/methods/notes/how-to-reproduce-a-study/\">Confira nossos resultados por conta própria, no seu computador</a>."
   },
   {
    "kind": "text",
@@ -65,12 +65,12 @@
   {
    "kind": "text",
    "en": "<b>Run it as written,</b> then check the result against other reasonable choices.",
-   "tr": "<b>Rodá-lo como foi escrito</b> e depois conferir o resultado com outras escolhas razoáveis."
+   "tr": "<b>Executar o teste como foi escrito</b> e depois verificar se o resultado se mantém com outras escolhas razoáveis."
   },
   {
    "kind": "text",
    "en": "<b>Have it challenged and rebuilt.</b> AI reviewers try to break it, we publish their criticisms and our answers, and every chart is rebuilt from the released data.",
-   "tr": "<b>Submetê-lo a desafio e reconstruí-lo.</b> Revisores de IA tentam quebrá-lo, publicamos as críticas e nossas respostas, e cada gráfico é reconstruído a partir dos dados divulgados."
+   "tr": "<b>Submeter o estudo a contestação e reconstrução.</b> Modelos de IA revisam o estudo e tentam encontrar falhas. Publicamos as críticas e nossas respostas, e cada gráfico é reconstruído a partir dos dados divulgados."
   },
   {
    "kind": "text",
@@ -95,12 +95,12 @@
   {
    "kind": "text",
    "en": "We ask how Bitcoin's economy behaves, not whether it behaves the way we hope. We set each question so that any answer would teach us something: a yes, a \"yes, but\", a no, or \"nothing there\".",
-   "tr": "Perguntamos como a economia do Bitcoin se comporta, não se ela se comporta como esperamos. Formulamos cada pergunta para que qualquer resposta nos ensine algo: um sim, um \"sim, mas\", um não ou \"não há nada\"."
+   "tr": "Perguntamos como a economia do Bitcoin se comporta, não se ela se comporta como gostaríamos. Formulamos cada pergunta para que qualquer resposta nos ensine algo: um sim, um \"sim, mas\", um não ou \"não há nada\"."
   },
   {
    "kind": "text",
    "en": "The conclusion we publish is the strongest one the evidence supports. It is no weaker, to look cautious, and no stronger, to look interesting. A result also has to be more than statistically convincing. A pattern can be very unlikely to be chance and still be too small to change the economic picture. For example, a tiny difference per transaction might stay negligible even across all the activity in the study. So we ask whether a result is reliable and whether it is big enough to matter, and it must clearly improve what we understand or clearly show what we still don't.",
-   "tr": "A conclusão que publicamos é a mais forte que as evidências sustentam. Não é mais fraca, para parecer cautelosa, nem mais forte, para parecer interessante. Além disso, um resultado precisa ser mais do que estatisticamente convincente. Um padrão pode ser muito improvável de ocorrer por acaso e ainda assim ser pequeno demais para mudar o quadro econômico. Por exemplo, uma diferença minúscula por transação pode continuar desprezível mesmo somada a toda a atividade do estudo. Por isso perguntamos se um resultado é confiável e se é grande o bastante para importar, e ele precisa melhorar claramente o que entendemos ou mostrar claramente o que ainda não sabemos."
+   "tr": "A conclusão que publicamos é a mais forte que as evidências sustentam. Não é mais fraca, para parecer cautelosa, nem mais forte, para parecer interessante. Além disso, um resultado precisa ser mais do que estatisticamente convincente. Um padrão pode ser muito improvável de ocorrer por acaso e ainda assim ser pequeno demais para mudar o quadro econômico. Por exemplo, uma diferença minúscula por transação poderia continuar desprezível mesmo se acumulada em todas as transações do estudo. Por isso perguntamos se um resultado é confiável e se é grande o bastante para importar, e ele precisa melhorar claramente o que entendemos ou mostrar claramente o que ainda não sabemos."
   },
   {
    "kind": "text",
@@ -130,7 +130,7 @@
   {
    "kind": "text",
    "en": "<b>Lock the plan (a \"frozen protocol\").</b> We write down the tests, the definitions and the pass/fail rules before the confirming run. We also write down two sizes: the smallest effect that would matter economically (a change too small to matter to anyone doesn't count as a finding), and the smallest effect our test can detect. If the test can't detect an effect that would matter, a null result is reported as \"could not tell\", never as \"no effect\".\n<br>Our standard is to record a fingerprint of the plan on Bitcoin, using a free tool called OpenTimestamps, before the run. Anyone can then verify that the plan existed by that date, before the results. It does not show that the plan was a good one, that the data were accurate or that the conclusion is true. Where the stamp was made only after the run, the study says so.\n<br>Two disclosures: plans locked before December 11, 2026 did not state the two effect sizes in advance. Where a plan lacks them, the study states them afterwards and says so. And if the data for the run had already been explored, the study says that too. Its result is then a check fixed in advance on data we had already seen, not a confirmation on fresh data.",
-   "tr": "<b>Travar o plano (um \"protocolo congelado\").</b> Escrevemos os testes, as definições e as regras de aprovação e reprovação antes da execução confirmatória. Também escrevemos dois tamanhos: o menor efeito que importaria economicamente (uma mudança pequena demais para importar a alguém não conta como achado) e o menor efeito que nosso teste consegue detectar. Se o teste não consegue detectar um efeito que importaria, um resultado nulo é relatado como \"não foi possível saber\", nunca como \"sem efeito\".\n<br>Nosso padrão é registrar no Bitcoin uma impressão digital do plano, com uma ferramenta gratuita chamada OpenTimestamps, antes da execução. Qualquer pessoa pode então verificar que o plano existia naquela data, antes dos resultados. Isso não mostra que o plano era bom, que os dados eram corretos ou que a conclusão é verdadeira. Quando o carimbo foi feito só depois da execução, o estudo informa.\n<br>Duas ressalvas: os planos travados antes de 11 de dezembro de 2026 não declararam de antemão os dois tamanhos de efeito. Quando um plano não os tem, o estudo os declara depois e informa isso. E se os dados da execução já tinham sido explorados, o estudo também informa. Seu resultado é então uma verificação fixada de antemão sobre dados que já tínhamos visto, não uma confirmação com dados novos."
+   "tr": "<b>Travar o plano (um \"protocolo congelado\").</b> Escrevemos os testes, as definições e as regras de aprovação e reprovação antes da execução confirmatória. Também escrevemos dois tamanhos: o menor efeito que importaria economicamente (uma mudança pequena demais para importar a alguém não conta como achado) e o menor efeito que nosso teste consegue detectar. Se o teste não consegue detectar um efeito que importaria, um resultado nulo é relatado como \"não foi possível saber\", nunca como \"sem efeito\".\n<br>Nosso padrão é registrar no Bitcoin uma impressão digital do plano, com uma ferramenta gratuita chamada OpenTimestamps, antes da execução. Qualquer pessoa pode então verificar que, até aquela data, o plano já existia, antes dos resultados. Isso não mostra que o plano era bom, que os dados eram corretos ou que a conclusão é verdadeira. Quando o carimbo foi feito só depois da execução, o estudo informa.\n<br>Duas ressalvas: os planos travados antes de 11 de dezembro de 2026 não declararam de antemão os dois tamanhos de efeito. Quando um plano não os tem, o estudo os declara depois e informa isso. E se os dados da execução já tinham sido explorados, o estudo também informa. Seu resultado é então uma verificação fixada de antemão sobre dados que já tínhamos visto, não uma confirmação com dados novos."
   },
   {
    "kind": "text",
@@ -140,7 +140,7 @@
   {
    "kind": "text",
    "en": "<b>What survives.</b> We rerun each finding under the other reasonable choices we could have made: a different time window, sample, measurement, way of adding up the data, or way of handling missing data. The study says whether the finding holds, weakens or fails under each, even when that weakens the headline. This applies from our study on block supply and fees onward. Earlier studies add it at their next version.",
-   "tr": "<b>O que sobrevive.</b> Rodamos de novo cada achado com as outras escolhas razoáveis que poderíamos ter feito: outra janela de tempo, outra amostra, outra medição, outra forma de somar os dados ou outra forma de tratar os dados ausentes. O estudo informa se o achado se mantém, enfraquece ou falha em cada caso, mesmo quando isso enfraquece a manchete. Isso vale a partir do nosso estudo sobre a oferta de blocos e as taxas. Os estudos anteriores o incluem na próxima versão."
+   "tr": "<b>O que sobrevive.</b> Para cada achado, repetimos a análise com as outras escolhas razoáveis que poderíamos ter feito: outra janela de tempo, outra amostra, outra medição, outra forma de somar os dados ou outra forma de tratar os dados ausentes. O estudo informa se o achado se mantém, enfraquece ou falha em cada caso, mesmo quando isso enfraquece a manchete. Isso vale a partir do nosso estudo sobre a oferta de blocos e as taxas. Os estudos anteriores o incluem na próxima versão."
   },
   {
    "kind": "text",
@@ -155,7 +155,7 @@
   {
    "kind": "text",
    "en": "<b>Responses.</b> Every criticism is answered: fixed, rejected with reasons, or added as a limitation. The reviews and our responses are published with the study.",
-   "tr": "<b>Respostas.</b> Toda crítica é respondida: corrigida, rejeitada com razões ou acrescentada como limitação. As revisões e nossas respostas são publicadas com o estudo."
+   "tr": "<b>Respostas.</b> Para cada crítica, corrigimos o problema apontado, explicamos por que rejeitamos a crítica ou registramos o ponto como uma limitação. As revisões e nossas respostas são publicadas com o estudo."
   },
   {
    "kind": "text",
@@ -200,12 +200,12 @@
   {
    "kind": "text",
    "en": "<b>A moving coin is not necessarily a moving person.</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> counts how often coins are spent. A coin can also move between one owner's own wallets, so the study reports coin movement, not people changing hands.",
-   "tr": "<b>Uma moeda que se move não é necessariamente uma pessoa que se move.</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> [No Bitcoin, moedas grandes se movem mais rápido, mas a diferença diminuiu] conta com que frequência as moedas são gastas. Uma moeda também pode se mover entre carteiras do mesmo dono, então o estudo relata movimentação de moedas, não pessoas trocando de mãos."
+   "tr": "<b>O movimento de uma moeda de bitcoin não significa necessariamente uma troca de dono.</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> [No Bitcoin, moedas de maior valor se movem mais rápido, mas a diferença diminuiu] conta com que frequência as moedas — porções separadas de bitcoin, de qualquer tamanho — são gastas (ou seja, movidas, não necessariamente para pagar alguém). Uma moeda também pode ser movida entre carteiras do mesmo dono. Por isso, o estudo relata a movimentação de moedas, não mudanças de dono."
   },
   {
    "kind": "text",
    "en": "<b>A pattern is not a cause.</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">When bitcoin blocks come slower, fees rise</a> reports that the two moved together from 2016 to 2024. It says it cannot rule out every other influence, so it describes a historical association, not a reason people paid more.",
-   "tr": "<b>Um padrão não é uma causa.</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">When bitcoin blocks come slower, fees rise</a> [Quando os blocos de bitcoin ficam mais lentos, as taxas sobem] relata que as duas coisas se moveram juntas de 2016 a 2024. Diz que não consegue descartar todas as outras influências, então descreve uma associação histórica, não um motivo pelo qual as pessoas pagaram mais."
+   "tr": "<b>Um padrão não é uma causa.</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">When bitcoin blocks come slower, fees rise</a> [Quando os blocos de bitcoin demoram mais a chegar, as taxas sobem] relata que as duas coisas se moveram juntas de 2016 a 2024. Diz que não consegue descartar todas as outras influências, então descreve uma associação histórica, não um motivo pelo qual as pessoas pagaram mais."
   },
   {
    "kind": "text",
@@ -215,7 +215,7 @@
   {
    "kind": "text",
    "en": "Bitcoin's public ledger records <b>outputs</b>: amounts recorded on Bitcoin's network, each locked by a condition (a script), at a moment in time. An output is not a payment, a person or a purchase. Each study says what it counts, what that can and can't show, and whether a finding is descriptive (what happened), predictive (what tends to come next) or causal (what makes it happen).",
-   "tr": "O registro público do Bitcoin guarda <b>saídas</b>: valores registrados na rede do Bitcoin, cada um bloqueado por uma condição (um script), em um momento no tempo. Uma saída não é um pagamento, uma pessoa nem uma compra. Cada estudo diz o que conta, o que isso pode e não pode mostrar, e se um achado é descritivo (o que aconteceu), preditivo (o que tende a vir depois) ou causal (o que faz acontecer)."
+   "tr": "O registro contábil público do Bitcoin contém <b>saídas</b>: valores registrados na rede do Bitcoin em um momento específico, cada um bloqueado por uma condição (um script). Uma saída não é um pagamento, uma pessoa nem uma compra. Cada estudo diz o que conta, o que isso pode e não pode mostrar, e se um achado é descritivo (o que aconteceu), preditivo (o que tende a vir depois) ou causal (o que faz acontecer)."
   },
   {
    "kind": "text",
@@ -225,17 +225,17 @@
   {
    "kind": "text",
    "en": "<b>Node data:</b> observed directly on Bitcoin's public ledger or in its protocol, such as when a block arrived.",
-   "tr": "<b>Dados do nó:</b> observados diretamente no registro público do Bitcoin ou em seu protocolo, como o momento em que um bloco chegou."
+   "tr": "<b>Dados do nó:</b> observados diretamente no registro contábil público do Bitcoin ou em seu protocolo, como o momento em que um bloco chegou."
   },
   {
    "kind": "text",
    "en": "<b>Proxy:</b> an indirect measure used to infer an economic behavior, such as treating round-dollar amounts as a sign of pricing in dollars.",
-   "tr": "<b>Indicador indireto (proxy):</b> uma medida indireta usada para inferir um comportamento econômico, como tratar valores redondos em dólares como sinal de preço em dólares."
+   "tr": "<b>Indicador indireto (proxy):</b> uma medida indireta usada para inferir um comportamento econômico, como tratar valores redondos em dólares como indício de que os preços foram definidos em dólares."
   },
   {
    "kind": "text",
    "en": "<b>External dataset:</b> evidence from outside the ledger, such as a price series.",
-   "tr": "<b>Conjunto de dados externo:</b> evidência de fora do registro, como uma série de preços."
+   "tr": "<b>Conjunto de dados externo:</b> evidência de fora do registro contábil do Bitcoin, como uma série de preços."
   },
   {
    "kind": "text",
@@ -245,7 +245,7 @@
   {
    "kind": "text",
    "en": "We use outside data only when it clearly advances a question about Bitcoin's economy, never to replace Bitcoin as the subject, and only where its license allows. Each study names its source and license, what was done to the data and which claims rely on it. Public companies may be named from their own public disclosures. We never identify private individuals or private companies, and never link anyone to an address they haven't published themselves.",
-   "tr": "Usamos dados externos só quando fazem avançar claramente uma pergunta sobre a economia do Bitcoin, nunca para substituir o Bitcoin como assunto, e só quando a licença permite. Cada estudo nomeia sua fonte e sua licença, o que foi feito com os dados e quais afirmações dependem deles. Empresas de capital aberto podem ser citadas a partir de suas próprias divulgações públicas. Nunca identificamos pessoas físicas nem empresas privadas, e nunca ligamos ninguém a um endereço que a própria pessoa não tenha publicado."
+   "tr": "Usamos dados externos só quando fazem avançar claramente uma pergunta sobre a economia do Bitcoin, nunca para substituir o Bitcoin como assunto, e só quando a licença permite. Cada estudo nomeia sua fonte e sua licença, o que foi feito com os dados e quais afirmações dependem deles. Empresas de capital aberto podem ser citadas a partir de suas próprias divulgações públicas. Nunca identificamos pessoas físicas nem empresas de capital fechado e nunca associamos uma pessoa ou empresa a um endereço que ela própria não tenha publicado."
   },
   {
    "kind": "text",
@@ -255,7 +255,7 @@
   {
    "kind": "text",
    "en": "We don't claim to be first unless the literature review supports it, and we don't present known patterns as new discoveries. Each study credits and links the closest related work. In its methods section, under \"What this adds to earlier work\", it says what it contributes: updated evidence, a different measurement, a new comparison, an economic interpretation or a challenge to an earlier result. A careful update of an older finding can be as useful as a new one.",
-   "tr": "Não afirmamos ser os primeiros a menos que a revisão da literatura sustente, e não apresentamos padrões conhecidos como descobertas novas. Cada estudo dá crédito e linka o trabalho relacionado mais próximo. Na sua seção de métodos, em \"O que isso acrescenta ao trabalho anterior\", ele diz o que contribui: evidência atualizada, uma medição diferente, uma comparação nova, uma interpretação econômica ou um desafio a um resultado anterior. Uma atualização cuidadosa de um achado antigo pode ser tão útil quanto um novo."
+   "tr": "Não afirmamos ser os primeiros a menos que a revisão da literatura sustente, e não apresentamos padrões conhecidos como descobertas novas. Cada estudo dá crédito e linka o trabalho relacionado mais próximo. Na seção de métodos, em \"O que isso acrescenta ao trabalho anterior\", o estudo explica qual é sua contribuição: evidência atualizada, uma medição diferente, uma nova comparação, uma interpretação econômica ou uma contestação de um resultado anterior. Uma atualização cuidadosa de um achado antigo pode ser tão útil quanto um novo."
   },
   {
    "kind": "text",
@@ -295,7 +295,7 @@
   {
    "kind": "text",
    "en": "Each study has a version number and a stable web address. A study gets a <b>new version</b> whenever a finding, a published number, a chart or the interpretation changes, or when new literature bears on the interpretation. Changes to wording, presentation or links keep the version number. They are logged with their date, and the study page shows the latest as \"Last revised\".",
-   "tr": "Cada estudo tem um número de versão e um endereço web estável. Um estudo ganha uma <b>nova versão</b> sempre que muda um achado, um número publicado, um gráfico ou a interpretação, ou quando uma nova literatura afeta a interpretação. Mudanças de redação, apresentação ou links mantêm o número da versão. Elas são registradas com a data, e a página do estudo mostra a mais recente como \"Última revisão\"."
+   "tr": "Cada estudo tem um número de versão e um endereço web estável. Um estudo ganha uma <b>nova versão</b> sempre que muda um achado, um número publicado, um gráfico ou a interpretação, ou quando surgem novos trabalhos relevantes para a interpretação. Mudanças de redação, apresentação ou links mantêm o número da versão. Elas são registradas com a data, e a página do estudo mostra a mais recente como \"Última revisão\"."
   },
   {
    "kind": "text",
