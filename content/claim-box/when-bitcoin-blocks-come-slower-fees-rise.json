@@ -8,8 +8,8 @@
   {
    "id": 1,
    "cls": "tested",
-   "text": "Bitcoin fees were higher when blocks came slower.",
-   "found": "Across 241 pairs of consecutive two-week periods from 2016 to 2024, in periods with 10% fewer blocks a day than the period before, the typical (median) fee rate was about 36% higher, after allowing for price moves. The 95% range, which shows how much the figure depends on particular stretches of those years, ran from 21% to 46% higher. Dropping each year in turn left the result in place. In 2025 and 2026, when fees sat near their floor, the typical fee showed no clear response, and that was reported separately.",
+   "text": "Bitcoin fees tended to be higher when blocks came slower.",
+   "found": "Across 241 pairs of consecutive two-week periods from 2016 to 2024, in periods with 10% fewer blocks a day than the period before, the typical (median) fee rate was about 36% higher, after allowing for price moves. The 95% range, which shows how much the figure depends on particular stretches of those years, ran from 21% to 46% higher. Dropping each year in turn left the result in place. In a separate look at 2025 and 2026 (26 pairs, 24 of them from 2025), the response of the typical fee was near zero and uncertain.",
    "label": "confirmatory",
    "limit": "This is a pattern, not a cause. Only the price return was controlled for, so other things that move mining and demand together are not ruled out. We explored the same years before setting the test, so it is not a check on new data.",
    "keys": [
@@ -45,8 +45,8 @@
   {
    "id": 2,
    "cls": "tested",
-   "text": "In percent, the cheapest Bitcoin transactions saw the biggest rise in fees.",
-   "found": "With 10% fewer blocks a day, the fee rate at the cheap end (the cutoff for the cheapest tenth of a block's room) was about 79% higher, with a likely range of 46% to 104%. At the dear end it was about 16% higher, with a likely range of 8% to 24%. These are percentage changes: a larger percentage at a lower base need not be a larger change in sats per unit of space. Dropping each year in turn left the gap in place.",
+   "text": "In percent, fees rose most at the cheap end when Bitcoin's blocks came slower.",
+   "found": "With 10% fewer blocks a day, the fee rate at the cheap end (the cutoff for the cheapest tenth of a block's room) was about 79% higher, with a 95% range of 46% to 104%. At the dear end it was about 16% higher, with a 95% range of 8% to 24%. These are percentage changes: a larger percentage at a lower base need not be a larger change in sats per unit of space. Dropping each year in turn left the gap in place.",
    "label": "confirmatory",
    "limit": "Why the cheap end moved most in percent was not tested. Lower offers dropping out of blocks could raise the cheap-end rate even if nobody changed a bid. Wallet defaults, exchange batching and fee bumping were not tested.",
    "keys": [
@@ -116,7 +116,7 @@
    "scope": "whether the fee response was stronger in periods when a few large mining pools made most of the blocks, which a capacity-restriction explanation predicts",
    "gap": "whether any miner or pool held space back, or what any of them intended",
    "label": "confirmatory",
-   "limit": "That test was unresolved: under one of two ways of counting untagged blocks the range was too wide to settle it. Pool shares come from self-written tags, and they rise over time, so they are tangled with the era. The study does not rule out that an individual pool held space back.",
+   "limit": "That test was unresolved: one way of counting untagged blocks gave a range too wide to settle it, and the other pointed to a weaker response, not a stronger one. Pool shares come from self-written tags, and they rise over time, so they are tangled with the era. The study does not rule out that an individual pool held space back.",
    "keys": [
     [
      "miner",
