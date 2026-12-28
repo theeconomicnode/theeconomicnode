@@ -3858,7 +3858,7 @@ def build():
                    'seo_title': f'Bitcoin economics research index | {S["name"]}',
                    'description': 'Papers and reports on Bitcoin economics with full credit to their authors, and plain notes on what each found and how solid its evidence is.'},
                   RINDEX.body(S, ROOT)))
-    # Explore the research: the drill-down map of how our studies connect (founder decision, December 17, 2026;
+    # Explore the research: the ring map of how our studies connect (founder decision, December 28, 2026;
     # tools/explorer.py). Only published studies, stated links and untested questions; never topic similarity.
     # Launches only on the founder's go, at 20 published studies or later (EXPLORER.live); until then it is built only for a local preview.
     if EXPLORER.live(sum(1 for x in REG['studies'] if x.get('published'))):

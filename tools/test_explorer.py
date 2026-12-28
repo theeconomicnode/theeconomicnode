@@ -76,7 +76,7 @@ class Explorer(unittest.TestCase):
         try: self.assertTrue(X.live(5))
         finally: os.environ.pop('TEN_EXPLORER_PREVIEW')
         page = X.body(self.d, S, {'nodes': NODES, 'edges': []})
-        self.assertIn('Link stated in a published study (solid)', page); self.assertNotIn('Tested link', page)
+        self.assertIn('Link the studies state', page); self.assertNotIn('Tested link', page)
         self.assertIn('<a href="/research/a1/">A1</a>', page)
 
 
