@@ -74,3 +74,25 @@ An outside review the founder obtained and passed on (approve in principle, one 
 3. **Weekends.** Done: recorded in layer 2 and in protocol/README.md as a deviation from the protocol's wording, with the weekdays-only check beside it.
 4. **Bootstrap.** Done: described exactly in layer 2 and protocol/README.md (individual months with replacement, 10,000 draws, seed, +1 p-value, 2,000 draws for secondaries).
 5. **Euro secondary.** Kept as "a faint euro pattern", a descriptive secondary throughout.
+
+## Outside review of version 1.2 (December 28, 2026)
+
+A wording correction, so the reviewer (outside AI review, OpenAI) was sent the changed text and a short context note, not the package (file `outside-review-v1.2-diffs-2026-12-28.md`). Verdict "only in narrower form"; no critical finding, six major, five minor.
+
+**V1 (major) Preset test flags.** Checked: H1, H2 and H3 in `preset_tests` are copied from the main run in `outputs/tests.json` and the outcome rule in the protocol, not from the checks. The context note sent to the reviewer did not say so.
+
+**V2 (minor) Weekday check.** Kept. "All days" are the study's eligible days, defined in the same entry of the register.
+
+**V3 (major) "About 13 times".** Kept. The unrounded ratio is 13.46. The line says "pile-up", which the bullets around it explain as amounts above what nearby amounts predict, and gives the size range and the years.
+
+**V4 (major) Finding sentence, short answer, interpretation.** Kept. The methods section gives the 1% window, the bands beside it and that the baseline is estimated. "Drew far less extra" was chosen because the four other estimates are small or below zero. A fuller definition in the finding sentence was not understood when read alone.
+
+**V5 (major) One-line summary and the pound.** Changed: the summary now reads the euro only from 2023, the years in which the method can measure it. "No extra was found" is true for both the yen and the pound; the chart, table and image text show that the pound is below zero.
+
+**V6 (major) Size chart.** Changed: the note inside the image now says each bar is the extra, as a share of amounts of that size. The title stays; the page gives 97% as a share of the extra.
+
+**V7 to V9 (minor) Yearly chart, invented rates, titles.** Kept. The euro's 2020 to 2022 points are drawn hollow and the note says they are not read. The chart note gives the yuan's three of 16. "Who chose is unknown" states a limit and names no one.
+
+**V10 (major) End date and rerun.** Checked: the page gives the block range, the November 30 cutoff and the December 13 rerun, and says that rerun is separate from the frozen results.
+
+**V11 (minor) Correction record.** Changed: the entry now says which text gained the warning about a small extra, and no longer calls the interpretation paragraph a methods sentence.
