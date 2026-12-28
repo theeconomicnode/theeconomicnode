@@ -426,6 +426,22 @@ def same_video_title(post, posts):
              f'study its own format label (package.py VIDEO_LABELS; PLAYBOOK 12b)'] if twins else [])
 
 
+# Founder, December 28, 2026 ("no text only", after text-only posts sat between graphic posts on the X profile): every post
+# carries a graphic on every platform it goes to. The first part of each platform's text holds the picture (a link-only
+# second part is fine); a video post's video is its graphic. Posts already sent are left as they are.
+NO_TEXT_ONLY_FROM = dt.datetime(2026, 12, 29, tzinfo=dt.timezone.utc)
+
+
+def text_only(post):
+    if post.kind == 'test' or not isinstance(post.scheduled, dt.datetime) or post.scheduled.tzinfo is None or post.scheduled < NO_TEXT_ONLY_FROM:
+        return []
+    if (post.data.get('video') or {}).get('file'):
+        return []
+    bare = sorted(pl for pl in post.platforms if not ((post.parts(pl) or [{}])[0].get('images')))
+    return ([f'no graphic on {", ".join(bare)}: every post carries a picture in its first part on every platform (the finding as '
+             f'a picture, or the study\'s chart; founder, December 28, 2026: "no text only"; PLAYBOOK "Graphics")'] if bare else [])
+
+
 def main(argv):
     preview = '--preview' in argv
     posts, errors = q.load_all()
@@ -462,6 +478,7 @@ def main(argv):
         elif trips:
             W.append('old voice, cannot be released: its first part uses ' + ', '.join(repr(t) for t in trips))
         E += same_video_title(post, posts)
+        E += text_only(post)
         if post.id in ids:
             E.append('duplicate id')
         ids.add(post.id)
