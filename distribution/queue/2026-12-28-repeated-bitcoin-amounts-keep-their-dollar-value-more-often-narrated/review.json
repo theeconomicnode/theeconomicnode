@@ -1,0 +1,51 @@
+{
+ "post": "2026-12-28-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-narrated",
+ "post_sha256": "850fd283ddc933b5cdeecffa0c7ca57ccff271051ec36cc0737f999fa29c37d4",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-28",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "c88e81032107753a41c4affb3dc1c526ccd56c55628a35f5ba5373f83719d413",
+ "source_sent": true,
+ "reviewed_with": 4,
+ "cost_usd": 0.0091,
+ "usage": {
+  "prompt_tokens": 30228,
+  "completion_tokens": 8561,
+  "total_tokens": 38789,
+  "prompt_tokens_details": {
+   "cached_tokens": 9583,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 7101,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The description's finding and limit are supported. Name the comparison periods and explain the address.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "YouTube part 1",
+   "problem": "“More often in recent years than early on” leaves both comparison periods unnamed.",
+   "fix": "Replace “in recent years than early on” with “in 2024–26 than in 2011–15.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "YouTube part 1",
+   "problem": "“An address gets bitcoin twice” does not explain what a Bitcoin address is.",
+   "fix": "Use “a Bitcoin address, the code that bitcoin is sent to” when introducing the address."
+  }
+ ],
+ "could_not_verify": [
+  "The narration, subtitles and visible chart: only the video description and alt text were supplied."
+ ],
+ "responses": {}
+}
