@@ -69,7 +69,23 @@ A read of every text in the package against the protocol, code and data. Every p
 - **T2 fee marks.** The 32.5% is 14.2% from round amounts and 18.3% from whole-number rates; the chart and its caption name both and no longer call either a fixed setting.
 - **T3 two rules.** Layer 2 now says that the quiet-against-spike comparison uses the spread-scaled rule and that the ten-times rule is for the address and money figures. The key chart, its alt text and the first summary point say that "far above" there means above even that day's high fees.
 - **T4 withheld groups.** They hold about 3% of transactions (21,227,646 of 653,805,964); the notes said 5%.
-- **T5 each year on its own.** Reported from the month table: 1.51 (2022), 4.10 (2023), 3.37 (2024), 1.23 (2026); no fee-spike day in 2025. The robustness row now reads "weakens".
+- **T5 each year on its own.** Reported from the month table: 1.51 (2022), 4.10 (2023), 3.37 (2024), 1.23 (2026); no fee-spike day in 2025. Without 2023 and 2024 the pooled ratio is 1.65. The robustness row now reads "weakens".
 - **T6 address types.** One older type is compared with one newer type; plurals and "oldest kind" corrected to the oldest common kind.
 - **T7 units and day labels.** Groups of transactions are called groups, not sizes; fee-spike days are not called busy or congested.
 - **T8 exploration ratio.** 3.0 includes inscriptions; 2.72, the protocol's figure, leaves them out as the test does. The page gives both.
+
+## Outside methods review of the wording changes (OpenAI), December 28, 2026
+
+The reviewer saw the changed texts, the tests table and the by-year table, not the whole package. No critical finding. Its verdict, "only in narrower form", describes the scope the finding sentence and its limit already state: a share of transactions under a day-specific rule, with no reason given for any fee. Findings numbered as in the review.
+
+- **O1 complete ten-times rule.** Fixed in the chart notes and the bank's address claim, which now add "10 sats per unit above it". The one-sentence texts keep "at least ten times", which every counted fee met; the first summary and the methods give both conditions.
+- **O2 robustness rows.** Fixed. The exploration check is now described as changing both the rule and the population. The yearly figures are labelled descriptive, and the influence claim is backed by a recalculation: without 2023 and 2024 the pooled ratio is 1.65 (post hoc, from months068.json).
+- **O3 outcome labels.** No change: "supported" and "threshold met" stay apart in the tests table, and the yearly comparison is marked as made after the run.
+- **O4 fee denominator.** No change to the short texts. Layer 2 defines the denominator (all fees outside the exploration sample, inscriptions included), the dollar conversion and the partial year.
+- **O5 withheld groups.** Fixed: the data notes give the count and its denominator. The withheld-group rule was already there.
+- **O6 plain wording of the quiet-day rule.** The literature comparison now gives the excluded share (18.9%). An unmeasured claim about what most people expect was cut from a draft video description. The plain "far above even that day's high fees" stays, with the exact rule in the methods.
+- **O7 explanations.** "Recognizable fixed fee patterns" now reads "one of two fee marks". The counterargument already lists urgency, rounding, fixed settings and transaction mix as open explanations.
+- **O8 fee marks.** The two components are $15,158,274 (round amounts) and $19,549,163 (whole-number rates) of $106,644,951, from months068.json; the order of classification and the two-sat tolerance are in the methods. The alt text now says the 20 pairs came from an earlier sample.
+- **O9 address charts.** "Destinations" corrected to coins created. The one-coin chart's note already states "creating one or two"; the methods name both address types and the first-input rule.
+- **O10 ratios chart.** Fixed: its alt text now describes the three ratios and their ranges.
+- **O11 rebuild.** Checked: a clean rebuild matches every output file byte for byte, the cards were redrawn and viewed, and no page or post points to a removed card.
