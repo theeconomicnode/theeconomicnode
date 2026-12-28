@@ -8,7 +8,7 @@ shorts.py: two narrated vertical YouTube Shorts per published study, each one co
 The two angles (founder decision, December 10, 2026):
   finding   the study's plain line (studies.json `plain`) in large words, the finding sentence and what it doesn't show,
             over the study's key chart (Dec 20, 2026; before a study has a plain line: question, short answer, result type)
-  limits    "What this study does not establish": the study's own limitations, in its own words, and its strongest
+  limits    "The limits": the study's own limitations, in its own words, and its strongest
             alternative explanation (study.json counterargument) when it fits
 
 Every spoken and written line is a published sentence: a study.json field that the page mirrors (question,
@@ -43,7 +43,9 @@ HARD_MAX_S = 90        # measured after synthesis
 WPS = 2.6              # about 155 words a minute, the narration's pace
 RESULT = {'confirmed': 'Confirmed', 'confirmed-narrower': 'Confirmed, narrower than first stated', 'null': 'Null result',
           'inconclusive': 'Inconclusive'}
-ANGLES = {'finding': 'The finding', 'limits': 'What this study does not establish'}
+# 'The limits', not 'What this study does not establish' (Dec 28, 2026): before a question title the old heading read as
+# if the study had found no answer (critical in the outside post review).
+ANGLES = {'finding': 'The finding', 'limits': 'The limits'}
 OUTRO = 'Read by an AI-generated voice from the published study. The full study, its data and its limitations are at theeconomicnode.com.'
 OUTRO_HOOK = 'Read by an AI-generated voice from the published study. The full study is at theeconomicnode.com.'
 BUT_WHAT = "But what don't we know?"   # fixed connector of the limits Short for a study with a hook; the disclosure is the label and the end line, never the opening
