@@ -1103,6 +1103,13 @@ def main(d):
     sa = standalone_check.check_study(d)
     sa_f = [m for l, m in sa if l == 'FAIL']; sa_w = [m for l, m in sa if l == 'WARN']
     ew = [f'{f}: "{h}" (say {w})' for f, h, w in evidence_words.scan_studies(os.path.dirname(os.path.abspath(d)) or '.') if f.startswith('studies/' + os.path.basename(os.path.abspath(d)) + '/')]
+    import claim_check
+    cc_r = claim_check.check_study(d)
+    out('FAIL' if any(l == 'FAIL' for l, _ in cc_r) else ('WARN' if cc_r else 'PASS'), 'claim check (finding, short answer, quote line)' + (': ' + '; '.join(m for _, m in cc_r[:4]) if cc_r else ': figures are in the study record, no unrecorded tie, review stamp current'))
+    import vocabulary_check
+    vw = [vocabulary_check.fmt(h) for h in vocabulary_check.scan_studies() if h[1] == os.path.basename(os.path.abspath(d))]
+    vw_f = [vocabulary_check.fmt(h) for h in vocabulary_check.scan_studies() if h[1] == os.path.basename(os.path.abspath(d)) and h[0] == 'FAIL']
+    out('FAIL' if vw_f else ('WARN' if vw else 'PASS'), 'study vocabulary' + (': ' + '; '.join(vw[:4]) if vw else ': no word the protocol does not use appears in chart, card, reused or post text'))
     out('FAIL' if sa_f or ew else ('WARN' if sa_w else 'PASS'), 'standalone reused texts' + (': ' + '; '.join(sa_f + ew + sa_w) if sa_f or ew or sa_w else ': headline, finding, search text and reader question each make sense on their own'))
     # 37. Newcomer comprehension (founder, Dec 21, 2026; tools/comprehension_gate.py): every short public text of the study
     # (chart titles, subtitles, captions, alt texts, search titles, title, finding, short answer, reader question, "In 30 seconds"
