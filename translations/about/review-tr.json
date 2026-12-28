@@ -1,8 +1,8 @@
 {
  "page": "/about/",
  "lang": "tr",
- "translation_sha256": "17c9321eca92bd11b679b3efb7b0d5ba21a910721fd961ba9d4e44882218e8f5",
- "source_sha256": "e0c7e9d8b92293fdcbecbb3307fc73c2704e7d06b99a6fc0bebd3f7650f4e414",
+ "translation_sha256": "a814c3baf752bf6b393dda786d6d7ef60ff11f2dbc3fc6fad14957f1e0b5f20b",
+ "source_sha256": "8de959d26bbec019889fd5f8846d75e492453dbfec608ed284a1de7bdff2d915",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -92,6 +92,22 @@
    "segment": 47,
    "problem": "“Kilitlenmiş test planları bugün çalışıyor” makes the plans sound like software executing today. The English describes their current operational status: the locked plans are in use.",
    "fix": "Tam düğüm şu anda çalışıyor, veri taramaları yürütülüyor ve kilitlenmiş test planları kullanımda."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“Bunun ne zaman yapıldığını” leaves it unclear whether the proof dates the plan’s preparation or its recording on Bitcoin’s ledger. “Zaman damgasının … geldiğini” does not resolve that distinction: the comparison is between when the proof was recorded and when the confirming analysis was run.",
+   "fix": "Planın tarihli bir kanıtını (zaman damgası) Bitcoin'in herkese açık defterine de kaydettiğimiz çalışmalarda, bu kanıt kaydın ne zaman yapıldığını gösterir; <a href=\"/methods/timestamps/\">zaman damgası kaydı</a>, yayımlanan her çalışmanın test planını listeler ve o planın zaman damgasının doğrulama analizinden önce mi sonra mı kaydedildiğini belirtir.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 37,
+   "problem": "In “herkese açık kaydıyla sınıyoruz,” the owner of the record is unclear. The English uses Bitcoin’s own public record as the evidence against which people’s statements are tested.",
+   "fix": "İnsanların Bitcoin ekonomisi hakkında söylediklerini Bitcoin'in herkese açık kaydıyla karşılaştırarak sınıyoruz ve kullandığımız verilere ve önceki çalışmalara atıf yapıyoruz.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -104,7 +120,9 @@
   "F6": "rejected: wording preference; the heading renders \"How to check us\" and the list below names the checks",
   "F7": "rejected: wording preference; \"hiçbir şey bulamayan sonuçlar\" follows the English \"results that found nothing\" and the list also names the narrower and inconclusive ones",
   "F8": "rejected: wording preference; \"önce belirlenir\" says the tests are set beforehand as the English does and the study pages give the dates",
-  "F9": "rejected: wording preference; the sentence says the locked test plans are in use today, as the English does"
+  "F9": "rejected: wording preference; the sentence says the locked test plans are in use today, as the English does",
+  "F10": "fixed: segment 24 now says the dated proof (zaman damgası) is recorded on Bitcoin's ledger, so it shows when the recording was made, and the record says whether the plan's timestamp was recorded before or after the analysis; the old wording left open what the proof dates",
+  "F11": "fixed: segment 37 now says people's statements are tested against Bitcoin's own public record (\"Bitcoin'in herkese açık kaydıyla karşılaştırarak\"), so the owner of the record is explicit"
  },
  "carried_over": [
   {
@@ -116,7 +134,92 @@
     24,
     43
    ],
-   "reason": "About: founder is also the editor; not a company selling bitcoin or trading product; timestamp record lists plan behind each published study"
+   "reason": "About: founder is also the editor; not a company selling bitcoin or trading product; timestamp record lists plan behind each published study",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "17c9321eca92bd11b679b3efb7b0d5ba21a910721fd961ba9d4e44882218e8f5",
+   "date": "2026-12-28",
+   "segments": 4,
+   "delta": [
+    5,
+    24,
+    37,
+    44
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  }
+ ],
+ "read_segments": [
+  "d46af6a33684",
+  "cadbf03cb981",
+  "fe37bcec10be",
+  "7ae8a997a273",
+  "d36c3393bda0",
+  "63a2b121d9b1",
+  "f6e5565d1190",
+  "6da7d90e81f9",
+  "ad079e521a97",
+  "6af2aad4c7cb",
+  "a9b06f626e81",
+  "25122e088ce8",
+  "fb039ba84aa3",
+  "3a800f2fea8c",
+  "7325a8246031",
+  "424eff35a9ae",
+  "aeb789d4213f",
+  "79da971720a1",
+  "8db76a1181d5",
+  "3a28e42597d3",
+  "c311b1e10e5a",
+  "4b05b436f4d5",
+  "f2baa8320a5d",
+  "e17741f792b3",
+  "335a2b2e2832",
+  "8328ef46c3cc",
+  "a5a89917ddf1",
+  "0dd44a1b0399",
+  "3352bce85216",
+  "cf27f2279efb",
+  "bd3de78e811c",
+  "abfc6b2cedff",
+  "815d3e5a6422",
+  "cd6a28303a84",
+  "196238583398",
+  "9d58c93d6374",
+  "5b81ccf0af59",
+  "36c225cf7190",
+  "0da561ed3d95",
+  "77eb6f2fc41d",
+  "e7d3b5083151",
+  "0e4c5864ac1f",
+  "a8953da53f12",
+  "761d595cc59f",
+  "ff28d71a9959",
+  "7e272ce79294",
+  "7c17a858ac6c",
+  "141c837f1b3a"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    5,
+    24,
+    37,
+    44
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13003,
+   "tokens_out": 1861,
+   "cost_usd": 0.0223,
+   "verdict": "Only after the fixes below. The translation should make clear which event the timestamp dates and whose public record is used to test claims about Bitcoin’s economy.",
+   "findings": [
+    "F10",
+    "F11"
+   ]
   }
  ]
 }

@@ -44,6 +44,10 @@ on:
       settle_hours:
         description: 'With submit: hold pages whose English changed in the last N hours (default 0 = send now, for urgent and release-day pages; the nightly run always uses 20)'
         default: '0'
+      whole_older:
+        description: 'With submit and extra_round: send the whole page for a translation whose earlier minimal-diff record cannot say what was read (the earlier record and its answers are kept)'
+        type: boolean
+        default: false
       extra_round:
         description: 'With submit: allow one review beyond the round cap, only for pages whose critical findings were fixed (needs the founder OK)'
         type: boolean
@@ -100,6 +104,7 @@ jobs:
           MAX_USD: ${{ github.event_name == 'workflow_dispatch' && inputs.max_usd || '60' }}
           SETTLE: ${{ (github.event_name == 'schedule' && '20') || (github.event_name == 'workflow_dispatch' && inputs.settle_hours) || '0' }}
           EXTRA: ${{ github.event_name == 'workflow_dispatch' && inputs.extra_round && '--extra-round' || '' }}
+          WHOLE: ${{ github.event_name == 'workflow_dispatch' && inputs.whole_older && '--whole-older' || '' }}
           SUBMIT: ${{ (github.event_name == 'schedule' && github.event.schedule == '0 4 * * *') || (github.event_name == 'workflow_dispatch' && inputs.submit) }}
         run: |
           git config user.name "github-actions[bot]"
@@ -122,12 +127,12 @@ jobs:
                   set -o pipefail
                   left=$(awk -v m="$MAX_USD" -v s="${SPENT:-0}" 'BEGIN{printf "%.2f", m-s}')
                   if awk -v l="$left" 'BEGIN{exit !(l<=0)}'; then echo "Direct budget used up; not sent."; else
-                  python3 tools/translate/review.py submit --changed-since origin/main --direct --max-usd "$left" --settle-hours "$SETTLE" $EXTRA | tee /tmp/direct.log
+                  python3 tools/translate/review.py submit --changed-since origin/main --direct --max-usd "$left" --settle-hours "$SETTLE" $EXTRA $WHOLE | tee /tmp/direct.log
                   fi
                   SPENT=$(awk -v s="${SPENT:-0}" '/^DIRECT_SPEND/{s+=$2} END{printf "%.2f", s}' /tmp/direct.log)
                   echo "Direct spend so far in this run: \$$SPENT of \$$MAX_USD"
                 else
-                  python3 tools/translate/review.py submit --changed-since origin/main --settle-hours "$SETTLE"
+                  python3 tools/translate/review.py submit --changed-since origin/main --settle-hours "$SETTLE" $EXTRA $WHOLE
                 fi
               fi
             fi

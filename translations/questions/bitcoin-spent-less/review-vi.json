@@ -1,7 +1,7 @@
 {
  "page": "/questions/bitcoin-spent-less/",
  "lang": "vi",
- "translation_sha256": "2fa33602858b4eccec02a2fb55e51b8b67f010e7aefcf44d7d5931110d053311",
+ "translation_sha256": "44848ad11388d8678afc1643aca1a5219675faf8af156089550f89ff914e8102",
  "source_sha256": "d74c26e174e017f006b16c1b68d1ee5c6b55996ef2aba5e2dc018ec9f06bf8df",
  "round": 1,
  "reviewer": "openai",
@@ -78,6 +78,54 @@
    "segment": 12,
    "problem": "“lượng nguồn cung hiện có đã di chuyển mỗi năm” can be read as the absolute quantity moved. In context, the English refers to the share of the existing supply that moved.",
    "fix": "Kết quả này cho biết tỷ lệ bitcoin hiện có được di chuyển mỗi năm, chứ không cho biết số người sử dụng Bitcoin có giảm hay không."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Coin nhỏ … được chi tiêu” does not identify bitcoin in the standalone description or explain that a coin is a separate piece of bitcoin and that being spent means being moved, not necessarily used for payment.",
+   "fix": "Replace the opening through “hơn chút” with “Gần đây, các coin nhỏ (những mẩu bitcoin riêng lẻ chứa ít bitcoin) được chi tiêu (tức là được chuyển đi, không nhất thiết để thanh toán) thường xuyên hơn một chút”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "In “coin nhỏ cùng tuổi 2013–2016,” the years appear to date the coins rather than identify the period in which their spending frequency was measured.",
+   "fix": "Replace the comparison with “so với mức ghi nhận ở các coin nhỏ cùng tuổi trong giai đoạn 2013–2016.”",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "“Tuổi của một coin không cho biết ai đó đã giữ nó bao lâu” says that coin age provides no information about how long someone held it. The English makes the narrower distinction that coin age is not itself anyone’s holding period.",
+   "fix": "Tuổi của một coin không đồng nghĩa với thời gian nắm giữ coin đó của bất kỳ ai.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Bạn có muốn kiểm tra” makes the reader the likely person doing the testing, rather than asking whether they want the test done. “Cách cắt dữ liệu” is a literal calque that does not clearly convey a different way of dividing the data.",
+   "fix": "Bạn có muốn chúng tôi kiểm tra điều này cho một giai đoạn khác hoặc theo một cách phân chia dữ liệu khác không?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Các phân tích chỉ trả lời một câu hỏi trên chuỗi khối” suggests that each analysis delivers an answer and can be read as saying the analysis runs on the blockchain. The English describes the scope of each analysis and the source of its data.",
+   "fix": "Mỗi phân tích của chúng tôi tập trung vào một câu hỏi và sử dụng dữ liệu từ chuỗi khối (blockchain) công khai của Bitcoin.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Xem các quy mô” leaves it unclear that the link shows the available sizes of commissioned analyses.",
+   "fix": "<a href=\"/work-with-us/\">Xem các gói phân tích và câu hỏi mẫu</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -91,7 +139,13 @@
   "F6": "rejected: 'sát ngưỡng' for 'a narrow result' keeps the point that the small-coin result passed narrowly; wording preference.",
   "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
-  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F8": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F9": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F10": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F11": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F12": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F13": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -102,7 +156,8 @@
     2,
     12
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "ffe0045267d745cde3557dddb012597f7f88b5fc8b98e7f602d76edc26121a19",
@@ -111,7 +166,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "7efe02023edeb0955a939c031f2ef87b24ad75602e29be4334b8fe16fc915147",
@@ -122,7 +178,66 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "2fa33602858b4eccec02a2fb55e51b8b67f010e7aefcf44d7d5931110d053311",
+   "date": "2026-12-28",
+   "segments": 5,
+   "delta": [
+    2,
+    12,
+    13,
+    14,
+    15
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "bf6156c19bac",
+  "6ec0dbd0a7f5",
+  "07674c4c87b2",
+  "578a0fbbaf9e",
+  "e18198192c06",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "031958b3fb9e",
+  "4ef529c93f7d",
+  "c14845bdecd7",
+  "645a29a2ee0b",
+  "858012ae45c9",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "0c299fd0b1f8",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    12,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12211,
+   "tokens_out": 2984,
+   "cost_usd": 0.0271,
+   "verdict": "Only after the fixes below. The standalone description needs to identify bitcoin and explain what is being counted, and the body needs to preserve the distinction between coin age and holding period.",
+   "findings": [
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13"
+   ]
   }
  ]
 }

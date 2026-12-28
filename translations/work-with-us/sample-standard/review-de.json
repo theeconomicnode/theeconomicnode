@@ -1,0 +1,433 @@
+{
+ "page": "/work-with-us/sample-standard/",
+ "lang": "de",
+ "translation_sha256": "3747b095375fcb0f6d1b1cf1c5efc16a6acef60860ece40816452ca869bd54a2",
+ "source_sha256": "c44bb54890c461c08f01402a727533ffd22d968dda1d69cc9aaf751e212a9e64",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-28",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 76645,
+ "tokens_in": 18736,
+ "tokens_out": 10537,
+ "cost_usd": 0.0714,
+ "usage": {
+  "prompt_tokens": 18736,
+  "completion_tokens": 10537,
+  "total_tokens": 29273,
+  "prompt_tokens_details": {
+   "cached_tokens": 10943,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6401,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The title omits one of the report’s two subjects, and several passages blur what was counted, what the tests found, or what the blockchain evidence cannot establish.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "The standalone title drops “and multi-key locks,” leaving out what the report examines about larger coins.",
+   "fix": "Beispiel für eine Standarduntersuchung: größere Bitcoin-Coins und Sperren mit mehreren Schlüsseln"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Beispiel einer Standarduntersuchung” omits that this is a sample report, and “unsere eigene Studie” omits that the underlying study was published.",
+   "fix": "Beispielbericht zu einer Standarduntersuchung: Ein Kunde fragt, wie Bitcoin-Coins je nach Größe gesperrt sind. Als Beleg dient unsere eigene veröffentlichte Studie zur öffentlichen Blockchain."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Verwenden größere Bitcoin-Coins” makes the coins the agents using the locks. The heading also leaves “Bitcoin-Coins” unexplained at its first visible use on the page.",
+   "fix": "Sind größere Bitcoin-Coins (einzeln erfasste Bitcoin-Beträge) häufiger mit Sperren versehen, die mehrere Schlüssel vorsehen?"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 6,
+   "problem": "The first use of “beim Ausgeben” lacks the required gloss. A general reader could take it to mean that the coin was used to make a payment.",
+   "fix": "Ein Beispielbericht für einen Kunden darüber, wie die Größe eines Coins mit der Sperre zusammenhängt, die sichtbar wird, wenn der Coin ausgegeben wird (das heißt: auf der Blockchain weiterbewegt, nicht unbedingt für eine Zahlung), und wie sich dieser Zusammenhang im Zeitverlauf verändert hat."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“Umfang der Untersuchungen ansehen” sounds like a link explaining the scope of the investigations rather than showing the available investigation sizes.",
+   "fix": "<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Die ursprüngliche Studie lesen</a> · <a href=\"/work-with-us/#sizes\">Verfügbare Untersuchungsstufen ansehen</a>"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 14,
+   "problem": "“Der Anteil über 1 Bitcoin” can be read as the proportion above the threshold, rather than the share showing a multi-key lock within the size groups above that threshold.",
+   "fix": "Bei der Einteilung nach Größe in Bitcoin war für Coins mit mehr als 1 Bitcoin kein klarer weiterer Anstieg des Anteils mit einer Sperre mit mehreren Schlüsseln zu erkennen."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Anteil der einzeln ausgegebenen Coins” labels the comparison as a share of coins without making the denominator explicit: spending events in which only one coin was spent.",
+   "fix": "Zentraler Vergleich: Anteil mit einer Sperre mit mehreren Schlüsseln unter den Vorgängen, bei denen jeweils nur ein Bitcoin-Coin ausgegeben wurde. Winzige Coins enthalten weniger als 0,01 Bitcoin; mittelgroße Coins enthalten 0,1 bis 1 Bitcoin."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“Auf Bitcoin” does not clearly name the record being examined. “Eine Sperre mit mehreren Schlüsseln” also drops the title’s explicit point that the lock lists several keys, not that several keys were necessarily used.",
+   "fix": "Auf der Bitcoin-Blockchain zeigten mittelgroße Coins in allen drei Zeiträumen häufiger als winzige Coins eine Sperre, in der mehrere Schlüssel genannt wurden."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 21,
+   "problem": "“Von je 100 Coins” does not identify Bitcoin in this reusable chart text. “Eine Sperre mit mehreren Schlüsseln” also omits that the keys were listed in the lock.",
+   "fix": "Von je 100 Bitcoin-Coins: Bei wie vielen nannte die Sperre mehrere Schlüssel? Winzige und mittelgroße Coins im Vergleich."
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 22,
+   "problem": "“Kann … manche Sperren verbergen” states a capability where the alt text says the format “may hide” some locks in the period shown.",
+   "fix": "Von 2023 bis 2025 könnte ein neueres Coin-Format manche Sperren verbergen."
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 26,
+   "problem": "“Eine Sperre mit mehreren Schlüsseln” omits what the standalone caption says was observed: the lock named several keys.",
+   "fix": "Winzige Bitcoin-Coins zeigten selten eine Sperre, in der mehrere Schlüssel genannt wurden. Bei mittelgroßen Coins war das von 2017 bis 2025 häufiger der Fall."
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 26,
+   "problem": "“Kann … manche Sperren verbergen” replaces the caption’s “may hide” with a statement of capability.",
+   "fix": "Ein neueres Format könnte 2023–25 manche Sperren verbergen."
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“Verwenden größere Bitcoin-Coins … Schlüsselanordnungen” makes the coins the agents using the arrangements rather than asking how the coins are locked.",
+   "fix": "„Sind größere Bitcoin-Coins häufiger mit komplexeren Schlüsselanordnungen gesperrt, und wie verändert sich das im Zeitverlauf?“"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 31,
+   "problem": "“Anteil der einzeln ausgegebenen Coins” leaves the one-coin-per-event restriction implicit in the question that defines the scope.",
+   "fix": "Wie unterschied sich der Anteil mit einer Sperre mit mehreren Schlüsseln je nach Größe des Coins, wenn nur Vorgänge betrachtet wurden, bei denen jeweils ein einzelner Coin ausgegeben wurde? Wie veränderte sich dieser Anteil von einem Zeitraum zum nächsten?"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 33,
+   "problem": "“Gelesen von unserer eigenen veröffentlichten Studie” makes the study itself the reader and obscures that the evidence is blockchain data examined in the published study.",
+   "fix": "Daten aus der öffentlichen Bitcoin-Blockchain, die wir in unserer eigenen veröffentlichten Studie vom 22. Dezember 2026 ausgewertet haben"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 37,
+   "problem": "“Ein einzeln ausgegebener Coin” drops the parenthetical definition that connects the coin to the unit used throughout the methods: an event in which only one coin was spent.",
+   "fix": "Ein Coin, der für sich allein ausgegeben wurde (ein Vorgang, bei dem nur ein Coin ausgegeben wurde)"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 39,
+   "problem": "“Anteil dieser einzeln ausgegebenen Coins” changes the technical definition from a share of the specified spending events to a share of coins.",
+   "fix": "Anteil dieser Vorgänge, bei denen eine Sperre mit mehreren Schlüsseln (Multisig) sichtbar war"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 46,
+   "problem": "“Die einzeln ausgegebenen Coins klassifiziert” recasts the classification as one of coins rather than of spending events restricted to one coin each.",
+   "fix": "<strong>Die öffentliche Blockchain gescannt und Vorgänge klassifiziert, bei denen jeweils nur ein Coin ausgegeben wurde</strong> – nach Coin-Größe, Zeitraum und der jeweils sichtbaren Sperre."
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 48,
+   "problem": "“Die Suche” refers to a search rather than the blockchain scan documented in the appendix.",
+   "fix": "Der Scan der Blockchain, die Schwellenwerte und die Prüfungen sind im <a href=\"#s-appendix\">technischen Anhang</a> beschrieben."
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 50,
+   "problem": "“Höhere Anteile an Sperren” can refer to a share of the locks themselves. The finding is that a higher share showed a multi-key lock in the mid-sized coin group.",
+   "fix": "Bei mittelgroßen Bitcoin-Coins war der Anteil mit einer Sperre mit mehreren Schlüsseln höher"
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 51,
+   "problem": "“Der erste Test … hat sich … bestätigt” sounds as if the test itself was validated. The English reports that the result met the first test in each period.",
+   "fix": "Das Kriterium des ersten Tests der Studie war in allen drei Zeiträumen erfüllt."
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 52,
+   "problem": "“Anteil der einzeln ausgegebenen Coins … nach Coin-Größe” does not explicitly identify Bitcoin or the one-coin spending events used as the denominator in this reusable label.",
+   "fix": "Anteil mit einer Sperre mit mehreren Schlüsseln unter den Vorgängen, bei denen jeweils nur ein Bitcoin-Coin ausgegeben wurde, nach Coin-Größe und Zeitraum"
+  },
+  {
+   "id": "F23",
+   "severity": "critical",
+   "segment": 58,
+   "problem": "“Größere Gruppen” can mean groups with more observations rather than groups of larger coins. “Die Ergebnisse begründen keinen … Anstieg” also obscures the evidentiary limitation: the results do not establish a further increase.",
+   "fix": "Das Muster setzte sich bei Coins mit mehr als 1 Bitcoin nicht klar fort. Bei Coins von 1 bis 10 Bitcoin lagen die Anteile nahe denen mittelgroßer Coins; in den Gruppen mit noch größeren Coins lagen sie im Allgemeinen niedriger. Aus den Ergebnissen lässt sich kein durchgängiger weiterer Anstieg mit der Coin-Größe ableiten. In der Gruppe ab 100 Bitcoin gab es nur wenige Vorgänge, bei denen Coins ausgegeben wurden; daher haben die Zahlen für diese Gruppe wenig Gewicht."
+  },
+  {
+   "id": "F24",
+   "severity": "critical",
+   "segment": 60,
+   "problem": "“Rückgang der Verwendung von mehreren Schlüsseln” can mean a decline in the number of keys actually used to sign. The limitation concerns whether the observed gap measures a decline in the use of multi-key locks.",
+   "fix": "Der kleinere Abstand lässt sich nicht als gemessener Rückgang der Verwendung von Sperren mit mehreren Schlüsseln interpretieren."
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 63,
+   "problem": "“Anteil der einzeln ausgegebenen Coins … nach dem Dollarwert” does not explicitly identify Bitcoin or the one-coin spending events used as the denominator in this reusable label.",
+   "fix": "Anteil mit einer Sperre mit mehreren Schlüsseln unter den Vorgängen, bei denen jeweils nur ein Bitcoin-Coin ausgegeben wurde, nach dem Dollarwert des Coins am jeweiligen Tag"
+  },
+  {
+   "id": "F26",
+   "severity": "critical",
+   "segment": 72,
+   "problem": "“Der Anteil der winzigen Coins auf 0,5 % sank” reads as though tiny coins fell to 0.5% of the sample. The number is the share showing a multi-key lock within the tiny-coin group.",
+   "fix": "Das Verhältnis für 2023–25 ist nur deshalb groß, weil der Anteil mit einer Sperre mit mehreren Schlüsseln bei den winzigen Coins auf 0,5 % sank."
+  },
+  {
+   "id": "F27",
+   "severity": "critical",
+   "segment": 75,
+   "problem": "“Diese letzte Zahl, 0,30” points to the last number in the preceding list, which is 0,79. The interval is for the 2020–22 estimate in the last size group.",
+   "fix": "Für diese letzte Größenklasse lag der Wert für 2020–22 bei 0,30, mit einem Intervall von 0,21 bis 0,42."
+  },
+  {
+   "id": "F28",
+   "severity": "critical",
+   "segment": 76,
+   "problem": "“Sensitivitätstest der Obergrenze” makes the upper bound sound like what was tested. “Mit einem Schlüssel ausgegebene” implies actual use of one key rather than an event that appeared to have a one-key lock. “Das keinen Unterschied einschließt” can be read as saying the interval does not include a difference, instead of explicitly including zero difference.",
+   "fix": "<strong>Das Taproot-Szenario.</strong> Diese Sensitivitätsprüfung betrachtet die höchstmögliche Zahl verdeckter Sperren. Sie schätzt nicht, wie viele Sperren tatsächlich verborgen waren, und aus ihr lässt sich keine Umkehr des Musters ableiten. Wenn sich 2023–25 hinter jedem Taproot-Vorgang, der wie das Ausgeben eines Coins mit einer Ein-Schlüssel-Sperre aussah, eine Sperre mit mehreren Schlüsseln verborgen hätte, läge der Anteil bei 18,4 % für winzige und bei 15,9 % für mittelgroße Coins. Für den Unterschied von −2,6 Prozentpunkten reicht das Intervall von −8,1 bis 2,4 Prozentpunkten; es schließt damit auch den Fall ein, dass kein Unterschied besteht. Das Ergebnis für 2023–25 könnte also eine Messgrenze statt einer tatsächlichen Veränderung widerspiegeln. Für 2017 bis 2022 bleibt das Muster auch unter dieser Annahme bestehen."
+  },
+  {
+   "id": "F29",
+   "severity": "critical",
+   "segment": 81,
+   "problem": "“Keine Anteile an allen Bitcoin” drops “held” and can be read as referring to a count of whole bitcoins rather than the total Bitcoin holdings excluded as a denominator.",
+   "fix": "<strong>Coins, die nie ausgegeben wurden.</strong> Gezählt werden nur ausgegebene Coins. Die Anteile geben daher keinen Anteil am gesamten gehaltenen Bitcoin-Bestand an."
+  },
+  {
+   "id": "F30",
+   "severity": "critical",
+   "segment": 82,
+   "problem": "“Zählt Muster … als mehrere Schlüssel” says the classifier counts patterns as keys. It actually classifies the patterns as multi-key locks.",
+   "fix": "Der Klassifikator ordnet Muster nach dem Schema „eines von vielen“ als Sperren mit mehreren Schlüsseln ein und übersieht eine Art von Taproot-Skript."
+  },
+  {
+   "id": "F31",
+   "severity": "critical",
+   "segment": 87,
+   "problem": "“Anteil mittelgroßer Coins” and “Anteil winziger Coins” can refer to how common each size group is in the sample. The thresholds apply to the share showing a multi-key lock within each group.",
+   "fix": "Bei mittelgroßen Coins muss der Anteil mit einer Sperre mit mehreren Schlüsseln mindestens doppelt so hoch sein wie bei winzigen Coins, und die Intervalle müssen vollständig oberhalb des Werts liegen, der keinem Unterschied entspricht. In keiner Größenklasse über 1 Bitcoin darf dieser Anteil um 50 % oder mehr über dem Anteil bei mittelgroßen Coins liegen."
+  },
+  {
+   "id": "F32",
+   "severity": "major",
+   "segment": 88,
+   "problem": "“Eingefrorene Suche” sounds like a paused search rather than a scan run using a fixed procedure. “Ausgegebene Coins wurden … gezählt” also changes the object counted from spending events to coins.",
+   "fix": "<strong>Scan nach festgeschriebenem Verfahren.</strong> Für den Zeitraum vom 1. Januar 2013 bis zum 17. Dezember 2025 wurden die Vorgänge, bei denen Coins ausgegeben wurden, mithilfe eines Scans der öffentlichen Blockchain nach festgeschriebenem Verfahren gezählt und in sechs Coin-Größenklassen und vier Zeiträume eingeteilt."
+  },
+  {
+   "id": "F33",
+   "severity": "major",
+   "segment": 89,
+   "problem": "“1-zu-100-Stichprobe” and “auf den zurückgehaltenen 99 von 100” leave the sampling split unclear; “beide Ausgänge” does not clearly refer to the two results being reported on the same basis.",
+   "fix": "Für die Exploration wurde 1 von 100 Beobachtungen beiseitegelegt. Die Tests wurden mit den übrigen, dafür zurückgehaltenen 99 von 100 Beobachtungen durchgeführt. Über beide Ergebnisse wurde in gleicher Weise berichtet."
+  },
+  {
+   "id": "F34",
+   "severity": "critical",
+   "segment": 90,
+   "problem": "“Keine Transaktionsdaten” is broader than “no transaction records.” The package contains aggregates derived from transactions, but no records of individual transactions.",
+   "fix": "Die Daten enthalten Anteile und Anzahlen nach Coin-Größe und Zeitraum, aber keine Datensätze zu einzelnen Transaktionen."
+  },
+  {
+   "id": "F35",
+   "severity": "critical",
+   "segment": 93,
+   "problem": "“Die … Ergebnisse sind der erneute Lauf” confuses the results with the run that produced them. “Punktschätzer” names an estimator, whereas “point estimate” is the value that did not change.",
+   "fix": "Die berichteten Ergebnisse stammen aus dem erneuten Lauf der Studie mit dem im Protokoll festgelegten Zufalls-Seed. Der erste Lauf nutzte einen leicht abweichenden Seed, eine Abweichung, die die Studie festhält. Zwischen den beiden Läufen änderten sich weder die Bezeichnungen noch die Punktschätzwerte."
+  },
+  {
+   "id": "F36",
+   "severity": "critical",
+   "segment": 97,
+   "problem": "“Uns die Veröffentlichung untersagen” says the client could not forbid publication. “Stop us publishing it” is broader: the client could not prevent publication.",
+   "fix": "oder uns daran hindern, die Ergebnisse zu veröffentlichen."
+  },
+  {
+   "id": "F37",
+   "severity": "major",
+   "segment": 98,
+   "problem": "“Umfang und Ablauf eines Auftrags” does not tell readers that the linked page shows the available investigation sizes as well as how an engagement works.",
+   "fix": "Keine Anlage-, Rechts-, Rechnungslegungs- oder Sicherheitsberatung. <a href=\"/work-with-us/\">Untersuchungsstufen und Auftragsablauf ansehen</a>."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: the longer title would break the 62-character title limit",
+  "F2": "rejected: the description is at 157 of 160 characters; the added words would break the limit",
+  "F3": "rejected: \"Verwenden ... Sperren\" follows the English \"use multi-key locks\"; \"Bitcoin-Coins\" is glossed in the first paragraph, and the heading cannot carry a gloss",
+  "F4": "rejected: the English has no gloss here either; the page explains spending in the next sections",
+  "F5": "rejected: \"Umfang\" is the term the German Work With Us page uses for its \"Sizes\" heading (\"Umfang und Preise\")",
+  "F6": "fixed: the sentence now says the share with a multi-key lock, not \"the share above 1 bitcoin\"",
+  "F7": "rejected: \"einzeln ausgegebene Coins\" is the page's term for single-coin spends throughout (the glossary bars the noun Ausgabe); the longer wording is a style change",
+  "F8": "rejected: the English says \"On Bitcoin\"; the page title and text name Bitcoin throughout",
+  "F9": "rejected: the chart text follows the English, which also says \"coins\" and \"several keys\"",
+  "F10": "fixed: \"könnte\" replaces \"kann\" (hedge: may hide)",
+  "F11": "rejected: the caption follows the English wording \"a lock naming several keys\" in meaning; the hedge is fixed under F12",
+  "F12": "fixed: \"könnte\" replaces \"kann\" (hedge: may hide)",
+  "F13": "rejected: same as F3, the English says \"use\"",
+  "F14": "rejected: same as F7, \"einzeln ausgegebene Coins\" is the page's term for single-coin spends",
+  "F15": "fixed: the study evaluated the blockchain, no longer \"read\" it",
+  "F16": "rejected: the parenthetical in the English only repeats the term, and the German term already says it",
+  "F17": "rejected: same as F7; \"Vorgänge\" is not a glossary term for spends",
+  "F18": "rejected: same as F7",
+  "F19": "fixed: \"Der Scan\" replaces \"Die Suche\", matching the other uses on the page",
+  "F20": "fixed: heading now says the share with a multi-key lock was higher",
+  "F21": "fixed: the first test was met in each period, not \"confirmed\"",
+  "F22": "rejected: same as F7",
+  "F23": "fixed: \"Gruppen mit größeren Coins\" and \"belegen keinen\" make the groups and the limit of the evidence clear",
+  "F24": "fixed: the decline is a decline in the use of multi-key locks",
+  "F25": "rejected: same as F7",
+  "F26": "fixed: it is the share with a multi-key lock among tiny coins that fell to 0.5%",
+  "F27": "fixed: the interval is now tied to the 2020-22 figure for coins of 100 bitcoin or more",
+  "F28": "fixed: \"Sensitivitätstest zur Obergrenze\", the Taproot spends are those that looked like one-key spends, and the interval is said to include no difference",
+  "F29": "fixed: \"gehaltenen\" restored so the sentence says shares of all bitcoin held",
+  "F30": "fixed: the classifier classifies the patterns as multi-key locks",
+  "F31": "fixed: the tests apply to the share with a multi-key lock in each group",
+  "F32": "fixed: \"Scan\" replaces \"Suche\"; the rest is rejected, the English says \"Spends were counted\" and the German term for spends is kept",
+  "F33": "fixed: \"Ergebnisse\" replaces \"Ausgänge\"; the sample split is as in the English",
+  "F34": "fixed: now says no records of individual transactions",
+  "F35": "fixed: the results come from the rerun; \"Punktschätzung\" replaces \"Punktschätzer\"",
+  "F36": "fixed: the third restriction now reads \"uns an der Veröffentlichung hindern\", matching \"stop us publishing it\"",
+  "F37": "rejected: same as F5, \"Umfang\" matches the Work With Us heading"
+ },
+ "read_segments": [
+  "2e3e820e033d",
+  "c6f8f98c53f2",
+  "1075c41feaa1",
+  "dc52fbff1893",
+  "b39f55e09b8f",
+  "d2d8214064d1",
+  "cf11ae66cbdc",
+  "a2c088f4381b",
+  "2998563d0cb5",
+  "75f9fe164856",
+  "223a4a12d614",
+  "a4514489d17b",
+  "138055004941",
+  "99986ad99fdd",
+  "dd0bb2db4ce2",
+  "8318ef6c7fc2",
+  "016f72a7dea1",
+  "676d210b81b4",
+  "83097d04144c",
+  "0d64a78b2c32",
+  "820c95d9efa2",
+  "5dddd29221c4",
+  "5d0db9e13187",
+  "cde30e762269",
+  "d575fd519ba3",
+  "6a8c18cdc5a0",
+  "5a09982090bc",
+  "6adc82b4b4df",
+  "c501462d30dc",
+  "4c419f050aac",
+  "2df2337a6ec7",
+  "8bc10a8788ca",
+  "2832c37c1388",
+  "8318ef6c7fc2",
+  "756e1edaaaf4",
+  "545529762e9c",
+  "41e87f33ab2d",
+  "0204f788f51b",
+  "4a8b4d1c7cbb",
+  "82faab0314a8",
+  "6db405e833a1",
+  "cb59288d49aa",
+  "dc4c03cff027",
+  "de28cbbfa491",
+  "5eb57e48a591",
+  "ddea4d5c627c",
+  "1bba92b669c8",
+  "aeaa1441e8d1",
+  "39d97db3e67b",
+  "492ced5aa69d",
+  "c9aa86848a15",
+  "275a8a08a560",
+  "279a18f72d49",
+  "bfef7744de12",
+  "c7d4ba92680c",
+  "a89c952d3702",
+  "bd77779795df",
+  "c331e6c9e16d",
+  "28d17437c7a0",
+  "6534326ff7d2",
+  "bbc16a55b4a5",
+  "b683024b58f2",
+  "4391efd6b132",
+  "f6981c878deb",
+  "c3ed528cc55b",
+  "71739e747de2",
+  "471d38c7070e",
+  "93d01c13ab10",
+  "b2296f317966",
+  "a56284ff5c1b",
+  "392ebda41758",
+  "912a9be70735",
+  "85dbfc29e07a",
+  "c8cf685d822b",
+  "8dd257fc37b4",
+  "b2e6e7c2f020",
+  "8db963e76d4c",
+  "c425cb506b23",
+  "cf70de46c474",
+  "6bffc8ec1cba",
+  "24f3677b194e",
+  "a7ca0334112c",
+  "df1b9e8aff92",
+  "e638ddf32fd4",
+  "13a07375cab4",
+  "8e669c2d7fe5",
+  "3cd341ebb8fa",
+  "b4b0bb35357e",
+  "be9d3f7e53b0",
+  "c838015995b2",
+  "5f0dd3e3140f",
+  "14a35de121d8",
+  "8b5cd6d4f6f4",
+  "f3411458481a",
+  "4ea23ef01047",
+  "a11cf9429cb4",
+  "09c14b465bc2",
+  "816bfc2578c7"
+ ]
+}

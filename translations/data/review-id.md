@@ -127,3 +127,42 @@ Only after the fixes below. The translation changes two headline findings, blurs
 - Segment 200: “Do fee conditions change when they move?” can ask whether fee conditions affect when the coins move, as translated, or whether fee conditions change at the time the coins move. The supplied English does not resolve that ambiguity.
 - Segments 218, 220, 222, 224, 226 and 228: The English and Indonesian both end at “bt” in the explanation of multiples of 1,000 sats. The missing text could not be checked.
 - The linked study pages and data READMEs were not supplied. The review could check the citations and descriptions against the English segments, but not verify the exact titles at the destinations or the README contents.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 6, 9, 10, 11, 12, 13, 19, 21, 25, 27, 31, 33, 35, 39, 41, 45, 47, 49, 53, 55, 65, 68, 69, 127, 129, 154, 155, 188, 210, 214, 267] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. Several passages change what was measured or make a hypothetical cost sound like an expected one. Two links also need the exact English study titles alongside their Indonesian translations.
+
+- **F57** (major, segment 2): The list beginning “tiap set dengan pertanyaannya” does not clearly say that every dataset comes with both a column-by-column explanation and Python and R code.  
+  Proposed fix: Set data CC0 gratis tentang ekonomi Bitcoin untuk kelas ekonomi dan statistika. Setiap set data disertai pertanyaan yang dibahas, penjelasan untuk setiap kolom, serta kode Python dan R.
+- **F58** (critical, segment 9): “Akan lebih mahal” lacks the condition in “Would … cost more,” and “isi koin-koin kecil” does not clearly identify the comparison as one with the monetary value of the coins. The link also omits the exact English study title required by the glossary.  
+  Proposed fix: <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold? [Jika tanda tangan baru digunakan di Bitcoin, apakah biayanya akan melebihi nilai koin bitcoin yang sangat kecil?]</a>
+- **F59** (critical, segment 10): “Akan membuat” reads as a future effect without stating the hypothetical condition: the comparison applies if the new signatures are used.  
+  Proposed fix: <strong>Pertanyaannya.</strong> Jika tanda tangan baru digunakan di Bitcoin, apakah biaya untuk menambahkan satu koin bitcoin bernilai kecil ke transaksi akan melebihi nilai koin itu sendiri?
+- **F60** (critical, segment 11): “Masing-masing dihargai dengan biaya tetap” makes the fee sound like the price assigned to the coin rather than the cost of adding one input. “Jumlah output yang tercatat” reads as a count of outputs rather than the recorded monetary amounts.  
+  Proposed fix: <strong>Yang diukur.</strong> Koin (output transaksi yang belum dibelanjakan) menurut jenis output dan rentang nilai, dengan biaya tetap untuk menambahkan tiap koin sebagai satu input tambahan; jumlah bitcoin yang tercatat pada output, menurut bentuk output dan rentang nilai
+- **F61** (critical, segment 12): “Jumlah yang tercatat” does not identify what the date range covers and can be read as referring to the count of outputs in segment 11. It covers recorded output amounts, not the coin-set snapshot.  
+  Proposed fix: <strong>Periode.</strong> 8 Desember 2025 sampai 10 Desember 2026 (jumlah bitcoin yang tercatat pada output); kumpulan koin pada 10 Desember 2026
+- **F62** (major, segment 68): “Biaya dan cara transaksi disusun akan bereaksi” is a literal calque that obscures the two things the question asks how larger signatures would change: fees and transaction construction.  
+  Proposed fix: Jika transaksi memuat tanda tangan yang lebih besar, bagaimana biaya dan cara penyusunan transaksi akan berubah?
+- **F63** (critical, segment 69): “Berapa biaya memindahkan” drops the hypothetical framing, and “biaya sekali bayar” suggests a single payment rather than a cost incurred once for each coin moved.  
+  Proposed fix: Jika koin-koin lama dipindahkan agar dapat digunakan dengan tanda tangan baru, berapa biaya satu kali yang akan timbul untuk tiap koin?
+- **F64** (major, segment 127): “Kunci multisig” can be read as cryptographic keys, but the English measures the locks, not the keys. “Berapa bagian” can also sound like a request to count parts rather than estimate a share of the pattern.  
+  Proposed fix: Seberapa besar bagian dari pola ukuran pengunci multisig pada Bitcoin yang berasal dari bursa dan layanan lain yang menyimpan koin bagi banyak orang?
+- **F65** (major, segment 129): “Memperlambatnya” leaves the thing being slowed unclear, and “Apakah itu terjadi?” asks whether a slowdown happened rather than whether the miners acted together to slow it down. The exact English study title is also missing.  
+  Proposed fix: <a href="/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/">Bitcoin&#x27;s miners could slow it down together. Did they? [Para penambang Bitcoin bisa bersama-sama memperlambat pembuatan blok Bitcoin. Apakah mereka melakukannya?]</a>
+- **F66** (major, segment 154): After “Bitcoin membuat blok,” the bare “biayanya” can refer to the cost of producing blocks. The question is about transaction fees.  
+  Proposed fix: <strong>Pertanyaannya.</strong> Ketika Bitcoin membuat blok (kumpulan transaksi) lebih jarang, apakah biaya transaksinya naik?
+- **F67** (critical, segment 155): “Median periode dari tarif biaya persentil ke-10, ke-50, dan ke-90 setiap blok” can be read as one median pooling the three percentiles. The study takes a separate median across blocks in each period for each percentile. “Persentil dihitung atas bobot blok” also obscures that the percentiles are of fee rates, using block weight as the basis. The unit must retain the glossary spelling “sats,” not “sat.”  
+  Proposed fix: <strong>Yang diukur.</strong> periode kesulitan lengkap yang masing-masing terdiri atas 2.016 blok; jumlah blok per hari; untuk masing-masing persentil ke-10, ke-50, dan ke-90 tarif biaya per blok, median nilainya di seluruh blok dalam satu periode (sats per virtual byte; persentil tarif dihitung berdasarkan bobot di dalam blok, tanpa menyertakan transaksi coinbase); perubahan logaritmik antarperiode berturut-turut
+- **F68** (critical, segment 214): “Bitcoin yang sudah ada dibelanjakan lebih sedikit” leaves open whether the first sentence is about a smaller amount or less frequent spending. The English first refers to how much existing bitcoin is spent, then asks why small coins are spent more often once their age is taken into account. “Untuk usianya” does not make that qualification clear.  
+  Proposed fix: <strong>Pertanyaannya.</strong> Dari bitcoin yang sudah ada, lebih sedikit yang dibelanjakan dibandingkan sebelumnya. Lalu, mengapa koin bitcoin bernilai kecil lebih sering dibelanjakan setelah usia koin diperhitungkan?
+
+## Minimal-diff review, 2026-12-28
+
+Segments [70] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 70 is faithful enough to publish as a labelled translation.
+
+None.

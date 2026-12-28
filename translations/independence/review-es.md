@@ -28,3 +28,14 @@ Only after the fixes below. The Spanish needs to distinguish testing a claim fro
 ## Could not verify
 
 - Segment 16: the exact engagement categories meant by «sizes» and the approved Spanish title of the linked page could not be verified from the supplied text.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [10, 34] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 10 needs no substantive change. Segment 34 should distinguish publicly available research from publicly funded research and make clear that early access to data is never sold.
+
+- **F9** (major, segment 34): “La investigación pública” can be read as public-sector or publicly funded research. Here “public” refers to availability.  
+  Proposed fix: La investigación de acceso público es gratuita, al igual que los datos y el código necesarios para reproducirla.
+- **F10** (major, segment 34): “Datos anticipados” can suggest forecasts rather than data made available ahead of public release. It obscures the commitment not to sell early access.  
+  Proposed fix: Nunca vendemos acceso anticipado a los datos ni datos más detallados o privilegiados.

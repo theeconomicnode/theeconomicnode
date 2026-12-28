@@ -24,3 +24,27 @@ Only after the fixes below. The translation needs to make clear who funds the re
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [18] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. The link to the site's own Work With Us page needs its Chinese title alongside the English title.
+
+- **F7** (major, segment 18): The link label “Work With Us” appears only in English. The glossary requires the Chinese title in square brackets after the exact English title so readers can identify the destination.  
+  Proposed fix: <a href="/work-with-us/">Work With Us</a> [与我们合作] 列出了
+
+## Minimal-diff review, 2026-12-28
+
+Segments [7, 18] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 7 needs to state the prohibition directly and preserve the scope of the publication decision. Segment 18 needs the Chinese title alongside the English link text and should distinguish publication from disclosure more generally.
+
+- **F8** (major, segment 7): “没有人能买到什么” reads like a malformed question or an indefinite statement, rather than a heading that introduces a list of things nobody can buy.  
+  Proposed fix: <b>谁也买不到的东西：</b>
+- **F9** (critical, segment 7): “是否发表的决定” means a decision whether to publish, including a decision not to publish. The English specifies an affirmative decision to publish.  
+  Proposed fix: 一项发现、一个标题，或一项同意发表的决定。
+- **F10** (major, segment 18): “Work With Us” appears without the required Chinese title for an internal page, leaving the link label untranslated for Chinese readers.  
+  Proposed fix: <a href="/work-with-us/">Work With Us</a> [与我们合作]
+- **F11** (major, segment 18): “哪些内容会公开” refers to what will be made public by any means. The English refers specifically to what is published, translated elsewhere on the page as “发表”.  
+  Proposed fix: 以及关于哪些内容会发表、哪些内容不公开的规则。

@@ -38,3 +38,12 @@ Publicável como tradução identificada somente após as correções abaixo. A 
 ## Could not verify
 
 - O material não mostra o rótulo exibido no botão “Ask your AI” na interface em português nem os títulos oficiais das páginas internas vinculadas. A avaliação se baseou nos rótulos e nos textos de link fornecidos.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [10] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Only after the fix below.
+
+- **F14** (critical, segment 10): “Apenas um conector personalizado” makes the one-connector limit explicit. The English “can add one custom connector” may imply that limit, but does not explicitly say “only one.”  
+  Proposed fix: Contas gratuitas podem adicionar um conector personalizado.

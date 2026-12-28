@@ -20,3 +20,12 @@ Only after the fixes below. The search description omits the findings, and the t
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [4, 10, 12, 22] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Solo después de aplicar la corrección indicada puede publicarse como traducción identificada.
+
+- **F5** (major, segment 4): «Reconocemos los datos y los trabajos previos que usamos» no deja claro que se da crédito por ellos. El inglés dice que se atribuyen los datos y los trabajos previos utilizados, no solo que se reconoce su uso.  
+  Proposed fix: «Y damos crédito a las fuentes de los datos y a los trabajos previos que usamos».

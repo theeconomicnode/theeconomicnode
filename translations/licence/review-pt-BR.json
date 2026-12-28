@@ -64,6 +64,14 @@
    "segment": 24,
    "problem": "“Por que aberto” leaves the reader guessing what “aberto” describes. The heading introduces why the project makes its research openly available.",
    "fix": "Por que nossa pesquisa é aberta?"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Construir sobre ela” é uma tradução literal que não deixa claro que a licença permite usar a pesquisa como base para novos trabalhos.",
+   "fix": "Você pode copiá-la, compartilhá-la e usá-la como base para novos trabalhos, tudo de graça, até para ganhar dinheiro.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -72,7 +80,8 @@
   "F3": "rejected: \"o link para o estudo e para a sua licença\" keeps both links, as the English \"link to the study and its license\"; \"sua\" refers to the study. Meaning preserved.",
   "F4": "rejected: \"cópias substanciais do código\" mirrors the English \"substantial copies of the code\", which is the licence's own phrase; the reviewer's rewording is a preference.",
   "F5": "rejected: the heading mirrors the English \"Why open\" and the reviewer's question form breaks the parallel with the other headings; meaning preserved.",
-  "F2": "fixed: text edited 2026-12-25 (\"exigem crédito\" states attribution as a requirement, as in the licence); the edited segment goes to the next minimal-diff review"
+  "F2": "fixed: text edited 2026-12-25 (\"exigem crédito\" states attribution as a requirement, as in the licence); the edited segment goes to the next minimal-diff review",
+  "F6": "fixed: segment 4 'construir sobre ela' (calque of 'build on it') -> 'usá-la como base para novos trabalhos'."
  },
  "carried_over": [
   {
@@ -82,7 +91,51 @@
    "delta": [
     4
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "fb3a4075b55e",
+  "5a408b410d55",
+  "10029522fe9d",
+  "e1ae0a50e515",
+  "b01a64d3093c",
+  "10029522fe9d",
+  "42c0e4cf7473",
+  "91e925468762",
+  "d38691b9b104",
+  "d8dc3286b223",
+  "db5364454c1f",
+  "64b23c047686",
+  "3fb7af6ecaee",
+  "56e534c30ae3",
+  "a6a8ed3e6795",
+  "7e4740fa1b5c",
+  "fce9340de969",
+  "d0743e7ba463",
+  "c5deb4b99a4d",
+  "b128c10e4de2",
+  "5b99aa05ca21",
+  "a190a3c040f6",
+  "c6760299ee3e",
+  "935dcc3c4d87",
+  "79c314ac3fab"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    4
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11401,
+   "tokens_out": 483,
+   "cost_usd": 0.0138,
+   "verdict": "A tradução pode ser publicada como tradução identificada somente após a correção abaixo.",
+   "findings": [
+    "F6"
+   ]
   }
  ]
 }

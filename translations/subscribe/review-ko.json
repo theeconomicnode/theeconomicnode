@@ -1,7 +1,7 @@
 {
  "page": "/subscribe/",
  "lang": "ko",
- "translation_sha256": "db8a38700844cdcaa967d7663b6bb3e1c3ead6bab26e8d659d83e52c3c1941c0",
+ "translation_sha256": "77557be91bc0c9f45480eb78cf7c86718860c8988487668a3cae9627eadc2d62",
  "source_sha256": "9bdd56f62cfaa1aa61bdc90f9e48343a72489c2de9ac96cc8343bcd7277af9ed",
  "round": 1,
  "reviewer": "openai",
@@ -29,9 +29,29 @@
   }
  },
  "verdict": "Yes. The Korean translation is faithful enough to publish as a labelled translation. No critical or major issues were found.",
- "findings": [],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 7,
+   "problem": "“짧은 이메일을 보냅니다” leaves the number of emails unstated. The English specifies one short email each Monday.",
+   "fix": "매주 월요일, 그 주의 새로운 비트코인 연구를 담은 짧은 이메일 한 통을 보냅니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“공개된 본문을 바탕으로” says the audio is based on the public text, which could mean an adaptation. The English says the published study text itself is read aloud.",
+   "fix": "발행된 각 연구의 본문을 AI가 생성한 음성으로 낭독합니다. <a href=\"/podcast/\">팟캐스트 소개</a>.",
+   "delta_review": "2026-12-28"
+  }
+ ],
  "could_not_verify": [],
- "responses": {},
+ "responses": {
+  "F1": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F2": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
+ },
  "carried_over": [
   {
    "from_translation_sha256": "92898d8e998ef4d9de30f11bc4814a2b6c50050c5615e0870651748d5689a203",
@@ -42,7 +62,8 @@
     4,
     17
    ],
-   "reason": "English edits from PR 1106"
+   "reason": "English edits from PR 1106",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "08f6e4bf8a23a277f7341ee3427a4c92aa6d849dc8ec8f9753dba3930a6599f5",
@@ -51,7 +72,63 @@
    "delta": [
     7
    ],
-   "reason": "Email promise line reworded (founder pick Dec 27)"
+   "reason": "Email promise line reworded (founder pick Dec 27)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "db8a38700844cdcaa967d7663b6bb3e1c3ead6bab26e8d659d83e52c3c1941c0",
+   "date": "2026-12-28",
+   "segments": 2,
+   "delta": [
+    7,
+    17
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "91b8f82c6601",
+  "2c32176905e2",
+  "cea162f76947",
+  "1304970af072",
+  "bfc1e9f926c2",
+  "d4ef87dd09f8",
+  "c09bb044d72d",
+  "9d4cfe44e528",
+  "f25a18e0e194",
+  "ccad47e12ef5",
+  "cf7214a1a178",
+  "a2e77ea9fee3",
+  "836671f57c80",
+  "5393c1fb40d9",
+  "8a98c29f4758",
+  "467cbf0ad67c",
+  "8a746cea5cbf",
+  "0f2eb0b4713d",
+  "f624310ba4c5",
+  "fff63b9dfab5",
+  "0045492f219c",
+  "8d774a5574a5"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    4,
+    7,
+    17
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11801,
+   "tokens_out": 988,
+   "cost_usd": 0.0167,
+   "verdict": "Only after the fixes below. The translation should state that subscribers get one email each Monday and that the podcast reads the published study text aloud.",
+   "findings": [
+    "F1",
+    "F2"
+   ]
   }
  ]
 }

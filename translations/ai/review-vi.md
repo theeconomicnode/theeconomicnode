@@ -28,3 +28,11 @@ Only after the fixes below. The Vietnamese description collapses quoting finding
 ## Could not verify
 
 - The exact label displayed for the “Ask your AI” button on Vietnamese study pages was not provided.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. The revised description is faithful enough to publish as a labelled translation.
+
+None.

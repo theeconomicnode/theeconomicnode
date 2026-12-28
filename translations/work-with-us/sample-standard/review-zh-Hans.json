@@ -1,0 +1,459 @@
+{
+ "page": "/work-with-us/sample-standard/",
+ "lang": "zh-Hans",
+ "translation_sha256": "2d93d241a579091747db26e1c458b3a29f4cf66d4bab7527cfd75713a50008cf",
+ "source_sha256": "c44bb54890c461c08f01402a727533ffd22d968dda1d69cc9aaf751e212a9e64",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-28",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 74079,
+ "tokens_in": 18691,
+ "tokens_out": 10926,
+ "cost_usd": 0.0733,
+ "usage": {
+  "prompt_tokens": 18691,
+  "completion_tokens": 10926,
+  "total_tokens": 29617,
+  "prompt_tokens_details": {
+   "cached_tokens": 10943,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6141,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to distinguish individual pieces of bitcoin from balances and on-chain movements from payments. It also needs to restore explicit units, clarify the test criteria and sample split, and make the chart text understandable on its own.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“较大的比特币币” is not intelligible as a standalone title: the doubled noun does not convey that size is the amount in an individual piece of bitcoin.",
+   "fix": "标准调查示例：比特币中金额较大的币与多密钥锁"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“比特币币如何按大小被锁定” makes the description sound as if coins are locked according to a size rule. The client asks what kinds of locks are used on coins of different amounts.",
+   "fix": "标准调查报告示例：客户想知道，比特币中不同金额的币所用的锁有何不同。证据来自我们已发表的一项公共区块链研究。"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“较大的比特币币” obscures what is being compared in the page heading. The question is about the amount in each separate piece of bitcoin, not about larger units of currency.",
+   "fix": "比特币中，金额较大的币（单独记录的一份比特币）是否更常显示出多密钥锁？"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 6,
+   "problem": "At its first use, “被花费” has no gloss distinguishing an on-chain movement from a payment. That distinction determines what the report measures.",
+   "fix": "这份客户报告示例说明，币的金额与它在花费时（即在区块链上被移动，不一定是支付）显示的锁有何关系，以及这种关系如何随时间变化。"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 7,
+   "problem": "“不是批准的印章” translates the idiom literally and obscures the disclosure that the research is not an endorsement.",
+   "fix": "这是一项研究，不构成背书。"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“衡量的是币被花费时的情况” makes unspecified circumstances the object of measurement. The English identifies the coins themselves as the units observed when spent.",
+   "fix": "因此，本报告以花费时的币为衡量对象，并不衡量个人或机构如何保护自己持有的比特币。"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“查看调查规模” can be read as a link to the size of the research sample rather than to the available commissioned-investigation tiers.",
+   "fix": "<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">阅读原始研究</a> · <a href=\"/work-with-us/#sizes\">查看委托调查档次</a>"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“一位示意客户” does not clearly identify the client as one created for the sample report.",
+   "fix": "The Economic Node 为本示例中的虚构客户编写 · 报告日期 2026年12月24日"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 13,
+   "problem": "“10.6 个点” does not explicitly preserve the percentage-point unit. “币类型” also suggests a category of coin rather than a recording format, and “这不是对其使用下降的实测” obscures the distinction between the measured gap and actual use.",
+   "fix": "<strong>2. 最近一个时期的差距缩小了。</strong>差距从 2020–22 年的 19.6 个百分点降至 2023–25 年的 10.6 个百分点。较新的币记录格式可以使部分多密钥锁无法从记录中识别，因此，实测到的是差距缩小，而不是多密钥锁的使用减少。"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“按比特币大小看” does not identify the grouping variable. The contrast is between the amount in each coin measured in bitcoin and the value of that same coin measured in dollars.",
+   "fix": "按币所含的比特币数额分组时，超过 1 比特币的各组，占比没有明显进一步上升。"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“单枚币花费中” can read as spending or cost per coin. The denominator is coins spent on their own, counted individually.",
+   "fix": "关键比较：在单独花费的币中，显示出多密钥锁的占比。极小额币指不足 0.01 比特币的币；中等金额的币指 0.1 至 1 比特币的币。"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“在比特币上” is a literal rendering that leaves a standalone chart title unclear about where the coins and locks were observed.",
+   "fix": "比特币区块链的记录显示：三个时期里，中等金额的币都比极小额币更常显示出列有多个密钥的锁"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 22,
+   "problem": "“单独花费的比特币币” makes the standalone alt text unclear about whether it counts individual pieces, whole bitcoins, or payments. “币类型” also makes the limitation sound as though it concerns a kind of coin rather than how a coin is recorded.",
+   "fix": "条形图：比特币区块链上，单独花费的币中显示出多密钥锁的比例。一枚币是一份单独记录的比特币；花费指在区块链上移动，不一定是支付。极小额币（不足 0.01 比特币）：2017 至 2019 年为 5.0%，2020 至 2022 年为 4.1%，2023 至 2025 年为 0.5%。中等金额的币（0.1 至 1 比特币）在这三个时期分别为 21.0%、23.7% 和 11.1%。2023 至 2025 年，一种较新的币记录格式可能使部分锁无法从记录中识别。"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 26,
+   "problem": "The standalone caption uses “比特币币” and “单独花费的币” without making the count or the meaning of spending clear to a cold reader. “币类型” again substitutes a coin category for a format.",
+   "fix": "比特币中，极小额币很少显示出列有多个密钥的锁。2017 至 2025 年，中等金额的币更常显示这类锁。2023–25 年，一种较新的币记录格式可能使部分锁无法从记录中识别。图中统计的是币的枚数，不是人数或财富；只计入截至 2025年12月17日在区块链上单独花费（即移动，不一定是支付）的币。"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“较大的比特币币” obscures the comparison in the client's question, and “密钥安排” does not clearly convey a key configuration.",
+   "fix": "“比特币中，金额较大的币是否更常采用更复杂的密钥配置？这一情况如何随时间变化？”"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 31,
+   "problem": "“单枚币花费中” can be read as a cost per coin, obscuring the population in the scoped question.",
+   "fix": "在单独花费的币中，显示出多密钥锁的比例如何因币的金额而异？这个比例又如何从一个时期变到下一个时期？"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 33,
+   "problem": "“由我们自己已发表的研究解读” describes an interpretation of the blockchain rather than identifying the public records read by the study as the evidence.",
+   "fix": "我们已发表的研究（2026年12月22日）所读取的比特币公共区块链记录"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 41,
+   "problem": "“按比特币大小” does not clearly say that the cutoffs refer to the quantity of bitcoin in each coin.",
+   "fix": "按每枚币所含的比特币数额分为六组（单位：比特币）：不足 0.01、0.01 至 0.1、0.1 至 1、1 至 10、10 至 100，以及 100 或以上"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 46,
+   "problem": "“每一笔所显示的锁” can be read as the lock shown by each transaction or payment. The classification is of individual coins when spent on their own.",
+   "fix": "<strong>扫描公共区块链，并对单独花费的币进行分类</strong>，依据是每枚币的金额、所属时期，以及它在花费时显示的锁。"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 50,
+   "problem": "“中等大小的币” is used in a heading without naming Bitcoin, leaving the subject unanchored when the heading is read on its own.",
+   "fix": "比特币中，中等金额的币显示多密钥锁的比例更高"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 51,
+   "problem": "“第一项检验……成立” makes the test itself sound valid or established. The result was that the prediction tested held in each period.",
+   "fix": "在这三个时期，研究第一项检验所考察的预期均成立。"
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 52,
+   "problem": "The standalone table title “单枚币花费中……按币的大小和时期” leaves readers to infer what is counted and can be read as spending per coin.",
+   "fix": "比特币中单独花费的币显示多密钥锁的比例，按币的金额和时期分列"
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 58,
+   "problem": "“更大的分组” could mean groups with more observations, rather than groups of coins containing more bitcoin. “数字分量很轻” also obscures the evidential limitation from the small count.",
+   "fix": "超过 1 比特币后，这一模式没有明显延续。1 至 10 比特币这一组的占比与中等金额组接近，再往上、币的金额更高的各组，占比总体较低。这些结果不能确立占比会随币的金额进一步稳定上升。100 比特币或以上这一组的花费次数很少，因此该组数值的参考价值有限。"
+  },
+  {
+   "id": "F24",
+   "severity": "critical",
+   "segment": 60,
+   "problem": "“19.6 个点”和“10.6 个点” leave the percentage-point unit implicit. “币类型” also obscures why the measured shares are lower bounds: Taproot can change how a lock appears in the record.",
+   "fix": "中等金额的币与极小额币之间的占比差距，从 2020–22 年的 19.6 个百分点降至 2023–25 年的 10.6 个百分点，因为两组的占比都下降了。Taproot 是一种较新的币记录格式，可以使使用多密钥锁的花费在记录中看起来像使用单密钥锁的花费，因此 2023–25 年的占比是下限。不能把差距缩小解读为实测到多密钥锁的使用减少。"
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 63,
+   "problem": "“单枚币花费中” in the table title is unclear about the denominator, and the title does not name Bitcoin.",
+   "fix": "比特币中单独花费的币显示多密钥锁的比例，按每枚币当天的美元价值分列"
+  },
+  {
+   "id": "F26",
+   "severity": "critical",
+   "segment": 72,
+   "problem": "“把至少 2 的比值设为最小的重要幅度” blurs the threshold. The study set 2 as the minimum ratio that would count as meaningful.",
+   "fix": "研究事先规定，比值至少达到 2 才算有实际意义。"
+  },
+  {
+   "id": "F27",
+   "severity": "critical",
+   "segment": 73,
+   "problem": "“16.0 个点” does not explicitly identify the unit for the gaps and their intervals as percentage points.",
+   "fix": "<strong>差距的区间（单位：百分点）。</strong>2017–19 年的差距为 16.0（95% 区间为 13.2 至 18.5），2020–22 年为 19.6（18.8 至 20.6），2023–25 年为 10.6（9.6 至 11.5）。"
+  },
+  {
+   "id": "F28",
+   "severity": "critical",
+   "segment": 75,
+   "problem": "“最后这一数字 0.30” points readers toward the last number in the list, which is 0.79. The interval belongs to the 2020–22 ratio of 0.30 for the last size group.",
+   "fix": "在 2020–22 年，100 比特币或以上这一组的比值为 0.30，区间为 0.21 至 0.42。"
+  },
+  {
+   "id": "F29",
+   "severity": "critical",
+   "segment": 76,
+   "problem": "“极小额币将达到 18.4%，中等大小的币为 15.9%” leaves the measured quantity unstated and does not clearly keep both percentages conditional. “每一笔” can suggest payments, and “−2.6 个点” does not give the explicit unit.",
+   "fix": "如果 2023–25 年每次显示为单密钥的 Taproot 花费实际上都隐藏了一个多密钥锁，那么极小额币组的占比就会达到 18.4%，中等金额组的占比则会达到 15.9%。两组占比之差为 −2.6 个百分点，区间为 −8.1 至 2.4 个百分点，其中包含两组没有差异的情形。"
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 78,
+   "problem": "“一枚币不等于一份持有” does not communicate the distinction between one coin and an owner's aggregate holdings.",
+   "fix": "一枚币不能代表某个所有者持有的比特币总量。"
+  },
+  {
+   "id": "F31",
+   "severity": "major",
+   "segment": 80,
+   "problem": "“锁的书面模式” sounds like a written description of the lock rather than its structure as recorded on the blockchain.",
+   "fix": "我们读取的是币在花费时显示在区块链记录中的锁结构，而不是查明有多少个密钥实际参与了签名，或判断锁有多安全。"
+  },
+  {
+   "id": "F32",
+   "severity": "critical",
+   "segment": 81,
+   "problem": "“全部比特币” drops “held,” obscuring the specific limitation that the measured shares do not describe all bitcoin holdings. The heading also uses “币” without naming Bitcoin.",
+   "fix": "<strong>比特币中从未被花费的币。</strong>研究只统计被花费的币，因此这些占比并不是针对全部持有的比特币计算的。"
+  },
+  {
+   "id": "F33",
+   "severity": "major",
+   "segment": 82,
+   "problem": "“多选一” does not make clear that the pattern requires one of several keys, and “Taproot 脚本” translates the fixed Bitcoin term “script.”",
+   "fix": "分类器把列有多把密钥但只需其中一把的模式计为多密钥，并漏掉了一种 Taproot script。"
+  },
+  {
+   "id": "F34",
+   "severity": "critical",
+   "segment": 82,
+   "problem": "“100 比特币以上” can include exactly 100 bitcoin, whereas this segment's English says “above 100 bitcoin.”",
+   "fix": "金额超过 100 比特币的这一组花费次数很少，因此该组单项数值的参考价值有限。"
+  },
+  {
+   "id": "F35",
+   "severity": "critical",
+   "segment": 82,
+   "problem": "“在其余的 100 份中的 99 份上” can mean 99 observations out of another 100 remaining after exploration. It is the remaining 99 out of each original 100. “验证性检验” also blurs the contrast between confirmation on that split and validation on a later period.",
+   "fix": "探索性分析使用每年样本中每 100 份取 1 份的数据。随后，确认性检验使用每 100 份中余下的 99 份。这是在同一时期内划分样本，并不是用较晚时期的数据进行验证（研究的证据类别 C）。"
+  },
+  {
+   "id": "F36",
+   "severity": "critical",
+   "segment": 87,
+   "problem": "“没有任何……出现 50% 或更多的上升” reads like a reported result rather than a criterion fixed before the analysis. It also makes the size itself, rather than the measured share for a size group, the quantity that rises.",
+   "fix": "<strong>分析前定下的检验标准。</strong>中等金额组的占比必须至少是极小额币组的两倍，且区间必须整体高于代表无差异的值。此外，金额超过 1 比特币的任何一组，其占比较中等金额组的增幅均须低于 50%。书面方案的时间戳记录日期为 2026年12月19日，早于分析运行。研究于 2026年12月22日发表。"
+  },
+  {
+   "id": "F37",
+   "severity": "major",
+   "segment": 88,
+   "problem": "“冻结的扫描” and “用冻结的扫描” suggest a scan that stopped, rather than a scan performed with a fixed procedure. “统计花费” alone can also sound like totaling amounts spent.",
+   "fix": "<strong>按已冻结的流程扫描。</strong>按已冻结的扫描流程，从公共区块链统计 2013年1月1日至 2025年12月17日的花费次数，并按币的金额分为六组、按时间分为四个时期。"
+  },
+  {
+   "id": "F38",
+   "severity": "critical",
+   "segment": 89,
+   "problem": "“留出的其余 100 份中的 99 份” gives the held-out share the wrong reference population. The 99 are what remains of each original 100 after the one observation for exploration is removed.",
+   "fix": "每 100 份样本中取 1 份用于探索，余下的 99 份另行保留，用于检验。"
+  },
+  {
+   "id": "F39",
+   "severity": "critical",
+   "segment": 94,
+   "problem": "“无法重新运行这些区间” obscures the reproducibility limitation: the intervals cannot be recalculated from the package alone because the per-day counts are unpublished.",
+   "fix": "扫描生成的每日计数未公开，因此仅凭数据包无法重新计算这些区间。有了代码和全节点，就可以根据区块链记录重新执行完整的扫描。"
+  },
+  {
+   "id": "F40",
+   "severity": "major",
+   "segment": 98,
+   "problem": "“查看规模以及合作如何进行” leaves “规模” without a referent and does not identify the engagement as commissioned work.",
+   "fix": "不构成投资、法律、会计或安全方面的建议。<a href=\"/work-with-us/\">查看委托调查档次及委托流程</a>。"
+  }
+ ],
+ "could_not_verify": [
+  "Whether “above 100 bitcoin” in segment 82 is intended to name the same group as “100 bitcoin or more” in segments 41, 58 and 75. The proposed fix preserves the strict comparison as written in segment 82."
+ ],
+ "responses": {
+  "F1": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F3": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F4": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F5": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F9": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F24": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F27": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F29": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F23": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F28": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F32": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F34": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F35": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F38": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F36": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F39": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F2": "rejected: checked against the English; wording or gloss preference only, no number, limit, hedge or result claim changed (one review round, founder Dec 23, 2026)",
+  "F6": "rejected: checked against the English; wording or gloss preference only, no number, limit, hedge or result claim changed (one review round, founder Dec 23, 2026)",
+  "F7": "rejected: checked against the English; wording or gloss preference only, no number, limit, hedge or result claim changed (one review round, founder Dec 23, 2026)",
+  "F8": "rejected: checked against the English; wording or gloss preference only, no number, limit, hedge or result claim changed (one review round, founder Dec 23, 2026)",
+  "F10": "rejected: checked against the English; wording or gloss preference only, no number, limit, hedge or result claim changed (one review round, founder Dec 23, 2026)",
+  "F11": "rejected: checked against the English; wording or gloss preference only, no number, limit, hedge or result claim changed (one review round, founder Dec 23, 2026)",
+  "F12": "rejected: checked against the English; wording or gloss preference only, no number, limit, hedge or result claim changed (one review round, founder Dec 23, 2026)",
+  "F13": "rejected: checked against the English; wording or gloss preference only, no number, limit, hedge or result claim changed (one review round, founder Dec 23, 2026)",
+  "F14": "rejected: checked against the English; wording or gloss preference only, no number, limit, hedge or result claim changed (one review round, founder Dec 23, 2026)",
+  "F15": "rejected: checked against the English; wording or gloss preference only, no number, limit, hedge or result claim changed (one review round, founder Dec 23, 2026)",
+  "F16": "rejected: checked against the English; wording or gloss preference only, no number, limit, hedge or result claim changed (one review round, founder Dec 23, 2026)",
+  "F17": "rejected: checked against the English; wording or gloss preference only, no number, limit, hedge or result claim changed (one review round, founder Dec 23, 2026)",
+  "F18": "rejected: checked against the English; wording or gloss preference only, no number, limit, hedge or result claim changed (one review round, founder Dec 23, 2026)",
+  "F19": "rejected: checked against the English; wording or gloss preference only, no number, limit, hedge or result claim changed (one review round, founder Dec 23, 2026)",
+  "F20": "rejected: checked against the English; wording or gloss preference only, no number, limit, hedge or result claim changed (one review round, founder Dec 23, 2026)",
+  "F21": "rejected: the English says the first test held in each period; the translation keeps that claim and its hedge unchanged",
+  "F22": "rejected: checked against the English; wording or gloss preference only, no number, limit, hedge or result claim changed (one review round, founder Dec 23, 2026)",
+  "F25": "rejected: checked against the English; wording or gloss preference only, no number, limit, hedge or result claim changed (one review round, founder Dec 23, 2026)",
+  "F30": "rejected: checked against the English; wording or gloss preference only, no number, limit, hedge or result claim changed (one review round, founder Dec 23, 2026)",
+  "F31": "rejected: checked against the English; wording or gloss preference only, no number, limit, hedge or result claim changed (one review round, founder Dec 23, 2026)",
+  "F33": "rejected: checked against the English; wording or gloss preference only, no number, limit, hedge or result claim changed (one review round, founder Dec 23, 2026)",
+  "F37": "rejected: checked against the English; wording or gloss preference only, no number, limit, hedge or result claim changed (one review round, founder Dec 23, 2026)",
+  "F40": "rejected: checked against the English; wording or gloss preference only, no number, limit, hedge or result claim changed (one review round, founder Dec 23, 2026)",
+  "F26": "rejected: the translation keeps the threshold of at least 2 as set in advance; only wording differs"
+ },
+ "read_segments": [
+  "2e3e820e033d",
+  "c6f8f98c53f2",
+  "1075c41feaa1",
+  "dc52fbff1893",
+  "b39f55e09b8f",
+  "d2d8214064d1",
+  "cf11ae66cbdc",
+  "a2c088f4381b",
+  "2998563d0cb5",
+  "75f9fe164856",
+  "223a4a12d614",
+  "a4514489d17b",
+  "138055004941",
+  "99986ad99fdd",
+  "dd0bb2db4ce2",
+  "8318ef6c7fc2",
+  "016f72a7dea1",
+  "676d210b81b4",
+  "83097d04144c",
+  "0d64a78b2c32",
+  "820c95d9efa2",
+  "5dddd29221c4",
+  "5d0db9e13187",
+  "cde30e762269",
+  "d575fd519ba3",
+  "6a8c18cdc5a0",
+  "5a09982090bc",
+  "6adc82b4b4df",
+  "c501462d30dc",
+  "4c419f050aac",
+  "2df2337a6ec7",
+  "8bc10a8788ca",
+  "2832c37c1388",
+  "8318ef6c7fc2",
+  "756e1edaaaf4",
+  "545529762e9c",
+  "41e87f33ab2d",
+  "0204f788f51b",
+  "4a8b4d1c7cbb",
+  "82faab0314a8",
+  "6db405e833a1",
+  "cb59288d49aa",
+  "dc4c03cff027",
+  "de28cbbfa491",
+  "5eb57e48a591",
+  "ddea4d5c627c",
+  "1bba92b669c8",
+  "aeaa1441e8d1",
+  "39d97db3e67b",
+  "492ced5aa69d",
+  "c9aa86848a15",
+  "275a8a08a560",
+  "279a18f72d49",
+  "bfef7744de12",
+  "c7d4ba92680c",
+  "a89c952d3702",
+  "bd77779795df",
+  "c331e6c9e16d",
+  "28d17437c7a0",
+  "6534326ff7d2",
+  "bbc16a55b4a5",
+  "b683024b58f2",
+  "4391efd6b132",
+  "f6981c878deb",
+  "c3ed528cc55b",
+  "71739e747de2",
+  "471d38c7070e",
+  "93d01c13ab10",
+  "b2296f317966",
+  "a56284ff5c1b",
+  "392ebda41758",
+  "912a9be70735",
+  "85dbfc29e07a",
+  "c8cf685d822b",
+  "8dd257fc37b4",
+  "b2e6e7c2f020",
+  "8db963e76d4c",
+  "c425cb506b23",
+  "cf70de46c474",
+  "6bffc8ec1cba",
+  "24f3677b194e",
+  "a7ca0334112c",
+  "df1b9e8aff92",
+  "e638ddf32fd4",
+  "13a07375cab4",
+  "8e669c2d7fe5",
+  "3cd341ebb8fa",
+  "b4b0bb35357e",
+  "be9d3f7e53b0",
+  "c838015995b2",
+  "5f0dd3e3140f",
+  "14a35de121d8",
+  "8b5cd6d4f6f4",
+  "f3411458481a",
+  "4ea23ef01047",
+  "a11cf9429cb4",
+  "09c14b465bc2",
+  "816bfc2578c7"
+ ]
+}

@@ -43,3 +43,16 @@ Only after the fixes below. The Hindi description drops the fact that the record
 
 - Whether the bracketed Hindi title in segments 9 and 43 matches the title on the linked Hindi study page.
 - Whether “यह क्या नहीं दिखाता” in segment 36 exactly matches the heading used on the Hindi study pages.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [13, 31, 32, 34] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The translation should make clear where the change goes and that the reported shares are proportions of recorded outputs, not of amounts people intended to pay.
+
+- **F16** (major, segment 13): “शेष राशि, शुल्क घटाकर, वापस खुद के लिए” says the remainder is for the wallet itself, but does not clearly say that the second output sends it back to that same wallet.  
+  Proposed fix: वॉलेट दो आउटपुट बनाता है: एक में पाने वाले को 30,000 sats भेजे जाते हैं, और दूसरे में शुल्क घटाने के बाद बची राशि उसी वॉलेट में वापस भेजी जाती है।
+- **F17** (major, segment 31): “डॉलर में राउंड फ़िगर वाली राशि के आउटपुट के हिस्से” and the parallel bitcoin phrase can be read as referring to a portion of the outputs themselves. The shares are proportions of counted outputs whose amounts are round in each currency.  
+  Proposed fix: इसलिए अध्ययन चेंज समेत हर आउटपुट गिनता है और साफ़ कहता है कि चेंज से कुल आउटपुट में उन आउटपुट का अनुपात बदल सकता है जिनकी राशि डॉलर में राउंड फ़िगर है, या उन आउटपुट का अनुपात जिनकी राशि बिटकॉइन में राउंड फ़िगर है। डेटा से चेंज को अलग नहीं किया जा सकता।
+- **F18** (major, segment 32): “एक मापा गया हिस्सा आउटपुट का वर्णन करता है” reads as though a measured portion describes the outputs. The English distinguishes a proportion calculated from recorded outputs from a proportion based on the amounts people intended to pay.  
+  Proposed fix: मापा गया अनुपात आउटपुट का है, जिनमें भुगतान, चेंज और हस्तांतरण शामिल हैं। यह उन राशियों का अनुपात नहीं है जिनका भुगतान करने का लोगों का इरादा था।

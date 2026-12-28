@@ -105,3 +105,56 @@ Only after the fixes below. The translation misstates the comparison between fee
 
 - The English in segments 218, 220, 222, 224, 226 and 228 ends mid-sentence at “adds bt.” The Vietnamese supplies “cột btc_round_1000”; the exact completion must be checked against the full English source.
 - The heading referred to as “Validation” in segment 177 was not supplied, so its exact spelling in the Vietnamese version could not be checked.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [6, 9, 10, 11, 12, 13, 19, 21, 25, 27, 31, 33, 35, 39, 41, 45, 47, 49, 53, 55, 65, 68, 69, 73, 96, 126, 129, 153, 154, 155, 162, 172, 174, 178, 180, 182, 187, 188, 190, 210, 211, 214, 215, 216, 226, 228, 230, 240, 249, 251, 253, 263, 267, 279] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.06.
+
+Only after the fixes below. The translation changes or obscures several measurement definitions, blurs two hypothetical questions, and drops the study period from a translated title.
+
+- **F47** (major, segment 9): The linked title replaces the authoritative English title instead of retaining it and adding the Vietnamese title in brackets. “Coin siêu nhỏ” also sounds more promotional than “tiny coins.”  
+  Proposed fix: <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold?</a> [Nếu dùng chữ ký Bitcoin mới, chi phí đưa một coin bitcoin rất nhỏ vào giao dịch có vượt quá giá trị của coin đó không?]
+- **F48** (critical, segment 10): “Chữ ký Bitcoin mới có làm cho…” can be read as a question about what new signatures already do. “Would” asks what would happen if they were used.  
+  Proposed fix: <strong>Câu hỏi.</strong> Nếu dùng chữ ký Bitcoin mới, việc thêm một coin nhỏ vào giao dịch sẽ tốn nhiều hơn giá trị của coin đó hay không?
+- **F49** (critical, segment 11): “Mỗi coin được định giá bằng một mức phí cố định” makes the fixed fee sound like the coin’s assigned value. The fee is the cost assigned to adding one more input, not the value the coin contains.  
+  Proposed fix: mỗi coin được tính với một mức phí cố định cho việc thêm coin đó làm một đầu vào nữa
+- **F50** (major, segment 11): “Theo hình dạng và nhóm” suggests physical shape and leaves the grouping criterion unstated. “Band” refers to a value band.  
+  Proposed fix: các số tiền đầu ra đã ghi nhận, phân theo dạng và theo khoảng giá trị
+- **F51** (critical, segment 69): “Chuyển các coin cũ sang chữ ký mới sẽ tốn…” frames the move as a future event. The English asks about the cost if the move were made.  
+  Proposed fix: Nếu chuyển các coin cũ sang chữ ký mới, chi phí một lần cho mỗi coin sẽ là bao nhiêu?
+- **F52** (major, segment 73): In “các coin mà giao dịch của nó chi tiêu theo tỷ lệ với giá trị,” “nó” has no clear referent, and “theo tỷ lệ với giá trị” can modify the spending rather than the fee allocation. Each transaction’s fee is allocated to the coins it spends in proportion to their values.  
+  Proposed fix: <strong>Điều được đo.</strong> Các coin (đầu ra (output) giao dịch đã chi tiêu, tức đã được di chuyển, không nhất thiết để thanh toán), phân theo nhóm giá trị; phí của mỗi giao dịch được phân bổ cho các coin đã được chi tiêu trong giao dịch đó theo tỷ trọng giá trị của từng coin; một tỷ số cho mỗi năm dương lịch
+- **F53** (major, segment 96): “Có khóa chỉ định nhiều khóa xuất hiện thường xuyên hơn” obscures both the distinction between a lock and its keys and what is more frequent. The question is whether higher-value coins more often have this kind of lock.  
+  Proposed fix: <strong>Câu hỏi.</strong> Ở các coin bitcoin có giá trị lớn hơn, cơ chế khóa chỉ định nhiều khóa mật mã có phổ biến hơn không?
+- **F54** (major, segment 126): “Khóa multisig” leaves the reader question with unexplained English jargon. “Một vụ trộm Bitcoin hay lỗi ví được công bố rộng rãi” can also be read as applying the publicity condition only to the wallet flaw.  
+  Proposed fix: Sau khi một vụ trộm bitcoin hoặc một lỗi ví được đưa tin rộng rãi, số coin ở một mức giá trị nhất định được chuyển vào các khóa đa chữ ký có tăng lên không, và thay đổi đó có kéo dài không?
+- **F55** (critical, segment 155): “Phân vị được tính theo trọng lượng khối” can suggest using each block’s total weight as a weight across blocks. The fee-rate percentiles are calculated within each block over the weight of its transactions; the median of each percentile is then taken across the period.  
+  Proposed fix: <strong>Điều được đo.</strong> các chu kỳ độ khó đủ 2.016 khối; số khối mỗi ngày; trung vị theo chu kỳ của từng phân vị thứ 10, 50 và 90 của mức phí tính bằng sats trên mỗi byte ảo (tính các phân vị trong từng khối theo trọng số là trọng lượng của từng giao dịch, không tính giao dịch coinbase, tức giao dịch ghi phần thưởng khối cho thợ đào); thay đổi lôgarit giữa các chu kỳ liên tiếp
+- **F56** (critical, segment 172): “Theo nhóm đào đã ghép” sounds as though mining pools were merged, rather than blocks being matched to pools. “Thuộc về” also presents the assignments of untagged or unmatched blocks as known, when they are assumptions used to calculate the bounds.  
+  Proposed fix: chỉ số Herfindahl của các khối trong chu kỳ, phân theo nhóm khai thác được xác định cho từng khối: cận dưới (coi mỗi khối không có thẻ hoặc không ghép được với nhóm khai thác nào là của một thợ đào riêng) và cận trên (coi tất cả các khối đó là của cùng một thợ đào)
+- **F57** (critical, segment 174): “Theo nhóm đào đã ghép” sounds as though mining pools were merged, rather than blocks being matched to pools. “Thuộc về” also presents the assignments of untagged or unmatched blocks as known, when they are assumptions used to calculate the bounds.  
+  Proposed fix: chỉ số Herfindahl của các khối trong chu kỳ, phân theo nhóm khai thác được xác định cho từng khối: cận dưới (coi mỗi khối không có thẻ hoặc không ghép được với nhóm khai thác nào là của một thợ đào riêng) và cận trên (coi tất cả các khối đó là của cùng một thợ đào)
+- **F58** (critical, segment 178): In “các khối của chu kỳ (có ít nhất hai giao dịch),” the minimum can be read as applying to the period rather than each block. The final “tính bằng sats” also splits the full unit, sats per virtual byte.  
+  Proposed fix: trung vị theo chu kỳ của từng phân vị thứ 10, 50 và 90 của mức phí tính bằng sats trên mỗi byte ảo, với các phân vị được tính riêng cho mỗi khối có ít nhất hai giao dịch
+- **F59** (critical, segment 180): In “các khối của chu kỳ (có ít nhất hai giao dịch),” the minimum can be read as applying to the period rather than each block. The final “tính bằng sats” also splits the full unit, sats per virtual byte.  
+  Proposed fix: trung vị theo chu kỳ của từng phân vị thứ 10, 50 và 90 của mức phí tính bằng sats trên mỗi byte ảo, với các phân vị được tính riêng cho mỗi khối có ít nhất hai giao dịch
+- **F60** (critical, segment 182): In “các khối của chu kỳ (có ít nhất hai giao dịch),” the minimum can be read as applying to the period rather than each block. The final “tính bằng sats” also splits the full unit, sats per virtual byte.  
+  Proposed fix: trung vị theo chu kỳ của từng phân vị thứ 10, 50 và 90 của mức phí tính bằng sats trên mỗi byte ảo, với các phân vị được tính riêng cho mỗi khối có ít nhất hai giao dịch
+- **F61** (critical, segment 187): The Vietnamese title omits “In 2014–25.” It also says “được chi tiêu nhiều hơn,” which can mean a larger amount was spent rather than that larger coins were spent more often, as segment 188 clarifies.  
+  Proposed fix: <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [Trong giai đoạn 2014–25, các coin bitcoin có giá trị lớn được chi tiêu thường xuyên hơn, nhưng gần đây chênh lệch đã thu hẹp]
+- **F62** (critical, segment 214): “Lượng bitcoin hiện có được chi tiêu ít hơn” can describe less frequent spending rather than a smaller amount of existing bitcoin being spent. “Thường xuyên hơn so với độ tuổi” reads as a comparison between frequency and age, rather than a difference in frequency after accounting for age.  
+  Proposed fix: <strong>Câu hỏi.</strong> Trong số bitcoin hiện có, lượng được chi tiêu đã giảm so với trước. Vậy vì sao các coin nhỏ lại được chi tiêu thường xuyên hơn khi tính đến độ tuổi của chúng?
+- **F63** (major, segment 230): “Các bậc thập phân của sats” can be read as decimal places or fractions of a sat. The codes label value bands by order of magnitude in sats.  
+  Proposed fix: dưới 1.000 sats (0-2: các bậc độ lớn từ 0 đến 2 theo cơ số mười, tính bằng sats)
+- **F64** (critical, segment 240): In the outstanding validation limitation, “ảnh chụp đầy đủ” sounds like an image or screenshot rather than a full data snapshot. “Vẫn còn tồn đọng” also leaves it unclear whether the reconciliation itself is incomplete.  
+  Proposed fix: &quot;Loader-corrected&quot; chỉ có nghĩa như vậy: việc đối chiếu ở cấp nút đối với các mốc ranh giới giữa các quý, các đầu ra trước đó và bản ghi đầy đủ về trạng thái dữ liệu tại thời điểm chụp (xem Validation) vẫn chưa hoàn tất.
+- **F65** (major, segment 253): “Các bậc thập phân của sats” can be read as decimal places or fractions of a sat. The codes label value bands by order of magnitude in sats.  
+  Proposed fix: dưới 1.000 sats (0-2: các bậc độ lớn từ 0 đến 2 theo cơ số mười, tính bằng sats)
+
+## Minimal-diff review, 2026-12-28
+
+Segments [70] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 70 is faithful enough to publish as a labelled translation. This verdict applies only to the changed segment.
+
+None.

@@ -40,7 +40,7 @@ class DigestTests(unittest.TestCase):
                                  send=lambda s, b, c: sent.append((s, b)) or {'url': 'u', 'id': 'i'}, today=dt.date(2027, 1, 18))
                 self.assertEqual(rc, 0)
                 self.assertEqual(len(sent), 1)
-                self.assertEqual(sent[0][0], 'Study b, plus 1 more finding')     # newest leads; no count-only subject
+                self.assertEqual(sent[0][0], 'Study b')     # newest leads; no count-only subject
                 self.assertIn('2 new studies this week', sent[0][1]); self.assertNotIn('publication', sent[0][0] + sent[0][1])
                 self.assertIn('Study a', sent[0][1]); self.assertIn('Study b', sent[0][1]); self.assertNotIn('Study old', sent[0][1])
                 self.assertIn("What it doesn't show", sent[0][1])
@@ -386,7 +386,7 @@ class DigestFrameTests(unittest.TestCase):
             self._root(root)
             with mock.patch.object(q, 'ROOT', root):
                 subject, body = digest.compose(digest.publications(root), dt.date(2027, 1, 15))
-                self.assertEqual(subject, 'Do fees rise when blocks slow? Plus 1 more finding')
+                self.assertEqual(subject, 'Do fees rise when blocks slow?')
                 self.assertLess(body.index('1. Do fees rise when blocks slow?'), body.index('2. Do big coins move more?'))
                 self.assertIn('**What this means for you.** When you read this, check the size.', body)
                 self.assertNotIn('Second sentence', body); self.assertNotIn('**Why it matters.** W.', body)
@@ -396,7 +396,7 @@ class DigestFrameTests(unittest.TestCase):
                 os.makedirs(os.path.join(root, 'distribution'))
                 open(os.path.join(root, digest.ORDER_FILE), 'w').write('# appeal\na\n')
                 subject, body = digest.compose(digest.publications(root), dt.date(2027, 1, 15))
-                self.assertEqual(subject, 'Do big coins move more? Plus 1 more finding')
+                self.assertEqual(subject, 'Do big coins move more?')
 
     def test_long_question_gives_way_to_title_and_single_item(self):
         with tempfile.TemporaryDirectory() as root:

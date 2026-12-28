@@ -1,8 +1,8 @@
 {
  "page": "/questions/big-coins-move-faster/",
  "lang": "de",
- "translation_sha256": "407d08026881f490496ca05d220a3ace8e5cd6a73953e08f0f94e69a1b1d749f",
- "source_sha256": "2ef49ae827d52bfda5cc2bdd1d4f79a84e088302f54971de9dce0772ef0ec006",
+ "translation_sha256": "092cc6e0a369acf438e9bae4cbc3bf8fb8c890de5c36acffbd413073e7433cfa",
+ "source_sha256": "f82399e93a0f574f119af659fb9307986e72dd9ef688cf94da470bcf37a7fb43",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -71,6 +71,126 @@
    "segment": 13,
    "problem": "The bracketed German title drops “2014–25”. Its “zuletzt aber weniger” can also mean that large Coins were spent less often in absolute terms, rather than that the difference narrowed.",
    "fix": "Replace only the bracketed translation with: [2014–25 wurden große Bitcoin-Coins häufiger ausgegeben, zuletzt war der Abstand aber kleiner]"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 2,
+   "problem": "Read on its own, “Coins ab 100 Bitcoin” does not explain that Coins are separate pieces of bitcoin, and “ausgegeben” can be read as referring only to payments rather than to movements on the Blockchain.",
+   "fix": "Über zwölf Jahre wurde Bitcoin in Coins (einzelnen Stücken Bitcoin) von mindestens 100 Bitcoin etwa 39-mal so oft ausgegeben (auf der Blockchain weiterbewegt, nicht unbedingt als Zahlung) wie Bitcoin in den kleinsten Coins.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Mit einem anderen Datenschnitt” can be read as referring to a different data cutoff date. The English offers a different selection of the data as an alternative to a different time period.",
+   "fix": "Möchten Sie das für einen anderen Zeitraum oder anhand einer anderen Auswahl aus den Daten prüfen lassen?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Auf der öffentlichen Bitcoin-Blockchain durch” can imply that the analyses are performed on-chain. The public Blockchain is the data source, not where the analysis runs.",
+   "fix": "Wir führen anhand von Daten der öffentlichen Bitcoin-Blockchain Analysen zu jeweils einer Frage durch.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 15,
+   "problem": "“2 bis 3 Werktage” can include Saturdays, changing the unit of the stated turnaround from business days.",
+   "fix": "Eine fokussierte Analyse beginnt bei 1.000 US-Dollar und dauert in der Regel 2 bis 3 Geschäftstage.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Größen” does not tell German readers that the link shows the available scopes of commissioned analysis.",
+   "fix": "<a href=\"/work-with-us/\">Leistungsumfänge und Beispielfragen ansehen</a>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "“Über den genannten Zeitraum” omits the explicit 2014–25 period from the German title and makes readers recover it from the English link.",
+   "fix": "Geschrieben auf Grundlage der Studie <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 wurden große Bitcoin-Coins öfter ausgegeben, zuletzt war der Unterschied aber geringer], 14. Dezember 2026.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "In the standalone description, “bei gleichen Beträgen” can be read as matching individual coin amounts. The 39-fold comparison is for the same total quantity of Bitcoin in each size group.",
+   "fix": "Replace “bei gleichen Beträgen” with “bezogen auf dieselbe Gesamtmenge an Bitcoin je Größenklasse”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 2,
+   "problem": "On its own, “ausgegeben” suggests that the study counted payments or purchases. It counted movements on the blockchain, whether or not they were payments.",
+   "fix": "Replace “ausgegeben” with “ausgegeben (auf der Blockchain bewegt, nicht unbedingt als Zahlung)”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Bei gleichem Bitcoin-Betrag” does not distinguish the total quantity used for the comparison from the amount in an individual coin. The comparison is between groups with equal total quantities of Bitcoin, not coins of equal size.",
+   "fix": "Replace “bei gleichem Bitcoin-Betrag” with “bezogen auf dieselbe Gesamtmenge an Bitcoin je Größenklasse”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“Darauf wartet, ausgegeben zu werden” defines a coin without explaining the technical sense of “ausgegeben”. A reader can take the subsequent finding to be about purchases rather than movements on the blockchain.",
+   "fix": "Replace the first sentence with “Ein Coin ist hier ein einzelnes Stück Bitcoin, das noch nicht ausgegeben wurde. Ausgegeben heißt hier: auf der Blockchain bewegt, nicht unbedingt als Zahlung.”",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Mit einer anderen Aufteilung der Daten” suggests dividing the same data into different groups. “A different cut of the data” can also mean testing a differently selected subset.",
+   "fix": "Möchten Sie das für einen anderen Zeitraum oder anhand einer anderen Auswahl oder Aufschlüsselung der Daten prüfen lassen?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 15,
+   "problem": "“Werktage” can include Saturdays in German, which changes which days count toward the 2-to-3-business-day estimate.",
+   "fix": "Replace “2 bis 3 Werktage” with “2 bis 3 Geschäftstage”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Umfang und endgültige Gebühr” applies “endgültig” only to the fee, while the English says the final scope is agreed in writing.",
+   "fix": "Der endgültige Umfang und die Gebühr werden schriftlich vereinbart.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Umfang der Angebote” reads as a general description of what the offers cover, rather than identifying the different sizes of analysis that readers can choose from.",
+   "fix": "<a href=\"/work-with-us/\">Leistungsstufen und Beispielfragen ansehen</a>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "The bracketed German title omits “In 2014–25”, so it loses the period of the finding even though the linked English title retains it.",
+   "fix": "Geschrieben auf Grundlage der Studie <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 wurden große Bitcoin-Coins öfter ausgegeben, zuletzt war der Unterschied aber geringer], 14. Dezember 2026.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -82,7 +202,22 @@
   "F3": "rejected: the sentence follows the English \"waiting to be spent\"; the glossary gloss is wording preference, not a number, limit, hedge or result claim",
   "F5": "rejected: \"große Besitzer\" follows the English \"big holders\"; meaning preserved",
   "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
-  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F8": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F9": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F10": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F11": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F12": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F7": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
+  "F13": "fixed: segment 2 now says \"je gleichem Gesamtbetrag\", so the 39-fold comparison is per equal total amount of each size group and not per coin",
+  "F14": "rejected: segment 2 renders \"spent\" with the glossary verb \"ausgegeben\" and the description is length-limited; the English description says \"spent\" too, and the audit rules forbid adding an explanation the English does not contain",
+  "F15": "fixed: segment 8 now says \"bei gleichem Gesamtbetrag an Bitcoin je Größengruppe\", so the groups have equal total amounts and not equal coin sizes",
+  "F16": "rejected: segment 8 says \"ein einzelnes Stück Bitcoin, das darauf wartet, ausgegeben zu werden\" and uses the glossary verb \"ausgeben\" exactly as the English \"waiting to be spent\" does; the study page itself carries the definition of spending, and a gloss added here would be an explanation the English does not have",
+  "F17": "fixed: segment 13 now says \"anhand eines anderen Datenausschnitts\" for \"a different cut of the data\"",
+  "F18": "fixed: segment 15 now says \"2 bis 3 Geschäftstage\" instead of \"Werktage\" (which can include Saturdays)",
+  "F19": "fixed: segment 15 now says \"Der endgültige Umfang und die Gebühr werden schriftlich vereinbart\", so \"final\" covers the scope too; the fee statement is unchanged",
+  "F20": "fixed: segment 15 link text now says \"Größen und Beispielfragen ansehen\" for \"See the sizes and example questions\", the same wording as the other German page that carries this link",
+  "F21": "rejected: segment 16 cannot repeat the period in the German title: the English title in the link just before the bracket already gives \"2014–25\", and the number check requires every number in digits to appear in the translation exactly as often as in the English, so repeating the years in the bracket makes the page fail"
  },
  "carried_over": [
   {
@@ -92,7 +227,8 @@
    "delta": [
     2
    ],
-   "reason": "Reworded card text (PR 1194)"
+   "reason": "Reworded card text (PR 1194)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "3ea889ee6338a01a045bcd09f5edd9d09218ba0f0937eb301e385d13f9f606ba",
@@ -102,7 +238,8 @@
     8,
     13
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "6502490d1605cbce3638232f65a41c9aba13f2114d3a1f1bc0b42c7ff0db2f5f",
@@ -111,7 +248,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "5d081d9523b56d8f38d4f23a27b688a07b25f0859fe96c3ca940dddd07e47d82",
@@ -122,7 +260,96 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "407d08026881f490496ca05d220a3ace8e5cd6a73953e08f0f94e69a1b1d749f",
+   "date": "2026-12-28",
+   "segments": 6,
+   "delta": [
+    2,
+    8,
+    13,
+    14,
+    15,
+    16
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  }
+ ],
+ "read_segments": [
+  "44e33a190102",
+  "b60d708508d0",
+  "07674c4c87b2",
+  "ebaad0ace6cc",
+  "32117a3da997",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "80be1357d6d9",
+  "4ef529c93f7d",
+  "5b202f0e1f86",
+  "645a29a2ee0b",
+  "7f1047c462e9",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "f93d82af9e6d",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    13,
+    14,
+    15,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12180,
+   "tokens_out": 2520,
+   "cost_usd": 0.0248,
+   "verdict": "Only after the fixes below. The standalone description needs to make clear what is counted as spending, and the revised text needs to preserve the turnaround unit and the years in the cited study title.",
+   "findings": [
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    13,
+    14,
+    15,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12322,
+   "tokens_out": 3676,
+   "cost_usd": 0.0307,
+   "verdict": "Only after the fixes below. The comparison needs to make clear that it uses the same total quantity of Bitcoin in each size group and counts movements, not necessarily payments. The offer wording and the period in the cited study title also need correction.",
+   "findings": [
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21"
+   ]
   }
  ]
 }

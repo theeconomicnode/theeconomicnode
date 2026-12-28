@@ -24,3 +24,35 @@ Only after the fixes below. The description omits the comparison behind the 39-f
 ## Could not verify
 
 - The end of the English description in segment 2 after “Big coins still.”
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Publish as a labelled translation only after the fixes below.
+
+- **F7** (major, segment 2): In the standalone description, “coin'lerdeki bitcoin … harcandı” leaves “coin” unexplained and can make “harcandı” sound like a payment. The comparison is between how often bitcoin in the two size groups moved, whether or not a payment occurred.  
+  Proposed fix: On iki yıl boyunca, en az 100 bitcoin içeren coin'lerdeki (ayrı bitcoin parçalarındaki) bitcoin, en küçük coin'lerdeki bitcoine göre yaklaşık 39 kat daha sık harcandı (yani ödeme olsun olmasın blokzincirde taşındı).
+- **F8** (major, segment 15): “Boyutlara” reads as physical dimensions rather than the available scopes of commissioned analyses.  
+  Proposed fix: <a href="/work-with-us/">Analiz kapsamı seçeneklerine ve örnek sorulara bakın</a>
+- **F9** (major, segment 16): “Çalışmadan yazıldı” can be read as “written without studying,” rather than saying that the answer is based on the cited study.  
+  Proposed fix: Bu yanıt şu çalışmaya dayanıyor:
+- **F10** (critical, segment 16): “On iki yıl boyunca” gives only a duration and drops the specific years “2014–25” from the translated study title.  
+  Proposed fix: Replace “On iki yıl boyunca” with “2014–25 döneminde” in the bracketed title.
+- **F11** (major, segment 16): “Daha çok harcandı” can be read as saying that a greater amount of bitcoin was spent, whereas the study title refers to more frequent spending.  
+  Proposed fix: Replace “daha çok harcandı” with “daha sık harcandı” in the bracketed title.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 15, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The standalone description needs to make the comparison clear without implying that the coins were used for payments. The body needs the same distinction between movement and payment, and the cited study’s Turkish title needs its date range restored.
+
+- **F12** (critical, segment 2): “eşit miktarlar için” leaves the basis of the 39-fold comparison unclear: the rates are compared for equal total amounts of bitcoin, not equal numbers of coins or coins of equal size.  
+  Proposed fix: Replace “eşit miktarlar için” with “eşit toplam bitcoin miktarları esas alındığında”.
+- **F13** (major, segment 2): In the standalone description, “100 bitcoin veya daha büyük coin'ler” leaves “coin” unexplained and does not clearly say that the threshold is the amount in each coin. “incelenen en küçüklerden” leaves the comparison group implicit, and “harcandı” can be read as payment rather than movement on the blockchain.  
+  Proposed fix: Use “en az 100 bitcoin içeren coin'ler (ayrı bitcoin parçaları)” for the large coins, “incelenen en küçük bitcoin coin'lerine göre” for the comparison group, and “harcandı (yani zincir üzerinde taşındı)” for the measured event.
+- **F14** (major, segment 8): “harcanmayı bekleyen” and “harcandı” lack the required gloss. A reader could take the measured events to be payments, although moving a coin on the blockchain counts without a payment.  
+  Proposed fix: Replace the opening sentence with “Burada coin, harcanmayı bekleyen ayrı bir bitcoin parçasıdır. Harcanmak, zincir üzerinde taşınmak demektir; bunun bir ödeme olması gerekmez.”
+- **F15** (critical, segment 16): “[Büyük bitcoin coin'leri daha sık harcandı, ama son dönemde fark azaldı]” drops “In 2014–25” from the Turkish title. The publication date after the title does not supply the study period.  
+  Proposed fix: Replace the bracketed title with “[2014–25'te büyük bitcoin coin'leri daha sık harcandı, ama son dönemde fark azaldı]”. Keep the linked English title and publication date unchanged.

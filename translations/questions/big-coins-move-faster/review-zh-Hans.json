@@ -1,8 +1,8 @@
 {
  "page": "/questions/big-coins-move-faster/",
  "lang": "zh-Hans",
- "translation_sha256": "1e9a0240846256ea12fd2f172447ab1ae0039841c81a0f3467b5cd505f22a59a",
- "source_sha256": "2ef49ae827d52bfda5cc2bdd1d4f79a84e088302f54971de9dce0772ef0ec006",
+ "translation_sha256": "9631dd1751d37c440d4ba04e8ead42ff7800155f381a3bbab1d88119e842b1a0",
+ "source_sha256": "f82399e93a0f574f119af659fb9307986e72dd9ef688cf94da470bcf37a7fb43",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -106,6 +106,62 @@
    "segment": 13,
    "problem": "“十二年间” replaces the explicit study period “2014–25” with an unanchored duration. “被花费得更多” can also suggest a greater amount rather than a higher frequency, and the translated title does not identify the coins as Bitcoin coins.",
    "fix": "根据研究 <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 年，比特币的大额币更常被花费，但近来差距缩小了]写成，2026 年 12 月 14 日。"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“约为最小额币的 39 倍” makes the comparison read as one between bitcoin in large coins and the smallest coins themselves. The English compares the spending frequency of the bitcoin contained in each group.",
+   "fix": "约为金额最小的币中比特币被花费频率的 39 倍。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “大额币” does not tell a general reader what counts as one coin, and “被花费” can be read as payment rather than transfer.",
+   "fix": "Replace “100 比特币及以上的大额币中的比特币，被花费” with “单枚含 100 比特币或以上的币（一枚币是一份独立的比特币）中的比特币，被花费（即被转移，不一定是支付）”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“近来这一差距小得多。大额币仍然动得更快” can be read as a claim about current activity rather than the recent part of the study period. “动得更快” can also sound like transfers took less time, rather than that transfers occurred more often.",
+   "fix": "在研究涵盖的最近一段时间内，这一差距小得多，但大额币被转移的频率仍然更高。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“针对比特币公开区块链” makes the blockchain itself sound like the subject of every commissioned analysis. The English identifies it as the source used to investigate each question.",
+   "fix": "我们使用比特币公开区块链上的数据开展分析，每项分析只研究一个问题。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 2,
+   "problem": "Read on its own, “大额币被花费” can sound like large denominations were used to make purchases. The description does not explain that a 币 is a separate piece of bitcoin and that 被花费 counts transfers, not necessarily payments.",
+   "fix": "十二年间，按相同的比特币数额比较，单枚含有至少 100 比特币的币（即一份独立的比特币）被花费（即被转移，不一定是支付）的频率，约为检验中单枚金额最小的那组币的 39 倍。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“一份等待被花费的比特币” can mean an unspecified portion of bitcoin. It leaves out the distinction that a coin is one separate piece, which the same definition in segment 6 preserves with “一份独立的比特币”.",
+   "fix": "这里的币是等待被花费（即被转移，不一定是支付）的一份独立的比特币。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 14,
+   "problem": "“每次只回答一个问题” says each analysis answers a question. “One-question analyses” limits the scope to one question without promising that the analysis will answer it.",
+   "fix": "我们用比特币公开区块链的数据做分析，每次只研究一个问题。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -122,7 +178,14 @@
   "F11": "rejected: number check: the English link text \"In 2014–25, big coins were spent more, but less so lately\" already carries the years, and repeating 2014–25 in the Chinese gloss doubles the digits and fails the check",
   "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
-  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F15": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F12": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
+  "F13": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
+  "F14": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
+  "F16": "fixed: description (segment 2) now says 被花费（即转移，不一定是支付）and 单枚 100 比特币及以上的大额币, so 币 and 被花费 cannot be read as purchases with large denominations",
+  "F17": "fixed: segment 8 now defines the coin as 一份独立的比特币 and adds 即被转移，不一定是支付, matching segment 6",
+  "F18": "fixed: segment 14 now says 每次只针对一个问题 instead of 每次只回答一个问题; it limits scope and no longer promises an answer"
  },
  "carried_over": [
   {
@@ -132,7 +195,8 @@
    "delta": [
     2
    ],
-   "reason": "Reworded card text (PR 1194)"
+   "reason": "Reworded card text (PR 1194)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "5e637e917422c17e88af68899c77c745d521d19a4cd6df52694f9c9fc612dff4",
@@ -143,7 +207,8 @@
     6,
     8
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "ba32b6b67a83b12080f28f6f6d313b44b73e054dc52a214661f98646950e8f3b",
@@ -154,7 +219,8 @@
     6,
     8
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "ba32b6b67a83b12080f28f6f6d313b44b73e054dc52a214661f98646950e8f3b",
@@ -163,7 +229,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "d47f532ea94c653b5fe152d03891c86c42718bc224c6517acc04519a00409e57",
@@ -174,7 +241,82 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "1e9a0240846256ea12fd2f172447ab1ae0039841c81a0f3467b5cd505f22a59a",
+   "date": "2026-12-28",
+   "segments": 3,
+   "delta": [
+    2,
+    8,
+    14
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  }
+ ],
+ "read_segments": [
+  "44e33a190102",
+  "b60d708508d0",
+  "07674c4c87b2",
+  "ebaad0ace6cc",
+  "32117a3da997",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "80be1357d6d9",
+  "4ef529c93f7d",
+  "5b202f0e1f86",
+  "645a29a2ee0b",
+  "7f1047c462e9",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "f93d82af9e6d",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    6,
+    8,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12124,
+   "tokens_out": 4277,
+   "cost_usd": 0.0335,
+   "verdict": "Only after the fixes below. The description needs to make clear what the 39-fold comparison measures, and the recent-period finding needs to stay within the period studied.",
+   "findings": [
+    "F12",
+    "F13",
+    "F14",
+    "F15"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    14
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12281,
+   "tokens_out": 1598,
+   "cost_usd": 0.0203,
+   "verdict": "Only after the fixes below. The standalone description needs to distinguish transfers from payments, the repeated definition of a coin needs to identify it as a separate piece of bitcoin, and the service description should not imply that every analysis yields an answer.",
+   "findings": [
+    "F16",
+    "F17",
+    "F18"
+   ]
   }
  ]
 }

@@ -38,3 +38,11 @@ Only after the fixes below. The Hindi needs to identify the downloadable study d
 ## Could not verify
 
 - The Hindi heading corresponding to “What it doesn't show” is not supplied, so the exact section reference required in segment 44 could not be verified.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [29] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Yes. Segment 29 is faithful enough to publish as a labelled translation.
+
+None.

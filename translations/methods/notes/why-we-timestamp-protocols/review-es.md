@@ -19,3 +19,18 @@ Only after the fixes below. The title omits the time element, the description ca
 
 - Segment 9: “Output size” does not specify whether it means the output amount or its size in bytes. The intended measure cannot be determined from the excerpt.
 - Segments 24–25: The two OpenTimestamps commands are described but not supplied, so their preservation could not be checked.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [1, 4, 5, 6, 8, 12, 19, 24, 38, 39, 42, 45, 51, 52, 55, 60] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The translation needs to make clear which data stayed out of exploration, what readers can check against Bitcoin’s public record, and which run each late timestamp followed.
+
+- **F4** (major, segment 19): «Datos reservados fuera de la exploración» can read as saying that the data were set aside outside the exploratory phase, rather than that they were kept out of the exploration. That distinction matters for the strength of the confirmation.  
+  Proposed fix: Algunos estudios posteriores usaron datos que se habían reservado y no se habían utilizado en la exploración.
+- **F5** (major, segment 38): «Comprobarlos con Bitcoin» presents Bitcoin as the tool used to check the materials without making clear that its public record is what readers check them against.  
+  Proposed fix: de modo que cualquiera puede cotejarlos con el registro público de Bitcoin.
+- **F6** (major, segment 38): «How our methods work» is descriptive link text, not a cited title. Leaving it in English and putting the Spanish outside the link leaves the link itself without a Spanish label.  
+  Proposed fix: Consulte <a href="/methods/">cómo funcionan nuestros métodos</a> para conocer todas las etapas que sigue cada estudio.
+- **F7** (critical, segment 39): In «solo después de la ejecución» and «antes o después de la ejecución», the repeated definite singular can point back to the second study’s run. The disclosure is about when each protocol was timestamped relative to its own run.  
+  Proposed fix: Varios otros protocolos congelados desde el 10 de diciembre también recibieron su sello de tiempo solo después de su respectiva ejecución. El 13 de diciembre añadimos todos los protocolos que habíamos congelado hasta entonces a nuestro registro contable público de protocolos, con sus fechas reales y una indicación de si el sello de tiempo de cada protocolo era anterior o posterior a la ejecución correspondiente; no se cambió ninguna fecha.

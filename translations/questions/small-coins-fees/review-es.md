@@ -29,3 +29,20 @@ Only after the fixes below. The title and repeated heading ask for a count rathe
 
 - Segment 2: The English description ends mid-sentence at “That shows where”. The Spanish has no counterpart for that fragment; the complete English sentence is needed to verify and translate it.
 - Segment 8: The excerpt does not specify what “in advance” is relative to. It does not establish whether the years were selected in advance or whether the checks were specified in advance.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The description needs to state explicitly that the comparison is with all bitcoin in 2025, and the offer needs to distinguish the data used, the materials delivered, and the available scopes of work.
+
+- **F9** (critical, segment 2): “Tenían menos del medio por ciento del bitcoin” leaves the denominator implicit. The English says “all bitcoin that year.” Use “contenían,” as in segment 8, to describe how much bitcoin was in those coins.  
+  Proposed fix: En 2025, a las monedas de menos de 0.01 bitcoin se les asignó cerca del 57 % de las comisiones de Bitcoin, aunque ese año contenían menos del medio por ciento de todo el bitcoin.
+- **F10** (major, segment 13): “En otro periodo” can mean running the test at a different time rather than testing data for a different period. “Otro recorte de los datos” suggests trimming the data rather than selecting a different slice.  
+  Proposed fix: ¿Quiere que esto se ponga a prueba para otro periodo o con otra selección de los datos?
+- **F11** (major, segment 14): “Sobre la cadena de bloques pública de Bitcoin” can make the blockchain sound like the subject of every commissioned analysis. The English identifies it as the source of the data used for the analyses.  
+  Proposed fix: Hacemos análisis de una sola pregunta con datos de la cadena de bloques pública de Bitcoin.
+- **F12** (major, segment 14): “Con una nota breve del método, los datos y el código” does not explicitly say that all three materials are delivered. It also replaces the glossary term “nota metodológica.”  
+  Proposed fix: Un análisis enfocado aborda una sola pregunta con un solo método que se indica expresamente. Se entrega con una nota metodológica breve, los datos y el código.
+- **F13** (major, segment 15): “Vea los tamaños” does not tell Spanish readers that “sizes” refers to the available scopes of commissioned work.  
+  Proposed fix: <a href="/work-with-us/">Consulte las opciones de alcance y las preguntas de ejemplo</a>

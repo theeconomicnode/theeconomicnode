@@ -22,3 +22,12 @@ Only after the fixes below. The translation omits a citation capability, blurs w
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Publish as a labelled translation only after the fix below.
+
+- **F6** (major, segment 2): In the standalone description, “bulguları sınırlarıyla alıntılayıp atıf yapın” does not clearly say that the quotations should include the findings’ research limitations, and “atıf yapın” leaves the object of the citations unstated.  
+  Proposed fix: Çalışmalarda arama yapmak, bulguları sınırlılıklarıyla birlikte alıntılamak ve bu bulgulara atıfta bulunmak için Claude, ChatGPT ya da bir kodlama asistanını Bitcoin ekonomisi araştırmamıza bağlayın.

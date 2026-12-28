@@ -136,3 +136,169 @@ Only after the fixes below. The Japanese drops scope from several cited titles a
 ## Could not verify
 
 - The linked Japanese study pages, methods pages, and protocols were not supplied, so I could not verify that their published Japanese titles, headings, and result labels match the wording quoted on this glossary page, including 「方法と全結果」 and the outcome examples in segment 291.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [11, 193, 194, 195, 196, 198, 200, 202, 204, 206, 312, 313, 314, 315, 317, 319, 321, 323, 325, 326, 327, 328, 329, 331, 333, 335, 339, 393, 394, 395, 396, 398, 400, 402, 404, 406, 410, 419, 420, 421, 422, 424, 426, 428, 430, 432, 445, 446, 447, 448, 450, 452, 454, 458, 527, 533] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.08.
+
+Only after the fixes below. Several segments change what the measures count or compare: fee amounts become counts of fees, coins newly below a cost threshold appear to cross above it, and a percentile weighted by block space reads like a boundary at a physical position in a block.
+
+- **F63** (major, segment 193): 「コインの大きさ別」 does not name Bitcoin or make clear that the groups are by monetary value. 「保有の割合」 also leaves the denominator unclear.  
+  Proposed fix: ビットコインのコインの金額別：手数料総額に占める割合 ÷ 保有総額に占める割合<a class="perm" href="#fee-share-to-held-share-ratio" aria-label="Link to Fee share to held share, by coin size">#</a>
+- **F64** (major, segment 194): The accessible label repeats 「コインの大きさ」 and 「保有の割合」 without identifying Bitcoin or the denominator.  
+  Proposed fix: 「ビットコインのコインの金額別：手数料総額に占める割合 ÷ 保有総額に占める割合」へのリンク
+- **F65** (critical, segment 196): 「ビットコイン100枚につき1枚を保有」 makes the coins the holders and treats the bitcoin share as a count of whole coins. 「手数料でも100件につき1件」 counts fee events rather than a share of total fees. 「予想できます」 also loses the tentativeness of “you might expect.”  
+  Proposed fix: あるグループのコインがビットコイン全体の量の100分の1を占めるなら、手数料総額に占めるそのグループの割合も100分の1だと思うかもしれません。この数値は、手数料総額に占める実際の割合が、その予想の何倍だったかを示します。100なら100倍です。
+- **F66** (critical, segment 198): 「それらのコインが保有されているビットコイン全体に占める割合」 does not specify that the denominator uses the amount of bitcoin contained in those coins, not their number.  
+  Proposed fix: 暦年ごとに、その年のトランザクションの手数料総額のうち、0.01 ビットコイン未満のコインに割り当てられた分の割合を求めます。それを、保有されているビットコインの総量のうち、それらのコインに含まれる量が占める割合で割ります。各トランザクションの手数料は、そこで使われた各コインの金額に比例して配分します。保有額は各ブロックの終了時点で集計し、その年の平均を取ります。
+- **F67** (major, segment 200): The inline formula has been translated despite the preservation requirement. In particular, 「コインに保有された価値」 obscures that the formula uses the value contained in those coins.  
+  Proposed fix: <code class="f">R = (fees assigned to coins under 0.01 BTC ÷ all fees) ÷ (time-weighted value held in coins under 0.01 BTC ÷ all value held)</code>
+- **F68** (major, segment 202): 「使われた分を数え」 can read as counting the quantity of bitcoin used. The contrast is between fees associated with coins when they are used and the amount of bitcoin present while coins sit unused.  
+  Proposed fix: コインは所有者ではなく、手数料はトランザクションに属します。手数料の側ではコインが使われたときの手数料の配分を集計し、保有の側では使われずに残っているビットコインの量を集計します。そのため、この比は一人あたりの手数料負担を表すものではありません。
+- **F69** (critical, segment 204): 「価値よりはるかに多くの手数料を負担している」 says that the fees exceed the coins' value and makes the coins bear the cost. The comparison is between two shares. The cited study's English title is also missing.  
+  Proposed fix: <a href="/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/">On Bitcoin, small coins carry far more fees than value</a> [ビットコインでは、少額のコインに割り当てられた手数料の割合が、それらのコインが保有総額に占める割合をはるかに上回ります]
+- **F70** (major, segment 312): 「明らかになったマルチシグの割合」 can be read as the proportion of all multisig locks that were revealed. The measure is the share of single-coin spends that revealed a multisig lock. The heading also does not identify Bitcoin or monetary size.  
+  Proposed fix: ビットコインのコインの金額別：単独使用で複数の鍵を指定するロック（マルチシグ）が見えた割合<a class="perm" href="#revealed-multisig-share" aria-label="Link to Revealed multisig share, by coin size">#</a>
+- **F71** (major, segment 313): The accessible label repeats 「明らかになったマルチシグの割合」, leaving unclear what the rate is a share of.  
+  Proposed fix: 「ビットコインのコインの金額別：単独使用で複数の鍵を指定するロック（マルチシグ）が見えた割合」へのリンク
+- **F72** (major, segment 317): 「大きさの帯」 and 「単独のコインの使用」 obscure the grouping by monetary value and the restriction to spends that use one coin on its own. 「使用は一回ずつ数えます」 does not clearly identify each spend as one observation.  
+  Proposed fix: 期間と金額帯ごとに、コインが単独で使われた事例のうち、使用時に明らかになったロックを、研究で用いた凍結済みの分類器がマルチシグ（2-of-2、2-of-3、その他の m-of-n の型）に分類した事例の割合を求めます。金額帯はコインのビットコイン建ての金額で分けます。0.01 未満、0.01 から 0.1、0.1 から 1、1 から 10、10 から 100、100 以上です。使用一回につき一件と数えます。
+- **F73** (major, segment 319): The inline formula has been translated. 「マルチシグが明らかになった帯 b」 can also attach the revelation to the band rather than to the individual spends in that band.  
+  Proposed fix: <code class="f">share(b, era) = single-coin spends in band b revealing multisig ÷ single-coin spends in band b</code>
+- **F74** (critical, segment 321): 「最も大きくなります」 reads as a predicted increase rather than a limitation most relevant to the named period. 「保有そのものではなく」 also leaves unclear that a coin is not the same unit as a holder's holdings.  
+  Proposed fix: 読み取るのは記録されたロックの条件であり、実際の署名に何本の鍵が使われたかではありません。Taproot によってマルチシグでの使用が見えなくなることがあり、その影響が最も大きかったのは 2023 年から 2025 年です。一つのコインは、保有者ごとの保有分とは別の単位です。観察できるのは使われたコインだけです。
+- **F75** (critical, segment 323): 「より多くの鍵が必要」 changes how many keys the lock specifies into how many keys are required to authorize a spend. Those counts can differ. 「大きなコイン」 also leaves the basis for size unclear.  
+  Proposed fix: <a href="/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/">Do bigger Bitcoin coins have locks with more keys?</a> [金額の大きいビットコインのコインでは、ロックに指定されている鍵の本数が多いのでしょうか]
+- **F76** (major, segment 326): 「切りのいい金額（偶然分を除いたもの）」 sounds like a monetary amount adjusted for chance. It is the share of coins near a round amount that is adjusted.  
+  Proposed fix: ある通貨で切りのよい金額に近いビットコインのコインの割合（偶然分を差し引いた値）<a class="perm" href="#round-in-currency-net" aria-label="Link to Round in a currency (net of chance)">#</a>
+- **F77** (major, segment 327): The accessible label calls the measure 「切りのいい金額」 rather than the chance-adjusted share of coins near such an amount.  
+  Proposed fix: 「ある通貨で切りのよい金額に近いビットコインのコインの割合（偶然分を差し引いた値）」へのリンク
+- **F78** (critical, segment 329): 「偶然だけで生じる数」 reads as an actual number caused by chance. The study subtracts an expected count, not a count of coins identified as coincidental.  
+  Proposed fix: 数えたコイン100枚あたり、ある通貨で切りのよい金額（500や5,000など）に近いコインの枚数から、偶然だけでも見込まれる枚数を差し引いた値です。
+- **F79** (critical, segment 331): 「1、2、2.5、5 × 10ⁿ 単位」 can be read as multiplying only 5 by 10ⁿ. Also, 「切りのいい数字の 1% 以内にあるコイン」 fails to state clearly that the 1% test is on the coin's converted monetary amount.  
+  Proposed fix: 通貨と金額帯ごとに、その日の価格で換算した金額が、切りのよい金額（1、2、2.5、5 のいずれかに 10ⁿ を掛けた通貨単位数）から 1% 以内にあるコインの数を求めます。そこから偶然だけで見込まれる数を引き、対象となるコイン全体に対する割合で表します。ドル以外の通貨では、ドル換算で切りのよい金額に近いコインや、0.001 ビットコインの切りのよい倍数に近いコインを先に除きます。
+- **F80** (major, segment 333): The inline formula has been translated. 「日と切りのいい点について」 and 「対象の出力」 make the scope of the sum and the denominator less clear.  
+  Proposed fix: <code class="f">Σ over days and round points (near(±1%) − background(3–5% either side) × usable near ÷ background width) ÷ eligible outputs</code>
+- **F81** (critical, segment 335): 「ドルに似た金額」 omits the operative condition: the amounts are close to round dollar amounts. 「各通貨の窓」 also obscures which part of the tested range the chance estimate corrects for.  
+  Proposed fix: 数えているのはコインであり、支払いではありません。これは偶然だけで見込まれる数を上回る分であり、当サイトが特定したコインの枚数ではありません。ドル換算で切りのよい金額に近いコインを除くと、各通貨で判定に使う金額範囲の一部が対象外になります。偶然だけで見込まれる数の推定では、その分を補正します。
+- **F82** (major, segment 393): 「加えるコスト」 does not tell the reader what the coin is added to, and 「コインの持つ価値」 uses holding language for the coin itself. The heading also omits Bitcoin.  
+  Proposed fix: トランザクションに入力として加える手数料が、コイン自体の金額を上回るビットコインのコインの割合<a class="perm" href="#share-of-coins-costing-more-than-they-hold" aria-label="Link to Share of coins costing more to add than they hold">#</a>
+- **F83** (major, segment 394): The accessible label repeats 「加えるコスト」 without identifying the action or Bitcoin.  
+  Proposed fix: 「トランザクションに入力として加える手数料が、コイン自体の金額を上回るビットコインのコインの割合」へのリンク
+- **F84** (critical, segment 396): 「新たにその線を超える」 suggests that coin value crosses above the fee, the opposite of the measured condition. 「それらのコインが持つビットコイン全体に対する割合」 also obscures that the second share is an amount of bitcoin, not a coin count.  
+  Proposed fix: 署名の種類と手数料率ごとに、コインの金額が、その種類の入力を一つトランザクションに加える手数料（手数料率に入力の仮想サイズを掛けたもの）以下であるコインの割合を求めます。ある一つのブロック時点の未使用のトランザクション出力の集合から数え、各計算ではすべてのコインに同じ固定手数料率を適用します。あわせて、ビットコイン全体の量のうち、それらのコインに含まれる量の割合も示します。また、すべてのコインを Taproot として評価した場合、または各コインをそれぞれの現在の種類で評価した場合と比べ、新たにコインの金額が追加手数料以下になるコインの割合も示します。
+- **F85** (critical, segment 398): As in segment 396, 「新たにその線を超える」 suggests crossing the threshold in the wrong direction, and 「それらのコインが持つビットコイン全体に対する割合」 obscures the share of the total bitcoin amount.  
+  Proposed fix: 署名の種類と手数料率ごとに、コインの金額が、その種類の入力を一つトランザクションに加える手数料（手数料率に入力の仮想サイズを掛けたもの）以下であるコインの割合を求めます。ある一つのブロック時点の未使用のトランザクション出力の集合から数え、各計算ではすべてのコインに同じ固定手数料率を適用します。あわせて、ビットコイン全体の量のうち、それらのコインに含まれる量の割合も示します。また、すべてのコインを Taproot として評価した場合、または各コインをそれぞれの現在の種類で評価した場合と比べ、新たにコインの金額が追加手数料以下になるコインの割合も示します。
+- **F86** (major, segment 400): The inline formula's named expression and arguments have been replaced with 「割合(方式, 手数料率)」. Preserve the source inline code verbatim.  
+  Proposed fix: <code class="f">share(scheme, fee rate) = #coins with value &lt;= fee rate x input virtual size / #coins at the snapshot (coins inside a value band placed evenly on a log scale)</code>
+- **F87** (critical, segment 402): 「手数料は一つの固定価格」 says that the fee amount is fixed. The analysis fixes the fee rate; the fee amount still depends on the virtual size of the added input.  
+  Proposed fix: 手数料率は一つの固定値を使います。
+- **F88** (major, segment 404): The cited study's exact English title is missing. 「小さなコインが持つ価値」 also makes monetary size unclear and casts the coins as holders.  
+  Proposed fix: <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold?</a> [ビットコインで新しい署名方式を使うと、ごく少額のコインの金額を上回る手数料がかかるのでしょうか]
+- **F89** (major, segment 410): 「出力が一つまたは二つ」 replaces the source's plain-language reference to amounts with technical jargon. 「これを使っています」 also leaves it unclear whether the main figures use the transactions or the bitcoin pieces they create.  
+  Proposed fix: 送り出すビットコインを、一つまたは二つの金額のまとまりとして作るトランザクションです。切りのよい金額に関する主な数値は、こうしたトランザクションを対象にしています。
+- **F90** (major, segment 419): 「六承認への集中」 can be read as a concentration of approvals rather than a concentration of coin use around a confirmation milestone.  
+  Proposed fix: ビットコインの六承認前後におけるコイン使用の集中（作成から六・七ブロック後）<a class="perm" href="#six-confirmation-bunching" aria-label="Link to Six-confirmation bunching">#</a>
+- **F91** (major, segment 420): The accessible label 「六承認への集中」 does not say what activity is concentrated.  
+  Proposed fix: 「ビットコインの六承認前後におけるコイン使用の集中（作成から六・七ブロック後）」へのリンク
+- **F92** (major, segment 422): 「前後の年齢」 sounds like human age and does not clearly refer to coin-use counts at the surrounding numbers of blocks since creation.  
+  Proposed fix: 作成から六ブロック後または七ブロック後に使われたコインの数が、その前後の経過ブロック数での使用枚数から見込まれる数をどれだけ上回ったかを、パーセントポイントで示します。
+- **F93** (major, segment 424): 「年齢が五と八」 and 「プラセボ年齢の 4、9、10、11」 do not clearly identify the comparison and control values as numbers of blocks since a coin was created.  
+  Proposed fix: 年ごと、または月ごとに、作成から六ブロック後と七ブロック後に使われたコインの数が、五ブロック後と八ブロック後の使用枚数から見込まれる数をどれだけ上回るかを求めます。そこから、作成から 4、9、10、11 ブロック後を対照として同じ方法で測った超過分を差し引きます。対照に使うのは、使用の集中が予想されない経過ブロック数です。
+- **F94** (major, segment 426): The inline formula's mean operator has been rewritten as 「k = 4, 9, 10, 11 についての … の平均」. Preserve the source inline code verbatim.  
+  Proposed fix: <code class="f">W = 100 × [ (n6 + n7) ÷ (n5^(2/3) n8^(1/3) + n5^(1/3) n8^(2/3)) − 1 ] − mean over k in 4, 9, 10, 11 of 100 × [ n_k ÷ e_k − 1 ]</code>
+- **F95** (critical, segment 428): 「3 から 4 ポイント」 drops the percentage-point unit. 「2022 年から 2025 年にかけて … 低くなります」 can also read as a decline over time rather than a lower result under a different baseline during that period.  
+  Proposed fix: 数えているのはコインの使用であり、誰かの判断ではありません。結果は基準の取り方に左右されます。2022 年から 2025 年の期間では、別の基準で求めた値は 3 から 4 パーセントポイント低い値でした。一者がコインを大規模に自動で使うだけでも、使用の集中が生じることがあります。コインの金額と支払いの金額は別です。
+- **F96** (major, segment 452): The inline formula's operands and binning text have been translated, including 「切りのいい金額 × close_usd」. Preserve the source inline code verbatim.  
+  Proposed fix: <code class="f">round amount × close_usd, binned &lt;3,000; 3,000–10,000; 10,000–30,000; ≥30,000 dollars</code>
+- **F97** (major, segment 527): 「通常いくらの料率がかかったか」 blurs a fee rate with a total charge. 「安い側、中央、または高い側」 can also read as positions within a block rather than levels of the rate.  
+  Proposed fix: ビットコインのブロック内のスペースを使うのに、二週間の典型的な手数料率がどれくらいだったかを、低め・中間・高めのいずれかについて示します。
+- **F98** (critical, segment 533): 「ブロックスペース上の境界値」 reads as a boundary at a position in a block. The cutoffs are based on how much block space transactions occupy, so larger transactions receive more weight.  
+  Proposed fix: 示しているのは、ブロックスペースに対して提示された手数料率であり、利用者が合計でいくら支払ったかではありません。低い方と高い方の境目は、トランザクションを手数料率の順に並べ、それぞれが占めるブロックスペースの大きさを基準に決めます。そのため、占めるスペースが大きいトランザクションほど重みが大きくなります。
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 28, 30, 43, 45, 100, 102, 105, 106, 108, 110, 115, 116, 118, 120, 127, 128, 136, 146, 148, 156, 158, 164, 177, 186, 188, 193, 194, 196, 198, 204, 207, 208, 212, 222, 228, 243, 249, 257, 261, 262, 266, 273, 274, 276, 284, 296, 305, 312, 313, 314, 321, 323, 326, 327, 329, 331, 333, 335, 357, 373, 393, 394, 396, 398, 402, 404, 419, 421, 428, 442, 452, 468, 471, 472, 474, 485, 486, 488, 502, 517, 527, 529, 533, 542, 544, 550] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.08.
+
+Only after the fixes below. The translated study titles repeatedly omit the study period or specify a different subject from the one indicated by the link. Several glossary entries also change how a measure is calculated, what is counted, or what the evidence can establish.
+
+- **F99** (major, segment 43): 「当サイトの使用に関する研究」 reads as a study of how this website is used, rather than the site's study of coin spending.  
+  Proposed fix: コインの作成時期を割り当てる簡便な方法です。当サイトではコインの使用に関する研究で当初この方法を使い、その後、別の方法に置き換えました。
+- **F100** (critical, segment 102): The Japanese title beginning 「金額の大きい」 omits 「2014–25」, the period of the finding. Keeping the dates in the English link does not supply them in the Japanese title.  
+  Proposed fix: Replace the bracketed translation with [2014–25 年、ビットコインでは金額の大きいコインのほうが使用率が高かったものの、最近はその差が縮まりました].
+- **F101** (major, segment 105): 「穏やかな日のチェック」 sounds like a check on days with calm weather or conditions generally, rather than a check restricted to days when Bitcoin's price was steady.  
+  Proposed fix: Replace the heading text before the anchor with 「区分 C1（ビットコインの価格が安定していた日だけで行うチェック）」.
+- **F102** (major, segment 106): 「穏やかな日のチェック」 does not identify the price condition in the link label.  
+  Proposed fix: 区分 C1（ビットコインの価格が安定していた日だけで行うチェック）へのリンク
+- **F103** (major, segment 110): 「穏やかな日」 obscures the price-based restriction used to confirm the crossover year and define the classes.  
+  Proposed fix: Replace 「穏やかな日で確認された」 with 「ビットコインの価格が安定していた日だけで確認された」, 「穏やかな日だけで集計したとき」 with 「価格が安定していた日だけで集計したとき」, and 「穏やかな日では」 in C2 and C3 with 「価格が安定していた日だけで見ると」.
+- **F104** (major, segment 136): 「区分が入れ替わる」 suggests that categories swap places. The English says an individual coin near a cutoff can move from one category to another.  
+  Proposed fix: 日々の終値を使うため、市場の動きが活発な日には、境界に近いコインが別の区分に移ることがあります。
+- **F105** (critical, segment 146): 「きりのよさを 10,000 sats 以上の単位で数えた」 does not clearly state what the threshold applies to. It is the increment used to classify coin amounts as round, not the unit in which the count is reported.  
+  Proposed fix: Replace the first two sentences of the quoted consequence with 「ドルの優位は、ビットコイン建てで 10,000 sats 以上の刻み幅を使い、その整数倍に当たる金額をきりのよい金額として数えた場合に限り、成り立ちます。1,000 sats 刻みで数えた結果は、見出しのそばに示します。」
+- **F106** (critical, segment 148): 「取っておいたデータでの確認」 does not say that the held-out data had not yet been used. That distinction is the reason the result is treated as a check on already explored data, not as held-out confirmation.  
+  Proposed fix: その研究ではデータをすでに探索していたため、研究ページでは、この区分を、まだ使っていないデータを取っておいて行う確認ではなく、すでに探索したデータに対する事前に定めたチェックとして扱います。
+- **F107** (critical, segment 158): 「さらに全年で平均した値で割ります」 explicitly averages the denominator across years before division. The ordinary reading of the English is to compute a ratio for each year and then average those ratios.  
+  Proposed fix: 年ごとに、その年に使い切られたコインの個数を、その金額帯にある未使用コインの日ごとの個数の年平均で割ります。その比率を各年について平均します。
+- **F108** (critical, segment 164): The Japanese title beginning 「金額の大きい」 omits the finding's 2014–25 period.  
+  Proposed fix: Replace the bracketed translation with [2014–25 年、ビットコインでは金額の大きいコインのほうが使用率が高かったものの、最近はその差が縮まりました].
+- **F109** (major, segment 177): 「ブロックの追加を遅らせる」 resolves the ambiguous “it” as block addition, whereas the link points to the timing of Bitcoin's mining-difficulty adjustment.  
+  Proposed fix: Replace the bracketed translation with [ビットコインのマイナーが協力すれば、採掘の難易度が調整される時期を遅らせることは可能でした。実際にそうしたのでしょうか。].
+- **F110** (major, segment 193): The heading says 「コイン」 without identifying Bitcoin, and 「保有総額」 leaves a reader encountering it alone to guess whose holdings make up the denominator. The denominator is the group's share of all bitcoin.  
+  Proposed fix: Replace the heading text before the anchor with 「ビットコイン：コインの金額帯別に見た、手数料総額に占める割合 ÷ ビットコイン全体の量に占める割合」.
+- **F111** (major, segment 194): The link label repeats the heading's unspecified 「保有総額」 and does not name Bitcoin.  
+  Proposed fix: 「ビットコイン：コインの金額帯別に見た、手数料総額に占める割合 ÷ ビットコイン全体の量に占める割合」へのリンク
+- **F112** (major, segment 222): 「結果として採用する検定」 makes the test itself sound like a result selected for adoption. The English refers to the test that will determine the result.  
+  Proposed fix: 検定の計画です。結果の判定に使う検定を実行する前に、計画を書き留めて固定します。
+- **F113** (major, segment 228): 「ブロックの追加を遅らせる」 resolves “it” as block addition, whereas the link points to the timing of the mining-difficulty adjustment.  
+  Proposed fix: Replace the bracketed translation with [ビットコインのマイナーが協力すれば、採掘の難易度が調整される時期を遅らせることは可能でした。実際にそうしたのでしょうか。].
+- **F114** (major, segment 243): 「ブロックの追加を遅らせる」 resolves “it” as block addition, whereas the link points to the timing of the mining-difficulty adjustment.  
+  Proposed fix: Replace the bracketed translation with [ビットコインのマイナーが協力すれば、採掘の難易度が調整される時期を遅らせることは可能でした。実際にそうしたのでしょうか。].
+- **F115** (major, segment 257): 「ブロックの追加を遅らせる」 resolves “it” as block addition, whereas the link points to the timing of the mining-difficulty adjustment.  
+  Proposed fix: Replace the bracketed translation with [ビットコインのマイナーが協力すれば、採掘の難易度が調整される時期を遅らせることは可能でした。実際にそうしたのでしょうか。].
+- **F116** (major, segment 261): 「ヌル（プラシーボ通貨）」 does not tell a Japanese general reader that these are constructed comparison currencies, not null results or actual currencies.  
+  Proposed fix: Replace the heading text before the anchor with 「為替レートをもとにした比較基準（対照用の架空の通貨）」.
+- **F117** (major, segment 262): The standalone link label 「ヌル（プラシーボ通貨）」 does not identify the constructed comparison currencies.  
+  Proposed fix: 「為替レートをもとにした比較基準（対照用の架空の通貨）」へのリンク
+- **F118** (major, segment 266): 「為替レート連動ヌル」 and 「16 個のヌル」 leave it unclear whether the 16 items are comparison cases or statistical results. The protocol computes the same measure under each comparison case.  
+  Proposed fix: Replace 「16 個の為替レート連動ヌル」 with 「為替レートをもとにした 16 個の比較基準」 and 「16 個のヌルそれぞれでの同じ指標」 with 「16 個の比較基準それぞれで求めた同じ指標」.
+- **F119** (critical, segment 284): The Japanese title beginning 「金額の大きい」 omits the finding's 2014–25 period.  
+  Proposed fix: Replace the bracketed translation with [2014–25 年、ビットコインでは金額の大きいコインのほうが使用率が高かったものの、最近はその差が縮まりました].
+- **F120** (major, segment 296): 「ブロックの追加を遅らせる」 resolves “it” as block addition, whereas the link points to the timing of the mining-difficulty adjustment.  
+  Proposed fix: Replace the bracketed translation with [ビットコインのマイナーが協力すれば、採掘の難易度が調整される時期を遅らせることは可能でした。実際にそうしたのでしょうか。].
+- **F121** (critical, segment 312): 「単独使用で」 adds a restriction to coins used alone that is not in the English heading. The heading also fails to identify the coins as Bitcoin coins.  
+  Proposed fix: Replace the heading text before the anchor with 「ビットコイン：コインの金額帯ごとに、複数の鍵を指定するロック（マルチシグ）が読み取れた割合」.
+- **F122** (critical, segment 313): The link label repeats the unsupported 「単独使用で」 restriction and omits Bitcoin.  
+  Proposed fix: 「ビットコイン：コインの金額帯ごとに、複数の鍵を指定するロック（マルチシグ）が読み取れた割合」へのリンク
+- **F123** (critical, segment 321): 「その影響が最も大きかった」 asserts that 2023–2025 had the greatest effect. The elliptical “most in 2023 to 2025” does not specify that comparison and may instead refer to a majority of multisig spends.  
+  Proposed fix: Clarify what “most” modifies before publication. If it means most multisig spends in those years were hidden, use 「Taproot では、マルチシグで使われても、そのことが見えない場合があります。2023 年から 2025 年には、マルチシグでの使用の大半が見えませんでした。」 If the period is being singled out without a majority claim, use 「Taproot によってマルチシグでの使用が見えなくなることがあり、特に 2023 年から 2025 年に当てはまりました。」
+- **F124** (major, segment 323): 「金額の大きいコインでは」 drops Bitcoin from the Japanese study title, so the question does not identify which coins it covers when read on its own.  
+  Proposed fix: Replace the bracketed translation with [ビットコインでは、金額の大きいコインほど、ロックに指定されている鍵の本数が多いのでしょうか].
+- **F125** (major, segment 326): The expanded heading refers to 「コイン」 without naming Bitcoin. A reader can mistake this for a measure of coins from the currency named in 「ある通貨」.  
+  Proposed fix: Replace the heading text before the anchor with 「ビットコイン：ある通貨で切りのよい金額に近いコインの割合（偶然分を差し引いた値）」.
+- **F126** (major, segment 327): The link label leaves it unclear that the units being counted are Bitcoin coins, while the currency is the one used to value them.  
+  Proposed fix: 「ビットコイン：ある通貨で切りのよい金額に近いコインの割合（偶然分を差し引いた値）」へのリンク
+- **F127** (major, segment 393): 「入力として加える手数料」 can be read as a fee added as an input. The coin is added as the input; the fee is the cost of doing so. The heading also does not name Bitcoin.  
+  Proposed fix: Replace the heading text before the anchor with 「ビットコイン：トランザクションに入力として加えるための手数料が、そのコインの金額を上回るコインの割合」.
+- **F128** (major, segment 394): 「加えるコストがコインの持つ価値を上回る」 does not say what the coin is being added to, uses 「持つ」 for what the coin contains, and does not match the heading it labels.  
+  Proposed fix: 「ビットコイン：トランザクションに入力として加えるための手数料が、そのコインの金額を上回るコインの割合」へのリンク
+- **F129** (critical, segment 398): 「各コインは一つの固定手数料率で評価します」 allows a different fixed rate for each coin. The calculation applies the same fixed fee rate to all coins in each comparison, as made explicit in segment 396.  
+  Proposed fix: あるブロック時点の未使用出力の集合から数え、各計算ではすべてのコインに同じ固定手数料率を適用します。
+- **F130** (critical, segment 398): 「それらのコインが持つビットコイン全体に対する割合」 can make the bitcoin in those coins sound like the denominator. Those coins supply the numerator; all bitcoin supplies the denominator.  
+  Proposed fix: あわせて、そのようなコインに含まれるビットコインの量が、ビットコイン全体の量に占める割合も示します。
+- **F131** (critical, segment 398): 「新たにその線を超える」 can be read as coin value rising above the fee, or as a strict inequality. The measure counts coins whose value newly falls at or below the added fee.  
+  Proposed fix: また、すべてのコインを Taproot として評価した場合、または各コインをそれぞれの現在の種類で評価した場合と比べ、新たにコインの金額が追加手数料以下になるコインの割合も示します。
+- **F132** (critical, segment 419): 「作成から六・七ブロック後」 adds an exact two-block window and equates it with the confirmation count. The English heading gives neither that window nor that conversion.  
+  Proposed fix: Replace the heading text before the anchor with 「ビットコイン：承認が六回に達する前後のコイン使用の集中」.
+- **F133** (critical, segment 442): The Japanese title beginning 「金額の大きい」 omits the finding's 2014–25 period.  
+  Proposed fix: Replace the bracketed translation with [2014–25 年、ビットコインでは金額の大きいコインのほうが使用率が高かったものの、最近はその差が縮まりました].
+- **F134** (major, segment 468): 「ブロックの追加を遅らせる」 resolves “it” as block addition, whereas the link points to the timing of the mining-difficulty adjustment.  
+  Proposed fix: Replace the bracketed translation with [ビットコインのマイナーが協力すれば、採掘の難易度が調整される時期を遅らせることは可能でした。実際にそうしたのでしょうか。].
+- **F135** (major, segment 474): 「大きさにかかわらず」 leaves “size” open to a physical or data-size reading. The contrast with the value-weighted rate is that the amount of bitcoin in a coin does not affect its weight in this count.  
+  Proposed fix: 各コインに含まれるビットコインの量にかかわらず、どのコインも同じ重みで一つと数えます。
+- **F136** (major, segment 517): 「貯蓄、使用、価格設定」 uses the glossary's term for observed coin movement in a list of human economic behaviors. Here “spending” is a behavior the ledger may shed light on, not the movement being measured.  
+  Proposed fix: 「台帳上のコイン、金額、タイミングから、人々の貯蓄やお金の使い方、価格設定について何が分かるか。」
+- **F137** (major, segment 517): 「中央の権威なしに」 can read as an absence of prestige or legitimacy at the center. “Without a central authority” means no central body directs the system.  
+  Proposed fix: 「中央で統制する機関がなくても生まれる秩序。」
+- **F138** (critical, segment 550): The Japanese title beginning 「金額の大きい」 omits the finding's 2014–25 period.  
+  Proposed fix: Replace the bracketed translation with [2014–25 年、ビットコインでは金額の大きいコインのほうが使用率が高かったものの、最近はその差が縮まりました].

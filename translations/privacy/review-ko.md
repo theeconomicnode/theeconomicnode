@@ -38,3 +38,14 @@ Only after the fixes below. The Korean version changes several privacy disclosur
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [18, 20, 22] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 20 needs to preserve which companies the privacy policy covers and make clear that The Economic Node is the party that may name a public company.
+
+- **F14** (critical, segment 20): “비상장 기업” and “상장 기업” make stock-exchange listing the dividing line. The English distinguishes private from public companies; a company can be public without being listed.  
+  Proposed fix: Replace “비상장 기업” with “주식이 일반에 공개되지 않은 기업” and “상장 기업” with “주식이 일반에 공개된 기업”.
+- **F15** (critical, segment 20): “상장 기업은 스스로 공개한 정보에 근거해 이름을 밝힐 수 있습니다” reads as permission for the company to disclose its own name. The English says The Economic Node may name the company based on that company's own public disclosures.  
+  Proposed fix: 주식이 일반에 공개된 기업의 경우, 우리는 해당 기업이 직접 공개한 정보를 근거로 그 기업의 이름을 밝힐 수 있습니다.

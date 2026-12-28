@@ -349,8 +349,8 @@
   },
   {
    "kind": "text",
-   "en": "<b>Coverage:</b> UTC days with a Kraken XBTUSD daily bar (from 2013-09); earlier days are not classified.",
-   "tr": "<b>覆盖范围：</b>有 Kraken XBTUSD 日线的 UTC 日期（自 2013-09 起）；更早的日期不分类。"
+   "en": "<b>Coverage:</b> UTC days with a Kraken XBTUSD daily bar (October 6, 2013 to December 8, 2026); other days are not classified.",
+   "tr": "<b>覆盖范围：</b>有 Kraken XBTUSD 日线的 UTC 日期（2013 年 10 月 6 日至 2026 年 12 月 8 日）；其他日期不分类。"
   },
   {
    "kind": "text",
@@ -939,8 +939,8 @@
   },
   {
    "kind": "text",
-   "en": "<b>Coverage:</b> Difficulty periods 16 to 485 (blocks 32,256 to 979,776; December 30, 2009 to December 12, 2026); even periods confirmatory, odd exploratory.",
-   "tr": "<b>覆盖范围：</b>难度周期 16 至 485（区块 32,256 至 979,776；2009 年 12 月 30 日至 2026 年 12 月 12 日）；偶数周期用于确认，奇数周期用于探索。"
+   "en": "<b>Coverage:</b> Difficulty periods 16 to 485 (blocks 32,256 to 979,775, December 30, 2009 to December 12, 2026; block 979,776 closes the last one); even periods confirmatory, odd exploratory.",
+   "tr": "<b>覆盖范围：</b>难度周期 16 至 485（区块 32,256 至 979,775，2009 年 12 月 30 日至 2026 年 12 月 12 日；区块 979,776 结束最后一个周期）；偶数周期用于确认，奇数周期用于探索。"
   },
   {
    "kind": "text",
@@ -979,8 +979,8 @@
   },
   {
    "kind": "text",
-   "en": "<b>Coverage:</b> Difficulty periods 16 to 485 (blocks 32,256 to 979,776; December 30, 2009 to December 12, 2026); even periods confirmatory, odd exploratory.",
-   "tr": "<b>覆盖范围：</b>难度周期 16 至 485（区块 32,256 至 979,776；2009 年 12 月 30 日至 2026 年 12 月 12 日）；偶数周期用于确认，奇数周期用于探索。"
+   "en": "<b>Coverage:</b> Difficulty periods 16 to 485 (blocks 32,256 to 979,775, December 30, 2009 to December 12, 2026; block 979,776 closes the last one); even periods confirmatory, odd exploratory.",
+   "tr": "<b>覆盖范围：</b>难度周期 16 至 485（区块 32,256 至 979,775，2009 年 12 月 30 日至 2026 年 12 月 12 日；区块 979,776 结束最后一个周期）；偶数周期用于确认，奇数周期用于探索。"
   },
   {
    "kind": "text",
@@ -1004,8 +1004,8 @@
   },
   {
    "kind": "text",
-   "en": "<code>six-confirmation-bunching</code> · version 1, December 29, 2026 · percentage points",
-   "tr": "<code>six-confirmation-bunching</code> · 第 1 版，2026 年 12 月 29 日 · 百分点"
+   "en": "<code>six-confirmation-bunching</code> · version 1, December 21, 2026 · percentage points",
+   "tr": "<code>six-confirmation-bunching</code> · 第 1 版，2026 年 12 月 21 日 · 百分点"
   },
   {
    "kind": "text",
@@ -1169,8 +1169,8 @@
   },
   {
    "kind": "text",
-   "en": "<code>revealed-multisig-share-by-coin-size</code> · version 1, December 29, 2026 · share of spends",
-   "tr": "<code>revealed-multisig-share-by-coin-size</code> · 第 1 版，2026 年 12 月 29 日 · 花费的占比"
+   "en": "<code>revealed-multisig-share-by-coin-size</code> · version 1, December 22, 2026 · share of spends",
+   "tr": "<code>revealed-multisig-share-by-coin-size</code> · 第 1 版，2026 年 12 月 22 日 · 花费的占比"
   },
   {
    "kind": "text",
@@ -1396,6 +1396,51 @@
    "kind": "text",
    "en": "Used in: <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>",
    "tr": "用于： <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>［新的比特币签名，会比小额币本身的价值更贵吗？］"
+  },
+  {
+   "kind": "text",
+   "en": "Dollar-kept and bitcoin-kept excess of repeated amounts through price swings",
+   "tr": "价格波动后重复金额保持美元价值与保持比特币数量的超出部分"
+  },
+  {
+   "kind": "text",
+   "en": "<code>recurring-amount-dollar-excess</code> · version 1, December 28, 2026 · percentage points of move pairs (per 100 swings)",
+   "tr": "<code>recurring-amount-dollar-excess</code> · 第 1 版，2026 年 12 月 28 日 · 占波动对的百分点（每 100 次波动）"
+  },
+  {
+   "kind": "text",
+   "en": "For recurring receiving-script series (4 to 500 counted outputs above 1,000 sats, at least seven days apart by a rolling rule, whose sats amounts barely move when the price is calm: median absolute log change at most 0.02 over at least two pairs with a price change under 5%), take consecutive pairs of counted outputs whose daily-close BTC/USD price rose by 20% or more or fell by 16.67% or more between them (|Δlog p| ≥ log 1.2). Bitcoin side: the share of such pairs whose sats amount stayed within 0.5%; dollar side: of the rest, the share whose USD value stayed within 2%. Each share minus the mean of the same share when the price changes are shuffled among pairs in the same stratum of calendar year, series age, gap and move bucket (all moves of this size share one bucket; the chance level; 100 permutations), in percentage points of move pairs.",
+   "tr": "对于同一接收脚本反复收款的序列（4 至 500 个计入的输出，每个高于 1,000 sats，按滚动规则彼此至少相隔七天，且价格平稳时其 sats 金额几乎不变：在至少两个价格变动低于 5% 的输出对中，绝对对数变化的中位数不超过 0.02），取相邻两个计入的输出之间按日收盘价计的 BTC/USD 上涨 20% 或以上、或下跌 16.67% 或以上的输出对（|Δlog p| ≥ log 1.2）。比特币一侧：这些输出对中，sats 金额变化保持在 0.5% 以内的比例；美元一侧：其余输出对中，美元价值变化保持在 2% 以内的比例。每个比例都减去一个平均值，即在同一分层（日历年份、序列年龄、间隔和波动档）内的输出对之间随机打乱价格变动后，同一比例的平均值（这一幅度的所有波动同属一档；此即偶然水平；100 次置换），以占波动对的百分点计。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δlog price| ≥ log 1.2 (sats band checked first)",
+   "tr": "<b>公式：</b>比例(|ΔUSD| ≤ 2%) − 置换均值 比例(|ΔUSD| ≤ 2%)；比例(|Δsats| ≤ 0.5%) − 置换均值 比例(|Δsats| ≤ 0.5%)，对象为 |Δlog 价格| ≥ log 1.2 的输出对（先检查 sats 范围）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> move pairs of consecutive counted outputs in recurring series with a daily-close price rise of 20% or more or fall of 16.67% or more",
+   "tr": "<b>分母：</b>重复收款序列中相邻两个计入的输出组成的波动对，其间日收盘价上涨 20% 或以上，或下跌 16.67% 或以上"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Held-out half of receiving scripts (odd first byte of the script&#x27;s SHA-256), blocks 1 to 980,300 (2011 to December 15, 2026), in four periods: 2011–15, 2016–20, 2021–23, 2024–26.",
+   "tr": "<b>覆盖范围：</b>接收脚本中留出的一半（脚本 SHA-256 的首字节为奇数），区块 1 至 980,300（2011 年至 2026 年 12 月 15 日），分为四个时期：2011–15 年、2016–20 年、2021–23 年、2024–26 年。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Receiving scripts are not people: a script can belong to an exchange, a service or an automatic system. Keeping a dollar value does not show dollar thinking, and the bitcoin side includes amounts nothing changed.",
+   "tr": "<b>局限：</b>接收脚本不等于人：一个脚本可能属于交易所、某项服务或自动系统。保持美元价值并不表明有人以美元思考，而比特币一侧也包含没有任何因素改变过的金额。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a>",
+   "tr": "<b>提出于：</b><a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a>［一个地址两次收到比特币：美元价值相符吗？］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a>",
+   "tr": "用于：<a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a>［一个地址两次收到比特币：美元价值相符吗？］"
   }
  ]
 }

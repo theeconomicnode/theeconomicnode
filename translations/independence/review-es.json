@@ -85,6 +85,22 @@
    "segment": 37,
    "problem": "«Empresas privadas» commonly means companies that are not state-owned, which can include listed companies. The next sentence permits naming listed companies, so the translation blurs the boundary of the privacy rule.",
    "fix": "Nunca identificamos a particulares, empresas que no cotizan en bolsa ni direcciones sin publicar de nadie. Las empresas que cotizan en bolsa pueden nombrarse a partir de sus propias declaraciones públicas, y no vinculamos las tenencias publicadas de las empresas con direcciones sin publicar."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 34,
+   "problem": "“La investigación pública” can be read as public-sector or publicly funded research. Here “public” refers to availability.",
+   "fix": "La investigación de acceso público es gratuita, al igual que los datos y el código necesarios para reproducirla.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 34,
+   "problem": "“Datos anticipados” can suggest forecasts rather than data made available ahead of public release. It obscures the commitment not to sell early access.",
+   "fix": "Nunca vendemos acceso anticipado a los datos ni datos más detallados o privilegiados.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -98,7 +114,9 @@
   "F6": "rejected: meaning preserved; 'resultados que no encontraron nada' is the English 'results that found nothing'",
   "F8": "rejected: house term; 'empresas privadas' is paired with 'empresas que cotizan' in the next sentence, as in the English",
   "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
-  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F9": "fixed: segment 34 now says \"La investigación de acceso público\", so \"public\" reads as availability, not public-sector research.",
+  "F10": "fixed: segment 34 now says \"acceso anticipado a los datos ni datos más detallados o privilegiados\", so \"earlier\" means early access, not forecasts."
  },
  "carried_over": [
   {
@@ -109,13 +127,71 @@
     10,
     34
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "097ed736dffcf49a724e4e340367ad6025712dec59a039b11933395ba007f044",
    "date": "2026-12-26",
    "segments": 1,
    "reason": "English changed only in spelling, link addresses or spacing"
+  }
+ ],
+ "read_segments": [
+  "47650c3e06b1",
+  "a9f8524f8569",
+  "3b43d47ccc27",
+  "8d1973c6d542",
+  "5b5c6ffa45c2",
+  "d0f6b5c71c4d",
+  "ec5762e0beb3",
+  "9abea20f0741",
+  "6637fdb36f5e",
+  "8b05c607ec63",
+  "4f3b9e04ddb2",
+  "684af710f53d",
+  "624557b99673",
+  "0930920f6ec0",
+  "51737e891689",
+  "db048b7bab8c",
+  "97c7c900f61b",
+  "0374f68e338d",
+  "f0430764eeee",
+  "03ec2a8dd635",
+  "4e08cfc6baaa",
+  "e3d2b57a8c82",
+  "821fda86f4d6",
+  "fa9d7abbda42",
+  "17fe3588f226",
+  "95453835fee0",
+  "e84b6582a082",
+  "26cf05db19ca",
+  "c63426ac3c5d",
+  "e736722738b8",
+  "73b0c53a7a9d",
+  "f16712097b85",
+  "4491da97f41b",
+  "b7f9738e4c9d",
+  "490dac91c005",
+  "d3f9c617d83f",
+  "205911799a65"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    10,
+    34
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11588,
+   "tokens_out": 704,
+   "cost_usd": 0.0151,
+   "verdict": "Only after the fixes below. Segment 10 needs no substantive change. Segment 34 should distinguish publicly available research from publicly funded research and make clear that early access to data is never sold.",
+   "findings": [
+    "F9",
+    "F10"
+   ]
   }
  ]
 }

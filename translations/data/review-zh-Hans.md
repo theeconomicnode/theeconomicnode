@@ -124,3 +124,51 @@ Only after the fixes below. The Chinese page needs to restore the study-title tr
 - Segments 218, 220, 222, 224, 226 and 228: the English ends at “adds bt.” The listed columns and the aggregation rule point to btc_round_1000, but the missing ending cannot be verified from the excerpt.
 - Segment 177: the heading referred to as “Validation” is not included, so its exact Chinese wording could not be checked.
 - Segment 200: “do fee conditions change when they move?” can ask whether fee conditions affect when coins move or whether fee conditions themselves change at the time of movement. The Chinese takes the first reading; the English alone does not settle which was intended.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 6, 9, 10, 11, 12, 13, 19, 21, 25, 27, 31, 33, 35, 39, 41, 45, 47, 49, 53, 55, 65, 68, 69, 71, 95, 129, 150, 151, 153, 154, 155, 187, 188, 210, 213, 214, 230, 253, 266, 267, 268] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The changed segments include a study title that drops the English citation and another that drops the finding’s date range. Several passages also blur what was measured, what was hypothetical, or what was counted.
+
+- **F56** (major, segment 6): In “这些数字来自公开记录，由……验证并存储”, the implied object of verification and storage can be read as “这些数字”. Bitcoin Core checks and stores the public record, not the derived figures.  
+  Proposed fix: 这些数字以公开记录为基础；免费的开源软件 <a href="https://bitcoincore.org/">Bitcoin Core</a> 在我们自己的电脑上验证并存储这份记录。
+- **F57** (major, segment 9): “新的比特币签名，会比小额币本身的价值更贵吗？” replaces the English title instead of preserving it and appending the Chinese title. It also leaves “小额币” unexplained at its first supplied occurrence and makes the comparison sound like a comparison of purchase prices.  
+  Proposed fix: <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold?</a>［使用新的比特币签名，成本会超过极小额的币（即单独记录的一份比特币）所含的价值吗？］
+- **F58** (major, segment 11): “每枚币按……固定手续费定价” reads as assigning a price to the coin itself. The fixed fee is the cost assigned to adding the coin as one more transaction input, not the coin’s value.  
+  Proposed fix: <strong>衡量的内容。</strong> 币（未花费的交易输出；“花费”指在比特币区块链上转移，并不一定是支付），按输出类型和价值区间划分；每枚币作为额外输入加入交易的成本按固定手续费计算；已记录的输出金额，按形态和金额区间划分
+- **F59** (major, segment 69): “逐枚迁移……要花多少” can ask for the total cost of moving the coins one by one. “Coin by coin” asks for the one-time cost per coin. “迁移到新签名” also makes the signature sound like the destination.  
+  Proposed fix: 如果转移旧币以改用新签名，每枚币的一次性转移成本是多少？
+- **F60** (major, segment 71): “小额币……承担的手续费” can sound as if the coins themselves incur or pay fees. The finding compares the share of fees allocated to small coins with their share of value.  
+  Proposed fix: <a href="/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/">On Bitcoin, small coins carry far more fees than value</a>［在比特币上，分摊给小额币（单独记录的小额比特币）的手续费占比，远高于这些币所含金额的占比］
+- **F61** (major, segment 95): “锁列出的密钥” adds a claim that the locks explicitly list the keys. The English asks whether the locks have more keys, without saying how the keys are represented or how many are needed to unlock.  
+  Proposed fix: <a href="/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/">Do bigger Bitcoin coins have locks with more keys?</a>［在比特币上，金额较大的币，其锁定条件涉及的密钥更多吗？］
+- **F62** (critical, segment 129): “可能联手放慢” can mean the miners may actually have coordinated. The English first says that coordination could slow block production, then separately asks whether the miners did it.  
+  Proposed fix: <a href="/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/">Bitcoin&#x27;s miners could slow it down together. Did they?</a>［比特币矿工有办法联手放慢出块速度。他们这么做了吗？］
+- **F63** (major, segment 150): “安排其区块” drops the timing in “time their blocks” and can be read as arranging or ordering blocks rather than choosing when to produce them.  
+  Proposed fix: 在每两周一次的重置前后，各个矿池选择出块时机或设置时间戳的方式，是否存在全网平均值看不出的差异？
+- **F64** (major, segment 154): “出块（成批的交易）” attaches the explanation to the act of producing blocks. The English explains what blocks are: batches of transactions.  
+  Proposed fix: <strong>问题。</strong> 当比特币生成区块（每个区块是一批交易）的频率较低时，手续费会上升吗？
+- **F65** (critical, segment 155): “百分位按区块权重计算” can be read as using each block’s total weight to weight the period statistic. The percentiles are calculated over weight within each block; the median is then taken across the blocks in each period, separately for each percentile.  
+  Proposed fix: <strong>衡量的内容。</strong> 每个包含 2,016 个区块的完整难度周期；每天的区块数；在每个周期内，分别对各区块的第 10、第 50 和第 90 百分位手续费率取中位数（手续费率以每虚拟字节的 sats 计；按区块内累计权重取百分位，不含用于发放矿工奖励的 coinbase 交易）；相邻周期的对数变化
+- **F66** (critical, segment 187): The Chinese title omits “In 2014–25”, so it loses the finding’s time scope when read on its own. “被花费得更多” can also suggest a larger amount of bitcoin was spent rather than that large coins were spent more often.  
+  Proposed fix: <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a>［2014–25 年，比特币的大额币比小额币更常被花费，但这一差距在后期缩小了］
+- **F67** (major, segment 188): “大额比特币币” garbles the distinction between bitcoin as a currency and a coin as a separately recorded piece of bitcoin.  
+  Proposed fix: <strong>问题。</strong> 比特币的大额币是否比小额币更常被花费？这一差异持续了吗？
+- **F68** (major, segment 210): “币中包含的比特币增长了” does not clearly identify what grew. The question is about the combined amount of bitcoin in the specified coins, not their count or market value.  
+  Proposed fix: 为什么 2016 年至 2025 年间，单枚金额在 0.001 至 1 BTC 之间的币所含的比特币总量增长了这么多？
+- **F69** (major, segment 213): “比特币被花费得更多还是更少” can be read as asking how often spending occurs. The title asks how much of the bitcoin overall is spent compared with before.  
+  Proposed fix: <a href="/research/small-bitcoin-coins-are-spent-more-often/">Is bitcoin spent more or less than it used to be?</a>［与过去相比，被花费的比特币是更多了，还是更少了？］
+- **F70** (critical, segment 214): “现有比特币被花费得比以前少” can make the first finding sound like a decrease in spending frequency. The English contrasts less of the existing bitcoin being spent with small coins being spent more frequently for their age.  
+  Proposed fix: <strong>问题。</strong> 现有比特币中，被花费的部分比以前少了。那么，按币龄比较，为什么小额币被花费得更频繁？
+- **F71** (critical, segment 268): “以美元计为整数” turns “round in dollars” into an exact whole-dollar rule that the English does not specify. “扣除偶然因素” also obscures that the expected chance share is subtracted, and “份额” does not clearly identify outputs as the denominator.  
+  Proposed fix: <strong>衡量的内容。</strong> 1,000 sats 或以上的交易输出（不含 OP_RETURN 输出，也不含创币（coinbase）交易的输出）；按美元计符合圆整金额判定标准的输出占比（扣除随机情况下的预期占比），以及金额为 10,000 或 1,000 sats 的倍数的输出占比
+
+## Minimal-diff review, 2026-12-28
+
+Segments [70] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Only after the fix below.
+
+- **F72** (major, segment 70): “附带可复现该研究图表的笔记本” uses “笔记本” without identifying it as a runnable code notebook. Readers unfamiliar with Kaggle could mistake it for a paper notebook or a laptop.  
+  Proposed fix: （附有一份代码笔记本，运行其中的代码会复现该研究的图表）
