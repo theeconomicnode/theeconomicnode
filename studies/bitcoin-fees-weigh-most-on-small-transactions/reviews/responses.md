@@ -119,7 +119,7 @@ December 21, 2026. Two outside AI reviews (OpenAI) read an earlier draft of the 
 
 ## Methods and fact review, major findings
 
-1. **"Came back", "dropped off", "lasting mark".** Accepted. The page now says small transactions were below their earlier trend, or had lost ground to large ones, in one window about a year later. The limits say this shows neither a lasting decline nor a recovery.
+1. **"Came back", "dropped off", "lasting mark" (the last stays only where the page defines hysteresis).** Accepted. The page now says small transactions were below their earlier trend, or had lost ground to large ones, in one window about a year later. The limits say this shows neither a lasting decline nor a recovery.
 2. **The fixed-bitcoin check.** Accepted. The article reports only the ratio set in advance. The added trend fit, with its wide first interval, is in "Methods and full results", labeled as additional. "The shortfall disappears" is gone from the chart title.
 3. **The 100-times figure and the fee-share result.** Accepted. They are now separate sentences with separate periods, and the first is called an estimate.
 4. **"Independent" surges.** Accepted. The word is gone; the second episode is described as secondary evidence.
