@@ -1,8 +1,8 @@
 {
  "page": "/questions/multisig-by-coin-size/",
  "lang": "es",
- "translation_sha256": "3ef19ac3e3bba8d2b61cf7a39709d69931656642389dfed8ad9a8ab9628744cc",
- "source_sha256": "b75fc553051c2218fa143ab68bd6c53984c8242d9b320672b4becb4c4a00a1c6",
+ "translation_sha256": "37576157daa9c69f99b192771a24f1cb864890f5f476fa6fd94968f4f36ab91e",
+ "source_sha256": "535112117f00f53360b6c853113d02d8fe75e2685c58fc084f662b59142dcd1c",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -78,6 +78,54 @@
    "segment": 12,
    "problem": "«Cómo se bloquearon las monedas […] cuando se gastaron» suggests that the coins were locked at the moment of spending. The English describes the locks they already had when they were spent.",
    "fix": "Muestra, para el período estudiado, qué tipo de bloqueo tenían las monedas de distintos tamaños en el momento de gastarse."
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Más de cuatro veces más a menudo” can be read as adding more than four times the comparison frequency, rather than giving a frequency that is itself more than four times as high.",
+   "fix": "Replace “más de cuatro veces más a menudo que las diminutas” with “con una frecuencia superior a cuatro veces la de las monedas diminutas”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Un bloqueo con varias claves” drops what was observed: the lock named several keys. In a standalone description, readers could take it to mean that several keys were required.",
+   "fix": "Replace “un bloqueo con varias claves” with “un bloqueo que nombraba varias claves”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Otro recorte de los datos” suggests trimming the dataset. “A different cut of the data” also covers selecting or grouping the records differently.",
+   "fix": "¿Quiere que se compruebe esto para otro periodo o con otra selección o agrupación de los datos?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Análisis […] sobre la cadena de bloques” presents the blockchain as the topic of every analysis, rather than as the public data source used to answer each question.",
+   "fix": "Hacemos análisis de una sola pregunta a partir de los datos de la cadena de bloques pública de Bitcoin.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Con una nota breve del método, los datos y el código” leaves it unclear that these are items the client receives. It also misses the glossary term “nota metodológica”.",
+   "fix": "Un análisis enfocado aborda una sola pregunta con un solo método que se indica expresamente. Se entrega con una breve nota metodológica, los datos y el código.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Vea los tamaños” does not tell readers that the link shows service options with different scopes.",
+   "fix": "<a href=\"/work-with-us/\">Vea las opciones de alcance y las preguntas de ejemplo</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -90,7 +138,13 @@
   "F4": "rejected: the English has no gloss of spent here; meaning preserved",
   "F5": "rejected: meaning preserved; 'gastadas solas' is the English 'spent on their own'",
   "F6": "rejected: meaning preserved; follows the English 'hid one in every one-key spend'",
-  "F7": "rejected: meaning preserved; follows the English 'locked when spent'"
+  "F7": "rejected: meaning preserved; follows the English 'locked when spent'",
+  "F10": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F11": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F12": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F13": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F8": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
+  "F9": "rejected: superseded, this string has changed since this review; the changed text gets its own review"
  },
  "carried_over": [
   {
@@ -100,7 +154,8 @@
    "delta": [
     2
    ],
-   "reason": "Reworded card text (PR 1194)"
+   "reason": "Reworded card text (PR 1194)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "ad0709dca4779303bca78904b4741d52166baca7faf98dff504f452f9ddf5c65",
@@ -109,7 +164,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "bbfc62ef5d81506b27ee484aa00fc30c16a6212ba150b87015d3de380229cf57",
@@ -120,7 +176,81 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "3ef19ac3e3bba8d2b61cf7a39709d69931656642389dfed8ad9a8ab9628744cc",
+   "date": "2026-12-28",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "Triage audit Dec 28, 2026: scope words added to one sentence (spent alone / on average)"
+  },
+  {
+   "from_translation_sha256": "bc39c2427913f916c46e65385d269b69b903544ba378952842aaee09e0a42c7a",
+   "date": "2026-12-28",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "Triage audit Dec 28, 2026: scope words added to one sentence (spent alone)"
+  },
+  {
+   "from_translation_sha256": "950e42dc05977510477014cebede60d4e80df0319930808af78615f1d39eccbf",
+   "date": "2026-12-28",
+   "segments": 3,
+   "delta": [
+    13,
+    14,
+    15
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "f931be86381d",
+  "e0aa2f540ef5",
+  "07674c4c87b2",
+  "578a0fbbaf9e",
+  "da3f3feddbef",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "6a660c689980",
+  "4ef529c93f7d",
+  "5b04be5d4196",
+  "645a29a2ee0b",
+  "4244e162a9fd",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "660151f8ff1a",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12177,
+   "tokens_out": 2088,
+   "cost_usd": 0.0226,
+   "verdict": "Only after the fixes below. The description needs to state the frequency comparison unambiguously and distinguish a lock that names several keys from one that requires them. The offer text needs to clarify what can be tested, what is delivered, and what the service options are.",
+   "findings": [
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13"
+   ]
   }
  ]
 }

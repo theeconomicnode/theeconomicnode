@@ -1,7 +1,7 @@
 {
  "page": "/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
  "lang": "ko",
- "translation_sha256": "d6c88a0d9afd18ce11c8a486a04cea773e3672de3c1408cde6934681c5f68419",
+ "translation_sha256": "d694879c4c10b801230737ab991c06ae58e800f648c9381245eeeeac6e1e5233",
  "source_sha256": "ec3084461dedb33a6da03ae7b1f6706af25a2ed1a010a1519d7207d6892760e3",
  "round": 3,
  "reviewer": "openai",
@@ -36,13 +36,67 @@
    "segment": 26,
    "problem": "“중 하나입니다” tells readers that each claim rests on exactly one of the listed evidence types. The English lists the types used to label claims without saying they are mutually exclusive.",
    "fix": "우리 연구는 중요한 주장마다 그 근거를 표시합니다. 근거 유형은 <b>노드 데이터</b>, <b>대리 지표</b>, <b>외부 데이터셋</b>입니다(<a href=\"/methods/\">우리 방법이 작동하는 방식</a>). 글은 대리 지표나 외부 결과를 직접 관찰한 것처럼 제시하지 않습니다."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“어떤 수수료가 지불되었는지” asks what kind of fee was paid. The English refers to how much was paid.",
+   "fix": "비트코인의 공개 기록은 비트코인이 얼마나 옮겨졌는지, 수수료로 얼마가 지불되었는지, 대략 언제 옮겨졌는지를 알려 줍니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“일정한 양” can imply a fixed quantity, which the English does not say. “어떤 수수료” again suggests a type of fee rather than the amount paid.",
+   "fix": "<b>예시:</b> 기록은 어느 날 특정 금액의 비트코인이 옮겨졌다는 사실과 그때 수수료로 얼마가 지불되었는지를 보여 줍니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“우리의 연구가 아니며” can be read as denying that the work is the authors’ own. The English distinguishes this page from their study publications.",
+   "fix": "이 페이지는 우리가 발표하는 연구 중 하나가 아니며, 새로운 발견을 보고하지 않습니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 24,
+   "problem": "In “코인은 자기 지갑 사이에서,” “자기” appears to refer to the coin. The point is that both wallets belong to the same person.",
+   "fix": "아무도 비트코인을 팔지 않아도, 누군가 자신의 두 지갑 사이에서 코인을 옮길 수 있습니다. 그렇게 옮기면 그 코인의 나이가 초기화됩니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 38,
+   "problem": "“미지출 비트코인의 모든 양” can be read as the total quantity of unspent bitcoin. The study reconstructed each individual unspent amount.",
+   "fix": "이 연구는 비트코인의 공개 기록을 바탕으로 아직 지출되지 않은 비트코인의 개별 금액을 하나하나 재구성했습니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 38,
+   "problem": "“그 기록이 알려 주지 못한 것도 밝힙니다” can imply that the study reveals information missing from the record. The English says the study explains what it could not learn from the record.",
+   "fix": "또한 그 기록으로는 무엇을 알 수 없었는지도 설명합니다.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
   "Segment 35: In “the machine it runs on,” the English does not make clear whether “it” refers to the full node or the data extraction process. The Korean chooses the full node."
  ],
  "responses": {
-  "F1": "rejected: round 3, nuance wording; '중 하나입니다' follows the English list of evidence types; the single-source reading is the reviewer's interpretation and not a factual error."
+  "F1": "rejected: round 3, nuance wording; '중 하나입니다' follows the English list of evidence types; the single-source reading is the reviewer's interpretation and not a factual error.",
+  "F2": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F3": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F4": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F5": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F6": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F7": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -63,7 +117,8 @@
     45,
     53
    ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "c888b6ce9a96f1c790d6509389736a489676353d83d1d54d7fab947469856609",
@@ -72,7 +127,110 @@
    "delta": [
     5
    ],
-   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)"
+   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "d6c88a0d9afd18ce11c8a486a04cea773e3672de3c1408cde6934681c5f68419",
+   "date": "2026-12-28",
+   "segments": 5,
+   "delta": [
+    5,
+    6,
+    8,
+    24,
+    38
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "b334f6221aec",
+  "b995b0fd1213",
+  "a00f4622c98c",
+  "295b865a9677",
+  "55dfddbe397e",
+  "a055c7d4d1be",
+  "f992e606b7b9",
+  "737fde34e565",
+  "a6afe4102eba",
+  "cbd816566a37",
+  "c20f8f65516e",
+  "7888c3d63dfd",
+  "e7c0e4ad79c1",
+  "89710c9be493",
+  "34e9c5531c24",
+  "4801374b40ed",
+  "aabc199f9b40",
+  "5fd106c010ac",
+  "1860761ea5d7",
+  "a1b8fc17a7b6",
+  "834ad39e4f7a",
+  "73f259cd0102",
+  "35b2654f2ac0",
+  "8f593f7f317a",
+  "5d4e8e223696",
+  "10532d10da89",
+  "7fa46894f6e1",
+  "7cea29ba5779",
+  "8f0a64e47a00",
+  "7332544a0cc3",
+  "b7eea17e20ff",
+  "4d7a78c6cbd5",
+  "a6fe82d23758",
+  "e46a65ed39fd",
+  "4d04e47407ae",
+  "9c9aba95c567",
+  "23616aa9b055",
+  "8e3e42c4b882",
+  "25739e73c84d",
+  "505930d64460",
+  "53a1e482274b",
+  "a41f44efdace",
+  "67e8651336f0",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "83c2e19c0665"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    1,
+    4,
+    5,
+    6,
+    8,
+    16,
+    24,
+    27,
+    35,
+    38,
+    44,
+    45,
+    53
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14250,
+   "tokens_out": 3298,
+   "cost_usd": 0.0307,
+   "verdict": "Only after the fixes below. The translation should distinguish the fee amount from the type of fee, make clear that a transfer can be between wallets belonging to the same person, and preserve both what the cited study reconstructed and what it could not learn from the record.",
+   "findings": [
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7"
+   ]
   }
  ]
 }

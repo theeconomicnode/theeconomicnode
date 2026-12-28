@@ -20,3 +20,20 @@ Solo después de aplicar las correcciones indicadas y cotejar el final de la des
 ## Could not verify
 
 - Segmento 2: el original termina en «Far less for eu». No se puede verificar si «Mucho menos con el euro» reproduce el alcance completo de la comparación.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Publicable como traducción identificada solo después de aplicar las correcciones indicadas. La descripción cambia el punto de comparación del hallazgo, y el texto del servicio debe aclarar cómo se seleccionan los datos, qué se entrega y qué opciones presenta el enlace.
+
+- **F5** (critical, segment 2): «Que en importes cercanos» presenta los importes cercanos como otro grupo observado. El inglés dice que esos importes sirven para estimar cuántos importes redondos cabría esperar.  
+  Proposed fix: De 2020 a noviembre de 2026, entre los importes de menos de 10 000 dólares, hubo, por cada 100, unos 2.7 importes redondos en dólares más de los que cabría esperar a partir de los importes cercanos.
+- **F6** (major, segment 13): «Otro recorte de los datos» puede entenderse como una reducción de la cantidad de datos, en vez de una selección distinta para repetir la prueba.  
+  Proposed fix: ¿Quiere que esto se ponga a prueba en otro periodo o con otra selección de los datos?
+- **F7** (major, segment 14): «Sobre la cadena de bloques» puede hacer pensar que la cadena de bloques es el tema de todos los análisis, cuando el inglés la identifica como la fuente de datos.  
+  Proposed fix: Hacemos análisis de una sola pregunta con datos de la cadena de bloques pública de Bitcoin.
+- **F8** (major, segment 14): «Con una nota breve del método, los datos y el código» no dice explícitamente que esos materiales se entregan al cliente y no usa el término del glosario «nota metodológica».  
+  Proposed fix: Un análisis enfocado aborda una sola pregunta con un solo método, que se indica explícitamente, y se entrega con una breve nota metodológica, los datos y el código.
+- **F9** (major, segment 15): «Vea los tamaños» no aclara que el enlace presenta opciones de servicio con distintos alcances.  
+  Proposed fix: <a href="/work-with-us/">Consulte las opciones de alcance y las preguntas de ejemplo</a>

@@ -28,3 +28,30 @@ Only after the fixes below. The translation obscures the unit behind the main fi
 ## Could not verify
 
 - The linked study’s published Japanese title was not supplied. The bracketed title in the segment 13 fix is a proposed rendering.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 10, 13, 14, 15, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The description and main finding need to state clearly that the comparison is about the fee per unit of block space, not the total fee. The remaining fixes clarify the study’s limitations, the commissioned-analysis offer, and the source attribution.
+
+- **F9** (critical, segment 2): 「単位あたりの領域に対する一般的な手数料」does not clearly make block space the denominator. 「一般的な手数料」can also read as an ordinary fee rather than a representative value of the measured rate.  
+  Proposed fix: ブロック内のスペース一単位あたりの手数料の代表値は、ブロックが少ないときのほうが高い水準にありました。
+- **F10** (major, segment 2): In the standalone description, 「トランザクションのまとまり」defines one technical term using another without explaining what the records are.  
+  Proposed fix: ブロック（資金の移動などを記録するトランザクションのまとまり）
+- **F11** (critical, segment 8): 「単位あたりの領域に対する一般的な手数料が約三分の一高い」obscures what was about a third higher: the representative fee per unit of block space, not the fee as a whole.  
+  Proposed fix: 二週間単位で比べると、一日あたりのブロック数が10%少ない期間では、ブロック内のスペース一単位あたりの手数料の代表値が約三分の一高いという関係が見られました。
+- **F12** (critical, segment 8): 「割合で見ると、最も安い手数料の上がり方が最も大きくなりました」does not clearly identify the percentage increase as the basis of comparison and can read as saying that the size of the increase itself grew.  
+  Proposed fix: 上昇率をパーセントで比べると、最も安い手数料の上昇率が最大でした。
+- **F13** (critical, segment 10): 「使わずに残した」can describe space that simply went unused. The limitation concerns whether some miners held space back, without asserting that they did or why.  
+  Proposed fix: 一部のマイナーが、ブロック内で使えるスペースの一部を空けておいた可能性は排除できません。
+- **F14** (critical, segment 10): 「調整したのはビットコイン価格の変化だけ」can read as saying that the researchers adjusted the price change itself. The English says that price change was the only factor the analysis adjusted for.  
+  Proposed fix: 分析で調整に用いた要因はビットコイン価格の変化だけなので、需要の変化がこのパターンの一部を説明するかもしれません。
+- **F15** (major, segment 13): 「データの別の切り口」can suggest a different interpretation of the same data rather than a different slice of the data. 「確かめたいですか」also reads as asking whether readers want to check for themselves rather than whether they want the analysis done.  
+  Proposed fix: 別の期間を対象にしたり、データの区分を変えたりして、この関係を検証することをご希望ですか。
+- **F16** (major, segment 14): 「公開ブロックチェーンについて」makes the blockchain the topic of the analyses. The English identifies the public blockchain as the data source.  
+  Proposed fix: ビットコインの公開ブロックチェーンのデータを使い、一つの問いに絞った分析を行っています。
+- **F17** (major, segment 14): 「短い方法メモ」makes the promised deliverable sound like an informal memo and replaces the fixed term 「方法ノート」.  
+  Proposed fix: 「フォーカス分析」では、一つの問いを明示した一つの方法で分析し、その結果を短い方法ノート、データ、コードとともにお届けします。
+- **F18** (major, segment 16): 「研究 … から書いています」does not clearly attribute the page to the study. With the date immediately before 「から」, it can also be read as saying that writing began on that date.  
+  Proposed fix: この記事は、2026年12月15日付の研究 <a href="/research/when-bitcoin-blocks-come-slower-fees-rise/">Bitcoin sometimes ran slow. Did its fees go up when it did?</a> [ビットコインは、ときどき遅くなりました。そのとき、手数料は上がったのでしょうか] に基づいています。

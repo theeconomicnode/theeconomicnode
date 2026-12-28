@@ -32,3 +32,38 @@ Only after the fixes below. The translation obscures parts of the method and its
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [1, 4, 5, 6, 8, 30, 35, 38, 42, 55, 61, 62, 70] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.06.
+
+Only after the fixes below. The translation needs to distinguish movement from payment, preserve what the percentages count, and clarify what the record and the price data can and cannot show.
+
+- **F11** (major, segment 5): “कितना बिटकॉइन चला” can be read as how much bitcoin was in circulation, while “किसने भेजा, क्यों भेजा” narrows the question from movement to sending. The English uses the broader concept of movement throughout.  
+  Proposed fix: Bitcoin के सार्वजनिक रिकॉर्ड से पता चलता है कि बिटकॉइन की कितनी मात्रा स्थानांतरित हुई और कितना शुल्क चुकाया गया। इससे यह पता नहीं चलता कि बिटकॉइन किसने, क्यों या किस देश से स्थानांतरित किया, क्योंकि यह जानकारी कभी दर्ज ही नहीं की गई।
+- **F12** (major, segment 5): “सिक्कों” here and the forms of “सिक्का” in segments 30 and 35 follow the glossary, but the reviewed context calls the same unit “कॉइन”. Readers could take the two labels to mean different units or read “कॉइन” as a whole bitcoin rather than a separate piece of any size.  
+  Proposed fix: Keep the first-use wording “सिक्कों (बिटकॉइन के अलग-अलग टुकड़ों)” here and use “सिक्का / सिक्के / सिक्कों” consistently for that unit throughout the page.
+- **F13** (major, segment 6): The first-use gloss “यानी चेन पर आगे भेजा जाता है” does not say that the movement need not be a payment, which is the distinction this example depends on. It also introduces “चेन” without saying that it is Bitcoin’s public record.  
+  Proposed fix: Replace the parenthetical with “(यानी Bitcoin की चेन—उसके सार्वजनिक लेनदेन रिकॉर्ड—पर आगे भेजा जाता है; ज़रूरी नहीं कि भुगतान हो)”.
+- **F14** (major, segment 30): In “जैसे वह उनका जवाब देता हो”, the nearest referent of “उनका” is “सीमाएँ”, making it sound as if the measure answers the limitations themselves. The point is that an on-chain measure can appear to answer a question that it cannot answer.  
+  Proposed fix: इनमें से कुछ सीमाएँ आसानी से नज़र से छूट जाती हैं, क्योंकि चेन से निकला कोई माप देखने में ऐसा लग सकता है मानो उससे ऐसे सवालों का जवाब मिल जाता हो।
+- **F15** (major, segment 30): “कभी खर्च न हुए सिक्कों” describes coins that have not been spent so far. The English comparison is to very old coins that are never spent.  
+  Proposed fix: खोए हुए सिक्के गिनती में बने रहते हैं और ठीक उन बहुत पुराने सिक्कों जैसे दिखते हैं जो कभी खर्च नहीं होते। चेन से उन्हें अलग पहचानने का कोई तरीका नहीं है।
+- **F16** (major, segment 35): “हर तिमाही की शुरुआत में … पूरी चेन दोबारा बनाई” can place the reconstruction at the start of every quarter, rather than identifying which coins existed at each quarter’s start. “चेन दोबारा बनाई” can also sound as if the researchers built a new blockchain.  
+  Proposed fix: ऊपर के छोटे सिक्कों वाले अध्ययन ने 1% के नमूने से खोजबीन की, फिर रिकॉर्ड से पूरी चेन का पुनर्निर्माण किया ताकि हर तिमाही की शुरुआत में मौजूद 1,000 sats (एक sat बिटकॉइन का सौ मिलियनवाँ हिस्सा है) या उससे अधिक की राशि वाले हर सिक्के को मापा जा सके।
+- **F17** (major, segment 35): In the cited title, “bitcoin में आँका जाता है” can mean that a value is estimated or converted into bitcoin. The question is whether prices are set in bitcoin.  
+  Proposed fix: <a href="/research/does-anyone-price-in-bitcoin/">Is anything priced in bitcoin, or is it all dollars?</a> [क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या हर चीज़ की कीमत डॉलर में तय होती है?]
+- **F18** (major, segment 35): “राशि के आकार के साथ बदलने वाले, bitcoin में राउंड राशियों के परीक्षण” obscures what scales with the amount. It is the test that changes with the size of the amount, not the round amounts themselves.  
+  Proposed fix: बिटकॉइन में राउंड राशियों की ऐसी जाँच के लिए, जिसका पैमाना राशि के आकार के साथ बदलता है, ऐसा डेटा चाहिए जो अध्ययन के लिए निकाले गए डेटा में नहीं है। इसलिए बाद में किए जाने वाले किसी स्कैन तक सवाल के उस हिस्से की जाँच बाकी है।
+- **F19** (major, segment 38): “शांत-दिन वाली जाँच” does not say what was calm and could be read as a check on days with little Bitcoin activity. The daily highs and lows are used to check for low price volatility.  
+  Proposed fix: और कीमत में कम उतार-चढ़ाव वाले दिनों की जाँच के लिए वह किसी एक्सचेंज से हर दिन का उच्चतम और निम्नतम भाव लेता है।
+- **F20** (major, segment 42): In the cited title, “bitcoin में आँका जाता है” suggests valuing something in bitcoin, not setting its price in bitcoin.  
+  Proposed fix: <a href="/research/does-anyone-price-in-bitcoin/">Is anything priced in bitcoin, or is it all dollars?</a> [क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या हर चीज़ की कीमत डॉलर में तय होती है?]
+- **F21** (major, segment 42): “मापने का औज़ार बहुत मोटा” reads as physical thickness rather than insufficient precision. “भुगतान छूट सकता है” can then sound as if the payment is missing from the record, rather than that the method misses its round dollar amount.  
+  Proposed fix: Use “कभी-कभी जवाब डेटा में होता है, लेकिन जाँच का तरीका उतना सटीक नहीं होता।” After the cited title, use “हर आउटपुट को उस दिन के समापन भाव से जोड़ता है। इसलिए दिन के भीतर कीमत में बड़ा उतार-चढ़ाव हो, तो जाँच यह पहचानने से चूक सकती है कि भुगतान की राशि डॉलर में राउंड संख्या के तौर पर टाइप की गई थी।”
+- **F22** (critical, segment 42): “छोटे आउटपुट का 5.5%” can be read as a percentage of output value rather than a percentage of the number of small outputs. “संयोग घटाने के बाद” also leaves unclear that the adjustment subtracts the share expected to be round by chance. The days are grouped by price volatility, not by activity.  
+  Proposed fix: 2025 में कीमत के सबसे कम उतार-चढ़ाव वाले दिनों में, छोटे आउटपुटों में से 5.5% की राशि डॉलर में राउंड थी (संयोग से राउंड होने की अपेक्षित हिस्सेदारी घटाने के बाद); कीमत के सबसे अधिक उतार-चढ़ाव वाले दिनों में यह हिस्सा 1.2% था।
+- **F23** (critical, segment 42): “bitcoin में राउंड हिस्सा भी बढ़ा” does not identify the share that rose. The English refers to the share of outputs whose amounts were round in bitcoin, not to a portion of a bitcoin amount.  
+  Proposed fix: इस अंतर का एक हिस्सा राउंड डॉलर राशियों की पहचान न हो पाने से जुड़ा था और एक हिस्सा गतिविधि में फ़र्क से, क्योंकि कीमत में अधिक उतार-चढ़ाव वाले दिनों में उन आउटपुटों का अनुपात भी बढ़ा जिनकी राशि बिटकॉइन में राउंड थी।
+- **F24** (major, segment 42): “हर घंटे या हर ब्लॉक के भाव अलग कर सकते हैं” omits what could be separated and can be read as saying that the prices themselves can be separated. The English says that finer price data could separate the two effects.  
+  Proposed fix: दैनिक भावों से इन दोनों के असर को पूरी तरह अलग नहीं किया जा सकता। अगर हर घंटे या हर ब्लॉक के भाव उपलब्ध हों, तो दोनों के असर को पूरी तरह अलग किया जा सकता है।

@@ -20,3 +20,22 @@ Publish as a labelled translation only after the fixes below and after checking 
 ## Could not verify
 
 - Segment 2 ends in English at “round fig”. The exact comparison and any qualification after that point cannot be verified from the supplied description.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [1, 2, 5, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The description needs to make clear where the weak evidence comes from, and the offer needs to distinguish analysis of blockchain data from work performed on the blockchain and state its terms precisely.
+
+- **F5** (major, segment 2): In the standalone description, “sie gibt nur einen schwachen Hinweis aus Beträgen” is a calque that makes it sound as though the blockchain itself issues the hint. The recorded amounts are the source of the weak indication.  
+  Proposed fix: Aus der Blockchain lässt sich nicht ablesen, in welcher Währung Preise festgelegt werden. Aus den 2025 auf der Blockchain erfassten Beträgen unter 100 $ ergibt sich nur ein schwacher Hinweis darauf.
+- **F6** (major, segment 13): “Datenschnitt” is unclear in a reader-facing offer and can be read as a data snapshot rather than a different selection from the data.  
+  Proposed fix: Möchten Sie das für einen anderen Zeitraum oder anhand eines anderen Ausschnitts der Daten prüfen lassen?
+- **F7** (major, segment 14): “Analysen … auf der öffentlichen Bitcoin-Blockchain” can imply that the analyses are performed on-chain, rather than that they use data from the public blockchain.  
+  Proposed fix: Wir untersuchen jeweils eine Frage anhand von Daten aus der öffentlichen Bitcoin-Blockchain.
+- **F8** (critical, segment 15): “2 bis 3 Werktage” can include Saturdays in German usage. It does not reliably preserve the time unit “business days.”  
+  Proposed fix: 2 bis 3 Geschäftstage
+- **F9** (major, segment 15): In “Umfang und endgültige Gebühr,” only the fee is described as final. The English says that both the final scope and the final fee are agreed in writing.  
+  Proposed fix: Der endgültige Umfang und die endgültige Gebühr werden schriftlich vereinbart.
+- **F10** (major, segment 15): “Größen” does not tell readers that the link leads to the available tiers of commissioned analysis.  
+  Proposed fix: <a href="/work-with-us/">Angebotsstufen und Beispielfragen ansehen</a>

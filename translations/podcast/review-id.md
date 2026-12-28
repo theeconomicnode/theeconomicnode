@@ -38,3 +38,16 @@ Publish as a labelled translation only after the fixes below. The translation ch
 ## Could not verify
 
 - Whether the supplied English link labels are also the exact titles displayed on the linked study pages. The fixes preserve the English labels supplied for review.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [12, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 12 adds a finding that the English does not state and blurs the hypothetical cost comparison. Segment 16 changes what the $50 example refers to. Both entries must retain the exact English study title followed by its Indonesian translation in square brackets.
+
+- **F14** (critical, segment 12): The added text “koin kecil … menanggung biaya jauh lebih banyak daripada nilainya” presents an unrelated claim as an established finding and adds “jauh” (far more). The English asks a hypothetical question about the cost of new signatures; it does not say that small coins incurred such costs.  
+  Proposed fix: Delete the existing bracketed sentence beginning “[Di Bitcoin, koin kecil”. Keep the coin gloss in the corrected title translation below.
+- **F15** (major, segment 12): “Akan lebih mahal daripada isi koin-koin kecil” can read as a future cost rather than a hypothetical comparison, leaves “isi” (contents) unclear as the reference for the comparison, and weakens “tiny” to “kecil.” The link also replaces the exact English study title instead of retaining it.  
+  Proposed fix: <a class="pt" href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold?</a> [Jika tanda tangan baru digunakan di Bitcoin, apakah biayanya akan melebihi nilai koin bitcoin yang sangat kecil (bagian bitcoin yang terpisah)?]
+- **F16** (critical, segment 16): “Jumlah Bitcoin berupa angka dolar AS bulat” treats the bitcoin amounts themselves as dollar figures. The English asks whether those amounts match round dollar values; $50 is an example of the dollar equivalent. The link also replaces the exact English study title instead of retaining it.  
+  Proposed fix: <a class="pt" href="/research/which-currencies-do-bitcoin-amounts-round-to/">Do Bitcoin amounts match round dollar figures, like $50?</a> [Apakah jumlah bitcoin setara dengan angka bulat dalam dolar AS, seperti $50?]

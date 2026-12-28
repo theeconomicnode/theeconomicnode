@@ -155,3 +155,18 @@ Only after the fixes below. The Hindi drops a key limitation from the search des
 
 - I could compare the supplied chart titles, captions and alt text, but not check them against the rendered charts or see how they appear when reused.
 - I could not verify the exact approved Hindi wording of any cited title or section heading whose target is not included in the supplied material.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [27, 33, 104, 105, 106, 118] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The chart text should say what slowed and what the dashed line is for, the related-study note should make clear what was tested, and the email signup should specify which addresses are never sold.
+
+- **F72** (major, segment 27): In this standalone chart text, “ब्लॉक ... धीमे पड़े” and “14वाँ दिन ... धीमा रहा” leave the measured change implicit: blocks arrived more slowly. “बिंदीदार” means dotted, not dashed, and “आकार” can be read as physical size rather than the size of the slowdown.  
+  Proposed fix: हर दो सप्ताह की अवधि के अंत में ब्लॉक (बिटकॉइन के भुगतानों के समूह) आने की रफ़्तार थोड़ी कम हुई। औसतन, 14वें दिन ब्लॉक सामान्य से 1.4% धीमे आए; 14 दिनों में इसी दिन उनकी रफ़्तार सबसे कम थी। टूटी रेखा सिर्फ़ यह समझने में मदद करती है कि धीमापन कितना था।
+- **F73** (major, segment 33): In this standalone chart text, “ब्लॉक ... धीमे पड़े” and “14वाँ दिन ... धीमा रहा” leave the measured change implicit: blocks arrived more slowly. “बिंदीदार” means dotted, not dashed, and “आकार” can be read as physical size rather than the size of the slowdown.  
+  Proposed fix: हर दो सप्ताह की अवधि के अंत में ब्लॉक (बिटकॉइन के भुगतानों के समूह) आने की रफ़्तार थोड़ी कम हुई। औसतन, 14वें दिन ब्लॉक सामान्य से 1.4% धीमे आए; 14 दिनों में इसी दिन उनकी रफ़्तार सबसे कम थी। टूटी रेखा सिर्फ़ यह समझने में मदद करती है कि धीमापन कितना था।
+- **F74** (major, segment 106): “जिन्हें यहाँ ... के लिए परखा गया है” reads as though the difficulty periods themselves were tested. The English says the same block records and periods were reused to check for slower block arrivals and timestamp shifts at the reset. “ट्रांज़ैक्शन शुल्क” also adds a qualifier to “fees” that the English does not use.  
+  Proposed fix: शुल्क और ब्लॉक आपूर्ति के अध्ययन के लिए पहली बार जुटाई गई ब्लॉक तालिका का यहाँ फिर से उपयोग किया गया है। उन्हीं ब्लॉकों के डेटा में, दो-दो सप्ताह की उन्हीं कठिनाई अवधियों के आधार पर, जाँचा गया कि रीसेट के समय ब्लॉक आने की रफ़्तार कम हुई या नहीं और टाइमस्टैम्प में बदलाव आया या नहीं।
+- **F75** (major, segment 118): “हम पते कभी नहीं बेचते” leaves the privacy promise ambiguous: “पते” can mean postal addresses, while the English signup text refers to email addresses.  
+  Proposed fix: हम ईमेल पते कभी नहीं बेचते।

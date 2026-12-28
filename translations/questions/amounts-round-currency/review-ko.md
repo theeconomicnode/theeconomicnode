@@ -24,3 +24,22 @@ Only after the fixes below. The Korean must distinguish the excess over the expe
 ## Could not verify
 
 - The exact ending and currency list of the English description in segment 2, which is cut off at “Far less for eu.”
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 12, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Publish as a labelled translation only after the fixes below. The standalone description needs a clearer comparison, the study’s limitation needs an explicit referent, and the offer needs to identify what is tested, delivered, and agreed in writing.
+
+- **F7** (major, segment 2): “주변 금액 기준 예상” is opaque in a standalone description: it does not clearly tell a general reader that the expected count comes from amounts slightly above and below the round figures.  
+  Proposed fix: 2020년부터 2026년 11월까지 10,000달러 미만 금액 가운데, 딱 떨어지는 달러 금액은 그보다 조금 크거나 작은 금액을 바탕으로 예상한 것보다 100건당 약 2.7건 더 많았습니다.
+- **F8** (critical, segment 12): “어느 것인지 알 수 없으므로” can be read as saying the study cannot tell whether a person or software set the amounts. The stated limitation is that the study cannot identify which amounts were set in dollars.  
+  Proposed fix: 이 연구로는 어떤 금액이 달러로 정해졌는지 알 수 없으므로, 대부분의 사람이 달러를 쓴다고 말하지 않습니다.
+- **F9** (major, segment 13): “데이터를 다르게 나눈 방식으로도 확인해 보고” makes a different cut of the data sound like a different way of testing, rather than different data on which to test the same question.  
+  Proposed fix: 같은 질문을 다른 기간의 데이터나 다른 기준으로 나눈 데이터로 검토해 드릴까요?
+- **F10** (major, segment 14): “공개 블록체인에 대해” makes the blockchain the subject of the analyses, rather than the source of the data used to answer each question.  
+  Proposed fix: 공개 비트코인 블록체인 데이터를 바탕으로 질문 하나를 다루는 분석을 해 드립니다.
+- **F11** (major, segment 14): “짧은 방법 설명” promises a brief explanation but does not identify the methods note as a deliverable or use its fixed glossary term.  
+  Proposed fix: 집중 분석은 질문 하나를 명시한 방법 하나로 다루며, 짧은 방법론 노트와 데이터, 코드를 함께 제공합니다.
+- **F12** (major, segment 15): “최종 범위와 비용” uses a general term for costs where the English specifies the fee for the service. The glossary term is “수수료.”  
+  Proposed fix: 최종 작업 범위와 분석 수수료는 서면으로 합의합니다.
