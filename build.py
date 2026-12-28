@@ -2829,7 +2829,7 @@ def study_head(entry, sj, files, head_doc=''):
            'about': entry.get('territory', ''), 'inLanguage': 'en-GB', 'isAccessibleForFree': True, 'license': LICENCE_URL,
            'author': {'@id': b + '/#org'}, 'publisher': {'@id': b + '/#org'},
            # The study's own big-number card (1200x675, also its og:image), so Google's article image matches the share image.
-           'image': {'@type': 'ImageObject', 'url': url + 'cards/discovery.png', 'width': 1200, 'height': 675} if 'cards/discovery.png' in files else b + S['og_image'],
+           'image': {'@type': 'ImageObject', 'url': url + 'cards/discovery.png', 'width': png_size(os.path.join(dest, 'cards', 'discovery.png'))[0], 'height': png_size(os.path.join(dest, 'cards', 'discovery.png'))[1]} if 'cards/discovery.png' in files else b + S['og_image'],
            'isBasedOn': {'@id': url + '#dataset'}, 'mainEntityOfPage': url, 'isPartOf': {'@id': b + '/#website'}}
     ids = []
     if doi:
@@ -2951,11 +2951,19 @@ def search_meta(dest, sj):
         img = f'{S["base_url"]}/research/{sj["slug"]}/cards/discovery.png'
         for probe in ('property="og:image"', 'name="twitter:image"'):
             head = re.sub(r'(<meta ' + probe + r' content=")[^"]*(")', lambda m: m.group(1) + img + m.group(2), head)
-        head = re.sub(r'(<meta property="og:image:width" content=")\d+', r'\g<1>1200', head)
-        head = re.sub(r'(<meta property="og:image:height" content=")\d+', r'\g<1>675', head)
+        cw, ch = png_size(card)   # the card's real size: new cards are 1200x630, earlier ones 1200x675
+        head = re.sub(r'(<meta property="og:image:width" content=")\d+', lambda m: m.group(1) + str(cw), head)
+        head = re.sub(r'(<meta property="og:image:height" content=")\d+', lambda m: m.group(1) + str(ch), head)
         alt = html.escape(f'{sj.get("title", "")}: ' + ((sj.get('discovery') or {}).get('sentence') or ''))[:300]
         head = re.sub(r'(<meta (?:property="og:image:alt"|name="twitter:image:alt") content=")[^"]*(")', lambda m: m.group(1) + alt + m.group(2), head)
     open(page_f, 'w', encoding='utf-8').write(head + sep + rest)
+
+def png_size(path):
+    """(width, height) of a PNG from its header; (1200, 675) if unreadable."""
+    try:
+        with open(path, 'rb') as f: head = f.read(24)
+        return int.from_bytes(head[16:20], 'big'), int.from_bytes(head[20:24], 'big')
+    except Exception: return 1200, 675
 
 def reused_abstract(sj):
     """The text that stands for a study away from its page (JSON-LD abstract, fallback meta description): the finding

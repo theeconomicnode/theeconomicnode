@@ -349,7 +349,7 @@ def discovery_card(st, entry, url, ed, d, out_dir):
     sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'cards'))
     import card as C
     spec = {'number': d['number'], 'sentence': d['sentence'], 'caveat': caveat(st, ed), 'title': entry['title'],
-            'version': st.get('version'), 'url': url}
+            'version': st.get('version'), 'url': url, 'shape': 'link'}   # 1200x630: shown as the link preview, no crop (Dec 28, 2026)
     doc, size, alt = C.discovery_card(spec)
     os.makedirs(out_dir, exist_ok=True)
     C.render(doc, size, os.path.join(out_dir, 'discovery.png'))
