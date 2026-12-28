@@ -2079,7 +2079,7 @@ def register_body():
            '<!--en-only--><p>Start with a question in our <a href="/reading-paths/">reading paths</a>, or look up a term in '
            'the <a href="/glossary/">glossary</a>. Earlier research by others on these questions, with full credit and plain notes: the '
            '<a href="/research-index/">Bitcoin economics research index</a>.</p><!--/en-only-->',
-           # the shared explore card appears by itself at EXPLORER.LAUNCH_AT published studies (founder, December 17, 2026)
+           # the shared explore card appears with the explorer page, on the founder's go (EXPLORER.live; December 28, 2026)
            EXPLORER.card(len(pub)),
            '<h2 id="findings">Studies</h2>']
     if pub:
@@ -3860,7 +3860,7 @@ def build():
                   RINDEX.body(S, ROOT)))
     # Explore the research: the drill-down map of how our studies connect (founder decision, December 17, 2026;
     # tools/explorer.py). Only published studies, stated links and untested questions; never topic similarity.
-    # Launches at about 20 published studies (EXPLORER.LAUNCH_AT); until then it is built only for a local preview.
+    # Launches only on the founder's go, at 20 published studies or later (EXPLORER.live); until then it is built only for a local preview.
     if EXPLORER.live(sum(1 for x in REG['studies'] if x.get('published'))):
         pages.append(({'title': 'Explore the research', 'path': '/research/explore/', 'nav': 'research', 'wide': True,
                        'noindex': os.environ.get('TEN_EXPLORER_PREVIEW') == '1',

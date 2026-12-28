@@ -230,10 +230,12 @@ MILESTONES = [{
              'Opened automatically by tools/monitor/milestones.py (RUNBOOK.md, "Deferred work and its triggers").'),
 }, {
     'label': 'research-map', 'min_published': 20,
-    'title': 'Build the visual research map and prepare the Hacker News post',
+    'title': 'Ask the founder about launching the research map, and prepare the Hacker News post',
     'body': ('{n} studies are published, the checkpoint the founder set on December 10, 2026 for the visual '
              'research map and the first Hacker News post.\n\n'
-             'Task 1, the visual research map (/map/): a static diagram of how our published work connects, drawn ONLY from '
+             'Task 1, the visual research map. It is already built (tools/explorer.py, /research/explore/) and does NOT go live by '
+             'itself: the founder may wait for more studies (December 28, 2026). Send him a current preview and ask once whether to '
+             'launch or wait; set LAUNCH_APPROVED in tools/explorer.py only on his explicit go. Its rules: a static diagram of how our published work connects, drawn ONLY from '
              'declared relationships, as listed in /research/relations.json (study.json `related`, `addresses`, `connections`; '
              'plus `supersedes`). Nodes are publications (title, type badge, version, link); edges are labelled with their type '
              'and explanation. Substantiated relations are solid lines; untested connections are dashed and labelled as questions, '
@@ -244,7 +246,7 @@ MILESTONES = [{
              'shown exactly like positive ones, and each node carries its "what this does not show" line on hover or focus. '
              'Built at build time from the catalogue (no live data, no tracking), with a plain list version for screen readers '
              'and mobile. Before building, audit every published study.json `related` list for missing or one-sided links and '
-             'fix them in the same pull request. An ordinary site pull request, merged by the agent once checks pass.\n\n'
+             'fix them. The launch pull request merges only after the founder\'s go.\n\n'
              'Task 2, Hacker News (founder decision, December 10, 2026: post once 20 reports are published). Posting there is '
              'by hand only (automation is banned there and by our rules). Prepare ONE submission: the strongest published study '
              'or the research register, its own title (no editorialising), and a short first comment written as The Economic Node '

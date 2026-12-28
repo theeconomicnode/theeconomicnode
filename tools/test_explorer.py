@@ -1,5 +1,6 @@
 """Tests for tools/explorer.py: which links the research explorer may draw, and when the page is built."""
 import json, os, shutil, sys, tempfile, unittest
+from unittest import mock
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import explorer as X
 
@@ -25,6 +26,11 @@ NODES = [{'id': 'a1', 'title': 'A', 'url': '/research/a1/'}, {'id': 'b2', 'title
 class Explorer(unittest.TestCase):
     def setUp(self): self.d = repo({'a1': TH, 'b2': TH})
     def tearDown(self): shutil.rmtree(self.d, ignore_errors=True)
+
+    def test_reaching_the_count_launches_nothing_without_the_founders_go(self):
+        os.environ.pop('TEN_EXPLORER_PREVIEW', None)
+        with mock.patch.object(X, 'LAUNCH_APPROVED', False):
+            self.assertFalse(X.live(20)); self.assertFalse(X.live(500)); self.assertEqual(X.card(20), '')
 
     def test_only_stated_and_untested_links_between_published_studies(self):
         edges = [{'source': 'a1', 'target': 'b2', 'type': 'provides_context', 'status': 'substantiated', 'explanation': 'Same bands.'},
@@ -52,6 +58,7 @@ class Explorer(unittest.TestCase):
         d = X.data(self.d, S, {'nodes': NODES, 'edges': []})
         self.assertEqual([(s['id'], s['idea']) for s in d['studies']], [('a1', 'Velocity of money')])
 
+    @mock.patch.object(X, 'LAUNCH_APPROVED', True)
     def test_shared_card_follows_the_launch_gate(self):
         os.environ.pop('TEN_EXPLORER_PREVIEW', None)
         self.assertEqual(X.card(19), '')
@@ -61,6 +68,7 @@ class Explorer(unittest.TestCase):
         try: self.assertEqual(X.card(3), c)
         finally: os.environ.pop('TEN_EXPLORER_PREVIEW')
 
+    @mock.patch.object(X, 'LAUNCH_APPROVED', True)
     def test_page_waits_for_twenty_studies(self):
         os.environ.pop('TEN_EXPLORER_PREVIEW', None)
         self.assertFalse(X.live(5)); self.assertTrue(X.live(20))
