@@ -24,6 +24,12 @@ HAND = {
   'the lightest new signature. The sentence, the chart title and the summaries now say that the result is for one fixed fee price. A chart note, a count of which '
   'expectations held, a start date and one small figure were also corrected.',
   'Wording, labels and one added comparison row. No test result changed.'),
+ ('bitcoin-do-small-coins-pay-more-than-their-share-of-fees', 1): (
+  'The page said that both additions to the test plan, which fixed the analysis code, were timestamped before the run. The timestamps were '
+  'requested before the run started on December 20, 2026, but the Bitcoin block that confirms them came 27 minutes after it started. That was '
+  'before any result was scored, on December 21. The page also gave December 17 as the date of the main plan\'s timestamp. The plan was frozen on '
+  'December 17 and timestamped on December 18, before the run.',
+  'The description of when three timestamps were made. No result, test, finding or conclusion changed.'),
  ('small-bitcoin-coins-are-spent-more-often', 0): (
   'First published after a rebuild. An earlier draft was never published: when we rebuilt it on corrected data, '
   'two of its main results moved from supported to unresolved.', 'Changed two main results before first publication; see the study.'),
