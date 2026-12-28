@@ -1,59 +1,67 @@
 {
  "post": "2027-01-02-has-bitcoins-moved-value-outpaced-what-its-miners-earn-thread",
- "post_sha256": "7b56bfef811a8e5553c5e9ddc3bb48d11d7e98429eaa766baf6a5bdcfde3f659",
+ "post_sha256": "7b382925328fa25b1dc38328506011b6c47bec673656316da834cb5a28e51906",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-28",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "d5c22d4adedb5ce7325ca92789d71f7116a77803a45e1e592d8596e5b61ae1d8",
+ "source_sha256": "b8487e4154c138933eed0cb2631bd0cb9fd7ec24e70ac3192fb5e2d784951782",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0142,
+ "reviewed_with": 1,
+ "cost_usd": 0.0226,
  "usage": {
-  "prompt_tokens": 25463,
-  "completion_tokens": 6260,
-  "total_tokens": 31723,
+  "prompt_tokens": 25111,
+  "completion_tokens": 4009,
+  "total_tokens": 29120,
   "prompt_tokens_details": {
    "cached_tokens": 9583,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5556,
+   "reasoning_tokens": 3476,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The reported figures and comparisons are supported. Parts 2 and 3 need more context to stand alone for a newcomer.",
+ "verdict": "The figures and their main qualification are supported. The later parts need plainer standalone wording, and the X version includes a link against house rule.",
  "findings": [
   {
    "id": "F1",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1 opening",
-   "problem": "“Compare two daily totals” starts with the study comparison rather than an everyday comparison or an expectation and its turn.",
-   "fix": "Replace the opening sentence with: “Think of a delivery company’s wage bill and parcel values. Compare bitcoin moving with pay to miners, who add to Bitcoin’s public record.”"
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Compare two daily totals” opens with the study's comparison rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Replace part 1 with: “Think of a delivery company's wage bill and the value of its parcels. On a typical day, about 38 bitcoin moved for each bitcoin paid to Bitcoin's record-keepers in 2013–16, and about 200 in 2024–25. A move doesn't always mean bitcoin changed owners.”"
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 8,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“Miners” and “very large transactions” are not explained in this standalone part.",
-   "fix": "Replace part 2 with: “From 2013 to 2025, the bitcoin moving for each bitcoin paid to miners, who add to Bitcoin’s public record, did not climb steadily. The 2020–24 period was above 2024–25, and that depends on the biggest transfers.”"
+   "where": "Bluesky, Nostr and X, parts 2 and 3",
+   "problem": "“miners” is unexplained when either part is read on its own.",
+   "fix": "Replace “miners” with “Bitcoin's record-keepers” in each part."
   },
   {
    "id": "F3",
    "severity": "major",
    "rule": 8,
-   "where": "Bluesky, Nostr and X, part 3",
-   "problem": "“Bitcoin’s miners” are not explained in this standalone part.",
-   "fix": "Replace “Bitcoin’s miners” with “Bitcoin’s miners, who add to its public record,”."
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“very large transactions” leaves the Bitcoin term unexplained for a newcomer.",
+   "fix": "Replace “very large transactions” with “very large transfers”."
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 9,
+   "where": "X, part 3",
+   "problem": "The X version includes the study link, although house rule says X versions carry no link.",
+   "fix": "Cut the link from the X version."
   }
  ],
  "could_not_verify": [
-  "The supplied alt text matches the study, but the attached chart images themselves are not available to check their source lines, labels and captions."
+  "Whether the Bluesky and Nostr images visibly retain the chart's source, units, date range and caption; only their alt text was supplied."
  ],
  "responses": {}
 }
