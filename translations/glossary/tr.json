@@ -965,12 +965,12 @@
   {
    "kind": "text",
    "en": "Fee share to held share, by coin size<a class=\"perm\" href=\"#fee-share-to-held-share-ratio\" aria-label=\"Link to Fee share to held share, by coin size\">#</a>",
-   "tr": "Coin boyutuna göre ücret payının bulunan paya oranı<a class=\"perm\" href=\"#fee-share-to-held-share-ratio\" aria-label=\"Link to Fee share to held share, by coin size\">#</a>"
+   "tr": "Bitcoin coin'lerinin tutarına göre: ücret payının elde tutulan toplam bitcoin içindeki paya oranı<a class=\"perm\" href=\"#fee-share-to-held-share-ratio\" aria-label=\"Link to Fee share to held share, by coin size\">#</a>"
   },
   {
    "kind": "attr",
    "en": "Link to Fee share to held share, by coin size",
-   "tr": "Bağlantı: Coin boyutuna göre ücret payının bulunan paya oranı"
+   "tr": "Bağlantı: Bitcoin coin'lerinin tutarına göre: ücret payının elde tutulan toplam bitcoin içindeki paya oranı"
   },
   {
    "kind": "text",
@@ -980,7 +980,7 @@
   {
    "kind": "text",
    "en": "If a group of coins holds 1 in every 100 bitcoin, you might expect it to account for 1 in every 100 of the fees. This number says how many times more than that it did: 100 means 100 times as many.",
-   "tr": "Bir grup coin her 100 bitcoinin 1'ini tutuyorsa, ücretlerin de her 100'ünün 1'ini oluşturmasını beklersiniz. Bu sayı, gerçekte bunun kaç kat fazlasını oluşturduğunu söyler: 100, 100 kat demektir."
+   "tr": "Bir coin grubunda her 100 bitcoin'in 1'i bulunuyorsa, toplam ücret tutarının da her 100 biriminden 1'inin bu gruba düşmesi beklenebilir. Bu oran, gruba düşen ücret payının beklenen payın kaç katı olduğunu gösterir: 100, beklenen payın 100 katı demektir."
   },
   {
    "kind": "text",
@@ -990,7 +990,7 @@
   {
    "kind": "text",
    "en": "For each calendar year: the share of the year&#x27;s transaction fees assigned to coins under 0.01 bitcoin, divided by those coins&#x27; share of all bitcoin held. Each transaction&#x27;s fee is split across the coins it spends in proportion to their value. Held value is counted at the end of every block and averaged over the year.",
-   "tr": "Her takvim yılı için: yıl içindeki işlem ücretlerinden 0,01 bitcoin'in altındaki coin'lere atanan payın, bu coin'lerin bitcoin'in tamamı içinde bulunduğu paya bölünmesi. Her işlemin ücreti, harcadığı coin'lere değerleriyle orantılı olarak bölünür. Bulunan değer her bloğun sonunda sayılır ve yıl boyunca ortalaması alınır."
+   "tr": "Her takvim yılı için: değeri 0,01 bitcoin'in altında olan coin'lere atanan işlem ücretlerinin o yılın toplam işlem ücretleri içindeki payı, bu coin'lerde bulunan bitcoin miktarının elde tutulan toplam bitcoin miktarı içindeki payına bölünür. Her işlemin ücreti, o işlemde harcanan coin'lere değerleriyle orantılı olarak paylaştırılır. Coin'lerde bulunan bitcoin miktarı her bloğun sonunda ölçülür ve yıl için ortalaması alınır."
   },
   {
    "kind": "text",
@@ -1010,7 +1010,7 @@
   {
    "kind": "text",
    "en": "A coin is not an owner and a fee belongs to a transaction. The fee side counts spending and the holding side counts sitting, so the ratio is not a fee bill per person.",
-   "tr": "Bir coin sahip değildir ve bir ücret bir işleme aittir. Ücret tarafı harcamayı, bulunma tarafı ise beklemeyi sayar; bu nedenle oran, kişi başına düşen bir ücret faturası değildir."
+   "tr": "Bir coin, onu elinde tutan kişi ya da kuruluş değildir; ücret ise işleme aittir. Oranın ücret tarafı harcanan coin'lere atanan ücretleri, diğer tarafı ise harcanmadan duran coin'lerdeki bitcoin miktarını esas alır. Dolayısıyla bu oran kişi başına düşen bir ücret faturası değildir."
   },
   {
    "kind": "text",
@@ -1020,7 +1020,7 @@
   {
    "kind": "text",
    "en": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a>",
-   "tr": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a> [Bitcoin'de küçük coin'ler, değerlerine kıyasla çok daha fazla ücret taşıyor]"
+   "tr": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a> [Bitcoin'de düşük tutarlı coin'lere düşen ücret payı, bu coin'lerin toplam bitcoin içindeki payından çok daha yüksektir]"
   },
   {
    "kind": "text",
@@ -1585,7 +1585,7 @@
   {
    "kind": "text",
    "en": "For each period and size band: the share of single-coin spends whose revealed lock is classified as multisig (2-of-2, 2-of-3 or another m-of-n pattern) by the study&#x27;s frozen classifier. Bands by the coin&#x27;s value in bitcoin: under 0.01, 0.01 to 0.1, 0.1 to 1, 1 to 10, 10 to 100, and 100 or more. Each spend counts once.",
-   "tr": "Her dönem ve boyut bandı için: görünen kilidi, çalışmanın dondurulmuş sınıflandırıcısı tarafından çoklu imza (2-of-2, 2-of-3 ya da başka bir m-of-n deseni) olarak sınıflandırılan tek coin'lik harcamaların payı. Bantlar, coin'in bitcoin cinsinden değerine göre belirlenir: 0,01'in altı, 0,01 ile 0,1 arası, 0,1 ile 1 arası, 1 ile 10 arası, 10 ile 100 arası ve 100 ya da daha fazla. Her harcama bir kez sayılır."
+   "tr": "Her dönem ve tutar aralığı için: yalnızca bir coin'in harcandığı durumlar arasında, açığa çıkan kilidin çalışmanın dondurulmuş sınıflandırıcısı tarafından çoklu imza (2-of-2, 2-of-3 ya da başka bir m-of-n düzeni) olarak sınıflandırıldığı durumların payı. Aralıklar, coin'in bitcoin cinsinden değerine göre belirlenir: 0,01'in altı, 0,01 ile 0,1 arası, 0,1 ile 1 arası, 1 ile 10 arası, 10 ile 100 arası ve 100 ya da daha fazla. Her harcama bir kez sayılır."
   },
   {
    "kind": "text",
@@ -1605,7 +1605,7 @@
   {
    "kind": "text",
    "en": "It reads the written lock, not how many keys signed. Taproot can hide multisig spends, most in 2023 to 2025. A coin is not a holding, and only spent coins are seen.",
-   "tr": "Yazılı kilidi okur; kaç anahtarın imzaladığını okumaz. Taproot, çoklu imzalı harcamaları gizleyebilir; bu en çok 2023–2025 arasında olmuştur. Bir coin bir varlık değildir ve yalnızca harcanmış coin'ler görülür."
+   "tr": "Yazılı kilidi okur; kaç anahtarın imzaladığını okumaz. Taproot, özellikle 2023–2025 döneminde, çoklu imzalı harcamaları gizleyebilir. Bir coin, birinin elinde tuttuğu toplam bitcoin miktarıyla aynı şey değildir; ayrıca yalnızca harcanmış coin'ler görülür."
   },
   {
    "kind": "text",
@@ -1630,12 +1630,12 @@
   {
    "kind": "text",
    "en": "Round in a currency (net of chance)<a class=\"perm\" href=\"#round-in-currency-net\" aria-label=\"Link to Round in a currency (net of chance)\">#</a>",
-   "tr": "Bir para biriminde yuvarlak (rastlantı çıkarıldıktan sonra)<a class=\"perm\" href=\"#round-in-currency-net\" aria-label=\"Link to Round in a currency (net of chance)\">#</a>"
+   "tr": "Bir para biriminde yuvarlak tutara yakınlık (rastlantıyla beklenen pay çıkarıldıktan sonra)<a class=\"perm\" href=\"#round-in-currency-net\" aria-label=\"Link to Round in a currency (net of chance)\">#</a>"
   },
   {
    "kind": "attr",
    "en": "Link to Round in a currency (net of chance)",
-   "tr": "Bağlantı: Bir para biriminde yuvarlak (rastlantı çıkarıldıktan sonra)"
+   "tr": "Bağlantı: Bir para biriminde yuvarlak tutara yakınlık (rastlantıyla beklenen pay çıkarıldıktan sonra)"
   },
   {
    "kind": "text",
@@ -1655,7 +1655,7 @@
   {
    "kind": "text",
    "en": "For a currency and size bins: coins within 1% of a round figure (1, 2, 2.5 or 5 × 10ⁿ units) at the day&#x27;s price, minus the number we would expect by chance, as a share of all eligible coins. For currencies other than the dollar, coins near a round dollar figure or a round multiple of 0.001 bitcoin are set aside first.",
-   "tr": "Bir para birimi ve boyut grupları için: günün fiyatıyla değeri yuvarlak bir rakamın (1, 2, 2,5 ya da 5 × 10ⁿ birim) %1 yakınında olan coin'lerin sayısından rastlantıyla beklenen sayı çıkarılır ve sonuç, uygun tüm coin'lerin payı olarak verilir. Dolar dışındaki para birimlerinde, yuvarlak bir dolar rakamına ya da 0,001 bitcoin'in yuvarlak bir katına yakın coin'ler önce ayrı tutulur."
+   "tr": "Bir para birimi ve tutar grupları için: günün fiyatına göre değeri yuvarlak bir tutardan (1, 2, 2,5 ya da 5 × 10ⁿ birim) en fazla %1 sapan coin'ler sayılır. Bu sayıdan rastlantıyla beklenen coin sayısı çıkarılır ve fark, ölçüme uygun tüm coin'lerin sayısına bölünür. Dolar dışındaki para birimlerinde, değeri dolar cinsinden yuvarlak bir tutara ya da 0,001 bitcoin'in yuvarlak bir katına yakın olan coin'ler önce ayrı tutulur."
   },
   {
    "kind": "text",
@@ -1675,7 +1675,7 @@
   {
    "kind": "text",
    "en": "Coins, not payments. A net excess over chance, not a count of coins we identified. Setting aside dollar look-alikes removes part of each currency&#x27;s window, which the chance estimate corrects for.",
-   "tr": "Ödemeler değil, coin'ler söz konusudur. Rastlantının üzerindeki net bir fazlalıktır; belirlediğimiz coin'lerin sayısı değildir. Dolara benzeyenlerin ayrı tutulması her para biriminin penceresinin bir kısmını kaldırır; rastlantı tahmini bunu düzeltir."
+   "tr": "Ödemeler değil, coin'ler söz konusudur. Ölçülen, rastlantıyla beklenen sayının üzerindeki net fazlalıktır; tek tek belirlediğimiz coin'lerin sayısı değildir. Dolar cinsinden yuvarlak bir tutara yakın coin'ler ayrı tutulunca her para birimi için incelenen aralığın bir bölümü dışarıda kalır. Rastlantıyla beklenen sayı hesaplanırken bu durum hesaba katılır."
   },
   {
    "kind": "text",
@@ -1980,7 +1980,7 @@
   {
    "kind": "text",
    "en": "For each signature type and fee rate: the share of coins whose value is at most the fee for adding one input of that type to a transaction (fee rate times input virtual size), counted from the unspent-output set at one block, with each coin priced at one fixed fee rate; also the share of all bitcoin those coins hold, and the share newly past that line compared with every coin priced as Taproot or at its own current type.",
-   "tr": "Her imza türü ve ücret oranı için: değeri, o türden bir girdiyi bir işleme eklemenin ücretini (ücret oranı çarpı girdinin sanal boyutu) en fazla karşılayan coin'lerin payı; bir bloktaki harcanmamış çıktı kümesinden sayılır ve her coin tek bir sabit ücret oranıyla fiyatlanır. Ayrıca bu coin'lerin içerdiği toplam bitcoin payı ve tüm coin'ler Taproot olarak ya da kendi mevcut türüyle fiyatlandığında olana kıyasla bu çizgiyi yeni aşan coin'lerin payı da verilir."
+   "tr": "Her imza türü ve ücret oranı için, değeri o türden bir girdiyi bir işleme eklemenin ücretine eşit veya bu ücretten düşük olan coin'lerin payı hesaplanır. Ekleme ücreti, ücret oranının girdinin sanal boyutuyla çarpılmasıyla bulunur. Hesaplama, belirli bir blok itibarıyla mevcut olan harcanmamış çıktı kümesine dayanır ve her coin için maliyet tek bir sabit ücret oranıyla hesaplanır. Ayrıca bu coin'lerde bulunan bitcoin miktarının toplam bitcoin miktarı içindeki payı ve tüm coin'ler için maliyet Taproot türüne göre ya da her coin'in kendi mevcut türüne göre hesaplandığındaki duruma kıyasla bu koşulu yeni karşılayan coin'lerin payı verilir."
   },
   {
    "kind": "text",
@@ -2010,7 +2010,7 @@
   {
    "kind": "text",
    "en": "The marginal input cost of one more input, not the cost of spending a coin alone; one fixed fee price; draft signature sizes and an assumed spend layout; a coin is not an owner.",
-   "tr": "Bir girdi daha eklemenin marjinal maliyeti; bir coin'i tek başına harcamanın maliyeti değil; tek bir sabit ücret fiyatı; taslak imza boyutları ve varsayılan bir harcama düzeni; coin bir sahip değildir."
+   "tr": "Bir coin'i tek başına harcamanın maliyeti değil, bir girdi daha eklemenin marjinal maliyeti ölçülür. Tek bir sabit ücret oranı, taslak imza boyutları ve varsayılan bir harcama düzeni kullanılır. Bir coin, onu elinde tutan kişi ya da kuruluş değildir."
   },
   {
    "kind": "text",
@@ -2110,7 +2110,7 @@
   {
    "kind": "text",
    "en": "How many more coins were spent six or seven blocks after they were created than the ages on either side predict, in percentage points.",
-   "tr": "Coin'lerin oluşturulmalarından altı ya da yedi blok sonra, iki yandaki yaşların öngördüğünden ne kadar fazla harcandığı, yüzde puan olarak."
+   "tr": "Oluşturulduktan altı ya da yedi blok sonra harcanan coin'lerin sayısının, komşu blok yaşlarına göre beklenen sayıyı ne kadar aştığı; fark yüzde puan olarak ifade edilir."
   },
   {
    "kind": "text",
@@ -2120,7 +2120,7 @@
   {
    "kind": "text",
    "en": "For each year or month: the excess of spends at ages six and seven blocks over the counts that ages five and eight predict, minus the same excess measured at the placebo ages 4, 9, 10 and 11. A placebo age is one where no bunching is expected.",
-   "tr": "Her yıl ya da ay için: altı ve yedi blok yaşındaki harcamaların, beş ve sekiz blok yaşlarının öngördüğü sayılara göre fazlası; bundan, 4, 9, 10 ve 11 plasebo yaşlarında ölçülen aynı fazlalık çıkarılır. Plasebo yaş, yığılma beklenmeyen bir yaştır."
+   "tr": "Her yıl ya da ay için, oluşturulduktan altı veya yedi blok sonra harcanan coin'lerin sayısının, beş ve sekiz blok sonraki harcanma sayılarına göre beklenen değeri ne kadar aştığı hesaplanır. Bundan 4, 9, 10 ve 11 blokluk plasebo yaşlarında aynı şekilde ölçülen fazlalık çıkarılır. Plasebo yaş, harcanmaların yoğunlaşmasının beklenmediği blok yaşıdır. Plasebo yaş, yığılma beklenmeyen bir yaştır."
   },
   {
    "kind": "text",
@@ -2140,7 +2140,7 @@
   {
    "kind": "text",
    "en": "Spends, not decisions. It depends on the baseline: a second baseline sits 3 to 4 points lower in 2022 to 2025. One large automated spender can create bunching, and coin value is not payment value.",
-   "tr": "Harcamalar söz konusudur, kararlar değil. Temel çizgiye bağlıdır: ikinci bir temel çizgi 2022–2025 arasında 3 ile 4 puan daha düşük çıkar. Tek bir büyük otomatik harcayıcı yığılma yaratabilir ve coin değeri ödeme değeri değildir."
+   "tr": "Ölçülen, harcanma olaylarıdır; harcama kararları değil. Sonuç, beklenen harcanma sayısının nasıl hesaplandığına bağlıdır: ikinci bir referans hesabı 2022–2025 döneminde 3 ila 4 yüzde puan daha düşük bir değer verir. Tek bir büyük ölçekli otomatik harcama sistemi yoğunlaşma yaratabilir. Bir coin'in değeri, ödeme tutarı demek değildir."
   },
   {
    "kind": "text",
@@ -2270,7 +2270,7 @@
   {
    "kind": "text",
    "en": "The counted round amount and each output&#x27;s own value differ by up to 1%, so the two sides of a ratio are not identical.",
-   "tr": "Sayılan yuvarlak tutar ile her çıktının kendi değeri %1'e kadar farklı olabilir; bu nedenle bir oranın iki tarafı birebir aynı değildir."
+   "tr": "Sayılan yuvarlak tutar ile her çıktının kendi değeri arasındaki fark en fazla %1'dir; bu nedenle oranın iki tarafı birebir aynı değildir."
   },
   {
    "kind": "text",
