@@ -375,7 +375,15 @@ def study_trust(x):
     reviews listed in its study.json. Nothing here is typed by hand, so the public statements cannot drift from the record."""
     sj = study_json(x['slug']); p = sj.get('protocol') or {}; rows = freeze_rows()
     shas = [p.get('sha256'), (p.get('amendment') or {}).get('sha256'), p.get('manifest_sha256')]
-    hits = [rows[h] for h in shas if h and h in rows]
+    # An amendment frozen for the same run counts too (a manifest with its own proof in the protocol folder), so one
+    # stamped late is never left out of the statement. A separate later run (a sensitivity check) does not count.
+    main = next((rows[h] for h in shas if h and h in rows), None)
+    pdir = os.path.join(ROOT, 'studies', x['slug'], 'protocol')
+    for f in sorted(os.listdir(pdir)) if main and os.path.isdir(pdir) else []:
+        if f.endswith('.ots') and os.path.isfile(os.path.join(pdir, f[:-4])):
+            h = hashlib.sha256(open(os.path.join(pdir, f[:-4]), 'rb').read()).hexdigest()
+            if h in rows and rows[h]['first_run_utc'] and rows[h]['first_run_utc'] == main['first_run_utc']: shas.append(h)
+    hits = [rows[h] for h in dict.fromkeys(shas) if h and h in rows]
     status = 'unrecorded'
     if hits:
         kinds = {r['stamp_vs_run'] for r in hits}
@@ -1857,20 +1865,22 @@ def where_next(paths, slug):
 
 def path_neighbour(slug):
     """(study, path): the published study listed after this one in its first reading path under its own big question
-    (any other path after those; wrapping round to the start),
-    leaving out studies the page already links under "Related research". None when the study is in no path."""
+    (any other path after those; wrapping round to the start), counting the studies a path gains by itself
+    (reading_paths.auto_steps). A study the page already links under "Related research" is offered only when the paths
+    hold no other. None when the study is in no path, or alone in it."""
     pub = {x['slug']: x for x in REG['studies'] if x.get('published')}
     related = {t['slug'] for t, *_ in relations(study_json(slug)) + inverse_relations(slug)}
-    paths = RPATHS.load(ROOT).get('paths', [])
-    q = topic_of(slug)
+    paths = RPATHS.auto_steps(ROOT, RPATHS.load(ROOT).get('paths', []), pub)
+    q, linked = topic_of(slug), None
     for p in sorted(paths, key=lambda p: p.get('group') != q):  # paths under the study's own big question first
         order = [x['study'] for x in p.get('steps', [])]
         if slug not in order: continue
         i = order.index(slug)
         for o in order[i + 1:] + order[:i]:
-            if o in pub and o != slug and o not in related:
-                return pub[o], p
-    return None
+            if o not in pub or o == slug: continue
+            if o not in related: return pub[o], p
+            linked = linked or (pub[o], p)
+    return linked
 
 def _title(slug):
     return next((x['title'] for x in REG['studies'] if x['slug'] == slug), slug)
@@ -2512,6 +2522,22 @@ def data_page():
         slug = st['slug']; sj = json.load(open(os.path.join(ROOT, 'studies', slug, 'study.json'), encoding='utf-8'))
         csvs = sorted(f for f in os.listdir(os.path.join(ROOT, 'studies', slug, 'data')) if f.endswith('.csv'))
         if not csvs:
+            # A study whose data are packed or in JSON, with no plain CSV in data/: its files and the table behind each
+            # chart, without the mirrors and one-line loaders, which carry plain CSV only (December 28, 2026: two such
+            # studies were missing here while the page says every study's numbers are on it).
+            src = os.path.join(ROOT, 'studies', slug)
+            packed = [f'data/{f}' for f in sorted(os.listdir(os.path.join(src, 'data'))) if f.endswith(('.csv.gz', '.json')) and f != 'RUN.json']
+            tables = [f'outputs/{f}' for f in sorted(os.listdir(os.path.join(src, 'outputs'))) if f.endswith('.csv')] if os.path.isdir(os.path.join(src, 'outputs')) else []
+            if not packed + tables:
+                continue
+            secs.append(
+                f'<section class="data-set" id="{slug}"><h2><a href="/research/{slug}/">{e(st["title"])}</a></h2>'
+                f'<p><strong>The question.</strong> {e(sj.get("reader_question") or "")}</p>'
+                + (f'<p><strong>What is measured.</strong> {e(sj["unit"])}</p>' if sj.get('unit') else '')
+                + (f'<p><strong>Period.</strong> {e(USD.rewrite(sj["period"]))}</p>' if sj.get('period') else '')
+                + '<ul>' + ''.join(f'<li><a href="/research/{slug}/{f}"><code>{e(f.split("/")[-1])}</code></a></li>' for f in packed + tables) + '</ul>'
+                + f'<p class="data-links">Column notes: <a href="/research/{slug}/data/README.md">data README</a>.</p></section>')
+            items.append((f'{b}/research/{slug}/#dataset', st['title']))
             continue
         csvs = REUSE.plain_first(ROOT, slug, csvs)   # the example code opens csvs[0] with a plain reader: a file with no '#' note lines
         files, known = [], {}

@@ -97,11 +97,9 @@ DATA_TAGS = {
 
 def kind(r):
     """Exclusive test kinds for the split of the counts (no percentages)."""
-    if r['when'] == 'unverified':
-        return 'unverified'
     if r['when'] != 'before':
         return 'late'
-    return {'fresh': 'fresh', 'holdout': 'holdout'}.get(r['data'], 'explored')
+    return {'fresh': 'fresh', 'holdout': 'holdout', 'mixed': 'mixed'}.get(r['data'], 'explored')
 
 
 def build():
@@ -126,7 +124,7 @@ def build():
     KINDS = [('fresh', 'Stamped before the run, on data we had not examined'),
              ('holdout', 'Stamped before the run, chosen after exploring part of the data and scored on a separate part'),
              ('explored', 'Stamped before the run, but on data we had already explored (a second scan of the same data)'),
-             ('unverified', 'Chosen after exploring a 1% sample and scored on the full history, that sample included; the stamps are reported as before the run finished, not yet checked against its start'),
+             ('mixed', 'Stamped before the run, chosen after exploring a 1% sample and scored on the full history, that sample included'),
              ('late', 'Frozen in our own record, with the Bitcoin stamp after the run')]
     p.append('<ul>')
     for k, label in KINDS:
