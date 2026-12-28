@@ -50,13 +50,14 @@ id = "hidden-locks"
 type = "limitation"
 priority = "essential"
 status = "initial"
-text = """Some Bitcoin locks can't be seen. A newer coin type hides how many keys are needed, so 2023 to 2025 can't settle whether small coins really changed.
-
-https://theeconomicnode.com/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/"""
-x_text = """Some Bitcoin locks can't be seen. A newer coin type hides how many keys are needed, so 2023 to 2025 can't settle whether small coins really changed."""
+link_part = true
+text = """Some bitcoin needs several keys to spend, like a check needing two signatures. We counted the ones we could see: about 24 of every 100 mid-sized amounts in 2020 to 2022, then fewer than half as many in 2023 to 2025. A newer kind can hide this, so the true number may be higher."""
 [[post.claims]]
-claim = """Some Bitcoin locks can't be seen. A newer coin type hides how many keys are needed, so 2023 to 2025 can't settle whether"""
-support = """What we can't tell: 'Since late 2021, a format called Taproot can make a multisig spend look like a one-key spend. If every such spend in 2023–25 had hidden a multisig lock, tiny coins would show more than mid-sized ones.'"""
+claim = "Mid-sized coins showing a several-key lock: 23.7 of 100 in 2020-22, 11.1 in 2023-25"
+support = "Page, first chart's numbers: 'Mid-sized coins (0.1 to 1 bitcoin) 21.0% 23.7% 11.1%'"
+[[post.claims]]
+claim = "A newer format can hide such locks, so the true share may be higher"
+support = "Page, limits: 'A newer coin type can hide a several-key lock, so the true share may be higher.'"
 
 [[post]]
 id = "services-not-owners"
