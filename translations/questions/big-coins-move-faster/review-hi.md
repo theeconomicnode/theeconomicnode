@@ -45,3 +45,22 @@ Only after the fixes below. The description must make clear that the 39-fold com
   Proposed fix: <a href="/work-with-us/">काम के अलग-अलग दायरे और प्रश्नों के उदाहरण देखें</a>
 - **F13** (critical, segment 16): The bracketed Hindi title omits “In 2014–25,” the period to which the finding applies. The date after the title is the publication date, not the study period.  
   Proposed fix: यह उत्तर <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 में बिटकॉइन के बड़े सिक्के ज़्यादा बार खर्च हुए, पर हाल में यह अंतर कम हुआ] (14 दिसंबर 2026) पर आधारित है।
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 15, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The description and body need to make clear that the study compares how often coins moved for equal quantities of bitcoin, not how quickly transfers completed. The offer needs to preserve the written agreement, and the Hindi study title needs to restore the period covered by the finding.
+
+- **F14** (major, segment 2): In the standalone description, “बराबर मात्रा के लिए” leaves unclear what is being held equal. “सिक्के … खर्च हुए” also leaves readers to infer that the study counted pieces of bitcoin moved on-chain, not purchases or payments.  
+  Proposed fix: बारह वर्षों में, बिटकॉइन की बराबर कुल मात्रा के हिसाब से, 100 बिटकॉइन या उससे ज़्यादा वाले सिक्कों के खर्च होने की दर जाँचे गए सबसे छोटे सिक्कों के मुकाबले लगभग 39 गुनी थी। यहाँ सिक्का बिटकॉइन का एक अलग टुकड़ा है और खर्च होने का मतलब है चेन पर आगे भेजा जाना, ज़रूरी नहीं कि भुगतान हो।
+- **F15** (major, segment 8): “एक टुकड़ा … जो खर्च होने का इंतज़ार करता है” omits “अलग” from the page’s definition and makes the coin sound as if it is waiting to be used for payment. The definition describes a separate piece that has not yet moved.  
+  Proposed fix: यहाँ सिक्का बिटकॉइन का एक अलग टुकड़ा है जो अभी खर्च नहीं हुआ है (खर्च होने का मतलब है चेन पर आगे भेजा जाना, ज़रूरी नहीं कि भुगतान हो)।
+- **F16** (major, segment 8): “उतने ही बिटकॉइन के लिए” has no clear antecedent. The comparison is between spending rates for equal total quantities of bitcoin, not between coins of equal individual size.  
+  Proposed fix: बारह वर्षों में, बिटकॉइन की बराबर कुल मात्रा के हिसाब से, बड़े सिक्कों (100 बिटकॉइन या उससे ज़्यादा) के खर्च होने की दर जाँचे गए सबसे छोटे सिक्कों के मुकाबले लगभग 39 गुनी थी।
+- **F17** (major, segment 8): “फिर भी बड़े सिक्के तेज़ चले” can be read as saying that individual transfers took less time. The finding is that large coins still moved more often for the same amount of bitcoin.  
+  Proposed fix: फिर भी बिटकॉइन की बराबर कुल मात्रा पर बड़े सिक्कों के खर्च होने की दर छोटे सिक्कों के मुकाबले ज़्यादा रही।
+- **F18** (major, segment 15): “लिखित में तय किए जाते हैं” says that the final scope and fee are determined in writing but leaves out that the parties agree to them in writing.  
+  Proposed fix: काम के अंतिम दायरे और शुल्क पर लिखित सहमति होती है।
+- **F19** (critical, segment 16): The bracketed Hindi title omits “In 2014–25,” so it does not tell Hindi readers which period the finding covers. The publication date outside the title is not the study period.  
+  Proposed fix: Keep the linked English title unchanged and replace the bracketed translation with “[2014–25 में बिटकॉइन के बड़े सिक्के ज़्यादा बार खर्च हुए, लेकिन हाल की अवधि में यह अंतर कम था]”.

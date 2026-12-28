@@ -189,3 +189,32 @@ Only after the fixes below. Several entries change what is counted, what a ratio
   Proposed fix: İki haftalık dönemde Bitcoin bloklarında yerin düşük, orta ya da yüksek fiyat düzeyinde tipik olarak kaça mal olduğu.
 - **F85** (major, segment 533): “Blok alanı üzerindeki kesim noktaları” sounds like physical cut points in a block. “Daha fazla sayılır” does not explain that a transaction receives more weight because it occupies more space.  
   Proposed fix: Gösterilen, blok alanı için teklif edilen ücret oranlarıdır; herhangi bir kullanıcının ödediği toplam tutar değildir. Düşük ve yüksek ücret düzeylerini belirleyen eşikler, işlemlerin kapladığı blok alanına göre hesaplanır. Bu nedenle blokta daha fazla yer kaplayan bir işlem, daha az yer kaplayana göre hesaplamada daha fazla ağırlık taşır.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [193, 194, 196, 198, 202, 204, 314, 317, 321, 326, 327, 331, 335, 396, 398, 402, 421, 422, 424, 428, 454] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The translation is not ready to publish as a labelled translation: segment 398 obscures both the fee threshold and the population measured, and several other segments could mislead readers about what was counted or how a limitation applies.
+
+- **F86** (major, segment 317): “Her harcama bir kez sayılır” can be read as counting each expenditure or payment once. The unit here is the event of a single coin being spent.  
+  Proposed fix: Bir coin'in harcandığı her olay bir kez sayılır.
+- **F87** (critical, segment 321): “Özellikle 2023–2025 döneminde” means “especially in 2023 to 2025” and loses the ranking expressed by “most.”  
+  Proposed fix: Taproot, en çok 2023–2025 döneminde olmak üzere, çoklu imzalı coin harcanmalarını gizleyebilir.
+- **F88** (major, segment 326): “Yuvarlak tutara yakınlık” reads as a degree of closeness. The heading names a measure of the share of coins near a round amount, net of the share expected by chance.  
+  Proposed fix: Bir para biriminde yuvarlak bir tutara yakın Bitcoin coin'lerinin payı (rastlantıyla beklenen pay çıkarıldıktan sonra)
+- **F89** (major, segment 327): The link label's “yuvarlak tutara yakınlık” repeats the misleading suggestion that the measure is a degree of closeness rather than a share of coins.  
+  Proposed fix: Bağlantı: Bir para biriminde yuvarlak bir tutara yakın Bitcoin coin'lerinin payı (rastlantıyla beklenen pay çıkarıldıktan sonra)
+- **F90** (critical, segment 398): “Ücretini ... en fazla karşılayan” does not clearly say that the coin's value is at or below the fee; “ücreti karşılamak” normally means having enough to cover it. “Bu çizgiyi yeni aşan” can then suggest crossing above the threshold, the opposite direction.  
+  Proposed fix: Her imza türü ve ücret oranı için, değeri o türden bir girdiyi bir işleme eklemenin ücretine (ücret oranı çarpı girdinin sanal boyutu) eşit ya da bu ücretten düşük olan coin'lerin payı hesaplanır. Son karşılaştırmada “bu çizgiyi yeni aşan” yerine “bu koşulu yeni karşılayan” yazın.
+- **F91** (critical, segment 398): “Bir bloktaki harcanmamış çıktı kümesi” can be read as the unspent outputs in that block. The source refers to the full unspent-output set as it stood at one block.  
+  Proposed fix: Hesaplama, belirli bir blok itibarıyla mevcut olan harcanmamış çıktı kümesine dayanır ve her coin için maliyet tek bir sabit ücret oranıyla hesaplanır.
+- **F92** (major, segment 398): “Bu coin'lerin içerdiği toplam bitcoin payı” leaves the denominator unclear, and “tüm coin'ler Taproot olarak ya da kendi mevcut türüyle fiyatlandığında” can sound like market pricing. The denominator is all bitcoin, and the comparison varies the type used to calculate each coin's input cost.  
+  Proposed fix: Ayrıca bu coin'lerde bulunan bitcoin miktarının toplam bitcoin miktarı içindeki payı ve tüm coin'ler için maliyet Taproot türüne göre ya da her coin'in kendi mevcut türüne göre hesaplandığındaki duruma kıyasla bu koşulu yeni karşılayan coin'lerin payı verilir.
+- **F93** (major, segment 402): “Varsayılan bir harcama düzeni” can read as a default spending pattern. The limitation is that the calculation assumes a particular layout for the transaction that spends the coin.  
+  Proposed fix: Tek bir sabit ücret oranı, taslak imza boyutları ve coin'i harcayan işlemin yapısına ilişkin bir varsayım kullanılır.
+- **F94** (major, segment 422): “Komşu blok yaşları” can mean the ages of neighboring blocks. The comparison is with coins spent after a slightly shorter or longer interval from creation.  
+  Proposed fix: Oluşturulduktan altı ya da yedi blok sonra harcanan coin'lerin sayısı, bu aralığın hemen öncesinde ve sonrasında harcanan coin'lerin sayılarına bakılarak beklenen sayıyı ne kadar aştı? Fark yüzde puan olarak verilir.
+- **F95** (major, segment 424): The last two sentences define the same placebo age twice, first using “harcanmaların yoğunlaşması” and then “yığılma.” The conflicting terminology makes one criterion look like two.  
+  Proposed fix: Son iki cümleyi tek cümleyle değiştirin: “Plasebo yaşı, coin'lerin harcanmasında yoğunlaşma beklenmeyen blok yaşıdır.”
+- **F96** (major, segment 428): “Tek bir büyük ölçekli otomatik harcama sistemi” changes one spender into one system, which could be used by many spenders. The limitation is that the activity of a single spender can create the observed concentration.  
+  Proposed fix: Tek bir aktör, büyük ölçekli otomatik coin harcamalarıyla yoğunlaşma yaratabilir.

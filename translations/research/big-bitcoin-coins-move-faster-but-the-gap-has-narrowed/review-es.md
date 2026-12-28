@@ -34,3 +34,28 @@ Segments [98] only; the rest of the page keeps the review above. gpt-6.2-sol (Op
 Yes. Segment 98 is faithful enough to publish as a labelled translation.
 
 None.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 3, 14, 15, 16, 43, 73, 272, 319, 322, 332, 353, 383] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Solo después de las correcciones indicadas. La descripción omite el grupo de comparación, varias frases no dejan claro que la frecuencia de gasto se calcula en relación con la cantidad de bitcoin contenida en cada grupo y una comprobación pierde la restricción a los envíos más simples.
+
+- **F7** (critical, segment 2): «¿Se gastan más a menudo las monedas grandes de bitcoin?» omite «que las pequeñas». Al leerse por separado, la descripción tampoco deja claro qué compara la brecha de 54 y 6.5 veces.  
+  Proposed fix: ¿Se gastan más a menudo las monedas grandes de bitcoin que las pequeñas? Sí, de 2014 a 2025. Pero, según nuestra estimación, la frecuencia de gasto de las grandes pasó de ser 54 veces la de las pequeñas en 2014–19 a 6.5 veces en 2023–25.
+- **F8** (critical, segment 14): «Con la misma cantidad de bitcoin» puede dar a entender que los grupos comparados contenían en total la misma cantidad. El cociente de 39 compara tasas calculadas en relación con la cantidad de bitcoin de cada grupo.  
+  Proposed fix: En relación con la cantidad de bitcoin contenida en cada grupo, la frecuencia de gasto de las monedas más grandes fue 39 veces la de las más pequeñas incluidas en la prueba.
+- **F9** (critical, segment 16): «Se gastaron unas 18 veces al año, bitcoin por bitcoin» no deja claro el denominador y puede leerse como si cada moneda se hubiera gastado 18 veces. «Estuvieron más quietas» tampoco identifica la menor frecuencia de gasto.  
+  Proposed fix: Las monedas grandes también se gastaron con menos frecuencia en 2026. Hasta el 8 de diciembre, se gastó bitcoin a un ritmo anual equivalente a unas 18 veces la cantidad contenida en esas monedas, cerca del ritmo de 2023–25.
+- **F10** (major, segment 73): «La cantidad guardada en monedas» puede sugerir que se midió cuánto bitcoin se reservó como ahorro. La pregunta se refiere a la cantidad de bitcoin contenida en las monedas de esos tamaños.  
+  Proposed fix: ¿Por qué creció tanto entre 2016 y 2025 la cantidad de bitcoin contenida en las monedas de 0.001 a 1 BTC?
+- **F11** (critical, segment 272): «Por la cantidad que tenían» puede leerse como una causa en vez del denominador de la tasa. «54 veces más a menudo» también deja ambiguo si 54 es el cociente entre las tasas o un aumento sobre la tasa de referencia.  
+  Proposed fix: Al ajustar una sola línea a los datos de los ocho tamaños, estimamos que, en relación con la cantidad de bitcoin contenida en cada franja, la frecuencia de gasto de las monedas más grandes fue unas 54 veces la de las más pequeñas en 2014–19, 38 veces en 2020–22 y 6.5 veces en 2023–25.
+- **F12** (major, segment 319): «La dirección se mantuvo» y «fueron las más quietas» no identifican con claridad el resultado anual: las monedas más pequeñas evaluadas tuvieron la menor frecuencia de gasto en cada año, no necesariamente el menor volumen gastado.  
+  Proposed fix: El patrón se mantuvo todos los años: de 2014 a 2025, las monedas más pequeñas que evaluamos fueron cada año las que se gastaron con menor frecuencia.
+- **F13** (critical, segment 319): «Los envíos simples de una sola moneda» pierde el superlativo de «the simplest one-coin sends» y amplía el grupo al que se aplica la estimación de 0.78.  
+  Proposed fix: En 2023–25, entre los envíos más simples de una sola moneda, las monedas pequeñas ya no eran las de mayor edad al gastarse (una sola estimación: 0.78).
+- **F14** (major, segment 322): En el texto alternativo, «se gastó más a menudo por bitcoin contenido» deja implícito qué se mide, y «con un máximo de 106.8 veces» puede leerse como un recuento de gastos por moneda en vez de un cociente entre cantidades de bitcoin.  
+  Proposed fix: Mapa de calor de las monedas de bitcoin, con una fila por año de 2014 a 2025, otra para 2026 hasta el 8 de diciembre y una columna por tamaño de moneda. Cuanto más oscura es una celda, mayor fue la frecuencia de gasto en relación con el bitcoin contenido en las monedas. Las celdas de las monedas de 100 bitcoin o más fueron las más oscuras en la mayoría de los años. Su tasa alcanzó un máximo en 2022: se gastó una cantidad de bitcoin equivalente a 106.8 veces la que contenían esas monedas.
+- **F15** (major, segment 332): En el texto alternativo, «se gastó más a menudo por bitcoin contenido» deja implícito qué se mide, y «con un máximo de 106.8 veces» puede leerse como un recuento de gastos por moneda en vez de un cociente entre cantidades de bitcoin.  
+  Proposed fix: Mapa de calor de las monedas de bitcoin, con una fila por año de 2014 a 2025, otra para 2026 hasta el 8 de diciembre y una columna por tamaño de moneda. Cuanto más oscura es una celda, mayor fue la frecuencia de gasto en relación con el bitcoin contenido en las monedas. Las celdas de las monedas de 100 bitcoin o más fueron las más oscuras en la mayoría de los años. Su tasa alcanzó un máximo en 2022: se gastó una cantidad de bitcoin equivalente a 106.8 veces la que contenían esas monedas.

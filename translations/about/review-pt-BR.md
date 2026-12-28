@@ -20,3 +20,18 @@ Only after the fixes below. The translation narrows the scope of the founder’s
 ## Could not verify
 
 - Segment 18: “an early-stage investor in Bitcoin and technology companies” can refer to early-stage companies in the Bitcoin and technology sectors, as the translation reads it, or to investing in Bitcoin itself as well as in early-stage technology companies. The supplied text does not settle which reading is intended.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [5, 24, 37, 44] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The changes are needed to make the commercial disclaimer, the use and attribution of evidence, and the human approval disclosure clear.
+
+- **F5** (major, segment 5): “Produto de trading” uses English finance jargon that can leave a general Brazilian reader unsure what kind of product the project is disclaiming.  
+  Proposed fix: produto para negociar ativos
+- **F6** (major, segment 37): “Testamos [...] contra o seu registro público” is a literal calque that can suggest opposition to the record. The English says the public record is the evidence used to test the claims.  
+  Proposed fix: Testamos o que se diz sobre a economia do Bitcoin comparando essas afirmações com o registro público do Bitcoin
+- **F7** (major, segment 37): “Damos crédito aos dados” can mean that the project trusts the data. The English says the project credits its data sources and the earlier work it uses.  
+  Proposed fix: citamos as fontes dos dados e os trabalhos anteriores que usamos
+- **F8** (major, segment 44): “Aprovada por humanos” can imply approval by several people. The English label specifies human approval without implying multiple approvers, and the accompanying text identifies the founder as the person who approves every publication.  
+  Proposed fix: <b>Condução por IA, com aprovação humana</b>

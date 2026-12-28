@@ -1,8 +1,8 @@
 {
  "page": "/questions/six-confirmations/",
  "lang": "zh-Hans",
- "translation_sha256": "99543858caa18ecf131d95dec9c8d4eb4b01d418564f2260c8e44a8a86a4705f",
- "source_sha256": "87dbfaae76c651fe7c87069f8e76188e9bf80a49f3b4911fdecea2ce7dcb8965",
+ "translation_sha256": "1ecf8c68824347fd4340b41d0b416947bb6739d78abca5abe1110172ee3c772f",
+ "source_sha256": "1cc568135c606465e07d91377707a6fe4f3a6ecd4a91b8e3218b652cf27a2759",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -102,6 +102,38 @@
    "problem": "“只回答一个问题” can be read as a promise to answer the question. “One-question analyses” limits the scope to one question; it does not guarantee an answer.",
    "fix": "我们利用比特币公开区块链上的数据开展分析，每项分析只研究一个问题。每项“聚焦分析”围绕一个问题，采用一种明确说明的方法，交付时附上简短的方法说明、数据和代码。",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“比特币的币到账” suggests a credit to an account, which the English does not claim. On its own, the description also leaves the counting unit unclear, and “比刚好之前或之后更多” does not clearly say that the comparison is with coins moved slightly earlier or later after they appeared.",
+   "fix": "2015 年至 2018 年，比特币区块链上出现后约一小时（其间新增六至七个区块）被花费（即被转移，不一定是支付）的币（每枚是一份独立的比特币），比稍早或稍晚被花费的币更多。多年后，这一数量差已缩小了大半。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“币到账” adds an account-credit interpretation to the timing measurement. The duplicated “币……被花费的币” and the incomplete comparison “比刚好之前或刚好之后更多” obscure which groups of coins were counted and compared.",
+   "fix": "区块链无法显示是否有人等待过。2015 年至 2018 年，在区块链上出现后约一小时（其间新增六至七个区块）被花费的币，比在这一时间点稍早或稍晚被花费的币更多。到了 2022 年至 2025 年这一时期，这一数量差已缩小了大半。这统计的是币，不是人。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“另一种数据划分方式” narrows “a different cut of the data” to a different partition, although it can also mean selecting a different subset. “检验这个问题” makes the question itself the object of the test rather than offering to rerun the test.",
+   "fix": "想用另一个时期的数据，或者换一种方式选取或划分数据，再做一次检验吗？",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“每次只回答一个问题” says that each analysis answers a question. The English specifies the scope—one question per analysis—without promising an answer.",
+   "fix": "我们利用比特币公开区块链上的数据开展分析，每次只研究一个问题。“聚焦分析”针对一个问题，采用一种明确说明的方法，交付时附上简短的方法说明、数据和代码。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -171,17 +203,31 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "99543858caa18ecf131d95dec9c8d4eb4b01d418564f2260c8e44a8a86a4705f",
+   "date": "2026-12-28",
+   "segments": 4,
+   "delta": [
+    2,
+    8,
+    13,
+    14
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "27c033062ae7",
-  "a5dbaeee794a",
+  "272abc845b7e",
   "07674c4c87b2",
   "831a0d1022af",
   "6a2108f56d92",
   "1da8b349f3de",
   "e82f698f67e5",
-  "9442d6fd3d44",
+  "959d5678517c",
   "4ef529c93f7d",
   "08fedda0e84e",
   "645a29a2ee0b",
@@ -211,6 +257,26 @@
     "F8",
     "F9",
     "F10"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    13,
+    14
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12023,
+   "tokens_out": 3096,
+   "cost_usd": 0.0275,
+   "verdict": "Only after the fixes below. The standalone description and the study summary should identify what was counted without implying that the coins were credited to an account. The offer should describe what the analysis examines, not promise that it will answer the question.",
+   "findings": [
+    "F11",
+    "F12",
+    "F13",
+    "F14"
    ]
   }
  ]

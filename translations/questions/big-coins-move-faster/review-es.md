@@ -53,3 +53,24 @@ Only after the fixes below. The description needs an unambiguous frequency compa
   Proposed fix: <a href="/work-with-us/">Consulte las opciones de alcance y ejemplos de preguntas</a>
 - **F17** (critical, segment 16): The bracketed translation «Las monedas grandes de bitcoin se gastaron más, pero últimamente la diferencia se redujo» omits «In 2014–25», the period that scopes the finding. «Se gastaron más» can also be read as a larger amount spent rather than a higher frequency.  
   Proposed fix: Escrito a partir del estudio <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [En el periodo 2014–25, las monedas grandes de bitcoin se gastaron con más frecuencia, pero la diferencia fue menor en la parte más reciente del periodo], 14 de diciembre de 2026.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 13, 14, 15, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Publish as a labelled translation only after the fixes below. The frequency ratio and the basis for comparison need to be unambiguous, spending must not be mistaken for payment, and the price currency and the cited study’s period must be explicit.
+
+- **F18** (critical, segment 2): «Unas 39 veces más a menudo» can be read as 39 times more than the baseline, rather than approximately 39 times the baseline frequency.  
+  Proposed fix: se gastaron con una frecuencia de aproximadamente 39 veces la de las monedas más pequeñas evaluadas
+- **F19** (critical, segment 2): «Para cantidades iguales» leaves the unit of comparison unclear in the standalone description: the comparison is for equal amounts of bitcoin, not equal numbers of coins.  
+  Proposed fix: al comparar cantidades iguales de bitcoin
+- **F20** (major, segment 2): In the standalone description, «se gastaron» can be read as payments. The measurement counts coins moved on the blockchain, whether or not a payment occurred.  
+  Proposed fix: se gastaron (es decir, se movieron en la cadena, no necesariamente para pagar)
+- **F21** (critical, segment 8): «Unas 39 veces más a menudo» can be read as an increase of 39 times the baseline, rather than a ratio of approximately 39 to 1.  
+  Proposed fix: se gastaron con una frecuencia de aproximadamente 39 veces la de las monedas más pequeñas evaluadas
+- **F22** (major, segment 8): «Una pieza de bitcoin que espera ser gastada» drops «separada» from the page’s definition and leaves «gastada» open to the ordinary reading of money used to pay.  
+  Proposed fix: Aquí, una moneda es una pieza separada de bitcoin que espera ser gastada (es decir, movida en la cadena, no necesariamente para pagar).
+- **F23** (critical, segment 15): «1000 dólares» leaves the currency of the quoted price unspecified for Latin American readers. The price is in US dollars.  
+  Proposed fix: Un análisis enfocado parte de 1000 dólares estadounidenses y suele tardar de 2 a 3 días hábiles.
+- **F24** (critical, segment 16): The Spanish title in brackets omits «In 2014–25», the period covered by the finding in the cited study title.  
+  Proposed fix: Escrito a partir del estudio <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [En 2014–25, las monedas grandes de bitcoin se gastaron con más frecuencia, pero últimamente la diferencia se redujo], 14 de diciembre de 2026.

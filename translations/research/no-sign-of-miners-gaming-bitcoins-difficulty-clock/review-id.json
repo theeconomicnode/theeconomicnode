@@ -1,8 +1,8 @@
 {
  "page": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
  "lang": "id",
- "translation_sha256": "fb6110de45c9347aa6657f75ff29da5a667b3e81d43cf6dc31ffbbd06b8f1e05",
- "source_sha256": "b39839fa9cd5ffce49682cf4a99951f9c0765e0dd71ef4ab64dc87a8dc6149bd",
+ "translation_sha256": "e761162bbca655d63a089bd5e95811b5dc76611e8d803676fc5fe1e94bcd21dd",
+ "source_sha256": "afe856ec22e134824e606d3e78a8b82e4203d8ee3ee7cd30440c8952aff54d63",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -504,6 +504,158 @@
    "problem": "“Diuji untuk perlambatan dan pergeseran stempel waktu” does not clearly say that the analysis checked whether either change occurred at the difficulty reset. It also uses “stempel waktu” instead of the glossary and page term “cap waktu.”",
    "fix": "Studi ini memakai ulang tabel blok yang pertama kali dikumpulkan untuk studi tentang biaya dan pasokan blok. Blok dan periode kesulitan dua minggunya tetap sama. Analisis kali ini memeriksa dua hal saat reset kesulitan: apakah blok muncul lebih lambat dan apakah cap waktunya bergeser.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F68",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Rata-rata tak ada” states that the effects were absent rather than saying the study found none large enough to matter. “Tanggal blok terlambat” suggests calendar dates rather than times recorded on blocks.",
+   "fix": "Dalam 235 periode dua minggu Bitcoin dari 2009 hingga 2026, kami tidak menemukan perlambatan rata-rata ataupun keterlambatan waktu yang tercatat pada blok dalam besaran yang dianggap berarti.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F69",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Efek kecil atau terpisah mungkin ada” recasts a limit on what the study can rule out as a statement about what might exist. “Terpisah” also fails to say that an effect may be confined to isolated cases.",
+   "fix": "Efek kecil atau efek pada kasus-kasus tertentu tidak dapat dikesampingkan.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F70",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Yang ditunjukkan hari-hari sebelumnya” obscures that the comparison is with an expectation based on earlier days. “Pemeriksaan serupa” adds that the mid-period check was similar to another check.",
+   "fix": "Dalam periode yang kami uji, penambahan blok pada hari terakhir setiap periode dua minggu rata-rata hanya 1,6% lebih lambat daripada yang diperkirakan berdasarkan hari-hari sebelumnya, setelah penyesuaian berdasarkan pemeriksaan di tengah periode.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F71",
+   "severity": "critical",
+   "segment": 15,
+   "problem": "“5% akan berarti” leaves the condition unstated and can read as a prediction rather than the threshold for a slowdown to matter.",
+   "fix": "Perlambatan akan dianggap berarti jika mencapai 5%.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F72",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "“Blok terakhir setiap dua minggu bertanggal 74 detik lebih akhir” describes a block's date rather than the time written on it. The 74 seconds are a difference in recorded time, not a delay in the block's arrival.",
+   "fix": "Seberapa terlambat waktu yang tercatat pada blok? Waktu yang tercatat pada blok terakhir setiap periode dua minggu rata-rata 74 detik lebih akhir daripada yang diperkirakan.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F73",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "“Kami menetapkan bahwa 600 detik akan berarti” omits that the authors had already stated the threshold and leaves “akan berarti” sounding like a forecast.",
+   "fix": "Sebelumnya kami telah menyatakan bahwa selisih akan dianggap berarti jika mencapai 600 detik.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F74",
+   "severity": "major",
+   "segment": 27,
+   "problem": "“Blok Bitcoin ... berjalan 1,4% lebih lambat” sounds as though blocks themselves move or run. The alt text needs to identify block production as what slowed. “Gambaran ukuran” does not identify the magnitude the dashed line illustrates.",
+   "fix": "Dalam periode dua minggu yang kami uji, blok Bitcoin (kumpulan transaksi) rata-rata ditambahkan 1,4% lebih lambat daripada biasanya pada hari ke-14. Dari 14 hari, penambahan blok paling lambat pada hari itu. Garis putus-putus hanya memberi gambaran besarnya selisih.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F75",
+   "severity": "major",
+   "segment": 33,
+   "problem": "“Blok Bitcoin ... berjalan 1,4% lebih lambat” sounds as though blocks themselves move or run. The alt text needs to identify block production as what slowed. “Gambaran ukuran” does not identify the magnitude the dashed line illustrates.",
+   "fix": "Dalam periode dua minggu yang kami uji, blok Bitcoin (kumpulan transaksi) rata-rata ditambahkan 1,4% lebih lambat daripada biasanya pada hari ke-14. Dari 14 hari, penambahan blok paling lambat pada hari itu. Garis putus-putus hanya memberi gambaran besarnya selisih.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F76",
+   "severity": "critical",
+   "segment": 46,
+   "problem": "“Dalam kisaran sekitar 1,5% dari tren periode” can mean that daily values were around 1.5% of the trend. About 1.5% is the maximum distance from the trend, in either direction.",
+   "fix": "Dilihat hari demi hari, profil dua minggu itu hampir datar: nilai setiap hari menyimpang dari tren periode itu tidak lebih dari sekitar 1,5%.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F77",
+   "severity": "major",
+   "segment": 46,
+   "problem": "“Mengangkat hari terakhir” does not tell the reader what would rise. It is the plotted value for the final day, not the day itself.",
+   "fix": "Jika terjadi perlambatan sebelum reset, nilai yang diplot untuk hari terakhir akan cenderung naik, meskipun garis tren lurus itu menyerap sebagian kenaikan tersebut.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F78",
+   "severity": "major",
+   "segment": 48,
+   "problem": "“Blok terakhir Bitcoin bertanggal sedikit terlambat” can be read as late dating rather than a recorded time slightly later than expected. The chart title should make that distinction on its own.",
+   "fix": "Dalam periode dua minggu yang diuji, waktu yang tercatat pada blok terakhir Bitcoin rata-rata sedikit lebih akhir daripada yang diperkirakan",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F79",
+   "severity": "critical",
+   "segment": 49,
+   "problem": "“Detik lebih lambat” can describe slower block production. The unit here is seconds by which the recorded time was later than expected.",
+   "fix": "Rata-rata keterlambatan waktu yang tercatat pada blok terakhir setiap periode dua minggu dibandingkan dengan waktu yang diperkirakan, dalam detik, menurut kelompok tahun untuk periode yang kami uji",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F80",
+   "severity": "critical",
+   "segment": 50,
+   "problem": "“Bertanggal lebih lambat” does not identify the figures as differences in recorded time. “Menunjukkan apa yang akan berarti” fails to identify 600 seconds as the threshold for a difference to matter.",
+   "fix": "Diagram batang. Waktu yang tercatat pada blok penutup setiap periode dua minggu rata-rata lebih akhir daripada yang diperkirakan: 35 detik hingga 2012, 73 pada 2013 hingga 2017, 32 pada 2018 hingga 2021, dan 131 pada 2022 hingga 2026 (rentang tahun bersifat perkiraan). Garis putus-putus pada 600 detik menandai ambang agar selisih waktu dianggap berarti.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F81",
+   "severity": "critical",
+   "segment": 61,
+   "problem": "“Bertanggal lebih lambat” does not identify the figures as differences in recorded time. “Menunjukkan apa yang akan berarti” fails to identify 600 seconds as the threshold for a difference to matter.",
+   "fix": "Diagram batang. Waktu yang tercatat pada blok penutup setiap periode dua minggu rata-rata lebih akhir daripada yang diperkirakan: 35 detik hingga 2012, 73 pada 2013 hingga 2017, 32 pada 2018 hingga 2021, dan 131 pada 2022 hingga 2026 (rentang tahun bersifat perkiraan). Garis putus-putus pada 600 detik menandai ambang agar selisih waktu dianggap berarti.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F82",
+   "severity": "major",
+   "segment": 72,
+   "problem": "“Setiap kolom merata-ratakan satu rentang tahun” makes the range of years sound like the thing being averaged. Each column gives the mean time difference for that range in the tested half of the data.",
+   "fix": "Setiap kolom menunjukkan rata-rata selisih waktu untuk satu rentang tahun pada paruh data yang diuji; rentang itu tidak diuji secara terpisah, dan paruh data lainnya menghasilkan angka yang berbeda (−12 detik untuk 2022–26).",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F83",
+   "severity": "critical",
+   "segment": 211,
+   "problem": "“Era dipotong pada tinggi” drops the unit in “block height” and makes the grouping rule hard to follow. “Rata-rata kelebihan hari terakhir ... adalah 5,1% lebih lambat” does not identify what was slower and can suggest an extra day.",
+   "fix": "<b>Satu era di atas 5% menurut ukuran H1:</b> pada 2018 hingga 2021 (batas era ditetapkan pada tinggi blok 225.000, 500.000, dan 700.000 berdasarkan blok pertama setiap periode, sehingga era ini mencakup blok 501.984 hingga 701.567), penambahan blok pada hari terakhir di paruh data yang diuji rata-rata 5,1% lebih lambat daripada yang diperkirakan (49 periode).",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F84",
+   "severity": "critical",
+   "segment": 211,
+   "problem": "“Era yang sama adalah 0,8%” makes 0.8% sound like a share of the sample. It is the same last-day slowdown measure for that era in the explored half.",
+   "fix": "Pada paruh data eksplorasi, rata-rata perlambatan pada hari terakhir untuk era yang sama adalah 0,8%.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F85",
+   "severity": "major",
+   "segment": 211,
+   "problem": "“Satu era saja berderau” reads as though the era itself were noisy. The limitation concerns variability in estimates for individual eras.",
+   "fix": "Estimasi untuk satu era saja rentan terhadap variasi acak;",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F86",
+   "severity": "major",
+   "segment": 232,
+   "problem": "“Ukuran yang cukup besar untuk berarti (100%)” can make 100% look like an effect size. It marks the threshold against which each result is scaled.",
+   "fix": "Seberapa dekat setiap hasil dengan ambang yang dianggap berarti (100% menandai ambang itu), ditampilkan untuk kedua paruh data",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -541,12 +693,37 @@
    ],
    "reason": "Study link review (PR 1236): new Builds on / Built on by / Possible connections text and media-kit DOI row",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "fb6110de45c9347aa6657f75ff29da5a667b3e81d43cf6dc31ffbbd06b8f1e05",
+   "date": "2026-12-28",
+   "segments": 15,
+   "delta": [
+    2,
+    3,
+    15,
+    16,
+    27,
+    33,
+    44,
+    46,
+    48,
+    49,
+    50,
+    61,
+    72,
+    211,
+    232
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "74d3d9a63ec2",
-  "9c8ad73cf210",
-  "5ef7e009c228",
+  "8a2b3b4dab93",
+  "94bf4dc610b1",
   "5a9a11d49099",
   "5acfa4eef4b7",
   "10c455761360",
@@ -558,8 +735,8 @@
   "265ddf8e4bdf",
   "5578c509e7bd",
   "6c6175fcd338",
-  "c4a0c8785ded",
-  "c869e17257f5",
+  "3297ac0bb7b1",
+  "7c2d990c5c95",
   "204310c6b5f4",
   "7132530d85ce",
   "7596c4ae0f32",
@@ -570,13 +747,13 @@
   "9e8c2fb0f588",
   "55418e94058d",
   "3f42b48f510d",
-  "3b2dbb5e96d9",
+  "31df2834859c",
   "67bf3f23dd4a",
   "98ccc9d84494",
   "93d4eb60b218",
   "e5a24954da69",
   "d05baa7463ff",
-  "3b2dbb5e96d9",
+  "31df2834859c",
   "67bf3f23dd4a",
   "98ccc9d84494",
   "93d4eb60b218",
@@ -587,13 +764,13 @@
   "c5017c2c9bf6",
   "076cb99076e1",
   "20dd0e26bcfe",
-  "ff4b33c9c9c5",
+  "d0aeb30d8c51",
   "e2cf6d4e07bb",
-  "9b3f2d907768",
+  "017dc697d030",
   "fc2e7d220bab",
-  "c8a7504ecd60",
-  "93a3ac2bf4c6",
-  "230e235164c1",
+  "9ba1e9cd4e86",
+  "6f08c340d8bc",
+  "d7208c035a9c",
   "2d0c1556a765",
   "4556e5b74734",
   "f8683c503443",
@@ -604,7 +781,7 @@
   "373c84a71970",
   "5075e4fa90c4",
   "93682e72946a",
-  "230e235164c1",
+  "d7208c035a9c",
   "2d0c1556a765",
   "4556e5b74734",
   "f8683c503443",
@@ -615,7 +792,7 @@
   "373c84a71970",
   "5075e4fa90c4",
   "93682e72946a",
-  "648abfd6fde2",
+  "6e3f33dded6a",
   "35eca1aac6f7",
   "0c611ddd6295",
   "9a596f4d0cb4",
@@ -754,7 +931,7 @@
   "6bebcbc31436",
   "4d8874cc6a93",
   "82c049862544",
-  "f1876a85a33a",
+  "0250462824d1",
   "1574ae2b493c",
   "06cbc9c2a60f",
   "8d36353e56eb",
@@ -775,7 +952,7 @@
   "2f983799c624",
   "f9ac7da5dd2c",
   "91c374efe32c",
-  "616c216444e2",
+  "a59248a23a72",
   "25b497924f30",
   "5006df3230ec",
   "c8daaefd6832",
@@ -913,6 +1090,52 @@
     "F65",
     "F66",
     "F67"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    3,
+    15,
+    16,
+    27,
+    33,
+    44,
+    46,
+    48,
+    49,
+    50,
+    61,
+    72,
+    211,
+    232
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14342,
+   "tokens_out": 6733,
+   "cost_usd": 0.048,
+   "verdict": "Only after the fixes below. The translation turns one finding into a claim of absence, obscures the distinction between recorded block times and the speed of block production, and leaves several threshold and subgroup comparisons open to misreading.",
+   "findings": [
+    "F68",
+    "F69",
+    "F70",
+    "F71",
+    "F72",
+    "F73",
+    "F74",
+    "F75",
+    "F76",
+    "F77",
+    "F78",
+    "F79",
+    "F80",
+    "F81",
+    "F82",
+    "F83",
+    "F84",
+    "F85",
+    "F86"
    ]
   }
  ]

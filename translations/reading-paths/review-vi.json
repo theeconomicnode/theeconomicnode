@@ -1,8 +1,8 @@
 {
  "page": "/reading-paths/",
  "lang": "vi",
- "translation_sha256": "51cd09409e4764e9868c50c1d920f6246a6023125930371c248739b07f28c0f0",
- "source_sha256": "3f2f9867a3255bd79480167c500ccb2b4a71876171b94e7f8db2a86236346682",
+ "translation_sha256": "010c838d32ca4fa4486ccc159898ef36b8cdd445dce7603fe27cff3a40f1cf3c",
+ "source_sha256": "ecd778aa5df15a2541c538e78fe3d61c8a4feb7d61fe2f0f2d405c57d6f27a36",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -291,6 +291,70 @@
    "problem": "“Mọi người sẽ làm gì” shifts from any individual’s hypothetical response to what people generally will do. “Phí sẽ phản ứng ra sao” likewise leaves the fee response in the future rather than tying it to the hypothetical change.",
    "fix": "<b>Điều nghiên cứu không cho thấy:</b> ai sở hữu các coin, hay nếu Bitcoin áp dụng loại chữ ký mới thì bất kỳ ai sẽ làm gì hoặc phí sẽ thay đổi ra sao.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F36",
+   "severity": "critical",
+   "segment": 33,
+   "problem": "“Không hiện rõ trong dữ liệu” suggests that some locks may be visible but unclear. “Some may be hidden” allows that they may not be visible in the data at all.",
+   "fix": "Replace the final clause with “một số cơ chế khóa như vậy có thể không hiện ra trong dữ liệu.”",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F37",
+   "severity": "critical",
+   "segment": 35,
+   "problem": "“Không phải là thước đo tài sản” says that coin size is not a measure of wealth. The English makes the narrower point that the amount in a coin is not anyone’s wealth; it uses “not a measure” only for the lock and safety.",
+   "fix": "<b>Điều nghiên cứu không cho thấy:</b> Lượng bitcoin trong một coin không đồng nghĩa với toàn bộ tài sản của bất kỳ ai, và cơ chế khóa của coin đó không phải là thước đo mức độ an toàn của coin.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F38",
+   "severity": "major",
+   "segment": 50,
+   "problem": "“Nhóm có mức phí trên mỗi đơn vị thấp nhất” specifies a single lowest-fee group. “At the cheap end” locates the largest percentage rise among low fee rates without specifying such a group.",
+   "fix": "Replace the final clause with “mức tăng tính theo phần trăm lớn nhất ở các mức đơn giá phí thấp.”",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F39",
+   "severity": "major",
+   "segment": 57,
+   "problem": "“Một giờ sau khi đến” reads like a literal arrival with no destination and obscures the starting point of the one-hour interval. Segment 56 renders the same event as “xuất hiện trên Bitcoin.”",
+   "fix": "<b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu xem xét liệu bitcoin có được chi tiêu với tần suất cao bất thường vào thời điểm một giờ sau khi xuất hiện trên Bitcoin hay không, và liệu hiện tượng đó có kéo dài hay không.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F40",
+   "severity": "major",
+   "segment": 59,
+   "problem": "In the standalone title, “tỷ trọng của chúng trong toàn bộ bitcoin” leaves readers to guess whether the comparison is with the number of coins or with the amount of bitcoin they contain. The English specifies value.",
+   "fix": "Replace the bracketed title with “[Trên Bitcoin, tỷ trọng phí gán cho các coin chứa ít bitcoin cao hơn nhiều so với tỷ trọng bitcoin nằm trong các coin này]”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F41",
+   "severity": "critical",
+   "segment": 60,
+   "problem": "“Tỷ trọng của các coin đó trong toàn bộ bitcoin” does not make clear what the 60-to-140 comparison uses as its denominator: the share of the total amount of bitcoin contained in those coins, not their share of the coin count.",
+   "fix": "Trên Bitcoin, trong năm năm được kiểm tra thuộc giai đoạn 2018–25, tỷ trọng phí gán cho các coin chứa dưới 0,01 bitcoin gấp khoảng 60 đến 140 lần tỷ trọng của lượng bitcoin trong các coin đó so với tổng lượng bitcoin.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F42",
+   "severity": "major",
+   "segment": 61,
+   "problem": "“Tỷ trọng của chúng trong toàn bộ bitcoin” can be read as a share based on the number of coins, changing the comparison the research question asks about.",
+   "fix": "<b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu kiểm tra câu hỏi này: Trên Bitcoin, tỷ trọng phí gán cho các coin chứa dưới 0,01 bitcoin có lớn hơn tỷ trọng bitcoin nằm trong các coin đó không?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F43",
+   "severity": "critical",
+   "segment": 66,
+   "problem": "“Nếu Bitcoin áp dụng loại chữ ký mới” adds a condition about adoption by Bitcoin. The English limits what the modeled scenario can tell us about people’s actions and fee responses without making that limitation conditional on network adoption.",
+   "fix": "<b>Điều nghiên cứu không cho thấy:</b> người ta sẽ làm gì, ai sở hữu các coin, hay phí sẽ thay đổi ra sao.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -428,6 +492,30 @@
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-28",
    "english": true
+  },
+  {
+   "from_translation_sha256": "51cd09409e4764e9868c50c1d920f6246a6023125930371c248739b07f28c0f0",
+   "date": "2026-12-28",
+   "segments": 14,
+   "delta": [
+    29,
+    32,
+    33,
+    34,
+    35,
+    50,
+    56,
+    57,
+    59,
+    60,
+    61,
+    64,
+    65,
+    66
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
@@ -487,7 +575,7 @@
   "1f4f104a5827",
   "304088ee12e8",
   "f2519042f53e",
-  "fa31e72226f7",
+  "6d9e88d9d4f7",
   "63dd68f866fa",
   "bb472e99b2ce",
   "2e1ea762d6c2",
@@ -574,6 +662,40 @@
     "F33",
     "F34",
     "F35"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    29,
+    32,
+    33,
+    34,
+    35,
+    50,
+    56,
+    57,
+    59,
+    60,
+    61,
+    64,
+    65,
+    66
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14087,
+   "tokens_out": 6032,
+   "cost_usd": 0.0442,
+   "verdict": "Only after the fixes below. The translation needs to distinguish shares of the total amount of bitcoin from shares of the coin count, and preserve the scope of several findings and limitations.",
+   "findings": [
+    "F36",
+    "F37",
+    "F38",
+    "F39",
+    "F40",
+    "F41",
+    "F42",
+    "F43"
    ]
   }
  ]

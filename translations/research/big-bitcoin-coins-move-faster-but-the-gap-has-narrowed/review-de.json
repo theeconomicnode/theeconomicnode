@@ -1,9 +1,9 @@
 {
  "page": "/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/",
  "lang": "de",
- "translation_sha256": "ac95696ce099a05d06b9730eac2609a40732b9e646f809a59aa6662d58a93a9d",
- "source_sha256": "86b6edbbdd92aae54cfdfa51929f7d9df906f332977b04db7382d2cb1511a58e",
- "round": 3,
+ "translation_sha256": "f6732b1ed7c8468e930e8001fda5c278fc2f58aeeb3d18eb3b1237d2a4399cb6",
+ "source_sha256": "e050c76a0968867159d412a69599ef2a73a9bfd4bd8f84ad813cc1f71c4c4d07",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
@@ -99,6 +99,86 @@
    "segment": 22,
    "problem": "“Menschen mit großen Bitcoin-Beständen” restricts large holders to people. The English distinction also applies to organizations with large holdings.",
    "fix": "Dass große Coins bewegt werden, bedeutet nicht, dass Halter großer Bitcoin-Bestände Bitcoin ausgeben."
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Der Abstand fiel laut Schätzung von 54-mal … auf 6,5-mal” does not clearly say that these are ratios of spending frequencies for large versus small coins. It also drops the attribution in “our estimate.”",
+   "fix": "Doch nach unserer Schätzung ging das Verhältnis zurück: 2014–19 wurden große Bitcoin-Coins 54-mal so oft ausgegeben wie kleine, 2023–25 6,5-mal so oft.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 14,
+   "problem": "The opening explains “Coin” but does not gloss “ausgegeben.” A reader can take it to mean that a payment was made, whereas a coin also counts as spent when a transaction moves the bitcoin without paying anyone.",
+   "fix": "After “Ein Coin ist ein separates Stück Bitcoin, das noch nicht ausgegeben wurde.” insert: “Ausgegeben heißt hier: Der Coin wird in einer Transaktion verbraucht, auch wenn damit niemand bezahlt wird.”",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Zwei Zählweisen nicht übereinstimmen” can mean that the counting methods differ. The English gives a different reason for omitting those years: the two counts yielded different results.",
+   "fix": "Die mittleren Jahre lassen wir aus, weil zwei Zählungen für diese Jahre unterschiedliche Ergebnisse liefern.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "“18-mal pro Jahr ausgegeben, Bitcoin für Bitcoin” does not identify the denominator in German and can be read as saying that individual coins were spent about 18 times a year.",
+   "fix": "Auch 2026 war die Umschlagshäufigkeit bei großen Coins geringer. Bis zum 8. Dezember entsprach die aus großen Coins ausgegebene Bitcoin-Menge aufs Jahr gerechnet etwa dem 18-Fachen der Bitcoin-Menge im Bestand dieser Größenklasse. Das lag nahe am Wert für 2023–25.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 73,
+   "problem": "“Die Menge in Coins” does not clearly name what grew. The question is about the bitcoin in the specified size range, not the number of coins in that range.",
+   "fix": "Warum wuchs der Bitcoin-Bestand in Coins von 0,001 bis 1 BTC zwischen 2016 und 2025 so stark?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 272,
+   "problem": "“Geschätzt mit einer Linie durch alle acht Größen, wurde Bitcoin … ausgegeben” makes it sound as though the spending itself was estimated with the line. The line estimates the frequency ratio, with spending measured relative to the bitcoin in the respective size groups.",
+   "fix": "Die Schätzung anhand einer einzigen Linie durch alle acht Größenbänder ergibt: Bezogen auf den jeweiligen Bitcoin-Bestand wurde Bitcoin aus den größten Coins 2014–19 etwa 54-mal so oft ausgegeben wie aus den kleinsten, 2020–22 38-mal und 2023–25 6,5-mal.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 319,
+   "problem": "In “können große Coins entstehen, die dann schnell ausgegeben werden,” only the creation is explicitly conditional. The relative clause makes quick spending sound like what then happens, rather than something that can happen.",
+   "fix": "… können große Coins entstehen und kurz darauf ausgegeben werden.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 319,
+   "problem": "“Das zeigt nicht, dass der Aufbau einen Teil des Abstands … verursacht” does not clearly retain the scope of “any of the gap”: the check does not establish any causal contribution to the frequency gap.",
+   "fix": "Das zeigt nicht, dass der Aufbau von Transaktionen überhaupt zu dem Unterschied beiträgt, wie oft Coins ausgegeben werden.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 319,
+   "problem": "“Mit nur einem Coin als Input” specifies an input-side restriction that “one-coin sends” does not explicitly state. That choice changes which transactions the reader understands to be in the subset.",
+   "fix": "Use “bei den einfachsten Sendevorgängen mit nur einem Coin” unless the study defines “one-coin sends” elsewhere as transactions with exactly one input.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 383,
+   "problem": "“Bis 2023–25 dann weit seltener” can be read as saying the lower frequency lasted until that period. The English compares the frequency in 2020–22 with the much lower frequency reached by 2023–25.",
+   "fix": "Große Bitcoin-Coins wurden 2023–25 weit seltener ausgegeben als 2020–22.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -130,12 +210,35 @@
    ],
    "reason": "Email promise line reworded (founder pick Dec 27)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "ac95696ce099a05d06b9730eac2609a40732b9e646f809a59aa6662d58a93a9d",
+   "date": "2026-12-28",
+   "segments": 13,
+   "delta": [
+    2,
+    3,
+    14,
+    15,
+    16,
+    43,
+    73,
+    272,
+    319,
+    322,
+    332,
+    353,
+    383
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "a903ae05afe3",
-  "20b55f528b21",
-  "fdb0aa374ad1",
+  "a20d6723b6b5",
+  "358f122bdd96",
   "b752118d83a5",
   "a46f9c1ef148",
   "fb07267fe73a",
@@ -146,9 +249,9 @@
   "c8ec457c2de7",
   "5578c509e7bd",
   "6c6175fcd338",
-  "c3d73fe770fa",
-  "4b54e0d64bc3",
-  "075ea5d6f4de",
+  "6ddeb9493379",
+  "8ca09717a4cc",
+  "c66e7c4c9992",
   "fe9dafc0c633",
   "82b7c27ae33b",
   "44cbb243f91c",
@@ -175,13 +278,13 @@
   "c7e7655123f9",
   "fb270ee38cc9",
   "d9c695e152f6",
-  "df7b7ae3eec1",
+  "d55d69f1d09b",
   "aaabaf9f9a93",
   "b8590059ca83",
-  "3c84e3d91800",
+  "7d9aacec2127",
   "18e7f0cfdee1",
   "b8590059ca83",
-  "3c84e3d91800",
+  "7d9aacec2127",
   "8873b0907097",
   "0dfb659ae3c0",
   "35eca1aac6f7",
@@ -205,7 +308,7 @@
   "3be5bc0f1668",
   "a43f494fb5d5",
   "7659f351980a",
-  "3b326071e4ba",
+  "574beae21866",
   "c18c10408496",
   "7e9c0772a3bb",
   "a6cf9a027829",
@@ -404,7 +507,7 @@
   "52a965f26313",
   "1801afe1585d",
   "a095d9d29186",
-  "6cec76b412b3",
+  "c0c03314df09",
   "db8f3502642a",
   "5fbaf6b37175",
   "a837d2280aa7",
@@ -451,10 +554,10 @@
   "437e4c6bf5a6",
   "6492d00133a9",
   "d7f7e404ffe0",
-  "9434d00db015",
+  "f12406443e6a",
   "f4d002134185",
   "bef13f662ca7",
-  "890c5bacdf73",
+  "b1334ad9f04e",
   "a047905efebd",
   "a047905efebd",
   "a047905efebd",
@@ -464,7 +567,7 @@
   "a047905efebd",
   "a047905efebd",
   "1b6e1480e102",
-  "890c5bacdf73",
+  "b1334ad9f04e",
   "a047905efebd",
   "a047905efebd",
   "a047905efebd",
@@ -515,7 +618,7 @@
   "3657e1accb31",
   "e48d7af33f8f",
   "b35f26319738",
-  "ddc1dbe42634",
+  "e34cc2041350",
   "751ad51a9b6e",
   "c9812d3a2187",
   "1801afe1585d",
@@ -634,6 +737,41 @@
    "cost_usd": 0.0129,
    "verdict": "Yes. The revised segment is faithful enough to publish as a labelled translation.",
    "findings": []
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    3,
+    14,
+    15,
+    16,
+    43,
+    73,
+    272,
+    319,
+    322,
+    332,
+    353,
+    383
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14435,
+   "tokens_out": 5245,
+   "cost_usd": 0.0407,
+   "verdict": "Only after the fixes below. The main publication blockers are wording that obscures what the frequency ratios measure and wording that makes a possible transaction mechanism sound more certain than the English does.",
+   "findings": [
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20"
+   ]
   }
  ]
 }

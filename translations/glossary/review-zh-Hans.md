@@ -304,3 +304,58 @@ Only after the fixes below. The changed segments include errors in study periods
   Proposed fix: 用某一金额档一年内被花费的比特币数额，除以该档币中所含的比特币存量。数值为 10，表示一年内被花费的比特币数额是该档存量的十倍。
 - **F85** (critical, segment 550): “这些年间” drops the 2014–25 period, and “大额的币” does not identify Bitcoin in the Chinese title.  
   Proposed fix: Replace the bracketed translation with “[2014–25 年间，比特币中金额较大的币更常被花费（即在链上转移），但近来差距缩小了]”.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [43, 102, 110, 144, 146, 156, 164, 177, 196, 198, 202, 204, 224, 228, 235, 243, 257, 264, 266, 284, 296, 312, 313, 314, 321, 329, 331, 335, 343, 357, 371, 396, 398, 402, 421, 422, 424, 442, 448, 468, 533, 542, 550] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.06.
+
+Only after the fixes below. The Chinese titles need to preserve the study period and the miners’ conditional claim, and several definitions need to distinguish more clearly what was counted, how it was counted, and what the result does not establish.
+
+- **F86** (major, segment 102): “在此期间” replaces the explicit 2014–25 period with a reference that makes sense only beside the English title.  
+  Proposed fix: Replace the square-bracketed translation with [2014–25 年间，比特币网络上的大额币比小额币更常被花费（即在链上转移），但近来差距缩小了].
+- **F87** (critical, segment 110): “价格平稳日” narrows the protocol’s “calm days” to price stability without support in the supplied text and alternates with “平静日” for the same test population. “方案修订稿” also makes the amendment sound like a draft.  
+  Proposed fix: Use “方案修订” for “protocol amendment” and “平静日” for “calm days” throughout, including in the definitions of Y_calm, C2 and C3.
+- **F88** (critical, segment 146): “以 10,000 sats 或更大的单位统计比特币整额” can be read as a unit for reporting the results. The numerical condition is the increment used to decide which bitcoin amounts count as round.  
+  Proposed fix: “只有在用 10,000 sats 或更大的步长判定比特币金额是否为整额时，美元领先才成立；按 1,000 sats 的步长得出的结果在标题旁列出。趋势依然成立。”
+- **F89** (major, segment 164): “这些年间” leaves the 2014–25 period unstated, “大额的币” does not name Bitcoin, and “被花费得更多” can be read as a greater amount spent rather than more frequent spending.  
+  Proposed fix: Replace the square-bracketed translation with [2014–25 年间，比特币网络上的大额币比小额币更常被花费（即在链上转移），但近来差距缩小了].
+- **F90** (critical, segment 177): “当时有能力” presents the miners’ capacity as a definite historical fact rather than preserving the possibility expressed by “could.”  
+  Proposed fix: Replace the square-bracketed translation with [比特币矿工如果联手，可能让新区块生成得更慢。他们这么做了吗？].
+- **F91** (major, segment 224): “会确定” does not clearly say the rules are fixed before the run. “留下方案的时间戳……（时间戳）” repeats the label without making clear that the public record contains evidence that the plan already existed.  
+  Proposed fix: 在运行确认性检验之前，检验、定义、通过或不通过的规则，以及有实际意义的最小效应都已事先定好。在可能的情况下，我们还会在比特币的公开记录中留下该方案的存在凭证（时间戳），表明该方案最迟在所标日期就已存在。
+- **F92** (critical, segment 228): “可能会联手” makes the cooperation itself the possibility, whereas “could” concerns what miners could do if they cooperated. “让它变慢” also leaves the Chinese reader guessing what slows down.  
+  Proposed fix: Replace the square-bracketed translation with [比特币矿工如果联手，可能让新区块生成得更慢。他们这么做了吗？].
+- **F93** (critical, segment 243): “可能会联手让它变慢” suggests the miners might team up, rather than saying what they could achieve together. “它” leaves the thing being slowed unclear.  
+  Proposed fix: Replace the square-bracketed translation with [比特币矿工如果联手，可能让新区块生成得更慢。他们这么做了吗？].
+- **F94** (critical, segment 257): “可能会联手让它变慢” shifts the possibility to whether miners would team up and does not clearly say what would slow down.  
+  Proposed fix: Replace the square-bracketed translation with [比特币矿工如果联手，可能让新区块生成得更慢。他们这么做了吗？].
+- **F95** (major, segment 264): “按完全相同的幅度涨跌” can imply equal absolute changes. The fixed-multiplier construction in segment 266 preserves proportional changes, not absolute ones.  
+  Proposed fix: 每种虚构货币的汇率都与其对应的真实货币汇率同步涨跌，涨跌比例完全相同。
+- **F96** (major, segment 266): “整额超额” is unclear about what is excessive: it can sound as though the amounts themselves exceed a cutoff, rather than that round amounts occur more often than expected by chance.  
+  Proposed fix: 把该货币中整额出现频率超出偶然预期的程度，与按其 16 个对照基准分别算出的同一指标作比较。
+- **F97** (major, segment 284): “这些年间，大额的币被花费得更多” omits the years and Bitcoin from the Chinese title and can suggest greater spending volume rather than greater frequency.  
+  Proposed fix: Replace the square-bracketed translation with [2014–25 年间，比特币网络上的大额币比小额币更常被花费（即在链上转移），但近来差距缩小了].
+- **F98** (critical, segment 296): “可能会联手” makes the miners’ cooperation the possibility, rather than what cooperation could achieve. “它” does not name what would slow down.  
+  Proposed fix: Replace the square-bracketed translation with [比特币矿工如果联手，可能让新区块生成得更慢。他们这么做了吗？].
+- **F99** (major, segment 312): “多重签名揭示份额” can be read as the share of all multisig that was revealed, rather than the share of spent coins that reveal a multisig lock. “币的大小” also leaves the grouping variable unclear and the heading does not name Bitcoin.  
+  Proposed fix: 按币所含比特币数额分组：已花费的币中显露多重签名锁定条件的占比<a class="perm" href="#revealed-multisig-share" aria-label="Link to Revealed multisig share, by coin size">#</a>
+- **F100** (major, segment 313): “花费占比” leaves the denominator unclear and can be read as a share of the amount spent. The accessible link label should name the same measure as the corrected heading.  
+  Proposed fix: 链接到“按币所含比特币数额分组：已花费的币中显露多重签名锁定条件的占比”
+- **F101** (critical, segment 321): “2023 至 2025 年间最为明显” turns a qualification about when Taproot hides multisig spends into a claim about when the effect was most apparent. “某个持有者的持仓” also adds a specific holder where the English simply distinguishes a coin from a holding.  
+  Proposed fix: Taproot 可以使多重签名花费不显露出来，主要是在 2023 至 2025 年间。单枚币不等同于持仓，而且只能看到已被花费的币。
+- **F102** (critical, segment 331): “1、2、2.5 或 5 × 10ⁿ” can be read as applying the power of ten only to 5. “再除以全部符合条件的币” also fails to specify that the denominator is the number of eligible coins, not their value.  
+  Proposed fix: 针对某种货币，按币的金额档统计：按当日价格，先数出金额与某个整额相差不超过 1% 的币，再减去预计仅因偶然因素出现的枚数，最后除以全部符合条件的币的枚数。整额是将 1、2、2.5 或 5 中的任一数值乘以 10ⁿ 后得到的货币金额。
+- **F103** (critical, segment 396): “加入一个该类型输入所需手续费” omits what the input is added to. The threshold is the additional fee for adding one input to a transaction, not the total fee for a transaction that includes that input.  
+  Proposed fix: 统计币的金额不高于在一笔交易中增加一个该类型的输入所需额外手续费的币的占比。
+- **F104** (critical, segment 398): “每枚币都按同一固定手续费率定价” and “按 Taproot 或各自当前类型定价” imply that the coins themselves are priced. What changes is the estimated fee to add an input, not the bitcoin amount in the coin.  
+  Proposed fix: 每枚币的输入成本都按同一固定手续费费率计算；同时给出这些币所含的比特币占全部比特币的比例，以及相对于以下两种基准新符合上述条件的币的占比：所有币的输入成本均按 Taproot 计算，或每枚币的输入成本按各自当前类型计算。
+- **F105** (critical, segment 424): “花费次数” can be read as a count of spending events or transactions. The measure counts spent coins, as segment 422 makes explicit.  
+  Proposed fix: 对每一年或每个月，先计算在创建后相隔六个或七个区块时被花费的币的枚数，比根据相隔五个和八个区块时被花费的币的枚数推算出的预期多出多少；再减去在相隔 4、9、10 和 11 个区块时用同样方法测得的超额。这些对照间隔是预期不会出现集中花费的间隔。
+- **F106** (major, segment 442): “这些年间，大额的币被花费得更多” depends on the English for the period and subject, and “更多” can be read as an amount rather than a frequency.  
+  Proposed fix: Replace the square-bracketed translation with [2014–25 年间，比特币网络上的大额币比小额币更常被花费（即在链上转移），但近来差距缩小了].
+- **F107** (critical, segment 468): “可能会联手让它变慢” reads as a possibility that miners might team up, not as a possibility that coordinated action could slow block production. “它” is also unclear.  
+  Proposed fix: Replace the square-bracketed translation with [比特币矿工如果联手，可能让新区块生成得更慢。他们这么做了吗？].
+- **F108** (major, segment 533): “低费率和高费率的分界点” reads like one boundary separating low and high rates. The English describes separate cutoffs at the two ends of the block-space distribution.  
+  Proposed fix: 低费率端和高费率端各自的界值都按区块空间划定，因此占用区块空间较多的交易权重更大。
+- **F109** (major, segment 550): “这些年间，大额的币被花费得更多” does not state the years or name Bitcoin, and makes the comparison sound as though it may be about the amount spent.  
+  Proposed fix: Replace the square-bracketed translation with [2014–25 年间，比特币网络上的大额币比小额币更常被花费（即在链上转移），但近来差距缩小了].

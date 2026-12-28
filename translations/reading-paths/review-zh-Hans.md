@@ -106,3 +106,24 @@ Only after the fixes below. The translation changes several comparisons and limi
   Proposed fix: 奖励和规则会影响比特币系统中发生的事情吗？
 - **F43** (critical, segment 73): “小于我们预先设定的重要程度” compares effects with a level of importance. The limitation is about effects whose magnitude falls below the threshold set in advance for what would matter.  
   Proposed fix: <b>本研究未显示的：</b>本研究无法排除某一位矿工或某一组矿工单独行动的情况。我们事先定下了影响要达到多大才算重要；本研究也无法排除幅度低于这一门槛的影响。
+
+## Minimal-diff review, 2026-12-28
+
+Segments [15, 29, 33, 35, 42, 50, 57, 59, 60, 61, 64, 67, 73] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The translation needs to clarify which period the spending comparison refers to, distinguish visible lock conditions from underlying ones, and preserve the scope of the English question about rewards and rules.
+
+- **F44** (critical, segment 29): “当时已存在的比特币中” can point to the immediately preceding 2013–16 period. The English says that less of the existing bitcoin was spent in 2023–25 than in the earlier period.  
+  Proposed fix: 2023–25 年，小额币比 2013–16 年已存在相同时间的币更常被花费，但已有比特币中被花费的部分比早一时期更少；原因尚未弄清。
+- **F45** (critical, segment 33): “带有列出多个密钥的锁的比例” reads as the proportion that actually had such a lock. The fourfold comparison is about how often the lock was visible; some may be hidden. “锁” also drops the established term “锁定脚本”.  
+  Proposed fix: 2017–25 年，在比特币网络上单独被花费的币中，能看到其锁定脚本列有多个密钥的比例，金额中等的币是金额极小的币的四倍多；有些这样的锁定脚本可能并未显露。
+- **F46** (major, segment 35): “它的锁” does not clearly identify the “锁定脚本” named in the study title and question. A reader may take it to mean a wallet lock or another security feature.  
+  Proposed fix: 这枚币的锁定脚本也不能用来衡量它当时有多安全。
+- **F47** (major, segment 42): “按美元计时” and “按欧元、日元、英镑和人民币计时” read as expressions about timing. The English compares how often amounts landed on round figures when expressed in each currency.  
+  Proposed fix: 2020 年至 2026 年 11 月，价值低于 10,000 美元的比特币金额换算成美元后，落在整额上的次数多于落在相邻金额上的次数；分别换算成欧元、日元、英镑和人民币后，整额的出现频率高出相邻金额的幅度要小得多。
+- **F48** (major, segment 57): “到账” suggests a credit to an account, which the English does not establish. “被花费得是否异常频繁” also obscures the frequency question.  
+  Proposed fix: <b>为什么列入此路径：</b>它检验这样一个问题：比特币在链上转入一小时后，被花费的频率是否异常高？这种情况是否持续？
+- **F49** (critical, segment 67): “决定了” asks whether rewards and rules determined what happened, a stronger and more retrospective question than whether they shape what happens. The identical English question already has a faithful rendering in segment 15.  
+  Proposed fix: 奖励和规则会影响比特币系统中发生的事情吗？
+- **F50** (major, segment 73): “本研究未显示的：” breaks the recurring label “它没有说明的：”. It can read as a heading for material the study did not display rather than for conclusions the study does not support.  
+  Proposed fix: <b>它没有说明的：</b>

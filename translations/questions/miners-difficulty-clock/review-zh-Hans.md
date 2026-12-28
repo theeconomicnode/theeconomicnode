@@ -52,3 +52,22 @@ Only after the fixes below. The description should make clear that the finding a
   Proposed fix: 我们利用比特币公开区块链上的数据开展分析，每项分析聚焦一个问题。每项“聚焦分析”围绕一个问题，采用一种明确说明的方法，交付时附上简短的方法说明、数据和代码。
 - **F16** (critical, segment 16): “写成，2026 年 12 月 17 日” makes the date read as the date this page was written. In the English citation, the date follows the study title and identifies the cited study.  
   Proposed fix: 本文根据研究 <a href="/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/">Bitcoin&#x27;s miners could slow it down together. Did they?</a> [比特币的矿工有可能一起让它变慢。他们这样做了吗？]（2026 年 12 月 17 日）写成。
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 6, 8, 13, 14, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The translation needs to distinguish a slowdown large enough to matter from one shown to have downstream effects, and to clarify what the follow-up analysis can test and what it promises to deliver.
+
+- **F17** (major, segment 2): “寻找区块” can read as looking up existing blocks. In the standalone description, the English refers to how hard it is to mine new blocks.  
+  Proposed fix: 比特币每两周调整一次挖出新区块的难度。
+- **F18** (critical, segment 2): “足以产生影响” implies the study looked for a slowdown large enough to cause some further effect. “Big enough to matter” refers to the size of the slowdown itself.  
+  Proposed fix: 从这 235 个周期的平均结果看，我们没有发现大到值得关注的放缓。
+- **F19** (major, segment 8): “寻找区块的难度” can be mistaken for the difficulty of locating blocks already on the blockchain, rather than the difficulty of mining new blocks.  
+  Proposed fix: 比特币每两周调整一次挖出新区块的难度。
+- **F20** (critical, segment 8): “足以产生影响” and “算作有影响的 600 秒” make 600 seconds sound like the point at which downstream effects occur. The English says it is the cutoff the researchers set for what would count as a meaningful slowdown.  
+  Proposed fix: 综合这 235 个周期，从全网平均结果看，没有发现大到值得关注的放缓。平均而言，在受检验的那一半数据中，一个周期最后一个区块的时间戳比预期晚了约 74 秒。这远低于我们设定的 600 秒门槛；我们用这一门槛判断放缓幅度是否值得关注。这并不度量时钟误差。
+- **F21** (major, segment 13): “另一种数据划分方式” suggests repartitioning the dataset. “A different cut of the data” can also mean selecting a different subset, without dividing the whole dataset into groups.  
+  Proposed fix: 想用另一个时期的数据，或按不同条件选取数据，再做一次同样的检验吗？
+- **F22** (major, segment 14): “每次只回答一个问题” makes answering the question sound like a promised outcome. “One-question analyses” describes the scope of each analysis, not whether it yields an answer.  
+  Proposed fix: 我们使用比特币公开区块链上的数据开展分析，每次只研究一个问题。

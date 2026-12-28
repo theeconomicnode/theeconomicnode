@@ -1,8 +1,8 @@
 {
  "page": "/questions/big-coins-move-faster/",
  "lang": "de",
- "translation_sha256": "407d08026881f490496ca05d220a3ace8e5cd6a73953e08f0f94e69a1b1d749f",
- "source_sha256": "2ef49ae827d52bfda5cc2bdd1d4f79a84e088302f54971de9dce0772ef0ec006",
+ "translation_sha256": "092cc6e0a369acf438e9bae4cbc3bf8fb8c890de5c36acffbd413073e7433cfa",
+ "source_sha256": "f82399e93a0f574f119af659fb9307986e72dd9ef688cf94da470bcf37a7fb43",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -119,6 +119,78 @@
    "problem": "“Über den genannten Zeitraum” omits the explicit 2014–25 period from the German title and makes readers recover it from the English link.",
    "fix": "Geschrieben auf Grundlage der Studie <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 wurden große Bitcoin-Coins öfter ausgegeben, zuletzt war der Unterschied aber geringer], 14. Dezember 2026.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "„Über zwölf Jahre“ can mean more than twelve years. The English gives twelve years as the length of the study period.",
+   "fix": "Über zwölf Jahre hinweg",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "„Coins ab 100 Bitcoin bei gleichen Beträgen“ does not clearly distinguish the threshold per coin from the equal total amount of bitcoin used for the comparison. „Ab 100 Bitcoin“ can also read as a price rather than the amount in each coin.",
+   "fix": "Bitcoin-Coins mit jeweils mindestens 100 Bitcoin, bezogen auf denselben Gesamtbetrag in Bitcoin,",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 2,
+   "problem": "On its own, the description leaves „Coins“ unexplained and lets „ausgegeben“ read as money spent on purchases. The count is of moves on the Blockchain, not necessarily payments.",
+   "fix": "Use „Bitcoin-Coins (einzelne Stücke Bitcoin)“ at first mention and „ausgegeben (auf der Blockchain weiterbewegt, nicht unbedingt als Zahlung)“ for „ausgegeben“.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 8,
+   "problem": "„Darauf wartet, ausgegeben zu werden“ leaves readers with the ordinary payment sense of „ausgegeben“, although the study also counts moves that are not payments.",
+   "fix": "Ein Coin ist hier ein einzelnes Stück Bitcoin, das noch nicht ausgegeben wurde. „Ausgegeben“ heißt hier: auf der Blockchain weiterbewegt, nicht unbedingt als Zahlung.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "„Über zwölf Jahre“ can mean more than twelve years, and „bei gleichem Bitcoin-Betrag“ does not make clear that the comparison uses the same total amount of bitcoin, not coins of the same size.",
+   "fix": "Über zwölf Jahre hinweg wurden große Coins (100 Bitcoin oder mehr je Coin), bezogen auf denselben Gesamtbetrag in Bitcoin, etwa 39-mal so oft ausgegeben wie die kleinsten untersuchten Coins.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 13,
+   "problem": "„Mit einer anderen Aufteilung der Daten“ suggests only regrouping the data. A „different cut“ can also mean selecting a different subset.",
+   "fix": "Möchten Sie das für einen anderen Zeitraum oder anhand einer anderen Auswahl oder Gruppierung der Daten prüfen lassen?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 15,
+   "problem": "„Werktage“ can include Saturdays in German, changing the delivery period stated as „business days“.",
+   "fix": "dauert in der Regel 2 bis 3 Geschäftstage",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 15,
+   "problem": "In „Umfang und endgültige Gebühr“, „endgültige“ modifies only the fee. The English explicitly says that the final scope is agreed in writing.",
+   "fix": "Der endgültige Leistungsumfang und die Gebühr werden schriftlich vereinbart.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "The bracketed German study title omits „In 2014–25“. Keeping those years in the English link text does not preserve the study period in the German title.",
+   "fix": "[2014–25 wurden große Bitcoin-Coins öfter ausgegeben; zuletzt war der Unterschied aber geringer]",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -181,17 +253,33 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "407d08026881f490496ca05d220a3ace8e5cd6a73953e08f0f94e69a1b1d749f",
+   "date": "2026-12-28",
+   "segments": 6,
+   "delta": [
+    2,
+    8,
+    13,
+    14,
+    15,
+    16
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "44e33a190102",
-  "61a3407bf872",
+  "b60d708508d0",
   "07674c4c87b2",
   "ebaad0ace6cc",
   "32117a3da997",
   "1da8b349f3de",
   "e82f698f67e5",
-  "0301748d946d",
+  "80be1357d6d9",
   "4ef529c93f7d",
   "5b202f0e1f86",
   "645a29a2ee0b",
@@ -225,6 +313,33 @@
     "F10",
     "F11",
     "F12"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    13,
+    14,
+    15,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12193,
+   "tokens_out": 4674,
+   "cost_usd": 0.0356,
+   "verdict": "Publish only after the fixes below. The German needs to make the twelve-year period and the basis of the 39-fold comparison unambiguous, distinguish moving bitcoin from making a payment, and preserve the offer terms and the study period in the translated citation.",
+   "findings": [
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21"
    ]
   }
  ]

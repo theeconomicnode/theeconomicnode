@@ -1,8 +1,8 @@
 {
  "page": "/questions/miners-difficulty-clock/",
  "lang": "ko",
- "translation_sha256": "fae2f38a60daef31136ea7ceda173c5e376257fd037cad7f21411778aa1f40e5",
- "source_sha256": "7898904f75b7b7246cd2da875fe2e574d8baf6dbdde1858c2b9cbd052b4c27d3",
+ "translation_sha256": "aa450978f9925af1450e705b8e09025ac79b818486a3166d5b1f2bcfc5a51641",
+ "source_sha256": "8831898a6643aa336c9908844b0c5753f6862f515c905d2d81c974afed1771cd",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -110,6 +110,22 @@
    "problem": "“최종 범위와 비용” can refer to project costs generally. The English specifies the fee charged for the analysis, for which the glossary uses “수수료”.",
    "fix": "최종 범위와 분석 수수료는 서면으로 합의합니다.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“약 74초 늦게 타임스탬프가 찍혔습니다” reads as saying that the act of timestamping occurred late. The measured difference was in the time recorded on the last block. “검증한 절반” can also suggest that the data in that half were verified, rather than that this was the half used for the test.",
+   "fix": "검사에 사용한 절반의 기간에서는 각 기간의 마지막 블록에 찍힌 타임스탬프가 예상보다 평균 약 74초 늦은 시각을 나타냈습니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“질문 하나를 명시한 방법 하나로” can be read as “using one method that states one question.” The English says the analysis addresses one question using one method that is stated.",
+   "fix": "집중 분석에서는 명시된 방법 하나로 질문 하나를 살펴보고, 짧은 방법론 노트와 데이터, 코드를 함께 제공합니다.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -172,6 +188,19 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "fae2f38a60daef31136ea7ceda173c5e376257fd037cad7f21411778aa1f40e5",
+   "date": "2026-12-28",
+   "segments": 3,
+   "delta": [
+    8,
+    14,
+    15
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
@@ -182,7 +211,7 @@
   "819d490d5c13",
   "1da8b349f3de",
   "e82f698f67e5",
-  "325f48c9ebc5",
+  "e9d4baaba873",
   "4ef529c93f7d",
   "7d14eb7cded7",
   "645a29a2ee0b",
@@ -214,6 +243,23 @@
     "F9",
     "F10",
     "F11"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    8,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11939,
+   "tokens_out": 1845,
+   "cost_usd": 0.0212,
+   "verdict": "Only after the fixes below. Segment 8 should make clear that the 74-second difference was in the recorded timestamps, and segment 14 should make clear that it is the method that is stated.",
+   "findings": [
+    "F12",
+    "F13"
    ]
   }
  ]

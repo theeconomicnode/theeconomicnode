@@ -26,3 +26,18 @@ Only after the fixes below. The translation needs to distinguish AI reviewers fr
 ## Could not verify
 
 - Segment 18: “an early-stage investor in Bitcoin and technology companies” can refer to early investments in Bitcoin itself and in technology companies, or to early-stage investments in Bitcoin companies and technology companies. “Bitcoin- und Technologieunternehmen” commits to the second reading; the supplied text does not settle which was intended.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [5, 24, 37, 44] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 24 should make clear that the test plan is locked against changes and identify what is run. Segment 37 should identify Bitcoin as the source of the public record and preserve the commitment to credit the sources used.
+
+- **F8** (major, segment 24): “Gesperrt” on its own can suggest that access to the plan is blocked. The English says the plan is locked against changes before the run that confirms the result.  
+  Proposed fix: Replace “schriftlich festgehalten und gesperrt” with “schriftlich festgehalten und gegen Änderungen gesperrt”.
+- **F9** (major, segment 24): “Der Lauf” and “nach dem Lauf” leave a general reader to infer what was run. Here, the run is the execution of the tests, which is also the event the timestamp is compared with.  
+  Proposed fix: Replace “bevor der Lauf stattfindet, der das Ergebnis bestätigt” with “vor dem Testdurchlauf, der das Ergebnis bestätigt”, and “vor oder nach dem Lauf” with “vor oder nach diesem Testdurchlauf”.
+- **F10** (major, segment 37): “Anhand ihrer öffentlichen Aufzeichnung” can point to the people or to Bitcoin’s economy. “Its public record” refers to Bitcoin’s public record, not to records kept by the people whose claims are tested.  
+  Proposed fix: Wir prüfen anhand der öffentlichen Aufzeichnung von Bitcoin, was Menschen über die Wirtschaft von Bitcoin sagen
+- **F11** (major, segment 37): “Nennen die Daten und früheren Arbeiten” conveys mentioning them, but does not clearly say that the project credits them as sources.  
+  Proposed fix: und geben die von uns verwendeten Daten und früheren Arbeiten als Quellen an.

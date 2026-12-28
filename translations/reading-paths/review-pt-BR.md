@@ -80,3 +80,14 @@ Only after the fixes below. Several summaries obscure what was measured, which p
   Proposed fix: Em um modelo com um único preço fixo para calcular as taxas, a nova assinatura que ocupa menos espaço faria com que, para quase metade das moedas de bitcoin — todas de valor muito baixo —, a taxa para incluir cada moeda em uma transação superasse o valor contido nela.
 - **F30** (critical, segment 73): “Não exclui” and “também não exclui” say only that the study does not rule those possibilities out. The English explicitly says the study cannot rule either out.  
   Proposed fix: <b>O que não mostra:</b> O estudo não permite descartar a ação isolada de um minerador ou de um grupo de mineradores. Também não permite descartar efeitos menores do que a magnitude que definimos de antemão como relevante.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [33, 35, 50, 51, 56, 57, 59, 60, 61, 64, 73] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. Segment 57 loses the direction of the comparison, and segment 64 blurs which action would incur the fee.
+
+- **F31** (major, segment 57): “Com frequência incomum” can mean either more or less often than expected. “Unusually often” asks specifically whether spending was more frequent than expected.  
+  Proposed fix: <b>Por que está neste roteiro:</b> Testa esta pergunta: uma hora depois de chegar, o bitcoin era gasto com mais frequência do que o esperado? Esse padrão persistiu?
+- **F32** (major, segment 64): “A taxa para incluir cada moeda em uma transação” can be read as the fee to create the coin as an output. The comparison is between the fee to spend an existing coin and the value it contains.  
+  Proposed fix: Replace “a taxa para incluir cada moeda em uma transação superasse o valor contido nela” with “a taxa para gastar cada moeda superasse o valor contido nela”.

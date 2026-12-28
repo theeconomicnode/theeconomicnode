@@ -1,8 +1,8 @@
 {
  "page": "/questions/big-coins-move-faster/",
  "lang": "ko",
- "translation_sha256": "cebee23fe60be6d9aa092ba75d7030af02871834fa39df5faef91905c9bc724e",
- "source_sha256": "2ef49ae827d52bfda5cc2bdd1d4f79a84e088302f54971de9dce0772ef0ec006",
+ "translation_sha256": "d964e1fed16a4342742d9c29e5d49a9a5757875fafc25541ef8ecc798fa1914b",
+ "source_sha256": "f82399e93a0f574f119af659fb9307986e72dd9ef688cf94da470bcf37a7fb43",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -140,6 +140,38 @@
    "problem": "“비용” can refer to overall costs. The English specifies the service fee that the parties agree in writing, for which the glossary uses “수수료”.",
    "fix": "최종 범위와 수수료는 서면으로 합의합니다.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "In “같은 양을 기준으로 조사한 가장 작은 코인,” the equal-amount condition reads as part of how the smallest coins were tested. The English applies it to the comparison between the two groups.",
+   "fix": "Move the condition to the start of the comparison: “열두 해 동안 같은 비트코인 양을 기준으로 비교했을 때, … 조사 대상 중 가장 작은 코인보다 …”",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 2,
+   "problem": "Read on its own, “100 비트코인 이상 코인” can suggest other cryptocurrencies worth at least 100 bitcoin, and “지출되었습니다” can suggest payments. The description is about separate pieces of bitcoin being moved.",
+   "fix": "Use “100 비트코인 이상인 코인(비트코인의 개별 조각)” and “지출되었습니다(다른 곳으로 옮겨졌다는 뜻입니다).”",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“같은 양의 비트코인을 기준으로 조사한 가장 작은 코인” makes the equal amount sound like a criterion for testing the smallest coins, rather than the basis for comparing how often the two groups were spent.",
+   "fix": "열두 해 동안 같은 비트코인 양을 기준으로 비교했을 때, 큰 코인(100 비트코인 이상)은 조사 대상 중 가장 작은 코인보다 약 39배 자주 지출되었습니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“비용” can refer to overall costs. The English specifies the agreed fee for the analysis, for which the glossary gives “수수료.”",
+   "fix": "최종 범위와 수수료는 서면으로 합의합니다.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -194,17 +226,31 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "cebee23fe60be6d9aa092ba75d7030af02871834fa39df5faef91905c9bc724e",
+   "date": "2026-12-28",
+   "segments": 4,
+   "delta": [
+    2,
+    8,
+    14,
+    15
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "44e33a190102",
-  "61a3407bf872",
+  "b60d708508d0",
   "07674c4c87b2",
   "ebaad0ace6cc",
   "32117a3da997",
   "1da8b349f3de",
   "e82f698f67e5",
-  "0301748d946d",
+  "80be1357d6d9",
   "4ef529c93f7d",
   "5b202f0e1f86",
   "645a29a2ee0b",
@@ -236,6 +282,26 @@
     "F13",
     "F14",
     "F15"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12187,
+   "tokens_out": 2531,
+   "cost_usd": 0.0248,
+   "verdict": "Only after the fixes below. The equal-amount basis of the 39-fold comparison is unclear in both the description and the body, and the standalone description can be read as a claim about payments rather than coin movements.",
+   "findings": [
+    "F16",
+    "F17",
+    "F18",
+    "F19"
    ]
   }
  ]

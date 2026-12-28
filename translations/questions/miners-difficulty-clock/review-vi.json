@@ -1,8 +1,8 @@
 {
  "page": "/questions/miners-difficulty-clock/",
  "lang": "vi",
- "translation_sha256": "bb94c4d9c3927653f75dc0ab03a9cd273732a68c8279190b40ec5245a4de2bd0",
- "source_sha256": "7898904f75b7b7246cd2da875fe2e574d8baf6dbdde1858c2b9cbd052b4c27d3",
+ "translation_sha256": "4f57109bd039471cf2d8df38c18327e73625f3ba28113d986a6d1a4a33ee3999",
+ "source_sha256": "8831898a6643aa336c9908844b0c5753f6862f515c905d2d81c974afed1771cd",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -103,6 +103,46 @@
    "problem": "“Xem các quy mô” is a literal rendering that leaves it unclear what the reader can compare. Here “sizes” refers to the available scopes of analysis.",
    "fix": "<a href=\"/work-with-us/\">Xem các lựa chọn về quy mô phân tích và các câu hỏi mẫu</a>",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Được đóng dấu muộn hơn dự kiến khoảng 74 giây” can be read as saying that the act of stamping happened 74 seconds late. The comparison is between the time recorded in the block’s timestamp and the expected time.",
+   "fix": "Trong nửa dữ liệu được kiểm tra, thời điểm ghi trong dấu thời gian của khối cuối cùng trong một chu kỳ muộn hơn dự kiến trung bình khoảng 74 giây.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Con số này không đo sai số đồng hồ” attaches the limitation to a single number, possibly the 600-second threshold just mentioned. The English says the measurement does not measure clock error.",
+   "fix": "Phép đo này không cho biết sai số đồng hồ.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Bạn có muốn kiểm tra điều này” asks whether readers want to do the testing themselves. “Want this tested” asks whether they want the test carried out for them.",
+   "fix": "Bạn có muốn chúng tôi kiểm tra lại vấn đề này cho một giai đoạn khác hoặc với một cách phân chia dữ liệu khác không?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Các phân tích chỉ trả lời một câu hỏi” says the analyses answer a question. “One-question analyses” defines their scope without promising that the question will be resolved.",
+   "fix": "Chúng tôi thực hiện các phân tích dựa trên chuỗi khối (blockchain) công khai của Bitcoin, mỗi phân tích xem xét một câu hỏi.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Các lựa chọn về phạm vi” makes the link sound like a list of options for the project scope just mentioned. “The sizes” refers to the different tiers of commissioned analysis.",
+   "fix": "<a href=\"/work-with-us/\">Xem các gói phân tích và câu hỏi mẫu</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -162,6 +202,21 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "bb94c4d9c3927653f75dc0ab03a9cd273732a68c8279190b40ec5245a4de2bd0",
+   "date": "2026-12-28",
+   "segments": 5,
+   "delta": [
+    2,
+    8,
+    13,
+    14,
+    15
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
@@ -172,7 +227,7 @@
   "819d490d5c13",
   "1da8b349f3de",
   "e82f698f67e5",
-  "325f48c9ebc5",
+  "e9d4baaba873",
   "4ef529c93f7d",
   "7d14eb7cded7",
   "645a29a2ee0b",
@@ -202,6 +257,28 @@
     "F8",
     "F9",
     "F10"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11962,
+   "tokens_out": 2683,
+   "cost_usd": 0.0254,
+   "verdict": "Only after the fixes below. The Vietnamese needs to clarify what the 74-second difference measures, restore the scope of the clock-error limitation, and correct the wording of the commissioned-analysis offer.",
+   "findings": [
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15"
    ]
   }
  ]

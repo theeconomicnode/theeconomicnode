@@ -41,3 +41,18 @@ Publish as a labelled translation only after the fixes below.
   Proposed fix: Replace “On iki yıl boyunca” with “2014–25 döneminde” in the bracketed title.
 - **F11** (major, segment 16): “Daha çok harcandı” can be read as saying that a greater amount of bitcoin was spent, whereas the study title refers to more frequent spending.  
   Proposed fix: Replace “daha çok harcandı” with “daha sık harcandı” in the bracketed title.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 15, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Yalnızca aşağıdaki düzeltmelerden sonra çeviri olarak yayımlanabilir. Açıklamada 39 katlık karşılaştırmanın hangi coin'leri kapsadığı ve eşitliğin neye dayandığı açık olmalı; metin, harcanmanın mutlaka bir ödeme olmadığını belirtmeli ve atıftaki tarih aralığını korumalıdır.
+
+- **F12** (critical, segment 2): “100 bitcoin veya daha büyük coin'ler” ifadesi, eşiğin her bir coin'in içerdiği bitcoin miktarına uygulandığını açık söylemiyor. “Eşit miktarlar için” ifadesi de eşit olanın iki gruptaki toplam bitcoin miktarı olduğunu belirtmiyor.  
+  Proposed fix: On iki yıl boyunca, aynı toplam bitcoin miktarı esas alındığında, 100 bitcoin veya daha fazlasını içeren coin'ler, incelenen en küçük coin'lere göre yaklaşık 39 kat daha sık harcandı.
+- **F13** (major, segment 2): Tek başına gösterilen açıklamada “coin'ler” ayrı bitcoin parçaları olarak tanımlanmıyor ve “harcandı” gerçek bir ödeme yapıldığı izlenimini verebiliyor.  
+  Proposed fix: İlk “coin'ler” kullanımını “coin'ler (ayrı bitcoin parçaları)”, “harcandı” ifadesini ise “harcandı (yani zincir üzerinde taşındı; bunun bir ödeme olması gerekmez)” olarak yazın.
+- **F14** (major, segment 8): “Harcanmayı bekleyen” tanımı, burada “harcandı” denirken bir ödeme değil, zincir üzerindeki bir hareketin sayıldığını açıklamıyor. Bu yüzden 39 katlık fark ödeme sıklığına ilişkin bir bulgu olarak okunabilir.  
+  Proposed fix: Burada coin, harcanmayı bekleyen ayrı bir bitcoin parçasıdır. Harcanmak, zincir üzerinde taşınmak anlamına gelir; bunun bir ödeme olması gerekmez.
+- **F15** (critical, segment 16): “[Büyük bitcoin coin'leri daha sık harcandı, ama son dönemde fark azaldı]” ifadesi, İngilizce çalışma başlığındaki “In 2014–25” dönemini atlıyor. Sondaki 14 Aralık 2026, çalışma dönemi değil yayın tarihidir.  
+  Proposed fix: Bu yanıt şu çalışmaya dayanıyor: <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [2014–25'te büyük bitcoin coin'leri daha sık harcandı, ama son dönemde fark azaldı], 14 Aralık 2026.

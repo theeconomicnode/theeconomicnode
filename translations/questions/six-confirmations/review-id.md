@@ -47,3 +47,20 @@ Only after the fixes below. The search description changes the timing and compar
   Proposed fix: Kami menggunakan rantai blok (blockchain) publik Bitcoin untuk melakukan analisis yang masing-masing berfokus pada satu pertanyaan.
 - **F14** (major, segment 15): “Lihat ukuran” leaves readers guessing what is being sized. The link refers to the available scales of commissioned analysis.  
   Proposed fix: <a href="/work-with-us/">Lihat pilihan skala analisis dan contoh pertanyaan</a>
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 9, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The description changes the timing and comparison of the finding and obscures what later mostly disappeared. The offer also narrows a different cut of the data to a different grouping.
+
+- **F15** (critical, segment 2): “Sejam” drops “about,” making the one-hour timing sound exact.  
+  Proposed fix: sekitar satu jam (enam hingga tujuh blok) setelah tiba
+- **F16** (critical, segment 2): “Daripada sebelum atau sesudahnya” drops “just” on both sides. The comparison is with times immediately before and after the roughly one-hour mark, not with all earlier or later times.  
+  Proposed fix: daripada sesaat sebelum atau sesaat sesudah waktu itu
+- **F17** (critical, segment 2): “Kemudian, sebagian besar hilang” omits that years passed and leaves it unclear what mostly disappeared. The English refers to the excess in the number of coins spent, not to the coins themselves.  
+  Proposed fix: Bertahun-tahun kemudian, sebagian besar selisih jumlah koin itu sudah hilang.
+- **F18** (major, segment 2): In the standalone description, “dibelanjakan” can be read as spending on purchases. The page explains elsewhere that it means the coins were moved, but that explanation does not travel with the description.  
+  Proposed fix: dibelanjakan (dipindahkan)
+- **F19** (major, segment 13): “Pengelompokan data yang berbeda” limits the offer to regrouping the data. A “different cut of the data” can also mean selecting a different subset.  
+  Proposed fix: Ingin hal ini diuji untuk periode lain atau pada bagian data yang dipilih dengan cara berbeda?

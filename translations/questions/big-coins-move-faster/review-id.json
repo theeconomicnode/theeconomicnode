@@ -1,8 +1,8 @@
 {
  "page": "/questions/big-coins-move-faster/",
  "lang": "id",
- "translation_sha256": "f768841df3648e40f1f62aae9ac67d4365ce652266c2956f6ab67ab13e7560c1",
- "source_sha256": "2ef49ae827d52bfda5cc2bdd1d4f79a84e088302f54971de9dce0772ef0ec006",
+ "translation_sha256": "62e23691ba082bded884d6af782fa3039641da3da8c0636ae5422947b83ff54e",
+ "source_sha256": "f82399e93a0f574f119af659fb9307986e72dd9ef688cf94da470bcf37a7fb43",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -126,6 +126,46 @@
    "problem": "The link gives only the Indonesian title, “Pada 2014–25, koin bitcoin besar lebih sering dibelanjakan, tetapi belakangan selisihnya lebih kecil”. A citation to the project's own study must retain the exact English title and give the translation in square brackets.",
    "fix": "Ditulis berdasarkan studi <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately [Pada 2014–25, koin bitcoin besar lebih sering dibelanjakan, tetapi belakangan selisihnya lebih kecil]</a>, 14 Desember 2026.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Untuk jumlah yang sama” does not say what was held equal. A reader could take it to mean equal numbers of coins rather than equal total amounts of bitcoin, which is what the 39-fold comparison uses.",
+   "fix": "Replace “untuk jumlah yang sama” with “untuk jumlah total bitcoin yang sama”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “dibelanjakan” can be read as spending on purchases. The study counts coins being moved, whether or not a payment was made. The gloss used in segment 8 is missing here.",
+   "fix": "Replace “dibelanjakan” with “dibelanjakan (dipindahkan)”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 9,
+   "problem": "“Tidak dapat dipastikan” says what cannot be determined with certainty from the study. The English says what this study does not establish, without making a claim about what could be determined.",
+   "fix": "Apa yang tidak ditunjukkan secara meyakinkan oleh studi ini",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Pengelompokan data yang berbeda” limits the offer to regrouping the data. A “different cut of the data” can also mean testing a different subset.",
+   "fix": "Ingin hal ini diuji untuk periode yang berbeda atau dengan pemilahan data yang berbeda?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Lihat pilihan cakupan” points readers to choices about what the work covers. “See the sizes” points to the available scales of commissioned analysis, distinct from the final scope agreed in writing.",
+   "fix": "<a href=\"/work-with-us/\">Lihat pilihan skala analisis dan contoh pertanyaan</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -189,17 +229,32 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "f768841df3648e40f1f62aae9ac67d4365ce652266c2956f6ab67ab13e7560c1",
+   "date": "2026-12-28",
+   "segments": 5,
+   "delta": [
+    2,
+    8,
+    9,
+    13,
+    15
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "44e33a190102",
-  "61a3407bf872",
+  "b60d708508d0",
   "07674c4c87b2",
   "ebaad0ace6cc",
   "32117a3da997",
   "1da8b349f3de",
   "e82f698f67e5",
-  "0301748d946d",
+  "80be1357d6d9",
   "4ef529c93f7d",
   "5b202f0e1f86",
   "645a29a2ee0b",
@@ -233,6 +288,28 @@
     "F11",
     "F12",
     "F13"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    9,
+    13,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12057,
+   "tokens_out": 2815,
+   "cost_usd": 0.0261,
+   "verdict": "Only after the fixes below. The description leaves the comparison unit unclear and can be read as referring to purchases. The limitations heading and the offer wording also need to match the English more closely.",
+   "findings": [
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18"
    ]
   }
  ]

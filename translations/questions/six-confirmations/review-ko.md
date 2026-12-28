@@ -47,3 +47,16 @@ Only after the fixes below. The standalone description needs to make clear that 
   Proposed fix: 비트코인의 공개 블록체인 데이터를 바탕으로 질문 하나를 다루는 분석을 해 드립니다.
 - **F14** (major, segment 14): “짧은 방법 설명” promises a brief explanation, not the short methods note listed as a deliverable alongside the data and code. The glossary term is “방법론 노트”.  
   Proposed fix: 집중 분석은 질문 하나를 명시한 방법 하나로 다루며, 짧은 방법론 노트와 데이터, 코드를 함께 드립니다.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 14] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The standalone description needs to clarify what was counted, the body text needs to identify the full later period, and the offer needs to say unambiguously that the method is stated.
+
+- **F15** (major, segment 2): Read on its own, “지출된 비트코인 코인” can suggest whole bitcoins used for payments. The description counts separate pieces of bitcoin that were moved, not necessarily paid to anyone.  
+  Proposed fix: 2015년부터 2018년까지, 코인(비트코인의 개별 조각)이 도착한 지 약 한 시간이 지난 시점(블록이 여섯 개에서 일곱 개 추가된 때)에 지출된(다른 곳으로 옮겨진) 코인 수는 그 직전이나 직후보다 많았습니다. 여러 해 뒤에는 그 차이가 대부분 사라졌습니다.
+- **F16** (major, segment 8): “2022년부터 2025년에는” starts a range with “부터” but then treats 2025 as a standalone year with “에는”. This obscures that most of the excess was already gone in the 2022 to 2025 period as a whole.  
+  Proposed fix: 2022년부터 2025년까지의 기간에는 그 추가분이 대부분 사라진 상태였습니다.
+- **F17** (major, segment 14): “질문 하나를 명시한 방법 하나로” can be read as saying that the method states the question. The English says the analysis addresses one question using one method and that the method is stated.  
+  Proposed fix: 집중 분석에서는 질문 하나를 방법 하나로 분석하고, 사용한 방법을 명시합니다. 짧은 방법론 노트, 데이터, 코드를 함께 드립니다.

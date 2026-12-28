@@ -245,3 +245,24 @@ Publish only after the fixes below. The Turkish changes several eligibility rule
 
 - The cited studies’ Turkish pages were not provided, so the proposed bracketed titles could not be checked against the titles used on those pages.
 - In segment 239, “most in 2023–25” could mean that Taproot hid most multisig spends in that period, or that its masking effect was most pronounced then. The supplied text does not resolve which claim is intended.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [70, 181, 188, 196, 201, 217, 233, 234] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The changed segments need to make clear how transaction weight affects the percentiles, which numbered periods serve each research purpose, which days enter each comparison, and what the multisig measure counts.
+
+- **F117** (major, segment 70): “Kraken XBTUSD günlük çubuğu” is an opaque literal rendering of “daily bar”; it does not clearly identify the daily price record that determines which UTC days are covered.  
+  Proposed fix: Kraken XBTUSD için günlük fiyat çubuğu bulunan UTC günleri
+- **F118** (critical, segment 181): “büyük bir işlem küçük bir işlemden daha fazla sayılır” can mean that a large transaction is counted multiple times. The limitation is that larger transactions receive more weight in the percentile calculation.  
+  Proposed fix: yüzdelik dilimler blok ağırlığına göre hesaplanır; bu nedenle büyük bir işlem hesaplamada küçük bir işlemden daha fazla ağırlık taşır.
+- **F119** (critical, segment 188): “çift dönemler” and “tek dönemler” can mean paired and individual periods. The split is by even and odd period numbers.  
+  Proposed fix: çift numaralı dönemler doğrulama, tek numaralı dönemler ise keşif için kullanılır.
+- **F120** (critical, segment 196): “çift dönemler” and “tek dönemler” can mean paired and individual periods. The split is by even and odd period numbers.  
+  Proposed fix: çift numaralı dönemler doğrulama, tek numaralı dönemler ise keşif için kullanılır.
+- **F121** (critical, segment 217): “Yalnızca hafta içi günlerle ve yalnızca yayımlanmış kur günleriyle” can read as one filter requiring both conditions. The English gives two separate results: 2.54 points for weekdays and 2.53 for days on which the rate was published. “10.000 $ altındaki dolar fazlalığı” also leaves it unclear that the cutoff applies to the amounts being analyzed, not to the excess itself.  
+  Proposed fix: 10.000 $ altındaki tutarlara ilişkin dolar fazlalığı, yalnızca hafta içi günler hesaba katıldığında 2,54 puan, yalnızca kurun yayımlandığı günler hesaba katıldığında ise 2,53 puandır. Her iki değer de tüm günler için hesaplanan 2,72 puandan düşüktür ve her iki durumda da üç testin de geçme ölçütü karşılanır.
+- **F122** (major, segment 233): “Coin boyutuna göre ortaya çıkan çoklu imza payı” leaves Bitcoin unnamed, can suggest that size means data size rather than the coin's amount, and can imply that multisig arises with size rather than that its use is revealed.  
+  Proposed fix: Bitcoin coin'lerinin tutarına göre çoklu imza kullanıldığı görülenlerin payı
+- **F123** (critical, segment 234): “harcamaların payı” reads as a share of expenditure or purchases. The denominator is a count of coin spends, whether or not they were payments.  
+  Proposed fix: <code>revealed-multisig-share-by-coin-size</code> · sürüm 1, 22 Aralık 2026 · coin'lerin harcanma sayısı üzerinden hesaplanan pay

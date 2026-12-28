@@ -239,3 +239,58 @@ Only after the fixes below. The reviewed segments need corrections to the modell
   Proposed fix: 2018年から2026年12月8日までの年ごとの棒グラフです。棒がゼロより上なら、ドルで切りのいい金額のほうが、ビットコインで切りのいい金額より多かったことを示します。2025年と2026年は棒がゼロより上で、価格の値動きが小さい日に限ると、2020年から2022年もゼロより上でした。ビットコインで切りのいい金額かどうかは、0.0001ビットコインの刻み幅で判定しています。
 - **F109** (critical, segment 205): 「すべての日でも」 can be read as saying the dollar led on every individual day. The source compares two pooled samples: all days together, and calm days together.  
   Proposed fix: 2025年の少額の金額では、全日をまとめて見ても、価格の値動きが小さい日に限って見ても、ドルで切りのいい額の割合が、ビットコインで切りのいい額の割合を上回りました。ビットコインの刻み幅を細かいほうにすると、全日をまとめた比較では、ビットコインで切りのいい額の割合のほうが高くなりました。
+
+## Minimal-diff review, 2026-12-28
+
+Segments [13, 15, 16, 17, 19, 20, 23, 50, 56, 57, 64, 65, 73, 74, 81, 83, 92, 103, 109, 110, 112, 113, 120, 122, 126, 128, 129, 131, 132, 139, 140, 145, 147, 148, 154, 157, 160, 167, 170, 173, 176, 179, 183, 190, 192, 196, 199, 205] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.07.
+
+Only after the fixes below. Several standalone texts lose their Bitcoin scope or obscure what was measured, and some translations change the strength, denominator, or interpretation of a finding.
+
+- **F110** (major, segment 15): 「コインのほぼ半数」 drops the explicit population, “Bitcoin’s coins.” 「ビットコインの価値」 also invites a market-value reading where the model compares the bitcoin needed for the fee with the bitcoin in the coin.  
+  Proposed fix: 手数料の単価を一定としたモデルでは、データ量が最も小さい新しい署名方式を使うと、ビットコインのコインのほぼ半数（いずれもごく少額）で、移動の手数料に必要なビットコインの量が、そのコインに含まれる量を上回ることになります。
+- **F111** (major, segment 16): 「コインのほぼ半数」 leaves the population unnamed. 「ビットコインの価値」 can be read as market value rather than the amount of bitcoin in each coin.  
+  Proposed fix: <b>知見。</b> 手数料の単価を一定としたモデルでは、データ量が最も小さい新しい署名方式を使うと、ビットコインのコインのほぼ半数（いずれもごく少額）で、移動の手数料に必要なビットコインの量が、そのコインに含まれる量を上回ることになります。
+- **F112** (critical, segment 17): 「新しい署名方式を使った場合に」 narrows the behavioral limitation to what people would do after using the new signature type. The English does not assume use: the study does not show what anyone would do.  
+  Proposed fix: <b>示していないこと。</b> 人々がどう行動するか、コインの所有者が誰か、手数料がどう変わるかは、この研究からは分かりません。
+- **F113** (major, segment 19): 「ビットコインの価値と同じか、それ以上」 can make the 46%–67% range sound as though it comes from a comparison with the coins’ market value. The threshold is the amount of bitcoin they contain.  
+  Proposed fix: 新しい署名方式六つを比べた棒グラフです。手数料の単価を一定としたモデルでは、方式によって、コインの46%から67%で、移動の手数料に必要なビットコインの量が、そのコインに含まれる量と同じか、それ以上になる計算です。該当するコインに含まれるビットコインは、いずれもごく少量です。
+- **F114** (major, segment 20): 「コインの割合」 does not name Bitcoin as the population in this standalone caption. 「ビットコインの価値」 can also be read as market value rather than the amount in the coin.  
+  Proposed fix: 手数料の単価を一定とした場合、移動の手数料に必要なビットコインの量が、コインに含まれる量を上回ることになるビットコインのコインの割合を、新しい署名方式ごとに棒で示しています。
+- **F115** (major, segment 56): 「単独で使われたコイン」 omits Bitcoin, leaving the subject of the percentages unnamed in standalone alt text. 「ロックを示した」 also makes it unclear that the percentages count locks visible in the record.  
+  Proposed fix: 三つの期間それぞれに二本の棒があります。ビットコインのコインのうち、単独で使われたものについて、複数の鍵を指定するロックが記録上で見えた割合を示しています。ごく少額のコインでは5.0%、4.1%、0.5%、中程度の金額のコインでは21.0%、23.7%、11.1%でした。最後の期間では、一部のロックが見えていない可能性があります。
+- **F116** (major, segment 57): 「単独で使われたコイン」 omits Bitcoin from the standalone caption. 「その四倍を超える頻度で示していました」 also leaves the measured comparison implicit: it is how often the record showed a lock naming several keys.  
+  Proposed fix: ビットコインのコインのうち、単独で使われたごく少額のコインでは、複数の鍵を指定するロックが記録上で見えることはまれでした。2017年から2025年にかけて、中程度の金額のコインでそのようなロックが見えた頻度は、ごく少額のコインの四倍を超えていました。より新しい形式では、一部のロックが見えなくなることがあります。
+- **F117** (critical, segment 73): 「ビットコインの使用が急に増えていました」 reads as an increase in general Bitcoin use. The chart is about the jump in the number of coins spent at about one hour, not broader use or adoption.  
+  Proposed fix: 2015年から2026年までの月ごとの推移を一本の線で示しています。初めの数年には、ビットコインで、コインが届いてから約一時間後に使われるコインの数が急に増えていました。線は時とともに下がり、2026年にはその増加のごく一部しか残っていませんでした。破線は2018年11月を示しています。
+- **F118** (critical, segment 74): 「ビットコインの使用の急増」 broadens the coin-spending measure to general Bitcoin use. 「各月を二つの水準に分けたとき」 also obscures the comparison: November 2018 is the dividing date that gives the best fit when the months on either side are represented by two levels.  
+  Proposed fix: ビットコインでは、コインが届いてから約一時間後に使われるコインの数が急に増えていましたが、その増え方は2026年には2015年よりずっと小さくなっていました。月ごとの値を前後二つの期間に分け、それぞれに一つの水準を当てはめると、2018年11月で区切るのがデータに最もよく合います。破線はその区切りを示しています。
+- **F119** (major, segment 92): 「ユーロ換算の線」 can be read as the dollar series converted into euros; it is a separate series for round euro amounts. 「2020年から2022年の点」 should explicitly identify the unreadable points as belonging to that series.  
+  Proposed fix: ユーロ換算で切りのいい額に当たる件数が前後の額よりどれだけ多かったかを示す線は、100件あたり0.4件未満です。ユーロの線の2020年から2022年の点は、この手法ではその期間のユーロの結果にゆがみが生じるため、読み取れません。
+- **F120** (major, segment 109): 「ブロックは、14日目に通常より1.4%遅く」 can be read as blocks arriving late relative to an expected time. The 1.4% describes the slower pace of block production.  
+  Proposed fix: 検証した複数の二週間の期間で平均すると、ビットコインのブロック（トランザクションのまとまり）が生成されるペースは、14日目に通常より1.4%遅く、14日間で最も遅くなっていました。破線は、その差の大きさを見るための目安にすぎません。
+- **F121** (major, segment 110): 「ブロックは……通常より1.4%遅く」 leaves it unclear whether the caption measures the pace of block production or the delay of individual blocks.  
+  Proposed fix: 検証した二週間の期間の最終日には、ビットコインのブロックが生成されるペースは、平均して通常より1.4%遅くなっていました。5%の破線は、差の大きさを見るための目安です。
+- **F122** (critical, segment 112): 「ブロックの日時」 does not make clear that the observation is the time recorded on the block. 「影響が出る大きさ」 turns the 600-second reference for a meaningful difference into a threshold at which an effect occurs.  
+  Proposed fix: 棒グラフです。各二週間の最後のブロックに記録された時刻は、平均して予想より遅くなっていました。2012年までは35秒、2013年から2017年は73秒、2018年から2021年は32秒、2022年から2026年は131秒です（年の区切りはおおよそです）。600秒の破線は、意味のある差とみなす基準を示しています。
+- **F123** (critical, segment 113): 「ブロックの日時」 can be read as when the block actually arrived rather than its recorded time. 「影響が出るには小さすぎます」 implies an effect was ruled out, whereas the English says the observed difference was too small to matter.  
+  Proposed fix: 各棒は複数年をまとめた値を示しています。ブロックはトランザクションのまとまりです。各二週間の最後のブロックに記録された時刻は、平均して予想より32〜131秒遅くなっていました。意味のある差とみなすには小さすぎました。
+- **F124** (critical, segment 122): 「手数料が低い場合」 can mean periods when fees generally were low. The finding compares fee levels: it was the fees at the low end that rose the most in percentage terms.  
+  Proposed fix: 手数料のうち、低い水準のものが、割合で見ると最も大きく上がっていました。
+- **F125** (critical, segment 128): 「数が少なかった」 can select periods with a low daily block count, rather than periods with fewer blocks per day than in the preceding period. That comparison determines which 124 periods were counted.  
+  Proposed fix: 2016年から2024年までに、ビットコインの一日あたりのブロック（トランザクションのまとまり）数が前の期間より少なかった二週間の期間は124ありました。そのうち78の期間で、ブロック内のスペースの単位あたりの典型的な手数料が上がりました。右にある点ほど、ブロックが作られるペースが遅かった期間を表します。
+- **F126** (critical, segment 129): 「ブロック）が少なかった」 can describe periods with a low absolute count. The 78 of 124 result is for periods in which the daily count was lower than in the preceding period.  
+  Proposed fix: 2016年から2024年までに、ビットコインが一日あたりに作るトランザクションのまとまり（ブロック）の数が前の期間より少なかった二週間の期間は124あり、そのうち78の期間で、ブロック内のスペースの単位あたりの典型的な手数料が上がりました。
+- **F127** (major, segment 140): 「八つの大きさすべてに一本の線を引いた」 can sound like connecting the observations, rather than fitting one line using all eight size groups. 「保有量あたり」 can also be read as referring to people’s holdings rather than equal amounts of bitcoin in the coins.  
+  Proposed fix: コインの八つの大きさの区分すべてに一本の線を当てはめた推定では、同じ量のビットコインで比べると、最大のコインに含まれるビットコインは、最小のコインに含まれるビットコインに比べ、2014–19年には約54倍、2020–22年には38倍、2023–25年には6.5倍の頻度で使われていました。
+- **F128** (critical, segment 147): 「ほとんどの年」 suggests almost every year. “Most years” means a majority here, not nearly all; segment 148 gives 8 of 12 years for 2014 to 2025.  
+  Proposed fix: 最大のコイン（100ビットコイン以上）は、過半数の年で最も色が濃く、2022年に106.8倍でピークになりました。
+- **F129** (critical, segment 157): In 「2020〜22年に使われたビットコインの半分超」, the denominator can be read as all bitcoin spent. The English limits it to bitcoin spent from coins containing at least 100 bitcoin.  
+  Proposed fix: 2020–22年に100ビットコイン以上のコインから使われたビットコインのうち、半分超が10,000ビットコイン以上のコインからのものでした。10,000ビットコイン以上のこれらのコインは、作られてから平均で一日未満で使われていました。
+- **F130** (critical, segment 170): 「同じだけの年数」 suggests matching by years rather than by elapsed time since creation. Separately, 「使われたビットコインの量」 is not explicitly restricted to bitcoin that already existed, making it possible to read the sentence as total spending divided by existing supply.  
+  Proposed fix: <b>知見。</b> 2023–25年には、少額のコインは、作られてから同じだけ時間がたった2013–16年のコインよりも頻繁に使われました。一方、すでに存在していたビットコインのうち、使われた量の割合は低くなっていました。その理由は確定していません。
+- **F131** (major, segment 173): 「同じ年数」 suggests an age comparison measured in years, and 「回数を……比べた折れ線グラフ」 does not say up front that the chart plots the difference in annual spends per coin, rather than the two sets of counts.  
+  Proposed fix: 2014年から2026年まで、コインの大きさ別に、作られてから同じだけ時間がたった2013–16年のコインと比べて、一枚あたり一年に何回多く使われたかを示す折れ線グラフです。
+- **F132** (critical, segment 179): 「長い間使われていないコイン」 turns the relative category “older coins” into an absolute long-unspent category. 「低下の一因」 also suggests a causal claim where the English offers only a possible partial explanation.  
+  Proposed fix: 作られてからの経過時間がより長いコインを考慮すると、この低下の一部を説明できるかもしれません。
+- **F133** (major, segment 192): 「ある刻み幅で比べると」 can be read as applying one common step size to both currencies. The comparison changes the step used to classify round bitcoin amounts.  
+  Proposed fix: <b>知見。</b> 2025年には、ビットコインのある刻み幅で比べると、ドルで切りのいい金額のほうが、ビットコインで切りのいい金額より多く見られました。ビットコインの刻み幅をより細かくすると、逆にビットコインで切りのいい金額のほうが多く見られました。

@@ -1,8 +1,8 @@
 {
  "page": "/reading-paths/",
  "lang": "es",
- "translation_sha256": "9b815346c7c66bcf1f8db77c396a0cf9f164304115f95a51ff9dff96fc8a872d",
- "source_sha256": "3f2f9867a3255bd79480167c500ccb2b4a71876171b94e7f8db2a86236346682",
+ "translation_sha256": "df66c4cd9c94a6401772a8dd645f0cca677bfaec9f879e40feb1974ae9d5a439",
+ "source_sha256": "ecd778aa5df15a2541c538e78fe3d61c8a4feb7d61fe2f0f2d405c57d6f27a36",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -307,6 +307,46 @@
    "problem": "“Efectos menores que el tamaño que decidimos de antemano que importaría” leaves it unclear what “tamaño” refers to. The threshold is the magnitude of an effect judged meaningful in advance.",
    "fix": "Tampoco puede descartar efectos de una magnitud inferior a la que fijamos de antemano como relevante.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F38",
+   "severity": "major",
+   "segment": 33,
+   "problem": "«Gastadas por separado» can mean spent on separate occasions. The comparison is between coins spent without any other coin in the same transaction.",
+   "fix": "Replace «gastadas por separado» with «gastadas sin otras monedas en la misma transacción».",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F39",
+   "severity": "critical",
+   "segment": 33,
+   "problem": "«Un bloqueo con varias claves» can suggest that several keys are required to spend the coin. The finding counts visible locks that explicitly name several keys, not locks shown to require several keys.",
+   "fix": "Replace «un bloqueo con varias claves» with «un bloqueo que nombra varias claves».",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F40",
+   "severity": "major",
+   "segment": 35,
+   "problem": "«Su condición de gasto» changes the name of the feature called «bloqueo» in the finding. Readers may understand this as a separate spending condition and miss that the limitation applies to the very lock that was counted.",
+   "fix": "Replace «su condición de gasto no mide qué tan segura estaba la moneda» with «su bloqueo no mide qué tan segura era la moneda».",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F41",
+   "severity": "critical",
+   "segment": 59,
+   "problem": "«Fue» and «representaban» recast the present-tense headline as a past-only comparison. The title should also use the glossary’s explicit «monedas de bitcoin» wording.",
+   "fix": "Replace only the bracketed translation with «[La proporción de las comisiones asignada a las monedas pequeñas de bitcoin es mucho mayor que la proporción del valor total que esas monedas representan]».",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F42",
+   "severity": "critical",
+   "segment": 67,
+   "problem": "«Determinan» asks whether rewards and rules dictate what happens, which is stronger than asking whether they shape it. The identical English question in segment 15 is already translated with «influyen».",
+   "fix": "¿Las recompensas y las reglas influyen en lo que ocurre en Bitcoin?",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -446,6 +486,30 @@
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-28",
    "english": true
+  },
+  {
+   "from_translation_sha256": "9b815346c7c66bcf1f8db77c396a0cf9f164304115f95a51ff9dff96fc8a872d",
+   "date": "2026-12-28",
+   "segments": 14,
+   "delta": [
+    15,
+    33,
+    35,
+    50,
+    51,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    64,
+    67,
+    73
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
@@ -505,7 +569,7 @@
   "1f4f104a5827",
   "304088ee12e8",
   "f2519042f53e",
-  "fa31e72226f7",
+  "6d9e88d9d4f7",
   "63dd68f866fa",
   "bb472e99b2ce",
   "2e1ea762d6c2",
@@ -594,6 +658,37 @@
     "F35",
     "F36",
     "F37"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    15,
+    33,
+    35,
+    50,
+    51,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    64,
+    67,
+    73
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13482,
+   "tokens_out": 4141,
+   "cost_usd": 0.0342,
+   "verdict": "Only after the fixes below. The translation needs to preserve what the study counted, use the same term for the lock in the finding and its limitation, and avoid changing the scope or strength of the headlines.",
+   "findings": [
+    "F38",
+    "F39",
+    "F40",
+    "F41",
+    "F42"
    ]
   }
  ]

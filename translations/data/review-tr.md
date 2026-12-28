@@ -110,3 +110,28 @@ Only after the fixes below. The Turkish version obscures the main fee-share comp
 - The final clause in segments 218, 220, 222, 224, 226 and 228 is truncated in both languages after “bt”. The complete English source is needed to verify the missing column reference and finish the Turkish sentences.
 - Segment 200 does not establish whether the second question is about coincident changes in fee conditions or about their effect on when coins move.
 - The referenced heading for “Validation” in segment 177 is not supplied, so the exact match of “Doğrulama” to the published Turkish heading could not be checked.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [6, 9, 10, 11, 12, 13, 19, 21, 25, 27, 31, 33, 35, 39, 41, 45, 47, 49, 53, 55, 65, 68, 69, 154, 155, 188, 210, 214, 267] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The translation needs to distinguish the amount of bitcoin moved from how often coins moved, preserve the hypothetical questions, and clarify several measurement descriptions.
+
+- **F49** (major, segment 9): The link gives only the Turkish wording, omitting the exact English title required when citing a TEN study. In the Turkish title, “mal olur mu?” does not explicitly mark the hypothetical, and “coin'lerin içerdiğinden” leaves the amount being compared implicit.  
+  Proposed fix: <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold? [Yeni Bitcoin imzaları kullanılsa, maliyetleri çok küçük bitcoin coin'lerinde bulunan tutarı aşar mıydı?]</a>
+- **F50** (major, segment 10): “Daha pahalı hale getirir mi?” leaves the hypothetical unstated, and “o coin'in içerdiğinden” makes the reader supply what is being compared with the cost of adding the coin.  
+  Proposed fix: <strong>Soru.</strong> Yeni Bitcoin imzaları kullanılsa, küçük bir bitcoin coin'ini bir işleme eklemenin maliyeti, o coin'de bulunan tutarı aşar mıydı?
+- **F51** (major, segment 11): “Her biri … sabit bir ücretle fiyatlanır” can read as assigning a price to each coin. The fixed fee is the cost assigned in the calculation for adding one more transaction input, not the coin's own price.  
+  Proposed fix: hesaplamada her coin için maliyet, işleme bir girdi daha eklemenin sabit ücreti olarak alınır
+- **F52** (major, segment 69): “Coin başına tek seferlik bir maliyet” can suggest a single per-coin figure. “Coin by coin” asks for the one-time cost separately for each coin.  
+  Proposed fix: Eski coin'ler yeni imzalara taşınsaydı, tek seferlik maliyet her bir coin için ayrı ayrı ne olurdu?
+- **F53** (major, segment 155): “10., 50. ve 90. yüzdelik ücret oranı” can read as describing percentage-based fees. These are three percentiles of the fee rate within each block, with a separate median across the period for each percentile.  
+  Proposed fix: blok başına hesaplanan 10., 50. ve 90. ücret oranı yüzdeliklerinin her biri için dönem medyanı
+- **F54** (major, segment 155): “Sanal bayt başına sat” changes the fixed unit label “sats.” In Turkish, bare “sat” can also be read as the imperative “sell.”  
+  Proposed fix: sanal bayt başına sats
+- **F55** (major, segment 210): “Coin'lerde tutulan miktar” can suggest that people deliberately kept bitcoin in those coins. The question is about the amount contained in coins in the specified size range.  
+  Proposed fix: 0,001 ile 1 BTC arasındaki coin'lerde bulunan toplam bitcoin miktarı 2016 ile 2025 arasında neden bu kadar arttı?
+- **F56** (critical, segment 214): “Var olan bitcoin eskisinden daha az harcanıyor” can mean that bitcoin is spent less frequently. The English contrasts how much of the existing bitcoin was spent with how often small coins were spent for their age.  
+  Proposed fix: <strong>Soru.</strong> Mevcut bitcoin'in eskisine göre daha azı harcanıyor. Peki yaşları hesaba katıldığında küçük coin'ler neden daha sık harcanıyor?
+- **F57** (major, segment 267): “$20,00 gibi dolarla mı” does not clearly make $20.00 an example of a price expressed in dollars. It can instead read as a description of the small amounts being studied.  
+  Proposed fix: <strong>Soru.</strong> 2025'te küçük tutarlar dolar cinsinden mi (örneğin $20,00), yoksa bitcoin cinsinden mi fiyatlanmış gibi görünüyordu?

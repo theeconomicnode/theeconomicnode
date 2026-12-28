@@ -197,3 +197,56 @@ Solo después de aplicar las correcciones indicadas. La traducción conserva las
   Proposed fix: Se consideraron redondos en bitcoin los importes que eran múltiplos de 0.0001 bitcoin.
 - **F88** (critical, segment 205): «En todos los días» puede afirmar que el dólar aventajó al bitcoin cada día por separado. El original compara el conjunto de todos los días con el subconjunto de días tranquilos.  
   Proposed fix: En 2025, entre los importes pequeños, los redondos en dólares fueron más frecuentes que los redondos en bitcoin, tanto en el conjunto de todos los días como al considerar solo los días tranquilos. Al usar la unidad menor para identificar los importes redondos en bitcoin, estos fueron más frecuentes en el conjunto de todos los días.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [13, 15, 16, 20, 22, 50, 56, 57, 64, 65, 73, 74, 81, 92, 103, 109, 110, 112, 113, 120, 132, 139, 140, 145, 147, 148, 154, 157, 160, 167, 170, 173, 176, 190, 205] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.06.
+
+Only after the fixes below. Several segments change or obscure what was measured: which signature the 3 % fee applies to, whether coins were moved or money was spent on Bitcoin, what the block timestamps show, and what some comparisons are relative to.
+
+- **F89** (major, segment 15): «Tasa de comisión fija» can be read as a fixed percentage of the amount moved. The same model assumption is called «precio de comisión fijo» in segment 23.  
+  Proposed fix: En un modelo con un único precio de comisión fijo
+- **F90** (major, segment 16): «Tasa de comisión fija» can be read as a fixed percentage of the amount moved. Use the same wording for the model assumption as in segment 23.  
+  Proposed fix: <b>El hallazgo.</b> En un modelo con un único precio de comisión fijo,
+- **F91** (major, segment 20): «Con una tasa de comisión fija» can suggest a fixed percentage rather than the fixed fee price used for the comparison. It also departs from «precio de comisión» in segment 23.  
+  Proposed fix: Con un precio de comisión fijo,
+- **F92** (major, segment 22): «Una única tasa de comisión fija» can suggest that the fee is a fixed percentage of the amount, even though the chart compares different fee percentages. Use the same term for the fixed model input as in segment 23.  
+  Proposed fix: En un modelo con un único precio de comisión fijo,
+- **F93** (critical, segment 22): In «un importe pequeño típico de los registrados con el tipo más reciente en uso», the signature type appears to qualify the recorded amounts. It should qualify the fee calculation: 3 % is the fee share with that signature type.  
+  Proposed fix: la comisión representa las siguientes proporciones de un importe pequeño típico de los registrados: 3 % con el tipo de firma más reciente en uso, 23 % con ML-DSA y 96 % con el tipo de firma que más espacio ocupa.
+- **F94** (major, segment 56): «Gastadas solas» does not say what the coins were alone in, and «un bloqueo que nombra varias claves» can sound like a freeze rather than a condition recorded for spending the coin.  
+  Proposed fix: Entre las monedas de Bitcoin gastadas sin que se gastara ninguna otra moneda en la misma transacción, la proporción que mostraba una condición de gasto que indicaba varias claves fue de 5.0 %, 4.1 % y 0.5 % para las monedas diminutas, y de 21.0 %, 23.7 % y 11.1 % para las de tamaño medio. Es posible que algunas de esas condiciones estén ocultas en el último periodo.
+- **F95** (major, segment 57): «Gastadas solas» leaves the selection criterion unclear, and «un bloqueo que nombra varias claves» can be mistaken for a freeze on the coins rather than a condition for spending them.  
+  Proposed fix: Entre las monedas de Bitcoin gastadas sin que se gastara ninguna otra moneda en la misma transacción, las diminutas rara vez mostraron una condición de gasto que indicara varias claves. […] Un formato más reciente puede ocultar algunas de esas condiciones.
+- **F96** (critical, segment 57): «Más de cuatro veces más a menudo» can be read as adding more than four times the original frequency. The English says that the total frequency was more than four times that of tiny coins.  
+  Proposed fix: De 2017 a 2025, la frecuencia con que las monedas de tamaño medio mostraron esa condición superó cuatro veces la de las diminutas.
+- **F97** (critical, segment 73): «El gasto en Bitcoin daba un salto» can mean that expenditure on Bitcoin increased. The chart shows a jump in the number of coins moved about an hour after they arrived, not in the amount of money spent on Bitcoin.  
+  Proposed fix: En los primeros años, había un repunte en el número de monedas de bitcoin que se gastaban aproximadamente una hora después de llegar.
+- **F98** (critical, segment 74): «El salto del gasto en Bitcoin» can be read as a jump in expenditure on Bitcoin. The measured jump was in the number of coins moved.  
+  Proposed fix: El repunte en el número de monedas de bitcoin gastadas aproximadamente una hora después de llegar fue mucho menor en 2026 que en 2015.
+- **F99** (major, segment 74): «Está donde mejor encaja dividir los meses en dos niveles» makes it sound as though the months themselves are divided into levels. The line marks the split at which two levels best fit the monthly data.  
+  Proposed fix: La línea discontinua marca noviembre de 2018, el punto de corte en el que mejor se ajustan los datos mensuales a dos niveles, uno antes y otro después.
+- **F100** (critical, segment 92): «De menos de 10 000 dólares por año» can be read as an annual dollar limit. The cutoff is for each amount; «by year» describes how those amounts are grouped in the chart.  
+  Proposed fix: Gráfico por año de importes de Bitcoin inferiores a 10 000 dólares estadounidenses, de 2020 a noviembre de 2026.
+- **F101** (critical, segment 109): «Los bloques […] fueron un 1.4 % más lentos» can refer to the processing speed of individual blocks. The comparison is about how slowly blocks arrived. «Una idea de tamaño» can likewise suggest block size rather than the size of the difference.  
+  Proposed fix: En promedio, en los periodos de dos semanas que analizamos, los bloques de Bitcoin (lotes de transacciones) llegaron a un ritmo un 1.4 % más lento de lo habitual el día 14, cuando el ritmo fue el más lento de los 14 días. La línea discontinua solo sirve de referencia para apreciar la magnitud de la diferencia.
+- **F102** (critical, segment 110): «Los bloques […] fueron un 1.4 % más lentos» can be read as a change in the processing speed of individual blocks rather than in the pace at which blocks arrived.  
+  Proposed fix: En promedio, los bloques de Bitcoin llegaron a un ritmo un 1.4 % más lento de lo habitual el último día de los periodos de dos semanas que analizamos. La línea discontinua del 5 % se incluye como referencia de magnitud.
+- **F103** (critical, segment 112): «El bloque que cierra cada dos semanas se fechó más tarde» can mean that the act of dating the block happened later. The comparison is between the time recorded on the last block of each period and the expected time.  
+  Proposed fix: Gráfico de barras. La hora que marcaba el último bloque de cada periodo de dos semanas era posterior a la esperada, en promedio: 35 segundos hasta 2012, 73 de 2013 a 2017, 32 de 2018 a 2021 y 131 de 2022 a 2026 (años aproximados). Una línea discontinua en 600 segundos indica qué diferencia sería relevante.
+- **F104** (critical, segment 113): «El que cierra cada dos semanas se fechó […] más tarde» can describe a delay in dating the block, not a later time recorded on the last block of each two-week period.  
+  Proposed fix: Cada barra representa un grupo de años. Un bloque es un lote de transacciones. La hora que marcaba el último bloque de cada periodo de dos semanas era, en promedio, entre 32 y 131 segundos posterior a la esperada. Una diferencia demasiado pequeña para ser relevante.
+- **F105** (critical, segment 140): «Por la cantidad que tenían» can sound like a reason for spending, not an adjustment for the amount of bitcoin. «54 veces más a menudo» also leaves room for an additive reading where the English gives a ratio.  
+  Proposed fix: Según una estimación que ajusta una sola línea a los ocho tamaños, para cantidades iguales de bitcoin, la frecuencia con que se gastó el bitcoin de las monedas más grandes fue unas 54 veces la del bitcoin de las más pequeñas en 2014–19, 38 veces en 2020–22 y 6.5 veces en 2023–25.
+- **F106** (critical, segment 145): «54 veces más a menudo» can be read as an increase added to the smaller coins’ frequency. The estimate puts the larger coins’ frequency at 54 times the smaller coins’ frequency, for equal amounts of bitcoin.  
+  Proposed fix: Para cantidades iguales de bitcoin, se estima que la frecuencia con que se gastaron las monedas más grandes de Bitcoin fue 54 veces la de las más pequeñas estudiadas en 2014–19 y 6.5 veces en 2023–25. La estimación usa los ocho grupos de tamaño, no solo los dos extremos.
+- **F107** (critical, segment 147): «Por bitcoin que se tenía» suggests an unspecified holder’s balance. The color scale is relative to the amount of bitcoin contained in the coins.  
+  Proposed fix: Los tonos más oscuros indican que las monedas se gastaron más a menudo por cada bitcoin que contenían.
+- **F108** (critical, segment 154): «El gasto […] subió de 44 veces al año» can sound like monetary expenditure, while «bitcoin por bitcoin» does not clearly identify the denominator of the annual frequency.  
+  Proposed fix: Por cada bitcoin que contenían, las monedas más grandes de Bitcoin pasaron de gastarse 44 veces al año en 2014–19 a 74 en 2020–22, y luego a 17 en 2023–25. Al final, las monedas más pequeñas estudiadas se gastaban más a menudo.
+- **F109** (critical, segment 160): «Bitcoin por bitcoin» leaves the reference amount unclear, and «cerca de 2023–25» sounds like proximity in time. The comparison is between the annual frequency per bitcoin contained in the coins and the corresponding frequency in 2023–25.  
+  Proposed fix: En 2026, hasta el 8 de diciembre, las monedas de 100 o más bitcoin se gastaron unas 18 veces al año por cada bitcoin que contenían, una frecuencia cercana a la de 2023–25.
+- **F110** (critical, segment 170): «Una proporción menor» commits to a smaller share of the existing bitcoin. «Less of the bitcoin that already existed» does not explicitly distinguish a smaller share from a smaller absolute amount.  
+  Proposed fix: mientras que se gastó menos del bitcoin que ya existía.
+- **F111** (critical, segment 205): «La unidad menor» suggests a smaller denomination or unit of account. «Bitcoin’s finer step» refers to the narrower spacing between amounts counted as round in bitcoin.  
+  Proposed fix: Con un intervalo menor entre los importes considerados redondos en bitcoin, hubo más importes redondos en bitcoin que en dólares en el conjunto de todos los días.

@@ -105,3 +105,28 @@ Only after the fixes below. The translation misstates the comparison between fee
 
 - The English in segments 218, 220, 222, 224, 226 and 228 ends mid-sentence at “adds bt.” The Vietnamese supplies “cột btc_round_1000”; the exact completion must be checked against the full English source.
 - The heading referred to as “Validation” in segment 177 was not supplied, so its exact spelling in the Vietnamese version could not be checked.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [6, 9, 10, 11, 12, 13, 19, 21, 25, 27, 31, 33, 35, 39, 41, 45, 47, 49, 53, 55, 65, 68, 69, 154, 155, 188, 210, 214, 267] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The translation needs to preserve the hypothetical questions, distinguish modeled costs from coin values and fee rates from total fees, and make the age comparison clear.
+
+- **F47** (major, segment 9): The link gives only «Chữ ký Bitcoin mới có tốn hơn số tiền mà các coin siêu nhỏ chứa không?». A citation to a TEN study must retain its exact English title and put the Vietnamese title in brackets. The Vietnamese title should also make clear that the coins are pieces of bitcoin and that the cost is hypothetical.  
+  Proposed fix: <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold? [Nếu dùng chữ ký Bitcoin mới, chi phí có vượt giá trị của các coin bitcoin rất nhỏ không?]</a>
+- **F48** (critical, segment 10): «Chữ ký Bitcoin mới có làm … không?» can read as a question about what the signatures do, rather than what would happen if they were used.  
+  Proposed fix: <strong>Câu hỏi.</strong> Nếu dùng chữ ký Bitcoin mới, chi phí thêm một coin (một phần bitcoin riêng biệt) vào giao dịch có vượt giá trị của coin đó không?
+- **F49** (critical, segment 11): «Mỗi coin được định giá bằng một mức phí cố định» says each coin is valued at the fee. The fee is the modeled cost of adding one more input, not the value of the coin.  
+  Proposed fix: Áp dụng cho từng coin mức phí cố định tương ứng với chi phí thêm một đầu vào.
+- **F50** (major, segment 11): «Theo hình dạng và nhóm» suggests a physical shape and leaves the kind of grouping unclear. The source describes a classification by form and value band.  
+  Proposed fix: Các số tiền ghi nhận ở đầu ra, phân theo dạng và nhóm giá trị.
+- **F51** (critical, segment 69): «Chuyển các coin cũ sang chữ ký mới sẽ tốn bao nhiêu» reads as a future cost rather than a cost conditional on making the move. «Như một chi phí một lần» also makes the one-time cost sound like a comparison.  
+  Proposed fix: Nếu chuyển các coin bitcoin cũ sang dùng chữ ký mới, chi phí một lần cho từng coin sẽ là bao nhiêu?
+- **F52** (major, segment 154): «Phí của nó» has an unclear referent in Vietnamese: it can be read as a fee belonging to a block rather than the fees for Bitcoin transactions.  
+  Proposed fix: <strong>Câu hỏi.</strong> Khi Bitcoin tạo khối (tức các nhóm giao dịch) thưa hơn, phí giao dịch có tăng không?
+- **F53** (critical, segment 155): «Mức phí phân vị» names a fee rather than a fee rate, and «theo trọng lượng khối» can be read as weighting whole blocks. The percentiles are for fees per virtual byte and are calculated over weight within each block; the median for each percentile is then taken across the blocks in the period.  
+  Proposed fix: <strong>Điều được đo.</strong> Các chu kỳ độ khó đầy đủ, mỗi chu kỳ gồm 2.016 khối; số khối mỗi ngày; trung vị trong mỗi chu kỳ, tính riêng cho các phân vị thứ 10, 50 và 90 của mức phí tính bằng sats trên mỗi byte ảo trong từng khối (các phân vị được tính theo phần trọng lượng mà các giao dịch chiếm trong khối, không tính giao dịch coinbase); thay đổi lôgarit giữa các chu kỳ liên tiếp.
+- **F54** (major, segment 188): «Có được chi tiêu thường xuyên hơn … không» does not mark the comparison as historical. On its own the Vietnamese can read as a general question about spending frequency, whereas the English asks what happened and whether the difference lasted.  
+  Proposed fix: <strong>Câu hỏi.</strong> Các coin bitcoin có giá trị lớn đã được chi tiêu thường xuyên hơn các coin có giá trị nhỏ hay không, và chênh lệch đó có kéo dài không?
+- **F55** (critical, segment 214): «Lượng bitcoin hiện có được chi tiêu ít hơn» can be read as lower spending frequency rather than a smaller amount of existing bitcoin being spent. «Thường xuyên hơn so với độ tuổi» compares frequency directly with age instead of saying that age is taken into account.  
+  Proposed fix: <strong>Câu hỏi.</strong> Trong tổng lượng bitcoin hiện có, lượng được chi tiêu nay ít hơn trước. Vậy vì sao các coin bitcoin có giá trị nhỏ lại được chi tiêu thường xuyên hơn khi xét đến thời gian kể từ lúc chúng được tạo ra?

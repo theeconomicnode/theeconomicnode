@@ -26,3 +26,14 @@ Only after the fixes below. The translation narrows who can contact The Economic
 ## Could not verify
 
 - Whether 「ご依頼について」 in segment 18 matches the Japanese title of the linked Work With Us page; that page was not supplied.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [18] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 18 should make clear that the service tests claims or measures the reader relies on, and the linked page title needs a Japanese gloss.
+
+- **F8** (major, segment 18): 「ご利用中の主張や指標が成り立つかどうか」 does not clearly convey reliance: 「ご利用中」 describes something in use, and 「指標が成り立つ」 does not clearly ask whether the measure stands up to scrutiny.  
+  Proposed fix: 拠り所にしている主張や指標が妥当かどうかの検証
+- **F9** (major, segment 18): The link label “Work With Us” lacks the required bracketed Japanese title, so it does not clearly identify the page for Japanese readers or connect it to the preceding 「ご依頼」 heading.  
+  Proposed fix: <a href="/work-with-us/">Work With Us</a> [ご依頼] に、提供内容、料金と納期、サンプルレポート、何を公開し、何を非公開とするかのルールをまとめています。

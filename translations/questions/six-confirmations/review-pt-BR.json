@@ -1,8 +1,8 @@
 {
  "page": "/questions/six-confirmations/",
  "lang": "pt-BR",
- "translation_sha256": "fdc5ac22745bcd6e40bbcf7161b775baeb31a8acf6092ee44eec90347a054948",
- "source_sha256": "87dbfaae76c651fe7c87069f8e76188e9bf80a49f3b4911fdecea2ce7dcb8965",
+ "translation_sha256": "072bd47a327248fdf39344d9a355a4c8d77d94648308c04d6a3a4a70e81d08d4",
+ "source_sha256": "1cc568135c606465e07d91377707a6fe4f3a6ecd4a91b8e3218b652cf27a2759",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -133,6 +133,54 @@
    "problem": "“os tamanhos” does not tell readers that the link shows the available scopes of commissioned analyses; it reads like a reference to physical sizes.",
    "fix": "<a href=\"/work-with-us/\">Veja as opções de escopo e exemplos de perguntas</a>",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Uma hora” omite “about” e faz parecer exato o intervalo em que mais moedas foram gastas.",
+   "fix": "De 2015 a 2018, mais moedas de bitcoin foram gastas cerca de uma hora (seis a sete blocos) depois de chegarem do que logo antes ou logo depois.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Quase todo o extra sumiu” transforma “most” em “almost all”. Além disso, “o extra” não deixa claro, em uma descrição lida isoladamente, que se trata de um excedente na contagem de moedas gastas.",
+   "fix": "Anos depois, a maior parte desse excedente na contagem de moedas gastas havia desaparecido.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 2,
+   "problem": "Lido isoladamente, “moedas de bitcoin foram gastas” pode sugerir uma contagem de bitcoins inteiros usados em compras. O glossário pede que o primeiro uso esclareça que cada moeda é uma porção separada de bitcoin e que gastar, aqui, não implica pagamento.",
+   "fix": "Mais moedas de bitcoin (porções separadas de bitcoin) foram gastas (isto é, movidas na blockchain, sem necessariamente haver um pagamento)",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Em 2022 a 2025” não preserva com clareza o marco de “By 2022 to 2025”: no período posterior, a maior parte do excedente já havia desaparecido.",
+   "fix": "No período de 2022 a 2025, a maior parte desse excedente na contagem de moedas gastas já havia desaparecido.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Valor” substitui o termo fixo “taxa” para “fee” e deixa implícito que se trata do valor cobrado pelo serviço.",
+   "fix": "O escopo final e a taxa final são combinados por escrito.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Opções de escopo” sugere diferentes recortes para a análise, enquanto “sizes” remete às opções de serviço por porte.",
+   "fix": "<a href=\"/work-with-us/\">Veja as opções de análise por porte e exemplos de perguntas</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -186,17 +234,31 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "fdc5ac22745bcd6e40bbcf7161b775baeb31a8acf6092ee44eec90347a054948",
+   "date": "2026-12-28",
+   "segments": 4,
+   "delta": [
+    2,
+    8,
+    14,
+    15
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "27c033062ae7",
-  "a5dbaeee794a",
+  "272abc845b7e",
   "07674c4c87b2",
   "831a0d1022af",
   "6a2108f56d92",
   "1da8b349f3de",
   "e82f698f67e5",
-  "9442d6fd3d44",
+  "959d5678517c",
   "4ef529c93f7d",
   "08fedda0e84e",
   "645a29a2ee0b",
@@ -228,6 +290,28 @@
     "F12",
     "F13",
     "F14"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12164,
+   "tokens_out": 2717,
+   "cost_usd": 0.0257,
+   "verdict": "A tradução pode ser publicada como tradução identificada somente após as correções abaixo. A descrição torna exato um intervalo aproximado e exagera quanto do excedente desapareceu; o texto também precisa preservar o marco temporal do período posterior e distinguir o porte dos serviços oferecidos de seu escopo.",
+   "findings": [
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20"
    ]
   }
  ]

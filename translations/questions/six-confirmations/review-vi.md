@@ -47,3 +47,26 @@ Only after the fixes below. The description loses the starting point for the one
   Proposed fix: Phân tích tập trung gồm một câu hỏi và một phương pháp được nêu rõ. Khi bàn giao bản phân tích, chúng tôi gửi kèm một ghi chú phương pháp ngắn, đồng thời cung cấp dữ liệu và mã.
 - **F14** (major, segment 15): “Xem các quy mô” leaves the reader guessing what is sized. In this offer, “the sizes” refers to the available analysis packages.  
   Proposed fix: <a href="/work-with-us/">Xem các gói phân tích và câu hỏi mẫu</a>
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The description drops the starting point for the one-hour comparison and leaves unclear what mostly disappeared. The body needs to identify the later comparison period clearly, and the offer should distinguish the scope of the analysis from what it promises to deliver.
+
+- **F15** (critical, segment 2): “sau khoảng một giờ” omits “after arriving,” leaving the one-hour interval without a starting point. The comparison is with the counts just before and just after that point in the coins’ time on the blockchain.  
+  Proposed fix: Replace “sau khoảng một giờ (sáu đến bảy khối) so với ngay trước hoặc sau” with “vào khoảng một giờ (sáu đến bảy khối) sau khi các coin đó xuất hiện trên chuỗi khối, so với ngay trước hoặc ngay sau mốc đó”.
+- **F16** (critical, segment 2): “phần lớn đã hết” does not say what mostly disappeared. The English refers to the excess count around the one-hour mark, not to the coins themselves.  
+  Proposed fix: Nhiều năm sau, phần lớn mức chênh lệch đó đã không còn.
+- **F17** (major, segment 2): In the standalone description, “coin bitcoin được chi tiêu” leaves “coin” unexplained and can make the result sound like a count of purchases rather than movements of separate pieces of bitcoin.  
+  Proposed fix: Replace “coin bitcoin được chi tiêu” with “coin bitcoin (các mẩu bitcoin riêng lẻ) được chi tiêu (tức là được di chuyển, không nhất thiết là trả cho ai)”.
+- **F18** (major, segment 8): “sau khi chúng đến” does not tell a Vietnamese reader where the coins arrived. Together with the unglossed “được chi tiêu,” it can make the finding sound like it measures what recipients did rather than when coins moved on the blockchain.  
+  Proposed fix: Từ năm 2015 đến năm 2018, số coin được chi tiêu (tức là được di chuyển, không nhất thiết là trả cho ai) vào khoảng một giờ (sáu đến bảy khối) sau khi xuất hiện trên chuỗi khối cao hơn số coin được chi tiêu ngay trước hoặc ngay sau mốc đó.
+- **F19** (critical, segment 8): “Đến 2022 đến 2025” does not clearly identify 2022–2025 as the later period by which most of the excess was gone. “mức thêm đó” also obscures that the excess is the difference from the nearby counts.  
+  Proposed fix: Đến giai đoạn 2022–2025, phần lớn mức chênh lệch đó đã không còn.
+- **F20** (major, segment 13): “Bạn có muốn kiểm tra” reads as asking whether the reader wants to run the test, rather than whether they want it tested. “cách phân chia dữ liệu khác” suggests repartitioning the data rather than testing a different slice of it.  
+  Proposed fix: Bạn có muốn chúng tôi kiểm tra điều này cho một giai đoạn khác hoặc trên một phần khác của dữ liệu không?
+- **F21** (major, segment 14): “các phân tích chỉ trả lời một câu hỏi” describes supplying an answer, whereas “one-question analyses” defines the scope of the work. The deliverable “ghi chú ngắn về phương pháp” also does not use the fixed label “ghi chú phương pháp”.  
+  Proposed fix: Chúng tôi thực hiện các phân tích dựa trên dữ liệu từ chuỗi khối (blockchain) Bitcoin công khai, mỗi phân tích tập trung vào một câu hỏi. Phân tích tập trung xem xét một câu hỏi bằng một phương pháp được nêu rõ và được giao kèm một ghi chú phương pháp ngắn, dữ liệu và mã.
+- **F22** (major, segment 15): “các lựa chọn về phạm vi” points readers to choices about project scope, but “the sizes” refers to the available commissioned-analysis tiers. The preceding sentence separately says that the final scope is agreed in writing.  
+  Proposed fix: <a href="/work-with-us/">Xem các gói phân tích và câu hỏi mẫu</a>

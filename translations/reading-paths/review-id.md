@@ -82,3 +82,18 @@ Only after the fixes below. The translation needs to distinguish locks from keys
   Proposed fix: <b>Yang tidak ditunjukkannya:</b> siapa pemilik koin, serta apa yang akan dilakukan orang dan bagaimana biaya akan berubah jika tanda tangan baru digunakan.
 - **F31** (critical, segment 73): “Tidak dapat menyingkirkan pengaruh” can mean the study cannot eliminate smaller effects. The limitation is that the study cannot rule out their existence below the threshold set in advance.  
   Proposed fix: Studi ini juga tidak dapat mengesampingkan kemungkinan adanya efek yang besarnya di bawah ambang yang sebelumnya kami tetapkan sebagai batas efek yang dianggap berarti.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [29, 33, 35, 42, 44, 50, 51, 56, 57, 59, 60, 61, 63, 64, 65, 66, 73] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The changed segments need to make the comparison groups explicit, preserve what the fee-rate study measured, and avoid overstating either the spending pattern under investigation or the effect of new signatures on fees.
+
+- **F32** (critical, segment 33): “Porsi koin bernilai menengah … lebih dari empat kali porsi koin bernilai sangat kecil …” can be read as comparing two shares of all coins spent alone. The English compares how often the lock was visible within each size group.  
+  Proposed fix: Di jaringan Bitcoin pada 2017–25, dari koin bernilai menengah yang dibelanjakan tanpa koin lain dalam transaksi yang sama, persentase yang memperlihatkan pengunci yang mencantumkan beberapa kunci lebih dari empat kali persentase yang memperlihatkan pengunci seperti itu di antara koin bernilai sangat kecil yang juga dibelanjakan sendiri. Sebagian pengunci seperti itu mungkin tersembunyi.
+- **F33** (major, segment 50): “Blok ditambahkan lebih lambat” can refer to how long it took to add a block, rather than the pace at which blocks arrived. “Pada tarif yang rendah” also describes low rates generally rather than the low end of the fee-rate range.  
+  Proposed fix: <b>Mengapa ada di jalur ini:</b> Studi ini menunjukkan bahwa dari 2016 sampai 2024, tarif biaya cenderung lebih tinggi dalam periode dua minggu ketika jeda antarblok lebih panjang daripada pada periode sebelumnya, dengan persentase kenaikan terbesar di bagian terbawah kisaran tarif.
+- **F34** (major, segment 57): “Luar biasa sering” means extraordinarily often. The English asks whether spending was more frequent than usual, not whether the difference was extraordinary.  
+  Proposed fix: <b>Mengapa ada di jalur ini:</b> Studi ini menguji pertanyaan berikut: Apakah bitcoin dibelanjakan lebih sering daripada biasanya satu jam setelah tercatat masuk, dan apakah pola itu bertahan?
+- **F35** (critical, segment 66): “Bagaimana biaya akan berubah” assumes that fees would change if the new signatures were used. The English leaves the response unknown, including whether there would be any change.  
+  Proposed fix: <b>Yang tidak ditunjukkannya:</b> apa yang akan dilakukan orang jika tanda tangan baru digunakan, siapa pemilik koin, atau apa dampak penggunaan tanda tangan baru terhadap biaya.

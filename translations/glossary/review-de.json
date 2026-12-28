@@ -1,8 +1,8 @@
 {
  "page": "/glossary/",
  "lang": "de",
- "translation_sha256": "9af5d77125a43cea85d7b41641ca8b48e59ab6b312ff3126400a1d5cec42fd69",
- "source_sha256": "f1f2ebb2cd4baafb973b3b557e7691e00a8920ebd1c73b36ff131b0d0d40f8c0",
+ "translation_sha256": "2f26618234e740f75029747a2a6ea4209aec8136fc3946bb2a9ca25d67f50921",
+ "source_sha256": "443f740c2ce88122dbe2c4b154c557ed13e11165f30bc0458457764c1ebdadec",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -829,6 +829,126 @@
    "problem": "“Gebotene Raten” can be read as instalments, not fee rates. “Schwellen über den Blockplatz” obscures that the cutoffs are weighted by space occupied, not by the number or monetary value of transactions.",
    "fix": "Die Kennzahl zeigt die für Blockplatz gebotenen Gebührenraten, nicht die Gebühren, die einzelne Nutzer insgesamt zahlten. Die Schwellen für den günstigen und den teuren Bereich richten sich nach dem belegten Blockplatz: Eine Transaktion, die mehr Platz belegt, zählt stärker als eine, die weniger Platz belegt.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F110",
+   "severity": "major",
+   "segment": 194,
+   "problem": "“Gebührenanteil zu Bestandsanteil” does not name the Bitcoin stock or clearly identify the ratio. The link label is less informative than the heading it points to.",
+   "fix": "Link zum Abschnitt „Gebührenanteil im Verhältnis zum Anteil am Bitcoin-Bestand, nach Coin-Wert“",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F111",
+   "severity": "critical",
+   "segment": 312,
+   "problem": "“Anteil der Bitcoin-Coins mit offengelegter Sperrregel” reads as a share of all Bitcoin coins. The measure covers only coins spent on their own.",
+   "fix": "Anteil der einzeln ausgegebenen Bitcoin-Coins, deren offengelegte Sperrregel mehrere Schlüssel nennt (Multisig), nach Coin-Wert",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F112",
+   "severity": "critical",
+   "segment": 313,
+   "problem": "“Anteil der Bitcoin-Coins mit offengelegter Sperrregel” repeats the misleading denominator in the accessible link label: the share is not calculated over all Bitcoin coins.",
+   "fix": "Link zum Abschnitt „Anteil der einzeln ausgegebenen Bitcoin-Coins, deren offengelegte Sperrregel mehrere Schlüssel nennt (Multisig), nach Coin-Wert“",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F113",
+   "severity": "major",
+   "segment": 314,
+   "problem": "“Ausgaben” denotes expenditures. The category is about coins being spent on the blockchain, which need not involve a payment.",
+   "fix": "Ausgeben von Bitcoin-Coins",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F114",
+   "severity": "major",
+   "segment": 317,
+   "problem": "“Jeder solche Vorgang” could refer only to the transactions classified as multisig. The once-per-spend rule applies to every single-coin spend in the denominator.",
+   "fix": "Jeder Vorgang, bei dem genau ein Coin ausgegeben wurde, zählt einmal.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F115",
+   "severity": "major",
+   "segment": 327,
+   "problem": "“Abzüglich des Zufalls” does not say what is subtracted: the number of matches expected by chance.",
+   "fix": "Link zum Abschnitt „Nahe an einem runden Betrag in einer Währung (abzüglich der durch Zufall erwarteten Treffer)“",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F116",
+   "severity": "major",
+   "segment": 335,
+   "problem": "“Berücksichtigt das” does not make clear that the chance estimate is adjusted for the portion of the range removed by the exclusion.",
+   "fix": "Die Schätzung der durch Zufall erwarteten Anzahl wird entsprechend angepasst.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F117",
+   "severity": "major",
+   "segment": 394,
+   "problem": "“Beim Hinzufügen” leaves the reader to guess what the coins are added to, and “Coins” without Bitcoin leaves the subject of the standalone link label unclear.",
+   "fix": "Link zum Abschnitt „Anteil der Bitcoin-Coins, bei denen die Gebühr für das Hinzufügen zu einer Transaktion höher ist als ihr Wert“",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F118",
+   "severity": "critical",
+   "segment": 398,
+   "problem": "“Bestand nicht ausgegebener Outputs in einem Block” suggests that only outputs in that block are counted. The source uses the full set of unspent outputs as of one block.",
+   "fix": "Grundlage ist der gesamte Bestand nicht ausgegebener Outputs zum Stand eines bestimmten Blocks; alle Coins werden dabei mit derselben festen Gebührenrate bewertet.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F119",
+   "severity": "major",
+   "segment": 398,
+   "problem": "“Anteil des gesamten Bitcoin” can read as a fraction of one whole bitcoin rather than a share of the total Bitcoin stock.",
+   "fix": "der Anteil am gesamten Bitcoin-Bestand, der auf diese Coins entfällt",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F120",
+   "severity": "critical",
+   "segment": 398,
+   "problem": "“Der Anteil, der neu über diese Linie fällt” leaves the denominator unclear and suggests crossing above a value threshold. The result is the share of coins that newly meet the condition that their value is at most the fee.",
+   "fix": "der Anteil der Coins, die erst bei der Bewertung nach diesem Signaturtyp die Bedingung erfüllen, dass ihr Wert höchstens so hoch ist wie die Gebühr, verglichen mit einer Bewertung aller Coins als Taproot bzw. nach ihrem jeweils aktuellen Typ",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F121",
+   "severity": "major",
+   "segment": 419,
+   "problem": "“Bei sechs Bestätigungen” reads as an exact cutoff in the German heading. Here six confirmations names the threshold around which the study measures a concentration; the measure includes spends at both six and seven blocks.",
+   "fix": "Häufung beim Ausgeben von Bitcoin-Coins rund um die sechste Bestätigung",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F122",
+   "severity": "major",
+   "segment": 421,
+   "problem": "“Ausgaben” suggests expenditures rather than coins being spent on the blockchain.",
+   "fix": "Ausgeben von Bitcoin-Coins",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F123",
+   "severity": "major",
+   "segment": 422,
+   "problem": "“Um wie viele Prozentpunkte häufiger Coins … ausgegeben wurden” can be read as a change in how often individual coins were spent. The source compares the observed number of coins spent at those ages with an expected count.",
+   "fix": "Um wie viele Prozentpunkte die beobachtete Zahl der Coins, die sechs oder sieben Blöcke nach ihrer Entstehung ausgegeben wurden, über der Zahl lag, die anhand der unmittelbar benachbarten Blockabstände zu erwarten war.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F124",
+   "severity": "major",
+   "segment": 424,
+   "problem": "“Ein Placebo-Alter ist ein Alter, bei dem keine Bündelung erwartet wird” adds a second definition and switches from “Häufung” to “Bündelung”, which can be mistaken for transaction batching.",
+   "fix": "Use a single definition: „Ein solcher Kontrollabstand dient als Placebo: Dort wird keine Häufung erwartet.“",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -955,6 +1075,41 @@
     458,
     527,
     533
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "9af5d77125a43cea85d7b41641ca8b48e59ab6b312ff3126400a1d5cec42fd69",
+   "date": "2026-12-28",
+   "segments": 25,
+   "delta": [
+    193,
+    194,
+    196,
+    198,
+    204,
+    312,
+    313,
+    314,
+    315,
+    317,
+    321,
+    326,
+    327,
+    331,
+    335,
+    393,
+    394,
+    396,
+    398,
+    402,
+    419,
+    421,
+    422,
+    424,
+    428
    ],
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-28",
@@ -1275,7 +1430,7 @@
   "05f1d458f9ff",
   "085c1abf5ed5",
   "14aab18371ed",
-  "69b6ed3cbe20",
+  "bcdee80463a2",
   "ff50b687e042",
   "a29a14ad7ef1",
   "cda9dcbd6cc1",
@@ -1382,7 +1537,7 @@
   "53e68df2899b",
   "ec4331c56952",
   "fa9213d81a73",
-  "69b6ed3cbe20",
+  "4b3e90e69467",
   "2f91cddba45f",
   "a29a14ad7ef1",
   "e5a29c324456",
@@ -1634,6 +1789,58 @@
     "F107",
     "F108",
     "F109"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    193,
+    194,
+    196,
+    198,
+    204,
+    312,
+    313,
+    314,
+    315,
+    317,
+    321,
+    326,
+    327,
+    331,
+    335,
+    393,
+    394,
+    396,
+    398,
+    402,
+    419,
+    421,
+    422,
+    424,
+    428
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 15270,
+   "tokens_out": 5296,
+   "cost_usd": 0.0418,
+   "verdict": "Only after the fixes below. The translation needs to preserve which coins enter each measure, what the fee comparison counts, and what the glossary headings and link labels refer to.",
+   "findings": [
+    "F110",
+    "F111",
+    "F112",
+    "F113",
+    "F114",
+    "F115",
+    "F116",
+    "F117",
+    "F118",
+    "F119",
+    "F120",
+    "F121",
+    "F122",
+    "F123",
+    "F124"
    ]
   }
  ]

@@ -50,3 +50,20 @@ Only after the fixes below. The description changes the basis of the 39-fold com
   Proposed fix: 短い方法ノート、データ、コードを添えてお届けします。
 - **F15** (critical, segment 16): 「この期間」 replaces the explicit 2014–25 study period with an unexplained reference in the Japanese title. 「より多く使われた」 can also be read as a larger amount spent rather than more frequent spending, and 「小さくなっている」 can suggest that the gap is still shrinking rather than describing the later part of the study period.  
   Proposed fix: 研究 <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [2014–25年には、ビットコインの大きなコインのほうが頻繁に使われましたが、最近はその差が小さくなりました]（2026年12月14日）に基づいて書いています。
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 9, 14, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The translation needs to distinguish movement on the blockchain from payment, preserve the timing of the findings, and state the limits of what the study establishes.
+
+- **F16** (major, segment 2): In this standalone description, 「100ビットコイン以上のコイン」 leaves readers to infer that one coin can be a piece of bitcoin of any size, and 「使われました」 can be read as payment rather than movement on the blockchain.  
+  Proposed fix: 十二年間で、同じ量のビットコインで比べると、100ビットコイン以上のコイン（ビットコインのひとまとまり）は、調べた中で最も少額のコインの約39倍の頻度で使われました（ここでいう「使われる」とは、ブロックチェーン上で移動することです）。
+- **F17** (major, segment 8): 「ビットコインの一つの断片」 can suggest a fraction of a single bitcoin, although one coin in this study can contain 100 bitcoin or more. 「使われるのを待っている」 also leaves the technical meaning of 「使われる」 unclear.  
+  Proposed fix: ここでいうコインとは、まだ使われていない、ひとまとまりのビットコインです。ここでいう「使われる」とは、支払いかどうかにかかわらず、ブロックチェーン上で移動することです。
+- **F18** (critical, segment 8): 「2023〜25年にはずっと小さくなりました」 can read as saying that the gap narrowed during 2023–25. The English says the gap was much smaller in that period, without specifying when it narrowed. The range should also retain the English dash.  
+  Proposed fix: 2023–25年には、この差はずっと小さかったです。
+- **F19** (major, segment 9): 「明らかにしていないこと」 can mean what the study did not disclose or address. The heading is about what readers cannot conclude from the study’s evidence.  
+  Proposed fix: この研究の結果からは言えないこと
+- **F20** (critical, segment 16): The bracketed Japanese title omits 「2014–25」, so it loses the period covered by the finding even though the period remains in the English link text.  
+  Proposed fix: 本ページは、研究 <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [2014–25年には、ビットコインの大きなコインのほうが頻繁に使われましたが、最近はその差が小さくなりました]（2026年12月14日）を基に書かれています。

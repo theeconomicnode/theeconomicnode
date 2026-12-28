@@ -215,3 +215,40 @@ Only after the fixes below. Several segments change what the measures count or c
   Proposed fix: ビットコインのブロック内のスペースを使うのに、二週間の典型的な手数料率がどれくらいだったかを、低め・中間・高めのいずれかについて示します。
 - **F98** (critical, segment 533): 「ブロックスペース上の境界値」 reads as a boundary at a position in a block. The cutoffs are based on how much block space transactions occupy, so larger transactions receive more weight.  
   Proposed fix: 示しているのは、ブロックスペースに対して提示された手数料率であり、利用者が合計でいくら支払ったかではありません。低い方と高い方の境目は、トランザクションを手数料率の順に並べ、それぞれが占めるブロックスペースの大きさを基準に決めます。そのため、占めるスペースが大きいトランザクションほど重みが大きくなります。
+
+## Minimal-diff review, 2026-12-28
+
+Segments [193, 194, 196, 198, 204, 312, 313, 314, 321, 323, 326, 327, 329, 331, 333, 335, 393, 394, 396, 398, 402, 404, 419, 421, 428, 452, 527, 533] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The translation introduces a standalone-spending condition into the multisig measure, changes a Taproot limitation into a claim about when its impact peaked, and obscures several denominators and comparison rules. Some headings and link labels also need to identify Bitcoin explicitly.
+
+- **F99** (major, segment 193): 「保有総額に占める割合」 does not identify what is held or whose total is meant. The denominator is the share of all bitcoin held, not a share of an individual holder’s balance. The heading also uses 「コイン」 without naming Bitcoin.  
+  Proposed fix: 手数料総額に占める割合 ÷ ビットコインの保有総量に占める割合（コインの金額別）
+- **F100** (major, segment 194): 「保有総額に占める割合」 leaves the denominator unclear when the link label is read on its own. The label should match the corrected heading.  
+  Proposed fix: 「手数料総額に占める割合 ÷ ビットコインの保有総量に占める割合（コインの金額別）」へのリンク
+- **F101** (critical, segment 312): 「単独使用で」 adds a standalone-spending condition that the English does not state, making the measured group appear narrower. The heading also says 「コイン」 without identifying Bitcoin.  
+  Proposed fix: ビットコインの使用済みコインのうち、署名に使える鍵を複数指定した使用条件（マルチシグ）が記録から読み取れた割合（金額別）
+- **F102** (critical, segment 313): The link label repeats the unsupported condition 「単独使用で」. It should name the same measure as the corrected heading.  
+  Proposed fix: 「ビットコインの使用済みコインのうち、署名に使える鍵を複数指定した使用条件（マルチシグ）が記録から読み取れた割合（金額別）」へのリンク
+- **F103** (critical, segment 321): 「その影響が最も大きかったのは」 asserts that the effect peaked in 2023–2025. The English says Taproot can hide multisig spends; it does not identify a measure of impact that peaked. The referent of “most” is ambiguous.  
+  Proposed fix: If “most” refers to multisig spends within that period: 「Taproot によってマルチシグでの使用が見えなくなることがあり、2023 年から 2025 年には、その期間のマルチシグでの使用の大半が見えなかった可能性があります。」 If it refers to when potentially hidden spends occurred: 「Taproot によってマルチシグでの使用が見えなくなることがあり、見えなくなり得る使用の大半は 2023 年から 2025 年のものです。」
+- **F104** (major, segment 323): The Japanese title drops “Bitcoin.” Read on its own, 「金額の大きいコイン」 does not identify the subject, and 「本数が多い」 can read as “many keys” rather than “more keys than smaller coins.”  
+  Proposed fix: [ビットコインでは、金額の大きいコインのほうが、ロックに指定されている鍵の本数が多いのでしょうか]
+- **F105** (major, segment 326): 「ある通貨で切りのよい金額に近いコイン」 does not identify the coins as pieces of bitcoin. As a standalone heading, it can be read as referring to coins of the currency used for valuation.  
+  Proposed fix: ある通貨に換算すると切りのよい金額に近くなるビットコインのコインの割合（偶然分を差し引いた値）
+- **F106** (major, segment 327): The link label repeats the heading’s ambiguity: 「ある通貨で切りのよい金額に近いコイン」 does not say that the coins being valued are bitcoin coins.  
+  Proposed fix: 「ある通貨に換算すると切りのよい金額に近くなるビットコインのコインの割合（偶然分を差し引いた値）」へのリンク
+- **F107** (major, segment 393): 「入力として加える手数料」 can be read as a fee that is itself added as an input. The coin is what gets added, and the comparison is with the extra fee for adding it. The heading also omits Bitcoin.  
+  Proposed fix: ビットコインのコインのうち、トランザクションに入力として加えたときに増える手数料が、そのコインの金額を上回るものの割合
+- **F108** (major, segment 394): 「加えるコスト」 leaves unclear what gets added, where it gets added, and what kind of cost is meant. The label also does not match the heading or identify Bitcoin.  
+  Proposed fix: 「ビットコインのコインのうち、トランザクションに入力として加えたときに増える手数料が、そのコインの金額を上回るものの割合」へのリンク
+- **F109** (critical, segment 398): 「あるブロックでの未使用出力」 can be read as outputs in that block, rather than the full unspent-output set as of that block. 「各コインは一つの固定手数料率で評価」 also leaves open whether the rate can differ by coin within a calculation.  
+  Proposed fix: ある一つのブロック時点の未使用のトランザクション出力の集合から数え、各計算ではすべてのコインに同じ固定手数料率を適用します。
+- **F110** (critical, segment 398): 「それらのコインが持つビットコイン全体に対する割合」 can make the bitcoin in those coins sound like the denominator. The denominator is all bitcoin; the numerator is the amount contained in the qualifying coins.  
+  Proposed fix: あわせて、ビットコイン全体の量のうち、それらのコインに含まれる量が占める割合も示します。
+- **F111** (critical, segment 398): 「Taprootまたはそれぞれの現在の種類で評価」 blurs two separate comparisons and can sound like a choice made coin by coin. 「その線を超える」 also leaves the direction unclear and can exclude equality, although the defined threshold includes it.  
+  Proposed fix: また、すべてのコインを Taproot として評価した場合、または各コインをそれぞれの現在の種類で評価した場合と比べ、新たにコインの金額が入力を加える手数料以下になるコインの割合も示します。
+- **F112** (major, segment 419): 「六承認前後」 is unexplained shorthand and suggests a looser range than the two exact ages given in the parenthesis. A standalone heading should make clear that the measure concerns coins used exactly six or seven blocks after creation.  
+  Proposed fix: ビットコインのコイン使用の集中：作成から六または七ブロック後
+- **F113** (major, segment 527): 「二週間の期間に」 followed by 「二週間の典型的な手数料率」 obscures what the two weeks refer to. They are the single observation window for the typical rate, not a length of time for which block space is used.  
+  Proposed fix: 二週間のビットコインのブロックを対象に、ブロックスペースを使うための典型的な手数料率を、低め・中間・高めのいずれかについて示します。

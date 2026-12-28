@@ -18,3 +18,14 @@ Only after the fixes below. The translation needs to state explicitly that funde
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [18] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Only after the fixes below.
+
+- **F4** (major, segment 18): “Orientar sua equipe” offers guidance, whereas “brief your team” offers to inform the team. This blurs the distinction between briefing the team and advising the organization.  
+  Proposed fix: informar sua equipe ou aconselhar sua organização
+- **F5** (major, segment 18): The link label “Work With Us” is left in English only. The glossary requires the Portuguese title in brackets, using the same wording as the preceding heading, “Trabalhe conosco”.  
+  Proposed fix: <a href="/work-with-us/">Work With Us [Trabalhe conosco]</a>

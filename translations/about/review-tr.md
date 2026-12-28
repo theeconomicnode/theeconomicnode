@@ -30,3 +30,11 @@ Only after the fixes below. Several passages could mislead readers about who mak
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [5, 24, 37, 44] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Yes. The four revised segments are faithful enough to publish as a labelled translation. No critical or major fixes are needed.
+
+None.

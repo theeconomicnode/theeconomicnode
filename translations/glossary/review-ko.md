@@ -189,3 +189,32 @@ Only after the fixes below. In the changed segments, the Korean reverses a ratio
   Proposed fix: 두 주 동안 비트코인 블록 공간을 사용하는 데 드는 비용이 낮은 편, 중간, 높은 편에서 각각 보통 얼마였는지를 나타냅니다.
 - **F85** (major, segment 533): “큰 트랜잭션” can be read as a transaction involving more money. The weighting is by the block space the transaction occupies, not by its bitcoin value.  
   Proposed fix: Replace the last sentence with “낮은 쪽과 높은 쪽의 경곗값은 블록 공간을 기준으로 정하므로, 블록 공간을 더 많이 차지하는 트랜잭션이 더 큰 비중을 갖습니다.”
+
+## Minimal-diff review, 2026-12-28
+
+Segments [193, 194, 196, 204, 312, 313, 314, 317, 321, 335, 396, 398, 402, 420, 421, 424, 428] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The changed segments need to distinguish amounts of bitcoin from counts of coins, preserve what the measures compare, and avoid making the limitations more definite than the English.
+
+- **F86** (major, segment 193): “전체 비트코인 양에서 차지하는 비중” leaves out “held.” As a standalone heading, it can be read as referring to total bitcoin supply rather than the share of all bitcoin held, the denominator specified in segment 198.  
+  Proposed fix: 비트코인 코인 금액대별: 전체 보유 비트코인 양에서 차지하는 비중 대비 수수료 비중<a class="perm" href="#fee-share-to-held-share-ratio" aria-label="Link to Fee share to held share, by coin size">#</a>
+- **F87** (major, segment 194): “전체 비트코인 양” omits “held” from the denominator in the link label. The label should match the corrected heading.  
+  Proposed fix: 링크: 비트코인 코인 금액대별: 전체 보유 비트코인 양에서 차지하는 비중 대비 수수료 비중
+- **F88** (major, segment 196): “전체 비트코인 100개 중 1개” can be read as one coin out of 100 coins. The example is about one hundredth of the total amount of bitcoin, regardless of the number of coins.  
+  Proposed fix: 어떤 코인 집단이 전체 비트코인 양의 100분의 1을 차지한다면, 그 집단이 전체 수수료 금액에서도 100분의 1을 차지할 것으로 예상할 수도 있습니다. 이 수치는 실제 수수료 비중이 그 예상치의 몇 배였는지를 나타냅니다. 100이면 예상치의 100배입니다.
+- **F89** (major, segment 312): “코인 크기별 공개된 다중서명 비중” does not name Bitcoin, can suggest physical or data size rather than coin amount, and makes it sound as though multisig itself was published. What is revealed is a lock condition that can be classified as multisig. The link label in segment 313 already makes this distinction.  
+  Proposed fix: 비트코인 코인 금액대별: 다중서명 잠금 조건이 드러난 비율<a class="perm" href="#revealed-multisig-share" aria-label="Link to Revealed multisig share, by coin size">#</a>
+- **F90** (critical, segment 317): “코인의 비트코인 가치” can sound like the market value of bitcoin, rather than the coin's amount measured in bitcoin. The repeated “이상 … 미만” also assigns exact values at the internal cutoffs to the higher band, although the English does not spell out that endpoint convention.  
+  Proposed fix: 구간은 코인에 들어 있는 비트코인 양을 기준으로 0.01 미만, 0.01~0.1, 0.1~1, 1~10, 10~100, 100 이상으로 나눕니다.
+- **F91** (critical, segment 321): “그 영향이 가장 큰 시기는 …입니다” turns the elliptical “most in 2023 to 2025” into a definite claim that the impact was greatest in that period. The English does not specify a measured impact or rank it across periods.  
+  Proposed fix: Taproot에서는 다중서명 지출이 드러나지 않을 수 있는데, 주로 2023년부터 2025년까지의 지출에서 그렇습니다.
+- **F92** (major, segment 335): “우연을 넘는 순초과분” can sound like a claim that the result is beyond coincidence. The English describes a calculated excess over the count expected by chance, not a determination that the coins were identified or could not have appeared by chance.  
+  Proposed fix: 우연히 나타날 것으로 예상되는 수를 뺀 순초과분이며, 우리가 식별한 코인의 개수가 아닙니다.
+- **F93** (major, segment 398): “이 코인들이 가진 비트코인” presents the coins as holders. The measure is the share of the total amount of bitcoin contained in those coins, as the identical English in segment 396 also specifies.  
+  Proposed fix: 이 코인에 들어 있는 비트코인이 전체 비트코인 양에서 차지하는 비중도 함께 보여 줍니다.
+- **F94** (critical, segment 398): “새로 그 선을 넘은” can mean that the coin's value rose above the input fee. The measure counts coins that newly meet the opposite condition: their value is at most that fee.  
+  Proposed fix: 또한 모든 코인에 Taproot 유형을 적용한 경우 또는 각 코인에 현재 유형을 적용한 경우와 비교해, 가치가 입력 추가 수수료 이하라는 조건을 새로 충족하는 코인의 비율도 보여 줍니다.
+- **F95** (major, segment 420): “블록 여섯 개로 확인되는 무렵” makes six blocks sound like the means of verifying something. The label refers to when coin spends cluster, around six blocks after the coins were created, as segment 422 explains.  
+  Proposed fix: 링크: 비트코인에서 코인이 생성된 뒤 블록 여섯 개가 지날 무렵의 지출 쏠림
+- **F96** (critical, segment 428): “다른 기준선을 적용하면 … 추정값은 3–4퍼센트포인트 낮습니다” assigns the difference to the resulting estimate. The English says “a second baseline sits 3 to 4 points lower.” A lower baseline and a lower estimated excess are not the same claim.  
+  Proposed fix: 기준선에 따라 결과가 달라집니다. 2022년부터 2025년까지는 두 번째 기준선이 첫 번째 기준선보다 3–4퍼센트포인트 낮습니다.

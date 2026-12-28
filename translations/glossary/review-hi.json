@@ -1,8 +1,8 @@
 {
  "page": "/glossary/",
  "lang": "hi",
- "translation_sha256": "134dc1efbe8a4fb3b2aae7c71b514de050bcca4a0bff6f3f5e550d3f2716579a",
- "source_sha256": "f1f2ebb2cd4baafb973b3b557e7691e00a8920ebd1c73b36ff131b0d0d40f8c0",
+ "translation_sha256": "bc9ab89bf633ef014ccd94778b5efdbd04c8fb31baa413efb08378e8771649bd",
+ "source_sha256": "443f740c2ce88122dbe2c4b154c557ed13e11165f30bc0458457764c1ebdadec",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -808,6 +808,126 @@
    "problem": "“बड़े लेनदेन की गिनती छोटे लेनदेन से ज़्यादा होती है” can mean that more large transactions occurred or that a large transaction was counted more than once. The cutoffs give more weight to transactions that occupy more block space.",
    "fix": "यह ब्लॉक में जगह के लिए पेश की गई शुल्क दरें दिखाता है, न कि किसी उपयोगकर्ता ने कुल कितना चुकाया। कम और ऊँची दर की सीमाएँ ब्लॉक में ली गई जगह के आधार पर तय होती हैं, इसलिए ज़्यादा जगह लेने वाले लेनदेन का गणना में ज़्यादा भार होता है।",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F107",
+   "severity": "major",
+   "segment": 204,
+   "problem": "“कुल बिटकॉइन मूल्य” can be read as Bitcoin’s total market value rather than the total amount of bitcoin used as the denominator. “जोड़ा गया … था” also turns the English title’s present-tense comparison into an unspecified past result.",
+   "fix": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value [कुल शुल्क में कम मूल्य वाले बिटकॉइन सिक्कों का हिस्सा कुल बिटकॉइन की मात्रा में उनके हिस्से से कहीं बड़ा है]</a>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F108",
+   "severity": "critical",
+   "segment": 312,
+   "problem": "“जिनके लॉक में कई कुंजियाँ दिखीं” defines the share by whether several keys were visible. The English classifies coins by whether spending revealed that their lock was multisig, not by a count of visible keys.",
+   "fix": "बिटकॉइन सिक्कों के मूल्य के अनुसार: खर्च होने पर जिनका लॉक एक से ज़्यादा कुंजियों वाला निकला, उनका अनुपात<a class=\"perm\" href=\"#revealed-multisig-share\" aria-label=\"Link to Revealed multisig share, by coin size\">#</a>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F109",
+   "severity": "major",
+   "segment": 313,
+   "problem": "“सिक्के के आकार के अनुसार प्रकट मल्टीसिग हिस्सा” can suggest physical size and uses unexplained jargon where the Hindi heading can name the measure directly. The accessible link label should identify the same target as the heading.",
+   "fix": "प्रविष्टि का लिंक: बिटकॉइन सिक्कों के मूल्य के अनुसार—खर्च होने पर जिनका लॉक एक से ज़्यादा कुंजियों वाला निकला, उनका अनुपात",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F110",
+   "severity": "major",
+   "segment": 314,
+   "problem": "As a category label, bare “खर्च” reads as expenses rather than coins being spent on the blockchain.",
+   "fix": "सिक्कों का खर्च होना · रजिस्टर <a href=\"/methods/measures/#revealed-multisig-share-by-coin-size\">संस्करण 1</a>, 22 दिसंबर 2026",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F111",
+   "severity": "major",
+   "segment": 321,
+   "problem": "“यह लिखा हुआ ताला पढ़ता है” reads as a literal physical lock and switches terms from “लॉक” and “कुंजियाँ” in the nearby segments. The distinction is between the lock’s recorded spending condition and the number of keys actually used to sign.",
+   "fix": "यह माप लॉक में दर्ज शर्त देखता है, यह नहीं कि हस्ताक्षर करने के लिए कितनी कुंजियों का इस्तेमाल हुआ।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F112",
+   "severity": "critical",
+   "segment": 321,
+   "problem": "“सबसे ज़्यादा 2023 से 2025 में” picks a peak-by-period reading of “most.” The English could instead refer to a majority of hidden cases falling in that period, or to most multisig spends in that period being potentially hidden. These are different limitations. “मल्टीसिग खर्चों को छिपा सकता है” can also suggest that the spend itself disappears, rather than that its multisig nature is hidden.",
+   "fix": "Clarify “most” with the authors. If a majority of hidden cases fell in the period, use: “Taproot की वजह से यह छिप सकता है कि किसी खर्च हुए सिक्के का लॉक मल्टीसिग था। इस तरह छिपे मामलों में से अधिकांश 2023 से 2025 में हुए।” If most multisig spends in that period could be hidden, use: “Taproot की वजह से 2023 से 2025 में मल्टीसिग लॉक वाले सिक्कों के खर्च होने के अधिकांश मामलों में लॉक का मल्टीसिग होना छिप सकता था।” If the intended claim is a peak across periods, use: “Taproot की वजह से यह छिप सकता है कि किसी खर्च हुए सिक्के का लॉक मल्टीसिग था; 2023 से 2025 में ऐसा सबसे ज़्यादा हुआ।”",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F113",
+   "severity": "critical",
+   "segment": 331,
+   "problem": "“किसी मुद्रा और मूल्य-वर्ग के लिए” makes the scope one currency and one value bin. “A currency and size bins” specifies one currency and multiple bins.",
+   "fix": "किसी मुद्रा और दिए गए मूल्य-वर्गों के लिए:",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F114",
+   "severity": "major",
+   "segment": 335,
+   "problem": "“इस कटौती को ध्यान में रखता है” says the chance estimate takes the exclusion into account, but does not say that the estimate is adjusted to correct for the portion of the window removed.",
+   "fix": "संयोग से अपेक्षित गिनती के अनुमान को इस कटौती के लिए समायोजित किया जाता है।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F115",
+   "severity": "major",
+   "segment": 396,
+   "problem": "“जो एक ब्लॉक पर अव्ययित आउटपुट के समूह से गिना गया है” comes immediately after the input fee and can be read as saying that the fee is counted from the output set. It is the share of coins that is calculated from that set. The fixed rate is used to calculate input fees, not to price the bitcoin in each coin.",
+   "fix": "हर हस्ताक्षर प्रकार और शुल्क दर के लिए, एक ब्लॉक पर मौजूद अव्ययित आउटपुट के समूह से उन सिक्कों का अनुपात निकालते हैं जिनका मूल्य उस प्रकार का एक इनपुट लेनदेन में जोड़ने के शुल्क (शुल्क दर गुणा इनपुट का वर्चुअल साइज़) से ज़्यादा नहीं है। हर सिक्के के लिए इनपुट का शुल्क उसी एक तय दर पर निकाला जाता है।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F116",
+   "severity": "major",
+   "segment": 398,
+   "problem": "The same attachment in “शुल्क … जो एक ब्लॉक पर अव्ययित आउटपुट के समूह से गिना गया है” can make the output set sound like the source of the fee rather than the population used to calculate the share.",
+   "fix": "हर हस्ताक्षर प्रकार और शुल्क दर के लिए, एक ब्लॉक पर मौजूद अव्ययित आउटपुट के समूह से उन सिक्कों का अनुपात निकालते हैं जिनका मूल्य उस प्रकार का एक इनपुट लेनदेन में जोड़ने के शुल्क (शुल्क दर गुणा इनपुट का वर्चुअल साइज़) से ज़्यादा नहीं है। हर सिक्के के लिए इनपुट का शुल्क उसी एक तय दर पर निकाला जाता है।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F117",
+   "severity": "critical",
+   "segment": 398,
+   "problem": "“उन सिक्कों में मौजूद कुल बिटकॉइन का हिस्सा” can make the denominator the bitcoin in those coins, rather than all bitcoin. “वह हिस्सा जो इस रेखा को नए सिरे से पार करता है” also leaves the direction of the threshold and the inclusion of equality unclear, unlike the explicit rendering in segment 396.",
+   "fix": "साथ ही, कुल बिटकॉइन की मात्रा में इन सिक्कों का हिस्सा और उन सिक्कों का अनुपात निकालते हैं जिनका मूल्य इस आकलन में शुल्क के बराबर या उससे कम है, लेकिन तुलना वाले आकलन में नहीं। तुलना में या तो सभी सिक्कों के लिए Taproot का इनपुट शुल्क लिया जाता है या हर सिक्के के अपने मौजूदा प्रकार का इनपुट शुल्क।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F118",
+   "severity": "major",
+   "segment": 421,
+   "problem": "Bare “खर्च” again labels the category as expenses rather than coins being spent on the blockchain.",
+   "fix": "सिक्कों का खर्च होना · रजिस्टर <a href=\"/methods/measures/#six-confirmation-bunching\">संस्करण 1</a>, 21 दिसंबर 2026",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F119",
+   "severity": "major",
+   "segment": 422,
+   "problem": "“उससे ठीक पहले और बाद की गिनतियों” does not clearly identify the counts at the two block ages flanking the six-to-seven-block window. It can be read as referring to preceding and following counts generally.",
+   "fix": "सिक्के बनने के छह या सात ब्लॉक बाद खर्च हुए सिक्कों की गिनती, उनके बनने के पाँच और आठ ब्लॉक बाद की गिनतियों से लगाए गए अनुमान से कितनी ज़्यादा थी, यह अंतर प्रतिशत अंकों में बताया जाता है।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F120",
+   "severity": "critical",
+   "segment": 424,
+   "problem": "In a formula applied to each year or month, “जितनी अधिक थी” reads as asserting that the observed count was higher in every period. The English defines the excess calculation and does not establish a positive result for every period.",
+   "fix": "हर वर्ष या महीने के लिए: सिक्के बनने के छह और सात ब्लॉक बाद खर्च हुए सिक्कों की गिनती में से पाँच और आठ ब्लॉक बाद की गिनतियों से लगाया गया अनुमान घटाते हैं। फिर इस अंतर में से 4, 9, 10 और 11 ब्लॉक की प्लेसीबो आयुओं पर इसी तरह मापा गया अंतर घटाते हैं। प्लेसीबो आयु वह है जिस पर खर्च हुए सिक्कों की गिनती में ऐसी अधिकता की अपेक्षा नहीं होती।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F121",
+   "severity": "major",
+   "segment": 428,
+   "problem": "“खर्च, निर्णय नहीं” contrasts expenses with decisions instead of observed coin spends with decisions. “एक बड़ा स्वचालित खर्च करने वाला गुच्छा बना सकता है” does not tell the reader that one high-volume automated spender can concentrate spending events at particular coin ages.",
+   "fix": "यह माप सिक्कों के खर्च होने की घटनाएँ गिनता है, लोगों के निर्णय नहीं। यह माप तुलना के आधार पर निर्भर है: 2022 से 2025 में दूसरे आधार पर नतीजा 3 से 4 प्रतिशत अंक कम था। बड़ी संख्या में सिक्के खर्च करने वाला एक ही स्वचालित सिस्टम कुछ ब्लॉक-आयुओं पर खर्च होने की घटनाओं का जमाव पैदा कर सकता है, और सिक्के का मूल्य भुगतान का मूल्य नहीं है।",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -932,6 +1052,38 @@
     454,
     458,
     527,
+    533
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "134dc1efbe8a4fb3b2aae7c71b514de050bcca4a0bff6f3f5e550d3f2716579a",
+   "date": "2026-12-28",
+   "segments": 22,
+   "delta": [
+    196,
+    198,
+    204,
+    312,
+    313,
+    314,
+    321,
+    323,
+    331,
+    335,
+    393,
+    394,
+    396,
+    398,
+    402,
+    404,
+    421,
+    422,
+    424,
+    428,
+    454,
     533
    ],
    "reason": "English changed; only the changed strings were reviewed",
@@ -1253,7 +1405,7 @@
   "05f1d458f9ff",
   "085c1abf5ed5",
   "14aab18371ed",
-  "69b6ed3cbe20",
+  "bcdee80463a2",
   "ff50b687e042",
   "a29a14ad7ef1",
   "cda9dcbd6cc1",
@@ -1360,7 +1512,7 @@
   "53e68df2899b",
   "ec4331c56952",
   "fa9213d81a73",
-  "69b6ed3cbe20",
+  "4b3e90e69467",
   "2f91cddba45f",
   "a29a14ad7ef1",
   "e5a29c324456",
@@ -1612,6 +1764,55 @@
     "F104",
     "F105",
     "F106"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    196,
+    198,
+    204,
+    312,
+    313,
+    314,
+    321,
+    323,
+    331,
+    335,
+    393,
+    394,
+    396,
+    398,
+    402,
+    404,
+    421,
+    422,
+    424,
+    428,
+    454,
+    533
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14935,
+   "tokens_out": 8924,
+   "cost_usd": 0.0596,
+   "verdict": "Only after the fixes below. The translation needs corrections to what several measures count, how their comparisons are defined, and how the Taproot limitation is stated. The intended meaning of “most” in segment 321 must be clarified before publication.",
+   "findings": [
+    "F107",
+    "F108",
+    "F109",
+    "F110",
+    "F111",
+    "F112",
+    "F113",
+    "F114",
+    "F115",
+    "F116",
+    "F117",
+    "F118",
+    "F119",
+    "F120",
+    "F121"
    ]
   }
  ]

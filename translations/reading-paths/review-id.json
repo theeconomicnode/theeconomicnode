@@ -1,8 +1,8 @@
 {
  "page": "/reading-paths/",
  "lang": "id",
- "translation_sha256": "ab2eeee4f6aa93b2ebbe39e5399fd78eff0dff853261f023a50abe6858518033",
- "source_sha256": "3f2f9867a3255bd79480167c500ccb2b4a71876171b94e7f8db2a86236346682",
+ "translation_sha256": "6268e42f1754c5f257286854b986a9234227e2b24201d9de22ebbc6a1b72cc2b",
+ "source_sha256": "ecd778aa5df15a2541c538e78fe3d61c8a4feb7d61fe2f0f2d405c57d6f27a36",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -265,6 +265,38 @@
    "problem": "“Tidak dapat menyingkirkan pengaruh” can mean the study cannot eliminate smaller effects. The limitation is that the study cannot rule out their existence below the threshold set in advance.",
    "fix": "Studi ini juga tidak dapat mengesampingkan kemungkinan adanya efek yang besarnya di bawah ambang yang sebelumnya kami tetapkan sebagai batas efek yang dianggap berarti.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F32",
+   "severity": "critical",
+   "segment": 33,
+   "problem": "“Porsi koin bernilai menengah … lebih dari empat kali porsi koin bernilai sangat kecil …” can be read as comparing two shares of all coins spent alone. The English compares how often the lock was visible within each size group.",
+   "fix": "Di jaringan Bitcoin pada 2017–25, dari koin bernilai menengah yang dibelanjakan tanpa koin lain dalam transaksi yang sama, persentase yang memperlihatkan pengunci yang mencantumkan beberapa kunci lebih dari empat kali persentase yang memperlihatkan pengunci seperti itu di antara koin bernilai sangat kecil yang juga dibelanjakan sendiri. Sebagian pengunci seperti itu mungkin tersembunyi.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F33",
+   "severity": "major",
+   "segment": 50,
+   "problem": "“Blok ditambahkan lebih lambat” can refer to how long it took to add a block, rather than the pace at which blocks arrived. “Pada tarif yang rendah” also describes low rates generally rather than the low end of the fee-rate range.",
+   "fix": "<b>Mengapa ada di jalur ini:</b> Studi ini menunjukkan bahwa dari 2016 sampai 2024, tarif biaya cenderung lebih tinggi dalam periode dua minggu ketika jeda antarblok lebih panjang daripada pada periode sebelumnya, dengan persentase kenaikan terbesar di bagian terbawah kisaran tarif.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F34",
+   "severity": "major",
+   "segment": 57,
+   "problem": "“Luar biasa sering” means extraordinarily often. The English asks whether spending was more frequent than usual, not whether the difference was extraordinary.",
+   "fix": "<b>Mengapa ada di jalur ini:</b> Studi ini menguji pertanyaan berikut: Apakah bitcoin dibelanjakan lebih sering daripada biasanya satu jam setelah tercatat masuk, dan apakah pola itu bertahan?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F35",
+   "severity": "critical",
+   "segment": 66,
+   "problem": "“Bagaimana biaya akan berubah” assumes that fees would change if the new signatures were used. The English leaves the response unknown, including whether there would be any change.",
+   "fix": "<b>Yang tidak ditunjukkannya:</b> apa yang akan dilakukan orang jika tanda tangan baru digunakan, siapa pemilik koin, atau apa dampak penggunaan tanda tangan baru terhadap biaya.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -399,6 +431,33 @@
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-28",
    "english": true
+  },
+  {
+   "from_translation_sha256": "ab2eeee4f6aa93b2ebbe39e5399fd78eff0dff853261f023a50abe6858518033",
+   "date": "2026-12-28",
+   "segments": 17,
+   "delta": [
+    29,
+    33,
+    35,
+    42,
+    44,
+    50,
+    51,
+    56,
+    57,
+    59,
+    60,
+    61,
+    63,
+    64,
+    65,
+    66,
+    73
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
@@ -458,7 +517,7 @@
   "1f4f104a5827",
   "304088ee12e8",
   "f2519042f53e",
-  "fa31e72226f7",
+  "6d9e88d9d4f7",
   "63dd68f866fa",
   "bb472e99b2ce",
   "2e1ea762d6c2",
@@ -547,6 +606,39 @@
     "F29",
     "F30",
     "F31"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    29,
+    33,
+    35,
+    42,
+    44,
+    50,
+    51,
+    56,
+    57,
+    59,
+    60,
+    61,
+    63,
+    64,
+    65,
+    66,
+    73
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14107,
+   "tokens_out": 6781,
+   "cost_usd": 0.048,
+   "verdict": "Only after the fixes below. The changed segments need to make the comparison groups explicit, preserve what the fee-rate study measured, and avoid overstating either the spending pattern under investigation or the effect of new signatures on fees.",
+   "findings": [
+    "F32",
+    "F33",
+    "F34",
+    "F35"
    ]
   }
  ]

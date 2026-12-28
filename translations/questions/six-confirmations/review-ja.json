@@ -1,8 +1,8 @@
 {
  "page": "/questions/six-confirmations/",
  "lang": "ja",
- "translation_sha256": "3ea65f2c1b76217cf1a046c4afd0f81d101050a27ab7ae3f0189a9229a2e7609",
- "source_sha256": "87dbfaae76c651fe7c87069f8e76188e9bf80a49f3b4911fdecea2ce7dcb8965",
+ "translation_sha256": "922d0b31509b04a16a6b067d9fb8abd1a9bdf8b8c4b26f9d9d1c449c62dec941",
+ "source_sha256": "1cc568135c606465e07d91377707a6fe4f3a6ecd4a91b8e3218b652cf27a2759",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -149,6 +149,30 @@
    "problem": "「研究…から書いています」 reads as an ongoing act of writing rather than a source credit for the finished page.",
    "fix": "このページは、研究 <a href=\"/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/\">After an hour, was bitcoin spent more often than usual?</a> [一時間後、ビットコインは通常より頻繁に使われたのでしょうか]（2026年12月21日）に基づいて作成しました。",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, 「使われたコイン」 does not make clear that coins are separate pieces of bitcoin or that “spent” means moved, not necessarily paid to someone. 「多くなっていました」 can suggest an increase over time rather than a comparison with the counts just before and after the one-hour mark. 「その余分」 leaves unclear what mostly disappeared.",
+   "fix": "2015年から2018年には、ビットコインのコイン（一つ一つの断片）のうち、届いてから約一時間後（六〜七ブロック後）に使われた（ブロックチェーン上で移された）ものの数が、その直前や直後に使われたものの数を上回っていました。何年も後には、この差の大部分がなくなっていました。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 8,
+   "problem": "「その直前や直後より多くなっていました」 can read as an increase rather than a comparison of coin counts at nearby times after arrival. 「その余分の大部分がなくなっていました」 can suggest the extra coins disappeared; the English refers to the difference in counts.",
+   "fix": "2015年から2018年には、届いてから約一時間後（六〜七ブロック後）に使われたコインの数が、その直前や直後に使われたコインの数を上回っていました。2022年から2025年には、この差の大部分がなくなっていました。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 16,
+   "problem": "「に基づいて作成しましたから書いています」 reads as “we are writing this because we created it based on the study,” obscuring the straightforward statement that the page was written from the cited study.",
+   "fix": "このページは、研究 <a href=\"/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/\">After an hour, was bitcoin spent more often than usual?</a> [一時間後、ビットコインは通常より頻繁に使われたのでしょうか]（2026年12月21日）に基づいて書かれています。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -217,17 +241,33 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "3ea65f2c1b76217cf1a046c4afd0f81d101050a27ab7ae3f0189a9229a2e7609",
+   "date": "2026-12-28",
+   "segments": 6,
+   "delta": [
+    2,
+    8,
+    9,
+    13,
+    14,
+    16
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "27c033062ae7",
-  "a5dbaeee794a",
+  "272abc845b7e",
   "07674c4c87b2",
   "831a0d1022af",
   "6a2108f56d92",
   "1da8b349f3de",
   "e82f698f67e5",
-  "9442d6fd3d44",
+  "959d5678517c",
   "4ef529c93f7d",
   "08fedda0e84e",
   "645a29a2ee0b",
@@ -264,6 +304,27 @@
     "F14",
     "F15",
     "F16"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    9,
+    13,
+    14,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12266,
+   "tokens_out": 3237,
+   "cost_usd": 0.0285,
+   "verdict": "Only after the fixes below. The description and body need to make clear that the finding compares coin counts at different times after arrival and that the difference—not the coins themselves—mostly disappeared. The study attribution also needs correction.",
+   "findings": [
+    "F17",
+    "F18",
+    "F19"
    ]
   }
  ]

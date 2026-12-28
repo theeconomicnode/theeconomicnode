@@ -36,3 +36,16 @@ Only after the fixes below. The translation obscures when test plans are locked,
 ## Could not verify
 
 - In segment 24, the English leaves the referents of “shows when” and “verify one” implicit. The fixes read these as the time the proof was recorded and verification of a timestamp, respectively; the linked methods text was not supplied to confirm those readings.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [5, 24, 37, 44] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The translation overstates what locking a test plan means, leaves the timing comparison unclear in Hindi, and obscures who receives credit for the data and earlier work.
+
+- **F13** (critical, segment 24): “उसमें फिर बदलाव नहीं होता” adds an unqualified promise that the plan never changes afterward. The English says the plan is locked before the run that confirms the result; it does not make a blanket claim about later changes.  
+  Proposed fix: Replace “लिखकर अंतिम रूप दे दी जाती है (उसमें फिर बदलाव नहीं होता)” with “लिखकर लॉक कर दी जाती है”.
+- **F14** (major, segment 24): The unexplained “रन” in “परीक्षण रन से पहले तय” and “टाइमस्टैम्प रन से पहले आया या बाद में” obscures what is being timed: the execution of the tests that confirm the result.  
+  Proposed fix: <b>परीक्षण चलाने से पहले तय।</b> हर अध्ययन की परीक्षण योजना नतीजे की पुष्टि करने वाले परीक्षण चलाने से पहले लिखकर लॉक कर दी जाती है और फिर अध्ययन के साथ प्रकाशित की जाती है। जहाँ हम योजना का एक तारीख़ वाला प्रमाण Bitcoin के सार्वजनिक बहीखाते पर भी दर्ज करते हैं (एक टाइमस्टैम्प), वहाँ वह प्रमाण दिखाता है कि उसे कब दर्ज किया गया था; <a href="/methods/timestamps/">टाइमस्टैम्प रिकॉर्ड</a> में हर प्रकाशित अध्ययन की परीक्षण योजना सूचीबद्ध है और यह भी कि उसका टाइमस्टैम्प नतीजे की पुष्टि करने वाले परीक्षण चलाने से पहले दर्ज हुआ था या बाद में। <a href="/methods/">हमारे तरीके</a> बताते हैं कि ऐसे किसी टाइमस्टैम्प की जाँच कैसे की जाए।
+- **F15** (major, segment 37): “उनका श्रेय देते हैं” leaves the recipient of the credit unclear. The English says the project acknowledges the sources of the data and earlier work it uses.  
+  Proposed fix: Replace “और जिन आँकड़ों व पहले के कामों का हम उपयोग करते हैं, उनका श्रेय देते हैं” with “और हम जिन आँकड़ों और पहले के काम का इस्तेमाल करते हैं, उनके स्रोतों को श्रेय देते हैं”.

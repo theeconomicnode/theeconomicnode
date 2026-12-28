@@ -1,8 +1,8 @@
 {
  "page": "/contact/",
  "lang": "hi",
- "translation_sha256": "029f3a38e0042023977b288cdbca6042ea0817372fc2e325504039faa54ab646",
- "source_sha256": "7666014d0e7431479832e8cba4ccb052286fb6dda517d65d107ba0424327ac5b",
+ "translation_sha256": "2bb85c45a383a99e7f45259de07d2e17ae719a388a52aa85b2f786b9ecb02840",
+ "source_sha256": "64cb42e43dd3d7681a32f406c5304b815f1f339d933bf22a1fded2eee3559ac0",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -92,6 +92,30 @@
    "segment": 21,
    "problem": "“पहचान या खोज” rules out identifying or searching for people, companies or addresses, but does not clearly rule out tracing them once they are known. The English explicitly excludes tracing.",
    "fix": "लोगों, कंपनियों या पतों की पहचान करना या उन्हें ट्रेस करना। हम केवल समग्र आँकड़े प्रकाशित करते हैं।"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“हमारे डेटा की ज़रूरत नहीं है” refers only to data, but “You do not need ours” refers back to both data and metrics.",
+   "fix": "तब आपको हमारे डेटा या मेट्रिक्स की ज़रूरत नहीं है।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“जिस दावे या माप पर आप भरोसा करते हैं वह टिकता है या नहीं” is a literal rendering of “holds up.” In particular, it is unclear what it means for a measure to “टिकना”; the offer is to test whether it stands up to scrutiny.",
+   "fix": "यह परख सकते हैं कि जिस दावे या माप पर आप भरोसा करते हैं, वह जाँच में खरा उतरता है या नहीं",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“<a href=\"/work-with-us/\">Work With Us</a>” leaves the linked page title in English only. The glossary requires the English title followed by its Hindi translation in square brackets.",
+   "fix": "Replace “<a href=\"/work-with-us/\">Work With Us</a> में” with “<a href=\"/work-with-us/\">Work With Us</a> [हमारे साथ काम करें] पेज पर”.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -113,7 +137,6 @@
    "segments": 3,
    "delta": [
     14,
-    18,
     21
    ],
    "reason": "fix review findings (number/hedge/claim)"
@@ -123,6 +146,60 @@
    "date": "2026-12-26",
    "segments": 1,
    "reason": "English changed only in spelling, link addresses or spacing"
+  },
+  {
+   "from_translation_sha256": "029f3a38e0042023977b288cdbca6042ea0817372fc2e325504039faa54ab646",
+   "date": "2026-12-28",
+   "segments": 1,
+   "delta": [
+    18
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  }
+ ],
+ "read_segments": [
+  "95eb85c938da",
+  "4c131037410c",
+  "58e3e673d298",
+  "7dd3ca96f2b7",
+  "237399d4d0b0",
+  "698c634b88f2",
+  "3f8362d418b7",
+  "9516c95d43e7",
+  "af02c7c98864",
+  "ab76ac241297",
+  "c22fd774c7ec",
+  "ac6ddae3ceab",
+  "651db0de434b",
+  "bd87327fa960",
+  "1494dcf2e48e",
+  "85b8894266d0",
+  "d62b7da08e69",
+  "fafee3736250",
+  "4db59586754a",
+  "99a4cc9e0ddd",
+  "013359b63eaf",
+  "8c1ca0d2a40d",
+  "b55d49489119"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    18
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11749,
+   "tokens_out": 1190,
+   "cost_usd": 0.0177,
+   "verdict": "Only after the fixes below. Segment 18 narrows what readers do not need from The Economic Node, leaves the purpose of the proposed check unclear, and omits the Hindi title of the linked page.",
+   "findings": [
+    "F10",
+    "F11",
+    "F12"
+   ]
   }
  ]
 }

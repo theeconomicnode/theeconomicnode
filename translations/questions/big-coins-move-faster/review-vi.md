@@ -51,3 +51,20 @@ Only after the fixes below. The description changes what the 39-fold comparison 
   Proposed fix: In the bracketed title, replace “Trong cả giai đoạn khảo sát” with “Trong giai đoạn 2014–25”. Leave the linked English title unchanged.
 - **F16** (major, segment 16): “Các coin lớn được chi tiêu nhiều hơn” can mean that a larger amount of bitcoin was spent, rather than that the coins were spent more often. The bracketed title also uses “coin” without identifying it as bitcoin.  
   Proposed fix: In the bracketed title, replace “các coin lớn được chi tiêu nhiều hơn” with “các coin bitcoin lớn được chi tiêu thường xuyên hơn”.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 13, 14, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The translation needs to distinguish on-chain transfers from payments, clarify who would do the follow-up analysis, and restore the study period in the Vietnamese citation title.
+
+- **F17** (major, segment 2): The standalone description leaves “coin” unexplained, and “được chi tiêu” reads as spending money rather than moving a piece of bitcoin. Readers could take the 39-fold comparison to be about payments.  
+  Proposed fix: Trong mười hai năm, tính trên cùng một lượng bitcoin, các coin (những phần bitcoin riêng lẻ) chứa từ 100 bitcoin trở lên được chi tiêu (tức là được chuyển đi, không nhất thiết để thanh toán) với tần suất gấp khoảng 39 lần so với các coin nhỏ nhất được khảo sát.
+- **F18** (major, segment 8): The definition “một mẩu bitcoin đang chờ được chi tiêu” omits “riêng lẻ,” used in the page’s other definition, and leaves “chi tiêu” open to its everyday reading as payment. The study counts transfers whether or not they are payments.  
+  Proposed fix: Ở đây, coin là một mẩu bitcoin riêng lẻ đang chờ được chi tiêu (tức là được chuyển đi, không nhất thiết để thanh toán).
+- **F19** (major, segment 13): “Bạn có muốn kiểm tra” asks whether the reader wants to run the test. The English asks whether the reader wants the test done for them.  
+  Proposed fix: Bạn có muốn chúng tôi kiểm tra điều này cho một giai đoạn khác hoặc với một cách phân chia dữ liệu khác không?
+- **F20** (major, segment 14): “Các phân tích chỉ trả lời một câu hỏi” says each analysis answers one question. The English defines the scope—each analysis addresses one question—without promising an answer.  
+  Proposed fix: Chúng tôi thực hiện các phân tích dùng dữ liệu từ chuỗi khối (blockchain) Bitcoin công khai, mỗi phân tích tập trung vào một câu hỏi. Phân tích tập trung xem xét một câu hỏi bằng một phương pháp được nêu rõ và được giao kèm một ghi chú phương pháp ngắn, dữ liệu và mã.
+- **F21** (critical, segment 16): The bracketed Vietnamese title omits “In 2014–25.” Keeping the years in the English link text does not restore the period to the Vietnamese title. The translated title also says “coin” without naming bitcoin.  
+  Proposed fix: Viết dựa trên nghiên cứu <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [Trong giai đoạn 2014–25, các coin bitcoin lớn được chi tiêu thường xuyên hơn, nhưng gần đây mức chênh lệch nhỏ hơn], ngày 14 tháng 12 năm 2026.

@@ -43,3 +43,28 @@ Only after the fixes below. The standalone description needs to make clear what 
   Proposed fix: <a href="/work-with-us/">Leistungsumfänge und Beispielfragen ansehen</a>
 - **F12** (critical, segment 16): “Über den genannten Zeitraum” omits the explicit 2014–25 period from the German title and makes readers recover it from the English link.  
   Proposed fix: Geschrieben auf Grundlage der Studie <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 wurden große Bitcoin-Coins öfter ausgegeben, zuletzt war der Unterschied aber geringer], 14. Dezember 2026.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 13, 14, 15, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Publish only after the fixes below. The German needs to make the twelve-year period and the basis of the 39-fold comparison unambiguous, distinguish moving bitcoin from making a payment, and preserve the offer terms and the study period in the translated citation.
+
+- **F13** (critical, segment 2): „Über zwölf Jahre“ can mean more than twelve years. The English gives twelve years as the length of the study period.  
+  Proposed fix: Über zwölf Jahre hinweg
+- **F14** (critical, segment 2): „Coins ab 100 Bitcoin bei gleichen Beträgen“ does not clearly distinguish the threshold per coin from the equal total amount of bitcoin used for the comparison. „Ab 100 Bitcoin“ can also read as a price rather than the amount in each coin.  
+  Proposed fix: Bitcoin-Coins mit jeweils mindestens 100 Bitcoin, bezogen auf denselben Gesamtbetrag in Bitcoin,
+- **F15** (major, segment 2): On its own, the description leaves „Coins“ unexplained and lets „ausgegeben“ read as money spent on purchases. The count is of moves on the Blockchain, not necessarily payments.  
+  Proposed fix: Use „Bitcoin-Coins (einzelne Stücke Bitcoin)“ at first mention and „ausgegeben (auf der Blockchain weiterbewegt, nicht unbedingt als Zahlung)“ for „ausgegeben“.
+- **F16** (major, segment 8): „Darauf wartet, ausgegeben zu werden“ leaves readers with the ordinary payment sense of „ausgegeben“, although the study also counts moves that are not payments.  
+  Proposed fix: Ein Coin ist hier ein einzelnes Stück Bitcoin, das noch nicht ausgegeben wurde. „Ausgegeben“ heißt hier: auf der Blockchain weiterbewegt, nicht unbedingt als Zahlung.
+- **F17** (critical, segment 8): „Über zwölf Jahre“ can mean more than twelve years, and „bei gleichem Bitcoin-Betrag“ does not make clear that the comparison uses the same total amount of bitcoin, not coins of the same size.  
+  Proposed fix: Über zwölf Jahre hinweg wurden große Coins (100 Bitcoin oder mehr je Coin), bezogen auf denselben Gesamtbetrag in Bitcoin, etwa 39-mal so oft ausgegeben wie die kleinsten untersuchten Coins.
+- **F18** (major, segment 13): „Mit einer anderen Aufteilung der Daten“ suggests only regrouping the data. A „different cut“ can also mean selecting a different subset.  
+  Proposed fix: Möchten Sie das für einen anderen Zeitraum oder anhand einer anderen Auswahl oder Gruppierung der Daten prüfen lassen?
+- **F19** (critical, segment 15): „Werktage“ can include Saturdays in German, changing the delivery period stated as „business days“.  
+  Proposed fix: dauert in der Regel 2 bis 3 Geschäftstage
+- **F20** (major, segment 15): In „Umfang und endgültige Gebühr“, „endgültige“ modifies only the fee. The English explicitly says that the final scope is agreed in writing.  
+  Proposed fix: Der endgültige Leistungsumfang und die Gebühr werden schriftlich vereinbart.
+- **F21** (critical, segment 16): The bracketed German study title omits „In 2014–25“. Keeping those years in the English link text does not preserve the study period in the German title.  
+  Proposed fix: [2014–25 wurden große Bitcoin-Coins öfter ausgegeben; zuletzt war der Unterschied aber geringer]

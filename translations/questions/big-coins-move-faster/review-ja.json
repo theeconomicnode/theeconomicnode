@@ -1,8 +1,8 @@
 {
  "page": "/questions/big-coins-move-faster/",
  "lang": "ja",
- "translation_sha256": "882d2c5f19466510489c71477a21e82d2eae3be7235074e1bbac6e26ee494615",
- "source_sha256": "2ef49ae827d52bfda5cc2bdd1d4f79a84e088302f54971de9dce0772ef0ec006",
+ "translation_sha256": "d5d84de545bb64deab82e91c52b420d8dffbb0b23245f21a8895d0363d2c3653",
+ "source_sha256": "f82399e93a0f574f119af659fb9307986e72dd9ef688cf94da470bcf37a7fb43",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -139,6 +139,46 @@
    "problem": "「この期間」 replaces the explicit 2014–25 study period with an unexplained reference in the Japanese title. 「より多く使われた」 can also be read as a larger amount spent rather than more frequent spending, and 「小さくなっている」 can suggest that the gap is still shrinking rather than describing the later part of the study period.",
    "fix": "研究 <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25年には、ビットコインの大きなコインのほうが頻繁に使われましたが、最近はその差が小さくなりました]（2026年12月14日）に基づいて書いています。",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In this standalone description, 「100ビットコイン以上のコイン」 leaves readers to infer that one coin can be a piece of bitcoin of any size, and 「使われました」 can be read as payment rather than movement on the blockchain.",
+   "fix": "十二年間で、同じ量のビットコインで比べると、100ビットコイン以上のコイン（ビットコインのひとまとまり）は、調べた中で最も少額のコインの約39倍の頻度で使われました（ここでいう「使われる」とは、ブロックチェーン上で移動することです）。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 8,
+   "problem": "「ビットコインの一つの断片」 can suggest a fraction of a single bitcoin, although one coin in this study can contain 100 bitcoin or more. 「使われるのを待っている」 also leaves the technical meaning of 「使われる」 unclear.",
+   "fix": "ここでいうコインとは、まだ使われていない、ひとまとまりのビットコインです。ここでいう「使われる」とは、支払いかどうかにかかわらず、ブロックチェーン上で移動することです。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "「2023〜25年にはずっと小さくなりました」 can read as saying that the gap narrowed during 2023–25. The English says the gap was much smaller in that period, without specifying when it narrowed. The range should also retain the English dash.",
+   "fix": "2023–25年には、この差はずっと小さかったです。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 9,
+   "problem": "「明らかにしていないこと」 can mean what the study did not disclose or address. The heading is about what readers cannot conclude from the study’s evidence.",
+   "fix": "この研究の結果からは言えないこと",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "The bracketed Japanese title omits 「2014–25」, so it loses the period covered by the finding even though the period remains in the English link text.",
+   "fix": "本ページは、研究 <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25年には、ビットコインの大きなコインのほうが頻繁に使われましたが、最近はその差が小さくなりました]（2026年12月14日）を基に書かれています。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -216,17 +256,32 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "882d2c5f19466510489c71477a21e82d2eae3be7235074e1bbac6e26ee494615",
+   "date": "2026-12-28",
+   "segments": 5,
+   "delta": [
+    2,
+    8,
+    9,
+    14,
+    16
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "44e33a190102",
-  "61a3407bf872",
+  "b60d708508d0",
   "07674c4c87b2",
   "ebaad0ace6cc",
   "32117a3da997",
   "1da8b349f3de",
   "e82f698f67e5",
-  "0301748d946d",
+  "80be1357d6d9",
   "4ef529c93f7d",
   "5b202f0e1f86",
   "645a29a2ee0b",
@@ -259,6 +314,28 @@
     "F13",
     "F14",
     "F15"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    9,
+    14,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12177,
+   "tokens_out": 3589,
+   "cost_usd": 0.0301,
+   "verdict": "Only after the fixes below. The translation needs to distinguish movement on the blockchain from payment, preserve the timing of the findings, and state the limits of what the study establishes.",
+   "findings": [
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20"
    ]
   }
  ]

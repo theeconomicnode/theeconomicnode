@@ -1,8 +1,8 @@
 {
  "page": "/questions/six-confirmations/",
  "lang": "de",
- "translation_sha256": "c329f8f08535bd3ac91b38de0dc0cf30b02408786b411cb33a9099459718a315",
- "source_sha256": "87dbfaae76c651fe7c87069f8e76188e9bf80a49f3b4911fdecea2ce7dcb8965",
+ "translation_sha256": "82fda66da56870dabef60ae399ea5bc0676122935b41ce1e9e32915383394521",
+ "source_sha256": "1cc568135c606465e07d91377707a6fe4f3a6ecd4a91b8e3218b652cf27a2759",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -120,6 +120,78 @@
    "problem": "“Größen” on its own does not tell German readers what varies in size: the scope of the analysis offered.",
    "fix": "<a href=\"/work-with-us/\">Leistungsumfänge und Beispielfragen ansehen</a>",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“nach einer Stunde” omits both “about” and “after arriving.” This makes the interval sound exact and leaves its starting point unstated.",
+   "fix": "2015 bis 2018 wurden mehr Bitcoin-Coins etwa eine Stunde (sechs bis sieben Blöcke) nach ihrem Eintreffen ausgegeben als kurz davor oder kurz danach.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “Bitcoin-Coins ausgegeben” can read as whole bitcoins used for payments. The study counts separate pieces of bitcoin that moved, whether or not they were used to pay anyone.",
+   "fix": "Gloss “Bitcoin-Coins” at first use as “Bitcoin-Coins (einzelne Stücke Bitcoin)” and “ausgegeben” as “ausgegeben (auf der Blockchain weiterbewegt, nicht unbedingt als Zahlung)”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Jahre später war das meiste weg” does not say that most of the difference in coin counts disappeared, not most of the coins.",
+   "fix": "Jahre später war dieser Unterschied in der Zahl der ausgegebenen Coins größtenteils verschwunden.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“2022 bis 2025 war das meiste dieses Mehr verschwunden” obscures what had diminished and does not clearly convey that most of the difference was already gone by the later observation period.",
+   "fix": "Im Zeitraum 2022 bis 2025 war dieser Unterschied in der Zahl der ausgegebenen Coins bereits größtenteils verschwunden.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“mit einer anderen Aufteilung der Daten” suggests repartitioning the data, rather than testing the question on a differently selected slice of the data.",
+   "fix": "Möchten Sie das für einen anderen Zeitraum oder anhand eines anderen Ausschnitts der Daten prüfen lassen?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“mit einer offengelegten Methode” describes a disclosed method but does not clearly state the offer’s limit of one stated method, just as it is limited to one question.",
+   "fix": "Eine fokussierte Analyse beantwortet genau eine Frage mit genau einer angegebenen Methode und wird mit einer kurzen Methodennotiz, den Daten und dem Code geliefert.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 15,
+   "problem": "“Werktage” can include Saturdays in German, so “2 bis 3 Werktage” can give a different turnaround from “2 to 3 business days.”",
+   "fix": "2 bis 3 Geschäftstage",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Umfang und endgültige Gebühr” makes only the fee explicitly final. The English says that both the final scope and the final fee are agreed in writing.",
+   "fix": "Der endgültige Umfang und die endgültige Gebühr werden schriftlich vereinbart.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Umfang der Angebote” suggests a description of what the offers cover rather than the different sizes of commissioned work readers can choose from.",
+   "fix": "<a href=\"/work-with-us/\">Leistungsstufen und Beispielfragen ansehen</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -171,17 +243,32 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "c329f8f08535bd3ac91b38de0dc0cf30b02408786b411cb33a9099459718a315",
+   "date": "2026-12-28",
+   "segments": 5,
+   "delta": [
+    2,
+    8,
+    13,
+    14,
+    15
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "27c033062ae7",
-  "a5dbaeee794a",
+  "272abc845b7e",
   "07674c4c87b2",
   "831a0d1022af",
   "6a2108f56d92",
   "1da8b349f3de",
   "e82f698f67e5",
-  "9442d6fd3d44",
+  "959d5678517c",
   "4ef529c93f7d",
   "08fedda0e84e",
   "645a29a2ee0b",
@@ -214,6 +301,32 @@
     "F10",
     "F11",
     "F12"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12172,
+   "tokens_out": 2642,
+   "cost_usd": 0.0254,
+   "verdict": "Only after the fixes below. The description loses the starting point and approximation for the one-hour comparison, and several other passages need clarification to preserve the finding or the terms of the offer.",
+   "findings": [
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21"
    ]
   }
  ]

@@ -32,3 +32,18 @@ Only after the fixes below. The translation should preserve the disclosure about
 ## Could not verify
 
 - The official Indonesian title of the linked Work With Us page was not supplied. The proposed bracketed title follows the wording of segment 17.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [18] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 18 needs to distinguish testing whether a claim or measure holds up from assessing its general strength, specify when clients receive the work, clarify what remains private, and follow the naming rule for the linked page.
+
+- **F11** (major, segment 18): “Memang kuat” asks whether the claim or measure is strong. “Holds up” asks whether it withstands scrutiny.  
+  Proposed fix: menguji apakah klaim atau ukuran yang Anda andalkan tahan uji
+- **F12** (major, segment 18): “Waktu pengerjaan” describes how long the work takes, not when the client can expect to receive it.  
+  Proposed fix: harga dan jangka waktu penyerahan hasil
+- **F13** (major, segment 18): “Apa yang tetap pribadi” can suggest material of a personal nature. The English distinguishes what is published from what is kept private.  
+  Proposed fix: aturan tentang apa yang dipublikasikan dan apa yang tetap tidak dibuka untuk umum
+- **F14** (major, segment 18): “Work With Us” is left without the bracketed Indonesian title required for references to the site's own pages. The wording in segment 17 supplies the translation.  
+  Proposed fix: <a href="/work-with-us/">Work With Us</a> [Bekerja sama dengan kami]

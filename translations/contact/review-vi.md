@@ -26,3 +26,16 @@ Only after the fixes below. The translation blurs which data readers can ask abo
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [18] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 18 narrows the kinds of measures The Economic Node can assess, makes the team briefing less clear, and omits the Vietnamese title of the linked page.
+
+- **F8** (major, segment 18): “Chỉ số” is appropriate for “metrics” in the opening question, but it narrows the later “measure” to a numerical indicator. The English offer also covers other ways of measuring something.  
+  Proposed fix: kiểm tra xem một nhận định hay thước đo mà bạn dựa vào có đứng vững không
+- **F9** (major, segment 18): “Trình bày cho đội ngũ của bạn” reads as an offer to give an unspecified presentation. “Brief your team” means giving the team a concise account of the relevant information.  
+  Proposed fix: cung cấp thông tin tóm tắt cho đội ngũ của bạn
+- **F10** (major, segment 18): The link label “Work With Us” is left in English only. The glossary requires the exact English title followed by its Vietnamese translation in brackets; the page already uses “Làm việc với chúng tôi” for this heading.  
+  Proposed fix: <a href="/work-with-us/">Work With Us [Làm việc với chúng tôi]</a>

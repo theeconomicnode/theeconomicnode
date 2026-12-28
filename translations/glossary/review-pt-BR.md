@@ -208,3 +208,30 @@ Only after the fixes below. The translation needs to distinguish coin counts, bi
   Proposed fix: <code class="f">round amount × close_usd, binned &lt;3,000; 3,000–10,000; 10,000–30,000; ≥30,000 dollars</code>
 - **F94** (major, segment 533): “Pontos de corte sobre o espaço do bloco” does not clearly convey that the cutoffs are weighted by the amount of block space transactions occupy, rather than based on an unweighted count of transactions.  
   Proposed fix: Mostra as taxas por byte oferecidas pelo espaço de bloco, não o total que cada usuário pagou. Os limites das faixas mais barata e mais cara são definidos pelo espaço de bloco ocupado pelas transações; por isso, uma transação grande tem mais peso que uma pequena.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [193, 194, 196, 202, 204, 312, 313, 314, 317, 321, 329, 335, 393, 394, 396, 398, 400, 402, 419, 420, 421] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The main issues are the fee-rate unit and the comparison with baseline scenarios in segment 398, and wording that obscures what is counted or what an accessibility link points to.
+
+- **F95** (major, segment 193): “Parcela do total de bitcoin” leaves out what makes this the “held share”: it is the share of bitcoin in coins that have not yet been spent. The heading can be read as referring to the total supply without that distinction.  
+  Proposed fix: Razão entre a parcela das taxas e a parcela do total de bitcoin em moedas ainda não gastas, por faixa de valor das moedas de bitcoin<a class="perm" href="#fee-share-to-held-share-ratio" aria-label="Link to Fee share to held share, by coin size">#</a>
+- **F96** (major, segment 194): “Parcela detida” does not say what the share is of, and “tamanho de moeda” can be read as physical size rather than value in bitcoin. The accessible link label should name the same measure as the heading.  
+  Proposed fix: Link para Razão entre a parcela das taxas e a parcela do total de bitcoin em moedas ainda não gastas, por faixa de valor das moedas de bitcoin
+- **F97** (major, segment 313): “Proporção multisig revelada” leaves “multisig” unexplained and makes it sound as if the proportion itself was revealed, rather than the spending rule. “Tamanho de moeda” also fails to identify bitcoin value as the basis for the groups.  
+  Proposed fix: Link para Por faixa de valor das moedas de bitcoin: proporção em que se revelou uma regra de assinatura com várias chaves
+- **F98** (major, segment 314): The category label “Gasto” can read as an expense or purchase. Here “Spending” refers to moving coins on the blockchain, whether or not anyone was paid.  
+  Proposed fix: Movimentação de moedas de bitcoin · Registro <a href="/methods/measures/#revealed-multisig-share-by-coin-size">versão 1</a>, 22 de dezembro de 2026
+- **F99** (major, segment 317): “Cada ocorrência” leaves the counting unit unclear: it could refer to each multisig pattern observed. “Each spend counts once” specifies that each single-coin spend counts once.  
+  Proposed fix: Cada transação que gasta uma única moeda conta uma vez.
+- **F100** (critical, segment 321): “O total de bitcoin de um detentor” narrows the limitation to a holder’s entire bitcoin balance. The English distinguishes a coin from an economic holding, not just from the sum of a holder’s holdings.  
+  Proposed fix: Uma moeda de bitcoin não é o mesmo que uma posição em bitcoin, e só se veem as moedas gastas.
+- **F101** (major, segment 394): “Moedas que custam mais para acrescentar” does not say that the coins are pieces of bitcoin or that the cost is for adding them as transaction inputs. Unlike the visible heading, the accessible label leaves both points unclear.  
+  Proposed fix: Link para Proporção de moedas de bitcoin cujo custo de inclusão como entrada em uma transação supera o valor que contêm
+- **F102** (critical, segment 398): “Valor de taxa” and “uma única taxa fixa” can mean a fixed fee amount. The measure instead varies the fee rate and values each coin at one fixed rate. “Taxa por unidade de tamanho” should also use the glossary term, as in segment 396.  
+  Proposed fix: Use “Para cada tipo de assinatura e taxa por byte”, “(taxa por byte multiplicada pelo tamanho virtual da entrada)” and “com cada moeda avaliada a uma única taxa por byte fixa”.
+- **F103** (critical, segment 398): “Passa pela primeira vez dessa linha” suggests a first crossing over time. “Newly past that line” identifies coins that meet the threshold under the scenario being evaluated but not under the comparison scenario.  
+  Proposed fix: e a proporção de moedas que passam a atender ao critério em relação a cada cenário de referência: avaliar todas como Taproot ou avaliar cada uma segundo seu tipo atual.
+- **F104** (major, segment 421): The category label “Gasto” can read as an expense or purchase, but the measure counts coins moved on the blockchain, not purchases.  
+  Proposed fix: Movimentação de moedas de bitcoin · Registro <a href="/methods/measures/#six-confirmation-bunching">versão 1</a>, 21 de dezembro de 2026

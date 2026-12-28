@@ -24,3 +24,14 @@ Solo después de aplicar las correcciones indicadas. La traducción debe conserv
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [18] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Clarify that the service evaluates a claim or a metric the reader relies on, and add the Spanish title to the link to Work With Us.
+
+- **F7** (major, segment 18): In “una afirmación o una medida en la que usted se apoya,” “medida” can read as a policy or action rather than a metric, and “en la que usted se apoya” can read as modifying only “medida.” The English qualification applies to either a claim or a metric.  
+  Proposed fix: comprobar si se sostiene una afirmación en la que usted se basa o si es fiable una métrica en la que usted se basa
+- **F8** (major, segment 18): The link label “Work With Us” leaves the destination in English only. The fixed rule for naming the site's own pages requires the English title followed by its Spanish translation in brackets, using the wording already shown in segment 17.  
+  Proposed fix: <a href="/work-with-us/">Work With Us [Trabaje con nosotros]</a>

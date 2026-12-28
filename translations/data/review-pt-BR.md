@@ -81,3 +81,24 @@ Only after the fixes below. One study title is missing its Portuguese translatio
 
 - Segment 177: The destination heading for “Validation” was not supplied, so I could not verify whether this is the exact heading used in the Portuguese cross-reference.
 - Segments 218, 220, 222, 224, 226 and 228: The English ends mid-identifier at “adds bt”. The rest of the rule for multiples of 1,000 sats cannot be checked from the supplied text.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [6, 9, 10, 11, 12, 13, 19, 21, 25, 27, 31, 33, 35, 39, 41, 45, 47, 49, 53, 55, 65, 68, 69, 154, 155, 188, 210, 214, 267] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The changed segments need corrections to the linked study title and to wording that obscures what the study measures, how it compares coins of similar ages, and which costs are being counted.
+
+- **F35** (major, segment 9): The link to a TEN study omits the exact English title and the required bracketed translation. In the Portuguese title, “assinaturas” can mean subscriptions, and “moedas minúsculas” suggests physical size rather than very low bitcoin value.  
+  Proposed fix: <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold? [Novas assinaturas digitais do Bitcoin custariam mais do que valem as moedas de bitcoin de valor muito baixo?]</a>
+- **F36** (major, segment 10): Read on its own, “As novas assinaturas do Bitcoin” can suggest a known set of new signatures or even subscriptions. “Uma moeda pequena” also leaves unclear that the coin is a piece of bitcoin and that “small” refers to its value.  
+  Proposed fix: <strong>A pergunta.</strong> Novas assinaturas digitais do Bitcoin fariam com que acrescentar uma moeda de bitcoin de baixo valor a uma transação custasse mais do que o valor contido nessa moeda?
+- **F37** (major, segment 11): “Cada uma avaliada com uma taxa fixa” makes the fee sound like a way to value the coin. The English assigns each coin the cost of adding one more input.  
+  Proposed fix: atribuindo a cada moeda, como custo, a taxa fixa de acrescentar uma entrada à transação
+- **F38** (major, segment 69): “Moeda por moeda, como um custo único” can be read as a single overall cost. The English asks for a cost calculated separately for each coin and incurred only once.  
+  Proposed fix: Qual seria o custo não recorrente, moeda por moeda, de mover moedas antigas de bitcoin para novas assinaturas digitais?
+- **F39** (major, segment 155): “Mediana do período da taxa por byte virtual no percentil 10, 50 e 90 de cada bloco” can be read as one median combining the three percentiles. The English takes a separate median across the period’s blocks for each percentile.  
+  Proposed fix: para cada um dos percentis 10, 50 e 90 da taxa por byte virtual, a mediana dos valores desse percentil entre os blocos do período (sats por byte virtual, percentis calculados sobre o peso do bloco, excluída a transação coinbase)
+- **F40** (major, segment 210): “A quantia mantida em moedas” suggests that someone chose to keep the funds in coins of that size. The English asks about the amount of bitcoin those coins contained, without attributing a holding decision to anyone.  
+  Proposed fix: Por que a quantidade de bitcoin contida em moedas de 0,001 a 1 BTC cresceu tanto entre 2016 e 2025?
+- **F41** (major, segment 214): “Com mais frequência para a sua idade” does not make clear that spending frequency is compared at similar coin ages. It can sound like a comparison with how often the same coins moved before.  
+  Proposed fix: Então, na comparação entre moedas de bitcoin de idade semelhante, por que as de baixo valor são gastas com mais frequência?

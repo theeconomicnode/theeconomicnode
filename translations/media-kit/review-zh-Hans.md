@@ -241,3 +241,44 @@ Only after the fixes below. Several translations obscure what the charts compare
   Proposed fix: 2018 年至 2026 年 12 月 8 日的逐年柱状图。柱高于零，表示按美元计为整额的金额比按比特币计为整额的更常见。2025 年和 2026 年的柱高于零；如果只看价格波动较小的日子，2020 年至 2022 年的柱也高于零。按比特币计，以 0.0001 比特币的整数倍为整额。
 - **F110** (critical, segment 205): “无论是在所有日子还是在平静的日子” can be read as a day-by-day claim. The finding compares two groups: all days pooled and calm days pooled. The finer bitcoin unit reverses the result for the all-days group.  
   Proposed fix: 2025 年，无论把所有日子合在一起看，还是只看价格波动较小的日子，按美元计为整额的小额金额都比按比特币计为整额的多。若改用更小的比特币金额单位，把它的整数倍算作整额，则在所有日子合计时，按比特币计为整额的小额金额更多。
+
+## Minimal-diff review, 2026-12-28
+
+Segments [13, 17, 19, 20, 22, 23, 50, 56, 57, 64, 65, 73, 74, 81, 86, 92, 95, 103, 109, 110, 112, 113, 120, 126, 128, 129, 131, 132, 139, 140, 145, 147, 148, 154, 157, 160, 167, 170, 173, 179, 190, 196, 198, 205] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.07.
+
+Only after the fixes below. In the changed segments, some wording obscures what the charts measured, and several captions can be read as reporting a different result from the English.
+
+- **F111** (major, segment 17): “没有说明的事项” can read as a list of topics the authors did not explain, rather than questions the results do not answer. “手续费会如何变化” also loses the sense of a response in “how fees would react.”  
+  Proposed fix: <b>研究结果没有回答的问题。</b> 任何人会怎么做、这些币归谁所有，或手续费会如何随之变化。
+- **F112** (major, segment 20): “图中所示比例的币” drops “Bitcoin’s” from the population being counted. In a standalone caption, “所含比特币的价值” identifies what the coins contain, but does not clearly name the population.  
+  Proposed fix: 如果手续费费率固定，比特币中有一部分币的转移手续费会超过各自所含比特币的价值。图中各柱给出不同新签名类型对应的比例。
+- **F113** (major, segment 56): “单独被花费的比特币币” is a malformed name for the measured group and can read as referring to purchases. “指明多个密钥的锁” is also an opaque literal rendering in standalone alt text.  
+  Proposed fix: 三个时期各有两根柱。在比特币链上单独被花费（即被转移，不一定是付款）的币中，显示出列有多个密钥的锁定条件的比例，极小额币为 5.0%、4.1% 和 0.5%，中等大小的币为 21.0%、23.7% 和 11.1%。最后一个时期可能有些锁定条件被隐藏了。
+- **F114** (critical, segment 57): “中等大小的币出现的频率是其四倍多” says that mid-sized coins themselves appeared more than four times as often. The comparison is between the shares of coins showing a lock that names several keys. “比特币币” also makes the standalone population label hard to parse.  
+  Proposed fix: 2017 年至 2025 年，在比特币链上单独被花费（即被转移，不一定是付款）的币中，极小额币很少显示出列有多个密钥的锁定条件；中等大小的币显示出这类锁定条件的比例，是极小额币的四倍多。一种较新的格式可能会隐藏其中一些锁定条件。
+- **F115** (major, segment 73): “比特币的花费……会跃升” can read as a rule about expenditures made in bitcoin. The English describes a pattern observed in past activity on the Bitcoin network.  
+  Proposed fix: 一条折线，逐月显示 2015 年至 2026 年的变化。早些年，在币转入约一小时后，比特币链上的花费活动（即转移币，不一定是付款）明显增多。折线随时间下降，到 2026 年，这一跃升只剩下一小部分。虚线标出 2018 年 11 月。
+- **F116** (major, segment 74): “比特币花费” can read as expenditure rather than on-chain transfers, and “把各月分成两个水平” obscures what was fitted: two consecutive spans of months, each represented by one level.  
+  Proposed fix: 在比特币链上，币转入约一小时后出现的花费活动跃升（花费指转移，不一定是付款），到 2026 年已比 2015 年小得多。以虚线所标的 2018 年 11 月为分界，将各月分成前后两段、各用一个水平表示时，最符合数据。
+- **F117** (critical, segment 95): “未能超过各自全部虚构汇率下的结果” can be read as saying that the yuan and yen did not beat any of their invented-rate results. The contrast with the euro is that neither beat all of its invented-rate results.  
+  Proposed fix: 欧元每 100 笔多出 0.19 笔，高于用其全部 16 个虚构汇率得出的结果。人民币和日元都没有做到这一点：各自至少有一个虚构汇率得出的结果不低于实际结果。英镑的实际结果则低于用其虚构汇率得出的结果。
+- **F118** (major, segment 109): “区块（成批的交易）……比平常慢” leaves it unclear whether block production or transaction processing slowed. “对照大小” could then be read as referring to block size rather than the magnitude of the slowdown.  
+  Proposed fix: 在我们检验的各个两周周期中，比特币的区块（成批的交易）在第 14 天平均比平常产生得慢 1.4%；当天也是这 14 天里区块产生最慢的一天。虚线仅供判断放缓的幅度。
+- **F119** (major, segment 110): “区块比平常慢” does not say what slowed, and “对照大小” does not tell a standalone reader what the 5% reference line is for.  
+  Proposed fix: 在我们检验的各个两周周期中，最后一天比特币区块的产生平均比平常慢 1.4%。5% 的虚线仅供判断放缓的幅度。
+- **F120** (major, segment 112): “600 秒处的虚线显示什么会有影响” does not make clear that 600 seconds is the amount of timestamp delay that would matter.  
+  Proposed fix: 600 秒处的虚线标出区块所标时间要晚多少才会有实际影响。
+- **F121** (major, segment 140): “最大​的币中的比特币被花费的频率……为最小的币的 54 倍” can be read as comparing the spending frequency of the bitcoin in the largest coins with the spending frequency of the smallest coins themselves. Both sides of the comparison use equal amounts of bitcoin.  
+  Proposed fix: 用全部八个金额组拟合一条线后估计，按等量比特币计算，最大额币所含比特币的花费频率相当于最小额币所含比特币的花费频率的以下倍数：2014–19 年约为 54 倍，2020–22 年为 38 倍，2023–25 年为 6.5 倍。
+- **F122** (major, segment 145): “比特币最大的币” does not clearly identify the largest individual pieces of bitcoin in a standalone caption. “八个大小组” likewise leaves unclear what was used to group the coins.  
+  Proposed fix: 2014–19 年，在比特币链上，按等量比特币计算，最大额币被花费的频率估计是纳入检验的最小额币的 54 倍；2023–25 年为 6.5 倍。这一估计用到了按每枚币所含比特币量划分的全部八组，而不只是最大和最小两组。
+- **F123** (critical, segment 147): “106.8 倍” turns the peak annual spending frequency per bitcoin into a multiplier without a stated comparison. “每种币的大小一列” can also be read as grouping different currencies rather than grouping pieces of bitcoin by the amount they contain.  
+  Proposed fix: 热力图，2014 年至 2025 年每年一行，另有一行显示 2026 年截至 12 月 8 日的数据；每列对应一组所含比特币量不同的币。颜色越深，表示按等量比特币计算，被花费的频率越高。最大额的一组（每枚含至少 100 比特币）在大多数年份颜色最深，2022 年达到峰值，按每单位比特币计算为 106.8 次。
+- **F124** (major, segment 148): “被花费得较少” and “被花费得较多” can refer to the amount spent. The English compares how often coins were spent.  
+  Proposed fix: 从 2020 年起，中等大小的币被花费的频率较低；2023–25 年，纳入检验的最小额币被花费的频率较高。
+- **F125** (major, segment 154): “比特币最大的币的花费频率” does not clearly identify the highest-amount pieces of bitcoin and can be misread as referring to a currency rather than a group of coins.  
+  Proposed fix: 按每单位比特币计算，比特币链上最大额币被花费的频率，从 2014–19 年的每年 44 次升至 2020–22 年的每年 74 次，随后降至 2023–25 年的每年 17 次。到最后，纳入检验的最小额币被花费得更频繁。
+- **F126** (major, segment 170): After two periods are named, “当时已存在” can attach to the nearer 2013–16 period rather than the later period whose spending was lower. “被花费的份额” can also suggest the share of distinct bitcoin moved, rather than spending measured against the already existing stock.  
+  Proposed fix: <b>发现。</b> 2023–25 年，小额币被花费的频率高于 2013–16 年币龄相同的币，但按原有比特币总量计算，花费量反而更低；原因尚未弄清。
+- **F127** (critical, segment 179): “以当时已存在的比特币量为基准……对应的一年内花费量” limits the denominator to already existing bitcoin, but leaves newly created bitcoin in scope for the spending numerator. The English counts spending from the already existing bitcoin itself, including repeat spends.  
+  Proposed fix: 折线图显示 2012 年至 2026 年的下降趋势。只计算原有比特币的花费（即转移，不一定是付款）：每 100 份原有比特币中，一年内被花费的量在 2016–17 年约为 99 份，在 2023–25 年约为 63 份。同一份比特币在一年内被花费不止一次的，每次都计入。币龄较长的币可能解释部分降幅。

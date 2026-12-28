@@ -52,3 +52,16 @@ Only after the fixes below. The translation needs to distinguish a slowdown from
   Proposed fix: और उसके साथ एक छोटा पद्धति नोट, डेटा और कोड दिया जाता है।
 - **F16** (major, segment 15): “आकार और उदाहरण प्रश्न” does not tell readers that “sizes” refers to the different levels of analysis they can commission; “आकार” on its own can suggest physical size.  
   Proposed fix: <a href="/work-with-us/">विश्लेषण के अलग-अलग स्तर और प्रश्नों के उदाहरण देखें</a>
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 10, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. Segment 8 needs to distinguish the time recorded on a block from when the timestamp was applied, and to preserve the limitation about clock accuracy. Segment 10 needs to remove a stray repetition that reads like an additional, unspecified limitation.
+
+- **F17** (critical, segment 8): “लगभग 74 सेकंड देर से स्टैम्प हुआ” reads as though the act of applying the timestamp happened late. The finding concerns the time recorded on the last block, not when the timestamp was applied.  
+  Proposed fix: डेटा के जाँचे गए आधे हिस्से में, अवधियों के आख़िरी ब्लॉकों के टाइमस्टैम्प में दर्ज समय औसतन अपेक्षा से लगभग 74 सेकंड बाद का था।
+- **F18** (critical, segment 8): “घड़ी की गड़बड़ी” suggests a clock malfunction. The limitation is that the analysis does not measure how far the clock time was off, whether or not the clock malfunctioned.  
+  Proposed fix: इससे यह नहीं मापा जाता कि घड़ी का समय सही समय से कितना अलग था।
+- **F19** (major, segment 10): The standalone repetition “खारिज नहीं कर सकता।” leaves readers looking for another possibility that the study cannot rule out. The English has no separate statement here.  
+  Proposed fix: अध्ययन इस संभावना को खारिज नहीं कर सकता कि किसी एक माइनर या किसी एक समूह ने बाकी माइनरों से स्वतंत्र रूप से कार्रवाई की हो, या कि असर पहले से तय सीमा से छोटा रहा हो। 2018 से 2021 का एक दौर डेटा के एक आधे हिस्से में सीमा से ऊपर रहा और उसकी अलग से जाँच नहीं हुई।

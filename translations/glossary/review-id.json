@@ -1,8 +1,8 @@
 {
  "page": "/glossary/",
  "lang": "id",
- "translation_sha256": "cd6f547f582137d4ba1572bd6f8c6cf5bd9fdb2fb6b4f7cb373fac9d9dacddfe",
- "source_sha256": "f1f2ebb2cd4baafb973b3b557e7691e00a8920ebd1c73b36ff131b0d0d40f8c0",
+ "translation_sha256": "d327085189898c3e701e51df1399bd8f99955e7e818c47d389d03e7c3d583380",
+ "source_sha256": "443f740c2ce88122dbe2c4b154c557ed13e11165f30bc0458457764c1ebdadec",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -881,6 +881,102 @@
    "problem": "“Batas yang dihitung atas ruang blok” can read as a limit on block capacity. The cutoffs are fee rates determined by weighting transactions according to the space they occupy.",
    "fix": "Yang ditampilkan adalah tarif yang ditawarkan untuk ruang blok, bukan total biaya yang dibayar oleh pengguna mana pun. Batas tarif rendah dan tinggi ditentukan dengan memperhitungkan ruang blok yang ditempati setiap transaksi, sehingga transaksi besar mendapat bobot lebih besar daripada transaksi kecil.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F118",
+   "severity": "major",
+   "segment": 193,
+   "problem": "“Porsi yang dimuat” does not tell a reader what the denominator is a share of. The heading also says “koin” without identifying bitcoin, unlike its standalone link label.",
+   "fix": "Rasio porsi biaya terhadap porsi dari seluruh bitcoin, menurut ukuran koin<a class=\"perm\" href=\"#fee-share-to-held-share-ratio\" aria-label=\"Link to Fee share to held share, by coin size\">#</a>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F119",
+   "severity": "major",
+   "segment": 202,
+   "problem": "“Sisi biaya menghitung pemindahan koin” reads as a count of transfers. The English contrasts fees associated with spending with bitcoin value that remains unspent; the numerator is a fee share, not a transfer count.",
+   "fix": "Koin bukan pemilik, dan biaya melekat pada transaksi. Sisi biaya mengukur porsi biaya yang dialokasikan ke koin saat dibelanjakan, sedangkan sisi nilai mengukur porsi bitcoin dalam koin yang belum dibelanjakan. Jadi, rasio ini bukan tagihan biaya per orang.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F120",
+   "severity": "major",
+   "segment": 312,
+   "problem": "“Porsi multisig yang terungkap” can read as the share of all multisig that was revealed, rather than the share of coins whose revealed locks are multisig. The heading also fails to identify the coins as bitcoin.",
+   "fix": "Porsi koin bitcoin dengan aturan penguncian yang terungkap sebagai multisig, menurut ukuran koin<a class=\"perm\" href=\"#revealed-multisig-share\" aria-label=\"Link to Revealed multisig share, by coin size\">#</a>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F121",
+   "severity": "major",
+   "segment": 314,
+   "problem": "“Pengeluaran” labels the category as expenditure, although “Spending” here means moving coins, not making purchases or incurring expenses.",
+   "fix": "Pemindahan koin · Registri <a href=\"/methods/measures/#revealed-multisig-share-by-coin-size\">versi 1</a>, 22 Desember 2026",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F122",
+   "severity": "critical",
+   "segment": 321,
+   "problem": "“Terutama pada 2023 hingga 2025” means “especially in 2023 to 2025” and drops the majority conveyed by “most.” “Pembelanjaan multisig” can also sound like expenditure rather than movement of coins with multisig locks.",
+   "fix": "Taproot dapat menyembunyikan pemindahan koin dengan aturan penguncian multisig, sebagian besar pada 2023 hingga 2025.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F123",
+   "severity": "major",
+   "segment": 323,
+   "problem": "“Mencantumkan lebih banyak kunci” says the lock explicitly lists more keys. “Locks with more keys” asks how many keys the lock involves, not how those keys are written.",
+   "fix": "<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys? [Apakah koin bitcoin yang nilainya lebih tinggi memiliki aturan penguncian yang melibatkan lebih banyak kunci?]</a>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F124",
+   "severity": "major",
+   "segment": 393,
+   "problem": "“Bagian koin” can mean part of a coin rather than a share of coins, and “lebih mahal ditambahkan” leaves the standalone heading unclear about what the coin is added to. The heading also omits bitcoin.",
+   "fix": "Porsi koin bitcoin yang biaya penambahannya ke transaksi melebihi nilainya<a class=\"perm\" href=\"#share-of-coins-costing-more-than-they-hold\" aria-label=\"Link to Share of coins costing more to add than they hold\">#</a>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F125",
+   "severity": "critical",
+   "segment": 398,
+   "problem": "“Setiap koin dihargai” and “dihargai sebagai Taproot” suggest assigning a price to the coin rather than calculating its input fee. “Bagian yang baru melewati batas itu” also leaves it unclear which side of the threshold is counted: the measure counts coins whose value newly falls at or below the input fee. Segment 396 already makes both points explicit.",
+   "fix": "Untuk setiap jenis tanda tangan dan tarif biaya: porsi koin yang nilainya tidak melebihi biaya penambahan satu input jenis itu ke transaksi (tarif biaya dikalikan ukuran virtual input). Porsi itu dihitung dari kumpulan output yang belum dibelanjakan pada satu blok, dengan biaya untuk setiap koin dihitung menggunakan satu tarif biaya tetap. Dihitung pula porsi dari seluruh bitcoin yang termuat dalam koin-koin itu, serta porsi koin yang baru memenuhi syarat nilai tidak melebihi biaya, dibandingkan dengan skenario ketika biaya untuk setiap koin dihitung seolah-olah koin itu berjenis Taproot atau berdasarkan jenisnya sendiri saat ini.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F126",
+   "severity": "major",
+   "segment": 421,
+   "problem": "“Pengeluaran” implies expenditure, but the category covers coin movements whether or not they are payments.",
+   "fix": "Pemindahan koin · Registri <a href=\"/methods/measures/#six-confirmation-bunching\">versi 1</a>, 21 Desember 2026",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F127",
+   "severity": "major",
+   "segment": 422,
+   "problem": "“Tepat sebelum dan sesudah” restricts the comparison to the ages immediately adjacent to the six-to-seven-block range. The English says only “the ages on either side.”",
+   "fix": "Dalam poin persentase, seberapa besar kelebihan jumlah koin yang dibelanjakan enam atau tujuh blok setelah dibuat dibandingkan dengan perkiraan berdasarkan jumlah koin yang dibelanjakan pada usia di kedua sisi rentang tersebut?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F128",
+   "severity": "critical",
+   "segment": 428,
+   "problem": "“Dengan acuan kedua, hasilnya 3 hingga 4 poin persentase lebih rendah” makes the result lower. The English assigns the 3-to-4-point difference to “a second baseline.” A lower baseline is not the same as a lower estimated excess.",
+   "fix": "Hasilnya bergantung pada acuan pembanding: pada 2022 hingga 2025, acuan pembanding kedua berada 3 hingga 4 poin persentase lebih rendah.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F129",
+   "severity": "major",
+   "segment": 428,
+   "problem": "“Satu sistem otomatis yang memindahkan banyak koin” replaces the single spender with a system and specifies size as a count of coins. The English refers to one spender operating automatically at scale, without defining size that way.",
+   "fix": "Satu pihak yang memindahkan koin secara otomatis dalam skala besar dapat membuat pemindahan terkonsentrasi pada usia tertentu, dan nilai koin bukan nilai pembayaran.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -1002,6 +1098,40 @@
     454,
     458,
     527,
+    533
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "cd6f547f582137d4ba1572bd6f8c6cf5bd9fdb2fb6b4f7cb373fac9d9dacddfe",
+   "date": "2026-12-28",
+   "segments": 24,
+   "delta": [
+    193,
+    194,
+    196,
+    198,
+    202,
+    204,
+    312,
+    313,
+    314,
+    317,
+    321,
+    323,
+    335,
+    393,
+    394,
+    396,
+    398,
+    402,
+    404,
+    421,
+    422,
+    428,
+    430,
     533
    ],
    "reason": "English changed; only the changed strings were reviewed",
@@ -1323,7 +1453,7 @@
   "05f1d458f9ff",
   "085c1abf5ed5",
   "14aab18371ed",
-  "69b6ed3cbe20",
+  "bcdee80463a2",
   "ff50b687e042",
   "a29a14ad7ef1",
   "cda9dcbd6cc1",
@@ -1430,7 +1560,7 @@
   "53e68df2899b",
   "ec4331c56952",
   "fa9213d81a73",
-  "69b6ed3cbe20",
+  "4b3e90e69467",
   "2f91cddba45f",
   "a29a14ad7ef1",
   "e5a29c324456",
@@ -1678,6 +1808,54 @@
     "F115",
     "F116",
     "F117"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    193,
+    194,
+    196,
+    198,
+    202,
+    204,
+    312,
+    313,
+    314,
+    317,
+    321,
+    323,
+    335,
+    393,
+    394,
+    396,
+    398,
+    402,
+    404,
+    421,
+    422,
+    428,
+    430,
+    533
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 15103,
+   "tokens_out": 6293,
+   "cost_usd": 0.0466,
+   "verdict": "Only after the fixes below. The translation needs to clarify what several measures count, restore a quantified limitation, and preserve what the fee threshold and the 3-to-4-percentage-point comparison refer to.",
+   "findings": [
+    "F118",
+    "F119",
+    "F120",
+    "F121",
+    "F122",
+    "F123",
+    "F124",
+    "F125",
+    "F126",
+    "F127",
+    "F128",
+    "F129"
    ]
   }
  ]

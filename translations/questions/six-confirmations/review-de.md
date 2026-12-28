@@ -43,3 +43,28 @@ Publish as a labelled translation only after the fixes below. The description lo
   Proposed fix: Der endgültige Leistungsumfang und die endgültige Gebühr werden schriftlich vereinbart.
 - **F12** (major, segment 15): “Größen” on its own does not tell German readers what varies in size: the scope of the analysis offered.  
   Proposed fix: <a href="/work-with-us/">Leistungsumfänge und Beispielfragen ansehen</a>
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The description loses the starting point and approximation for the one-hour comparison, and several other passages need clarification to preserve the finding or the terms of the offer.
+
+- **F13** (critical, segment 2): “nach einer Stunde” omits both “about” and “after arriving.” This makes the interval sound exact and leaves its starting point unstated.  
+  Proposed fix: 2015 bis 2018 wurden mehr Bitcoin-Coins etwa eine Stunde (sechs bis sieben Blöcke) nach ihrem Eintreffen ausgegeben als kurz davor oder kurz danach.
+- **F14** (major, segment 2): In the standalone description, “Bitcoin-Coins ausgegeben” can read as whole bitcoins used for payments. The study counts separate pieces of bitcoin that moved, whether or not they were used to pay anyone.  
+  Proposed fix: Gloss “Bitcoin-Coins” at first use as “Bitcoin-Coins (einzelne Stücke Bitcoin)” and “ausgegeben” as “ausgegeben (auf der Blockchain weiterbewegt, nicht unbedingt als Zahlung)”.
+- **F15** (critical, segment 2): “Jahre später war das meiste weg” does not say that most of the difference in coin counts disappeared, not most of the coins.  
+  Proposed fix: Jahre später war dieser Unterschied in der Zahl der ausgegebenen Coins größtenteils verschwunden.
+- **F16** (major, segment 8): “2022 bis 2025 war das meiste dieses Mehr verschwunden” obscures what had diminished and does not clearly convey that most of the difference was already gone by the later observation period.  
+  Proposed fix: Im Zeitraum 2022 bis 2025 war dieser Unterschied in der Zahl der ausgegebenen Coins bereits größtenteils verschwunden.
+- **F17** (major, segment 13): “mit einer anderen Aufteilung der Daten” suggests repartitioning the data, rather than testing the question on a differently selected slice of the data.  
+  Proposed fix: Möchten Sie das für einen anderen Zeitraum oder anhand eines anderen Ausschnitts der Daten prüfen lassen?
+- **F18** (major, segment 14): “mit einer offengelegten Methode” describes a disclosed method but does not clearly state the offer’s limit of one stated method, just as it is limited to one question.  
+  Proposed fix: Eine fokussierte Analyse beantwortet genau eine Frage mit genau einer angegebenen Methode und wird mit einer kurzen Methodennotiz, den Daten und dem Code geliefert.
+- **F19** (critical, segment 15): “Werktage” can include Saturdays in German, so “2 bis 3 Werktage” can give a different turnaround from “2 to 3 business days.”  
+  Proposed fix: 2 bis 3 Geschäftstage
+- **F20** (major, segment 15): “Umfang und endgültige Gebühr” makes only the fee explicitly final. The English says that both the final scope and the final fee are agreed in writing.  
+  Proposed fix: Der endgültige Umfang und die endgültige Gebühr werden schriftlich vereinbart.
+- **F21** (major, segment 15): “Umfang der Angebote” suggests a description of what the offers cover rather than the different sizes of commissioned work readers can choose from.  
+  Proposed fix: <a href="/work-with-us/">Leistungsstufen und Beispielfragen ansehen</a>

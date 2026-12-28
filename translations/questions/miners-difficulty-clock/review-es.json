@@ -1,8 +1,8 @@
 {
  "page": "/questions/miners-difficulty-clock/",
  "lang": "es",
- "translation_sha256": "b6f28e56ec5d82f88ce8f1d85a1b81b2ee9025a2bb45b377f5df9ecbcad3493f",
- "source_sha256": "7898904f75b7b7246cd2da875fe2e574d8baf6dbdde1858c2b9cbd052b4c27d3",
+ "translation_sha256": "384c371ecf86ce7f8209f7e6efe0f3d6771c5bac387175670aeaac6d3477054a",
+ "source_sha256": "8831898a6643aa336c9908844b0c5753f6862f515c905d2d81c974afed1771cd",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -97,6 +97,14 @@
    "problem": "«Vea los tamaños» no aclara que el enlace lleva a opciones de análisis que se distinguen por su alcance.",
    "fix": "<a href=\"/work-with-us/\">Consulte las opciones según el alcance del análisis y las preguntas de ejemplo</a>",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 8,
+   "problem": "«Se selló unos 74 segundos más tarde» can read as saying the last block was finalized 74 seconds late. The comparison is with the time recorded in the block’s timestamp, not necessarily with when the block was actually found.",
+   "fix": "En la mitad sometida a prueba, el sello de tiempo del último bloque de un periodo indicaba, en promedio, una hora unos 74 segundos posterior a la esperada.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -145,6 +153,21 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "b6f28e56ec5d82f88ce8f1d85a1b81b2ee9025a2bb45b377f5df9ecbcad3493f",
+   "date": "2026-12-28",
+   "segments": 5,
+   "delta": [
+    2,
+    8,
+    13,
+    14,
+    15
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
@@ -155,7 +178,7 @@
   "819d490d5c13",
   "1da8b349f3de",
   "e82f698f67e5",
-  "325f48c9ebc5",
+  "e9d4baaba873",
   "4ef529c93f7d",
   "7d14eb7cded7",
   "645a29a2ee0b",
@@ -186,6 +209,24 @@
     "F7",
     "F8",
     "F9"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11893,
+   "tokens_out": 1099,
+   "cost_usd": 0.0174,
+   "verdict": "Publish as a labelled translation only after the fix below.",
+   "findings": [
+    "F10"
    ]
   }
  ]

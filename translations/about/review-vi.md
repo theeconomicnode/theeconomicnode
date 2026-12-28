@@ -18,3 +18,18 @@ Only after the fixes below. The Vietnamese needs to clarify what the one-minute 
 ## Could not verify
 
 - Segment 18: “an early-stage investor in Bitcoin and technology companies” can mean an investor in bitcoin itself and in technology companies, or an investor in Bitcoin companies and technology companies. The Vietnamese chooses the second reading; the English does not unambiguously establish which is intended.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [5, 24, 37, 44] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The revised Vietnamese needs to clarify what the project does not sell, what the dated proof shows and what readers can verify, and which public record the project uses to test claims about Bitcoin.
+
+- **F4** (major, segment 5): In “không phải một công ty bán bitcoin hay một sản phẩm giao dịch,” readers can take “một sản phẩm giao dịch” as a second thing the project is not, rather than a second thing the company sells. The latter is the more natural reading of the English.  
+  Proposed fix: Đây là một dự án nghiên cứu độc lập quy mô nhỏ, không phải công ty bán bitcoin hoặc bán sản phẩm phục vụ giao dịch.
+- **F5** (major, segment 24): “Bằng chứng cho biết thời điểm đó” does not say which event the proof dates. It dates the recording of the proof on Bitcoin's ledger, not the locking of the test plan or the run. “Dấu thời gian của nó” also leaves it unclear whether the timestamp belongs to the study or to its plan.  
+  Proposed fix: Khi chúng tôi cũng ghi lên sổ cái công khai của Bitcoin một bằng chứng có ghi ngày về kế hoạch kiểm định (một dấu thời gian), bằng chứng đó cho biết nó được ghi lên sổ cái khi nào; <a href="/methods/timestamps/">bản ghi dấu thời gian</a> liệt kê kế hoạch kiểm định của từng nghiên cứu đã công bố và cho biết dấu thời gian của kế hoạch có trước hay sau lần chạy.
+- **F6** (major, segment 24): “Cách thực hiện việc xác minh này” leaves the object of verification unstated. A reader could take it to mean verifying the study result rather than verifying a timestamp.  
+  Proposed fix: <a href="/methods/">Phần phương pháp của chúng tôi</a> giải thích cách xác minh một dấu thời gian.
+- **F7** (major, segment 37): “Dựa trên hồ sơ công khai của nó” can sound like relying on public documents about Bitcoin. The English says the project checks claims against Bitcoin's own public record, called “bản ghi công khai” elsewhere on this page.  
+  Proposed fix: Chúng tôi đối chiếu những điều người ta nói về nền kinh tế Bitcoin với bản ghi công khai của Bitcoin để kiểm tra, và ghi nguồn dữ liệu cũng như các công trình trước đó mà chúng tôi sử dụng.

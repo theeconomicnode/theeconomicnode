@@ -124,3 +124,34 @@ Only after the fixes below. The Chinese page needs to restore the study-title tr
 - Segments 218, 220, 222, 224, 226 and 228: the English ends at “adds bt.” The listed columns and the aggregation rule point to btc_round_1000, but the missing ending cannot be verified from the excerpt.
 - Segment 177: the heading referred to as “Validation” is not included, so its exact Chinese wording could not be checked.
 - Segment 200: “do fee conditions change when they move?” can ask whether fee conditions affect when coins move or whether fee conditions themselves change at the time of movement. The Chinese takes the first reading; the English alone does not settle which was intended.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [6, 9, 10, 11, 12, 13, 19, 21, 25, 27, 31, 33, 35, 39, 41, 45, 47, 49, 53, 55, 65, 68, 69, 154, 155, 188, 210, 214, 267] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+仅在完成以下修正后，才适合标明为译文发布。需要明确区分比特币数额与币的枚数、逐枚迁移成本与总成本，以及记录所呈现的定价迹象与实际标出的价格。
+
+- **F56** (major, segment 6): “这些数字来自公开记录，由……验证并存储”容易把第二分句的主语读成“这些数字”。英文说 Bitcoin Core 验证并存储的是公开记录，而不是据此得出的数字。  
+  Proposed fix: 这些数字来自公开记录。免费的开源软件 <a href="https://bitcoincore.org/">Bitcoin Core</a> 在我们自己的电脑上验证并存储这些记录。
+- **F57** (major, segment 9): 本站研究链接只给出了译名，缺少按词汇表要求保留的英文原题。“小额币本身的价值”也没有说明这里的一枚币是单独的一小份比特币，标题单独出现时容易被理解为在拿签名和另一种货币比价。  
+  Proposed fix: <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold? [如果比特币采用新签名，转移一枚小额币（单独的一小份比特币）的成本会超过这枚币本身的价值吗？]</a>
+- **F58** (major, segment 11): “每枚币按……固定手续费定价”容易让人以为固定手续费决定了币本身的价值；英文是用增加一个输入的固定手续费计算使用该币的成本。“未花费”也需要在本页首次出现时说明它指转移，不一定指付款。  
+  Proposed fix: <strong>衡量的内容。</strong> 币（未花费的交易输出；这里的“花费”指在比特币区块链上转移，不一定是向他人付款），按输出类型和价值区间划分，每枚币的使用成本按增加一个输入所对应的固定手续费计算；已记录的输出金额，按形态和金额区间划分
+- **F59** (major, segment 12): “币集合取自 2026 年 12 月 10 日”容易被读成只纳入当天产生或记录的币。英文给的是币集合的快照日期，与前面记录金额的日期范围不同。  
+  Proposed fix: <strong>时期。</strong> 2025 年 12 月 8 日至 2026 年 12 月 10 日（已记录的金额）；币集合为 2026 年 12 月 10 日的快照
+- **F60** (major, segment 68): “携带更大的签名”没有说清“大”指签名占用的空间；“手续费和交易的构造方式会如何反应”也不清楚是在问两者会怎样变化。  
+  Proposed fix: 如果交易中的签名占用更多空间，手续费和交易的构建方式会怎样变化？
+- **F61** (critical, segment 69): “逐枚”只修饰“迁移”，“要花多少”仍可读成问整批旧币的总成本；英文问的是每枚币的一次性成本。“迁移到新签名”也容易把签名误解为转移的目的地，而不是转移后采用的签名方式。  
+  Proposed fix: 如果逐枚转移旧币，让转移后的币改用新签名，每枚币的一次性转移成本会是多少？
+- **F62** (major, segment 154): “出块（成批的交易）”把对“区块”的解释接在“出块”这一动作后面，让不熟悉比特币的读者难以分清：成批的是交易，频率降低的是生成区块这一动作。  
+  Proposed fix: <strong>问题。</strong>当比特币生成区块（每个区块包含一批交易）的频率降低时，比特币交易的手续费会上升吗？
+- **F63** (major, segment 155): “每个区块的第 10、第 50 和第 90 百分位手续费率……的周期中位数”没有明确说明：先在各区块内算出三个百分位，再在每个难度周期内对三个百分位分别取中位数。“手续费率”也不符合固定术语“手续费费率”。  
+  Proposed fix: <strong>衡量的内容。</strong>完整难度周期（每个周期包含 2,016 个区块）；每天的区块数；在每个难度周期内，对各区块的第 10、第 50 和第 90 百分位手续费费率分别取中位数（单位为每虚拟字节的 sats；区块内的百分位按区块权重计算，不计 coinbase 交易）；相邻周期之间的对数变化
+- **F64** (major, segment 188): “大额比特币币”重复使用“币”，模糊了比较对象。英文比较的是同一种货币中大额币和小额币被花费的频率，不是在比较两种货币。  
+  Proposed fix: <strong>问题。</strong>比特币中，大额币是否比小额币更常被花费？这一差异是否持续了下来？
+- **F65** (critical, segment 210): “包含的比特币增长了这么多”没有明确增长的是指定区间内各枚币所含的比特币数额之和，容易被读成比特币价格上涨或该区间内币的枚数增加。  
+  Proposed fix: 为什么 2016 年至 2025 年间，金额为 0.001 至 1 BTC 的币所含的比特币数额合计增加了这么多？
+- **F66** (critical, segment 214): “现有比特币被花费得比以前少”既可指被花费的比特币数额较少，也可指花费次数较少。英文第一句说的是数额，第二句才问考虑币龄后的花费频率。“就其币龄而言”也没有把这层比较说明白。  
+  Proposed fix: <strong>问题。</strong>在现有的比特币中，被花费的比特币数额比以前少了。那么，考虑到币龄（自创建以来的时间），为什么小额币被花费得更频繁？
+- **F67** (major, segment 267): “以美元标价……还是以比特币标价”容易让人以为研究看到了明示的价格标签。英文问的是从金额本身看起来像是按哪种货币定的，并没有说观察到了标价。  
+  Proposed fix: <strong>问题。</strong>2025 年，较小的金额看起来是按美元定出的（例如 $20.00），还是按比特币定出的？

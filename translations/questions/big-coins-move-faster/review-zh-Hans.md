@@ -49,3 +49,18 @@ Only after the fixes below. The description needs to make clear what the 39-fold
   Proposed fix: 在研究涵盖的最近一段时间内，这一差距小得多，但大额币被转移的频率仍然更高。
 - **F15** (major, segment 14): “针对比特币公开区块链” makes the blockchain itself sound like the subject of every commissioned analysis. The English identifies it as the source used to investigate each question.  
   Proposed fix: 我们使用比特币公开区块链上的数据开展分析，每项分析只研究一个问题。
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 14] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The standalone description needs to distinguish transfers from payments, the main finding needs to distinguish spending frequency from transfer speed, and the service description should promise analysis of one question rather than an answer to it.
+
+- **F16** (major, segment 2): On its own, “大额币被花费” can sound like spending on purchases, and “最小额币” can sound like a fixed denomination. The study counted transfers of separate pieces of bitcoin and compared them with the smallest pieces tested.  
+  Proposed fix: 十二年间，按同等比特币数额比较，单枚数额至少为 100 比特币的币被花费（即被转移，不一定是支付）的频率，约为纳入检验的币中单枚数额最小的那一组的 39 倍。
+- **F17** (major, segment 8): “一份等待被花费的比特币” drops “独立” and the transfer gloss from the page’s translation of the same definition. That makes it less clear that a coin is one separate piece and that spending it need not be a payment.  
+  Proposed fix: 这里的币是等待被花费（即被转移，不一定是支付）的一份独立的比特币。
+- **F18** (major, segment 8): “大额币仍然动得更快” can be read as saying transfers took less time to complete. The preceding comparison is about how often coins were transferred.  
+  Proposed fix: 大额币被转移的频率仍然更高。
+- **F19** (critical, segment 14): “每次只回答一个问题” promises an answer to each question. “One-question analyses” limits the scope of each analysis without promising that it will resolve the question.  
+  Proposed fix: 我们利用比特币公开区块链上的数据开展分析，每次只研究一个问题。

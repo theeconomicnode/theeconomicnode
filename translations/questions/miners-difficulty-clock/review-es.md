@@ -37,3 +37,12 @@ Solo después de las correcciones indicadas. La descripción debe conservar el c
   Proposed fix: Un análisis enfocado aborda una sola pregunta con un solo método que se especifica. Se entrega con una nota metodológica breve, los datos y el código.
 - **F9** (major, segment 15): «Vea los tamaños» no aclara que el enlace lleva a opciones de análisis que se distinguen por su alcance.  
   Proposed fix: <a href="/work-with-us/">Consulte las opciones según el alcance del análisis y las preguntas de ejemplo</a>
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Publish as a labelled translation only after the fix below.
+
+- **F10** (major, segment 8): «Se selló unos 74 segundos más tarde» can read as saying the last block was finalized 74 seconds late. The comparison is with the time recorded in the block’s timestamp, not necessarily with when the block was actually found.  
+  Proposed fix: En la mitad sometida a prueba, el sello de tiempo del último bloque de un periodo indicaba, en promedio, una hora unos 74 segundos posterior a la esperada.

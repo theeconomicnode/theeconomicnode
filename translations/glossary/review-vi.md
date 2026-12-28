@@ -222,3 +222,38 @@ Only after the fixes below. Several entries change what is counted or compared, 
   Proposed fix: Mức giá điển hình của không gian trong khối Bitcoin trong một giai đoạn hai tuần, xét ở mức thấp, mức giữa hoặc mức cao.
 - **F101** (major, segment 533): “Đầu rẻ và đầu đắt” and “được tính nặng hơn” obscure how the cutoffs work: each transaction contributes according to the block space it occupies, not its bitcoin value.  
   Proposed fix: Các ngưỡng giá thấp và cao được xác định theo lượng không gian khối mà các giao dịch chiếm, nên giao dịch chiếm nhiều chỗ hơn có trọng số lớn hơn trong phép tính.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [193, 194, 196, 198, 312, 313, 314, 317, 321, 329, 335, 396, 398, 402, 421, 422, 428, 454, 527] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The translation needs to distinguish fee rates from fee amounts, preserve the direction of the fee threshold and the meaning of the comparison baselines, and clarify what “most” refers to in the Taproot limitation.
+
+- **F102** (major, segment 193): “Tỷ lệ phí” can be read as a fee rate rather than a share of total fees, and “kích cỡ coin” does not make clear that the groups are based on coin value.  
+  Proposed fix: Replace the visible heading only with “Tỷ trọng trong tổng phí chia cho tỷ trọng trong tổng lượng bitcoin, theo nhóm giá trị coin”.
+- **F103** (major, segment 194): “Liên kết đến mục ‘Tỷ số giữa…’” names a heading that does not appear on the page. The link label should quote the corrected visible heading.  
+  Proposed fix: Liên kết đến mục “Tỷ trọng trong tổng phí chia cho tỷ trọng trong tổng lượng bitcoin, theo nhóm giá trị coin”
+- **F104** (major, segment 312): “Được chi tiêu riêng lẻ” can suggest coins counted individually rather than spends involving just one coin. “Điều kiện khóa hiện rõ là đa chữ ký” also blurs the distinction between the lock being revealed and its being classified as multisig.  
+  Proposed fix: Replace the visible heading only with “Trong các giao dịch chỉ chi tiêu một coin bitcoin, tỷ lệ có điều kiện khóa đa chữ ký được bộc lộ, theo nhóm giá trị coin”.
+- **F105** (major, segment 313): The link label repeats “được chi tiêu riêng lẻ” and “hiện rõ là đa chữ ký,” carrying over the same ambiguities as the heading.  
+  Proposed fix: Liên kết đến mục “Trong các giao dịch chỉ chi tiêu một coin bitcoin, tỷ lệ có điều kiện khóa đa chữ ký được bộc lộ, theo nhóm giá trị coin”
+- **F106** (critical, segment 317): “Các lần chi tiêu riêng lẻ một coin” does not clearly exclude spends involving multiple coins. The single-coin restriction defines the denominator.  
+  Proposed fix: Replace the first two sentences with “Với mỗi giai đoạn và mỗi nhóm giá trị, chỉ xét các giao dịch chi tiêu đúng một coin. Tính tỷ lệ trong số đó mà điều kiện khóa được bộc lộ và được bộ phân loại đã đóng băng của nghiên cứu xếp vào loại đa chữ ký (multisig: cần chữ ký từ 2 trong số 2 khóa, 2 trong số 3 khóa, hoặc theo một mẫu khác cần chữ ký từ m trong số n khóa).”
+- **F107** (critical, segment 321): “Nhiều nhất trong giai đoạn 2023 đến 2025” makes a comparison with other periods. English “most” denotes a majority, not the period with the highest count. The English is ambiguous about which group supplies the denominator.  
+  Proposed fix: If “most” refers to spends in that period, use “Trong giai đoạn 2023 đến 2025, Taproot có thể che khuất phần lớn các lượt chi tiêu dùng đa chữ ký.” If it means that most of the spends Taproot can hide fall in that period, use “Taproot có thể che khuất các lượt chi tiêu dùng đa chữ ký, phần lớn trong số đó thuộc giai đoạn 2023 đến 2025.”
+- **F108** (critical, segment 396): “Mức phí nhân với kích thước ảo” presents the calculation as a fee amount multiplied by size. The multiplier is a fee rate, distinct from the resulting input fee.  
+  Proposed fix: Use “đơn giá phí trên mỗi đơn vị kích thước ảo” after “Với mỗi loại chữ ký và”, “đơn giá phí nhân với kích thước ảo của đầu vào” in the parenthesis, and “một đơn giá phí cố định” in the fixed-rate sentence.
+- **F109** (critical, segment 396): “Phần trong tổng lượng bitcoin chứa trong các coin đó” can be read as limiting the denominator to bitcoin in the qualifying coins. The denominator is all bitcoin.  
+  Proposed fix: Phép đo cũng tính tỷ trọng mà các coin đó chiếm trong tổng lượng bitcoin
+- **F110** (critical, segment 398): “Mức phí nhân với kích thước ảo” conflates a rate and a fee amount, and “mỗi coin được định giá” suggests repricing the coin rather than calculating the cost of adding it as an input. The same distinction applies to the Taproot and current-type comparisons.  
+  Proposed fix: Use “đơn giá phí trên mỗi đơn vị kích thước ảo” for “fee rate,” “đơn giá phí nhân với kích thước ảo của đầu vào” for the calculation, and “chi phí thêm mỗi coin làm đầu vào được tính theo một đơn giá phí cố định” for the fixed-rate clause. In the comparison, use “so với trường hợp tính chi phí thêm đầu vào cho mọi coin theo loại Taproot hoặc theo loại chữ ký hiện tại của từng coin”.
+- **F111** (critical, segment 398): “Tỷ lệ trên toàn bộ bitcoin mà các coin đó chứa” can make the bitcoin in those coins sound like the denominator, rather than the numerator.  
+  Proposed fix: tỷ trọng mà các coin đó chiếm trong tổng lượng bitcoin
+- **F112** (critical, segment 398): “Tỷ lệ mới vượt ngưỡng đó” can mean the share that newly goes above the threshold. The measure counts coins newly on the side where their value is no greater than the input fee.  
+  Proposed fix: tỷ lệ coin mới rơi vào nhóm có giá trị không lớn hơn khoản phí thêm đầu vào
+- **F113** (major, segment 402): “Một mức phí cố định” can mean one fixed fee amount, whereas the measurement holds the fee rate fixed.  
+  Proposed fix: một đơn giá phí cố định trên mỗi đơn vị kích thước ảo
+- **F114** (critical, segment 422): “Số coin … tính bằng điểm phần trăm” reads as an absolute count expressed in percentage points. “Hai mốc liền kề” also adds an exact two-age restriction not stated in the English.  
+  Proposed fix: Tỷ lệ coin được chi tiêu ở mốc sáu hoặc bảy khối sau khi được tạo ra cao hơn mức dự kiến bao nhiêu điểm phần trăm? Mức dự kiến dựa trên số coin được chi tiêu ở các mốc trước và sau khoảng đó.
+- **F115** (critical, segment 428): “Cách tính thứ hai cho mức thấp hơn” can be read as saying the second method produces a lower result. The English says the second baseline itself is lower.  
+  Proposed fix: Kết quả phụ thuộc vào mức tham chiếu: trong giai đoạn 2022 đến 2025, mức tham chiếu thứ hai thấp hơn từ 3 đến 4 điểm phần trăm.

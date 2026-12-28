@@ -254,3 +254,34 @@ Only after the fixes below. The changed segments blur several distinctions the g
   Proposed fix: Dalam periode dua minggu, berapa biaya yang lazim untuk ruang blok Bitcoin pada tingkat harga rendah, menengah, atau tinggi?
 - **F117** (major, segment 533): “Batas yang dihitung atas ruang blok” can read as a limit on block capacity. The cutoffs are fee rates determined by weighting transactions according to the space they occupy.  
   Proposed fix: Yang ditampilkan adalah tarif yang ditawarkan untuk ruang blok, bukan total biaya yang dibayar oleh pengguna mana pun. Batas tarif rendah dan tinggi ditentukan dengan memperhitungkan ruang blok yang ditempati setiap transaksi, sehingga transaksi besar mendapat bobot lebih besar daripada transaksi kecil.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [193, 194, 196, 198, 202, 204, 312, 313, 314, 317, 321, 323, 335, 393, 394, 396, 398, 402, 404, 421, 422, 428, 430, 533] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The translation needs to clarify what several measures count, restore a quantified limitation, and preserve what the fee threshold and the 3-to-4-percentage-point comparison refer to.
+
+- **F118** (major, segment 193): “Porsi yang dimuat” does not tell a reader what the denominator is a share of. The heading also says “koin” without identifying bitcoin, unlike its standalone link label.  
+  Proposed fix: Rasio porsi biaya terhadap porsi dari seluruh bitcoin, menurut ukuran koin<a class="perm" href="#fee-share-to-held-share-ratio" aria-label="Link to Fee share to held share, by coin size">#</a>
+- **F119** (major, segment 202): “Sisi biaya menghitung pemindahan koin” reads as a count of transfers. The English contrasts fees associated with spending with bitcoin value that remains unspent; the numerator is a fee share, not a transfer count.  
+  Proposed fix: Koin bukan pemilik, dan biaya melekat pada transaksi. Sisi biaya mengukur porsi biaya yang dialokasikan ke koin saat dibelanjakan, sedangkan sisi nilai mengukur porsi bitcoin dalam koin yang belum dibelanjakan. Jadi, rasio ini bukan tagihan biaya per orang.
+- **F120** (major, segment 312): “Porsi multisig yang terungkap” can read as the share of all multisig that was revealed, rather than the share of coins whose revealed locks are multisig. The heading also fails to identify the coins as bitcoin.  
+  Proposed fix: Porsi koin bitcoin dengan aturan penguncian yang terungkap sebagai multisig, menurut ukuran koin<a class="perm" href="#revealed-multisig-share" aria-label="Link to Revealed multisig share, by coin size">#</a>
+- **F121** (major, segment 314): “Pengeluaran” labels the category as expenditure, although “Spending” here means moving coins, not making purchases or incurring expenses.  
+  Proposed fix: Pemindahan koin · Registri <a href="/methods/measures/#revealed-multisig-share-by-coin-size">versi 1</a>, 22 Desember 2026
+- **F122** (critical, segment 321): “Terutama pada 2023 hingga 2025” means “especially in 2023 to 2025” and drops the majority conveyed by “most.” “Pembelanjaan multisig” can also sound like expenditure rather than movement of coins with multisig locks.  
+  Proposed fix: Taproot dapat menyembunyikan pemindahan koin dengan aturan penguncian multisig, sebagian besar pada 2023 hingga 2025.
+- **F123** (major, segment 323): “Mencantumkan lebih banyak kunci” says the lock explicitly lists more keys. “Locks with more keys” asks how many keys the lock involves, not how those keys are written.  
+  Proposed fix: <a href="/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/">Do bigger Bitcoin coins have locks with more keys? [Apakah koin bitcoin yang nilainya lebih tinggi memiliki aturan penguncian yang melibatkan lebih banyak kunci?]</a>
+- **F124** (major, segment 393): “Bagian koin” can mean part of a coin rather than a share of coins, and “lebih mahal ditambahkan” leaves the standalone heading unclear about what the coin is added to. The heading also omits bitcoin.  
+  Proposed fix: Porsi koin bitcoin yang biaya penambahannya ke transaksi melebihi nilainya<a class="perm" href="#share-of-coins-costing-more-than-they-hold" aria-label="Link to Share of coins costing more to add than they hold">#</a>
+- **F125** (critical, segment 398): “Setiap koin dihargai” and “dihargai sebagai Taproot” suggest assigning a price to the coin rather than calculating its input fee. “Bagian yang baru melewati batas itu” also leaves it unclear which side of the threshold is counted: the measure counts coins whose value newly falls at or below the input fee. Segment 396 already makes both points explicit.  
+  Proposed fix: Untuk setiap jenis tanda tangan dan tarif biaya: porsi koin yang nilainya tidak melebihi biaya penambahan satu input jenis itu ke transaksi (tarif biaya dikalikan ukuran virtual input). Porsi itu dihitung dari kumpulan output yang belum dibelanjakan pada satu blok, dengan biaya untuk setiap koin dihitung menggunakan satu tarif biaya tetap. Dihitung pula porsi dari seluruh bitcoin yang termuat dalam koin-koin itu, serta porsi koin yang baru memenuhi syarat nilai tidak melebihi biaya, dibandingkan dengan skenario ketika biaya untuk setiap koin dihitung seolah-olah koin itu berjenis Taproot atau berdasarkan jenisnya sendiri saat ini.
+- **F126** (major, segment 421): “Pengeluaran” implies expenditure, but the category covers coin movements whether or not they are payments.  
+  Proposed fix: Pemindahan koin · Registri <a href="/methods/measures/#six-confirmation-bunching">versi 1</a>, 21 Desember 2026
+- **F127** (major, segment 422): “Tepat sebelum dan sesudah” restricts the comparison to the ages immediately adjacent to the six-to-seven-block range. The English says only “the ages on either side.”  
+  Proposed fix: Dalam poin persentase, seberapa besar kelebihan jumlah koin yang dibelanjakan enam atau tujuh blok setelah dibuat dibandingkan dengan perkiraan berdasarkan jumlah koin yang dibelanjakan pada usia di kedua sisi rentang tersebut?
+- **F128** (critical, segment 428): “Dengan acuan kedua, hasilnya 3 hingga 4 poin persentase lebih rendah” makes the result lower. The English assigns the 3-to-4-point difference to “a second baseline.” A lower baseline is not the same as a lower estimated excess.  
+  Proposed fix: Hasilnya bergantung pada acuan pembanding: pada 2022 hingga 2025, acuan pembanding kedua berada 3 hingga 4 poin persentase lebih rendah.
+- **F129** (major, segment 428): “Satu sistem otomatis yang memindahkan banyak koin” replaces the single spender with a system and specifies size as a count of coins. The English refers to one spender operating automatically at scale, without defining size that way.  
+  Proposed fix: Satu pihak yang memindahkan koin secara otomatis dalam skala besar dapat membuat pemindahan terkonsentrasi pada usia tertentu, dan nilai koin bukan nilai pembayaran.

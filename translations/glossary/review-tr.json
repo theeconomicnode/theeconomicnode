@@ -1,8 +1,8 @@
 {
  "page": "/glossary/",
  "lang": "tr",
- "translation_sha256": "08f39ea159f63b209dd7a9e6888cd588e13fac67cce5e676b67c6e295df89777",
- "source_sha256": "f1f2ebb2cd4baafb973b3b557e7691e00a8920ebd1c73b36ff131b0d0d40f8c0",
+ "translation_sha256": "32810b3631d32182984ade4be855db2efd1b1e0dcbb12ecbdbbdfbfd5c7c8ef1",
+ "source_sha256": "443f740c2ce88122dbe2c4b154c557ed13e11165f30bc0458457764c1ebdadec",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -658,6 +658,94 @@
    "problem": "“Blok alanı üzerindeki kesim noktaları” sounds like physical cut points in a block. “Daha fazla sayılır” does not explain that a transaction receives more weight because it occupies more space.",
    "fix": "Gösterilen, blok alanı için teklif edilen ücret oranlarıdır; herhangi bir kullanıcının ödediği toplam tutar değildir. Düşük ve yüksek ücret düzeylerini belirleyen eşikler, işlemlerin kapladığı blok alanına göre hesaplanır. Bu nedenle blokta daha fazla yer kaplayan bir işlem, daha az yer kaplayana göre hesaplamada daha fazla ağırlık taşır.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F86",
+   "severity": "major",
+   "segment": 317,
+   "problem": "“Her harcama bir kez sayılır” can be read as counting each expenditure or payment once. The unit here is the event of a single coin being spent.",
+   "fix": "Bir coin'in harcandığı her olay bir kez sayılır.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F87",
+   "severity": "critical",
+   "segment": 321,
+   "problem": "“Özellikle 2023–2025 döneminde” means “especially in 2023 to 2025” and loses the ranking expressed by “most.”",
+   "fix": "Taproot, en çok 2023–2025 döneminde olmak üzere, çoklu imzalı coin harcanmalarını gizleyebilir.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F88",
+   "severity": "major",
+   "segment": 326,
+   "problem": "“Yuvarlak tutara yakınlık” reads as a degree of closeness. The heading names a measure of the share of coins near a round amount, net of the share expected by chance.",
+   "fix": "Bir para biriminde yuvarlak bir tutara yakın Bitcoin coin'lerinin payı (rastlantıyla beklenen pay çıkarıldıktan sonra)",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F89",
+   "severity": "major",
+   "segment": 327,
+   "problem": "The link label's “yuvarlak tutara yakınlık” repeats the misleading suggestion that the measure is a degree of closeness rather than a share of coins.",
+   "fix": "Bağlantı: Bir para biriminde yuvarlak bir tutara yakın Bitcoin coin'lerinin payı (rastlantıyla beklenen pay çıkarıldıktan sonra)",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F90",
+   "severity": "critical",
+   "segment": 398,
+   "problem": "“Ücretini ... en fazla karşılayan” does not clearly say that the coin's value is at or below the fee; “ücreti karşılamak” normally means having enough to cover it. “Bu çizgiyi yeni aşan” can then suggest crossing above the threshold, the opposite direction.",
+   "fix": "Her imza türü ve ücret oranı için, değeri o türden bir girdiyi bir işleme eklemenin ücretine (ücret oranı çarpı girdinin sanal boyutu) eşit ya da bu ücretten düşük olan coin'lerin payı hesaplanır. Son karşılaştırmada “bu çizgiyi yeni aşan” yerine “bu koşulu yeni karşılayan” yazın.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F91",
+   "severity": "critical",
+   "segment": 398,
+   "problem": "“Bir bloktaki harcanmamış çıktı kümesi” can be read as the unspent outputs in that block. The source refers to the full unspent-output set as it stood at one block.",
+   "fix": "Hesaplama, belirli bir blok itibarıyla mevcut olan harcanmamış çıktı kümesine dayanır ve her coin için maliyet tek bir sabit ücret oranıyla hesaplanır.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F92",
+   "severity": "major",
+   "segment": 398,
+   "problem": "“Bu coin'lerin içerdiği toplam bitcoin payı” leaves the denominator unclear, and “tüm coin'ler Taproot olarak ya da kendi mevcut türüyle fiyatlandığında” can sound like market pricing. The denominator is all bitcoin, and the comparison varies the type used to calculate each coin's input cost.",
+   "fix": "Ayrıca bu coin'lerde bulunan bitcoin miktarının toplam bitcoin miktarı içindeki payı ve tüm coin'ler için maliyet Taproot türüne göre ya da her coin'in kendi mevcut türüne göre hesaplandığındaki duruma kıyasla bu koşulu yeni karşılayan coin'lerin payı verilir.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F93",
+   "severity": "major",
+   "segment": 402,
+   "problem": "“Varsayılan bir harcama düzeni” can read as a default spending pattern. The limitation is that the calculation assumes a particular layout for the transaction that spends the coin.",
+   "fix": "Tek bir sabit ücret oranı, taslak imza boyutları ve coin'i harcayan işlemin yapısına ilişkin bir varsayım kullanılır.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F94",
+   "severity": "major",
+   "segment": 422,
+   "problem": "“Komşu blok yaşları” can mean the ages of neighboring blocks. The comparison is with coins spent after a slightly shorter or longer interval from creation.",
+   "fix": "Oluşturulduktan altı ya da yedi blok sonra harcanan coin'lerin sayısı, bu aralığın hemen öncesinde ve sonrasında harcanan coin'lerin sayılarına bakılarak beklenen sayıyı ne kadar aştı? Fark yüzde puan olarak verilir.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F95",
+   "severity": "major",
+   "segment": 424,
+   "problem": "The last two sentences define the same placebo age twice, first using “harcanmaların yoğunlaşması” and then “yığılma.” The conflicting terminology makes one criterion look like two.",
+   "fix": "Son iki cümleyi tek cümleyle değiştirin: “Plasebo yaşı, coin'lerin harcanmasında yoğunlaşma beklenmeyen blok yaşıdır.”",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F96",
+   "severity": "major",
+   "segment": 428,
+   "problem": "“Tek bir büyük ölçekli otomatik harcama sistemi” changes one spender into one system, which could be used by many spenders. The limitation is that the activity of a single spender can create the observed concentration.",
+   "fix": "Tek bir aktör, büyük ölçekli otomatik coin harcamalarıyla yoğunlaşma yaratabilir.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -780,6 +868,37 @@
     458,
     527,
     533
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "08f39ea159f63b209dd7a9e6888cd588e13fac67cce5e676b67c6e295df89777",
+   "date": "2026-12-28",
+   "segments": 21,
+   "delta": [
+    193,
+    194,
+    196,
+    198,
+    202,
+    204,
+    314,
+    317,
+    321,
+    326,
+    327,
+    331,
+    335,
+    396,
+    398,
+    402,
+    421,
+    422,
+    424,
+    428,
+    454
    ],
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-28",
@@ -1100,7 +1219,7 @@
   "05f1d458f9ff",
   "085c1abf5ed5",
   "14aab18371ed",
-  "69b6ed3cbe20",
+  "bcdee80463a2",
   "ff50b687e042",
   "a29a14ad7ef1",
   "cda9dcbd6cc1",
@@ -1207,7 +1326,7 @@
   "53e68df2899b",
   "ec4331c56952",
   "fa9213d81a73",
-  "69b6ed3cbe20",
+  "4b3e90e69467",
   "2f91cddba45f",
   "a29a14ad7ef1",
   "e5a29c324456",
@@ -1456,6 +1575,50 @@
     "F83",
     "F84",
     "F85"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    193,
+    194,
+    196,
+    198,
+    202,
+    204,
+    314,
+    317,
+    321,
+    326,
+    327,
+    331,
+    335,
+    396,
+    398,
+    402,
+    421,
+    422,
+    424,
+    428,
+    454
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 15148,
+   "tokens_out": 6532,
+   "cost_usd": 0.0478,
+   "verdict": "Only after the fixes below. The translation is not ready to publish as a labelled translation: segment 398 obscures both the fee threshold and the population measured, and several other segments could mislead readers about what was counted or how a limitation applies.",
+   "findings": [
+    "F86",
+    "F87",
+    "F88",
+    "F89",
+    "F90",
+    "F91",
+    "F92",
+    "F93",
+    "F94",
+    "F95",
+    "F96"
    ]
   }
  ]

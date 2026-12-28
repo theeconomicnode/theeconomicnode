@@ -1,8 +1,8 @@
 {
  "page": "/questions/six-confirmations/",
  "lang": "id",
- "translation_sha256": "db9d1116c6011d87f1ae1cbdc2d0e2c2872687a8790e2d82d579d29c70fa4d56",
- "source_sha256": "87dbfaae76c651fe7c87069f8e76188e9bf80a49f3b4911fdecea2ce7dcb8965",
+ "translation_sha256": "e8ffbd9144f7df9bfb2c41bf1f93d8c1a5286c0475b4b24958550ae0729af6ff",
+ "source_sha256": "1cc568135c606465e07d91377707a6fe4f3a6ecd4a91b8e3218b652cf27a2759",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -135,6 +135,46 @@
    "problem": "“Lihat ukuran” leaves readers guessing what is being sized. The link refers to the available scales of commissioned analysis.",
    "fix": "<a href=\"/work-with-us/\">Lihat pilihan skala analisis dan contoh pertanyaan</a>",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Sejam” drops “about,” making the one-hour timing sound exact.",
+   "fix": "sekitar satu jam (enam hingga tujuh blok) setelah tiba",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Daripada sebelum atau sesudahnya” drops “just” on both sides. The comparison is with times immediately before and after the roughly one-hour mark, not with all earlier or later times.",
+   "fix": "daripada sesaat sebelum atau sesaat sesudah waktu itu",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Kemudian, sebagian besar hilang” omits that years passed and leaves it unclear what mostly disappeared. The English refers to the excess in the number of coins spent, not to the coins themselves.",
+   "fix": "Bertahun-tahun kemudian, sebagian besar selisih jumlah koin itu sudah hilang.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “dibelanjakan” can be read as spending on purchases. The page explains elsewhere that it means the coins were moved, but that explanation does not travel with the description.",
+   "fix": "dibelanjakan (dipindahkan)",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Pengelompokan data yang berbeda” limits the offer to regrouping the data. A “different cut of the data” can also mean selecting a different subset.",
+   "fix": "Ingin hal ini diuji untuk periode lain atau pada bagian data yang dipilih dengan cara berbeda?",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -199,17 +239,33 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "db9d1116c6011d87f1ae1cbdc2d0e2c2872687a8790e2d82d579d29c70fa4d56",
+   "date": "2026-12-28",
+   "segments": 6,
+   "delta": [
+    2,
+    8,
+    9,
+    13,
+    14,
+    15
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "27c033062ae7",
-  "a5dbaeee794a",
+  "272abc845b7e",
   "07674c4c87b2",
   "831a0d1022af",
   "6a2108f56d92",
   "1da8b349f3de",
   "e82f698f67e5",
-  "9442d6fd3d44",
+  "959d5678517c",
   "4ef529c93f7d",
   "08fedda0e84e",
   "645a29a2ee0b",
@@ -245,6 +301,29 @@
     "F12",
     "F13",
     "F14"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    9,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12194,
+   "tokens_out": 2530,
+   "cost_usd": 0.0248,
+   "verdict": "Only after the fixes below. The description changes the timing and comparison of the finding and obscures what later mostly disappeared. The offer also narrows a different cut of the data to a different grouping.",
+   "findings": [
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19"
    ]
   }
  ]

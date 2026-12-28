@@ -23,3 +23,16 @@ Only after the fixes below. The translation should preserve the scope of the con
 
 - Segment 18: The English can refer either to early-stage investing in Bitcoin companies and technology companies or to early investing in Bitcoin itself as well as in technology companies. The translation takes the first reading.
 - Segment 24: The exact referent of “when” in “the proof shows when” is not explicit in the English.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [5, 24, 37, 44] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The Indonesian should distinguish when the proof was recorded from when the plan came into existence, name what readers can verify, and make clear that Bitcoin’s public record is the evidence used to test claims.
+
+- **F6** (critical, segment 24): “Bukti itu menunjukkan kapan rencana tersebut ada” makes the timestamp sound as though it dates the plan itself. It shows when the proof was recorded, not when the plan was first written or locked.  
+  Proposed fix: bukti itu menunjukkan kapan bukti tersebut dicatat di buku besar;
+- **F7** (major, segment 24): “Cara memverifikasinya” leaves readers unsure whether the methods explain how to verify a timestamp, the test run, or the stated order of events. “Verify one” refers to an individual timestamp.  
+  Proposed fix: <a href="/methods/">Metode kami</a> menjelaskan cara memverifikasi cap waktu.
+- **F8** (major, segment 37): “Menguji apa yang dikatakan orang tentang ekonomi Bitcoin terhadap catatan publiknya” is an awkward literal rendering of “test … against” that obscures the role of the public record as the evidence used to assess what people say.  
+  Proposed fix: Kami menguji pernyataan orang tentang ekonomi Bitcoin berdasarkan catatan publik Bitcoin, dan kami mencantumkan sumber data serta karya terdahulu yang kami gunakan.

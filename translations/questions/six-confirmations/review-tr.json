@@ -1,8 +1,8 @@
 {
  "page": "/questions/six-confirmations/",
  "lang": "tr",
- "translation_sha256": "21d17fd1d76c0f35a73cf4b7c5a3df2e3ab49a7aac6404bddcca60a85f2b41b4",
- "source_sha256": "87dbfaae76c651fe7c87069f8e76188e9bf80a49f3b4911fdecea2ce7dcb8965",
+ "translation_sha256": "5d9a7f91ff20a4b6c1e7735c94737da47e9339ebe53fc588c58825d5a9d62d96",
+ "source_sha256": "1cc568135c606465e07d91377707a6fe4f3a6ecd4a91b8e3218b652cf27a2759",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -96,6 +96,38 @@
    "problem": "“Boyutlara” is a literal rendering of “sizes” that does not clearly refer to analysis offerings with different scopes.",
    "fix": "<a href=\"/work-with-us/\">Farklı kapsamlardaki analizleri ve örnek soruları inceleyin</a>",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Daha çok harcandı” ifadesi, harcanan coin sayısı yerine harcanan bitcoin miktarının veya harcama sıklığının arttığı izlenimini veriyor. “Öncesine veya sonrasına” da karşılaştırmanın hemen önceki ve hemen sonraki zaman aralıklarıyla yapıldığını belirtmiyor.",
+   "fix": "2015–2018 döneminde, blokzincirde kayda geçtikten yaklaşık bir saat (altı ila yedi blok) sonra harcanan bitcoin coin'lerinin sayısı, bu zaman aralığının hemen öncesinde veya hemen sonrasında harcananların sayısından fazlaydı.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Yıllar sonra çoğu yoktu” ifadesi, coin'lerin çoğunun ortadan kaybolduğu şeklinde okunabilir. İngilizce, karşılaştırmada görülen sayı farkının büyük bölümünün ortadan kalktığını söylüyor.",
+   "fix": "Yıllar sonra bu sayı farkının büyük bölümü ortadan kalkmıştı.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 2,
+   "problem": "Tek başına gösterilen açıklamada “bitcoin coin'leri” ayrı bitcoin parçalarını ifade edecek şekilde açıklanmıyor; “harcandı” ise ödeme yapıldığı izlenimini verebilir.",
+   "fix": "Düzeltilen ilk cümlede “harcanan (yani blokzincirde taşınan)” ve “bitcoin coin'lerinin (ayrı bitcoin parçalarının)” ifadelerini kullanın.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Daha çok coin geldikten” ifadesi, daha fazla coin'in geldiği şeklinde okunuyor; “daha sık harcandı” ise ölçülen sonucu bir sıklık olarak veriyor. İngilizce, belirtilen zaman aralıklarında harcanan coin sayılarını karşılaştırıyor.",
+   "fix": "2015'ten 2018'e kadar, blokzincirde kayda geçtikten yaklaşık bir saat (altı ila yedi blok) sonra harcanan coin'lerin sayısı, bu zaman aralığının hemen öncesinde ya da hemen sonrasında harcananların sayısından fazlaydı.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -154,17 +186,30 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "21d17fd1d76c0f35a73cf4b7c5a3df2e3ab49a7aac6404bddcca60a85f2b41b4",
+   "date": "2026-12-28",
+   "segments": 3,
+   "delta": [
+    2,
+    8,
+    15
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "27c033062ae7",
-  "a5dbaeee794a",
+  "272abc845b7e",
   "07674c4c87b2",
   "831a0d1022af",
   "6a2108f56d92",
   "1da8b349f3de",
   "e82f698f67e5",
-  "9442d6fd3d44",
+  "959d5678517c",
   "4ef529c93f7d",
   "08fedda0e84e",
   "645a29a2ee0b",
@@ -194,6 +239,25 @@
     "F7",
     "F8",
     "F9"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12197,
+   "tokens_out": 2422,
+   "cost_usd": 0.0243,
+   "verdict": "Çeviri, ancak aşağıdaki düzeltmelerden sonra çeviri olarak etiketlenip yayımlanabilir. Açıklama ve gövde metni, ölçülen şeyin harcanan coin sayısı olduğunu açıkça belirtmeli; açıklama ayrıca karşılaştırılan zaman aralıklarını ve yıllar sonra azalan şeyin ne olduğunu doğru aktarmalıdır.",
+   "findings": [
+    "F10",
+    "F11",
+    "F12",
+    "F13"
    ]
   }
  ]

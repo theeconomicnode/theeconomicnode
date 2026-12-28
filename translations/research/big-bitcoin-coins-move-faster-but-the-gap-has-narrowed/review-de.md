@@ -42,3 +42,30 @@ Segments [98] only; the rest of the page keeps the review above. gpt-6.2-sol (Op
 Yes. The revised segment is faithful enough to publish as a labelled translation.
 
 None.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 3, 14, 15, 16, 43, 73, 272, 319, 322, 332, 353, 383] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The main publication blockers are wording that obscures what the frequency ratios measure and wording that makes a possible transaction mechanism sound more certain than the English does.
+
+- **F11** (critical, segment 2): “Der Abstand fiel laut Schätzung von 54-mal … auf 6,5-mal” does not clearly say that these are ratios of spending frequencies for large versus small coins. It also drops the attribution in “our estimate.”  
+  Proposed fix: Doch nach unserer Schätzung ging das Verhältnis zurück: 2014–19 wurden große Bitcoin-Coins 54-mal so oft ausgegeben wie kleine, 2023–25 6,5-mal so oft.
+- **F12** (major, segment 14): The opening explains “Coin” but does not gloss “ausgegeben.” A reader can take it to mean that a payment was made, whereas a coin also counts as spent when a transaction moves the bitcoin without paying anyone.  
+  Proposed fix: After “Ein Coin ist ein separates Stück Bitcoin, das noch nicht ausgegeben wurde.” insert: “Ausgegeben heißt hier: Der Coin wird in einer Transaktion verbraucht, auch wenn damit niemand bezahlt wird.”
+- **F13** (major, segment 15): “Zwei Zählweisen nicht übereinstimmen” can mean that the counting methods differ. The English gives a different reason for omitting those years: the two counts yielded different results.  
+  Proposed fix: Die mittleren Jahre lassen wir aus, weil zwei Zählungen für diese Jahre unterschiedliche Ergebnisse liefern.
+- **F14** (critical, segment 16): “18-mal pro Jahr ausgegeben, Bitcoin für Bitcoin” does not identify the denominator in German and can be read as saying that individual coins were spent about 18 times a year.  
+  Proposed fix: Auch 2026 war die Umschlagshäufigkeit bei großen Coins geringer. Bis zum 8. Dezember entsprach die aus großen Coins ausgegebene Bitcoin-Menge aufs Jahr gerechnet etwa dem 18-Fachen der Bitcoin-Menge im Bestand dieser Größenklasse. Das lag nahe am Wert für 2023–25.
+- **F15** (major, segment 73): “Die Menge in Coins” does not clearly name what grew. The question is about the bitcoin in the specified size range, not the number of coins in that range.  
+  Proposed fix: Warum wuchs der Bitcoin-Bestand in Coins von 0,001 bis 1 BTC zwischen 2016 und 2025 so stark?
+- **F16** (major, segment 272): “Geschätzt mit einer Linie durch alle acht Größen, wurde Bitcoin … ausgegeben” makes it sound as though the spending itself was estimated with the line. The line estimates the frequency ratio, with spending measured relative to the bitcoin in the respective size groups.  
+  Proposed fix: Die Schätzung anhand einer einzigen Linie durch alle acht Größenbänder ergibt: Bezogen auf den jeweiligen Bitcoin-Bestand wurde Bitcoin aus den größten Coins 2014–19 etwa 54-mal so oft ausgegeben wie aus den kleinsten, 2020–22 38-mal und 2023–25 6,5-mal.
+- **F17** (critical, segment 319): In “können große Coins entstehen, die dann schnell ausgegeben werden,” only the creation is explicitly conditional. The relative clause makes quick spending sound like what then happens, rather than something that can happen.  
+  Proposed fix: … können große Coins entstehen und kurz darauf ausgegeben werden.
+- **F18** (critical, segment 319): “Das zeigt nicht, dass der Aufbau einen Teil des Abstands … verursacht” does not clearly retain the scope of “any of the gap”: the check does not establish any causal contribution to the frequency gap.  
+  Proposed fix: Das zeigt nicht, dass der Aufbau von Transaktionen überhaupt zu dem Unterschied beiträgt, wie oft Coins ausgegeben werden.
+- **F19** (major, segment 319): “Mit nur einem Coin als Input” specifies an input-side restriction that “one-coin sends” does not explicitly state. That choice changes which transactions the reader understands to be in the subset.  
+  Proposed fix: Use “bei den einfachsten Sendevorgängen mit nur einem Coin” unless the study defines “one-coin sends” elsewhere as transactions with exactly one input.
+- **F20** (major, segment 383): “Bis 2023–25 dann weit seltener” can be read as saying the lower frequency lasted until that period. The English compares the frequency in 2020–22 with the much lower frequency reached by 2023–25.  
+  Proposed fix: Große Bitcoin-Coins wurden 2023–25 weit seltener ausgegeben als 2020–22.

@@ -1,8 +1,8 @@
 {
  "page": "/glossary/",
  "lang": "pt-BR",
- "translation_sha256": "665d75d8a1d0b4d0e4b7b2c57ef3189121ac921c776ffdbc3aeefe2b9cf776f8",
- "source_sha256": "f1f2ebb2cd4baafb973b3b557e7691e00a8920ebd1c73b36ff131b0d0d40f8c0",
+ "translation_sha256": "17deec3843c45df378f70f26c90692090b1dea7215ede7d9b0e66bf7d679d46f",
+ "source_sha256": "443f740c2ce88122dbe2c4b154c557ed13e11165f30bc0458457764c1ebdadec",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -722,6 +722,86 @@
    "problem": "“Pontos de corte sobre o espaço do bloco” does not clearly convey that the cutoffs are weighted by the amount of block space transactions occupy, rather than based on an unweighted count of transactions.",
    "fix": "Mostra as taxas por byte oferecidas pelo espaço de bloco, não o total que cada usuário pagou. Os limites das faixas mais barata e mais cara são definidos pelo espaço de bloco ocupado pelas transações; por isso, uma transação grande tem mais peso que uma pequena.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F95",
+   "severity": "major",
+   "segment": 193,
+   "problem": "“Parcela do total de bitcoin” leaves out what makes this the “held share”: it is the share of bitcoin in coins that have not yet been spent. The heading can be read as referring to the total supply without that distinction.",
+   "fix": "Razão entre a parcela das taxas e a parcela do total de bitcoin em moedas ainda não gastas, por faixa de valor das moedas de bitcoin<a class=\"perm\" href=\"#fee-share-to-held-share-ratio\" aria-label=\"Link to Fee share to held share, by coin size\">#</a>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F96",
+   "severity": "major",
+   "segment": 194,
+   "problem": "“Parcela detida” does not say what the share is of, and “tamanho de moeda” can be read as physical size rather than value in bitcoin. The accessible link label should name the same measure as the heading.",
+   "fix": "Link para Razão entre a parcela das taxas e a parcela do total de bitcoin em moedas ainda não gastas, por faixa de valor das moedas de bitcoin",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F97",
+   "severity": "major",
+   "segment": 313,
+   "problem": "“Proporção multisig revelada” leaves “multisig” unexplained and makes it sound as if the proportion itself was revealed, rather than the spending rule. “Tamanho de moeda” also fails to identify bitcoin value as the basis for the groups.",
+   "fix": "Link para Por faixa de valor das moedas de bitcoin: proporção em que se revelou uma regra de assinatura com várias chaves",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F98",
+   "severity": "major",
+   "segment": 314,
+   "problem": "The category label “Gasto” can read as an expense or purchase. Here “Spending” refers to moving coins on the blockchain, whether or not anyone was paid.",
+   "fix": "Movimentação de moedas de bitcoin · Registro <a href=\"/methods/measures/#revealed-multisig-share-by-coin-size\">versão 1</a>, 22 de dezembro de 2026",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F99",
+   "severity": "major",
+   "segment": 317,
+   "problem": "“Cada ocorrência” leaves the counting unit unclear: it could refer to each multisig pattern observed. “Each spend counts once” specifies that each single-coin spend counts once.",
+   "fix": "Cada transação que gasta uma única moeda conta uma vez.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F100",
+   "severity": "critical",
+   "segment": 321,
+   "problem": "“O total de bitcoin de um detentor” narrows the limitation to a holder’s entire bitcoin balance. The English distinguishes a coin from an economic holding, not just from the sum of a holder’s holdings.",
+   "fix": "Uma moeda de bitcoin não é o mesmo que uma posição em bitcoin, e só se veem as moedas gastas.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F101",
+   "severity": "major",
+   "segment": 394,
+   "problem": "“Moedas que custam mais para acrescentar” does not say that the coins are pieces of bitcoin or that the cost is for adding them as transaction inputs. Unlike the visible heading, the accessible label leaves both points unclear.",
+   "fix": "Link para Proporção de moedas de bitcoin cujo custo de inclusão como entrada em uma transação supera o valor que contêm",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F102",
+   "severity": "critical",
+   "segment": 398,
+   "problem": "“Valor de taxa” and “uma única taxa fixa” can mean a fixed fee amount. The measure instead varies the fee rate and values each coin at one fixed rate. “Taxa por unidade de tamanho” should also use the glossary term, as in segment 396.",
+   "fix": "Use “Para cada tipo de assinatura e taxa por byte”, “(taxa por byte multiplicada pelo tamanho virtual da entrada)” and “com cada moeda avaliada a uma única taxa por byte fixa”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F103",
+   "severity": "critical",
+   "segment": 398,
+   "problem": "“Passa pela primeira vez dessa linha” suggests a first crossing over time. “Newly past that line” identifies coins that meet the threshold under the scenario being evaluated but not under the comparison scenario.",
+   "fix": "e a proporção de moedas que passam a atender ao critério em relação a cada cenário de referência: avaliar todas como Taproot ou avaliar cada uma segundo seu tipo atual.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F104",
+   "severity": "major",
+   "segment": 421,
+   "problem": "The category label “Gasto” can read as an expense or purchase, but the measure counts coins moved on the blockchain, not purchases.",
+   "fix": "Movimentação de moedas de bitcoin · Registro <a href=\"/methods/measures/#six-confirmation-bunching\">versão 1</a>, 21 de dezembro de 2026",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -846,6 +926,37 @@
     458,
     527,
     533
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "665d75d8a1d0b4d0e4b7b2c57ef3189121ac921c776ffdbc3aeefe2b9cf776f8",
+   "date": "2026-12-28",
+   "segments": 21,
+   "delta": [
+    193,
+    194,
+    196,
+    202,
+    204,
+    312,
+    313,
+    314,
+    317,
+    321,
+    329,
+    335,
+    393,
+    394,
+    396,
+    398,
+    400,
+    402,
+    419,
+    420,
+    421
    ],
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-28",
@@ -1166,7 +1277,7 @@
   "05f1d458f9ff",
   "085c1abf5ed5",
   "14aab18371ed",
-  "69b6ed3cbe20",
+  "bcdee80463a2",
   "ff50b687e042",
   "a29a14ad7ef1",
   "cda9dcbd6cc1",
@@ -1273,7 +1384,7 @@
   "53e68df2899b",
   "ec4331c56952",
   "fa9213d81a73",
-  "69b6ed3cbe20",
+  "4b3e90e69467",
   "2f91cddba45f",
   "a29a14ad7ef1",
   "e5a29c324456",
@@ -1523,6 +1634,49 @@
     "F92",
     "F93",
     "F94"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    193,
+    194,
+    196,
+    202,
+    204,
+    312,
+    313,
+    314,
+    317,
+    321,
+    329,
+    335,
+    393,
+    394,
+    396,
+    398,
+    400,
+    402,
+    419,
+    420,
+    421
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14560,
+   "tokens_out": 7240,
+   "cost_usd": 0.0508,
+   "verdict": "Only after the fixes below. The main issues are the fee-rate unit and the comparison with baseline scenarios in segment 398, and wording that obscures what is counted or what an accessibility link points to.",
+   "findings": [
+    "F95",
+    "F96",
+    "F97",
+    "F98",
+    "F99",
+    "F100",
+    "F101",
+    "F102",
+    "F103",
+    "F104"
    ]
   }
  ]

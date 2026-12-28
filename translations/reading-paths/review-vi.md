@@ -89,3 +89,26 @@ Only after the fixes below. Several passages change what was measured, what the 
   Proposed fix: <b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu kiểm tra câu hỏi này: Nếu dùng loại chữ ký mới trên Bitcoin, phí để đưa một coin chứa ít bitcoin vào giao dịch có cao hơn lượng bitcoin trong coin đó không?
 - **F35** (critical, segment 66): “Mọi người sẽ làm gì” shifts from any individual’s hypothetical response to what people generally will do. “Phí sẽ phản ứng ra sao” likewise leaves the fee response in the future rather than tying it to the hypothetical change.  
   Proposed fix: <b>Điều nghiên cứu không cho thấy:</b> ai sở hữu các coin, hay nếu Bitcoin áp dụng loại chữ ký mới thì bất kỳ ai sẽ làm gì hoặc phí sẽ thay đổi ra sao.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [29, 32, 33, 34, 35, 50, 56, 57, 59, 60, 61, 64, 65, 66] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The translation needs to distinguish shares of the total amount of bitcoin from shares of the coin count, and preserve the scope of several findings and limitations.
+
+- **F36** (critical, segment 33): “Không hiện rõ trong dữ liệu” suggests that some locks may be visible but unclear. “Some may be hidden” allows that they may not be visible in the data at all.  
+  Proposed fix: Replace the final clause with “một số cơ chế khóa như vậy có thể không hiện ra trong dữ liệu.”
+- **F37** (critical, segment 35): “Không phải là thước đo tài sản” says that coin size is not a measure of wealth. The English makes the narrower point that the amount in a coin is not anyone’s wealth; it uses “not a measure” only for the lock and safety.  
+  Proposed fix: <b>Điều nghiên cứu không cho thấy:</b> Lượng bitcoin trong một coin không đồng nghĩa với toàn bộ tài sản của bất kỳ ai, và cơ chế khóa của coin đó không phải là thước đo mức độ an toàn của coin.
+- **F38** (major, segment 50): “Nhóm có mức phí trên mỗi đơn vị thấp nhất” specifies a single lowest-fee group. “At the cheap end” locates the largest percentage rise among low fee rates without specifying such a group.  
+  Proposed fix: Replace the final clause with “mức tăng tính theo phần trăm lớn nhất ở các mức đơn giá phí thấp.”
+- **F39** (major, segment 57): “Một giờ sau khi đến” reads like a literal arrival with no destination and obscures the starting point of the one-hour interval. Segment 56 renders the same event as “xuất hiện trên Bitcoin.”  
+  Proposed fix: <b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu xem xét liệu bitcoin có được chi tiêu với tần suất cao bất thường vào thời điểm một giờ sau khi xuất hiện trên Bitcoin hay không, và liệu hiện tượng đó có kéo dài hay không.
+- **F40** (major, segment 59): In the standalone title, “tỷ trọng của chúng trong toàn bộ bitcoin” leaves readers to guess whether the comparison is with the number of coins or with the amount of bitcoin they contain. The English specifies value.  
+  Proposed fix: Replace the bracketed title with “[Trên Bitcoin, tỷ trọng phí gán cho các coin chứa ít bitcoin cao hơn nhiều so với tỷ trọng bitcoin nằm trong các coin này]”.
+- **F41** (critical, segment 60): “Tỷ trọng của các coin đó trong toàn bộ bitcoin” does not make clear what the 60-to-140 comparison uses as its denominator: the share of the total amount of bitcoin contained in those coins, not their share of the coin count.  
+  Proposed fix: Trên Bitcoin, trong năm năm được kiểm tra thuộc giai đoạn 2018–25, tỷ trọng phí gán cho các coin chứa dưới 0,01 bitcoin gấp khoảng 60 đến 140 lần tỷ trọng của lượng bitcoin trong các coin đó so với tổng lượng bitcoin.
+- **F42** (major, segment 61): “Tỷ trọng của chúng trong toàn bộ bitcoin” can be read as a share based on the number of coins, changing the comparison the research question asks about.  
+  Proposed fix: <b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu kiểm tra câu hỏi này: Trên Bitcoin, tỷ trọng phí gán cho các coin chứa dưới 0,01 bitcoin có lớn hơn tỷ trọng bitcoin nằm trong các coin đó không?
+- **F43** (critical, segment 66): “Nếu Bitcoin áp dụng loại chữ ký mới” adds a condition about adoption by Bitcoin. The English limits what the modeled scenario can tell us about people’s actions and fee responses without making that limitation conditional on network adoption.  
+  Proposed fix: <b>Điều nghiên cứu không cho thấy:</b> người ta sẽ làm gì, ai sở hữu các coin, hay phí sẽ thay đổi ra sao.

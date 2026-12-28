@@ -51,3 +51,42 @@ Only after the fixes below. The two chart texts need to preserve the scope of th
   Proposed fix: 同じブロックと同じ二週間の難易度期間を使い、ここでは難易度がリセットされる時点でブロックの生成ペースが落ちたかどうかと、タイムスタンプにずれがあったかどうかを検定しました。
 - **F15** (major, segment 118): 「毎週月曜日に…短いメールをお送りします」 retains the schedule but omits the explicit promise of one email each Monday.  
   Proposed fix: 毎週月曜日に、その週の新しいビットコイン研究をお知らせする短いメールを一通お送りします。
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 3, 15, 16, 27, 33, 44, 46, 48, 49, 50, 61, 72, 118, 211, 232] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.06.
+
+Only after the fixes below. Several standalone texts blur the distinction between when a block was generated and the time recorded on it. The translation also needs to keep the pre-set thresholds distinct from measured effects and make clear that the 49 periods belong to one subgroup.
+
+- **F16** (major, segment 2): In this standalone description, 「減速やブロックの日時の遅れ」 does not say what slowed down and can make a later recorded time sound like a delay in producing the block. 「個別の効果」 also does not clearly convey effects confined to isolated cases.  
+  Proposed fix: 2009-2026 年のビットコインについて、二週間ごとの期間を 235 回分調べました。ブロック生成の減速も、ブロックに記録された時刻の遅れも、平均で意味を持つほど大きなものは見つかりませんでした。小さな効果や、限られた事例での効果は否定できません。
+- **F17** (major, segment 15): 「期間の中ほどでの同じ比較」 says the same comparison was repeated. The English specifies a mid-period check, not that it was the same comparison. 「最終日は……遅い」 also leaves unclear that the 1.6% refers to the pace of block generation.  
+  Proposed fix: 検定した期間の平均では、期間の中ほどのチェックに基づいて調整すると、各二週間の最終日のブロック生成ペースは、それ以前の日々から見込まれるペースより 1.6% 遅いだけでした。5% の減速なら意味を持つ大きさでした。
+- **F18** (critical, segment 16): 「意味を持つとしたのは 600 秒です」 states the threshold but does not make clear, as “we had said” does, that it had already been stated before the result.  
+  Proposed fix: 一方、600 秒なら意味を持つと、あらかじめ示していました。
+- **F19** (major, segment 27): 「ブロックは……14日間で最も遅い日でした」 makes blocks the subject of “was the slowest day” and leaves the 1.4% open to being read as a delay in the blocks rather than a slower generation pace.  
+  Proposed fix: 検定した二週間ごとの期間を平均すると、ビットコインのブロック（トランザクションのまとまり）が生成されるペースは、14 日間のうち 14 日目が最も遅く、通常より 1.4% 遅くなっていました。破線は差の大きさの目安にすぎません。
+- **F20** (major, segment 33): 「ブロックは……14日間で最も遅い日でした」 makes blocks the subject of “was the slowest day” and leaves the 1.4% open to being read as a delay in the blocks rather than a slower generation pace.  
+  Proposed fix: 検定した二週間ごとの期間を平均すると、ビットコインのブロック（トランザクションのまとまり）が生成されるペースは、14 日間のうち 14 日目が最も遅く、通常より 1.4% 遅くなっていました。破線は差の大きさの目安にすぎません。
+- **F21** (major, segment 44): 「最終日がわずかに遅い」 can mean that the final day fell slightly later. The English says activity on that day was slightly slower.  
+  Proposed fix: 意外だったのは、最終日のブロック生成ペースがわずかに遅いだけだったことです
+- **F22** (major, segment 46): 「最終日が上がりやすくなります」 leaves the quantity that would rise unspecified. A reader could take it to mean a higher block generation pace, the opposite of the slowdown represented by a higher plotted value.  
+  Proposed fix: リセット前にブロック生成のペースが落ちたとすれば、最終日の値は遅い側にずれやすくなるはずです。ただし、そのずれの一部は傾向を表す直線にも反映されます。
+- **F23** (major, segment 48): 「ビットコインの最後のブロックの日時は……遅れていました」 can be read as saying that Bitcoin's final block arrived late. The chart title refers to the time recorded on the last block of each tested period.  
+  Proposed fix: ビットコインの二週間ごとの期間を調べると、各期間の最後のブロックに記録された時刻は、平均で予想よりわずかに後でした
+- **F24** (major, segment 49): 「ブロックの日時が予想より遅れた秒数」 can be read as the number of seconds by which the block itself arrived late. The metric uses the time recorded on the block.  
+  Proposed fix: 検定した二週間ごとの期間について、各期間の最後のブロックに記録された時刻が予想より何秒後だったかを、年のまとまりごとに平均した値
+- **F25** (critical, segment 50): 「影響が出る大きさ」 turns the 600-second threshold for what would matter into a claim about when an effect occurs. 「ブロックの日時は……遅くなっていました」 also blurs the distinction between the recorded time and the time the block was produced.  
+  Proposed fix: 棒グラフ。各二週間を締めくくるブロックに記録された時刻は、平均で予想より後でした。2012 年までは 35 秒、2013 年から 2017 年は 73 秒、2018 年から 2021 年は 32 秒、2022 年から 2026 年は 131 秒です（年の区切りはおおよそです）。600 秒の破線は、どの程度のずれなら意味を持つかの基準を示します。
+- **F26** (critical, segment 61): 「影響が出る大きさ」 turns the 600-second threshold for what would matter into a claim about when an effect occurs. 「ブロックの日時は……遅くなっていました」 also blurs the distinction between the recorded time and the time the block was produced.  
+  Proposed fix: 棒グラフ。各二週間を締めくくるブロックに記録された時刻は、平均で予想より後でした。2012 年までは 35 秒、2013 年から 2017 年は 73 秒、2018 年から 2021 年は 32 秒、2022 年から 2026 年は 131 秒です（年の区切りはおおよそです）。600 秒の破線は、どの程度のずれなら意味を持つかの基準を示します。
+- **F27** (major, segment 72): 「あらかじめ定めた 600 秒の破線」 makes the dashed line, rather than the 600-second magnitude, sound pre-set. 「ある年のまとまりの平均」 can sound like an average of years; each bar averages the measured time differences for periods in one group of years, and that group was not tested separately.  
+  Proposed fix: <b>図の読み方：</b>どの棒も、あらかじめ定めた基準の 600 秒を示す破線をはるかに下回っています。各棒は、検定に使った半分のデータについて、ひとまとまりの年に含まれる期間の時刻のずれを平均したものです。年のまとまりごとの検定はしていません。もう半分のデータでは数値が異なりました（2022–26 年は −12 秒）。
+- **F28** (critical, segment 211): 「検定に使った半分のデータ（49 期間）」 attaches the 49 periods to the entire tested half. It is the count for the 2018–2021 subgroup within that half.  
+  Proposed fix: 検定に使った半分のデータのうち、この時代に当たる 49 期間では、H1 の指標で測った最終日のブロック生成ペースは、調整後の平均で、それ以前の日々の傾向より 5.1% 遅くなっていました。
+- **F29** (critical, segment 211): 「時代ごとに見ると推定値のばらつきが大きく」 suggests that estimates vary substantially across eras. “Single eras are noisy” is a limitation on the precision of an estimate for any one era, not a finding about differences across eras.  
+  Proposed fix: 個々の時代の推定値には不確かさが大きく、確認的な結果は、検定対象の全期間をまとめた検定の結果です。
+- **F30** (major, segment 211): 「探索の半分」 can mean half of the exploration. The comparison concerns the half of the data used for exploration.  
+  Proposed fix: ここで示した時代別の比較、探索に使った半分のデータに関する比較、最後の 12 ブロックを使った比較は、いずれも記述的なもので、頑健性の検定ではありません。
+- **F31** (major, segment 232): 「意味を持つ大きさ（100%）」 can be read as saying that a 100% change is the threshold, rather than that 100% represents reaching the threshold. 「データの両方の半分」 also obscures that the comparison is shown separately for each half.  
+  Proposed fix: 意味を持つ大きさの基準を 100% とし、各結果がその基準にどれだけ近かったかを、二つに分けたデータのそれぞれについて示しています。

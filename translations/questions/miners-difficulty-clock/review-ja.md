@@ -54,3 +54,16 @@ Only after the fixes below. The description needs to make clear what was average
   Proposed fix: 短い方法ノート
 - **F17** (critical, segment 16): 「遅らせることができました」 presents the miners’ ability to slow block production as established. The English title raises it as a possibility and then asks whether they acted on it.  
   Proposed fix: [ビットコインのマイナーは、協力すればブロックの生成を遅らせられるかもしれません。実際にそうしたのでしょうか]
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 13, 14, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The description and the findings paragraph need to distinguish a slowdown in the rate at which blocks were found from a delay in an individual block, and the 74-second result needs to refer unambiguously to the time on the timestamp.
+
+- **F18** (major, segment 2): In this standalone description, 「ブロックの生成に無視できないほどの遅れ」 can be read as a delay in the arrival of an individual block. The English reports no meaningful slowdown in the average pace at which blocks were found.  
+  Proposed fix: この調整で区切られた235の期間を調べたところ、平均で見ると、ブロックが見つかるペースに無視できないほどの低下は見られませんでした。
+- **F19** (major, segment 8): 「影響が出るほどの減速」 and 「影響があるとみなす基準」 frame the threshold as whether the slowdown had an effect. The English calls it the size the authors set as meaningful; it does not report a downstream effect. 「減速」 also leaves unstated what slowed down.  
+  Proposed fix: Use 「235の期間についてネットワーク全体で平均すると、ブロックが見つかるペースに無視できないほどの低下は見られませんでした。」 and 「この差は、意味のある差とみなす基準として私たちが定めた600秒を大きく下回ります。」
+- **F20** (critical, segment 8): 「時刻は、平均して予想より約74秒遅く記録されていました」 can mean that the recording itself happened about 74 seconds later than expected. The number refers to the time shown on the last block’s timestamp, not to when it was recorded.  
+  Proposed fix: 検証した半分のデータでは、各期間の最後のブロックに付けられたタイムスタンプが示す時刻は、平均して予想より約74秒後でした。

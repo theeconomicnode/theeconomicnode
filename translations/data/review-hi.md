@@ -109,3 +109,34 @@ Only after the fixes below. Several Hindi passages change what was measured, whi
 
 - The English in segments 218, 220, 222, 224, 226 and 228 ends at “adds bt”. The rest of the 1,000-sats definition cannot be checked from the supplied text.
 - The target heading for “Validation” in segment 177 was not supplied, so the exact wording of that cross-reference could not be checked.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [6, 9, 10, 11, 12, 13, 19, 21, 25, 27, 31, 33, 35, 39, 41, 45, 47, 49, 53, 55, 65, 68, 69, 154, 155, 188, 210, 214, 267] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. Several Hindi questions turn hypothetical costs or effects into future predictions, and some dataset descriptions obscure what was measured or how it was grouped.
+
+- **F49** (critical, segment 9): “महँगे पड़ेंगे” makes the hypothetical comparison a future prediction. “छोटे सिक्कों” also loses the emphasis in “tiny” and does not identify the coins as bitcoin in the standalone title. The link to the project’s own study omits the exact English title and the bracketed translation.  
+  Proposed fix: <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold? [क्या बिटकॉइन के नए हस्ताक्षरों की लागत बहुत कम मूल्य वाले बिटकॉइन सिक्कों में मौजूद राशि से ज़्यादा होती?]</a>
+- **F50** (critical, segment 10): “महँगा बना देंगे” turns “would … make” into a prediction. The comparison is between the cost of adding the coin to a transaction and the value in that coin.  
+  Proposed fix: <strong>प्रश्न।</strong> अगर बिटकॉइन में नए हस्ताक्षर इस्तेमाल होते, तो क्या किसी छोटे बिटकॉइन सिक्के को लेनदेन में जोड़ने की लागत उसमें मौजूद राशि से ज़्यादा होती?
+- **F51** (major, segment 11): “अव्ययित ट्रांज़ैक्शन आउटपुट” obscures the definition of the coins being counted and departs from the fixed “लेनदेन.” “हर एक को … शुल्क पर आँका गया” can read as a valuation of the coin itself rather than a costing of one additional input.  
+  Proposed fix: सिक्के (बिटकॉइन के अलग-अलग हिस्से, यहाँ लेनदेन के ऐसे आउटपुट जो अभी खर्च नहीं हुए हैं), आउटपुट के प्रकार और मूल्य वर्ग के हिसाब से; हर सिक्के को एक अतिरिक्त इनपुट के रूप में जोड़ने की लागत के लिए तय शुल्क लिया गया
+- **F52** (major, segment 11): “आकार और वर्ग” makes “shape” sound like the magnitude of an amount, conflating it with the separate value band.  
+  Proposed fix: दर्ज आउटपुट राशियाँ, स्वरूप और मूल्य वर्ग के हिसाब से
+- **F53** (major, segment 12): “सिक्कों का समूह 10 दिसंबर 2026 का” can read as a group originating on that date. The date identifies when the coin set was observed.  
+  Proposed fix: <strong>अवधि।</strong> 8 दिसंबर 2025 से 10 दिसंबर 2026 तक (दर्ज राशियाँ); 10 दिसंबर 2026 को मौजूद सिक्कों का समूह
+- **F54** (critical, segment 68): “कैसे प्रतिक्रिया देंगे” makes the response sound like a future prediction. “बड़े हस्ताक्षर लेकर चलें” also obscures the simple condition that the transactions contain larger signatures.  
+  Proposed fix: अगर लेनदेन में बड़े हस्ताक्षर शामिल होते, तो शुल्क और लेनदेन बनाने के तरीके में क्या बदलाव आता?
+- **F55** (critical, segment 69): “कितना खर्च आएगा” turns the hypothetical one-time cost into a future cost. “सिक्कों को नए हस्ताक्षरों में ले जाने” reads as if the signatures themselves were a destination.  
+  Proposed fix: अगर पुराने बिटकॉइन सिक्कों को इस तरह स्थानांतरित किया जाता कि उन्हें आगे भेजने के लिए नए हस्ताक्षर चाहिए होते, तो प्रति सिक्का एकमुश्त लागत कितनी होती?
+- **F56** (critical, segment 155): “10वें, 50वें और 90वें प्रतिशतक का अवधि माध्यिका” reads as a single median of the three percentiles. The measurement takes a separate median across the period’s blocks for each of the three block-level percentiles.  
+  Proposed fix: हर अवधि में ब्लॉक-दर-ब्लॉक निकाले गए शुल्क दर के 10वें, 50वें और 90वें प्रतिशतकों की अलग-अलग माध्यिकाएँ
+- **F57** (critical, segment 155): “प्रतिशतक ब्लॉक वेट पर लिए गए” can be read as percentiles of block weight instead of fee-rate percentiles weighted by each transaction’s contribution to block weight.  
+  Proposed fix: sats प्रति वर्चुअल बाइट; शुल्क दर के प्रतिशतक निकालते समय हर लेनदेन को ब्लॉक वेट में उसके योगदान के अनुसार भार दिया गया और कॉइनबेस लेनदेन को शामिल नहीं किया गया
+- **F58** (major, segment 210): “सिक्कों में रखी मात्रा” can suggest that people deliberately put bitcoin in those coins and leaves the measured quantity implicit. The question is about the total bitcoin contained in coins in the stated per-coin range.  
+  Proposed fix: जिन सिक्कों में 0.001 से 1 BTC था, उन सबमें मिलाकर बिटकॉइन की मात्रा 2016 और 2025 के बीच इतनी क्यों बढ़ी?
+- **F59** (major, segment 214): “मौजूद बिटकॉइन पहले से कम खर्च होता है” can mean that existing bitcoin is spent less often. The English contrasts less bitcoin being spent with small coins being spent more often after accounting for age.  
+  Proposed fix: <strong>प्रश्न।</strong> पहले के मुकाबले, मौजूद बिटकॉइन में से कम बिटकॉइन खर्च होता है। तो बनने के बाद बीते समय को ध्यान में रखने पर छोटे सिक्के ज़्यादा बार क्यों खर्च होते हैं?
+- **F60** (major, segment 267): “20.00 डॉलर जैसी डॉलर कीमतों में तय लगीं” obscures the comparison: 20.00 dollars is an example of an amount that looks dollar-priced, not a separate kind of price.  
+  Proposed fix: <strong>प्रश्न।</strong> क्या 2025 की छोटी राशियों को देखकर ऐसा लगता था कि वे डॉलर में तय की गई थीं (जैसे 20.00 डॉलर), या बिटकॉइन में?

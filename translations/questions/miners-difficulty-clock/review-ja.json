@@ -1,8 +1,8 @@
 {
  "page": "/questions/miners-difficulty-clock/",
  "lang": "ja",
- "translation_sha256": "c694aa0e9017376738f27816237c3537c192223befa3de6ae68129f397447baf",
- "source_sha256": "7898904f75b7b7246cd2da875fe2e574d8baf6dbdde1858c2b9cbd052b4c27d3",
+ "translation_sha256": "75af34a4a70fb038636340d2c802ee9ae706b3ff8576425d8bdbb8dca5ee4e9d",
+ "source_sha256": "8831898a6643aa336c9908844b0c5753f6862f515c905d2d81c974afed1771cd",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -153,6 +153,30 @@
    "problem": "「遅らせることができました」 presents the miners’ ability to slow block production as established. The English title raises it as a possibility and then asks whether they acted on it.",
    "fix": "[ビットコインのマイナーは、協力すればブロックの生成を遅らせられるかもしれません。実際にそうしたのでしょうか]",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In this standalone description, 「ブロックの生成に無視できないほどの遅れ」 can be read as a delay in the arrival of an individual block. The English reports no meaningful slowdown in the average pace at which blocks were found.",
+   "fix": "この調整で区切られた235の期間を調べたところ、平均で見ると、ブロックが見つかるペースに無視できないほどの低下は見られませんでした。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 8,
+   "problem": "「影響が出るほどの減速」 and 「影響があるとみなす基準」 frame the threshold as whether the slowdown had an effect. The English calls it the size the authors set as meaningful; it does not report a downstream effect. 「減速」 also leaves unstated what slowed down.",
+   "fix": "Use 「235の期間についてネットワーク全体で平均すると、ブロックが見つかるペースに無視できないほどの低下は見られませんでした。」 and 「この差は、意味のある差とみなす基準として私たちが定めた600秒を大きく下回ります。」",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "「時刻は、平均して予想より約74秒遅く記録されていました」 can mean that the recording itself happened about 74 seconds later than expected. The number refers to the time shown on the last block’s timestamp, not to when it was recorded.",
+   "fix": "検証した半分のデータでは、各期間の最後のブロックに付けられたタイムスタンプが示す時刻は、平均して予想より約74秒後でした。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -220,6 +244,21 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "c694aa0e9017376738f27816237c3537c192223befa3de6ae68129f397447baf",
+   "date": "2026-12-28",
+   "segments": 5,
+   "delta": [
+    2,
+    8,
+    13,
+    14,
+    16
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
@@ -230,7 +269,7 @@
   "819d490d5c13",
   "1da8b349f3de",
   "e82f698f67e5",
-  "325f48c9ebc5",
+  "e9d4baaba873",
   "4ef529c93f7d",
   "7d14eb7cded7",
   "645a29a2ee0b",
@@ -262,6 +301,26 @@
     "F15",
     "F16",
     "F17"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    13,
+    14,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12292,
+   "tokens_out": 2705,
+   "cost_usd": 0.0258,
+   "verdict": "Only after the fixes below. The description and the findings paragraph need to distinguish a slowdown in the rate at which blocks were found from a delay in an individual block, and the 74-second result needs to refer unambiguously to the time on the timestamp.",
+   "findings": [
+    "F18",
+    "F19",
+    "F20"
    ]
   }
  ]

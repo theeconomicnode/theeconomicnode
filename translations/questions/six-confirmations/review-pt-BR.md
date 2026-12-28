@@ -47,3 +47,22 @@ Only after the fixes below. The description loses the approximation around one h
   Proposed fix: Uma análise focada trata de uma única pergunta, segue um único método explicitado e é entregue com uma breve nota metodológica, além dos dados e do código.
 - **F14** (major, segment 15): “os tamanhos” does not tell readers that the link shows the available scopes of commissioned analyses; it reads like a reference to physical sizes.  
   Proposed fix: <a href="/work-with-us/">Veja as opções de escopo e exemplos de perguntas</a>
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+A tradução pode ser publicada como tradução identificada somente após as correções abaixo. A descrição torna exato um intervalo aproximado e exagera quanto do excedente desapareceu; o texto também precisa preservar o marco temporal do período posterior e distinguir o porte dos serviços oferecidos de seu escopo.
+
+- **F15** (critical, segment 2): “Uma hora” omite “about” e faz parecer exato o intervalo em que mais moedas foram gastas.  
+  Proposed fix: De 2015 a 2018, mais moedas de bitcoin foram gastas cerca de uma hora (seis a sete blocos) depois de chegarem do que logo antes ou logo depois.
+- **F16** (critical, segment 2): “Quase todo o extra sumiu” transforma “most” em “almost all”. Além disso, “o extra” não deixa claro, em uma descrição lida isoladamente, que se trata de um excedente na contagem de moedas gastas.  
+  Proposed fix: Anos depois, a maior parte desse excedente na contagem de moedas gastas havia desaparecido.
+- **F17** (major, segment 2): Lido isoladamente, “moedas de bitcoin foram gastas” pode sugerir uma contagem de bitcoins inteiros usados em compras. O glossário pede que o primeiro uso esclareça que cada moeda é uma porção separada de bitcoin e que gastar, aqui, não implica pagamento.  
+  Proposed fix: Mais moedas de bitcoin (porções separadas de bitcoin) foram gastas (isto é, movidas na blockchain, sem necessariamente haver um pagamento)
+- **F18** (critical, segment 8): “Em 2022 a 2025” não preserva com clareza o marco de “By 2022 to 2025”: no período posterior, a maior parte do excedente já havia desaparecido.  
+  Proposed fix: No período de 2022 a 2025, a maior parte desse excedente na contagem de moedas gastas já havia desaparecido.
+- **F19** (major, segment 15): “Valor” substitui o termo fixo “taxa” para “fee” e deixa implícito que se trata do valor cobrado pelo serviço.  
+  Proposed fix: O escopo final e a taxa final são combinados por escrito.
+- **F20** (major, segment 15): “Opções de escopo” sugere diferentes recortes para a análise, enquanto “sizes” remete às opções de serviço por porte.  
+  Proposed fix: <a href="/work-with-us/">Veja as opções de análise por porte e exemplos de perguntas</a>

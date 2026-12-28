@@ -62,3 +62,44 @@ Only after the fixes below. The two chart descriptions should make clear that th
   Proposed fix: Nhịp tạo khối của Bitcoin (mỗi khối là một lô thanh toán) chậm lại đôi chút vào cuối mỗi chu kỳ hai tuần: tính trung bình, nhịp tạo khối vào ngày 14 chậm hơn bình thường 1,4%, chậm nhất trong 14 ngày. Đường nét đứt chỉ giúp hình dung mức chậm lại.
 - **F20** (major, segment 106): “Cùng những khối đó, cùng các chu kỳ độ khó hai tuần, ở đây được kiểm tra xem có chậm lại và lệch dấu thời gian” blurs the data reused and the two things tested. The study checked whether the rate of block creation slowed and whether recorded timestamps shifted at the difficulty reset; “lệch dấu thời gian” can instead suggest that the timestamps were incorrect.  
   Proposed fix: Dùng lại bảng khối đã thu thập lần đầu cho nghiên cứu về phí và nguồn cung khối: lần này, chúng tôi dùng cùng các khối và cùng các chu kỳ độ khó hai tuần để kiểm tra xem vào lúc đặt lại độ khó, nhịp tạo khối có chậm lại hay không và dấu thời gian trên các khối có dịch chuyển hay không.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 3, 15, 16, 27, 33, 44, 46, 48, 49, 50, 61, 72, 211, 232] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The translation needs to distinguish the time written on a block from when the block was produced or its time was recorded, preserve the study’s conditional thresholds and limitations, and make the chart text clear when read on its own.
+
+- **F21** (critical, segment 2): “khối chậm lại hay ghi giờ muộn đáng kể” can be read as saying that there was no slowdown at all and that the act of recording was late. The finding concerns whether either the average slowdown in block production or the lateness of the times written on blocks was large enough to matter.  
+  Proposed fix: Trong 235 chu kỳ hai tuần của Bitcoin từ năm 2009 đến năm 2026, khi xét trung bình, chúng tôi không thấy nhịp tạo khối chậm lại đến mức có ý nghĩa, cũng không thấy thời gian ghi trên khối muộn hơn dự kiến đến mức có ý nghĩa.
+- **F22** (critical, segment 2): “Chưa loại trừ” says small or isolated effects have not yet been ruled out. The English says they cannot be ruled out.  
+  Proposed fix: Không thể loại trừ các tác động nhỏ hoặc riêng lẻ.
+- **F23** (major, segment 15): “phép so sánh tương tự ở giữa chu kỳ” adds that the mid-period check was a similar comparison. The English does not specify that.  
+  Proposed fix: Trong các chu kỳ chúng tôi kiểm tra, tính trung bình, nhịp tạo khối vào ngày cuối mỗi chu kỳ hai tuần chỉ chậm hơn 1,6% so với mức dự kiến dựa trên các ngày trước đó, sau khi điều chỉnh theo một phép kiểm tra giữa chu kỳ.
+- **F24** (critical, segment 15): “Mức 5% mới là đáng kể” states significance outright instead of saying that a slowdown of that size would have mattered.  
+  Proposed fix: Nếu nhịp tạo khối chậm hơn 5% thì mức chậm lại đó sẽ có ý nghĩa.
+- **F25** (critical, segment 16): “600 giây mới có ý nghĩa” turns the benchmark the authors had stated into a flat assertion. The English says a difference of 600 seconds would matter.  
+  Proposed fix: trong khi chúng tôi đã nêu rằng nếu độ lệch là 600 giây thì mức đó sẽ có ý nghĩa.
+- **F26** (major, segment 27): “các khối của Bitcoin (các lô giao dịch) chậm hơn bình thường 1,4%” leaves a standalone reader to guess what slowed. It can be read as saying that the individual batches of transactions took longer, rather than that new blocks were produced more slowly.  
+  Proposed fix: Tính trung bình trong các chu kỳ hai tuần chúng tôi kiểm tra, các khối của Bitcoin (mỗi khối là một lô giao dịch) được tạo ra với nhịp chậm hơn bình thường 1,4% vào ngày 14, ngày có nhịp tạo khối chậm nhất trong 14 ngày. Đường đứt nét chỉ giúp hình dung độ lớn.
+- **F27** (major, segment 33): “các khối của Bitcoin (các lô giao dịch) chậm hơn bình thường 1,4%” does not identify the pace of block production as the measure. Read on its own, the text can be taken to refer to delays in processing the individual batches of transactions.  
+  Proposed fix: Tính trung bình trong các chu kỳ hai tuần chúng tôi kiểm tra, các khối của Bitcoin (mỗi khối là một lô giao dịch) được tạo ra với nhịp chậm hơn bình thường 1,4% vào ngày 14, ngày có nhịp tạo khối chậm nhất trong 14 ngày. Đường đứt nét chỉ giúp hình dung độ lớn.
+- **F28** (major, segment 46): “đường xu hướng cũng được tính từ số liệu của ngày cuối” adds a specific explanation of how the line was fitted and omits that the line is straight. The English says that the straight line absorbs part of any such rise.  
+  Proposed fix: Nếu nhịp tạo khối chậm lại trước lần đặt lại độ khó, giá trị của ngày cuối sẽ có xu hướng tăng, dù đường xu hướng thẳng sẽ phản ánh một phần mức tăng đó, làm giảm chênh lệch đo được so với đường này.
+- **F29** (critical, segment 48): “khối cuối của Bitcoin ghi thời gian hơi muộn” makes the block do the recording and can mean that the recording happened late. The finding is that the time written on the block was slightly later than expected.  
+  Proposed fix: Trong các chu kỳ hai tuần của Bitcoin được kiểm tra, thời gian ghi trên khối cuối mỗi chu kỳ trung bình muộn hơn dự kiến một chút.
+- **F30** (major, segment 49): “Số giây muộn hơn dự kiến ... của khối kết thúc mỗi hai tuần” makes the block itself sound late, and “khối kết thúc mỗi hai tuần” does not clearly identify the last block of each period.  
+  Proposed fix: Số giây trung bình mà thời gian ghi trên khối cuối mỗi chu kỳ hai tuần muộn hơn dự kiến, tính theo nhóm năm trong các chu kỳ chúng tôi kiểm tra.
+- **F31** (critical, segment 50): “Khối đóng mỗi hai tuần có thời điểm ghi muộn hơn dự kiến” obscures which block is measured and can refer to when it was recorded rather than to the time written on it.  
+  Proposed fix: Biểu đồ cột. Tính trung bình, thời gian ghi trên khối cuối mỗi chu kỳ hai tuần muộn hơn dự kiến: 35 giây tính đến năm 2012, 73 giây từ năm 2013 đến năm 2017, 32 giây từ năm 2018 đến năm 2021 và 131 giây từ năm 2022 đến năm 2026 (các mốc năm chỉ mang tính gần đúng).
+- **F32** (critical, segment 50): “mức sẽ đáng kể” reads as a future assertion without a condition. The dashed line marks the size a difference would have to reach to matter.  
+  Proposed fix: Đường đứt nét ở 600 giây đánh dấu ngưỡng để độ lệch được coi là có ý nghĩa.
+- **F33** (critical, segment 61): “Khối đóng mỗi hai tuần có thời điểm ghi muộn hơn dự kiến” obscures which block is measured and can refer to when it was recorded rather than to the time written on it.  
+  Proposed fix: Biểu đồ cột. Tính trung bình, thời gian ghi trên khối cuối mỗi chu kỳ hai tuần muộn hơn dự kiến: 35 giây tính đến năm 2012, 73 giây từ năm 2013 đến năm 2017, 32 giây từ năm 2018 đến năm 2021 và 131 giây từ năm 2022 đến năm 2026 (các mốc năm chỉ mang tính gần đúng).
+- **F34** (critical, segment 61): “mức sẽ đáng kể” reads as a future assertion without a condition. The dashed line marks the size a difference would have to reach to matter.  
+  Proposed fix: Đường đứt nét ở 600 giây đánh dấu ngưỡng để độ lệch được coi là có ý nghĩa.
+- **F35** (critical, segment 211): “mức vượt trung bình ngày cuối ... là chậm hơn 5,1%” makes the excess itself the thing that was slower. The 5.1% is the average last-day slowdown as measured by H1 in the tested half.  
+  Proposed fix: trong nửa dữ liệu được kiểm tra, nhịp tạo khối vào ngày cuối trung bình chậm hơn 5,1% theo thước đo H1 (49 chu kỳ).
+- **F36** (critical, segment 211): “không kèm khoảng ước lượng hay phép kiểm tra riêng” says the average is not accompanied by an interval or a separate test, leaving open whether a test was run but not reported. The English states that there was no interval and no test for this subgroup average.  
+  Proposed fix: Đây là giá trị trung bình mô tả của một nhóm con, không có khoảng ước lượng và không có phép kiểm định cho giá trị này. Đây không phải là kết quả xác nhận: giao thức chỉ kiểm định ước tính gộp.
+- **F37** (major, segment 232): “Mỗi kết quả tiến gần đến mức ... bao nhiêu” suggests movement toward the threshold and leaves the reader to guess whether the chart shows the share of the threshold reached or the gap remaining. Here 100% means the result reached the threshold.  
+  Proposed fix: Mỗi kết quả đạt bao nhiêu phần trăm ngưỡng được coi là có ý nghĩa (100% là đạt ngưỡng), với kết quả của cả hai nửa dữ liệu.

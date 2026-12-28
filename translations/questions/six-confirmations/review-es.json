@@ -1,8 +1,8 @@
 {
  "page": "/questions/six-confirmations/",
  "lang": "es",
- "translation_sha256": "1b52b7dd47acf579f4a98cc13c4a480105a895471135bde20cf2be59c98b2548",
- "source_sha256": "87dbfaae76c651fe7c87069f8e76188e9bf80a49f3b4911fdecea2ce7dcb8965",
+ "translation_sha256": "85221e5d600ff01c94c5beb7e7d3a6a6ea26552addebc6ec5d3c36159f7631f0",
+ "source_sha256": "1cc568135c606465e07d91377707a6fe4f3a6ecd4a91b8e3218b652cf27a2759",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -111,6 +111,38 @@
    "problem": "«Los tamaños» leaves readers guessing what is being sized. Here «sizes» refers to the different scopes of analysis on offer.",
    "fix": "<a href=\"/work-with-us/\">Vea las opciones de alcance y las preguntas de ejemplo</a>",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "«Una hora» drops “about” and makes the timing sound exact.",
+   "fix": "aproximadamente una hora (de seis a siete bloques) después de llegar",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "«Casi todo se fue» says nearly all, not most, and fails to specify that what disappeared was the excess over the counts just before and after.",
+   "fix": "Años más tarde, la mayor parte de ese exceso había desaparecido.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 2,
+   "problem": "Read on its own, «se gastaron más monedas de bitcoin» can sound like purchases made with whole bitcoins. The description needs to make clear that it counts separate pieces of bitcoin moved on the blockchain, not necessarily payments.",
+   "fix": "se gastaron —es decir, se movieron en la cadena de bloques, no necesariamente como pago— más monedas de bitcoin (piezas separadas de bitcoin)",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 8,
+   "problem": "«En 2022 a 2025» does not clearly convey that most of the excess was already gone by the 2022–2025 comparison period; «ese extra» also leaves the reference less clear than it needs to be.",
+   "fix": "Para el periodo de 2022 a 2025, la mayor parte de ese exceso ya había desaparecido.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -171,17 +203,32 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "1b52b7dd47acf579f4a98cc13c4a480105a895471135bde20cf2be59c98b2548",
+   "date": "2026-12-28",
+   "segments": 5,
+   "delta": [
+    2,
+    8,
+    13,
+    14,
+    15
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "27c033062ae7",
-  "a5dbaeee794a",
+  "272abc845b7e",
   "07674c4c87b2",
   "831a0d1022af",
   "6a2108f56d92",
   "1da8b349f3de",
   "e82f698f67e5",
-  "9442d6fd3d44",
+  "959d5678517c",
   "4ef529c93f7d",
   "08fedda0e84e",
   "645a29a2ee0b",
@@ -212,6 +259,27 @@
     "F9",
     "F10",
     "F11"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12171,
+   "tokens_out": 2229,
+   "cost_usd": 0.0233,
+   "verdict": "Only after the fixes below. The standalone description makes the timing sound exact, overstates how much of the excess disappeared, and can be read as measuring purchases. The body text also needs to state the later comparison period more clearly.",
+   "findings": [
+    "F12",
+    "F13",
+    "F14",
+    "F15"
    ]
   }
  ]

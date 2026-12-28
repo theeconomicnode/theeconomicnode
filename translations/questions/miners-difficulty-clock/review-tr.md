@@ -39,3 +39,14 @@ Only after the fixes below. The description should make clear what slowed down a
   Proposed fix: Bitcoin, blokların bulunma zorluğunu iki haftada bir ayarlar. 235 dönemin ortalamasına baktığımızda, blokların bulunmasında önem taşıyacak büyüklükte bir yavaşlama saptamadık.
 - **F10** (major, segment 15): “Boyutlara” suggests physical dimensions and does not tell readers that the link lists options for the scope of a commissioned analysis.  
   Proposed fix: <a href="/work-with-us/">Analiz kapsamı seçeneklerine ve örnek sorulara bakın</a>
+
+## Minimal-diff review, 2026-12-28
+
+Segments [8, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 8 should distinguish the time recorded on the last block from the time when the stamp was applied, and make clear that the study set the 600-second threshold. Segment 15 has no critical or major issues.
+
+- **F11** (critical, segment 8): “Beklenenden yaklaşık 74 saniye geç damgalandı” reads as a delay in applying the stamp. The 74 seconds refer to how much later the time recorded on the block was than expected. “Sınanan yarıda” also leaves it unclear that the half refers to the periods.  
+  Proposed fix: Dönemlerin sınanan yarısında, her dönemin son bloğuna vurulan zaman damgası, beklenenden ortalama yaklaşık 74 saniye sonrasını gösterdi.
+- **F12** (major, segment 8): “Önemli saydığımız 600 saniye” says the authors considered 600 seconds important but does not clearly say they set it as the threshold for a meaningful difference.  
+  Proposed fix: Bu değer, önemli bir fark için belirlediğimiz 600 saniyelik eşiğin çok altındadır.

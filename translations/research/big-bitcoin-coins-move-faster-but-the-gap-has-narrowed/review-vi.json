@@ -1,9 +1,9 @@
 {
  "page": "/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/",
  "lang": "vi",
- "translation_sha256": "8268a9d4b8117b32fda03c362834d8149de957b3337e29d4b18d262c1ff4adcc",
- "source_sha256": "86b6edbbdd92aae54cfdfa51929f7d9df906f332977b04db7382d2cb1511a58e",
- "round": 3,
+ "translation_sha256": "029c2527f6fede7310a7dabbb6112e610240ef2cc752c63d8126a1bc71fa6f83",
+ "source_sha256": "e050c76a0968867159d412a69599ef2a73a9bfd4bd8f84ad813cc1f71c4c4d07",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
@@ -134,6 +134,70 @@
    "segment": 429,
    "problem": "“Các coin lớn nhất” can be read as the study's top size band rather than the exceptional subset within it. “Mức vòng quay cao” also drops the reference to the peak whose level the study places a bound on.",
    "fix": "Nghiên cứu cũng xác định giới hạn về mức đóng góp của các coin có kích cỡ đặc biệt lớn vào mức vòng quay ở đỉnh 2020–22."
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “có được chi tiêu” can be read as asking how often people used bitcoin to pay, rather than how often separate pieces of bitcoin moved.",
+   "fix": "Các coin bitcoin cỡ lớn (tức các phần bitcoin riêng lẻ có giá trị lớn) có được chi tiêu (tức được di chuyển, không nhất thiết để thanh toán) thường xuyên hơn các coin cỡ nhỏ không? Có, từ năm 2014 đến năm 2025. Nhưng theo ước tính của chúng tôi, mức chênh lệch giảm từ 54 lần trong giai đoạn 2014–19 xuống 6,5 lần trong giai đoạn 2023–25.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Hai cách đếm không thống nhất” can mean that the counting procedures were inconsistent. The reason given for skipping the middle years is that the two counts yielded different results.",
+   "fix": "Trong giai đoạn 2014–19, ước tính các coin lớn được chi tiêu thường xuyên gấp 54 lần so với các coin nhỏ; trong giai đoạn 2023–25, tỷ số này là 6,5 lần. Chúng tôi bỏ qua các năm ở giữa vì hai kết quả đếm cho những năm đó không khớp nhau.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "“Chúng được chi tiêu khoảng 18 lần mỗi năm, tính trên cùng một lượng bitcoin” can make 18 sound like the number of times the same coins were spent. It is the annualized amount of bitcoin spent from the group relative to the amount of bitcoin in the group.",
+   "fix": "Các coin lớn cũng yên ắng hơn trong năm 2026. Tính đến ngày 8 tháng 12, lượng bitcoin được chi tiêu từ nhóm coin lớn, quy đổi theo năm, bằng khoảng 18 lần lượng bitcoin có trong nhóm, gần với mức của giai đoạn 2023–25.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 43,
+   "problem": "Without “so với,” “ít thường xuyên hơn trong 2020–22” can attach the lower frequency to 2020–22 instead of using 2020–22 as the period against which the lower 2026 rate is compared.",
+   "fix": "Từ đầu năm 2026 đến ngày 8 tháng 12, các coin bitcoin cỡ lớn được chi tiêu (tức được di chuyển) ít thường xuyên hơn so với giai đoạn 2020–22",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 272,
+   "problem": "“Bitcoin trong các coin lớn nhất … với cùng lượng bitcoin, so với các coin nhỏ nhất” compares bitcoin in one group with coins in another and leaves the denominator unclear. Each multiplier compares two rates, each calculated per bitcoin in its own group.",
+   "fix": "Theo ước tính từ một đường duy nhất khớp với dữ liệu của cả tám nhóm kích thước, nếu tính trên mỗi bitcoin có trong từng nhóm, tần suất chi tiêu của nhóm coin lớn nhất cao gấp khoảng 54 lần tần suất của nhóm nhỏ nhất trong giai đoạn 2014–19, gấp 38 lần trong giai đoạn 2020–22 và gấp 6,5 lần trong giai đoạn 2023–25.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 322,
+   "problem": "The standalone alt text leaves “chi tiêu” open to a payment reading, and “các coin … đạt đỉnh 106,8 lần” makes the peak sound like a count of moves by individual coins rather than a rate for the group.",
+   "fix": "Bản đồ nhiệt về tần suất chi tiêu (tức di chuyển) của coin bitcoin. Mỗi hàng là một năm từ 2014 đến 2025, với một hàng riêng cho năm 2026 tính đến ngày 8 tháng 12; mỗi cột là một nhóm kích thước coin. Ô càng đậm thì tần suất chi tiêu tính trên mỗi bitcoin có trong nhóm càng cao. Nhóm coin lớn nhất (từ 100 bitcoin trở lên) có ô đậm nhất trong phần lớn các năm và đạt đỉnh vào năm 2022, khi lượng bitcoin được chi tiêu bằng 106,8 lần lượng bitcoin có trong nhóm.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 332,
+   "problem": "The standalone alt text leaves “chi tiêu” open to a payment reading, and “các coin … đạt đỉnh 106,8 lần” makes the peak sound like a count of moves by individual coins rather than a rate for the group.",
+   "fix": "Bản đồ nhiệt về tần suất chi tiêu (tức di chuyển) của coin bitcoin. Mỗi hàng là một năm từ 2014 đến 2025, với một hàng riêng cho năm 2026 tính đến ngày 8 tháng 12; mỗi cột là một nhóm kích thước coin. Ô càng đậm thì tần suất chi tiêu tính trên mỗi bitcoin có trong nhóm càng cao. Nhóm coin lớn nhất (từ 100 bitcoin trở lên) có ô đậm nhất trong phần lớn các năm và đạt đỉnh vào năm 2022, khi lượng bitcoin được chi tiêu bằng 106,8 lần lượng bitcoin có trong nhóm.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 383,
+   "problem": "On its own, “được chi tiêu” can read as a claim about payments. The heading describes movement, which need not be a payment.",
+   "fix": "Các coin bitcoin cỡ lớn được chi tiêu (tức được di chuyển) thường xuyên hơn trong giai đoạn 2020–22, rồi ít thường xuyên hơn hẳn trong giai đoạn 2023–25",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -176,12 +240,35 @@
    ],
    "reason": "Email promise line reworded (founder pick Dec 27)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "8268a9d4b8117b32fda03c362834d8149de957b3337e29d4b18d262c1ff4adcc",
+   "date": "2026-12-28",
+   "segments": 13,
+   "delta": [
+    2,
+    3,
+    14,
+    15,
+    16,
+    43,
+    73,
+    272,
+    319,
+    322,
+    332,
+    353,
+    383
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "a903ae05afe3",
-  "20b55f528b21",
-  "fdb0aa374ad1",
+  "a20d6723b6b5",
+  "358f122bdd96",
   "b752118d83a5",
   "a46f9c1ef148",
   "fb07267fe73a",
@@ -192,9 +279,9 @@
   "c8ec457c2de7",
   "5578c509e7bd",
   "6c6175fcd338",
-  "c3d73fe770fa",
-  "4b54e0d64bc3",
-  "075ea5d6f4de",
+  "6ddeb9493379",
+  "8ca09717a4cc",
+  "c66e7c4c9992",
   "fe9dafc0c633",
   "82b7c27ae33b",
   "44cbb243f91c",
@@ -221,13 +308,13 @@
   "c7e7655123f9",
   "fb270ee38cc9",
   "d9c695e152f6",
-  "df7b7ae3eec1",
+  "d55d69f1d09b",
   "aaabaf9f9a93",
   "b8590059ca83",
-  "3c84e3d91800",
+  "7d9aacec2127",
   "18e7f0cfdee1",
   "b8590059ca83",
-  "3c84e3d91800",
+  "7d9aacec2127",
   "8873b0907097",
   "0dfb659ae3c0",
   "35eca1aac6f7",
@@ -251,7 +338,7 @@
   "3be5bc0f1668",
   "a43f494fb5d5",
   "7659f351980a",
-  "3b326071e4ba",
+  "574beae21866",
   "c18c10408496",
   "7e9c0772a3bb",
   "a6cf9a027829",
@@ -450,7 +537,7 @@
   "52a965f26313",
   "1801afe1585d",
   "a095d9d29186",
-  "6cec76b412b3",
+  "c0c03314df09",
   "db8f3502642a",
   "5fbaf6b37175",
   "a837d2280aa7",
@@ -497,10 +584,10 @@
   "437e4c6bf5a6",
   "6492d00133a9",
   "d7f7e404ffe0",
-  "9434d00db015",
+  "f12406443e6a",
   "f4d002134185",
   "bef13f662ca7",
-  "890c5bacdf73",
+  "b1334ad9f04e",
   "a047905efebd",
   "a047905efebd",
   "a047905efebd",
@@ -510,7 +597,7 @@
   "a047905efebd",
   "a047905efebd",
   "1b6e1480e102",
-  "890c5bacdf73",
+  "b1334ad9f04e",
   "a047905efebd",
   "a047905efebd",
   "a047905efebd",
@@ -561,7 +648,7 @@
   "3657e1accb31",
   "e48d7af33f8f",
   "b35f26319738",
-  "ddc1dbe42634",
+  "e34cc2041350",
   "751ad51a9b6e",
   "c9812d3a2187",
   "1801afe1585d",
@@ -680,6 +767,39 @@
    "cost_usd": 0.0123,
    "verdict": "Yes. Segment 98 is faithful enough to publish as part of the labelled Vietnamese translation.",
    "findings": []
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    3,
+    14,
+    15,
+    16,
+    43,
+    73,
+    272,
+    319,
+    322,
+    332,
+    353,
+    383
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14614,
+   "tokens_out": 6802,
+   "cost_usd": 0.0486,
+   "verdict": "Only after the fixes below. The changed segments need to distinguish movement on the blockchain from payment, make the basis of the spending rates explicit, and state the 2026 comparison unambiguously.",
+   "findings": [
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21",
+    "F22",
+    "F23"
+   ]
   }
  ]
 }

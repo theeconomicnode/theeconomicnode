@@ -45,3 +45,20 @@ Only after the fixes below. The description needs to preserve what was compared 
   Proposed fix: <a href="/work-with-us/">Lihat pilihan cakupan analisis dan contoh pertanyaan</a>
 - **F13** (major, segment 16): The link gives only the Indonesian title, “Pada 2014–25, koin bitcoin besar lebih sering dibelanjakan, tetapi belakangan selisihnya lebih kecil”. A citation to the project's own study must retain the exact English title and give the translation in square brackets.  
   Proposed fix: Ditulis berdasarkan studi <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately [Pada 2014–25, koin bitcoin besar lebih sering dibelanjakan, tetapi belakangan selisihnya lebih kecil]</a>, 14 Desember 2026.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 9, 13, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The description leaves the comparison unit unclear and can be read as referring to purchases. The limitations heading and the offer wording also need to match the English more closely.
+
+- **F14** (critical, segment 2): “Untuk jumlah yang sama” does not say what was held equal. A reader could take it to mean equal numbers of coins rather than equal total amounts of bitcoin, which is what the 39-fold comparison uses.  
+  Proposed fix: Replace “untuk jumlah yang sama” with “untuk jumlah total bitcoin yang sama”.
+- **F15** (major, segment 2): In the standalone description, “dibelanjakan” can be read as spending on purchases. The study counts coins being moved, whether or not a payment was made. The gloss used in segment 8 is missing here.  
+  Proposed fix: Replace “dibelanjakan” with “dibelanjakan (dipindahkan)”.
+- **F16** (critical, segment 9): “Tidak dapat dipastikan” says what cannot be determined with certainty from the study. The English says what this study does not establish, without making a claim about what could be determined.  
+  Proposed fix: Apa yang tidak ditunjukkan secara meyakinkan oleh studi ini
+- **F17** (major, segment 13): “Pengelompokan data yang berbeda” limits the offer to regrouping the data. A “different cut of the data” can also mean testing a different subset.  
+  Proposed fix: Ingin hal ini diuji untuk periode yang berbeda atau dengan pemilahan data yang berbeda?
+- **F18** (major, segment 15): “Lihat pilihan cakupan” points readers to choices about what the work covers. “See the sizes” points to the available scales of commissioned analysis, distinct from the final scope agreed in writing.  
+  Proposed fix: <a href="/work-with-us/">Lihat pilihan skala analisis dan contoh pertanyaan</a>

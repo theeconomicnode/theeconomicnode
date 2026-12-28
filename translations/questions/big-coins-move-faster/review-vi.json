@@ -1,8 +1,8 @@
 {
  "page": "/questions/big-coins-move-faster/",
  "lang": "vi",
- "translation_sha256": "8c64acbd1d4e605899fab0d48f515e70a956c5a5539f3c9b93758ccf1a9656ce",
- "source_sha256": "2ef49ae827d52bfda5cc2bdd1d4f79a84e088302f54971de9dce0772ef0ec006",
+ "translation_sha256": "6c8b08ad8193faaaf731ff7982aaa319c1a3a9e6fdef2909dd887465baa05230",
+ "source_sha256": "f82399e93a0f574f119af659fb9307986e72dd9ef688cf94da470bcf37a7fb43",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -148,6 +148,46 @@
    "problem": "“Các coin lớn được chi tiêu nhiều hơn” can mean that a larger amount of bitcoin was spent, rather than that the coins were spent more often. The bracketed title also uses “coin” without identifying it as bitcoin.",
    "fix": "In the bracketed title, replace “các coin lớn được chi tiêu nhiều hơn” with “các coin bitcoin lớn được chi tiêu thường xuyên hơn”.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 2,
+   "problem": "The standalone description leaves “coin” unexplained, and “được chi tiêu” reads as spending money rather than moving a piece of bitcoin. Readers could take the 39-fold comparison to be about payments.",
+   "fix": "Trong mười hai năm, tính trên cùng một lượng bitcoin, các coin (những phần bitcoin riêng lẻ) chứa từ 100 bitcoin trở lên được chi tiêu (tức là được chuyển đi, không nhất thiết để thanh toán) với tần suất gấp khoảng 39 lần so với các coin nhỏ nhất được khảo sát.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 8,
+   "problem": "The definition “một mẩu bitcoin đang chờ được chi tiêu” omits “riêng lẻ,” used in the page’s other definition, and leaves “chi tiêu” open to its everyday reading as payment. The study counts transfers whether or not they are payments.",
+   "fix": "Ở đây, coin là một mẩu bitcoin riêng lẻ đang chờ được chi tiêu (tức là được chuyển đi, không nhất thiết để thanh toán).",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Bạn có muốn kiểm tra” asks whether the reader wants to run the test. The English asks whether the reader wants the test done for them.",
+   "fix": "Bạn có muốn chúng tôi kiểm tra điều này cho một giai đoạn khác hoặc với một cách phân chia dữ liệu khác không?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Các phân tích chỉ trả lời một câu hỏi” says each analysis answers one question. The English defines the scope—each analysis addresses one question—without promising an answer.",
+   "fix": "Chúng tôi thực hiện các phân tích dùng dữ liệu từ chuỗi khối (blockchain) Bitcoin công khai, mỗi phân tích tập trung vào một câu hỏi. Phân tích tập trung xem xét một câu hỏi bằng một phương pháp được nêu rõ và được giao kèm một ghi chú phương pháp ngắn, dữ liệu và mã.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "The bracketed Vietnamese title omits “In 2014–25.” Keeping the years in the English link text does not restore the period to the Vietnamese title. The translated title also says “coin” without naming bitcoin.",
+   "fix": "Viết dựa trên nghiên cứu <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [Trong giai đoạn 2014–25, các coin bitcoin lớn được chi tiêu thường xuyên hơn, nhưng gần đây mức chênh lệch nhỏ hơn], ngày 14 tháng 12 năm 2026.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -214,17 +254,32 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "8c64acbd1d4e605899fab0d48f515e70a956c5a5539f3c9b93758ccf1a9656ce",
+   "date": "2026-12-28",
+   "segments": 5,
+   "delta": [
+    2,
+    8,
+    13,
+    14,
+    16
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "44e33a190102",
-  "61a3407bf872",
+  "b60d708508d0",
   "07674c4c87b2",
   "ebaad0ace6cc",
   "32117a3da997",
   "1da8b349f3de",
   "e82f698f67e5",
-  "0301748d946d",
+  "80be1357d6d9",
   "4ef529c93f7d",
   "5b202f0e1f86",
   "645a29a2ee0b",
@@ -258,6 +313,28 @@
     "F14",
     "F15",
     "F16"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    13,
+    14,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12113,
+   "tokens_out": 2623,
+   "cost_usd": 0.0252,
+   "verdict": "Only after the fixes below. The translation needs to distinguish on-chain transfers from payments, clarify who would do the follow-up analysis, and restore the study period in the Vietnamese citation title.",
+   "findings": [
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21"
    ]
   }
  ]

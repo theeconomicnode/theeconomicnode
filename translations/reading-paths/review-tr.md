@@ -87,3 +87,16 @@ Only after the fixes below. The translation needs to preserve the model’s cond
   Proposed fix: Ödüller ve kurallar Bitcoin'de olup bitenleri şekillendiriyor mu?
 - **F33** (critical, segment 73): “Tek başına hareket eden ... etkisini dışlayamaz” says the study cannot rule out an effect from a lone miner or group, taking the action itself for granted. The English says it cannot rule out that a miner or group acted alone at all.  
   Proposed fix: <b>Neyi göstermediği:</b> Bir madencinin ya da bir madenci grubunun tek başına hareket etmiş olma olasılığını dışlayamaz. Önceden önemli sayacağımıza karar verdiğimiz büyüklükten daha küçük etkileri de dışlayamaz.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [33, 34, 51, 56, 57, 58, 59, 60, 61, 64, 65, 73] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The translation should leave open whether a group of miners held back space, clarify what starts the one-hour interval, and make clear that the fee comparison uses the bitcoin contained in the coins.
+
+- **F34** (critical, segment 51): “Bir grup böyle davranmış olsaydı” can imply that no group actually held back space. The English leaves that possibility open and says the totals might not reveal it.  
+  Proposed fix: Bir grup böyle davrandıysa, bu durum bu toplamlara yansımamış olabilir.
+- **F35** (major, segment 57): “Bitcoin, geldikten bir saat sonra” does not say where or in what sense the bitcoin arrived. On its own, it can sound as though Bitcoin itself arrived. The interval begins when the bitcoin in question was recorded on the network, as in segment 56.  
+  Proposed fix: <b>Bu yolda yer almasının nedeni:</b> Şu soruyu sınar: Bitcoin ağında bitcoin'in kayda geçtikten bir saat sonra harcanması alışılmadık ölçüde sık mı görülüyordu ve bu durum sürdü mü?
+- **F36** (major, segment 60): “Elde tutulan toplam bitcoin miktarı” can suggest bitcoin kept by holders, as distinct from other bitcoin. The comparison is with the fraction of the total bitcoin amount contained in the coins below the cutoff, not with a measure of what people kept.  
+  Proposed fix: Bitcoin'de, 2018–25 aralığında incelenen beş yılda, tutarı 0,01 bitcoin'in altında olan coin'lere atanan ücretlerin toplam ücretler içindeki payı, bu coin'lerin toplam bitcoin miktarındaki payının yaklaşık 60 ila 140 katıydı.

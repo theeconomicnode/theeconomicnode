@@ -39,3 +39,20 @@ Only after the fixes below. The description needs to preserve the distinction be
   Proposed fix: Chúng tôi thực hiện các phân tích trên chuỗi khối (blockchain) Bitcoin công khai, mỗi phân tích tập trung vào một câu hỏi. Phân tích tập trung gồm một câu hỏi và một phương pháp được nêu rõ. Khi bàn giao kết quả, chúng tôi cung cấp một ghi chú phương pháp ngắn cùng với dữ liệu và mã.
 - **F10** (major, segment 15): “Xem các quy mô” is a literal rendering that leaves it unclear what the reader can compare. Here “sizes” refers to the available scopes of analysis.  
   Proposed fix: <a href="/work-with-us/">Xem các lựa chọn về quy mô phân tích và các câu hỏi mẫu</a>
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The Vietnamese needs to clarify what the 74-second difference measures, restore the scope of the clock-error limitation, and correct the wording of the commissioned-analysis offer.
+
+- **F11** (critical, segment 8): “Được đóng dấu muộn hơn dự kiến khoảng 74 giây” can be read as saying that the act of stamping happened 74 seconds late. The comparison is between the time recorded in the block’s timestamp and the expected time.  
+  Proposed fix: Trong nửa dữ liệu được kiểm tra, thời điểm ghi trong dấu thời gian của khối cuối cùng trong một chu kỳ muộn hơn dự kiến trung bình khoảng 74 giây.
+- **F12** (critical, segment 8): “Con số này không đo sai số đồng hồ” attaches the limitation to a single number, possibly the 600-second threshold just mentioned. The English says the measurement does not measure clock error.  
+  Proposed fix: Phép đo này không cho biết sai số đồng hồ.
+- **F13** (major, segment 13): “Bạn có muốn kiểm tra điều này” asks whether readers want to do the testing themselves. “Want this tested” asks whether they want the test carried out for them.  
+  Proposed fix: Bạn có muốn chúng tôi kiểm tra lại vấn đề này cho một giai đoạn khác hoặc với một cách phân chia dữ liệu khác không?
+- **F14** (major, segment 14): “Các phân tích chỉ trả lời một câu hỏi” says the analyses answer a question. “One-question analyses” defines their scope without promising that the question will be resolved.  
+  Proposed fix: Chúng tôi thực hiện các phân tích dựa trên chuỗi khối (blockchain) công khai của Bitcoin, mỗi phân tích xem xét một câu hỏi.
+- **F15** (major, segment 15): “Các lựa chọn về phạm vi” makes the link sound like a list of options for the project scope just mentioned. “The sizes” refers to the different tiers of commissioned analysis.  
+  Proposed fix: <a href="/work-with-us/">Xem các gói phân tích và câu hỏi mẫu</a>

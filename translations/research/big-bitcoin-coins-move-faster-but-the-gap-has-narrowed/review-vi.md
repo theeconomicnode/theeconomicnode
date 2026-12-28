@@ -52,3 +52,26 @@ Segments [98] only; the rest of the page keeps the review above. gpt-6.2-sol (Op
 Yes. Segment 98 is faithful enough to publish as part of the labelled Vietnamese translation.
 
 None.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 3, 14, 15, 16, 43, 73, 272, 319, 322, 332, 353, 383] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The changed segments need to distinguish movement on the blockchain from payment, make the basis of the spending rates explicit, and state the 2026 comparison unambiguously.
+
+- **F16** (major, segment 2): In the standalone description, “có được chi tiêu” can be read as asking how often people used bitcoin to pay, rather than how often separate pieces of bitcoin moved.  
+  Proposed fix: Các coin bitcoin cỡ lớn (tức các phần bitcoin riêng lẻ có giá trị lớn) có được chi tiêu (tức được di chuyển, không nhất thiết để thanh toán) thường xuyên hơn các coin cỡ nhỏ không? Có, từ năm 2014 đến năm 2025. Nhưng theo ước tính của chúng tôi, mức chênh lệch giảm từ 54 lần trong giai đoạn 2014–19 xuống 6,5 lần trong giai đoạn 2023–25.
+- **F17** (major, segment 15): “Hai cách đếm không thống nhất” can mean that the counting procedures were inconsistent. The reason given for skipping the middle years is that the two counts yielded different results.  
+  Proposed fix: Trong giai đoạn 2014–19, ước tính các coin lớn được chi tiêu thường xuyên gấp 54 lần so với các coin nhỏ; trong giai đoạn 2023–25, tỷ số này là 6,5 lần. Chúng tôi bỏ qua các năm ở giữa vì hai kết quả đếm cho những năm đó không khớp nhau.
+- **F18** (critical, segment 16): “Chúng được chi tiêu khoảng 18 lần mỗi năm, tính trên cùng một lượng bitcoin” can make 18 sound like the number of times the same coins were spent. It is the annualized amount of bitcoin spent from the group relative to the amount of bitcoin in the group.  
+  Proposed fix: Các coin lớn cũng yên ắng hơn trong năm 2026. Tính đến ngày 8 tháng 12, lượng bitcoin được chi tiêu từ nhóm coin lớn, quy đổi theo năm, bằng khoảng 18 lần lượng bitcoin có trong nhóm, gần với mức của giai đoạn 2023–25.
+- **F19** (critical, segment 43): Without “so với,” “ít thường xuyên hơn trong 2020–22” can attach the lower frequency to 2020–22 instead of using 2020–22 as the period against which the lower 2026 rate is compared.  
+  Proposed fix: Từ đầu năm 2026 đến ngày 8 tháng 12, các coin bitcoin cỡ lớn được chi tiêu (tức được di chuyển) ít thường xuyên hơn so với giai đoạn 2020–22
+- **F20** (critical, segment 272): “Bitcoin trong các coin lớn nhất … với cùng lượng bitcoin, so với các coin nhỏ nhất” compares bitcoin in one group with coins in another and leaves the denominator unclear. Each multiplier compares two rates, each calculated per bitcoin in its own group.  
+  Proposed fix: Theo ước tính từ một đường duy nhất khớp với dữ liệu của cả tám nhóm kích thước, nếu tính trên mỗi bitcoin có trong từng nhóm, tần suất chi tiêu của nhóm coin lớn nhất cao gấp khoảng 54 lần tần suất của nhóm nhỏ nhất trong giai đoạn 2014–19, gấp 38 lần trong giai đoạn 2020–22 và gấp 6,5 lần trong giai đoạn 2023–25.
+- **F21** (major, segment 322): The standalone alt text leaves “chi tiêu” open to a payment reading, and “các coin … đạt đỉnh 106,8 lần” makes the peak sound like a count of moves by individual coins rather than a rate for the group.  
+  Proposed fix: Bản đồ nhiệt về tần suất chi tiêu (tức di chuyển) của coin bitcoin. Mỗi hàng là một năm từ 2014 đến 2025, với một hàng riêng cho năm 2026 tính đến ngày 8 tháng 12; mỗi cột là một nhóm kích thước coin. Ô càng đậm thì tần suất chi tiêu tính trên mỗi bitcoin có trong nhóm càng cao. Nhóm coin lớn nhất (từ 100 bitcoin trở lên) có ô đậm nhất trong phần lớn các năm và đạt đỉnh vào năm 2022, khi lượng bitcoin được chi tiêu bằng 106,8 lần lượng bitcoin có trong nhóm.
+- **F22** (major, segment 332): The standalone alt text leaves “chi tiêu” open to a payment reading, and “các coin … đạt đỉnh 106,8 lần” makes the peak sound like a count of moves by individual coins rather than a rate for the group.  
+  Proposed fix: Bản đồ nhiệt về tần suất chi tiêu (tức di chuyển) của coin bitcoin. Mỗi hàng là một năm từ 2014 đến 2025, với một hàng riêng cho năm 2026 tính đến ngày 8 tháng 12; mỗi cột là một nhóm kích thước coin. Ô càng đậm thì tần suất chi tiêu tính trên mỗi bitcoin có trong nhóm càng cao. Nhóm coin lớn nhất (từ 100 bitcoin trở lên) có ô đậm nhất trong phần lớn các năm và đạt đỉnh vào năm 2022, khi lượng bitcoin được chi tiêu bằng 106,8 lần lượng bitcoin có trong nhóm.
+- **F23** (major, segment 383): On its own, “được chi tiêu” can read as a claim about payments. The heading describes movement, which need not be a payment.  
+  Proposed fix: Các coin bitcoin cỡ lớn được chi tiêu (tức được di chuyển) thường xuyên hơn trong giai đoạn 2020–22, rồi ít thường xuyên hơn hẳn trong giai đoạn 2023–25

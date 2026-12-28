@@ -1,8 +1,8 @@
 {
  "page": "/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/",
  "lang": "tr",
- "translation_sha256": "09f556da4fa426238fa2445ba6f64a20dd9b7da84266f1b787c5d71544edd0af",
- "source_sha256": "86b6edbbdd92aae54cfdfa51929f7d9df906f332977b04db7382d2cb1511a58e",
+ "translation_sha256": "2f4decae0d24ab3c2967b4ad3daec1a6a9c0dc10d4fe4e791914c5336cda0496",
+ "source_sha256": "e050c76a0968867159d412a69599ef2a73a9bfd4bd8f84ad813cc1f71c4c4d07",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -883,6 +883,118 @@
    "segment": 468,
    "problem": "“Dönem testinin bildirimi” suggests a notice, not the particular manifest file that was timestamped after the run.",
    "fix": "Dönem testinin manifest dosyasına test çalıştırıldıktan sonra Bitcoin üzerinde vurulan zaman damgası"
+  },
+  {
+   "id": "F123",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “bitcoin coin'leri” does not explain that coins are separate pieces of bitcoin, and “harcanıyor” can be read as paying for purchases rather than movement on the network.",
+   "fix": "Büyük bitcoin coin'leri (ayrı bitcoin parçaları) küçüklerden daha sık mı harcandı, yani bitcoin ağında daha sık mı taşındı? 2014'ten 2025'e kadar evet. Ancak bu sıklık farkına ilişkin tahminimiz 2014–19'da 54 katken 2023–25'te 6,5 kata indi.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F124",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Coin, henüz harcanmamış bitcoin'dir” defines unspent bitcoin generally, not one separate piece of it. The definition also leaves “harcanmak” open to being read as making a payment.",
+   "fix": "<b>Büyük coin'ler çok daha sık harcandı.</b> Coin, henüz harcanmamış ayrı bir bitcoin parçasıdır. Burada harcanmak, bitcoin ağında taşınmak anlamına gelir; bu hareketin ödeme olması gerekmez.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F125",
+   "severity": "critical",
+   "segment": 14,
+   "problem": "“En büyükler, bitcoin başına, incelenen en küçüklerden 39 kat daha sık harcandı” leaves the denominator unclear. The 39-fold result compares rates normalized by how much bitcoin each group contained, not how often an individual coin moved.",
+   "fix": "Harcanma sıklığı, içerdikleri bitcoin miktarı başına ölçüldüğünde, en büyük coin'lerde incelenen en küçük coin'lerdekini 39 katına ulaştı.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F126",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "“Daha sakindi” does not name the measured activity, and “bitcoin başına yılda yaklaşık 18 kez harcandılar” can read as if each coin was spent repeatedly. The annual rate is relative to the amount of bitcoin the group contained.",
+   "fix": "Büyük coin'ler 2026'da da daha seyrek harcandı. 8 Aralık'a kadarki verilere göre, bu coin'lerden harcanan bitcoin miktarı yıllık ölçekte içerdikleri bitcoin miktarının yaklaşık 18 katıydı. Bu oran 2023–25'teki orana yakındı.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F127",
+   "severity": "major",
+   "segment": 43,
+   "problem": "The heading says only “büyük coin'ler.” The glossary requires coin headings to name bitcoin so the subject is clear when the heading appears on its own.",
+   "fix": "2026'da 8 Aralık'a kadar büyük bitcoin coin'leri 2020–22'dekinden daha seyrek harcandı",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F128",
+   "severity": "major",
+   "segment": 73,
+   "problem": "“Coin'lerde tutulan miktar” can suggest an amount someone deliberately held. The question refers to the amount of bitcoin those coins contained, matching “içerilen miktar” in the related passage.",
+   "fix": "0,001 ile 1 BTC arasındaki coin'lerin içerdiği bitcoin miktarı 2016 ile 2025 arasında neden bu kadar arttı?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F129",
+   "severity": "critical",
+   "segment": 272,
+   "problem": "“Büyüklük farkı” reads as a difference in coin size, and “2023–25 çok daha küçüktür” reads as a comparison of the periods themselves. The result is about the spending-rate gap between sizes. Likewise, “önceki iki dönem sıra değiştirir” refers to their ranking by that gap, not their chronological order.",
+   "fix": "On iki yılı üç döneme ayırdığımızda, en büyük ve en küçük coin'lerin harcanma sıklığı arasındaki farkın son dönemde keskin biçimde azaldığı görülüyor. Sekiz boyut bandının tümüne tek bir çizgi uydurarak ve bantların içerdiği bitcoin miktarını hesaba katarak yaptığımız tahmine göre, en büyük coin'lerdeki bitcoin, en küçük coin'lerdekine kıyasla 2014–19'da yaklaşık 54 kat, 2020–22'de 38 kat ve 2023–25'te 6,5 kat daha sık harcandı. Yalnızca en küçük ve en büyük boyut bantlarını doğrudan karşılaştırınca oranlar yaklaşık 66, 115 ve 9 kat çıkıyor. İlk iki dönemin fark büyüklüğüne göre sıralaması tersine dönüyor, ancak iki hesaplamada da fark 2023–25'te çok daha küçük.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F130",
+   "severity": "critical",
+   "segment": 272,
+   "problem": "“En yüksek ve en düşük dönem” does not say what is high or low, so the 6-to-11-fold comparison loses its referent. “2 katı eşiğin” also obscures that the preset threshold was a factor of 2.",
+   "fix": "Belirli ayların tek çizgiyle elde edilen tahminleri ne kadar değiştirebileceği hesaba katıldığında bile, harcanma sıklığı farkının en büyük olduğu dönemdeki tahmin, farkın en küçük olduğu dönemdeki tahminin yaklaşık 6 ila 11 katı olarak kalıyor. Bu oran, anlamlı saymak için önceden belirlediğimiz 2 katlık eşiğin çok üzerinde.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F131",
+   "severity": "critical",
+   "segment": 319,
+   "problem": "“Yön her yıl sürdü,” “en sakin,” and “en hareketli” leave the finding's metric unclear, while “büyüklük farkının büyüklüğü” sounds like a difference in coin size. The yearly rankings and the untested question both concern spending frequency.",
+   "fix": "Sonucun yönü her yıl aynıydı: 2014'ten 2025'e kadar her yıl, incelediğimiz en küçük coin'ler en seyrek harcanan gruptu. Boyut bantları arasındaki harcanma sıklığı farkının ne kadar büyük olduğunu birkaç olağandışı yılın belirleyip belirlemediğini test etmedik. 100 BTC veya daha büyük coin'ler, harcanma sıklığı bakımından 12 yılın 8'inde ilk sıradaydı ve hiçbir zaman üçüncü sıranın altına inmedi.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F132",
+   "severity": "major",
+   "segment": 319,
+   "problem": "“Bir hizmet birçok coin'i bir araya topladığında” omits “into one.” The mechanism described is consolidation into a single coin, not just collecting coins together.",
+   "fix": "Bir işlem büyük bir tutar gönderip para üstü olarak da büyük bir tutar döndürdüğünde ya da bir hizmet birçok coin'i tek bir coin'de birleştirdiğinde, büyük coin'ler oluşturulup ardından hızla harcanabilir.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F133",
+   "severity": "critical",
+   "segment": 319,
+   "problem": "“Her büyüklüğe aynı işlem türü karışımını vermek” does not make clear that the mix was equalized in the analysis. “İnşanın” obscures the subject of the causal limitation: how transactions are built.",
+   "fix": "Hesaplamada her boyut bandı için aynı işlem türü dağılımı kullanıldığında yaş farkı yaklaşık 14 kattan yaklaşık 5 kata düşüyor. Bu kontrol, işlemlerin kurulma biçiminin harcanma sıklığındaki farkın herhangi bir bölümüne neden olduğunu göstermiyor.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F134",
+   "severity": "critical",
+   "segment": 319,
+   "problem": "“2 katı eşiğinin” does not clearly identify a factor of 2 as the smallest difference the study set in advance as meaningful.",
+   "fix": "Yaş farkı, anlamlı sayılacak en küçük fark olarak önceden belirlediğimiz 2 katlık eşiğin hâlâ üzerinde.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F135",
+   "severity": "major",
+   "segment": 322,
+   "problem": "“Bir satır artı 8 Aralık'a kadar 2026” does not clearly say there is a separate, partial-year row for 2026. “En büyük coin'ler ... en koyuydu ... yılda 106,8 kez” assigns the color and peak to the coins rather than to the chart cells and the spending rate per amount of bitcoin contained.",
+   "fix": "Isı haritasında 2014'ten 2025'e kadar her yıl için bir satır, 2026 için de 8 Aralık'a kadarki verileri gösteren ayrı bir satır var. Her sütun bir coin büyüklüğünü gösteriyor. Renk koyulaştıkça, coin'lerin içerdikleri bitcoin miktarına göre harcanma sıklığı artıyor. En büyük coin'lere (100 bitcoin ve üzeri) ait hücreler çoğu yılda satırın en koyu hücreleriydi. Bu grubun harcanma oranı 2022'de zirveye ulaştı: harcanan bitcoin miktarı, içerilen bitcoin miktarının 106,8 katıydı.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F136",
+   "severity": "major",
+   "segment": 332,
+   "problem": "“Bir satır artı 8 Aralık'a kadar 2026” does not clearly say there is a separate, partial-year row for 2026. “En büyük coin'ler ... en koyuydu ... yılda 106,8 kez” assigns the color and peak to the coins rather than to the chart cells and the spending rate per amount of bitcoin contained.",
+   "fix": "Isı haritasında 2014'ten 2025'e kadar her yıl için bir satır, 2026 için de 8 Aralık'a kadarki verileri gösteren ayrı bir satır var. Her sütun bir coin büyüklüğünü gösteriyor. Renk koyulaştıkça, coin'lerin içerdikleri bitcoin miktarına göre harcanma sıklığı artıyor. En büyük coin'lere (100 bitcoin ve üzeri) ait hücreler çoğu yılda satırın en koyu hücreleriydi. Bu grubun harcanma oranı 2022'de zirveye ulaştı: harcanan bitcoin miktarı, içerilen bitcoin miktarının 106,8 katıydı.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -900,12 +1012,35 @@
    ],
    "reason": "Email promise line reworded (founder pick Dec 27)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "09f556da4fa426238fa2445ba6f64a20dd9b7da84266f1b787c5d71544edd0af",
+   "date": "2026-12-28",
+   "segments": 13,
+   "delta": [
+    2,
+    3,
+    14,
+    15,
+    16,
+    43,
+    73,
+    272,
+    319,
+    322,
+    332,
+    353,
+    383
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "a903ae05afe3",
-  "20b55f528b21",
-  "fdb0aa374ad1",
+  "a20d6723b6b5",
+  "358f122bdd96",
   "b752118d83a5",
   "a46f9c1ef148",
   "fb07267fe73a",
@@ -916,9 +1051,9 @@
   "c8ec457c2de7",
   "5578c509e7bd",
   "6c6175fcd338",
-  "c3d73fe770fa",
-  "4b54e0d64bc3",
-  "075ea5d6f4de",
+  "6ddeb9493379",
+  "8ca09717a4cc",
+  "c66e7c4c9992",
   "fe9dafc0c633",
   "82b7c27ae33b",
   "44cbb243f91c",
@@ -945,13 +1080,13 @@
   "c7e7655123f9",
   "fb270ee38cc9",
   "d9c695e152f6",
-  "df7b7ae3eec1",
+  "d55d69f1d09b",
   "aaabaf9f9a93",
   "b8590059ca83",
-  "3c84e3d91800",
+  "7d9aacec2127",
   "18e7f0cfdee1",
   "b8590059ca83",
-  "3c84e3d91800",
+  "7d9aacec2127",
   "8873b0907097",
   "0dfb659ae3c0",
   "35eca1aac6f7",
@@ -975,7 +1110,7 @@
   "3be5bc0f1668",
   "a43f494fb5d5",
   "7659f351980a",
-  "3b326071e4ba",
+  "574beae21866",
   "c18c10408496",
   "7e9c0772a3bb",
   "a6cf9a027829",
@@ -1174,7 +1309,7 @@
   "52a965f26313",
   "1801afe1585d",
   "a095d9d29186",
-  "6cec76b412b3",
+  "c0c03314df09",
   "db8f3502642a",
   "5fbaf6b37175",
   "a837d2280aa7",
@@ -1221,10 +1356,10 @@
   "437e4c6bf5a6",
   "6492d00133a9",
   "d7f7e404ffe0",
-  "9434d00db015",
+  "f12406443e6a",
   "f4d002134185",
   "bef13f662ca7",
-  "890c5bacdf73",
+  "b1334ad9f04e",
   "a047905efebd",
   "a047905efebd",
   "a047905efebd",
@@ -1234,7 +1369,7 @@
   "a047905efebd",
   "a047905efebd",
   "1b6e1480e102",
-  "890c5bacdf73",
+  "b1334ad9f04e",
   "a047905efebd",
   "a047905efebd",
   "a047905efebd",
@@ -1285,7 +1420,7 @@
   "3657e1accb31",
   "e48d7af33f8f",
   "b35f26319738",
-  "ddc1dbe42634",
+  "e34cc2041350",
   "751ad51a9b6e",
   "c9812d3a2187",
   "1801afe1585d",
@@ -1404,6 +1539,45 @@
    "cost_usd": 0.0122,
    "verdict": "Yes. Segment 98 is faithful enough to publish as a labelled translation.",
    "findings": []
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    3,
+    14,
+    15,
+    16,
+    43,
+    73,
+    272,
+    319,
+    322,
+    332,
+    353,
+    383
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14626,
+   "tokens_out": 5950,
+   "cost_usd": 0.0444,
+   "verdict": "Only after the fixes below. The main issues are that some passages obscure what the spending rates and period comparisons measure, one transaction example omits that many coins are combined into one, and the standalone description and chart text need clearer wording.",
+   "findings": [
+    "F123",
+    "F124",
+    "F125",
+    "F126",
+    "F127",
+    "F128",
+    "F129",
+    "F130",
+    "F131",
+    "F132",
+    "F133",
+    "F134",
+    "F135",
+    "F136"
+   ]
   }
  ]
 }

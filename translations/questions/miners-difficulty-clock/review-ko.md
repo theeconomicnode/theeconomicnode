@@ -42,3 +42,14 @@ Only after the fixes below. The offer needs to distinguish a different selection
   Proposed fix: 짧은 방법론 노트, 데이터, 코드를 함께 드립니다.
 - **F11** (major, segment 15): “최종 범위와 비용” can refer to project costs generally. The English specifies the fee charged for the analysis, for which the glossary uses “수수료”.  
   Proposed fix: 최종 범위와 분석 수수료는 서면으로 합의합니다.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [8, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 8 should make clear that the 74-second difference was in the recorded timestamps, and segment 14 should make clear that it is the method that is stated.
+
+- **F12** (critical, segment 8): “약 74초 늦게 타임스탬프가 찍혔습니다” reads as saying that the act of timestamping occurred late. The measured difference was in the time recorded on the last block. “검증한 절반” can also suggest that the data in that half were verified, rather than that this was the half used for the test.  
+  Proposed fix: 검사에 사용한 절반의 기간에서는 각 기간의 마지막 블록에 찍힌 타임스탬프가 예상보다 평균 약 74초 늦은 시각을 나타냈습니다.
+- **F13** (major, segment 14): “질문 하나를 명시한 방법 하나로” can be read as “using one method that states one question.” The English says the analysis addresses one question using one method that is stated.  
+  Proposed fix: 집중 분석에서는 명시된 방법 하나로 질문 하나를 살펴보고, 짧은 방법론 노트와 데이터, 코드를 함께 제공합니다.

@@ -49,3 +49,18 @@ Only after the fixes below. The description must compare the frequency with whic
   Proposed fix: 짧은 방법론 노트, 데이터, 코드를 함께 드립니다.
 - **F15** (major, segment 15): “비용” can refer to overall costs. The English specifies the service fee that the parties agree in writing, for which the glossary uses “수수료”.  
   Proposed fix: 최종 범위와 수수료는 서면으로 합의합니다.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The equal-amount basis of the 39-fold comparison is unclear in both the description and the body, and the standalone description can be read as a claim about payments rather than coin movements.
+
+- **F16** (critical, segment 2): In “같은 양을 기준으로 조사한 가장 작은 코인,” the equal-amount condition reads as part of how the smallest coins were tested. The English applies it to the comparison between the two groups.  
+  Proposed fix: Move the condition to the start of the comparison: “열두 해 동안 같은 비트코인 양을 기준으로 비교했을 때, … 조사 대상 중 가장 작은 코인보다 …”
+- **F17** (major, segment 2): Read on its own, “100 비트코인 이상 코인” can suggest other cryptocurrencies worth at least 100 bitcoin, and “지출되었습니다” can suggest payments. The description is about separate pieces of bitcoin being moved.  
+  Proposed fix: Use “100 비트코인 이상인 코인(비트코인의 개별 조각)” and “지출되었습니다(다른 곳으로 옮겨졌다는 뜻입니다).”
+- **F18** (critical, segment 8): “같은 양의 비트코인을 기준으로 조사한 가장 작은 코인” makes the equal amount sound like a criterion for testing the smallest coins, rather than the basis for comparing how often the two groups were spent.  
+  Proposed fix: 열두 해 동안 같은 비트코인 양을 기준으로 비교했을 때, 큰 코인(100 비트코인 이상)은 조사 대상 중 가장 작은 코인보다 약 39배 자주 지출되었습니다.
+- **F19** (major, segment 15): “비용” can refer to overall costs. The English specifies the agreed fee for the analysis, for which the glossary gives “수수료.”  
+  Proposed fix: 최종 범위와 수수료는 서면으로 합의합니다.

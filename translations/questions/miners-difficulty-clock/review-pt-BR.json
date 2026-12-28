@@ -1,8 +1,8 @@
 {
  "page": "/questions/miners-difficulty-clock/",
  "lang": "pt-BR",
- "translation_sha256": "363526259988da81a7ace202a2818b4c4bcddb165c76f8a183fffb237493d7aa",
- "source_sha256": "7898904f75b7b7246cd2da875fe2e574d8baf6dbdde1858c2b9cbd052b4c27d3",
+ "translation_sha256": "7bea3007f20ff876440a95b6ec9aff38902b821059af451ba3d0813f81708f3e",
+ "source_sha256": "8831898a6643aa336c9908844b0c5753f6862f515c905d2d81c974afed1771cd",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -110,6 +110,22 @@
    "problem": "“Veja os tamanhos” does not tell readers that the link leads to different scopes of commissioned analysis; “tamanhos” reads like a reference to physical sizes.",
    "fix": "<a href=\"/work-with-us/\">Veja as opções de escopo e exemplos de perguntas</a>",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“A desaceleração média não foi grande o bastante” implies that an average slowdown occurred. The English reports that the researchers found no slowdown large enough to matter on average.",
+   "fix": "Na média dos 235 períodos, não encontramos nenhuma desaceleração grande o bastante para ser relevante.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Foi marcado com cerca de 74 segundos a mais do que o esperado” can read as an excess duration. The English says the last block’s timestamp was about 74 seconds later than expected.",
+   "fix": "Em média, na metade testada, o carimbo de tempo do último bloco de um período indicava um horário cerca de 74 segundos posterior ao esperado.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -160,6 +176,20 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "363526259988da81a7ace202a2818b4c4bcddb165c76f8a183fffb237493d7aa",
+   "date": "2026-12-28",
+   "segments": 4,
+   "delta": [
+    2,
+    8,
+    14,
+    15
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
@@ -170,7 +200,7 @@
   "819d490d5c13",
   "1da8b349f3de",
   "e82f698f67e5",
-  "325f48c9ebc5",
+  "e9d4baaba873",
   "4ef529c93f7d",
   "7d14eb7cded7",
   "645a29a2ee0b",
@@ -200,6 +230,24 @@
     "F9",
     "F10",
     "F11"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11809,
+   "tokens_out": 954,
+   "cost_usd": 0.0166,
+   "verdict": "Only after the fixes below. The description turns a negative finding into a statement that an average slowdown occurred, and the body text obscures what the 74 seconds measure.",
+   "findings": [
+    "F12",
+    "F13"
    ]
   }
  ]

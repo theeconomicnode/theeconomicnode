@@ -1,8 +1,8 @@
 {
  "page": "/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/",
  "lang": "id",
- "translation_sha256": "5ea035e7258906eb2fd79c6dabdae955ed7f86b4b65a8e3f4ce3c78f0d3184e4",
- "source_sha256": "86b6edbbdd92aae54cfdfa51929f7d9df906f332977b04db7382d2cb1511a58e",
+ "translation_sha256": "ddeec4abd7cf491186c1daf96aa6f6abd3b0edea79d78372eecf37c4b1c2f8fa",
+ "source_sha256": "e050c76a0968867159d412a69599ef2a73a9bfd4bd8f84ad813cc1f71c4c4d07",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -757,6 +757,110 @@
    "segment": 481,
    "problem": "The measure name is untranslated despite being given in Indonesian in the study.",
    "fix": "<a href=\"/methods/measures/#age-at-spending\">Usia rata-rata saat dibelanjakan</a> <span class=\"muted\">(versi 1)</span>"
+  },
+  {
+   "id": "F105",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Apakah koin bitcoin besar lebih sering dibelanjakan?” omits “than small ones,” so the standalone description does not say what large coins were compared with. “Perkiraan selisihnya” also suggests a difference obtained by subtraction rather than a ratio of spending frequencies.",
+   "fix": "Apakah koin bitcoin besar lebih sering dibelanjakan (dipindahkan) daripada koin kecil? Ya, dari 2014 sampai 2025. Namun, menurut perkiraan kami, rasio frekuensinya turun dari 54 kali pada 2014–19 menjadi 6,5 kali pada 2023–25.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F106",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Koin adalah bitcoin yang belum dibelanjakan” does not explain that a coin is one separate piece of bitcoin. Without the required gloss for “dibelanjakan,” readers can also mistake movement for a purchase or payment.",
+   "fix": "<b>Koin bitcoin besar dibelanjakan jauh lebih sering.</b> Koin adalah satu bagian bitcoin yang terpisah dan belum dibelanjakan. Di sini, dibelanjakan berarti dipindahkan, tidak selalu sebagai pembayaran.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F107",
+   "severity": "critical",
+   "segment": 14,
+   "problem": "“Bitcoin per bitcoin” does not tell the reader that the 39-fold comparison is calculated per amount of bitcoin in each size group, not per individual coin.",
+   "fix": "Jika dihitung per bitcoin yang ada di masing-masing kelompok ukuran, frekuensi koin terbesar dibelanjakan adalah 39 kali frekuensi koin terkecil yang diuji.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F108",
+   "severity": "critical",
+   "segment": 15,
+   "problem": "“Kami melewati tahun-tahun di tengah” can mean that the authors went through those years rather than left them out. “Dua cara penghitungan tidak sepakat” does not clearly say that it was the two counts' results that differed.",
+   "fix": "Kami tidak menyertakan tahun-tahun di antara kedua periode itu karena dua penghitungan untuk tahun-tahun tersebut memberikan hasil yang berbeda.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F109",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "“Koin besar juga lebih tenang” does not clearly identify the lower spending rate. “Dibelanjakan sekitar 18 kali setahun, bitcoin per bitcoin” can be read as saying that individual coins were spent about 18 times a year.",
+   "fix": "Koin besar juga lebih jarang dibelanjakan pada 2026. Berdasarkan data hingga 8 Desember, laju tahunannya sekitar 18 bitcoin yang dibelanjakan untuk setiap bitcoin yang ada dalam kelompok koin besar, mendekati laju pada 2023–25.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F110",
+   "severity": "major",
+   "segment": 43,
+   "problem": "“Koin besar” does not name Bitcoin. As a standalone heading, the line leaves the reader to guess what kind of coins it refers to and does not follow the glossary rule for headings that say “coin.”",
+   "fix": "Pada 2026 hingga 8 Desember, koin bitcoin besar dibelanjakan lebih jarang daripada pada 2020–22",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F111",
+   "severity": "major",
+   "segment": 73,
+   "problem": "“Jumlah yang tersimpan” leaves the standalone question unclear about what increased: the amount of bitcoin, not the number of coins or an amount deposited by holders.",
+   "fix": "Mengapa jumlah bitcoin yang ada dalam koin berukuran 0,001 sampai 1 BTC meningkat begitu banyak antara 2016 dan 2025?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F112",
+   "severity": "critical",
+   "segment": 272,
+   "problem": "“Kesenjangan ukuran” makes the gap sound like a difference in coin size. “Untuk jumlah yang dimuat” does not identify the amount of bitcoin in each size group as the denominator for the 54-, 38-, and 6.5-fold comparisons.",
+   "fix": "Jika kedua belas tahun dibagi menjadi tiga periode, kesenjangan frekuensi antara koin besar dan koin kecil menyempit tajam pada periode terakhir. Dengan menggunakan satu garis untuk merangkum data dari kedelapan ukuran koin, kami memperkirakan laju pembelanjaan per bitcoin yang ada di setiap kelompok ukuran. Laju untuk koin terbesar adalah sekitar 54 kali laju untuk koin terkecil pada 2014–19, 38 kali pada 2020–22, dan 6,5 kali pada 2023–25.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F113",
+   "severity": "critical",
+   "segment": 272,
+   "problem": "“2023–25 jauh lebih kecil” leaves unstated what was smaller. “Selisih antara periode tertinggi dan terendah” makes the 6-to-11-fold figure sound like a subtraction between periods rather than a ratio between the largest and smallest spending-frequency gaps.",
+   "fix": "Jika hanya pita ukuran koin terkecil dan terbesar yang dibandingkan, rasionya sekitar 66, 115, dan 9 kali: urutan dua periode awal terbalik, tetapi dengan kedua cara penghitungan, kesenjangan pada 2023–25 jauh lebih kecil. Bahkan setelah memperhitungkan seberapa besar data dari bulan-bulan tertentu dapat menggeser perkiraan berdasarkan satu garis itu, kesenjangan terbesar di antara ketiga periode tetap sekitar 6 sampai 11 kali kesenjangan terkecil. Rasio itu jauh di atas faktor 2 yang kami tetapkan sebelumnya sebagai ambang perbedaan yang bermakna.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F114",
+   "severity": "major",
+   "segment": 319,
+   "problem": "“Paling tenang” and “pita yang paling ramai” do not clearly identify frequency of being spent as the basis of the ranking. The latter also calls the coins themselves a size band rather than identifying the band they belong to.",
+   "fix": "Arah perbedaannya tetap sama setiap tahun: dari 2014 sampai 2025, koin terkecil yang kami uji selalu paling jarang dibelanjakan. Kami tidak menguji apakah beberapa tahun yang tidak biasa menentukan besarnya kesenjangan. Pita ukuran 100 BTC atau lebih menempati peringkat pertama dalam hal seberapa sering koin dibelanjakan pada 8 dari 12 tahun dan tidak pernah berada di bawah peringkat ketiga.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F115",
+   "severity": "major",
+   "segment": 319,
+   "problem": "“Memberi setiap ukuran campuran jenis transaksi yang sama” sounds like changing the transactions rather than standardizing their mix in the analysis. The bare “konstruksi” then obscures what the causal limitation refers to: how transactions are put together.",
+   "fix": "Jika komposisi jenis transaksi disamakan dalam penghitungan untuk semua ukuran koin, kesenjangan usia turun dari sekitar 14 kali menjadi sekitar 5 kali. Pemeriksaan ini tidak menunjukkan bahwa cara transaksi disusun menyebabkan kesenjangan dalam hal seberapa sering koin dibelanjakan, bahkan untuk sebagian kesenjangan itu.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F116",
+   "severity": "critical",
+   "segment": 322,
+   "problem": "In the standalone alt text, “koin terbesar … memuncak pada 106,8 kali” attaches the peak to the coins rather than the measured rate. It can suggest that individual coins were spent 106.8 times instead of comparing the amount of bitcoin spent with the amount in that size group.",
+   "fix": "Peta panas dengan satu baris per tahun dari 2014 sampai 2025, ditambah 2026 hingga 8 Desember, dan satu kolom per ukuran koin bitcoin. Warna yang lebih gelap menandakan lebih banyak bitcoin dibelanjakan untuk setiap bitcoin yang ada dalam kelompok ukuran itu. Kelompok koin terbesar (100 bitcoin atau lebih) memiliki sel paling gelap pada sebagian besar tahun. Lajunya memuncak pada 2022, ketika jumlah bitcoin yang dibelanjakan dari kelompok itu mencapai 106,8 kali jumlah bitcoin yang ada dalam kelompok tersebut.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F117",
+   "severity": "critical",
+   "segment": 332,
+   "problem": "The repeated alt text again says “koin terbesar … memuncak pada 106,8 kali,” without clearly attaching 106.8 to the ratio of bitcoin spent to bitcoin in that size group.",
+   "fix": "Peta panas dengan satu baris per tahun dari 2014 sampai 2025, ditambah 2026 hingga 8 Desember, dan satu kolom per ukuran koin bitcoin. Warna yang lebih gelap menandakan lebih banyak bitcoin dibelanjakan untuk setiap bitcoin yang ada dalam kelompok ukuran itu. Kelompok koin terbesar (100 bitcoin atau lebih) memiliki sel paling gelap pada sebagian besar tahun. Lajunya memuncak pada 2022, ketika jumlah bitcoin yang dibelanjakan dari kelompok itu mencapai 106,8 kali jumlah bitcoin yang ada dalam kelompok tersebut.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -776,12 +880,35 @@
    ],
    "reason": "Email promise line reworded (founder pick Dec 27)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "5ea035e7258906eb2fd79c6dabdae955ed7f86b4b65a8e3f4ce3c78f0d3184e4",
+   "date": "2026-12-28",
+   "segments": 13,
+   "delta": [
+    2,
+    3,
+    14,
+    15,
+    16,
+    43,
+    73,
+    272,
+    319,
+    322,
+    332,
+    353,
+    383
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "a903ae05afe3",
-  "20b55f528b21",
-  "fdb0aa374ad1",
+  "a20d6723b6b5",
+  "358f122bdd96",
   "b752118d83a5",
   "a46f9c1ef148",
   "fb07267fe73a",
@@ -792,9 +919,9 @@
   "c8ec457c2de7",
   "5578c509e7bd",
   "6c6175fcd338",
-  "c3d73fe770fa",
-  "4b54e0d64bc3",
-  "075ea5d6f4de",
+  "6ddeb9493379",
+  "8ca09717a4cc",
+  "c66e7c4c9992",
   "fe9dafc0c633",
   "82b7c27ae33b",
   "44cbb243f91c",
@@ -821,13 +948,13 @@
   "c7e7655123f9",
   "fb270ee38cc9",
   "d9c695e152f6",
-  "df7b7ae3eec1",
+  "d55d69f1d09b",
   "aaabaf9f9a93",
   "b8590059ca83",
-  "3c84e3d91800",
+  "7d9aacec2127",
   "18e7f0cfdee1",
   "b8590059ca83",
-  "3c84e3d91800",
+  "7d9aacec2127",
   "8873b0907097",
   "0dfb659ae3c0",
   "35eca1aac6f7",
@@ -851,7 +978,7 @@
   "3be5bc0f1668",
   "a43f494fb5d5",
   "7659f351980a",
-  "3b326071e4ba",
+  "574beae21866",
   "c18c10408496",
   "7e9c0772a3bb",
   "a6cf9a027829",
@@ -1050,7 +1177,7 @@
   "52a965f26313",
   "1801afe1585d",
   "a095d9d29186",
-  "6cec76b412b3",
+  "c0c03314df09",
   "db8f3502642a",
   "5fbaf6b37175",
   "a837d2280aa7",
@@ -1097,10 +1224,10 @@
   "437e4c6bf5a6",
   "6492d00133a9",
   "d7f7e404ffe0",
-  "9434d00db015",
+  "f12406443e6a",
   "f4d002134185",
   "bef13f662ca7",
-  "890c5bacdf73",
+  "b1334ad9f04e",
   "a047905efebd",
   "a047905efebd",
   "a047905efebd",
@@ -1110,7 +1237,7 @@
   "a047905efebd",
   "a047905efebd",
   "1b6e1480e102",
-  "890c5bacdf73",
+  "b1334ad9f04e",
   "a047905efebd",
   "a047905efebd",
   "a047905efebd",
@@ -1161,7 +1288,7 @@
   "3657e1accb31",
   "e48d7af33f8f",
   "b35f26319738",
-  "ddc1dbe42634",
+  "e34cc2041350",
   "751ad51a9b6e",
   "c9812d3a2187",
   "1801afe1585d",
@@ -1280,6 +1407,44 @@
    "cost_usd": 0.0121,
    "verdict": "Yes. Segment 98 is faithful enough to publish as a labelled translation without changes.",
    "findings": []
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    3,
+    14,
+    15,
+    16,
+    43,
+    73,
+    272,
+    319,
+    322,
+    332,
+    353,
+    383
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14365,
+   "tokens_out": 6360,
+   "cost_usd": 0.0462,
+   "verdict": "Only after the fixes below. The translation drops the comparison with small coins in the description and leaves the basis of several reported rates unclear. The wording also needs to distinguish the age comparison from what the study can say about how often coins were spent.",
+   "findings": [
+    "F105",
+    "F106",
+    "F107",
+    "F108",
+    "F109",
+    "F110",
+    "F111",
+    "F112",
+    "F113",
+    "F114",
+    "F115",
+    "F116",
+    "F117"
+   ]
   }
  ]
 }

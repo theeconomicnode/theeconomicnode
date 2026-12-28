@@ -1,8 +1,8 @@
 {
  "page": "/contact/",
  "lang": "ko",
- "translation_sha256": "a75e4227859656e1dcc6274d3e132adf6e80abafc55e15d51ae9bb8627f1038f",
- "source_sha256": "7666014d0e7431479832e8cba4ccb052286fb6dda517d65d107ba0424327ac5b",
+ "translation_sha256": "e503fe65d26de20b6010a590b4ca858aadb5be6780b75f15b870a8fe09d30081",
+ "source_sha256": "64cb42e43dd3d7681a32f406c5304b815f1f339d933bf22a1fded2eee3559ac0",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -71,6 +71,14 @@
    "segment": 20,
    "problem": "“가격 전망” limits the exclusion to forecasts. “Price views” also covers opinions about prices that do not predict future movements.",
    "fix": "투자 조언, 가격에 대한 견해, 매매 신호."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 18,
+   "problem": "The link to the site’s own “Work With Us” page gives only the English title. It omits the Korean title required by the glossary and does not match the established wording “함께 일하기” in segment 17.",
+   "fix": "<a href=\"/work-with-us/\">Work With Us</a> [함께 일하기]에는",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -88,8 +96,7 @@
    "date": "2026-12-25",
    "segments": 2,
    "delta": [
-    2,
-    18
+    2
    ],
    "reason": "fix review findings (number/hedge/claim)"
   },
@@ -98,6 +105,58 @@
    "date": "2026-12-26",
    "segments": 1,
    "reason": "English changed only in spelling, link addresses or spacing"
+  },
+  {
+   "from_translation_sha256": "a75e4227859656e1dcc6274d3e132adf6e80abafc55e15d51ae9bb8627f1038f",
+   "date": "2026-12-28",
+   "segments": 1,
+   "delta": [
+    18
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  }
+ ],
+ "read_segments": [
+  "95eb85c938da",
+  "4c131037410c",
+  "58e3e673d298",
+  "7dd3ca96f2b7",
+  "237399d4d0b0",
+  "698c634b88f2",
+  "3f8362d418b7",
+  "9516c95d43e7",
+  "af02c7c98864",
+  "ab76ac241297",
+  "c22fd774c7ec",
+  "ac6ddae3ceab",
+  "651db0de434b",
+  "bd87327fa960",
+  "1494dcf2e48e",
+  "85b8894266d0",
+  "d62b7da08e69",
+  "fafee3736250",
+  "4db59586754a",
+  "99a4cc9e0ddd",
+  "013359b63eaf",
+  "8c1ca0d2a40d",
+  "b55d49489119"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    18
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11718,
+   "tokens_out": 750,
+   "cost_usd": 0.0155,
+   "verdict": "Only after the fix below.",
+   "findings": [
+    "F7"
+   ]
   }
  ]
 }

@@ -1,8 +1,8 @@
 {
  "page": "/glossary/",
  "lang": "es",
- "translation_sha256": "77263c9d8d36c6612760f6180e35d6a6c8deaf7667cf8a1013b4ad66e3d09481",
- "source_sha256": "f1f2ebb2cd4baafb973b3b557e7691e00a8920ebd1c73b36ff131b0d0d40f8c0",
+ "translation_sha256": "1bd6ede6153b4436c0e15513fff90631e1257b02e4a3ac5813db8f8787da8583",
+ "source_sha256": "443f740c2ce88122dbe2c4b154c557ed13e11165f30bc0458457764c1ebdadec",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -671,6 +671,78 @@
    "problem": "“Tasas ofrecidas” does not identify them as fee rates, and “puntos de corte sobre el espacio de bloque” leaves the weighting unclear. Without that explanation, “una transacción grande” can mean a transaction for a large amount rather than one that occupies more block space.",
    "fix": "Muestra las tasas de comisión ofrecidas por el espacio de bloque, no lo que pagó en total un usuario. Los umbrales de las tasas bajas y altas se calculan según el espacio de bloque que ocupa cada transacción, por lo que las que ocupan más espacio tienen más peso.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F88",
+   "severity": "major",
+   "segment": 193,
+   "problem": "«Proporción mantenida» does not tell a standalone reader that the denominator is the share of total bitcoin contained in the coins of each size. «Tamaño de moneda» also leaves Bitcoin unnamed. The heading should match the Spanish link label in segment 194.",
+   "fix": "Por tamaño de las monedas de bitcoin: proporción de comisiones dividida entre la proporción del bitcoin total que contienen<a class=\"perm\" href=\"#fee-share-to-held-share-ratio\" aria-label=\"Link to Fee share to held share, by coin size\">#</a>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F89",
+   "severity": "major",
+   "segment": 202,
+   "problem": "«La parte de las comisiones se basa en las monedas que se gastan» describes which coins are involved but not what the fee side measures. It can be read as contrasting a count of spent coins with the value of unspent coins.",
+   "fix": "La parte de las comisiones se basa en las comisiones atribuidas a las monedas al gastarse, y la de la tenencia, en el valor de las monedas que siguen sin gastarse.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F90",
+   "severity": "critical",
+   "segment": 321,
+   "problem": "«Sobre todo entre 2023 y 2025» gives the period emphasis but does not preserve a majority if «most» is quantitative. The English does not clearly say whether it means most multisig spends within that period or that most potentially hidden cases fell within that period.",
+   "fix": "If it means most multisig spends within the period: «Taproot puede ocultar que una moneda se gastó con una regla multifirma. Entre 2023 y 2025, esto podía ocurrir con la mayoría de las monedas gastadas con esa regla.» If it means most potentially hidden cases fell within the period: «Taproot puede ocultar que una moneda se gastó con una regla multifirma. La mayoría de los casos en los que puede hacerlo corresponden al periodo de 2023 a 2025.»",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F91",
+   "severity": "major",
+   "segment": 331,
+   "problem": "«Unos grupos de tamaño» does not clearly say that the coins are grouped by their size. «Las monedas … menos el número» also obscures that the numerator subtracts an expected count from an observed count.",
+   "fix": "Para una divisa y grupos de monedas por tamaño: al número de monedas cuyo valor, al precio del día, difiere en no más de un 1 % de una cifra redonda (1, 2, 2.5 o 5 × 10ⁿ unidades) se le resta el número esperado por azar. El resultado se expresa como proporción de todas las monedas admisibles.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F92",
+   "severity": "major",
+   "segment": 396,
+   "problem": "«El conjunto de salidas no gastadas en un bloque» can be read as selecting outputs from that block alone. The English uses the full unspent-output set as it stood at one block.",
+   "fix": "Se calcula a partir del conjunto de salidas no gastadas tal como estaba a la altura de un bloque concreto, usando una sola tasa de comisión fija para calcular el costo de añadir cada moneda como entrada.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F93",
+   "severity": "major",
+   "segment": 398,
+   "problem": "«El conjunto de salidas no gastadas en un bloque» can be read as a sample from that block alone, and «cada moneda valorada a una única tasa de comisión fija» can suggest that the fee rate determines the coin's value rather than the fee for adding it as an input.",
+   "fix": "calculada a partir del conjunto de salidas no gastadas tal como estaba a la altura de un bloque concreto, usando una sola tasa de comisión fija para calcular el costo de añadir cada moneda como entrada",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F94",
+   "severity": "critical",
+   "segment": 398,
+   "problem": "«Supera ese umbral por primera vez» suggests either a value above the fee or a first crossing in time. The English compares scenarios: the coins meet the at-most-fee criterion under the evaluated signature type but not under the comparison.",
+   "fix": "y la proporción de monedas cuyo valor no supera la comisión con el tipo de firma evaluado, pero sí la supera en el escenario de comparación, en el que el costo se calcula como si todas fueran Taproot o según el tipo actual de cada moneda.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F95",
+   "severity": "major",
+   "segment": 424,
+   "problem": "«Plazos placebo» can suggest intervals or deadlines. The measurement is taken at exact coin ages, counted in blocks after creation.",
+   "fix": "menos el mismo exceso medido a las edades placebo de 4, 9, 10 y 11 bloques. Una edad placebo es aquella en la que no se espera que se concentre el gasto de monedas.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F96",
+   "severity": "critical",
+   "segment": 428,
+   "problem": "«Con una segunda referencia, el resultado es de 3 a 4 puntos porcentuales menor» assigns the difference to the estimated result. The English explicitly names the second baseline as what sits lower. A lower baseline and a lower estimated excess are not interchangeable.",
+   "fix": "El resultado depende de la referencia utilizada: entre 2022 y 2025, una segunda referencia se situó de 3 a 4 puntos porcentuales por debajo de la primera.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -793,6 +865,34 @@
     458,
     527,
     533
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "77263c9d8d36c6612760f6180e35d6a6c8deaf7667cf8a1013b4ad66e3d09481",
+   "date": "2026-12-28",
+   "segments": 18,
+   "delta": [
+    193,
+    194,
+    196,
+    202,
+    204,
+    314,
+    321,
+    329,
+    331,
+    335,
+    396,
+    398,
+    402,
+    421,
+    422,
+    424,
+    428,
+    527
    ],
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-28",
@@ -1113,7 +1213,7 @@
   "05f1d458f9ff",
   "085c1abf5ed5",
   "14aab18371ed",
-  "69b6ed3cbe20",
+  "bcdee80463a2",
   "ff50b687e042",
   "a29a14ad7ef1",
   "cda9dcbd6cc1",
@@ -1220,7 +1320,7 @@
   "53e68df2899b",
   "ec4331c56952",
   "fa9213d81a73",
-  "69b6ed3cbe20",
+  "4b3e90e69467",
   "2f91cddba45f",
   "a29a14ad7ef1",
   "e5a29c324456",
@@ -1468,6 +1568,45 @@
     "F85",
     "F86",
     "F87"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    193,
+    194,
+    196,
+    202,
+    204,
+    314,
+    321,
+    329,
+    331,
+    335,
+    396,
+    398,
+    402,
+    421,
+    422,
+    424,
+    428,
+    527
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14458,
+   "tokens_out": 5642,
+   "cost_usd": 0.0427,
+   "verdict": "Publish as a labelled translation only after the fixes below. The main issues are an unclear denominator in a standalone heading, a weakened qualifier about Taproot, and changes to what two statistical comparisons refer to.",
+   "findings": [
+    "F88",
+    "F89",
+    "F90",
+    "F91",
+    "F92",
+    "F93",
+    "F94",
+    "F95",
+    "F96"
    ]
   }
  ]

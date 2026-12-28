@@ -1,9 +1,9 @@
 {
  "page": "/about/",
  "lang": "zh-Hans",
- "translation_sha256": "4100dfac6742aa5b526738a7fd55145d3ef7e030cfb4663e8321449271fe950c",
- "source_sha256": "e0c7e9d8b92293fdcbecbb3307fc73c2704e7d06b99a6fc0bebd3f7650f4e414",
- "round": 3,
+ "translation_sha256": "650693353df8ed5f0ac4ee5b7ab74a9ecd799db7ac24ce707777f4ad79e0cecc",
+ "source_sha256": "8de959d26bbec019889fd5f8846d75e492453dbfec608ed284a1de7bdff2d915",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
@@ -36,6 +36,54 @@
    "segment": 47,
    "problem": "“实际结果已经表明了什么” shifts the third category from what has been demonstrated to what the results indicate. Results can indicate something without demonstrating it.",
    "fix": "我们把三件事分开：哪些已经设计好，哪些已经建成，哪些已经得到验证。"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“该证明会显示时间” does not identify what was dated, and “说明如何验证” drops the object of verification. Readers should be able to tell that the proof dates the timestamping of the plan and that the methods explain how to verify such a proof.",
+   "fix": "若我们还在比特币的公开账本上为检验方案留下带日期的证明（时间戳），该证明会显示方案何时加盖了时间戳；<a href=\"/methods/timestamps/\">时间戳记录</a>列出每项已发布研究所用的检验方案，并注明其时间戳是在分析运行之前还是之后加盖的。<a href=\"/methods/\">我们的方法</a>说明如何验证这样的时间戳证明。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 26,
+   "problem": "“没有发现的结果” can mean results that were not found, rather than results from tests that found nothing. This affects both the heading and the list.",
+   "fix": "<b>即使检验没有发现所考察的现象，结果也会发布。</b><a href=\"/research/\">研究登记册</a>列出所有结果，包括未发现所考察现象的结果、范围更窄的结果和无定论的结果。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 37,
+   "problem": "“注明我们所用的数据和前人的研究” says the project identifies what it used, not that it credits the sources. “前人的研究” also narrows “earlier work” to research by others.",
+   "fix": "并注明所用数据和既有工作的出处。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 44,
+   "problem": "“在每份材料发布前予以批准” can imply that the founder signs off on each individual material, including the independent review, rather than approving each publication.",
+   "fix": "由创始人选定研究问题，每次发布均由创始人批准；",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 48,
+   "problem": "“已经得到验证” presents the work as verified. In this list of project milestones, “has been demonstrated” says what has been shown in practice, without claiming verification.",
+   "fix": "我们区分三种情况：哪些已经设计，哪些已经建成，哪些已在实践中展示过。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 48,
+   "problem": "“全节点、数据扫描和锁定的检验方案如今都在运行” makes the locked plans sound like running software. The status claim is that the node operates, scans are carried out, and the plans are in use.",
+   "fix": "目前，全节点正在运行，数据扫描正在进行，锁定的检验方案也已投入使用。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -52,13 +100,7 @@
    "date": "2026-12-23",
    "segments": 7,
    "delta": [
-    13,
-    24,
-    26,
-    34,
-    44,
-    45,
-    47
+    13
    ],
    "reason": "English rebuilt in plainer words (PR 1030)"
   },
@@ -71,7 +113,106 @@
     24,
     43
    ],
-   "reason": "About: founder is also the editor; not a company selling bitcoin or trading product; timestamp record lists plan behind each published study"
+   "reason": "About: founder is also the editor; not a company selling bitcoin or trading product; timestamp record lists plan behind each published study",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "4100dfac6742aa5b526738a7fd55145d3ef7e030cfb4663e8321449271fe950c",
+   "date": "2026-12-28",
+   "segments": 9,
+   "delta": [
+    5,
+    24,
+    26,
+    34,
+    37,
+    44,
+    45,
+    46,
+    48
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  }
+ ],
+ "read_segments": [
+  "d46af6a33684",
+  "cadbf03cb981",
+  "fe37bcec10be",
+  "7ae8a997a273",
+  "d36c3393bda0",
+  "63a2b121d9b1",
+  "f6e5565d1190",
+  "6da7d90e81f9",
+  "ad079e521a97",
+  "6af2aad4c7cb",
+  "a9b06f626e81",
+  "25122e088ce8",
+  "fb039ba84aa3",
+  "3a800f2fea8c",
+  "7325a8246031",
+  "424eff35a9ae",
+  "aeb789d4213f",
+  "79da971720a1",
+  "8db76a1181d5",
+  "3a28e42597d3",
+  "c311b1e10e5a",
+  "4b05b436f4d5",
+  "f2baa8320a5d",
+  "e17741f792b3",
+  "335a2b2e2832",
+  "8328ef46c3cc",
+  "a5a89917ddf1",
+  "0dd44a1b0399",
+  "3352bce85216",
+  "cf27f2279efb",
+  "bd3de78e811c",
+  "abfc6b2cedff",
+  "815d3e5a6422",
+  "cd6a28303a84",
+  "196238583398",
+  "9d58c93d6374",
+  "5b81ccf0af59",
+  "36c225cf7190",
+  "0da561ed3d95",
+  "77eb6f2fc41d",
+  "e7d3b5083151",
+  "0e4c5864ac1f",
+  "a8953da53f12",
+  "761d595cc59f",
+  "ff28d71a9959",
+  "7e272ce79294",
+  "7c17a858ac6c",
+  "141c837f1b3a"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    5,
+    24,
+    26,
+    34,
+    37,
+    44,
+    45,
+    46,
+    48
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13157,
+   "tokens_out": 3008,
+   "cost_usd": 0.0282,
+   "verdict": "Only after the fixes below. The changed segments need to distinguish results that found nothing from missing results, specify what the timestamp instructions verify, and accurately describe attribution, founder approval and the project's current status.",
+   "findings": [
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7"
+   ]
   }
  ]
 }

@@ -41,3 +41,18 @@ Only after the fixes below. The description makes the timing sound exact and ove
   Proposed fix: Un análisis enfocado aborda una sola pregunta y especifica un solo método. Se entrega con una nota metodológica breve, los datos y el código.
 - **F11** (major, segment 15): «Los tamaños» leaves readers guessing what is being sized. Here «sizes» refers to the different scopes of analysis on offer.  
   Proposed fix: <a href="/work-with-us/">Vea las opciones de alcance y las preguntas de ejemplo</a>
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The standalone description makes the timing sound exact, overstates how much of the excess disappeared, and can be read as measuring purchases. The body text also needs to state the later comparison period more clearly.
+
+- **F12** (critical, segment 2): «Una hora» drops “about” and makes the timing sound exact.  
+  Proposed fix: aproximadamente una hora (de seis a siete bloques) después de llegar
+- **F13** (critical, segment 2): «Casi todo se fue» says nearly all, not most, and fails to specify that what disappeared was the excess over the counts just before and after.  
+  Proposed fix: Años más tarde, la mayor parte de ese exceso había desaparecido.
+- **F14** (major, segment 2): Read on its own, «se gastaron más monedas de bitcoin» can sound like purchases made with whole bitcoins. The description needs to make clear that it counts separate pieces of bitcoin moved on the blockchain, not necessarily payments.  
+  Proposed fix: se gastaron —es decir, se movieron en la cadena de bloques, no necesariamente como pago— más monedas de bitcoin (piezas separadas de bitcoin)
+- **F15** (major, segment 8): «En 2022 a 2025» does not clearly convey that most of the excess was already gone by the 2022–2025 comparison period; «ese extra» also leaves the reference less clear than it needs to be.  
+  Proposed fix: Para el periodo de 2022 a 2025, la mayor parte de ese exceso ya había desaparecido.

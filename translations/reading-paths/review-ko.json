@@ -1,8 +1,8 @@
 {
  "page": "/reading-paths/",
  "lang": "ko",
- "translation_sha256": "6cb3a04150bf34fb0a0d73b26d16a9be43091e30ace1176b78bc769cf90e14fb",
- "source_sha256": "3f2f9867a3255bd79480167c500ccb2b4a71876171b94e7f8db2a86236346682",
+ "translation_sha256": "f9d6a95c8914d11e5abc568578cb606790dc5435ebb05de9972c8e29ab6e7c06",
+ "source_sha256": "ecd778aa5df15a2541c538e78fe3d61c8a4feb7d61fe2f0f2d405c57d6f27a36",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -290,6 +290,62 @@
    "problem": "“주소” can mean a mailing address or a Bitcoin address. The newsletter’s disclosure concerns email addresses.",
    "fix": "이메일 주소를 판매하는 일은 절대 없습니다.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F35",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "“2013~16년에 생성 후 같은 시간이 지난 코인” can read as coins created in 2013–16. The English uses 2013–16 as the observation period for the same-age comparison, not as a creation cohort.",
+   "fix": "2023–25년에는 작은 비트코인 코인(비트코인의 개별 조각)이 2013–16년에 관측된 코인 가운데 생성 후 경과 시간이 같은 코인보다 더 자주 지출되었습니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F36",
+   "severity": "critical",
+   "segment": 42,
+   "problem": "“주변 금액과의 빈도 차이가 훨씬 작았습니다” gives an unsigned difference. “Drew far less extra” says that round figures drew a much smaller excess over nearby figures than round dollar figures did.",
+   "fix": "딱 떨어지는 금액이 주변 금액보다 더 자주 나타난 정도는 유로, 엔, 파운드, 위안에서 달러보다 훨씬 작았습니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F37",
+   "severity": "critical",
+   "segment": 56,
+   "problem": "“기록에 처음 나타난 지” adds a first-ever appearance requirement. The English measures the hour from the coin’s arrival without imposing that extra condition.",
+   "fix": "2015년부터 네 해 동안 비트코인 기록에 올라온 지 약 한 시간 뒤에 지출된 코인의 수는 예상보다 많았습니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F38",
+   "severity": "major",
+   "segment": 57,
+   "problem": "“비트코인은 도착하고” sounds like a literal arrival in Korean and leaves the reader without a clear starting point for the hour. The question concerns an event in Bitcoin’s record, not a physical arrival or an observed handoff between people.",
+   "fix": "비트코인은 기록에 오른 지 한 시간 뒤에 유난히 자주 지출되었을까요? 그 현상은 계속되었을까요?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F39",
+   "severity": "critical",
+   "segment": 60,
+   "problem": "“전체에서 차지하는 비중” leaves the denominator of the 60-to-140-times comparison implicit. The English specifies the share of bitcoin held, not a share of the coin count or of bitcoin spent.",
+   "fix": "2018–25년 중 분석 대상인 다섯 해를 보면, 비트코인에서 0.01비트코인 미만의 코인에 배정된 수수료 비중은 보유된 비트코인 전체에서 해당 코인들에 담긴 비트코인이 차지하는 비중의 약 60배에서 140배였습니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F40",
+   "severity": "critical",
+   "segment": 66,
+   "problem": "“새 서명을 쓴다면 사람들이 어떻게 행동할지” limits the behavioral caveat to what people would do if they used the new signature. The English does not make the limitation conditional on adoption.",
+   "fix": "<b>보여 주지 않는 것:</b> 사람들이 어떻게 행동할지, 코인의 소유자가 누구인지, 또는 수수료가 어떻게 달라질지는 보여 주지 않습니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F41",
+   "severity": "major",
+   "segment": 67,
+   "problem": "“좌우하는가” asks whether rewards and rules determine what happens, which is stronger than asking whether they shape it. The identical English question in segment 15 already has a faithful, polite rendering.",
+   "fix": "보상과 규칙은 비트코인에서 일어나는 일에 영향을 미칠까요?",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -427,6 +483,33 @@
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-28",
    "english": true
+  },
+  {
+   "from_translation_sha256": "6cb3a04150bf34fb0a0d73b26d16a9be43091e30ace1176b78bc769cf90e14fb",
+   "date": "2026-12-28",
+   "segments": 17,
+   "delta": [
+    15,
+    29,
+    33,
+    34,
+    35,
+    42,
+    49,
+    51,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    64,
+    66,
+    67
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
@@ -486,7 +569,7 @@
   "1f4f104a5827",
   "304088ee12e8",
   "f2519042f53e",
-  "fa31e72226f7",
+  "6d9e88d9d4f7",
   "63dd68f866fa",
   "bb472e99b2ce",
   "2e1ea762d6c2",
@@ -579,6 +662,42 @@
     "F32",
     "F33",
     "F34"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    15,
+    29,
+    33,
+    34,
+    35,
+    42,
+    49,
+    51,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    64,
+    66,
+    67
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14247,
+   "tokens_out": 5416,
+   "cost_usd": 0.0413,
+   "verdict": "Only after the fixes below. The main publication blockers are a date range that can be read as a coin-creation period, a comparison that loses the direction of the finding, an unclear denominator, and a limitation narrowed by an added condition.",
+   "findings": [
+    "F35",
+    "F36",
+    "F37",
+    "F38",
+    "F39",
+    "F40",
+    "F41"
    ]
   }
  ]

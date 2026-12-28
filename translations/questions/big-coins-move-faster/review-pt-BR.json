@@ -1,8 +1,8 @@
 {
  "page": "/questions/big-coins-move-faster/",
  "lang": "pt-BR",
- "translation_sha256": "a7c849a61e0588800bdfa13c2350e04fecce9253a0b7256da4d7ff625a7a46f5",
- "source_sha256": "2ef49ae827d52bfda5cc2bdd1d4f79a84e088302f54971de9dce0772ef0ec006",
+ "translation_sha256": "84410b44ae550cb1872b3a124690525fedc3258d1a3f7a8181287170fecbe1f2",
+ "source_sha256": "f82399e93a0f574f119af659fb9307986e72dd9ef688cf94da470bcf37a7fb43",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -118,6 +118,38 @@
    "problem": "“Veja os tamanhos” does not tell Brazilian readers what is being sized. The link is to options for the scope of the commissioned work.",
    "fix": "<a href=\"/work-with-us/\">Veja as opções de escopo e exemplos de perguntas</a>",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“cerca de 39 vezes mais vezes do que” obscures the ratio and can be read as 39 times more in addition to the comparison frequency. The English says about 39 times as often.",
+   "fix": "Replace “cerca de 39 vezes mais vezes do que as menores estudadas” with “com cerca de 39 vezes a frequência das menores moedas testadas”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “para quantidades iguais” leaves it unclear whether the groups had equal numbers of coins or equal quantities of bitcoin. “Foram gastas” can also be read as payments rather than recorded movements.",
+   "fix": "Use “para a mesma quantidade de bitcoin em cada grupo” and “foram gastas (isto é, movimentadas na blockchain, não necessariamente usadas em um pagamento)”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“cerca de 39 vezes mais vezes do que” does not unambiguously state that the frequency was about 39 times that of the smallest coins tested.",
+   "fix": "Ao longo de doze anos, para a mesma quantidade de bitcoin, as moedas grandes (100 bitcoin ou mais) foram gastas com cerca de 39 vezes a frequência das menores moedas testadas.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“Esperando para ser gasta” leaves ‘gasta’ unexplained in the definition used to introduce the result. A reader can take the subsequent count to be a count of payments rather than movements.",
+   "fix": "Aqui, uma moeda é uma porção separada de bitcoin que ainda não foi gasta. Neste contexto, uma moeda gasta é uma moeda movimentada na blockchain, não necessariamente usada em um pagamento.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -179,17 +211,31 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "a7c849a61e0588800bdfa13c2350e04fecce9253a0b7256da4d7ff625a7a46f5",
+   "date": "2026-12-28",
+   "segments": 4,
+   "delta": [
+    2,
+    8,
+    14,
+    15
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "44e33a190102",
-  "61a3407bf872",
+  "b60d708508d0",
   "07674c4c87b2",
   "ebaad0ace6cc",
   "32117a3da997",
   "1da8b349f3de",
   "e82f698f67e5",
-  "0301748d946d",
+  "80be1357d6d9",
   "4ef529c93f7d",
   "5b202f0e1f86",
   "645a29a2ee0b",
@@ -220,6 +266,26 @@
     "F10",
     "F11",
     "F12"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12108,
+   "tokens_out": 3168,
+   "cost_usd": 0.0279,
+   "verdict": "Only after the fixes below. The description and body need to state the frequency ratio unambiguously and make clear that a coin counted as spent was moved, not necessarily used in a payment.",
+   "findings": [
+    "F13",
+    "F14",
+    "F15",
+    "F16"
    ]
   }
  ]

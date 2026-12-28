@@ -1,8 +1,8 @@
 {
  "page": "/reading-paths/",
  "lang": "tr",
- "translation_sha256": "6420fedf277130e5b3fba54f7c02aa6860460ce00a1a7b6ef5dbf2f5f9859ec9",
- "source_sha256": "3f2f9867a3255bd79480167c500ccb2b4a71876171b94e7f8db2a86236346682",
+ "translation_sha256": "5e812ab23127f9509519677a69dfcd74f16bdda12e4fbe8d71e1c8563f89c562",
+ "source_sha256": "ecd778aa5df15a2541c538e78fe3d61c8a4feb7d61fe2f0f2d405c57d6f27a36",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -278,6 +278,30 @@
    "problem": "“Tek başına hareket eden ... etkisini dışlayamaz” says the study cannot rule out an effect from a lone miner or group, taking the action itself for granted. The English says it cannot rule out that a miner or group acted alone at all.",
    "fix": "<b>Neyi göstermediği:</b> Bir madencinin ya da bir madenci grubunun tek başına hareket etmiş olma olasılığını dışlayamaz. Önceden önemli sayacağımıza karar verdiğimiz büyüklükten daha küçük etkileri de dışlayamaz.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F34",
+   "severity": "critical",
+   "segment": 51,
+   "problem": "“Bir grup böyle davranmış olsaydı” can imply that no group actually held back space. The English leaves that possibility open and says the totals might not reveal it.",
+   "fix": "Bir grup böyle davrandıysa, bu durum bu toplamlara yansımamış olabilir.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F35",
+   "severity": "major",
+   "segment": 57,
+   "problem": "“Bitcoin, geldikten bir saat sonra” does not say where or in what sense the bitcoin arrived. On its own, it can sound as though Bitcoin itself arrived. The interval begins when the bitcoin in question was recorded on the network, as in segment 56.",
+   "fix": "<b>Bu yolda yer almasının nedeni:</b> Şu soruyu sınar: Bitcoin ağında bitcoin'in kayda geçtikten bir saat sonra harcanması alışılmadık ölçüde sık mı görülüyordu ve bu durum sürdü mü?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F36",
+   "severity": "major",
+   "segment": 60,
+   "problem": "“Elde tutulan toplam bitcoin miktarı” can suggest bitcoin kept by holders, as distinct from other bitcoin. The comparison is with the fraction of the total bitcoin amount contained in the coins below the cutoff, not with a measure of what people kept.",
+   "fix": "Bitcoin'de, 2018–25 aralığında incelenen beş yılda, tutarı 0,01 bitcoin'in altında olan coin'lere atanan ücretlerin toplam ücretler içindeki payı, bu coin'lerin toplam bitcoin miktarındaki payının yaklaşık 60 ila 140 katıydı.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -425,6 +449,28 @@
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-28",
    "english": true
+  },
+  {
+   "from_translation_sha256": "6420fedf277130e5b3fba54f7c02aa6860460ce00a1a7b6ef5dbf2f5f9859ec9",
+   "date": "2026-12-28",
+   "segments": 12,
+   "delta": [
+    33,
+    34,
+    51,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    64,
+    65,
+    73
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
@@ -484,7 +530,7 @@
   "1f4f104a5827",
   "304088ee12e8",
   "f2519042f53e",
-  "fa31e72226f7",
+  "6d9e88d9d4f7",
   "63dd68f866fa",
   "bb472e99b2ce",
   "2e1ea762d6c2",
@@ -572,6 +618,33 @@
     "F31",
     "F32",
     "F33"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    33,
+    34,
+    51,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    64,
+    65,
+    73
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13765,
+   "tokens_out": 3507,
+   "cost_usd": 0.0313,
+   "verdict": "Only after the fixes below. The translation should leave open whether a group of miners held back space, clarify what starts the one-hour interval, and make clear that the fee comparison uses the bitcoin contained in the coins.",
+   "findings": [
+    "F34",
+    "F35",
+    "F36"
    ]
   }
  ]

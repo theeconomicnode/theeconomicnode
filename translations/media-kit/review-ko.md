@@ -244,3 +244,38 @@ Only after the fixes below. The Korean needs to preserve the conditional force o
   Proposed fix: 비트코인 금액은 0.0001 비트코인의 배수일 때 딱 떨어지는 것으로 셌습니다.
 - **F111** (critical, segment 205): “모든 날과 잔잔한 날 모두에서” can be read as saying the result held on every individual day. The comparison is between two groups: all days pooled and calm days pooled.  
   Proposed fix: 2025년에는 모든 날을 합쳐 보아도, 가격 변동이 작았던 날만 따로 보아도, 달러로 딱 떨어지는 소액이 비트코인으로 딱 떨어지는 소액보다 많았습니다. 비트코인 금액이 딱 떨어지는지를 더 작은 단위로 판단하면, 모든 날을 합쳤을 때는 비트코인 쪽이 앞섰습니다.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [12, 13, 15, 16, 17, 19, 20, 22, 50, 56, 57, 64, 65, 73, 74, 81, 87, 95, 103, 109, 110, 112, 113, 120, 128, 131, 132, 139, 140, 145, 147, 148, 154, 157, 160, 167, 174, 179, 180, 190, 196, 198, 205] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.06.
+
+Only after the fixes below. The translation changes what several charts appear to measure, leaves a key denominator unclear, and uses inconsistent wording for the fixed fee price.
+
+- **F112** (major, segment 15): ‘수수료율을 한 값으로 고정한’ departs from ‘수수료 가격’ for the same model assumption in segment 23. In isolation, ‘수수료율’ can be read as a percentage of the amount moved, rather than the fixed price used to calculate the fee.  
+  Proposed fix: 수수료 가격을 한 값으로 고정한 모델에서
+- **F113** (major, segment 16): ‘수수료율을 한 값으로 고정한’ can suggest a fixed percentage of the amount moved and does not match ‘수수료 가격’ for the same assumption in segment 23.  
+  Proposed fix: 수수료 가격을 한 값으로 고정한 모델에서
+- **F114** (major, segment 19): ‘비트코인 코인의 46%에서 67%가 옮기는 데’ reads as if the coins do the moving. ‘수수료율’ also departs from ‘수수료 가격’ in segment 23, and ‘각각’ makes the last sentence explicitly about each coin rather than preserving the English wording.  
+  Proposed fix: 여섯 가지 새 서명 유형을 비교한 막대그래프입니다. 수수료 가격을 고정한 모델에서, 코인을 옮기는 데 드는 수수료가 그 코인에 담긴 금액 이상이 되는 비율은 서명 유형에 따라 전체 비트코인 코인의 46%에서 67%에 이를 것입니다. 이 코인들에 담긴 비트코인의 양은 아주 적습니다.
+- **F115** (major, segment 20): ‘수수료율을 고정한다면’ can be read as fixing a percentage of the amount moved. Use the same term as segment 23 for the fixed fee price.  
+  Proposed fix: 수수료 가격을 고정한다면
+- **F116** (major, segment 22): ‘수수료율을 한 값으로 고정한’ can make the reader think the model fixes the very percentage that the bars show changing. Segment 23 calls the fixed input ‘수수료 가격’.  
+  Proposed fix: 수수료 가격을 한 값으로 고정한 모델에서
+- **F117** (critical, segment 57): ‘중간 크기 코인은 … 네 배 넘게 자주 보였습니다’ says mid-sized coins were seen more than four times as often. The comparison is between the shares that showed a lock naming several keys, not how often the coins themselves were seen.  
+  Proposed fix: 2017년부터 2025년까지 비트코인에서 단독으로 지출(옮겨짐)된 코인 가운데, 아주 작은 코인에서는 여러 키를 지정한 잠금이 드물게 나타났습니다. 중간 크기 코인에서 그런 잠금이 나타난 비율은 아주 작은 코인의 네 배를 넘었습니다. 더 새로운 형식이 일부 잠금을 가릴 수 있습니다.
+- **F118** (critical, segment 73): ‘비트코인 지출이 껑충 늘었습니다’ reads as an increase in bitcoin expenditure. The chart is about how many coins were moved at about that age, not how much people spent.  
+  Proposed fix: 2015년부터 2026년까지 월별 수치를 선 하나로 보여 줍니다. 초기 몇 년에는 비트코인에서 코인이 도착한 지 약 한 시간 뒤에 지출(옮겨짐)된 코인 수가 크게 늘었습니다. 시간이 지나면서 선은 내려갔고, 2026년에는 그 증가 폭의 일부만 남았습니다. 파선은 2018년 11월을 표시합니다.
+- **F119** (critical, segment 74): ‘비트코인 지출의 급증’ suggests a jump in expenditure. The jump being compared is in the number of coins moved about an hour after they arrived.  
+  Proposed fix: 비트코인에서 코인이 도착한 지 약 한 시간 뒤에 지출(옮겨짐)된 코인 수의 증가 폭은 2015년보다 2026년에 훨씬 작았습니다. 파선이 표시하는 2018년 11월을 경계로 월별 수치에 전후 두 수준을 적용했을 때 데이터에 가장 잘 맞았습니다.
+- **F120** (critical, segment 87): ‘주변 금액에 비해’ adds a specific benchmark: nearby amounts. The English reports a roughly 13-fold comparison of the excesses but does not identify the benchmark in this segment.  
+  Proposed fix: 2023년부터 2026년 11월까지 10,000달러 미만의 비트코인 금액 가운데, 달러로 딱 떨어지는 금액의 초과 건수는 유로로 딱 떨어지는 금액의 초과 건수의 약 13배였습니다. 엔과 파운드에서는 초과분이 발견되지 않았지만, 작은 초과분은 놓쳤을 수 있습니다.
+- **F121** (critical, segment 95): ‘모두 웃돌지는 못했고’ expressly says the yuan and yen failed to beat all 16 comparisons. The English uses ‘all 16’ for the euro but does not repeat that scope for the yuan and yen; it does not say whether either beat individual comparisons.  
+  Proposed fix: 위안과 엔은 각 통화의 가상 환율에서 나온 결과를 웃돌지 못했고, 파운드의 초과분은 자체 가상 환율에서 나온 결과보다 낮았습니다.
+- **F122** (major, segment 109): ‘검증한 두 주 기간의 평균으로’ can read as an average within one verified two-week period. The average was taken across the two-week periods analyzed.  
+  Proposed fix: 분석에 포함된 두 주 단위 기간들을 평균하면, 14일째에 비트코인 블록(트랜잭션 묶음)이 생성되는 속도는 평소보다 1.4% 느렸습니다. 14일 중 그날이 가장 느렸습니다. 파선은 차이의 크기를 가늠하기 위한 것일 뿐입니다.
+- **F123** (major, segment 110): ‘우리가 검증한 두 주 기간의 마지막 날’ can read as the last day of one verified period rather than the last days of multiple periods included in the analysis.  
+  Proposed fix: 분석에 포함된 두 주 단위 기간의 마지막 날들을 평균하면, 비트코인 블록은 평소보다 1.4% 느리게 생성됐습니다. 5%를 표시하는 파선은 차이의 크기를 가늠하기 위한 것입니다.
+- **F124** (critical, segment 147): ‘106.8배’ makes the peak a multiplier relative to an unspecified comparison group. The English reports a spending frequency normalized by the amount of bitcoin, not 106.8 times another group's rate.  
+  Proposed fix: 가장 큰 코인(100 비트코인 이상)은 대부분의 해에 색이 가장 짙었고, 담긴 비트코인 양을 기준으로 한 지출 빈도는 2022년에 106.8회로 가장 높았습니다.
+- **F125** (critical, segment 157): ‘지출된 비트코인의 절반 넘게’ can be read as over half of all bitcoin spent. The denominator is bitcoin spent from coins of 100 bitcoin or more, not all bitcoin spent.  
+  Proposed fix: 2020–22년에 100 비트코인 이상인 코인에서 지출된 비트코인 가운데, 10,000 비트코인 이상인 코인에서 나온 양이 절반을 넘었습니다. 10,000 비트코인 이상인 코인은 생성된 뒤 평균적으로 하루도 지나지 않아 지출되었습니다.

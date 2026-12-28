@@ -100,3 +100,28 @@ Only after the fixes below. The changed Hindi text strengthens some claims, turn
   Proposed fix: क्या इनाम और नियम इस बात पर असर डालते हैं कि बिटकॉइन पर क्या होता है?
 - **F40** (major, segment 73): “उस आकार से छोटे हैं जिसे हमने पहले से तय किया था कि वह मायने रखता” obscures the limitation: the study cannot rule out effects below the size set in advance as meaningful.  
   Proposed fix: <b>यह क्या नहीं दिखाता:</b> यह किसी एक माइनर या माइनरों के किसी एक समूह के अकेले काम करने की संभावना को खारिज नहीं कर सकता। हमने पहले से तय किया था कि मायने रखने के लिए कोई प्रभाव कितना बड़ा होना चाहिए। यह उससे छोटे प्रभावों की संभावना को भी खारिज नहीं कर सकता।
+
+## Minimal-diff review, 2026-12-28
+
+Segments [15, 33, 34, 35, 42, 50, 51, 56, 57, 59, 60, 61, 63, 64, 65, 66, 67, 73] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The translation needs to preserve the comparison of rates, the scope of the fee calculations, and the uncertainty about what miners might have done.
+
+- **F41** (critical, segment 33): “चार गुना से ज़्यादा बार दिखा” can be read as a comparison of raw counts. The finding compares how often the lock appeared within each size group, not how many such locks appeared in each group.  
+  Proposed fix: 2017–25 में बिटकॉइन पर जिन लेनदेनों में एक ही सिक्का खर्च हुआ, उनमें मध्यम राशि वाले सिक्कों पर कई चाबियाँ दर्ज करने वाला ताला मिलने की दर बहुत कम राशि वाले सिक्कों में ऐसी दर के चार गुने से ज़्यादा थी। ऐसे कुछ ताले छिपे हो सकते हैं।
+- **F42** (major, segment 42): “गोल संख्याओं पर ज़्यादा बार दर्ज हुईं” is a literal calque that can sound as though the amounts were rounded when recorded. The finding is that round dollar values occurred more often than nearby values.  
+  Proposed fix: 2020 से नवंबर 2026 तक $10,000 से कम की बिटकॉइन राशियों में, डॉलर के राउंड फ़िगर वाले मूल्य उनके आस-पास के मूल्यों से ज़्यादा बार मिले। यूरो, येन, पाउंड और युआन में आस-पास के मूल्यों के मुकाबले राउंड फ़िगर की यह बढ़त कहीं कम थी।
+- **F43** (critical, segment 51): “अगर किसी एक समूह ने ऐसा किया होता” can imply that no group actually did it. The English leaves that possibility open and says the totals might not reveal it.  
+  Proposed fix: अगर किसी एक समूह ने ऐसा किया हो, तो हो सकता है कि कुल आँकड़ों में इसका पता न चले।
+- **F44** (major, segment 56): “बिटकॉइन पर आने” attaches “on Bitcoin” to the coins’ arrival, suggesting they entered the network. The English locates the spending on Bitcoin; it does not say the coins arrived from outside it.  
+  Proposed fix: 2015 से शुरू हुए चार वर्षों में बिटकॉइन पर, आने के लगभग एक घंटे बाद खर्च हुए सिक्कों की संख्या अपेक्षा से ज़्यादा थी। 2025 तक अपेक्षा से ऊपर की उस बढ़त का केवल एक छोटा हिस्सा बाकी था।
+- **F45** (major, segment 57): “बिटकॉइन आने के एक घंटे बाद” can mean an hour after Bitcoin itself appeared. The question is about an hour after an amount of bitcoin arrived, and whether that spending pattern lasted.  
+  Proposed fix: <b>यह इस रास्ते में क्यों है:</b> यह इस सवाल को परखता है: क्या बिटकॉइन की राशियाँ आने के एक घंटे बाद असामान्य रूप से ज़्यादा बार खर्च हुईं, और क्या यह पैटर्न बना रहा?
+- **F46** (critical, segment 60): “कुल बिटकॉइन में” drops “held” from the denominator. The comparison is with the coins’ share of bitcoin held, not an unqualified share of all bitcoin.  
+  Proposed fix: बिटकॉइन पर 2018–25 के बीच जाँचे गए पाँच वर्षों में, कुल शुल्क में 0.01 बिटकॉइन से कम राशि वाले सिक्कों को आवंटित हिस्सा, रखे गए बिटकॉइन की कुल मात्रा में उन सिक्कों के हिस्से का लगभग 60 से 140 गुना था।
+- **F47** (major, segment 63): “उन पर लगने वाला शुल्क” reads as a fee levied on the signatures themselves. The question is whether the fee cost of using the new signatures to add a tiny coin to a transaction would exceed the amount in the coin.  
+  Proposed fix: Replace only the bracketed translation with: [अगर बिटकॉइन में नए हस्ताक्षर इस्तेमाल किए जाते, तो क्या उनके साथ किसी बहुत कम राशि वाले सिक्के को लेनदेन में जोड़ने का शुल्क उस सिक्के की राशि से ज़्यादा होता?]
+- **F48** (critical, segment 64): “शुल्क की एक ही दर वाले मॉडल में” says the model uses one fee rate but does not explicitly say it is held fixed. That is a condition on the finding.  
+  Proposed fix: एक ही स्थिर शुल्क दर वाले मॉडल में
+- **F49** (critical, segment 67): “तय करते हैं” means “determine,” which is stronger than “shape.” The same English question in segment 15 correctly asks whether rewards and rules have an effect.  
+  Proposed fix: क्या इनाम और नियम इस बात पर असर डालते हैं कि बिटकॉइन पर क्या होता है?

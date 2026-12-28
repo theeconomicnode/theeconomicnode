@@ -52,3 +52,16 @@ Only after the fixes below. The standalone description needs to make clear what 
   Proposed fix: 短い方法ノート、データ、コードを添えてお届けします。
 - **F16** (major, segment 16): 「研究…から書いています」 reads as an ongoing act of writing rather than a source credit for the finished page.  
   Proposed fix: このページは、研究 <a href="/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/">After an hour, was bitcoin spent more often than usual?</a> [一時間後、ビットコインは通常より頻繁に使われたのでしょうか]（2026年12月21日）に基づいて作成しました。
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 9, 13, 14, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The description and body need to make clear that the finding compares coin counts at different times after arrival and that the difference—not the coins themselves—mostly disappeared. The study attribution also needs correction.
+
+- **F17** (major, segment 2): In the standalone description, 「使われたコイン」 does not make clear that coins are separate pieces of bitcoin or that “spent” means moved, not necessarily paid to someone. 「多くなっていました」 can suggest an increase over time rather than a comparison with the counts just before and after the one-hour mark. 「その余分」 leaves unclear what mostly disappeared.  
+  Proposed fix: 2015年から2018年には、ビットコインのコイン（一つ一つの断片）のうち、届いてから約一時間後（六〜七ブロック後）に使われた（ブロックチェーン上で移された）ものの数が、その直前や直後に使われたものの数を上回っていました。何年も後には、この差の大部分がなくなっていました。
+- **F18** (major, segment 8): 「その直前や直後より多くなっていました」 can read as an increase rather than a comparison of coin counts at nearby times after arrival. 「その余分の大部分がなくなっていました」 can suggest the extra coins disappeared; the English refers to the difference in counts.  
+  Proposed fix: 2015年から2018年には、届いてから約一時間後（六〜七ブロック後）に使われたコインの数が、その直前や直後に使われたコインの数を上回っていました。2022年から2025年には、この差の大部分がなくなっていました。
+- **F19** (major, segment 16): 「に基づいて作成しましたから書いています」 reads as “we are writing this because we created it based on the study,” obscuring the straightforward statement that the page was written from the cited study.  
+  Proposed fix: このページは、研究 <a href="/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/">After an hour, was bitcoin spent more often than usual?</a> [一時間後、ビットコインは通常より頻繁に使われたのでしょうか]（2026年12月21日）に基づいて書かれています。

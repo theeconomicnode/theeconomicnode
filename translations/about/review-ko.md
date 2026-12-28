@@ -32,3 +32,18 @@ Only after the fixes below. The Korean needs to preserve the stated timing of cl
 ## Could not verify
 
 - Segment 18: The English does not unambiguously establish whether “Bitcoin and technology companies” means two categories of companies or bitcoin itself plus technology companies.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [5, 24, 37, 44] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The translation should make clear what was fixed before the analysis, what readers can verify, and which public record and prior work the project relies on.
+
+- **F11** (major, segment 24): The heading uses “검정,” which can imply a formal statistical test or certification. The English heading refers more broadly to the tests in each study’s plan, called “테스트” in the next sentence.  
+  Proposed fix: <b>분석 실행 전에 확정한 테스트.</b>
+- **F12** (major, segment 24): “검증 방법” drops the object of “verify one,” so readers may think the linked methods explain how to verify the study or its results rather than a timestamp.  
+  Proposed fix: 타임스탬프를 검증하는 방법은 <a href="/methods/">저희의 방법</a>에서 설명합니다.
+- **F13** (major, segment 37): “공개 기록” leaves the source unspecified. “Its public record” identifies Bitcoin’s own public record as the evidence used to test the claims.  
+  Proposed fix: 공개 기록과 대조해 → 비트코인의 공개 기록과 대조해
+- **F14** (major, segment 37): “앞선 연구” limits the attribution commitment to prior research. “Earlier work” also covers other work the project uses.  
+  Proposed fix: 사용한 데이터와 앞선 작업의 출처를 밝힙니다.

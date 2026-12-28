@@ -43,3 +43,18 @@ Only after the fixes below. The description needs to state the frequency ratio u
   Proposed fix: Uma análise focada trata de uma única pergunta, segue um método explicitado e é entregue com uma breve nota metodológica, os dados e o código.
 - **F12** (major, segment 15): “Veja os tamanhos” does not tell Brazilian readers what is being sized. The link is to options for the scope of the commissioned work.  
   Proposed fix: <a href="/work-with-us/">Veja as opções de escopo e exemplos de perguntas</a>
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The description and body need to state the frequency ratio unambiguously and make clear that a coin counted as spent was moved, not necessarily used in a payment.
+
+- **F13** (critical, segment 2): “cerca de 39 vezes mais vezes do que” obscures the ratio and can be read as 39 times more in addition to the comparison frequency. The English says about 39 times as often.  
+  Proposed fix: Replace “cerca de 39 vezes mais vezes do que as menores estudadas” with “com cerca de 39 vezes a frequência das menores moedas testadas”.
+- **F14** (major, segment 2): In the standalone description, “para quantidades iguais” leaves it unclear whether the groups had equal numbers of coins or equal quantities of bitcoin. “Foram gastas” can also be read as payments rather than recorded movements.  
+  Proposed fix: Use “para a mesma quantidade de bitcoin em cada grupo” and “foram gastas (isto é, movimentadas na blockchain, não necessariamente usadas em um pagamento)”.
+- **F15** (critical, segment 8): “cerca de 39 vezes mais vezes do que” does not unambiguously state that the frequency was about 39 times that of the smallest coins tested.  
+  Proposed fix: Ao longo de doze anos, para a mesma quantidade de bitcoin, as moedas grandes (100 bitcoin ou mais) foram gastas com cerca de 39 vezes a frequência das menores moedas testadas.
+- **F16** (major, segment 8): “Esperando para ser gasta” leaves ‘gasta’ unexplained in the definition used to introduce the result. A reader can take the subsequent count to be a count of payments rather than movements.  
+  Proposed fix: Aqui, uma moeda é uma porção separada de bitcoin que ainda não foi gasta. Neste contexto, uma moeda gasta é uma moeda movimentada na blockchain, não necessariamente usada em um pagamento.

@@ -49,3 +49,38 @@ Only after the fix below. The Korean specifies the Monday schedule but does not 
 
 - **F14** (critical, segment 98): “짧은 이메일을 보냅니다” omits the explicit count in “One short email every Monday.”  
   Proposed fix: 매주 월요일, 그 주의 새로운 비트코인 연구를 담은 짧은 이메일을 한 통 보냅니다.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 3, 14, 15, 16, 43, 73, 272, 319, 322, 332, 353, 383] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The main publication blockers are wording that can make a ratio of bitcoin moved to bitcoin held sound like a count of spending events, and wording that obscures what narrowed or which figures are estimates.
+
+- **F15** (major, segment 2): In the standalone description, «큰 비트코인 코인» leaves “coin” unexplained, and «지출되나요» can be read as asking about payments rather than movements of bitcoin.  
+  Proposed fix: 비트코인의 개별 조각인 코인 중에서 큰 코인은 작은 코인보다 더 자주 지출(이동)되었나요? 2014년부터 2025년까지는 그렇습니다. 다만 우리가 추정한 격차는 2014–19년 54배에서 2023–25년 6.5배로 줄었습니다.
+- **F16** (major, segment 14): «코인은 아직 지출되지 않은 비트코인입니다» does not distinguish one coin from unspent bitcoin in aggregate. The definition also uses «지출» without clarifying that it need not be a payment.  
+  Proposed fix: <b>큰 코인이 훨씬 더 자주 지출(이동)되었습니다.</b> 코인은 아직 지출되지 않은 비트코인의 개별 조각입니다. 여기서 지출은 비트코인이 옮겨졌다는 뜻이며, 반드시 지불이 이루어졌다는 뜻은 아닙니다.
+- **F17** (critical, segment 14): «같은 양의 비트코인을 기준으로 39배 더 자주 지출되었습니다» can make 39 sound like a ratio of event counts. It compares the amount of bitcoin spent relative to the amount held in each size band.  
+  Proposed fix: 보유량 대비 지출된 비트코인 양의 비율은 가장 큰 코인 구간에서 조사한 가장 작은 코인 구간의 39배였습니다.
+- **F18** (critical, segment 15): «54배 더 자주 지출된 것으로 추정되며, 2023–25년에는 6.5배입니다» explicitly marks 54 as an estimate but presents 6.5 without that qualification. The English carries the estimate qualification into the second period.  
+  Proposed fix: 보유량 대비 지출량의 비율을 비교한 결과, 큰 코인 구간의 비율은 작은 코인 구간의 비율보다 2014–19년에 54배, 2023–25년에 6.5배였던 것으로 추정됩니다.
+- **F19** (critical, segment 16): «한 해에 약 18회 지출되었으며» reads as about 18 spending events a year. The figure is the annualized amount of bitcoin moved relative to the amount held, not the number of times a coin moved.  
+  Proposed fix: 12월 8일까지의 수치를 연간 기준으로 환산하면, 큰 코인 구간에서 지출된 비트코인 양은 보유량의 약 18배로 2023–25년의 비율에 가까웠습니다.
+- **F20** (major, segment 43): Read on its own, «비트코인의 큰 코인은 … 덜 자주 지출되었습니다» can sound like a comparison of how often large coins were used for payments rather than how much bitcoin moved relative to the amount held.  
+  Proposed fix: 2026년 12월 8일까지 큰 비트코인 코인에서 보유량 대비 지출(이동)된 비트코인 양은 2020–22년보다 적었습니다
+- **F21** (major, segment 73): «코인에 담긴 양» leaves the quantity unnamed in a standalone question. What grew was the amount of bitcoin in those coins.  
+  Proposed fix: 2016년과 2025년 사이에 0.001~1 BTC 크기의 코인에 담긴 비트코인 양은 왜 그렇게 많이 늘었나요?
+- **F22** (critical, segment 272): «크기 격차» says the difference in coin sizes shrank. The finding is that the gap in spending rates between size bands shrank.  
+  Proposed fix: 열두 해를 세 기간으로 나누면, 큰 코인과 작은 코인 사이의 보유량 대비 지출 비율 격차는 마지막 기간에 크게 줄어듭니다.
+- **F23** (major, segment 272): «여덟 가지 크기 전체를 지나는 선 하나» can imply that the line passes through all eight observations, rather than that one line is fitted using all eight size bands.  
+  Proposed fix: 여덟 크기 구간의 자료에 선 하나를 맞춰 추정하면
+- **F24** (critical, segment 272): «같은 양을 기준으로 … 더 자주 지출되었습니다» leaves the denominator implicit and can make 54, 38 and 6.5 read as ratios of event counts. They compare the amount spent per amount held.  
+  Proposed fix: 여덟 크기 구간의 자료에 선 하나를 맞춰 추정하면, 보유량 대비 지출된 비트코인 양의 비율은 가장 큰 코인 구간에서 가장 작은 구간의 2014–19년 약 54배, 2020–22년 38배, 2023–25년 6.5배였습니다.
+- **F25** (major, segment 319): «코인 하나를 입력으로 쓰는 가장 단순한 트랜잭션» replaces “one-coin sends” with a description of transaction inputs. The English names a kind of send but does not spell out the technical selection rule.  
+  Proposed fix: 2023–25년에는 코인 하나를 써서 보내는 가장 단순한 경우만 보면, 지출될 때 작은 코인이 더 오래된 쪽은 더 이상 아니었습니다(추정치 하나, 0.78).
+- **F26** (critical, segment 322): «연간 보유량» adds a yearly qualification to the denominator. The English says “per bitcoin held”; it does not say that the denominator is a full year's holdings, including for the partial 2026 row.  
+  Proposed fix: 비트코인 코인의 크기 구간별로 지출된(옮겨진) 비트코인 양이 보유량의 몇 배였는지를 색의 진하기로 보여 주는 표입니다.
+- **F27** (critical, segment 332): «연간 보유량» adds a yearly qualification to the denominator. The English says “per bitcoin held”; it does not say that the denominator is a full year's holdings, including for the partial 2026 row.  
+  Proposed fix: 비트코인 코인의 크기 구간별로 지출된(옮겨진) 비트코인 양이 보유량의 몇 배였는지를 색의 진하기로 보여 주는 표입니다.
+- **F28** (critical, segment 383): «더 자주 지출되었고 … 훨씬 덜 지출되었습니다» starts with frequency but can end as a claim about a much smaller total amount spent. Both periods refer to the same rate relative to the amount held.  
+  Proposed fix: 큰 비트코인 코인에서 보유량 대비 지출(이동)된 비트코인 양은 2020–22년에 더 많았고, 2023–25년에는 훨씬 적었습니다

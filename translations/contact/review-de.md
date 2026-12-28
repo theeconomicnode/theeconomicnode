@@ -20,3 +20,12 @@ Only after the fixes below. The German text misstates or obscures who funds the 
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [18] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Only after the fix below. The link to the project’s own page needs the German title alongside the English one.
+
+- **F5** (major, segment 18): “Work With Us” appears only in English, omitting the required German title in square brackets that identifies the page for German readers.  
+  Proposed fix: <a href="/work-with-us/">Work With Us</a> [Mit uns arbeiten]

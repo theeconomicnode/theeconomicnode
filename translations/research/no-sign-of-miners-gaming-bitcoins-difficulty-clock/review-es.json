@@ -1,9 +1,9 @@
 {
  "page": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
  "lang": "es",
- "translation_sha256": "6c4e56fd01959a784f3ee57fb0834a80de7618912f0f61e305265f6eb15311a8",
- "source_sha256": "b39839fa9cd5ffce49682cf4a99951f9c0765e0dd71ef4ab64dc87a8dc6149bd",
- "round": 4,
+ "translation_sha256": "e608a1c795f703665d30f1bebc785fcbaa516a1cc2e2ae84bf7177ce7d3fb60f",
+ "source_sha256": "afe856ec22e134824e606d3e78a8b82e4203d8ee3ee7cd30440c8952aff54d63",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
@@ -116,6 +116,102 @@
    "problem": "«En el reinicio» suggests that the network restarted; the source means the difficulty adjustment. «Marcas de tiempo» also departs from the fixed term «sellos de tiempo», and «suministro de bloques» does not match «oferta de bloques» in the other reference to the same study.",
    "fix": "Reutiliza la tabla de bloques que se reunió originalmente para el estudio sobre comisiones y oferta de bloques: en este estudio se analizaron los mismos bloques, con los mismos períodos de dificultad de dos semanas, para detectar desaceleraciones en la llegada de los bloques y desplazamientos de las horas registradas en ellos (sus sellos de tiempo) en el momento del reajuste de dificultad.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "«En 235 periodos de dos semanas» omits Bitcoin, so the description does not name its subject when reused on its own. «Frenos» can suggest deliberate braking rather than a measured slowdown, and «fechas tardías» drops the reference to the times recorded on blocks.",
+   "fix": "En 235 periodos de dos semanas de Bitcoin, de 2009 a 2026, no encontramos, en promedio, una desaceleración en la llegada de los bloques ni un retraso en las horas registradas en ellos lo bastante grandes como para importar.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "«No se descartan» says small or isolated effects have not been ruled out; the English says they cannot be ruled out.",
+   "fix": "No se pueden descartar efectos pequeños o aislados.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 15,
+   "problem": "«El último día [...] fue [...] más lento [...], ajustado» leaves «ajustado» attached to the day rather than to the comparison. It also leaves unclear what was slower: the arrival of blocks, not the day itself.",
+   "fix": "En los periodos que analizamos, los bloques del último día de cada periodo de dos semanas llegaron, en promedio, solo un 1.6 % más despacio de lo que indicaban los días anteriores, tras ajustar la comparación para tener en cuenta una comprobación a mitad del periodo. Un 5 % habría importado.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 27,
+   "problem": "In standalone alt text, «los bloques [...] fueron [...] más lentos» can be read as slower processing of the batches of transactions, rather than slower arrival of blocks. «Una idea de tamaño» leaves it unclear what the dashed line helps the reader gauge.",
+   "fix": "En los periodos de dos semanas que analizamos, los bloques de Bitcoin (lotes de transacciones) llegaron, en promedio, un 1.4 % más despacio de lo habitual el día 14, el más lento de los 14 días. La línea discontinua solo sirve para dar una idea de la magnitud de la diferencia.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 33,
+   "problem": "In standalone alt text, «los bloques [...] fueron [...] más lentos» can be read as slower processing of the batches of transactions, rather than slower arrival of blocks. «Una idea de tamaño» leaves it unclear what the dashed line helps the reader gauge.",
+   "fix": "En los periodos de dos semanas que analizamos, los bloques de Bitcoin (lotes de transacciones) llegaron, en promedio, un 1.4 % más despacio de lo habitual el día 14, el más lento de los 14 días. La línea discontinua solo sirve para dar una idea de la magnitud de la diferencia.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 46,
+   "problem": "«Tendería a elevar el último día» does not say that the value plotted for the last day would rise; it makes the day itself the thing being raised.",
+   "fix": "Una desaceleración antes del reajuste tendería a elevar el valor del último día en ese perfil, aunque la recta absorbe parte de cualquier aumento de ese tipo.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 48,
+   "problem": "«Se fechó algo tarde» can mean the act of dating the block took place late. The standalone title is about the time recorded on the block being later than expected.",
+   "fix": "En los periodos de dos semanas analizados, la hora registrada en el último bloque de Bitcoin fue, en promedio, ligeramente posterior a la esperada",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 49,
+   "problem": "«Segundos de más [...] para el bloque» can be read as extra time the block took, rather than how late its recorded time was. «El bloque que cierra cada dos semanas» also reads as though the same block closes something every two weeks.",
+   "fix": "Retraso promedio, en segundos, de la hora registrada respecto de la esperada para el bloque que cierra cada periodo de dos semanas, por grupo de años, en los periodos analizados",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 50,
+   "problem": "«El bloque que cierra cada dos semanas se fechó más tarde» can suggest a recurring action by the same block and a delay in dating it. The chart compares recorded and expected times for the block that closes each period.",
+   "fix": "Gráfico de barras. La hora registrada en el bloque que cierra cada periodo de dos semanas fue, en promedio, posterior a la esperada: 35 segundos hasta 2012, 73 de 2013 a 2017, 32 de 2018 a 2021 y 131 de 2022 a 2026 (años aproximados). Una línea discontinua en 600 segundos muestra qué diferencia importaría.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 61,
+   "problem": "«El bloque que cierra cada dos semanas se fechó más tarde» can suggest a recurring action by the same block and a delay in dating it. The chart compares recorded and expected times for the block that closes each period.",
+   "fix": "Gráfico de barras. La hora registrada en el bloque que cierra cada periodo de dos semanas fue, en promedio, posterior a la esperada: 35 segundos hasta 2012, 73 de 2013 a 2017, 32 de 2018 a 2021 y 131 de 2022 a 2026 (años aproximados). Una línea discontinua en 600 segundos muestra qué diferencia importaría.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 72,
+   "problem": "«Las horas registradas cercanas» can be read as timestamps selected because their clock readings are similar, rather than times recorded on nearby blocks.",
+   "fix": "«Más tarde de lo esperado» se mide tomando como referencia las horas registradas en bloques cercanos, no la hora real.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F24",
+   "severity": "critical",
+   "segment": 211,
+   "problem": "«El exceso promedio de duración del último día [...] correspondió a una desaceleración del 5.1 %» can make the figure refer to how long the day itself lasted. The figure is the average slowdown relative to what was expected for blocks on the last day.",
+   "fix": "En la mitad de los datos analizada, los bloques del último día llegaron, en promedio, un 5.1 % más despacio de lo esperado (49 periodos).",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -172,12 +268,37 @@
    ],
    "reason": "Study link review (PR 1236): new Builds on / Built on by / Possible connections text and media-kit DOI row",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "6c4e56fd01959a784f3ee57fb0834a80de7618912f0f61e305265f6eb15311a8",
+   "date": "2026-12-28",
+   "segments": 15,
+   "delta": [
+    2,
+    3,
+    15,
+    16,
+    27,
+    33,
+    44,
+    46,
+    48,
+    49,
+    50,
+    61,
+    72,
+    211,
+    232
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "74d3d9a63ec2",
-  "9c8ad73cf210",
-  "5ef7e009c228",
+  "8a2b3b4dab93",
+  "94bf4dc610b1",
   "5a9a11d49099",
   "5acfa4eef4b7",
   "10c455761360",
@@ -189,8 +310,8 @@
   "265ddf8e4bdf",
   "5578c509e7bd",
   "6c6175fcd338",
-  "c4a0c8785ded",
-  "c869e17257f5",
+  "3297ac0bb7b1",
+  "7c2d990c5c95",
   "204310c6b5f4",
   "7132530d85ce",
   "7596c4ae0f32",
@@ -201,13 +322,13 @@
   "9e8c2fb0f588",
   "55418e94058d",
   "3f42b48f510d",
-  "3b2dbb5e96d9",
+  "31df2834859c",
   "67bf3f23dd4a",
   "98ccc9d84494",
   "93d4eb60b218",
   "e5a24954da69",
   "d05baa7463ff",
-  "3b2dbb5e96d9",
+  "31df2834859c",
   "67bf3f23dd4a",
   "98ccc9d84494",
   "93d4eb60b218",
@@ -218,13 +339,13 @@
   "c5017c2c9bf6",
   "076cb99076e1",
   "20dd0e26bcfe",
-  "ff4b33c9c9c5",
+  "d0aeb30d8c51",
   "e2cf6d4e07bb",
-  "9b3f2d907768",
+  "017dc697d030",
   "fc2e7d220bab",
-  "c8a7504ecd60",
-  "93a3ac2bf4c6",
-  "230e235164c1",
+  "9ba1e9cd4e86",
+  "6f08c340d8bc",
+  "d7208c035a9c",
   "2d0c1556a765",
   "4556e5b74734",
   "f8683c503443",
@@ -235,7 +356,7 @@
   "373c84a71970",
   "5075e4fa90c4",
   "93682e72946a",
-  "230e235164c1",
+  "d7208c035a9c",
   "2d0c1556a765",
   "4556e5b74734",
   "f8683c503443",
@@ -246,7 +367,7 @@
   "373c84a71970",
   "5075e4fa90c4",
   "93682e72946a",
-  "648abfd6fde2",
+  "6e3f33dded6a",
   "35eca1aac6f7",
   "0c611ddd6295",
   "9a596f4d0cb4",
@@ -385,7 +506,7 @@
   "6bebcbc31436",
   "4d8874cc6a93",
   "82c049862544",
-  "f1876a85a33a",
+  "0250462824d1",
   "1574ae2b493c",
   "06cbc9c2a60f",
   "8d36353e56eb",
@@ -406,7 +527,7 @@
   "2f983799c624",
   "f9ac7da5dd2c",
   "91c374efe32c",
-  "616c216444e2",
+  "a59248a23a72",
   "25b497924f30",
   "5006df3230ec",
   "c8daaefd6832",
@@ -541,6 +662,45 @@
     "F10",
     "F11",
     "F12"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    3,
+    15,
+    16,
+    27,
+    33,
+    44,
+    46,
+    48,
+    49,
+    50,
+    61,
+    72,
+    211,
+    232
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14367,
+   "tokens_out": 5335,
+   "cost_usd": 0.041,
+   "verdict": "Only after the fixes below. The description loses essential context and weakens a limitation, and several passages blur the distinction between how slowly blocks arrived and how late the times recorded on them were.",
+   "findings": [
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21",
+    "F22",
+    "F23",
+    "F24"
    ]
   }
  ]

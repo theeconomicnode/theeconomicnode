@@ -99,3 +99,30 @@ Only after the fixes below. Six linked study titles lack the required Japanese r
 - Segment 177: The localized heading referred to by “Validation” was not supplied. Verify that 「検証」 matches the actual heading exactly.
 - Segments 218, 220, 222, 224, 226, and 228: The English ends mid-sentence at “adds bt,” and the Japanese is likewise cut off. The proposed fixes address the first sentence only; the final sentence cannot be verified until the complete English is supplied.
 - Segment 200: “Do fee conditions change when they move?” can ask whether fee conditions affect when the coins move or whether fee conditions themselves change at the time of movement. The Japanese takes the first reading; the intended reading cannot be verified from the supplied text.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [6, 9, 10, 11, 12, 13, 19, 21, 25, 27, 31, 33, 35, 39, 41, 45, 47, 49, 53, 55, 65, 68, 69, 154, 155, 188, 210, 214, 267] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The study link needs the exact English title alongside the Japanese translation, and several passages need to distinguish the amount a coin contains from the cost of moving it and make clear what the study measured.
+
+- **F43** (major, segment 9): The link names a TEN study but omits its exact English title. In the Japanese title, 「小さなコインが持つ価値」 can suggest physically small coins or their market value rather than the amount of bitcoin each coin contains.  
+  Proposed fix: <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold? [ビットコインのごく少額のコインでは、新しい署名を使う費用がコインに含まれる金額を上回るのでしょうか？]</a>
+- **F44** (major, segment 10): 「小さなコイン」 does not specify that the coin is small in amount, and 「そのコインの持つ価値」 can be read as its market value. The comparison is between the cost of adding the coin to a transaction and the amount it contains.  
+  Proposed fix: <strong>問い。</strong> ビットコインで新しい署名を使うと、少額のコインをトランザクションに加える費用は、そのコインに含まれる金額を上回るのでしょうか。
+- **F45** (major, segment 11): After 「出力の種類と金額帯ごとに分け」, 「それぞれ…固定手数料で評価します」 can mean that each group is valued at the fixed fee. The fee for one additional input is assigned to each coin as its cost of inclusion.  
+  Proposed fix: コイン（未使用のトランザクションの出力（アウトプット））を出力の種類と金額区分ごとに分け、各コインを加える費用には、入力（インプット）を一つ追加するための固定手数料を用います。
+- **F46** (major, segment 69): 「新しい署名へ移す」 reads as if the signature itself were the destination. The question asks for the one-time cost per coin of moving old coins so that new signatures are used for them afterward.  
+  Proposed fix: 古いコインを、以後は新しい署名を使う形に移すとしたら、コイン一枚あたりの一度限りの費用はいくらになるのでしょうか。
+- **F47** (major, segment 154): In 「ブロック…を作る頻度が下がると、その手数料は上がりますか」, 「その手数料」 can read as the fee for making blocks rather than the fees paid for Bitcoin transactions.  
+  Proposed fix: <strong>問い。</strong>ビットコインがブロック（トランザクションのまとまり）を作る頻度が下がると、トランザクションの手数料は上がりますか。
+- **F48** (major, segment 155): 「ブロックウェイトを基準に取り」 does not make clear that the fee-rate percentiles are taken over the weight contributed by transactions within each block.  
+  Proposed fix: パーセンタイルは、ブロック内で各トランザクションが占めるウェイトに基づいて求め、coinbaseトランザクションは除きます
+- **F49** (major, segment 155): 「連続する期間の対数の変化」 can be read as a change in the logarithm of the periods themselves. The study measures log changes in the measured quantities from one period to the next.  
+  Proposed fix: 隣り合う期間の測定値の対数差
+- **F50** (major, segment 188): 「大きなコイン」「小さなコイン」 can suggest physical size. The comparison is between coins containing larger and smaller amounts of bitcoin.  
+  Proposed fix: <strong>問い。</strong>ビットコインでは、金額の大きいコインのほうが少額のコインより頻繁に使われましたか。その差は続きましたか。
+- **F51** (major, segment 210): 「コインに保有される量」 describes the amount as being held by coins and leaves the quantity implicit. The question is about the amount of bitcoin contained in coins in that range.  
+  Proposed fix: 0.001 BTCから1 BTCまでのコインに含まれるビットコインの量は、なぜ2016年から2025年にかけてこれほど増えたのですか。
+- **F52** (major, segment 214): 「その年齢のわりに」 can read as surprise that the coins are used despite being old. The question asks about frequency after taking into account the time since the coins were created. 「それなのに」 also makes the link more adversarial than the English 「So」.  
+  Proposed fix: <strong>問い。</strong>既存のビットコインが使われる量は以前より減っています。では、コインが作られてからの経過時間を考慮しても、なぜ少額のコインはより頻繁に使われるのでしょうか。

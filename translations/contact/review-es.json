@@ -1,8 +1,8 @@
 {
  "page": "/contact/",
  "lang": "es",
- "translation_sha256": "549c00e212c7b1c44f7416cf725d542056fdc4ab7fb892f0e46aaab623e195fe",
- "source_sha256": "7666014d0e7431479832e8cba4ccb052286fb6dda517d65d107ba0424327ac5b",
+ "translation_sha256": "231b7b9a2f1f6a857be5be50227d88e073b5ca69d33a8e0e49af782ccf5f37ee",
+ "source_sha256": "64cb42e43dd3d7681a32f406c5304b815f1f339d933bf22a1fded2eee3559ac0",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -71,6 +71,22 @@
    "segment": 23,
    "problem": "«Por correo» puede referirse al correo postal, un canal que el original no ofrece. «By email» especifica el correo electrónico.",
    "fix": "por correo electrónico o RSS"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 18,
+   "problem": "In “una afirmación o una medida en la que usted se apoya,” “medida” can read as a policy or action rather than a metric, and “en la que usted se apoya” can read as modifying only “medida.” The English qualification applies to either a claim or a metric.",
+   "fix": "comprobar si se sostiene una afirmación en la que usted se basa o si es fiable una métrica en la que usted se basa",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 18,
+   "problem": "The link label “Work With Us” leaves the destination in English only. The fixed rule for naming the site's own pages requires the English title followed by its Spanish translation in brackets, using the wording already shown in segment 17.",
+   "fix": "<a href=\"/work-with-us/\">Work With Us [Trabaje con nosotros]</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -97,6 +113,59 @@
    "date": "2026-12-26",
    "segments": 1,
    "reason": "English changed only in spelling, link addresses or spacing"
+  },
+  {
+   "from_translation_sha256": "549c00e212c7b1c44f7416cf725d542056fdc4ab7fb892f0e46aaab623e195fe",
+   "date": "2026-12-28",
+   "segments": 1,
+   "delta": [
+    18
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  }
+ ],
+ "read_segments": [
+  "95eb85c938da",
+  "4c131037410c",
+  "58e3e673d298",
+  "7dd3ca96f2b7",
+  "237399d4d0b0",
+  "698c634b88f2",
+  "3f8362d418b7",
+  "9516c95d43e7",
+  "af02c7c98864",
+  "ab76ac241297",
+  "c22fd774c7ec",
+  "ac6ddae3ceab",
+  "651db0de434b",
+  "bd87327fa960",
+  "1494dcf2e48e",
+  "85b8894266d0",
+  "d62b7da08e69",
+  "fafee3736250",
+  "4db59586754a",
+  "99a4cc9e0ddd",
+  "013359b63eaf",
+  "8c1ca0d2a40d",
+  "b55d49489119"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    18
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11684,
+   "tokens_out": 918,
+   "cost_usd": 0.0163,
+   "verdict": "Only after the fixes below. Clarify that the service evaluates a claim or a metric the reader relies on, and add the Spanish title to the link to Work With Us.",
+   "findings": [
+    "F7",
+    "F8"
+   ]
   }
  ]
 }

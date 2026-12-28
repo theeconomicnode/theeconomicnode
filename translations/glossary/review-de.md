@@ -238,3 +238,40 @@ Only after the fixes below. Several segments misstate what is counted or compare
   Proposed fix: <code class="f">round amount × close_usd, binned &lt;3,000; 3,000–10,000; 10,000–30,000; ≥30,000 dollars</code>
 - **F109** (major, segment 533): “Gebotene Raten” can be read as instalments, not fee rates. “Schwellen über den Blockplatz” obscures that the cutoffs are weighted by space occupied, not by the number or monetary value of transactions.  
   Proposed fix: Die Kennzahl zeigt die für Blockplatz gebotenen Gebührenraten, nicht die Gebühren, die einzelne Nutzer insgesamt zahlten. Die Schwellen für den günstigen und den teuren Bereich richten sich nach dem belegten Blockplatz: Eine Transaktion, die mehr Platz belegt, zählt stärker als eine, die weniger Platz belegt.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [193, 194, 196, 198, 204, 312, 313, 314, 315, 317, 321, 326, 327, 331, 335, 393, 394, 396, 398, 402, 419, 421, 422, 424, 428] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The translation needs to preserve which coins enter each measure, what the fee comparison counts, and what the glossary headings and link labels refer to.
+
+- **F110** (major, segment 194): “Gebührenanteil zu Bestandsanteil” does not name the Bitcoin stock or clearly identify the ratio. The link label is less informative than the heading it points to.  
+  Proposed fix: Link zum Abschnitt „Gebührenanteil im Verhältnis zum Anteil am Bitcoin-Bestand, nach Coin-Wert“
+- **F111** (critical, segment 312): “Anteil der Bitcoin-Coins mit offengelegter Sperrregel” reads as a share of all Bitcoin coins. The measure covers only coins spent on their own.  
+  Proposed fix: Anteil der einzeln ausgegebenen Bitcoin-Coins, deren offengelegte Sperrregel mehrere Schlüssel nennt (Multisig), nach Coin-Wert
+- **F112** (critical, segment 313): “Anteil der Bitcoin-Coins mit offengelegter Sperrregel” repeats the misleading denominator in the accessible link label: the share is not calculated over all Bitcoin coins.  
+  Proposed fix: Link zum Abschnitt „Anteil der einzeln ausgegebenen Bitcoin-Coins, deren offengelegte Sperrregel mehrere Schlüssel nennt (Multisig), nach Coin-Wert“
+- **F113** (major, segment 314): “Ausgaben” denotes expenditures. The category is about coins being spent on the blockchain, which need not involve a payment.  
+  Proposed fix: Ausgeben von Bitcoin-Coins
+- **F114** (major, segment 317): “Jeder solche Vorgang” could refer only to the transactions classified as multisig. The once-per-spend rule applies to every single-coin spend in the denominator.  
+  Proposed fix: Jeder Vorgang, bei dem genau ein Coin ausgegeben wurde, zählt einmal.
+- **F115** (major, segment 327): “Abzüglich des Zufalls” does not say what is subtracted: the number of matches expected by chance.  
+  Proposed fix: Link zum Abschnitt „Nahe an einem runden Betrag in einer Währung (abzüglich der durch Zufall erwarteten Treffer)“
+- **F116** (major, segment 335): “Berücksichtigt das” does not make clear that the chance estimate is adjusted for the portion of the range removed by the exclusion.  
+  Proposed fix: Die Schätzung der durch Zufall erwarteten Anzahl wird entsprechend angepasst.
+- **F117** (major, segment 394): “Beim Hinzufügen” leaves the reader to guess what the coins are added to, and “Coins” without Bitcoin leaves the subject of the standalone link label unclear.  
+  Proposed fix: Link zum Abschnitt „Anteil der Bitcoin-Coins, bei denen die Gebühr für das Hinzufügen zu einer Transaktion höher ist als ihr Wert“
+- **F118** (critical, segment 398): “Bestand nicht ausgegebener Outputs in einem Block” suggests that only outputs in that block are counted. The source uses the full set of unspent outputs as of one block.  
+  Proposed fix: Grundlage ist der gesamte Bestand nicht ausgegebener Outputs zum Stand eines bestimmten Blocks; alle Coins werden dabei mit derselben festen Gebührenrate bewertet.
+- **F119** (major, segment 398): “Anteil des gesamten Bitcoin” can read as a fraction of one whole bitcoin rather than a share of the total Bitcoin stock.  
+  Proposed fix: der Anteil am gesamten Bitcoin-Bestand, der auf diese Coins entfällt
+- **F120** (critical, segment 398): “Der Anteil, der neu über diese Linie fällt” leaves the denominator unclear and suggests crossing above a value threshold. The result is the share of coins that newly meet the condition that their value is at most the fee.  
+  Proposed fix: der Anteil der Coins, die erst bei der Bewertung nach diesem Signaturtyp die Bedingung erfüllen, dass ihr Wert höchstens so hoch ist wie die Gebühr, verglichen mit einer Bewertung aller Coins als Taproot bzw. nach ihrem jeweils aktuellen Typ
+- **F121** (major, segment 419): “Bei sechs Bestätigungen” reads as an exact cutoff in the German heading. Here six confirmations names the threshold around which the study measures a concentration; the measure includes spends at both six and seven blocks.  
+  Proposed fix: Häufung beim Ausgeben von Bitcoin-Coins rund um die sechste Bestätigung
+- **F122** (major, segment 421): “Ausgaben” suggests expenditures rather than coins being spent on the blockchain.  
+  Proposed fix: Ausgeben von Bitcoin-Coins
+- **F123** (major, segment 422): “Um wie viele Prozentpunkte häufiger Coins … ausgegeben wurden” can be read as a change in how often individual coins were spent. The source compares the observed number of coins spent at those ages with an expected count.  
+  Proposed fix: Um wie viele Prozentpunkte die beobachtete Zahl der Coins, die sechs oder sieben Blöcke nach ihrer Entstehung ausgegeben wurden, über der Zahl lag, die anhand der unmittelbar benachbarten Blockabstände zu erwarten war.
+- **F124** (major, segment 424): “Ein Placebo-Alter ist ein Alter, bei dem keine Bündelung erwartet wird” adds a second definition and switches from “Häufung” to “Bündelung”, which can be mistaken for transaction batching.  
+  Proposed fix: Use a single definition: „Ein solcher Kontrollabstand dient als Placebo: Dort wird keine Häufung erwartet.“

@@ -1,8 +1,8 @@
 {
  "page": "/questions/miners-difficulty-clock/",
  "lang": "zh-Hans",
- "translation_sha256": "062388c935c39625fcbbfb90a2dfcbc980edd8b922c54c7b37b08edb8276664e",
- "source_sha256": "7898904f75b7b7246cd2da875fe2e574d8baf6dbdde1858c2b9cbd052b4c27d3",
+ "translation_sha256": "a0bf011c06d803d28a48e0fd26f618c212b4ca376b50c3b46b10b88c2063c7ef",
+ "source_sha256": "8831898a6643aa336c9908844b0c5753f6862f515c905d2d81c974afed1771cd",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -146,6 +146,54 @@
    "problem": "“写成，2026 年 12 月 17 日” makes the date read as the date this page was written. In the English citation, the date follows the study title and identifies the cited study.",
    "fix": "本文根据研究 <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a> [比特币的矿工有可能一起让它变慢。他们这样做了吗？]（2026 年 12 月 17 日）写成。",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“寻找区块” can read as looking up existing blocks. In the standalone description, the English refers to how hard it is to mine new blocks.",
+   "fix": "比特币每两周调整一次挖出新区块的难度。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“足以产生影响” implies the study looked for a slowdown large enough to cause some further effect. “Big enough to matter” refers to the size of the slowdown itself.",
+   "fix": "从这 235 个周期的平均结果看，我们没有发现大到值得关注的放缓。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“寻找区块的难度” can be mistaken for the difficulty of locating blocks already on the blockchain, rather than the difficulty of mining new blocks.",
+   "fix": "比特币每两周调整一次挖出新区块的难度。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“足以产生影响” and “算作有影响的 600 秒” make 600 seconds sound like the point at which downstream effects occur. The English says it is the cutoff the researchers set for what would count as a meaningful slowdown.",
+   "fix": "综合这 235 个周期，从全网平均结果看，没有发现大到值得关注的放缓。平均而言，在受检验的那一半数据中，一个周期最后一个区块的时间戳比预期晚了约 74 秒。这远低于我们设定的 600 秒门槛；我们用这一门槛判断放缓幅度是否值得关注。这并不度量时钟误差。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“另一种数据划分方式” suggests repartitioning the dataset. “A different cut of the data” can also mean selecting a different subset, without dividing the whole dataset into groups.",
+   "fix": "想用另一个时期的数据，或按不同条件选取数据，再做一次同样的检验吗？",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“每次只回答一个问题” makes answering the question sound like a promised outcome. “One-question analyses” describes the scope of each analysis, not whether it yields an answer.",
+   "fix": "我们使用比特币公开区块链上的数据开展分析，每次只研究一个问题。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -224,6 +272,22 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "062388c935c39625fcbbfb90a2dfcbc980edd8b922c54c7b37b08edb8276664e",
+   "date": "2026-12-28",
+   "segments": 6,
+   "delta": [
+    2,
+    6,
+    8,
+    13,
+    14,
+    16
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
@@ -234,7 +298,7 @@
   "819d490d5c13",
   "1da8b349f3de",
   "e82f698f67e5",
-  "325f48c9ebc5",
+  "e9d4baaba873",
   "4ef529c93f7d",
   "7d14eb7cded7",
   "645a29a2ee0b",
@@ -267,6 +331,30 @@
     "F14",
     "F15",
     "F16"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    6,
+    8,
+    13,
+    14,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12106,
+   "tokens_out": 3081,
+   "cost_usd": 0.0275,
+   "verdict": "Only after the fixes below. The translation needs to distinguish a slowdown large enough to matter from one shown to have downstream effects, and to clarify what the follow-up analysis can test and what it promises to deliver.",
+   "findings": [
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21",
+    "F22"
    ]
   }
  ]

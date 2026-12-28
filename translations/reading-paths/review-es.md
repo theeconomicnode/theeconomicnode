@@ -94,3 +94,20 @@ Only after the fixes below. The translation overstates the role of rewards and r
   Proposed fix: ¿Las recompensas y las reglas influyen en lo que ocurre en Bitcoin?
 - **F37** (major, segment 73): “Efectos menores que el tamaño que decidimos de antemano que importaría” leaves it unclear what “tamaño” refers to. The threshold is the magnitude of an effect judged meaningful in advance.  
   Proposed fix: Tampoco puede descartar efectos de una magnitud inferior a la que fijamos de antemano como relevante.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [15, 33, 35, 50, 51, 56, 57, 58, 59, 60, 61, 64, 67, 73] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The translation needs to preserve what the study counted, use the same term for the lock in the finding and its limitation, and avoid changing the scope or strength of the headlines.
+
+- **F38** (major, segment 33): «Gastadas por separado» can mean spent on separate occasions. The comparison is between coins spent without any other coin in the same transaction.  
+  Proposed fix: Replace «gastadas por separado» with «gastadas sin otras monedas en la misma transacción».
+- **F39** (critical, segment 33): «Un bloqueo con varias claves» can suggest that several keys are required to spend the coin. The finding counts visible locks that explicitly name several keys, not locks shown to require several keys.  
+  Proposed fix: Replace «un bloqueo con varias claves» with «un bloqueo que nombra varias claves».
+- **F40** (major, segment 35): «Su condición de gasto» changes the name of the feature called «bloqueo» in the finding. Readers may understand this as a separate spending condition and miss that the limitation applies to the very lock that was counted.  
+  Proposed fix: Replace «su condición de gasto no mide qué tan segura estaba la moneda» with «su bloqueo no mide qué tan segura era la moneda».
+- **F41** (critical, segment 59): «Fue» and «representaban» recast the present-tense headline as a past-only comparison. The title should also use the glossary’s explicit «monedas de bitcoin» wording.  
+  Proposed fix: Replace only the bracketed translation with «[La proporción de las comisiones asignada a las monedas pequeñas de bitcoin es mucho mayor que la proporción del valor total que esas monedas representan]».
+- **F42** (critical, segment 67): «Determinan» asks whether rewards and rules dictate what happens, which is stronger than asking whether they shape it. The identical English question in segment 15 is already translated with «influyen».  
+  Proposed fix: ¿Las recompensas y las reglas influyen en lo que ocurre en Bitcoin?

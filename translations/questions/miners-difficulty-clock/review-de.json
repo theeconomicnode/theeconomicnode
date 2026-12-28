@@ -1,8 +1,8 @@
 {
  "page": "/questions/miners-difficulty-clock/",
  "lang": "de",
- "translation_sha256": "6127f90f6f016b1b802571571880f77fd01163b8c20313349daca7088d5e7de5",
- "source_sha256": "7898904f75b7b7246cd2da875fe2e574d8baf6dbdde1858c2b9cbd052b4c27d3",
+ "translation_sha256": "8995715b1a25c8ea62d752032eb44c434ff42ba029a445f0c1f7065f35c77ef2",
+ "source_sha256": "8831898a6643aa336c9908844b0c5753f6862f515c905d2d81c974afed1771cd",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -119,6 +119,54 @@
    "problem": "“Größen” does not tell readers that the link shows the available scopes of commissioned analyses.",
    "fix": "<a href=\"/work-with-us/\">Angebotene Leistungsumfänge und Beispielfragen ansehen</a>",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Über 235 Perioden” can be read as “more than 235 periods.” The English gives 235 as the number of periods included in the average.",
+   "fix": "Der netzweite Durchschnitt aus 235 Perioden zeigte keine Verlangsamung, die ins Gewicht fiele.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Das misst keinen Uhrenfehler” can sound as though the measurement detected no clock error. The English says clock error was not measured.",
+   "fix": "Damit wird nicht gemessen, wie stark die Uhren von der tatsächlichen Zeit abweichen.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Eine andere Aufteilung der Daten” suggests dividing the data into groups. “A different cut of the data” is broader and can include selecting a different subset.",
+   "fix": "Möchten Sie das für einen anderen Zeitraum oder mit einem anderen Zuschnitt der Daten prüfen lassen?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 15,
+   "problem": "“2 bis 3 Werktage” can include Saturdays in German, changing the unit of the turnaround estimate from business days.",
+   "fix": "Eine fokussierte Analyse kostet ab 1.000 US-Dollar und dauert in der Regel 2 bis 3 Geschäftstage.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Umfang und endgültige Gebühr” applies “endgültig” only to the fee. The English specifies that the final scope is agreed in writing too.",
+   "fix": "Der endgültige Umfang und die endgültige Gebühr werden schriftlich vereinbart.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Umfang der Angebote” reads as the overall scope of the service offering, not the different sizes of commissioned analysis readers can choose from.",
+   "fix": "<a href=\"/work-with-us/\">Angebotsstufen und Beispielfragen ansehen</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -170,6 +218,21 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "6127f90f6f016b1b802571571880f77fd01163b8c20313349daca7088d5e7de5",
+   "date": "2026-12-28",
+   "segments": 5,
+   "delta": [
+    2,
+    8,
+    13,
+    14,
+    15
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
@@ -180,7 +243,7 @@
   "819d490d5c13",
   "1da8b349f3de",
   "e82f698f67e5",
-  "325f48c9ebc5",
+  "e9d4baaba873",
   "4ef529c93f7d",
   "7d14eb7cded7",
   "645a29a2ee0b",
@@ -212,6 +275,29 @@
     "F10",
     "F11",
     "F12"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11899,
+   "tokens_out": 2396,
+   "cost_usd": 0.0239,
+   "verdict": "Only after the fixes below. The German needs to distinguish the measured delay from clock error and preserve the scope and timing of the commissioned work.",
+   "findings": [
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18"
    ]
   }
  ]

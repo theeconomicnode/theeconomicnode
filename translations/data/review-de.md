@@ -109,3 +109,28 @@ Only after the fixes below. The translation obscures several comparisons and mea
 - The destination study pages were not supplied. The linked-title fixes retain the exact English link text provided here; any difference between that text and the official destination titles could not be checked.
 - The exact destination heading for “Validation” in segment 177 was not supplied.
 - The English in segment 200 does not settle whether fee conditions change when coins move or affect when coins move.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [6, 9, 10, 11, 12, 13, 19, 21, 25, 27, 31, 33, 35, 39, 41, 45, 47, 49, 53, 55, 65, 68, 69, 154, 155, 188, 210, 214, 267] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The translation needs to distinguish the fee used to assess each Coin from the Coin’s value, make clear which Bitcoin amount grew, and restore the comparison between Coins of similar ages.
+
+- **F48** (major, segment 9): The link gives only the translated title, “Würden neue Bitcoin-Signaturen mehr kosten, als winzige Coins enthalten?” A citation to a TEN page must keep the exact English title and put the German title in square brackets. This is also the first visible use of “Coins,” without the required gloss for general readers.  
+  Proposed fix: <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold? [Würden neue Bitcoin-Signaturen mehr kosten als der Betrag in sehr kleinen Bitcoin-Coins?]</a> Ein Coin ist ein einzelnes Stück Bitcoin beliebiger Größe.
+- **F49** (major, segment 11): “Nicht ausgegebene Transaktions-Outputs” can be read as Outputs that have not yet been issued. The technical meaning is that they have not yet been moved on the Blockchain.  
+  Proposed fix: Coins (Transaktions-Outputs, die noch nicht ausgegeben, also noch nicht auf der Blockchain weiterübertragen wurden)
+- **F50** (major, segment 11): “Jeweils bewertet mit einer festen Gebühr” can make the fixed fee sound like the assigned value of each Coin. The fee is the cost used for adding one more Input.  
+  Proposed fix: jeweils unter Ansatz einer festen Gebühr für das Hinzufügen eines weiteren Inputs
+- **F51** (major, segment 69): “Alte Coins auf neue Signaturen umzustellen” leaves out the movement of the Coins and can suggest that their signatures are changed in place.  
+  Proposed fix: Welche einmaligen Kosten würden je Coin anfallen, wenn alte Bitcoin-Coins so übertragen würden, dass sie künftig mit den neuen Signaturen ausgegeben werden können?
+- **F52** (major, segment 155): “Perzentile über das Blockgewicht berechnet” can be read as percentiles of block weight. The percentiles are of fee rates, weighted by the transactions’ contributions to block weight. The adjacent “Coinbase-Transaktion” is also unglossed and can be mistaken for a reference to the exchange.  
+  Proposed fix: (sats je virtuellem Byte; für die Perzentile werden die Gebührenraten nach dem Gewicht der jeweiligen Transaktion gewichtet; die Coinbase-Transaktion, über die die Blockbelohnung gutgeschrieben wird, bleibt unberücksichtigt)
+- **F53** (major, segment 155): “Logarithmische Änderungen aufeinanderfolgender Perioden” makes the periods themselves sound like what changed. The changes are measured from one period to the next.  
+  Proposed fix: logarithmische Änderungen von einer Periode zur nächsten
+- **F54** (major, segment 210): “Die Menge in Coins” leaves it unclear whether the question is about the number of Coins or the Bitcoin amount they contain. The range 0,001 to 1 BTC applies to each Coin; what grew was the total Bitcoin amount in those Coins.  
+  Proposed fix: Warum stieg der gesamte Bitcoin-Betrag in Coins von je 0,001 bis 1 BTC zwischen 2016 und 2025 so stark?
+- **F55** (major, segment 214): “Für ihr Alter häufiger ausgegeben” can sound like a judgment that the frequency is unusual for the Coins’ age. The question asks why smaller Coins were spent more often when comparing Coins of similar ages.  
+  Proposed fix: Warum werden kleine Bitcoin-Coins dann bei vergleichbarem Alter häufiger ausgegeben?
+- **F56** (major, segment 267): “Sahen kleine Beträge 2025 in Dollar bepreist aus, wie 20,00 $, oder in Bitcoin?” obscures the contrast in German: 20,00 $ is an example of an amount apparently set in US dollars, not a separate alternative.  
+  Proposed fix: <strong>Die Frage.</strong> Wirkten kleine Beträge 2025 so, als wären sie in US-Dollar (etwa 20,00 $) oder in Bitcoin festgelegt worden?

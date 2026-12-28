@@ -40,3 +40,28 @@ Only after the fixes below. The translation should specify which addresses the p
   Proposed fix: H3 excluir da análise as moedas cujo valor na criação era de 10.000 BTC ou mais
 - **F9** (critical, segment 103): In H4, “sustentada (descritiva)” can make “descritiva” qualify the hypothesis rather than the basis for its support. The English limits the support to a descriptive comparison.  
   Proposed fix: sustentada com base em uma comparação descritiva
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 3, 14, 15, 16, 43, 73, 103, 244, 272, 319, 322, 332, 353, 383] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The translation needs to make clear what the spending rates are measured against, preserve the comparison between small and large coins, and make the standalone chart text unambiguous.
+
+- **F10** (major, segment 14): “Por bitcoin em estoque” does not make clear that the 39-fold comparison uses the amount of bitcoin in each of the two size groups, not the overall bitcoin stock.  
+  Proposed fix: Em relação à quantidade de bitcoin contida em cada grupo, as maiores moedas foram gastas com uma frequência 39 vezes a das menores testadas.
+- **F11** (critical, segment 16): “Bitcoin a bitcoin” reads as “one bitcoin at a time,” not as a rate per unit of bitcoin held. “Se moveram menos” can also suggest that less bitcoin moved rather than that the coins were spent less often.  
+  Proposed fix: As moedas grandes também foram gastas com menos frequência em 2026. Até 8 de dezembro, foram gastas cerca de 18 vezes por ano, em relação à quantidade de bitcoin contida nelas, perto da taxa de 2023–25.
+- **F12** (major, segment 73): “A quantia mantida em moedas” can read as an amount that people chose to keep in those denominations. The question is about the quantity of bitcoin contained in coins of those sizes.  
+  Proposed fix: Por que a quantidade de bitcoin contida nas moedas de 0,001 a 1 BTC cresceu tanto entre 2016 e 2025?
+- **F13** (critical, segment 103): “54% do gasto de b8” leaves it unclear whether the percentage refers to the amount of bitcoin moved, the number of coins spent, or expenditure. In H3 it refers to the amount of bitcoin spent from the band.  
+  Proposed fix: (54% da quantidade de bitcoin gasta na faixa b8 em 2020–22, com idade média de 0,7 dia)
+- **F14** (critical, segment 272): “54 vezes mais vezes” obscures whether 54 is the ratio itself or an increase over the smaller coins’ rate. “Para a quantidade que elas continham” also fails to make clear that each group’s rate is measured against the amount of bitcoin in that group.  
+  Proposed fix: Ajustando uma única linha aos dados das oito faixas de tamanho, estimamos que, em relação à quantidade de bitcoin contida em cada faixa, a frequência de gasto das maiores moedas foi cerca de 54 vezes a das menores em 2014–19, 38 vezes em 2020–22 e 6,5 vezes em 2023–25.
+- **F15** (critical, segment 319): “As moedas pequenas deixaram de ser as mais velhas” uses a superlative. Small coins could cease to be the oldest group and still be older than large coins. The English says that small coins were no longer older in this comparison.  
+  Proposed fix: Em 2023–25, nos envios mais simples, de uma só moeda, as moedas pequenas já não eram mais antigas que as grandes no momento do gasto (uma única estimativa: 0,78).
+- **F16** (major, segment 322): “Mais escuro significa gasto com mais frequência por bitcoin contido” leaves the measured quantity unclear in standalone alt text, and “as maiores moedas […] foram as mais escuras” attributes the shading to the coins rather than to their size band on the chart.  
+  Proposed fix: Mapa de calor das moedas de bitcoin, com uma linha por ano de 2014 a 2025, mais uma para 2026 até 8 de dezembro, e uma coluna por faixa de tamanho. Tons mais escuros indicam maior frequência de gasto em relação à quantidade de bitcoin contida nas moedas da faixa. A faixa das maiores moedas (100 bitcoin ou mais) foi a mais escura na maioria dos anos, com pico de 106,8 vezes em 2022.
+- **F17** (major, segment 332): “Mais escuro significa gasto com mais frequência por bitcoin contido” leaves the measured quantity unclear in standalone alt text, and “as maiores moedas […] foram as mais escuras” attributes the shading to the coins rather than to their size band on the chart.  
+  Proposed fix: Mapa de calor das moedas de bitcoin, com uma linha por ano de 2014 a 2025, mais uma para 2026 até 8 de dezembro, e uma coluna por faixa de tamanho. Tons mais escuros indicam maior frequência de gasto em relação à quantidade de bitcoin contida nas moedas da faixa. A faixa das maiores moedas (100 bitcoin ou mais) foi a mais escura na maioria dos anos, com pico de 106,8 vezes em 2022.
+- **F18** (major, segment 383): In this standalone heading, “gast[a]s mais vezes […] e bem menos” can be read as a comparison of total spends rather than of spending frequency. “Moedas grandes do Bitcoin” also departs from the fixed wording “moedas […] de bitcoin” for separate pieces of bitcoin.  
+  Proposed fix: As moedas grandes de bitcoin foram gastas com mais frequência em 2020–22 e com bem menos frequência já em 2023–25

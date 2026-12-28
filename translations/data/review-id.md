@@ -127,3 +127,36 @@ Only after the fixes below. The translation changes two headline findings, blurs
 - Segment 200: “Do fee conditions change when they move?” can ask whether fee conditions affect when the coins move, as translated, or whether fee conditions change at the time the coins move. The supplied English does not resolve that ambiguity.
 - Segments 218, 220, 222, 224, 226 and 228: The English and Indonesian both end at “bt” in the explanation of multiples of 1,000 sats. The missing text could not be checked.
 - The linked study pages and data READMEs were not supplied. The review could check the citations and descriptions against the English segments, but not verify the exact titles at the destinations or the README contents.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [6, 9, 10, 11, 12, 13, 19, 21, 25, 27, 31, 33, 35, 39, 41, 45, 47, 49, 53, 55, 65, 68, 69, 154, 155, 188, 210, 214, 267] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The translation needs to preserve the hypothetical signature-cost questions and distinguish amounts of bitcoin from counts of outputs more clearly.
+
+- **F57** (critical, segment 9): “Apakah … akan lebih mahal” reads as a question about future costs rather than a hypothetical comparison. “Isi koin-koin kecil” does not identify the comparison as the bitcoin value in very small coins. The link also omits the required English title.  
+  Proposed fix: <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold? [Jika Bitcoin menggunakan tanda tangan baru, apakah biayanya akan melebihi nilai koin bitcoin yang sangat kecil?]</a>
+- **F58** (critical, segment 10): “Akan membuat menambahkan” turns the hypothetical into a question about a future effect and obscures what costs more: adding the coin to a transaction, not the coin itself.  
+  Proposed fix: <strong>Pertanyaannya.</strong> Jika Bitcoin menggunakan tanda tangan baru, apakah biaya untuk memasukkan satu koin bitcoin bernilai kecil ke dalam transaksi akan melebihi nilai koin itu?
+- **F59** (major, segment 11): “Masing-masing dihargai dengan biaya tetap” can suggest that the coins are valued at the fixed fee. The fee is used to calculate the cost of adding each coin as one more input.  
+  Proposed fix: dengan biaya untuk memasukkan tiap koin dihitung berdasarkan biaya tetap untuk satu input tambahan
+- **F60** (critical, segment 11): “Jumlah output yang tercatat” reads as a count of recorded outputs, not the amounts recorded in those outputs. The bare “pita” also leaves the grouping variable unclear.  
+  Proposed fix: jumlah bitcoin yang tercatat pada output, menurut bentuk dan pita nilai
+- **F61** (critical, segment 12): “Jumlah yang tercatat” leaves it unclear whether the date range covers a count or the bitcoin amounts recorded in the outputs.  
+  Proposed fix: <strong>Periode.</strong> 8 Desember 2025 sampai 10 Desember 2026 (jumlah bitcoin yang tercatat pada output); kumpulan koin pada 10 Desember 2026
+- **F62** (major, segment 68): “Bagaimana biaya dan cara transaksi disusun akan bereaksi” is hard to parse: “disusun” can appear to apply to fees as well as transactions. The question asks about two effects, one on fees and one on how transactions are built.  
+  Proposed fix: Jika transaksi memuat tanda tangan yang lebih besar, apa dampaknya terhadap biaya transaksi dan cara penyusunan transaksi?
+- **F63** (major, segment 69): “Memindahkan koin-koin lama ke tanda tangan baru” makes a signature sound like the destination of the coins. “Biaya sekali bayar” can also read as a billing arrangement rather than a one-time cost for each coin.  
+  Proposed fix: Jika koin lama dipindahkan agar dapat dibelanjakan dengan tanda tangan baru, berapa biaya pemindahan satu kali untuk tiap koin?
+- **F64** (major, segment 154): After “Bitcoin membuat blok,” the bare “biayanya” can refer to the cost of producing blocks rather than the fees on transactions.  
+  Proposed fix: <strong>Pertanyaannya.</strong> Ketika Bitcoin lebih jarang membuat blok (kumpulan transaksi), apakah biaya transaksi naik?
+- **F65** (major, segment 155): “Perubahan log antarperiode berurutan” can be read as changes to a log or record. The measure is the change on a logarithmic scale between successive periods.  
+  Proposed fix: perubahan logaritmik dari satu periode ke periode berikutnya
+- **F66** (major, segment 155): “Sat per virtual byte” changes the specified unit label. The glossary requires “sats” unchanged, as in the dataset labels.  
+  Proposed fix: sats per virtual byte
+- **F67** (critical, segment 210): “Jumlah yang tersimpan dalam koin 0,001 sampai 1 BTC” leaves the measured quantity unclear: the question is about the total bitcoin in that band, not the number of coins. The range is the value of each coin in the band.  
+  Proposed fix: Mengapa jumlah bitcoin dalam koin yang masing-masing bernilai 0,001 sampai 1 BTC meningkat begitu banyak antara 2016 dan 2025?
+- **F68** (critical, segment 214): “Lebih sering untuk usianya” does not clearly convey that the frequency comparison takes coin age into account.  
+  Proposed fix: Lalu mengapa koin bitcoin bernilai kecil lebih sering dibelanjakan setelah usia koin diperhitungkan?
+- **F69** (major, segment 267): “Jumlah kecil … tampak dihargai dalam dolar AS” can suggest that small quantities were valued in dollars. The question is whether the observed bitcoin amounts looked as though they had been set in dollars or in bitcoin.  
+  Proposed fix: <strong>Pertanyaannya.</strong> Apakah jumlah bitcoin yang kecil pada 2025 tampak ditetapkan dalam dolar AS, misalnya $20,00, atau dalam bitcoin?

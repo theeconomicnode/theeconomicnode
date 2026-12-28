@@ -170,3 +170,48 @@ Only after the fixes below. The chart text should say what slowed and what the d
   Proposed fix: शुल्क और ब्लॉक आपूर्ति के अध्ययन के लिए पहली बार जुटाई गई ब्लॉक तालिका का यहाँ फिर से उपयोग किया गया है। उन्हीं ब्लॉकों के डेटा में, दो-दो सप्ताह की उन्हीं कठिनाई अवधियों के आधार पर, जाँचा गया कि रीसेट के समय ब्लॉक आने की रफ़्तार कम हुई या नहीं और टाइमस्टैम्प में बदलाव आया या नहीं।
 - **F75** (major, segment 118): “हम पते कभी नहीं बेचते” leaves the privacy promise ambiguous: “पते” can mean postal addresses, while the English signup text refers to email addresses.  
   Proposed fix: हम ईमेल पते कभी नहीं बेचते।
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 3, 15, 16, 27, 33, 44, 46, 48, 49, 50, 61, 72, 106, 211, 232] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The changed segments need to distinguish the times written on blocks from when blocks actually arrived, preserve the limits of the evidence, and state clearly what the subgroup percentages measure.
+
+- **F76** (major, segment 2): “ब्लॉकों पर देर का समय” does not clearly refer to a recorded time later than expected, and the sentence does not clearly apply “मायने रखने लायक” to both findings.  
+  Proposed fix: 2009 से 2026 तक बिटकॉइन की 235 दो-सप्ताह की अवधियों में हमें न तो औसतन इतना धीमापन मिला कि वह मायने रखता, न ही ब्लॉकों पर दर्ज समय औसतन अपेक्षा से इतने आगे थे कि वह अंतर मायने रखता।
+- **F77** (critical, segment 2): “छोटे या इक्का-दुक्का प्रभाव संभव हैं” states that such effects are possible. The English states a limit of the evidence: the study cannot rule them out.  
+  Proposed fix: छोटे या इक्का-दुक्का प्रभावों को ख़ारिज नहीं किया जा सकता।
+- **F78** (major, segment 15): “वैसी ही तुलना” says the mid-period check used the same kind of comparison. The English does not specify that.  
+  Proposed fix: हमने जिन अवधियों की जाँच की, उनमें अवधि के बीच की जाँच के आधार पर समायोजन करने के बाद हर दो सप्ताह का आखिरी दिन औसतन उससे सिर्फ़ 1.6% धीमा था, जितना उससे पहले के दिनों से अपेक्षित था। 5% धीमा होता, तो वह अंतर मायने रखता।
+- **F79** (major, segment 16): “आखिरी ब्लॉक ... बाद का दर्ज था” can be read as saying the block itself was recorded later. “हमने ... माना था” also replaces a threshold the authors had stated with one they had merely considered meaningful.  
+  Proposed fix: ब्लॉकों पर दर्ज समय अपेक्षा से कितने आगे थे? औसतन, हर दो सप्ताह के आखिरी ब्लॉक पर दर्ज समय अपेक्षा से 74 सेकंड आगे था। हमने कहा था कि अगर यह अंतर 600 सेकंड होता, तो वह मायने रखता।
+- **F80** (major, segment 27): In standalone alt text, “ब्लॉक ... धीमे चले” can suggest slower processing rather than blocks arriving more slowly, and “आकार का अंदाज़ा” can be mistaken for an estimate of block size.  
+  Proposed fix: जिन दो-सप्ताह की अवधियों की हमने जाँच की, उनमें 14वें दिन बिटकॉइन के ब्लॉक (लेनदेन के समूह) औसतन सामान्य से 1.4% धीमी रफ़्तार से आए। यह 14 दिनों में सबसे धीमा दिन था। डैश वाली रेखा सिर्फ़ रफ़्तार के अंतर का अंदाज़ा देती है।
+- **F81** (major, segment 33): In standalone alt text, “ब्लॉक ... धीमे चले” can suggest slower processing rather than blocks arriving more slowly, and “आकार का अंदाज़ा” can be mistaken for an estimate of block size.  
+  Proposed fix: जिन दो-सप्ताह की अवधियों की हमने जाँच की, उनमें 14वें दिन बिटकॉइन के ब्लॉक (लेनदेन के समूह) औसतन सामान्य से 1.4% धीमी रफ़्तार से आए। यह 14 दिनों में सबसे धीमा दिन था। डैश वाली रेखा सिर्फ़ रफ़्तार के अंतर का अंदाज़ा देती है।
+- **F82** (critical, segment 46): “अवधि के रुझान के लगभग 1.5% के भीतर” can be read as giving the level as a share of the trend. The 1.5% is the approximate maximum deviation from the trend in either direction.  
+  Proposed fix: हर दिन की माप और उस अवधि के रुझान के बीच का अंतर लगभग 1.5% के भीतर है।
+- **F83** (critical, segment 46): “आखिरी दिन को ऊपर उठाता” makes the rise a definite consequence and leaves unclear what would rise. The English says the last day's measured value would tend to be higher.  
+  Proposed fix: अगर रीसेट से पहले ब्लॉक धीमे आते, तो आम तौर पर आखिरी दिन का मान बढ़ता, हालाँकि ऐसी किसी भी बढ़त का कुछ हिस्सा सीधी रेखा में समा जाता है।
+- **F84** (major, segment 48): “लिखा समय ... थोड़ा देर का था” is unclear as a chart title: it can suggest that the time was written late, rather than that the recorded time itself was slightly later than expected.  
+  Proposed fix: जाँची गई दो-सप्ताह की अवधियों में बिटकॉइन के आखिरी ब्लॉक पर दर्ज समय औसतन अपेक्षा से थोड़ा आगे था
+- **F85** (major, segment 49): “ब्लॉक अपेक्षा से ... बाद का था” can be read as actual lateness of the block. The seconds compare its recorded time with the expected time.  
+  Proposed fix: जाँची गई दो-सप्ताह की अवधियों के आखिरी ब्लॉक पर दर्ज समय अपेक्षा से औसतन कितने सेकंड आगे था, वर्षों के समूह के अनुसार
+- **F86** (major, segment 50): “दिखाती है कि क्या मायने रखता” does not make clear in standalone alt text that the line marks the size of a difference that would matter, not a measured result.  
+  Proposed fix: 600 सेकंड पर डैश वाली रेखा उस अंतर को दिखाती है जो मायने रखता, अगर दर्ज समय अपेक्षा से इतना आगे होता।
+- **F87** (major, segment 61): “दिखाती है कि क्या मायने रखता” does not make clear in standalone alt text that the line marks the size of a difference that would matter, not a measured result.  
+  Proposed fix: 600 सेकंड पर डैश वाली रेखा उस अंतर को दिखाती है जो मायने रखता, अगर दर्ज समय अपेक्षा से इतना आगे होता।
+- **F88** (major, segment 72): “बिंदीदार” describes a dotted line rather than a dashed one, and “जो आकार हमने पहले से तय किया था” can refer to the line's physical size rather than the 600-second difference set in advance.  
+  Proposed fix: <b>इसे कैसे पढ़ें:</b> हर स्तंभ 600 सेकंड पर बनी डैश वाली रेखा से बहुत नीचे है। 600 सेकंड का यह अंतर हमने पहले से तय किया था।
+- **F89** (major, segment 211): “युग ... ऊँचाई ... पर बाँटे गए हैं” reads as though the eras themselves were subdivided. The cutoffs are block heights used to assign each period to an era according to its first block.  
+  Proposed fix: (कालखंडों की सीमाएँ 225,000, 500,000 और 700,000 की ब्लॉक ऊँचाइयों पर तय हैं। हर अवधि को उसके पहले ब्लॉक की ऊँचाई के अनुसार किसी कालखंड में रखा गया है, इसलिए यह कालखंड ब्लॉक 501,984 से 701,567 तक है)
+- **F90** (critical, segment 211): “आखिरी दिन की औसत अधिकता 5.1% धीमी थी” makes the excess itself 5.1% slower. The percentage measures how much slower the last day was on average in the tested half.  
+  Proposed fix: डेटा के जिस आधे हिस्से का परीक्षण किया गया, उसमें आखिरी दिन ब्लॉक आने की रफ़्तार रुझान से औसतन 5.1% धीमी थी (49 अवधियाँ)।
+- **F91** (critical, segment 211): “वर्णनात्मक उपसमूह का औसत” calls the subgroup descriptive rather than the average, and “बिना अंतराल” does not clearly convey that no statistical interval is reported.  
+  Proposed fix: यह उपसमूह का वर्णनात्मक औसत है। इसके लिए न कोई सांख्यिकीय अंतराल दिया गया है, न कोई परीक्षण किया गया है। यह पुष्टि करने वाला परिणाम नहीं है: प्रोटोकॉल सिर्फ़ समेकित अनुमान का परीक्षण करता है।
+- **F92** (critical, segment 211): “अन्वेषण वाले हिस्से में वही युग 0.8% था” assigns 0.8% to the era itself rather than to the same last-day measure, and omits that the exploration data made up half the sample. The same omission recurs in “अन्वेषण-हिस्से” in the final sentence.  
+  Proposed fix: अन्वेषण के लिए इस्तेमाल किए गए आधे डेटा में उसी कालखंड में आखिरी दिन ब्लॉक आने की रफ़्तार रुझान से औसतन 0.8% धीमी थी। अंतिम वाक्य में “अन्वेषण-हिस्से” की जगह “अन्वेषण के लिए इस्तेमाल किए गए आधे डेटा” लिखें।
+- **F93** (major, segment 211): “अकेले युगों में शोर ज़्यादा होता है” makes statistical noise sound like a property of the eras rather than variability in the estimates for individual eras.  
+  Proposed fix: अलग-अलग कालखंडों के अनुमानों में संयोग से होने वाला उतार-चढ़ाव ज़्यादा होता है।
+- **F94** (major, segment 232): “मायने रखने लायक बड़ा होने (100%)” does not clearly identify 100% as the threshold against which each result is compared. It can read as if the result itself had to be 100%.  
+  Proposed fix: डेटा के दोनों आधे हिस्सों के लिए दिखाया गया है कि हर परिणाम उस सीमा के कितना करीब था जहाँ उसका आकार मायने रखता। उस सीमा को 100% के रूप में दिखाया गया है।

@@ -1,9 +1,9 @@
 {
  "page": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
  "lang": "ko",
- "translation_sha256": "ac2347e7d2f07ba21791a9c2c6d72da3148104bea1b28eb9c95e2e072f97a1e2",
- "source_sha256": "b39839fa9cd5ffce49682cf4a99951f9c0765e0dd71ef4ab64dc87a8dc6149bd",
- "round": 4,
+ "translation_sha256": "3f71b0891e3df88402fdb21d381737e320694e562f004841458debfdccc655ab",
+ "source_sha256": "afe856ec22e134824e606d3e78a8b82e4203d8ee3ee7cd30440c8952aff54d63",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
@@ -174,6 +174,134 @@
    "problem": "“매주 월요일 … 짧은 이메일을 보냅니다” gives the schedule but does not explicitly promise one email each Monday.",
    "fix": "매주 월요일, 그 주의 새로운 비트코인 연구를 담은 짧은 이메일을 한 통 보냅니다.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "In “의미가 있을 만큼 큰 둔화나 늦은 블록 시각,” the size qualification can read as applying only to the slowdown, leaving a claim that no late block times were found at all. “블록 시각” also fails to distinguish the time written on a block from when it actually appeared.",
+   "fix": "비트코인의 두 주 단위 기간 235개(2009-2026년)를 살펴본 결과, 평균적으로 블록 생성이 의미가 있을 만큼 느려지거나 블록에 적힌 시각이 의미가 있을 만큼 늦은 쪽으로 치우친 경우는 발견하지 못했습니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“개별적인 효과” means individual effects; it does not clearly preserve the limitation that effects confined to isolated cases cannot be ruled out.",
+   "fix": "효과가 작거나 일부 사례에만 나타났을 가능성은 배제할 수 없습니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“마지막 날은 그 이전 날들로 짐작되는 것보다 1.6% 느렸을 뿐입니다” leaves the quantity being compared implicit: it is block timing on the last day versus the timing expected from the preceding days, not the speed of the day itself.",
+   "fix": "검정한 기간을 평균하면, 각 두 주 기간의 마지막 날에는 앞선 날들을 바탕으로 예상한 것보다 블록이 1.6% 느리게 나왔을 뿐입니다. 이 수치는 기간 중간의 점검 결과를 반영해 보정한 값입니다. 5%였다면 의미가 있었을 것입니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F24",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "“우리가 미리 정한 기준은 600초였습니다” keeps the preset number but omits what it means: the authors said in advance that a delay of that size would matter.",
+   "fix": "각 두 주 기간의 마지막 블록에 적힌 시각은 평균적으로 예상보다 74초 늦었습니다. 저희는 평균적으로 600초 늦을 경우 의미 있는 차이로 보겠다고 미리 밝혔습니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 27,
+   "problem": "“검증한 두 주 기간의 평균으로” suggests that the periods themselves were verified rather than used in the test. “블록은 … 가장 느린 날이었습니다” makes the blocks the subject of a statement about which day was slowest, and “크기” leaves the reader to guess what the dashed line helps gauge.",
+   "fix": "검정에 사용한 두 주 단위 기간을 평균하면, 14일째에는 비트코인 블록(트랜잭션 묶음)이 평소보다 1.4% 느리게 나왔습니다. 블록이 14일 중 가장 느리게 나온 날이었습니다. 파선은 그 차이가 얼마나 큰지 가늠하기 위한 것일 뿐입니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 33,
+   "problem": "“검증한 두 주 기간의 평균으로” suggests that the periods themselves were verified rather than used in the test. “블록은 … 가장 느린 날이었습니다” makes the blocks the subject of a statement about which day was slowest, and “크기” leaves the reader to guess what the dashed line helps gauge.",
+   "fix": "검정에 사용한 두 주 단위 기간을 평균하면, 14일째에는 비트코인 블록(트랜잭션 묶음)이 평소보다 1.4% 느리게 나왔습니다. 블록이 14일 중 가장 느리게 나온 날이었습니다. 파선은 그 차이가 얼마나 큰지 가늠하기 위한 것일 뿐입니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F27",
+   "severity": "major",
+   "segment": 44,
+   "problem": "“마지막 날은 아주 조금 느렸을 뿐입니다” reads as though the day itself passed slowly. The heading is about how fast blocks came on that day.",
+   "fix": "뜻밖의 점: 마지막 날에는 블록이 아주 조금 더 느리게 나왔을 뿐입니다",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F28",
+   "severity": "critical",
+   "segment": 46,
+   "problem": "“모든 날이 그 기간 추세의 약 1.5% 이내에 있습니다” can be read as saying each day's value was no more than about 1.5% of the trend value. The 1.5% is the maximum approximate deviation from the trend, in either direction.",
+   "fix": "날마다 블록이 나오는 양상을 보면 두 주 동안 변화가 거의 없습니다. 매일 블록이 나오는 데 걸린 시간은 그 기간의 추세에서 약 1.5% 이내에 있습니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F29",
+   "severity": "major",
+   "segment": 46,
+   "problem": "“마지막 날이 올라가는 경향” does not say what would rise. The conditional refers to a higher measured time between blocks, and “직선이 … 흡수합니다” leaves unclear that the rise would also be reflected partly in the trend line itself.",
+   "fix": "난이도 조정 전에 블록 생성이 둔화된다면 마지막 날의 블록 간격이 길어지는 경향이 있겠지만, 그런 증가분의 일부는 추세를 나타내는 직선에도 반영됩니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 48,
+   "problem": "In the standalone title, “검증한 두 주 기간에서 비트코인의 마지막 블록” can suggest that the periods were validated and that the result concerns Bitcoin's last block, rather than the last block of each period used in the test.",
+   "fix": "검정에 사용한 비트코인의 두 주 단위 기간에서, 각 기간의 마지막 블록에 적힌 시각은 평균적으로 예상보다 조금 늦었습니다",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F31",
+   "severity": "major",
+   "segment": 49,
+   "problem": "“블록의 시각이 예상보다 늦은 평균 초” is hard to parse on its own and could be read as a delay in when blocks actually appeared. The chart averages the difference between the recorded time and the expected time, in seconds, by group of years.",
+   "fix": "검정에 사용한 두 주 단위 기간 각각의 마지막 블록에 적힌 시각이 예상보다 얼마나 늦었는지 연도 구간별로 평균을 냈습니다(단위: 초).",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F32",
+   "severity": "critical",
+   "segment": 72,
+   "problem": "“기간들의 평균” makes the bars sound like averages of the periods or their lengths. Each bar averages the recorded-time difference for the periods in one group of years in the tested half.",
+   "fix": "각 막대는 검정에 사용한 데이터 절반에서 해당 연도 구간에 속한 기간들의 마지막 블록에 적힌 시각이 예상보다 얼마나 늦었는지를 평균한 값입니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F33",
+   "severity": "critical",
+   "segment": 211,
+   "problem": "“H1 지표는 평균 5.1%의 둔화를 나타냈습니다” no longer identifies the 5.1% directly as the average last-day excess. The next sentence, “이 지표는 … 편차를 뺀 값입니다,” adds a formula not stated in this English segment.",
+   "fix": "2018~2021년(연도 구간은 각 기간의 첫 블록을 기준으로 블록 높이 225,000, 500,000, 700,000에서 나누므로, 이 구간은 블록 501,984부터 701,567까지입니다)에 해당하는 검정용 데이터 절반의 49개 기간에서, 마지막 날의 평균 초과분은 5.1%의 둔화에 해당했습니다. 이어지는 “이 지표는 … 편차를 뺀 값입니다” 문장은 삭제합니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F34",
+   "severity": "critical",
+   "segment": 211,
+   "problem": "“구간도 검정도 없는” makes “구간” sound like the year group just mentioned. The limitation is that the subgroup average has no reported statistical interval and was not tested.",
+   "fix": "이 값은 불확실성 구간을 제시하지도 별도로 검정하지도 않은 서술적 하위 집단 평균이며, 확인 결과가 아닙니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F35",
+   "severity": "major",
+   "segment": 211,
+   "problem": "“같은 시대는 0.8%였습니다. 개별 시대는 잡음이 큽니다” attaches the percentage and the noise to the historical eras themselves, rather than to the estimates for those year groups. “시대” also obscures the reference to the block-height groups called “연도 구간” earlier in the same segment.",
+   "fix": "제목은 “<b>H1 지표에서 5%를 넘은 연도 구간 하나:</b>”로 고칩니다. 뒷부분은 “탐색 데이터 절반에서 같은 연도 구간의 값은 0.8%였습니다. 개별 연도 구간의 추정치는 변동성이 큽니다. 확인 결과는 기간을 한데 모아 구한 추정치를 검정한 결과입니다. 여기서 제시한 연도 구간별 비교, 탐색 데이터 절반과의 비교, 마지막 12개 블록을 사용한 비교는 서술적 비교이며 강건성 검정이 아닙니다.”로 고칩니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F36",
+   "severity": "major",
+   "segment": 232,
+   "problem": "“의미가 있을 만큼 큰 크기(100%)” does not clearly identify 100% as the chart's reference level. On its own, it can be read as saying that an effect of 100% would be needed to matter.",
+   "fix": "의미가 있다고 볼 효과 크기를 100%로 놓고, 데이터를 반씩 나눈 두 부분에서 각 결과가 그 기준에 얼마나 가까웠는지 보여 줍니다.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -245,12 +373,38 @@
    ],
    "reason": "Study link review (PR 1236): new Builds on / Built on by / Possible connections text and media-kit DOI row",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "ac2347e7d2f07ba21791a9c2c6d72da3148104bea1b28eb9c95e2e072f97a1e2",
+   "date": "2026-12-28",
+   "segments": 16,
+   "delta": [
+    2,
+    3,
+    15,
+    16,
+    27,
+    33,
+    44,
+    46,
+    48,
+    49,
+    50,
+    61,
+    72,
+    106,
+    211,
+    232
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "74d3d9a63ec2",
-  "9c8ad73cf210",
-  "5ef7e009c228",
+  "8a2b3b4dab93",
+  "94bf4dc610b1",
   "5a9a11d49099",
   "5acfa4eef4b7",
   "10c455761360",
@@ -262,8 +416,8 @@
   "265ddf8e4bdf",
   "5578c509e7bd",
   "6c6175fcd338",
-  "c4a0c8785ded",
-  "c869e17257f5",
+  "3297ac0bb7b1",
+  "7c2d990c5c95",
   "204310c6b5f4",
   "7132530d85ce",
   "7596c4ae0f32",
@@ -274,13 +428,13 @@
   "9e8c2fb0f588",
   "55418e94058d",
   "3f42b48f510d",
-  "3b2dbb5e96d9",
+  "31df2834859c",
   "67bf3f23dd4a",
   "98ccc9d84494",
   "93d4eb60b218",
   "e5a24954da69",
   "d05baa7463ff",
-  "3b2dbb5e96d9",
+  "31df2834859c",
   "67bf3f23dd4a",
   "98ccc9d84494",
   "93d4eb60b218",
@@ -291,13 +445,13 @@
   "c5017c2c9bf6",
   "076cb99076e1",
   "20dd0e26bcfe",
-  "ff4b33c9c9c5",
+  "d0aeb30d8c51",
   "e2cf6d4e07bb",
-  "9b3f2d907768",
+  "017dc697d030",
   "fc2e7d220bab",
-  "c8a7504ecd60",
-  "93a3ac2bf4c6",
-  "230e235164c1",
+  "9ba1e9cd4e86",
+  "6f08c340d8bc",
+  "d7208c035a9c",
   "2d0c1556a765",
   "4556e5b74734",
   "f8683c503443",
@@ -308,7 +462,7 @@
   "373c84a71970",
   "5075e4fa90c4",
   "93682e72946a",
-  "230e235164c1",
+  "d7208c035a9c",
   "2d0c1556a765",
   "4556e5b74734",
   "f8683c503443",
@@ -319,7 +473,7 @@
   "373c84a71970",
   "5075e4fa90c4",
   "93682e72946a",
-  "648abfd6fde2",
+  "6e3f33dded6a",
   "35eca1aac6f7",
   "0c611ddd6295",
   "9a596f4d0cb4",
@@ -458,7 +612,7 @@
   "6bebcbc31436",
   "4d8874cc6a93",
   "82c049862544",
-  "f1876a85a33a",
+  "0250462824d1",
   "1574ae2b493c",
   "06cbc9c2a60f",
   "8d36353e56eb",
@@ -479,7 +633,7 @@
   "2f983799c624",
   "f9ac7da5dd2c",
   "91c374efe32c",
-  "616c216444e2",
+  "a59248a23a72",
   "25b497924f30",
   "5006df3230ec",
   "c8daaefd6832",
@@ -616,6 +770,50 @@
     "F18",
     "F19",
     "F20"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    3,
+    15,
+    16,
+    27,
+    33,
+    44,
+    46,
+    48,
+    49,
+    50,
+    61,
+    72,
+    106,
+    211,
+    232
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 15441,
+   "tokens_out": 8031,
+   "cost_usd": 0.0556,
+   "verdict": "Only after the fixes below. The Korean needs to distinguish recorded block times from actual block timing, make clear what several percentages and thresholds refer to, and remove a definition added to the subgroup result.",
+   "findings": [
+    "F21",
+    "F22",
+    "F23",
+    "F24",
+    "F25",
+    "F26",
+    "F27",
+    "F28",
+    "F29",
+    "F30",
+    "F31",
+    "F32",
+    "F33",
+    "F34",
+    "F35",
+    "F36"
    ]
   }
  ]

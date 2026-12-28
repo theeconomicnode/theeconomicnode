@@ -154,3 +154,48 @@ Only after the fixes below. The two chart descriptions must make clear that the 
   Proposed fix: <b>Bertumpu pada:</b>
 - **F67** (major, segment 106): “Diuji untuk perlambatan dan pergeseran stempel waktu” does not clearly say that the analysis checked whether either change occurred at the difficulty reset. It also uses “stempel waktu” instead of the glossary and page term “cap waktu.”  
   Proposed fix: Studi ini memakai ulang tabel blok yang pertama kali dikumpulkan untuk studi tentang biaya dan pasokan blok. Blok dan periode kesulitan dua minggunya tetap sama. Analisis kali ini memeriksa dua hal saat reset kesulitan: apakah blok muncul lebih lambat dan apakah cap waktunya bergeser.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 3, 15, 16, 27, 33, 44, 46, 48, 49, 50, 61, 72, 211, 232] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The translation turns one finding into a claim of absence, obscures the distinction between recorded block times and the speed of block production, and leaves several threshold and subgroup comparisons open to misreading.
+
+- **F68** (critical, segment 2): “Rata-rata tak ada” states that the effects were absent rather than saying the study found none large enough to matter. “Tanggal blok terlambat” suggests calendar dates rather than times recorded on blocks.  
+  Proposed fix: Dalam 235 periode dua minggu Bitcoin dari 2009 hingga 2026, kami tidak menemukan perlambatan rata-rata ataupun keterlambatan waktu yang tercatat pada blok dalam besaran yang dianggap berarti.
+- **F69** (critical, segment 2): “Efek kecil atau terpisah mungkin ada” recasts a limit on what the study can rule out as a statement about what might exist. “Terpisah” also fails to say that an effect may be confined to isolated cases.  
+  Proposed fix: Efek kecil atau efek pada kasus-kasus tertentu tidak dapat dikesampingkan.
+- **F70** (major, segment 15): “Yang ditunjukkan hari-hari sebelumnya” obscures that the comparison is with an expectation based on earlier days. “Pemeriksaan serupa” adds that the mid-period check was similar to another check.  
+  Proposed fix: Dalam periode yang kami uji, penambahan blok pada hari terakhir setiap periode dua minggu rata-rata hanya 1,6% lebih lambat daripada yang diperkirakan berdasarkan hari-hari sebelumnya, setelah penyesuaian berdasarkan pemeriksaan di tengah periode.
+- **F71** (critical, segment 15): “5% akan berarti” leaves the condition unstated and can read as a prediction rather than the threshold for a slowdown to matter.  
+  Proposed fix: Perlambatan akan dianggap berarti jika mencapai 5%.
+- **F72** (critical, segment 16): “Blok terakhir setiap dua minggu bertanggal 74 detik lebih akhir” describes a block's date rather than the time written on it. The 74 seconds are a difference in recorded time, not a delay in the block's arrival.  
+  Proposed fix: Seberapa terlambat waktu yang tercatat pada blok? Waktu yang tercatat pada blok terakhir setiap periode dua minggu rata-rata 74 detik lebih akhir daripada yang diperkirakan.
+- **F73** (critical, segment 16): “Kami menetapkan bahwa 600 detik akan berarti” omits that the authors had already stated the threshold and leaves “akan berarti” sounding like a forecast.  
+  Proposed fix: Sebelumnya kami telah menyatakan bahwa selisih akan dianggap berarti jika mencapai 600 detik.
+- **F74** (major, segment 27): “Blok Bitcoin ... berjalan 1,4% lebih lambat” sounds as though blocks themselves move or run. The alt text needs to identify block production as what slowed. “Gambaran ukuran” does not identify the magnitude the dashed line illustrates.  
+  Proposed fix: Dalam periode dua minggu yang kami uji, blok Bitcoin (kumpulan transaksi) rata-rata ditambahkan 1,4% lebih lambat daripada biasanya pada hari ke-14. Dari 14 hari, penambahan blok paling lambat pada hari itu. Garis putus-putus hanya memberi gambaran besarnya selisih.
+- **F75** (major, segment 33): “Blok Bitcoin ... berjalan 1,4% lebih lambat” sounds as though blocks themselves move or run. The alt text needs to identify block production as what slowed. “Gambaran ukuran” does not identify the magnitude the dashed line illustrates.  
+  Proposed fix: Dalam periode dua minggu yang kami uji, blok Bitcoin (kumpulan transaksi) rata-rata ditambahkan 1,4% lebih lambat daripada biasanya pada hari ke-14. Dari 14 hari, penambahan blok paling lambat pada hari itu. Garis putus-putus hanya memberi gambaran besarnya selisih.
+- **F76** (critical, segment 46): “Dalam kisaran sekitar 1,5% dari tren periode” can mean that daily values were around 1.5% of the trend. About 1.5% is the maximum distance from the trend, in either direction.  
+  Proposed fix: Dilihat hari demi hari, profil dua minggu itu hampir datar: nilai setiap hari menyimpang dari tren periode itu tidak lebih dari sekitar 1,5%.
+- **F77** (major, segment 46): “Mengangkat hari terakhir” does not tell the reader what would rise. It is the plotted value for the final day, not the day itself.  
+  Proposed fix: Jika terjadi perlambatan sebelum reset, nilai yang diplot untuk hari terakhir akan cenderung naik, meskipun garis tren lurus itu menyerap sebagian kenaikan tersebut.
+- **F78** (major, segment 48): “Blok terakhir Bitcoin bertanggal sedikit terlambat” can be read as late dating rather than a recorded time slightly later than expected. The chart title should make that distinction on its own.  
+  Proposed fix: Dalam periode dua minggu yang diuji, waktu yang tercatat pada blok terakhir Bitcoin rata-rata sedikit lebih akhir daripada yang diperkirakan
+- **F79** (critical, segment 49): “Detik lebih lambat” can describe slower block production. The unit here is seconds by which the recorded time was later than expected.  
+  Proposed fix: Rata-rata keterlambatan waktu yang tercatat pada blok terakhir setiap periode dua minggu dibandingkan dengan waktu yang diperkirakan, dalam detik, menurut kelompok tahun untuk periode yang kami uji
+- **F80** (critical, segment 50): “Bertanggal lebih lambat” does not identify the figures as differences in recorded time. “Menunjukkan apa yang akan berarti” fails to identify 600 seconds as the threshold for a difference to matter.  
+  Proposed fix: Diagram batang. Waktu yang tercatat pada blok penutup setiap periode dua minggu rata-rata lebih akhir daripada yang diperkirakan: 35 detik hingga 2012, 73 pada 2013 hingga 2017, 32 pada 2018 hingga 2021, dan 131 pada 2022 hingga 2026 (rentang tahun bersifat perkiraan). Garis putus-putus pada 600 detik menandai ambang agar selisih waktu dianggap berarti.
+- **F81** (critical, segment 61): “Bertanggal lebih lambat” does not identify the figures as differences in recorded time. “Menunjukkan apa yang akan berarti” fails to identify 600 seconds as the threshold for a difference to matter.  
+  Proposed fix: Diagram batang. Waktu yang tercatat pada blok penutup setiap periode dua minggu rata-rata lebih akhir daripada yang diperkirakan: 35 detik hingga 2012, 73 pada 2013 hingga 2017, 32 pada 2018 hingga 2021, dan 131 pada 2022 hingga 2026 (rentang tahun bersifat perkiraan). Garis putus-putus pada 600 detik menandai ambang agar selisih waktu dianggap berarti.
+- **F82** (major, segment 72): “Setiap kolom merata-ratakan satu rentang tahun” makes the range of years sound like the thing being averaged. Each column gives the mean time difference for that range in the tested half of the data.  
+  Proposed fix: Setiap kolom menunjukkan rata-rata selisih waktu untuk satu rentang tahun pada paruh data yang diuji; rentang itu tidak diuji secara terpisah, dan paruh data lainnya menghasilkan angka yang berbeda (−12 detik untuk 2022–26).
+- **F83** (critical, segment 211): “Era dipotong pada tinggi” drops the unit in “block height” and makes the grouping rule hard to follow. “Rata-rata kelebihan hari terakhir ... adalah 5,1% lebih lambat” does not identify what was slower and can suggest an extra day.  
+  Proposed fix: <b>Satu era di atas 5% menurut ukuran H1:</b> pada 2018 hingga 2021 (batas era ditetapkan pada tinggi blok 225.000, 500.000, dan 700.000 berdasarkan blok pertama setiap periode, sehingga era ini mencakup blok 501.984 hingga 701.567), penambahan blok pada hari terakhir di paruh data yang diuji rata-rata 5,1% lebih lambat daripada yang diperkirakan (49 periode).
+- **F84** (critical, segment 211): “Era yang sama adalah 0,8%” makes 0.8% sound like a share of the sample. It is the same last-day slowdown measure for that era in the explored half.  
+  Proposed fix: Pada paruh data eksplorasi, rata-rata perlambatan pada hari terakhir untuk era yang sama adalah 0,8%.
+- **F85** (major, segment 211): “Satu era saja berderau” reads as though the era itself were noisy. The limitation concerns variability in estimates for individual eras.  
+  Proposed fix: Estimasi untuk satu era saja rentan terhadap variasi acak;
+- **F86** (major, segment 232): “Ukuran yang cukup besar untuk berarti (100%)” can make 100% look like an effect size. It marks the threshold against which each result is scaled.  
+  Proposed fix: Seberapa dekat setiap hasil dengan ambang yang dianggap berarti (100% menandai ambang itu), ditampilkan untuk kedua paruh data

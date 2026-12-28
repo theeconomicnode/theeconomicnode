@@ -26,3 +26,14 @@ Only after the fixes below. The translation obscures two disclosures about resea
 ## Could not verify
 
 - Whether “Bizimle Çalışın” in segment 18 matches the Turkish title of the linked page; the destination page was not supplied.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [18] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 18 should make clear that the service tests whether a claim or measure withstands scrutiny, and the page link should include its Turkish title.
+
+- **F8** (major, segment 18): “Güvendiğiniz bir iddianın ya da ölçütün ayakta kalıp kalmadığını” reads as whether a trusted claim or measure survives or remains in force. The English means testing whether a claim or measure the reader uses as a basis is sound.  
+  Proposed fix: esas aldığınız bir iddianın ya da ölçütün sağlam olup olmadığını sınayabilir
+- **F9** (major, segment 18): The link label “Work With Us” is English-only, leaving Turkish readers without a clear label for the page and omitting the bracketed translation required for references to the site's own pages. Use “Bizimle çalışın,” as in segment 17.  
+  Proposed fix: <a href="/work-with-us/">Work With Us [Bizimle çalışın]</a>

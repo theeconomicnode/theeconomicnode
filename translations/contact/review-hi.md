@@ -30,3 +30,16 @@ Only after the fixes below. The Hindi needs to state more clearly what readers c
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [18] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 18 narrows what readers do not need from The Economic Node, leaves the purpose of the proposed check unclear, and omits the Hindi title of the linked page.
+
+- **F10** (major, segment 18): “हमारे डेटा की ज़रूरत नहीं है” refers only to data, but “You do not need ours” refers back to both data and metrics.  
+  Proposed fix: तब आपको हमारे डेटा या मेट्रिक्स की ज़रूरत नहीं है।
+- **F11** (major, segment 18): “जिस दावे या माप पर आप भरोसा करते हैं वह टिकता है या नहीं” is a literal rendering of “holds up.” In particular, it is unclear what it means for a measure to “टिकना”; the offer is to test whether it stands up to scrutiny.  
+  Proposed fix: यह परख सकते हैं कि जिस दावे या माप पर आप भरोसा करते हैं, वह जाँच में खरा उतरता है या नहीं
+- **F12** (major, segment 18): “<a href="/work-with-us/">Work With Us</a>” leaves the linked page title in English only. The glossary requires the English title followed by its Hindi translation in square brackets.  
+  Proposed fix: Replace “<a href="/work-with-us/">Work With Us</a> में” with “<a href="/work-with-us/">Work With Us</a> [हमारे साथ काम करें] पेज पर”.

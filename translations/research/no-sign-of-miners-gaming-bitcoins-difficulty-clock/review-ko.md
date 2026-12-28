@@ -63,3 +63,42 @@ Only after the fixes below. The chart text should make clear that the 1.4% refer
   Proposed fix: [비트코인이 가끔 느려졌습니다. 그때 수수료는 올랐을까요?]
 - **F20** (major, segment 118): “매주 월요일 … 짧은 이메일을 보냅니다” gives the schedule but does not explicitly promise one email each Monday.  
   Proposed fix: 매주 월요일, 그 주의 새로운 비트코인 연구를 담은 짧은 이메일을 한 통 보냅니다.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 3, 15, 16, 27, 33, 44, 46, 48, 49, 50, 61, 72, 106, 211, 232] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.06.
+
+Only after the fixes below. The Korean needs to distinguish recorded block times from actual block timing, make clear what several percentages and thresholds refer to, and remove a definition added to the subgroup result.
+
+- **F21** (critical, segment 2): In “의미가 있을 만큼 큰 둔화나 늦은 블록 시각,” the size qualification can read as applying only to the slowdown, leaving a claim that no late block times were found at all. “블록 시각” also fails to distinguish the time written on a block from when it actually appeared.  
+  Proposed fix: 비트코인의 두 주 단위 기간 235개(2009-2026년)를 살펴본 결과, 평균적으로 블록 생성이 의미가 있을 만큼 느려지거나 블록에 적힌 시각이 의미가 있을 만큼 늦은 쪽으로 치우친 경우는 발견하지 못했습니다.
+- **F22** (critical, segment 2): “개별적인 효과” means individual effects; it does not clearly preserve the limitation that effects confined to isolated cases cannot be ruled out.  
+  Proposed fix: 효과가 작거나 일부 사례에만 나타났을 가능성은 배제할 수 없습니다.
+- **F23** (major, segment 15): “마지막 날은 그 이전 날들로 짐작되는 것보다 1.6% 느렸을 뿐입니다” leaves the quantity being compared implicit: it is block timing on the last day versus the timing expected from the preceding days, not the speed of the day itself.  
+  Proposed fix: 검정한 기간을 평균하면, 각 두 주 기간의 마지막 날에는 앞선 날들을 바탕으로 예상한 것보다 블록이 1.6% 느리게 나왔을 뿐입니다. 이 수치는 기간 중간의 점검 결과를 반영해 보정한 값입니다. 5%였다면 의미가 있었을 것입니다.
+- **F24** (critical, segment 16): “우리가 미리 정한 기준은 600초였습니다” keeps the preset number but omits what it means: the authors said in advance that a delay of that size would matter.  
+  Proposed fix: 각 두 주 기간의 마지막 블록에 적힌 시각은 평균적으로 예상보다 74초 늦었습니다. 저희는 평균적으로 600초 늦을 경우 의미 있는 차이로 보겠다고 미리 밝혔습니다.
+- **F25** (major, segment 27): “검증한 두 주 기간의 평균으로” suggests that the periods themselves were verified rather than used in the test. “블록은 … 가장 느린 날이었습니다” makes the blocks the subject of a statement about which day was slowest, and “크기” leaves the reader to guess what the dashed line helps gauge.  
+  Proposed fix: 검정에 사용한 두 주 단위 기간을 평균하면, 14일째에는 비트코인 블록(트랜잭션 묶음)이 평소보다 1.4% 느리게 나왔습니다. 블록이 14일 중 가장 느리게 나온 날이었습니다. 파선은 그 차이가 얼마나 큰지 가늠하기 위한 것일 뿐입니다.
+- **F26** (major, segment 33): “검증한 두 주 기간의 평균으로” suggests that the periods themselves were verified rather than used in the test. “블록은 … 가장 느린 날이었습니다” makes the blocks the subject of a statement about which day was slowest, and “크기” leaves the reader to guess what the dashed line helps gauge.  
+  Proposed fix: 검정에 사용한 두 주 단위 기간을 평균하면, 14일째에는 비트코인 블록(트랜잭션 묶음)이 평소보다 1.4% 느리게 나왔습니다. 블록이 14일 중 가장 느리게 나온 날이었습니다. 파선은 그 차이가 얼마나 큰지 가늠하기 위한 것일 뿐입니다.
+- **F27** (major, segment 44): “마지막 날은 아주 조금 느렸을 뿐입니다” reads as though the day itself passed slowly. The heading is about how fast blocks came on that day.  
+  Proposed fix: 뜻밖의 점: 마지막 날에는 블록이 아주 조금 더 느리게 나왔을 뿐입니다
+- **F28** (critical, segment 46): “모든 날이 그 기간 추세의 약 1.5% 이내에 있습니다” can be read as saying each day's value was no more than about 1.5% of the trend value. The 1.5% is the maximum approximate deviation from the trend, in either direction.  
+  Proposed fix: 날마다 블록이 나오는 양상을 보면 두 주 동안 변화가 거의 없습니다. 매일 블록이 나오는 데 걸린 시간은 그 기간의 추세에서 약 1.5% 이내에 있습니다.
+- **F29** (major, segment 46): “마지막 날이 올라가는 경향” does not say what would rise. The conditional refers to a higher measured time between blocks, and “직선이 … 흡수합니다” leaves unclear that the rise would also be reflected partly in the trend line itself.  
+  Proposed fix: 난이도 조정 전에 블록 생성이 둔화된다면 마지막 날의 블록 간격이 길어지는 경향이 있겠지만, 그런 증가분의 일부는 추세를 나타내는 직선에도 반영됩니다.
+- **F30** (major, segment 48): In the standalone title, “검증한 두 주 기간에서 비트코인의 마지막 블록” can suggest that the periods were validated and that the result concerns Bitcoin's last block, rather than the last block of each period used in the test.  
+  Proposed fix: 검정에 사용한 비트코인의 두 주 단위 기간에서, 각 기간의 마지막 블록에 적힌 시각은 평균적으로 예상보다 조금 늦었습니다
+- **F31** (major, segment 49): “블록의 시각이 예상보다 늦은 평균 초” is hard to parse on its own and could be read as a delay in when blocks actually appeared. The chart averages the difference between the recorded time and the expected time, in seconds, by group of years.  
+  Proposed fix: 검정에 사용한 두 주 단위 기간 각각의 마지막 블록에 적힌 시각이 예상보다 얼마나 늦었는지 연도 구간별로 평균을 냈습니다(단위: 초).
+- **F32** (critical, segment 72): “기간들의 평균” makes the bars sound like averages of the periods or their lengths. Each bar averages the recorded-time difference for the periods in one group of years in the tested half.  
+  Proposed fix: 각 막대는 검정에 사용한 데이터 절반에서 해당 연도 구간에 속한 기간들의 마지막 블록에 적힌 시각이 예상보다 얼마나 늦었는지를 평균한 값입니다.
+- **F33** (critical, segment 211): “H1 지표는 평균 5.1%의 둔화를 나타냈습니다” no longer identifies the 5.1% directly as the average last-day excess. The next sentence, “이 지표는 … 편차를 뺀 값입니다,” adds a formula not stated in this English segment.  
+  Proposed fix: 2018~2021년(연도 구간은 각 기간의 첫 블록을 기준으로 블록 높이 225,000, 500,000, 700,000에서 나누므로, 이 구간은 블록 501,984부터 701,567까지입니다)에 해당하는 검정용 데이터 절반의 49개 기간에서, 마지막 날의 평균 초과분은 5.1%의 둔화에 해당했습니다. 이어지는 “이 지표는 … 편차를 뺀 값입니다” 문장은 삭제합니다.
+- **F34** (critical, segment 211): “구간도 검정도 없는” makes “구간” sound like the year group just mentioned. The limitation is that the subgroup average has no reported statistical interval and was not tested.  
+  Proposed fix: 이 값은 불확실성 구간을 제시하지도 별도로 검정하지도 않은 서술적 하위 집단 평균이며, 확인 결과가 아닙니다.
+- **F35** (major, segment 211): “같은 시대는 0.8%였습니다. 개별 시대는 잡음이 큽니다” attaches the percentage and the noise to the historical eras themselves, rather than to the estimates for those year groups. “시대” also obscures the reference to the block-height groups called “연도 구간” earlier in the same segment.  
+  Proposed fix: 제목은 “<b>H1 지표에서 5%를 넘은 연도 구간 하나:</b>”로 고칩니다. 뒷부분은 “탐색 데이터 절반에서 같은 연도 구간의 값은 0.8%였습니다. 개별 연도 구간의 추정치는 변동성이 큽니다. 확인 결과는 기간을 한데 모아 구한 추정치를 검정한 결과입니다. 여기서 제시한 연도 구간별 비교, 탐색 데이터 절반과의 비교, 마지막 12개 블록을 사용한 비교는 서술적 비교이며 강건성 검정이 아닙니다.”로 고칩니다.
+- **F36** (major, segment 232): “의미가 있을 만큼 큰 크기(100%)” does not clearly identify 100% as the chart's reference level. On its own, it can be read as saying that an effect of 100% would be needed to matter.  
+  Proposed fix: 의미가 있다고 볼 효과 크기를 100%로 놓고, 데이터를 반씩 나눈 두 부분에서 각 결과가 그 기준에 얼마나 가까웠는지 보여 줍니다.

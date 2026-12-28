@@ -1,9 +1,9 @@
 {
  "page": "/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/",
  "lang": "es",
- "translation_sha256": "54d2b8f39bf11551ff3750cc31c9926c36c53aed6dc47b217a9ff7d5d5471f67",
- "source_sha256": "86b6edbbdd92aae54cfdfa51929f7d9df906f332977b04db7382d2cb1511a58e",
- "round": 3,
+ "translation_sha256": "a872648ed56beb0e3c32f418caf3db8653127aaa166ce1afb17cf0703c174ddf",
+ "source_sha256": "e050c76a0968867159d412a69599ef2a73a9bfd4bd8f84ad813cc1f71c4c4d07",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
@@ -71,6 +71,78 @@
    "segment": 276,
    "problem": "«Simple de varias entradas» makes «simple, multi-input» unambiguously one transaction type. The English list can instead enumerate “simple” and “multi-input” separately. The distinction matters because these are the categories used to standardize the measure.",
    "fix": "Si el protocolo enumera dos categorías, use «simple de una entrada, es decir, una entrada y una o dos salidas; simple, de varias entradas, pagos por lotes, consolidación, inscripción y otras». Si el protocolo enumera una sola categoría combinada, mantenga «simple de varias entradas» y aclárelo en el original aprobado."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "«¿Se gastan más a menudo las monedas grandes de bitcoin?» omite «que las pequeñas». Al leerse por separado, la descripción tampoco deja claro qué compara la brecha de 54 y 6.5 veces.",
+   "fix": "¿Se gastan más a menudo las monedas grandes de bitcoin que las pequeñas? Sí, de 2014 a 2025. Pero, según nuestra estimación, la frecuencia de gasto de las grandes pasó de ser 54 veces la de las pequeñas en 2014–19 a 6.5 veces en 2023–25.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 14,
+   "problem": "«Con la misma cantidad de bitcoin» puede dar a entender que los grupos comparados contenían en total la misma cantidad. El cociente de 39 compara tasas calculadas en relación con la cantidad de bitcoin de cada grupo.",
+   "fix": "En relación con la cantidad de bitcoin contenida en cada grupo, la frecuencia de gasto de las monedas más grandes fue 39 veces la de las más pequeñas incluidas en la prueba.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "«Se gastaron unas 18 veces al año, bitcoin por bitcoin» no deja claro el denominador y puede leerse como si cada moneda se hubiera gastado 18 veces. «Estuvieron más quietas» tampoco identifica la menor frecuencia de gasto.",
+   "fix": "Las monedas grandes también se gastaron con menos frecuencia en 2026. Hasta el 8 de diciembre, se gastó bitcoin a un ritmo anual equivalente a unas 18 veces la cantidad contenida en esas monedas, cerca del ritmo de 2023–25.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 73,
+   "problem": "«La cantidad guardada en monedas» puede sugerir que se midió cuánto bitcoin se reservó como ahorro. La pregunta se refiere a la cantidad de bitcoin contenida en las monedas de esos tamaños.",
+   "fix": "¿Por qué creció tanto entre 2016 y 2025 la cantidad de bitcoin contenida en las monedas de 0.001 a 1 BTC?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 272,
+   "problem": "«Por la cantidad que tenían» puede leerse como una causa en vez del denominador de la tasa. «54 veces más a menudo» también deja ambiguo si 54 es el cociente entre las tasas o un aumento sobre la tasa de referencia.",
+   "fix": "Al ajustar una sola línea a los datos de los ocho tamaños, estimamos que, en relación con la cantidad de bitcoin contenida en cada franja, la frecuencia de gasto de las monedas más grandes fue unas 54 veces la de las más pequeñas en 2014–19, 38 veces en 2020–22 y 6.5 veces en 2023–25.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 319,
+   "problem": "«La dirección se mantuvo» y «fueron las más quietas» no identifican con claridad el resultado anual: las monedas más pequeñas evaluadas tuvieron la menor frecuencia de gasto en cada año, no necesariamente el menor volumen gastado.",
+   "fix": "El patrón se mantuvo todos los años: de 2014 a 2025, las monedas más pequeñas que evaluamos fueron cada año las que se gastaron con menor frecuencia.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 319,
+   "problem": "«Los envíos simples de una sola moneda» pierde el superlativo de «the simplest one-coin sends» y amplía el grupo al que se aplica la estimación de 0.78.",
+   "fix": "En 2023–25, entre los envíos más simples de una sola moneda, las monedas pequeñas ya no eran las de mayor edad al gastarse (una sola estimación: 0.78).",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 322,
+   "problem": "En el texto alternativo, «se gastó más a menudo por bitcoin contenido» deja implícito qué se mide, y «con un máximo de 106.8 veces» puede leerse como un recuento de gastos por moneda en vez de un cociente entre cantidades de bitcoin.",
+   "fix": "Mapa de calor de las monedas de bitcoin, con una fila por año de 2014 a 2025, otra para 2026 hasta el 8 de diciembre y una columna por tamaño de moneda. Cuanto más oscura es una celda, mayor fue la frecuencia de gasto en relación con el bitcoin contenido en las monedas. Las celdas de las monedas de 100 bitcoin o más fueron las más oscuras en la mayoría de los años. Su tasa alcanzó un máximo en 2022: se gastó una cantidad de bitcoin equivalente a 106.8 veces la que contenían esas monedas.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 332,
+   "problem": "En el texto alternativo, «se gastó más a menudo por bitcoin contenido» deja implícito qué se mide, y «con un máximo de 106.8 veces» puede leerse como un recuento de gastos por moneda en vez de un cociente entre cantidades de bitcoin.",
+   "fix": "Mapa de calor de las monedas de bitcoin, con una fila por año de 2014 a 2025, otra para 2026 hasta el 8 de diciembre y una columna por tamaño de moneda. Cuanto más oscura es una celda, mayor fue la frecuencia de gasto en relación con el bitcoin contenido en las monedas. Las celdas de las monedas de 100 bitcoin o más fueron las más oscuras en la mayoría de los años. Su tasa alcanzó un máximo en 2022: se gastó una cantidad de bitcoin equivalente a 106.8 veces la que contenían esas monedas.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -109,12 +181,35 @@
    ],
    "reason": "Email promise line reworded (founder pick Dec 27)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "54d2b8f39bf11551ff3750cc31c9926c36c53aed6dc47b217a9ff7d5d5471f67",
+   "date": "2026-12-28",
+   "segments": 13,
+   "delta": [
+    2,
+    3,
+    14,
+    15,
+    16,
+    43,
+    73,
+    272,
+    319,
+    322,
+    332,
+    353,
+    383
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "a903ae05afe3",
-  "20b55f528b21",
-  "fdb0aa374ad1",
+  "a20d6723b6b5",
+  "358f122bdd96",
   "b752118d83a5",
   "a46f9c1ef148",
   "fb07267fe73a",
@@ -125,9 +220,9 @@
   "c8ec457c2de7",
   "5578c509e7bd",
   "6c6175fcd338",
-  "c3d73fe770fa",
-  "4b54e0d64bc3",
-  "075ea5d6f4de",
+  "6ddeb9493379",
+  "8ca09717a4cc",
+  "c66e7c4c9992",
   "fe9dafc0c633",
   "82b7c27ae33b",
   "44cbb243f91c",
@@ -154,13 +249,13 @@
   "c7e7655123f9",
   "fb270ee38cc9",
   "d9c695e152f6",
-  "df7b7ae3eec1",
+  "d55d69f1d09b",
   "aaabaf9f9a93",
   "b8590059ca83",
-  "3c84e3d91800",
+  "7d9aacec2127",
   "18e7f0cfdee1",
   "b8590059ca83",
-  "3c84e3d91800",
+  "7d9aacec2127",
   "8873b0907097",
   "0dfb659ae3c0",
   "35eca1aac6f7",
@@ -184,7 +279,7 @@
   "3be5bc0f1668",
   "a43f494fb5d5",
   "7659f351980a",
-  "3b326071e4ba",
+  "574beae21866",
   "c18c10408496",
   "7e9c0772a3bb",
   "a6cf9a027829",
@@ -383,7 +478,7 @@
   "52a965f26313",
   "1801afe1585d",
   "a095d9d29186",
-  "6cec76b412b3",
+  "c0c03314df09",
   "db8f3502642a",
   "5fbaf6b37175",
   "a837d2280aa7",
@@ -430,10 +525,10 @@
   "437e4c6bf5a6",
   "6492d00133a9",
   "d7f7e404ffe0",
-  "9434d00db015",
+  "f12406443e6a",
   "f4d002134185",
   "bef13f662ca7",
-  "890c5bacdf73",
+  "b1334ad9f04e",
   "a047905efebd",
   "a047905efebd",
   "a047905efebd",
@@ -443,7 +538,7 @@
   "a047905efebd",
   "a047905efebd",
   "1b6e1480e102",
-  "890c5bacdf73",
+  "b1334ad9f04e",
   "a047905efebd",
   "a047905efebd",
   "a047905efebd",
@@ -494,7 +589,7 @@
   "3657e1accb31",
   "e48d7af33f8f",
   "b35f26319738",
-  "ddc1dbe42634",
+  "e34cc2041350",
   "751ad51a9b6e",
   "c9812d3a2187",
   "1801afe1585d",
@@ -613,6 +708,40 @@
    "cost_usd": 0.0125,
    "verdict": "Yes. Segment 98 is faithful enough to publish as a labelled translation.",
    "findings": []
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    3,
+    14,
+    15,
+    16,
+    43,
+    73,
+    272,
+    319,
+    322,
+    332,
+    353,
+    383
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14446,
+   "tokens_out": 5963,
+   "cost_usd": 0.0443,
+   "verdict": "Solo después de las correcciones indicadas. La descripción omite el grupo de comparación, varias frases no dejan claro que la frecuencia de gasto se calcula en relación con la cantidad de bitcoin contenida en cada grupo y una comprobación pierde la restricción a los envíos más simples.",
+   "findings": [
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15"
+   ]
   }
  ]
 }

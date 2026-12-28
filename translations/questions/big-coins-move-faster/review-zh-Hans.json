@@ -1,8 +1,8 @@
 {
  "page": "/questions/big-coins-move-faster/",
  "lang": "zh-Hans",
- "translation_sha256": "1e9a0240846256ea12fd2f172447ab1ae0039841c81a0f3467b5cd505f22a59a",
- "source_sha256": "2ef49ae827d52bfda5cc2bdd1d4f79a84e088302f54971de9dce0772ef0ec006",
+ "translation_sha256": "9631dd1751d37c440d4ba04e8ead42ff7800155f381a3bbab1d88119e842b1a0",
+ "source_sha256": "f82399e93a0f574f119af659fb9307986e72dd9ef688cf94da470bcf37a7fb43",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -138,6 +138,38 @@
    "problem": "“针对比特币公开区块链” makes the blockchain itself sound like the subject of every commissioned analysis. The English identifies it as the source used to investigate each question.",
    "fix": "我们使用比特币公开区块链上的数据开展分析，每项分析只研究一个问题。",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 2,
+   "problem": "On its own, “大额币被花费” can sound like spending on purchases, and “最小额币” can sound like a fixed denomination. The study counted transfers of separate pieces of bitcoin and compared them with the smallest pieces tested.",
+   "fix": "十二年间，按同等比特币数额比较，单枚数额至少为 100 比特币的币被花费（即被转移，不一定是支付）的频率，约为纳入检验的币中单枚数额最小的那一组的 39 倍。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“一份等待被花费的比特币” drops “独立” and the transfer gloss from the page’s translation of the same definition. That makes it less clear that a coin is one separate piece and that spending it need not be a payment.",
+   "fix": "这里的币是等待被花费（即被转移，不一定是支付）的一份独立的比特币。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“大额币仍然动得更快” can be read as saying transfers took less time to complete. The preceding comparison is about how often coins were transferred.",
+   "fix": "大额币被转移的频率仍然更高。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 14,
+   "problem": "“每次只回答一个问题” promises an answer to each question. “One-question analyses” limits the scope of each analysis without promising that it will resolve the question.",
+   "fix": "我们利用比特币公开区块链上的数据开展分析，每次只研究一个问题。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -216,17 +248,30 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "1e9a0240846256ea12fd2f172447ab1ae0039841c81a0f3467b5cd505f22a59a",
+   "date": "2026-12-28",
+   "segments": 3,
+   "delta": [
+    2,
+    8,
+    14
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "44e33a190102",
-  "61a3407bf872",
+  "b60d708508d0",
   "07674c4c87b2",
   "ebaad0ace6cc",
   "32117a3da997",
   "1da8b349f3de",
   "e82f698f67e5",
-  "0301748d946d",
+  "80be1357d6d9",
   "4ef529c93f7d",
   "5b202f0e1f86",
   "645a29a2ee0b",
@@ -258,6 +303,25 @@
     "F13",
     "F14",
     "F15"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    14
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12152,
+   "tokens_out": 2111,
+   "cost_usd": 0.0227,
+   "verdict": "Only after the fixes below. The standalone description needs to distinguish transfers from payments, the main finding needs to distinguish spending frequency from transfer speed, and the service description should promise analysis of one question rather than an answer to it.",
+   "findings": [
+    "F16",
+    "F17",
+    "F18",
+    "F19"
    ]
   }
  ]

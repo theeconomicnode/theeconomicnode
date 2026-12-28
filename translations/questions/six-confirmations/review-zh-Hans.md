@@ -39,3 +39,18 @@ Only after the fixes below. The description needs to distinguish the number of c
   Proposed fix: 想换一个时期，或换一种方式选取数据，看看是否也有这种现象吗？
 - **F10** (major, segment 14): “只回答一个问题” can be read as a promise to answer the question. “One-question analyses” limits the scope to one question; it does not guarantee an answer.  
   Proposed fix: 我们利用比特币公开区块链上的数据开展分析，每项分析只研究一个问题。每项“聚焦分析”围绕一个问题，采用一种明确说明的方法，交付时附上简短的方法说明、数据和代码。
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 13, 14] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The standalone description and the study summary should identify what was counted without implying that the coins were credited to an account. The offer should describe what the analysis examines, not promise that it will answer the question.
+
+- **F11** (critical, segment 2): “比特币的币到账” suggests a credit to an account, which the English does not claim. On its own, the description also leaves the counting unit unclear, and “比刚好之前或之后更多” does not clearly say that the comparison is with coins moved slightly earlier or later after they appeared.  
+  Proposed fix: 2015 年至 2018 年，比特币区块链上出现后约一小时（其间新增六至七个区块）被花费（即被转移，不一定是支付）的币（每枚是一份独立的比特币），比稍早或稍晚被花费的币更多。多年后，这一数量差已缩小了大半。
+- **F12** (critical, segment 8): “币到账” adds an account-credit interpretation to the timing measurement. The duplicated “币……被花费的币” and the incomplete comparison “比刚好之前或刚好之后更多” obscure which groups of coins were counted and compared.  
+  Proposed fix: 区块链无法显示是否有人等待过。2015 年至 2018 年，在区块链上出现后约一小时（其间新增六至七个区块）被花费的币，比在这一时间点稍早或稍晚被花费的币更多。到了 2022 年至 2025 年这一时期，这一数量差已缩小了大半。这统计的是币，不是人。
+- **F13** (major, segment 13): “另一种数据划分方式” narrows “a different cut of the data” to a different partition, although it can also mean selecting a different subset. “检验这个问题” makes the question itself the object of the test rather than offering to rerun the test.  
+  Proposed fix: 想用另一个时期的数据，或者换一种方式选取或划分数据，再做一次检验吗？
+- **F14** (major, segment 14): “每次只回答一个问题” says that each analysis answers a question. The English specifies the scope—one question per analysis—without promising an answer.  
+  Proposed fix: 我们利用比特币公开区块链上的数据开展分析，每次只研究一个问题。“聚焦分析”针对一个问题，采用一种明确说明的方法，交付时附上简短的方法说明、数据和代码。

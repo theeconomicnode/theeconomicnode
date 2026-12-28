@@ -1,8 +1,8 @@
 {
  "page": "/questions/big-coins-move-faster/",
  "lang": "tr",
- "translation_sha256": "77194faef221a3d92aa7b67af462c5018a0e63165d4619517aa7841cbd0115c6",
- "source_sha256": "2ef49ae827d52bfda5cc2bdd1d4f79a84e088302f54971de9dce0772ef0ec006",
+ "translation_sha256": "a8cd1574b122f65c86610cfcfdb38d30adbfc424604199253110640ed1f4c5a2",
+ "source_sha256": "f82399e93a0f574f119af659fb9307986e72dd9ef688cf94da470bcf37a7fb43",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -111,6 +111,38 @@
    "problem": "“Daha çok harcandı” can be read as saying that a greater amount of bitcoin was spent, whereas the study title refers to more frequent spending.",
    "fix": "Replace “daha çok harcandı” with “daha sık harcandı” in the bracketed title.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“100 bitcoin veya daha büyük coin'ler” ifadesi, eşiğin her bir coin'in içerdiği bitcoin miktarına uygulandığını açık söylemiyor. “Eşit miktarlar için” ifadesi de eşit olanın iki gruptaki toplam bitcoin miktarı olduğunu belirtmiyor.",
+   "fix": "On iki yıl boyunca, aynı toplam bitcoin miktarı esas alındığında, 100 bitcoin veya daha fazlasını içeren coin'ler, incelenen en küçük coin'lere göre yaklaşık 39 kat daha sık harcandı.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 2,
+   "problem": "Tek başına gösterilen açıklamada “coin'ler” ayrı bitcoin parçaları olarak tanımlanmıyor ve “harcandı” gerçek bir ödeme yapıldığı izlenimini verebiliyor.",
+   "fix": "İlk “coin'ler” kullanımını “coin'ler (ayrı bitcoin parçaları)”, “harcandı” ifadesini ise “harcandı (yani zincir üzerinde taşındı; bunun bir ödeme olması gerekmez)” olarak yazın.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“Harcanmayı bekleyen” tanımı, burada “harcandı” denirken bir ödeme değil, zincir üzerindeki bir hareketin sayıldığını açıklamıyor. Bu yüzden 39 katlık fark ödeme sıklığına ilişkin bir bulgu olarak okunabilir.",
+   "fix": "Burada coin, harcanmayı bekleyen ayrı bir bitcoin parçasıdır. Harcanmak, zincir üzerinde taşınmak anlamına gelir; bunun bir ödeme olması gerekmez.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "“[Büyük bitcoin coin'leri daha sık harcandı, ama son dönemde fark azaldı]” ifadesi, İngilizce çalışma başlığındaki “In 2014–25” dönemini atlıyor. Sondaki 14 Aralık 2026, çalışma dönemi değil yayın tarihidir.",
+   "fix": "Bu yanıt şu çalışmaya dayanıyor: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25'te büyük bitcoin coin'leri daha sık harcandı, ama son dönemde fark azaldı], 14 Aralık 2026.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -183,17 +215,31 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "77194faef221a3d92aa7b67af462c5018a0e63165d4619517aa7841cbd0115c6",
+   "date": "2026-12-28",
+   "segments": 4,
+   "delta": [
+    2,
+    8,
+    15,
+    16
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "44e33a190102",
-  "61a3407bf872",
+  "b60d708508d0",
   "07674c4c87b2",
   "ebaad0ace6cc",
   "32117a3da997",
   "1da8b349f3de",
   "e82f698f67e5",
-  "0301748d946d",
+  "80be1357d6d9",
   "4ef529c93f7d",
   "5b202f0e1f86",
   "645a29a2ee0b",
@@ -225,6 +271,26 @@
     "F9",
     "F10",
     "F11"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    15,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12211,
+   "tokens_out": 2029,
+   "cost_usd": 0.0224,
+   "verdict": "Yalnızca aşağıdaki düzeltmelerden sonra çeviri olarak yayımlanabilir. Açıklamada 39 katlık karşılaştırmanın hangi coin'leri kapsadığı ve eşitliğin neye dayandığı açık olmalı; metin, harcanmanın mutlaka bir ödeme olmadığını belirtmeli ve atıftaki tarih aralığını korumalıdır.",
+   "findings": [
+    "F12",
+    "F13",
+    "F14",
+    "F15"
    ]
   }
  ]

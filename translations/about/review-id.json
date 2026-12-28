@@ -1,8 +1,8 @@
 {
  "page": "/about/",
  "lang": "id",
- "translation_sha256": "66e24ed57e94d71cacdcc1e8261f5eeed32f497bd2425132e9d203862b3d1d1a",
- "source_sha256": "e0c7e9d8b92293fdcbecbb3307fc73c2704e7d06b99a6fc0bebd3f7650f4e414",
+ "translation_sha256": "08d45c148bf2bd09745c733931b6757d9617d4e364227fcad9020192822a66ff",
+ "source_sha256": "8de959d26bbec019889fd5f8846d75e492453dbfec608ed284a1de7bdff2d915",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -64,6 +64,30 @@
    "segment": 31,
    "problem": "“Analitik konvensional atas data blockchain” can mean analytics about the blockchain. “On-chain analytics” specifically refers to analytics using data recorded on the chain, and the glossary specifies “di rantai.”",
    "fix": "<b>Bukan analitik konvensional atas data yang tercatat di rantai.</b>"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“Bukti itu menunjukkan kapan rencana tersebut ada” makes the timestamp sound as though it dates the plan itself. It shows when the proof was recorded, not when the plan was first written or locked.",
+   "fix": "bukti itu menunjukkan kapan bukti tersebut dicatat di buku besar;",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“Cara memverifikasinya” leaves readers unsure whether the methods explain how to verify a timestamp, the test run, or the stated order of events. “Verify one” refers to an individual timestamp.",
+   "fix": "<a href=\"/methods/\">Metode kami</a> menjelaskan cara memverifikasi cap waktu.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 37,
+   "problem": "“Menguji apa yang dikatakan orang tentang ekonomi Bitcoin terhadap catatan publiknya” is an awkward literal rendering of “test … against” that obscures the role of the public record as the evidence used to assess what people say.",
+   "fix": "Kami menguji pernyataan orang tentang ekonomi Bitcoin berdasarkan catatan publik Bitcoin, dan kami mencantumkan sumber data serta karya terdahulu yang kami gunakan.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -87,7 +111,93 @@
     24,
     43
    ],
-   "reason": "About: founder is also the editor; not a company selling bitcoin or trading product; timestamp record lists plan behind each published study"
+   "reason": "About: founder is also the editor; not a company selling bitcoin or trading product; timestamp record lists plan behind each published study",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "66e24ed57e94d71cacdcc1e8261f5eeed32f497bd2425132e9d203862b3d1d1a",
+   "date": "2026-12-28",
+   "segments": 4,
+   "delta": [
+    5,
+    24,
+    37,
+    44
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  }
+ ],
+ "read_segments": [
+  "d46af6a33684",
+  "cadbf03cb981",
+  "fe37bcec10be",
+  "7ae8a997a273",
+  "d36c3393bda0",
+  "63a2b121d9b1",
+  "f6e5565d1190",
+  "6da7d90e81f9",
+  "ad079e521a97",
+  "6af2aad4c7cb",
+  "a9b06f626e81",
+  "25122e088ce8",
+  "fb039ba84aa3",
+  "3a800f2fea8c",
+  "7325a8246031",
+  "424eff35a9ae",
+  "aeb789d4213f",
+  "79da971720a1",
+  "8db76a1181d5",
+  "3a28e42597d3",
+  "c311b1e10e5a",
+  "4b05b436f4d5",
+  "f2baa8320a5d",
+  "e17741f792b3",
+  "335a2b2e2832",
+  "8328ef46c3cc",
+  "a5a89917ddf1",
+  "0dd44a1b0399",
+  "3352bce85216",
+  "cf27f2279efb",
+  "bd3de78e811c",
+  "abfc6b2cedff",
+  "815d3e5a6422",
+  "cd6a28303a84",
+  "196238583398",
+  "9d58c93d6374",
+  "5b81ccf0af59",
+  "36c225cf7190",
+  "0da561ed3d95",
+  "77eb6f2fc41d",
+  "e7d3b5083151",
+  "0e4c5864ac1f",
+  "a8953da53f12",
+  "761d595cc59f",
+  "ff28d71a9959",
+  "7e272ce79294",
+  "7c17a858ac6c",
+  "141c837f1b3a"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    5,
+    24,
+    37,
+    44
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12768,
+   "tokens_out": 1655,
+   "cost_usd": 0.021,
+   "verdict": "Only after the fixes below. The Indonesian should distinguish when the proof was recorded from when the plan came into existence, name what readers can verify, and make clear that Bitcoin’s public record is the evidence used to test claims.",
+   "findings": [
+    "F6",
+    "F7",
+    "F8"
+   ]
   }
  ]
 }

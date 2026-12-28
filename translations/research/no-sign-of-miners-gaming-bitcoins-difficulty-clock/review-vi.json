@@ -1,9 +1,9 @@
 {
  "page": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
  "lang": "vi",
- "translation_sha256": "0fb30e9b2f1d00fc8609c083833e0522133aec0c7ba0ba422a0d7a3c64e96204",
- "source_sha256": "b39839fa9cd5ffce49682cf4a99951f9c0765e0dd71ef4ab64dc87a8dc6149bd",
- "round": 4,
+ "translation_sha256": "66ef40b4faed2619bfe3baaff19bac1f625837690afe9e945763e6db64d4567e",
+ "source_sha256": "afe856ec22e134824e606d3e78a8b82e4203d8ee3ee7cd30440c8952aff54d63",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
@@ -172,6 +172,142 @@
    "problem": "“Cùng những khối đó, cùng các chu kỳ độ khó hai tuần, ở đây được kiểm tra xem có chậm lại và lệch dấu thời gian” blurs the data reused and the two things tested. The study checked whether the rate of block creation slowed and whether recorded timestamps shifted at the difficulty reset; “lệch dấu thời gian” can instead suggest that the timestamps were incorrect.",
    "fix": "Dùng lại bảng khối đã thu thập lần đầu cho nghiên cứu về phí và nguồn cung khối: lần này, chúng tôi dùng cùng các khối và cùng các chu kỳ độ khó hai tuần để kiểm tra xem vào lúc đặt lại độ khó, nhịp tạo khối có chậm lại hay không và dấu thời gian trên các khối có dịch chuyển hay không.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“khối chậm lại hay ghi giờ muộn đáng kể” can be read as saying that there was no slowdown at all and that the act of recording was late. The finding concerns whether either the average slowdown in block production or the lateness of the times written on blocks was large enough to matter.",
+   "fix": "Trong 235 chu kỳ hai tuần của Bitcoin từ năm 2009 đến năm 2026, khi xét trung bình, chúng tôi không thấy nhịp tạo khối chậm lại đến mức có ý nghĩa, cũng không thấy thời gian ghi trên khối muộn hơn dự kiến đến mức có ý nghĩa.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Chưa loại trừ” says small or isolated effects have not yet been ruled out. The English says they cannot be ruled out.",
+   "fix": "Không thể loại trừ các tác động nhỏ hoặc riêng lẻ.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“phép so sánh tương tự ở giữa chu kỳ” adds that the mid-period check was a similar comparison. The English does not specify that.",
+   "fix": "Trong các chu kỳ chúng tôi kiểm tra, tính trung bình, nhịp tạo khối vào ngày cuối mỗi chu kỳ hai tuần chỉ chậm hơn 1,6% so với mức dự kiến dựa trên các ngày trước đó, sau khi điều chỉnh theo một phép kiểm tra giữa chu kỳ.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F24",
+   "severity": "critical",
+   "segment": 15,
+   "problem": "“Mức 5% mới là đáng kể” states significance outright instead of saying that a slowdown of that size would have mattered.",
+   "fix": "Nếu nhịp tạo khối chậm hơn 5% thì mức chậm lại đó sẽ có ý nghĩa.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F25",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "“600 giây mới có ý nghĩa” turns the benchmark the authors had stated into a flat assertion. The English says a difference of 600 seconds would matter.",
+   "fix": "trong khi chúng tôi đã nêu rằng nếu độ lệch là 600 giây thì mức đó sẽ có ý nghĩa.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 27,
+   "problem": "“các khối của Bitcoin (các lô giao dịch) chậm hơn bình thường 1,4%” leaves a standalone reader to guess what slowed. It can be read as saying that the individual batches of transactions took longer, rather than that new blocks were produced more slowly.",
+   "fix": "Tính trung bình trong các chu kỳ hai tuần chúng tôi kiểm tra, các khối của Bitcoin (mỗi khối là một lô giao dịch) được tạo ra với nhịp chậm hơn bình thường 1,4% vào ngày 14, ngày có nhịp tạo khối chậm nhất trong 14 ngày. Đường đứt nét chỉ giúp hình dung độ lớn.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F27",
+   "severity": "major",
+   "segment": 33,
+   "problem": "“các khối của Bitcoin (các lô giao dịch) chậm hơn bình thường 1,4%” does not identify the pace of block production as the measure. Read on its own, the text can be taken to refer to delays in processing the individual batches of transactions.",
+   "fix": "Tính trung bình trong các chu kỳ hai tuần chúng tôi kiểm tra, các khối của Bitcoin (mỗi khối là một lô giao dịch) được tạo ra với nhịp chậm hơn bình thường 1,4% vào ngày 14, ngày có nhịp tạo khối chậm nhất trong 14 ngày. Đường đứt nét chỉ giúp hình dung độ lớn.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F28",
+   "severity": "major",
+   "segment": 46,
+   "problem": "“đường xu hướng cũng được tính từ số liệu của ngày cuối” adds a specific explanation of how the line was fitted and omits that the line is straight. The English says that the straight line absorbs part of any such rise.",
+   "fix": "Nếu nhịp tạo khối chậm lại trước lần đặt lại độ khó, giá trị của ngày cuối sẽ có xu hướng tăng, dù đường xu hướng thẳng sẽ phản ánh một phần mức tăng đó, làm giảm chênh lệch đo được so với đường này.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F29",
+   "severity": "critical",
+   "segment": 48,
+   "problem": "“khối cuối của Bitcoin ghi thời gian hơi muộn” makes the block do the recording and can mean that the recording happened late. The finding is that the time written on the block was slightly later than expected.",
+   "fix": "Trong các chu kỳ hai tuần của Bitcoin được kiểm tra, thời gian ghi trên khối cuối mỗi chu kỳ trung bình muộn hơn dự kiến một chút.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 49,
+   "problem": "“Số giây muộn hơn dự kiến ... của khối kết thúc mỗi hai tuần” makes the block itself sound late, and “khối kết thúc mỗi hai tuần” does not clearly identify the last block of each period.",
+   "fix": "Số giây trung bình mà thời gian ghi trên khối cuối mỗi chu kỳ hai tuần muộn hơn dự kiến, tính theo nhóm năm trong các chu kỳ chúng tôi kiểm tra.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F31",
+   "severity": "critical",
+   "segment": 50,
+   "problem": "“Khối đóng mỗi hai tuần có thời điểm ghi muộn hơn dự kiến” obscures which block is measured and can refer to when it was recorded rather than to the time written on it.",
+   "fix": "Biểu đồ cột. Tính trung bình, thời gian ghi trên khối cuối mỗi chu kỳ hai tuần muộn hơn dự kiến: 35 giây tính đến năm 2012, 73 giây từ năm 2013 đến năm 2017, 32 giây từ năm 2018 đến năm 2021 và 131 giây từ năm 2022 đến năm 2026 (các mốc năm chỉ mang tính gần đúng).",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F32",
+   "severity": "critical",
+   "segment": 50,
+   "problem": "“mức sẽ đáng kể” reads as a future assertion without a condition. The dashed line marks the size a difference would have to reach to matter.",
+   "fix": "Đường đứt nét ở 600 giây đánh dấu ngưỡng để độ lệch được coi là có ý nghĩa.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F33",
+   "severity": "critical",
+   "segment": 61,
+   "problem": "“Khối đóng mỗi hai tuần có thời điểm ghi muộn hơn dự kiến” obscures which block is measured and can refer to when it was recorded rather than to the time written on it.",
+   "fix": "Biểu đồ cột. Tính trung bình, thời gian ghi trên khối cuối mỗi chu kỳ hai tuần muộn hơn dự kiến: 35 giây tính đến năm 2012, 73 giây từ năm 2013 đến năm 2017, 32 giây từ năm 2018 đến năm 2021 và 131 giây từ năm 2022 đến năm 2026 (các mốc năm chỉ mang tính gần đúng).",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F34",
+   "severity": "critical",
+   "segment": 61,
+   "problem": "“mức sẽ đáng kể” reads as a future assertion without a condition. The dashed line marks the size a difference would have to reach to matter.",
+   "fix": "Đường đứt nét ở 600 giây đánh dấu ngưỡng để độ lệch được coi là có ý nghĩa.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F35",
+   "severity": "critical",
+   "segment": 211,
+   "problem": "“mức vượt trung bình ngày cuối ... là chậm hơn 5,1%” makes the excess itself the thing that was slower. The 5.1% is the average last-day slowdown as measured by H1 in the tested half.",
+   "fix": "trong nửa dữ liệu được kiểm tra, nhịp tạo khối vào ngày cuối trung bình chậm hơn 5,1% theo thước đo H1 (49 chu kỳ).",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F36",
+   "severity": "critical",
+   "segment": 211,
+   "problem": "“không kèm khoảng ước lượng hay phép kiểm tra riêng” says the average is not accompanied by an interval or a separate test, leaving open whether a test was run but not reported. The English states that there was no interval and no test for this subgroup average.",
+   "fix": "Đây là giá trị trung bình mô tả của một nhóm con, không có khoảng ước lượng và không có phép kiểm định cho giá trị này. Đây không phải là kết quả xác nhận: giao thức chỉ kiểm định ước tính gộp.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F37",
+   "severity": "major",
+   "segment": 232,
+   "problem": "“Mỗi kết quả tiến gần đến mức ... bao nhiêu” suggests movement toward the threshold and leaves the reader to guess whether the chart shows the share of the threshold reached or the gap remaining. Here 100% means the result reached the threshold.",
+   "fix": "Mỗi kết quả đạt bao nhiêu phần trăm ngưỡng được coi là có ý nghĩa (100% là đạt ngưỡng), với kết quả của cả hai nửa dữ liệu.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -232,12 +368,37 @@
    ],
    "reason": "Study link review (PR 1236): new Builds on / Built on by / Possible connections text and media-kit DOI row",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "0fb30e9b2f1d00fc8609c083833e0522133aec0c7ba0ba422a0d7a3c64e96204",
+   "date": "2026-12-28",
+   "segments": 15,
+   "delta": [
+    2,
+    3,
+    15,
+    16,
+    27,
+    33,
+    44,
+    46,
+    48,
+    49,
+    50,
+    61,
+    72,
+    211,
+    232
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "74d3d9a63ec2",
-  "9c8ad73cf210",
-  "5ef7e009c228",
+  "8a2b3b4dab93",
+  "94bf4dc610b1",
   "5a9a11d49099",
   "5acfa4eef4b7",
   "10c455761360",
@@ -249,8 +410,8 @@
   "265ddf8e4bdf",
   "5578c509e7bd",
   "6c6175fcd338",
-  "c4a0c8785ded",
-  "c869e17257f5",
+  "3297ac0bb7b1",
+  "7c2d990c5c95",
   "204310c6b5f4",
   "7132530d85ce",
   "7596c4ae0f32",
@@ -261,13 +422,13 @@
   "9e8c2fb0f588",
   "55418e94058d",
   "3f42b48f510d",
-  "3b2dbb5e96d9",
+  "31df2834859c",
   "67bf3f23dd4a",
   "98ccc9d84494",
   "93d4eb60b218",
   "e5a24954da69",
   "d05baa7463ff",
-  "3b2dbb5e96d9",
+  "31df2834859c",
   "67bf3f23dd4a",
   "98ccc9d84494",
   "93d4eb60b218",
@@ -278,13 +439,13 @@
   "c5017c2c9bf6",
   "076cb99076e1",
   "20dd0e26bcfe",
-  "ff4b33c9c9c5",
+  "d0aeb30d8c51",
   "e2cf6d4e07bb",
-  "9b3f2d907768",
+  "017dc697d030",
   "fc2e7d220bab",
-  "c8a7504ecd60",
-  "93a3ac2bf4c6",
-  "230e235164c1",
+  "9ba1e9cd4e86",
+  "6f08c340d8bc",
+  "d7208c035a9c",
   "2d0c1556a765",
   "4556e5b74734",
   "f8683c503443",
@@ -295,7 +456,7 @@
   "373c84a71970",
   "5075e4fa90c4",
   "93682e72946a",
-  "230e235164c1",
+  "d7208c035a9c",
   "2d0c1556a765",
   "4556e5b74734",
   "f8683c503443",
@@ -306,7 +467,7 @@
   "373c84a71970",
   "5075e4fa90c4",
   "93682e72946a",
-  "648abfd6fde2",
+  "6e3f33dded6a",
   "35eca1aac6f7",
   "0c611ddd6295",
   "9a596f4d0cb4",
@@ -445,7 +606,7 @@
   "6bebcbc31436",
   "4d8874cc6a93",
   "82c049862544",
-  "f1876a85a33a",
+  "0250462824d1",
   "1574ae2b493c",
   "06cbc9c2a60f",
   "8d36353e56eb",
@@ -466,7 +627,7 @@
   "2f983799c624",
   "f9ac7da5dd2c",
   "91c374efe32c",
-  "616c216444e2",
+  "a59248a23a72",
   "25b497924f30",
   "5006df3230ec",
   "c8daaefd6832",
@@ -601,6 +762,50 @@
     "F18",
     "F19",
     "F20"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    3,
+    15,
+    16,
+    27,
+    33,
+    44,
+    46,
+    48,
+    49,
+    50,
+    61,
+    72,
+    211,
+    232
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14717,
+   "tokens_out": 6404,
+   "cost_usd": 0.0467,
+   "verdict": "Only after the fixes below. The translation needs to distinguish the time written on a block from when the block was produced or its time was recorded, preserve the study’s conditional thresholds and limitations, and make the chart text clear when read on its own.",
+   "findings": [
+    "F21",
+    "F22",
+    "F23",
+    "F24",
+    "F25",
+    "F26",
+    "F27",
+    "F28",
+    "F29",
+    "F30",
+    "F31",
+    "F32",
+    "F33",
+    "F34",
+    "F35",
+    "F36",
+    "F37"
    ]
   }
  ]

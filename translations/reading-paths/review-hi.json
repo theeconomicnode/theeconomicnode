@@ -1,8 +1,8 @@
 {
  "page": "/reading-paths/",
  "lang": "hi",
- "translation_sha256": "6a3966d7675b9f2e17940370eea8a08359195fdb48daab8a236b71ed42130080",
- "source_sha256": "3f2f9867a3255bd79480167c500ccb2b4a71876171b94e7f8db2a86236346682",
+ "translation_sha256": "b49bcedd3e36604f273c198dbac6c27fa43944632ad685bda1e62238fba340ce",
+ "source_sha256": "ecd778aa5df15a2541c538e78fe3d61c8a4feb7d61fe2f0f2d405c57d6f27a36",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -331,6 +331,78 @@
    "problem": "“उस आकार से छोटे हैं जिसे हमने पहले से तय किया था कि वह मायने रखता” obscures the limitation: the study cannot rule out effects below the size set in advance as meaningful.",
    "fix": "<b>यह क्या नहीं दिखाता:</b> यह किसी एक माइनर या माइनरों के किसी एक समूह के अकेले काम करने की संभावना को खारिज नहीं कर सकता। हमने पहले से तय किया था कि मायने रखने के लिए कोई प्रभाव कितना बड़ा होना चाहिए। यह उससे छोटे प्रभावों की संभावना को भी खारिज नहीं कर सकता।",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F41",
+   "severity": "critical",
+   "segment": 33,
+   "problem": "“चार गुना से ज़्यादा बार दिखा” can be read as a comparison of raw counts. The finding compares how often the lock appeared within each size group, not how many such locks appeared in each group.",
+   "fix": "2017–25 में बिटकॉइन पर जिन लेनदेनों में एक ही सिक्का खर्च हुआ, उनमें मध्यम राशि वाले सिक्कों पर कई चाबियाँ दर्ज करने वाला ताला मिलने की दर बहुत कम राशि वाले सिक्कों में ऐसी दर के चार गुने से ज़्यादा थी। ऐसे कुछ ताले छिपे हो सकते हैं।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F42",
+   "severity": "major",
+   "segment": 42,
+   "problem": "“गोल संख्याओं पर ज़्यादा बार दर्ज हुईं” is a literal calque that can sound as though the amounts were rounded when recorded. The finding is that round dollar values occurred more often than nearby values.",
+   "fix": "2020 से नवंबर 2026 तक $10,000 से कम की बिटकॉइन राशियों में, डॉलर के राउंड फ़िगर वाले मूल्य उनके आस-पास के मूल्यों से ज़्यादा बार मिले। यूरो, येन, पाउंड और युआन में आस-पास के मूल्यों के मुकाबले राउंड फ़िगर की यह बढ़त कहीं कम थी।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F43",
+   "severity": "critical",
+   "segment": 51,
+   "problem": "“अगर किसी एक समूह ने ऐसा किया होता” can imply that no group actually did it. The English leaves that possibility open and says the totals might not reveal it.",
+   "fix": "अगर किसी एक समूह ने ऐसा किया हो, तो हो सकता है कि कुल आँकड़ों में इसका पता न चले।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F44",
+   "severity": "major",
+   "segment": 56,
+   "problem": "“बिटकॉइन पर आने” attaches “on Bitcoin” to the coins’ arrival, suggesting they entered the network. The English locates the spending on Bitcoin; it does not say the coins arrived from outside it.",
+   "fix": "2015 से शुरू हुए चार वर्षों में बिटकॉइन पर, आने के लगभग एक घंटे बाद खर्च हुए सिक्कों की संख्या अपेक्षा से ज़्यादा थी। 2025 तक अपेक्षा से ऊपर की उस बढ़त का केवल एक छोटा हिस्सा बाकी था।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F45",
+   "severity": "major",
+   "segment": 57,
+   "problem": "“बिटकॉइन आने के एक घंटे बाद” can mean an hour after Bitcoin itself appeared. The question is about an hour after an amount of bitcoin arrived, and whether that spending pattern lasted.",
+   "fix": "<b>यह इस रास्ते में क्यों है:</b> यह इस सवाल को परखता है: क्या बिटकॉइन की राशियाँ आने के एक घंटे बाद असामान्य रूप से ज़्यादा बार खर्च हुईं, और क्या यह पैटर्न बना रहा?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F46",
+   "severity": "critical",
+   "segment": 60,
+   "problem": "“कुल बिटकॉइन में” drops “held” from the denominator. The comparison is with the coins’ share of bitcoin held, not an unqualified share of all bitcoin.",
+   "fix": "बिटकॉइन पर 2018–25 के बीच जाँचे गए पाँच वर्षों में, कुल शुल्क में 0.01 बिटकॉइन से कम राशि वाले सिक्कों को आवंटित हिस्सा, रखे गए बिटकॉइन की कुल मात्रा में उन सिक्कों के हिस्से का लगभग 60 से 140 गुना था।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F47",
+   "severity": "major",
+   "segment": 63,
+   "problem": "“उन पर लगने वाला शुल्क” reads as a fee levied on the signatures themselves. The question is whether the fee cost of using the new signatures to add a tiny coin to a transaction would exceed the amount in the coin.",
+   "fix": "Replace only the bracketed translation with: [अगर बिटकॉइन में नए हस्ताक्षर इस्तेमाल किए जाते, तो क्या उनके साथ किसी बहुत कम राशि वाले सिक्के को लेनदेन में जोड़ने का शुल्क उस सिक्के की राशि से ज़्यादा होता?]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F48",
+   "severity": "critical",
+   "segment": 64,
+   "problem": "“शुल्क की एक ही दर वाले मॉडल में” says the model uses one fee rate but does not explicitly say it is held fixed. That is a condition on the finding.",
+   "fix": "एक ही स्थिर शुल्क दर वाले मॉडल में",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F49",
+   "severity": "critical",
+   "segment": 67,
+   "problem": "“तय करते हैं” means “determine,” which is stronger than “shape.” The same English question in segment 15 correctly asks whether rewards and rules have an effect.",
+   "fix": "क्या इनाम और नियम इस बात पर असर डालते हैं कि बिटकॉइन पर क्या होता है?",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -475,6 +547,34 @@
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-28",
    "english": true
+  },
+  {
+   "from_translation_sha256": "6a3966d7675b9f2e17940370eea8a08359195fdb48daab8a236b71ed42130080",
+   "date": "2026-12-28",
+   "segments": 18,
+   "delta": [
+    15,
+    33,
+    34,
+    35,
+    42,
+    50,
+    51,
+    56,
+    57,
+    59,
+    60,
+    61,
+    63,
+    64,
+    65,
+    66,
+    67,
+    73
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
@@ -534,7 +634,7 @@
   "1f4f104a5827",
   "304088ee12e8",
   "f2519042f53e",
-  "fa31e72226f7",
+  "6d9e88d9d4f7",
   "63dd68f866fa",
   "bb472e99b2ce",
   "2e1ea762d6c2",
@@ -626,6 +726,45 @@
     "F38",
     "F39",
     "F40"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    15,
+    33,
+    34,
+    35,
+    42,
+    50,
+    51,
+    56,
+    57,
+    59,
+    60,
+    61,
+    63,
+    64,
+    65,
+    66,
+    67,
+    73
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14178,
+   "tokens_out": 6891,
+   "cost_usd": 0.0486,
+   "verdict": "Only after the fixes below. The translation needs to preserve the comparison of rates, the scope of the fee calculations, and the uncertainty about what miners might have done.",
+   "findings": [
+    "F41",
+    "F42",
+    "F43",
+    "F44",
+    "F45",
+    "F46",
+    "F47",
+    "F48",
+    "F49"
    ]
   }
  ]

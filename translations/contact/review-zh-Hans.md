@@ -24,3 +24,12 @@ Only after the fixes below. The translation needs to make clear who funds the re
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [18] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. The link to the site's own Work With Us page needs its Chinese title alongside the English title.
+
+- **F7** (major, segment 18): The link label “Work With Us” appears only in English. The glossary requires the Chinese title in square brackets after the exact English title so readers can identify the destination.  
+  Proposed fix: <a href="/work-with-us/">Work With Us</a> [与我们合作] 列出了

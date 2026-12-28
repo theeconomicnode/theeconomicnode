@@ -37,3 +37,18 @@ Only after the fixes below. The description needs to make clear that the finding
   Proposed fix: In the corrected first clause, replace “geldikten” with “blokzincirde kayda geçtikten” and “harcanan bitcoin coin'leri” with “harcanan (yani blokzincirde aktarılan) bitcoin coin'leri (ayrı bitcoin parçaları)”.
 - **F9** (major, segment 15): “Boyutlara” is a literal rendering of “sizes” that does not clearly refer to analysis offerings with different scopes.  
   Proposed fix: <a href="/work-with-us/">Farklı kapsamlardaki analizleri ve örnek soruları inceleyin</a>
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Çeviri, ancak aşağıdaki düzeltmelerden sonra çeviri olarak etiketlenip yayımlanabilir. Açıklama ve gövde metni, ölçülen şeyin harcanan coin sayısı olduğunu açıkça belirtmeli; açıklama ayrıca karşılaştırılan zaman aralıklarını ve yıllar sonra azalan şeyin ne olduğunu doğru aktarmalıdır.
+
+- **F10** (critical, segment 2): “Daha çok harcandı” ifadesi, harcanan coin sayısı yerine harcanan bitcoin miktarının veya harcama sıklığının arttığı izlenimini veriyor. “Öncesine veya sonrasına” da karşılaştırmanın hemen önceki ve hemen sonraki zaman aralıklarıyla yapıldığını belirtmiyor.  
+  Proposed fix: 2015–2018 döneminde, blokzincirde kayda geçtikten yaklaşık bir saat (altı ila yedi blok) sonra harcanan bitcoin coin'lerinin sayısı, bu zaman aralığının hemen öncesinde veya hemen sonrasında harcananların sayısından fazlaydı.
+- **F11** (critical, segment 2): “Yıllar sonra çoğu yoktu” ifadesi, coin'lerin çoğunun ortadan kaybolduğu şeklinde okunabilir. İngilizce, karşılaştırmada görülen sayı farkının büyük bölümünün ortadan kalktığını söylüyor.  
+  Proposed fix: Yıllar sonra bu sayı farkının büyük bölümü ortadan kalkmıştı.
+- **F12** (major, segment 2): Tek başına gösterilen açıklamada “bitcoin coin'leri” ayrı bitcoin parçalarını ifade edecek şekilde açıklanmıyor; “harcandı” ise ödeme yapıldığı izlenimini verebilir.  
+  Proposed fix: Düzeltilen ilk cümlede “harcanan (yani blokzincirde taşınan)” ve “bitcoin coin'lerinin (ayrı bitcoin parçalarının)” ifadelerini kullanın.
+- **F13** (critical, segment 8): “Daha çok coin geldikten” ifadesi, daha fazla coin'in geldiği şeklinde okunuyor; “daha sık harcandı” ise ölçülen sonucu bir sıklık olarak veriyor. İngilizce, belirtilen zaman aralıklarında harcanan coin sayılarını karşılaştırıyor.  
+  Proposed fix: 2015'ten 2018'e kadar, blokzincirde kayda geçtikten yaklaşık bir saat (altı ila yedi blok) sonra harcanan coin'lerin sayısı, bu zaman aralığının hemen öncesinde ya da hemen sonrasında harcananların sayısından fazlaydı.

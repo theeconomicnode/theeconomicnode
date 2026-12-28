@@ -49,3 +49,32 @@ Only after the fixes below. Both chart descriptions need to make clear what was 
   Proposed fix: Blöcke (Bündel von Bitcoin-Zahlungen) kamen am Ende jedes Zweiwochenzeitraums etwas langsamer. An Tag 14 kamen sie im Mittel 1,4 % langsamer als üblich und damit am langsamsten von allen 14 Tagen. Die gestrichelte Linie dient nur zur Veranschaulichung der Größenordnung.
 - **F14** (major, segment 106): “Beim Zurücksetzen” suggests something was reset to a previous or default state and does not identify the scheduled difficulty adjustment. “Schwierigkeitsperioden” also departs from “Schwierigkeitszeitraum,” the term used for the same interval in segment 165.  
   Proposed fix: dieselben Blöcke mit denselben zweiwöchigen Schwierigkeitszeiträumen; hier wurde geprüft, ob bei der Schwierigkeitsanpassung die Blöcke langsamer kamen und ob sich die Zeitstempel verschoben.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 3, 15, 16, 27, 33, 44, 46, 48, 49, 50, 61, 72, 106, 211, 232] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The standalone description needs to name Bitcoin, distinguish recorded timestamps from block timing, and preserve the study’s stated limitation. Several chart and methods passages also need clarification.
+
+- **F15** (major, segment 2): “In 235 Zwei-Wochen-Zeiträumen” omits “Bitcoin’s,” leaving the standalone description without its subject.  
+  Proposed fix: In 235 Zwei-Wochen-Zeiträumen von Bitcoin (2009–2026)
+- **F16** (critical, segment 2): “Relevant späte Blockzeiten” can be read as unusually late block arrivals rather than later-than-expected times written on the blocks. The description needs to distinguish the two measurements.  
+  Proposed fix: fanden wir im Mittel weder eine Verlangsamung, die ins Gewicht gefallen wäre, noch nennenswert später als erwartet datierte Blöcke.
+- **F17** (critical, segment 2): “Kleine/einzelne Effekte möglich” states a possibility but drops the explicit limit on what the study can rule out.  
+  Proposed fix: Kleine oder vereinzelte Effekte lassen sich nicht ausschließen.
+- **F18** (major, segment 15): “Denselben Vergleich” says the mid-period check repeated the preceding comparison. The English does not specify that it was the same comparison.  
+  Proposed fix: bereinigt anhand einer Prüfung in der Mitte des Zeitraums.
+- **F19** (major, segment 27): “Liefen Bitcoins Blöcke … langsamer” can suggest that individual blocks ran more slowly rather than that blocks came more slowly. The dangling “dem langsamsten der 14 Tage” makes the day comparison harder to follow, and “Größe” leaves unclear what the dashed line helps the reader gauge.  
+  Proposed fix: Über die von uns getesteten Zwei-Wochen-Zeiträume hinweg kamen Bitcoins Blöcke (Bündel von Transaktionen) an Tag 14 im Mittel um 1,4 % langsamer als üblich. Das war der langsamste der 14 Tage. Die gestrichelte Linie dient nur dazu, die Größenordnung der Abweichung einzuordnen.
+- **F20** (major, segment 33): “Liefen Bitcoins Blöcke … langsamer” can suggest that individual blocks ran more slowly rather than that blocks came more slowly. The dangling “dem langsamsten der 14 Tage” makes the day comparison harder to follow, and “Größe” leaves unclear what the dashed line helps the reader gauge.  
+  Proposed fix: Über die von uns getesteten Zwei-Wochen-Zeiträume hinweg kamen Bitcoins Blöcke (Bündel von Transaktionen) an Tag 14 im Mittel um 1,4 % langsamer als üblich. Das war der langsamste der 14 Tage. Die gestrichelte Linie dient nur dazu, die Größenordnung der Abweichung einzuordnen.
+- **F21** (major, segment 48): “Etwas zu spät datiert” implies that the block was dated too late by some rule or deadline. The chart title reports that the recorded time was slightly later than expected.  
+  Proposed fix: In den getesteten Zwei-Wochen-Zeiträumen lag der Zeitstempel des jeweils letzten Bitcoin-Blocks im Mittel etwas später als erwartet
+- **F22** (major, segment 49): “Der Block, der jeweils zwei Wochen beendet” makes it sound as though a block brings two calendar weeks to an end. The subtitle refers to the last block of each tested period.  
+  Proposed fix: Um wie viele Sekunden der letzte Block jedes getesteten Zwei-Wochen-Zeitraums im Mittel später als erwartet datiert war, aufgeschlüsselt nach Jahresgruppen
+- **F23** (major, segment 72): “Wird an … gemessen, nicht auf die wahre Zeit” obscures the contrast between the reference actually used and the one not used. Nearby recorded times, not the actual time, are the basis for comparison.  
+  Proposed fix: Als Vergleichsmaßstab für „später als erwartet“ dienen die aufgezeichneten Zeitangaben in der Umgebung, nicht die tatsächliche Zeit.
+- **F24** (major, segment 211): “Nach dem ersten Block jedes Zeitraums getrennt” can mean that a split occurs after each period’s first block. The height of that first block instead determines which era the whole period is assigned to.  
+  Proposed fix: (die Epochengrenzen liegen bei den Blockhöhen 225.000, 500.000 und 700.000; für die Zuordnung eines Zeitraums zählt die Höhe seines ersten Blocks, sodass diese Epoche von Block 501.984 bis 701.567 reicht)
+- **F25** (major, segment 211): “Über alle Zeiträume der getesteten Hälfte” adds an explicit claim that every period in that half entered the pooled test. The English identifies the pooled test as confirmatory without specifying that inclusion detail here.  
+  Proposed fix: Der gepoolte Test liefert das Ergebnis der Bestätigungsprüfung

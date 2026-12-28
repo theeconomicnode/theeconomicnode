@@ -123,3 +123,26 @@ Only after the fixes below. The Korean changes several comparisons and measureme
 
 - The English in segments 218, 220, 222, 224, 226 and 228 ends at “adds bt”. The proposed last sentence follows from the visible column names and the exclusive-band definition, but the complete source wording was not supplied.
 - The destination heading for “Validation” in segment 177 was not supplied, so its exact spelling on the Korean study page could not be checked.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [6, 9, 10, 11, 12, 13, 19, 21, 25, 27, 31, 33, 35, 39, 41, 45, 47, 49, 53, 55, 65, 68, 69, 154, 155, 188, 210, 214, 267] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The translation needs to distinguish the amount of bitcoin moved from how often coins moved, keep both parts of the large-coin question open, and clarify the cost and fee-rate measurements.
+
+- **F56** (major, segment 9): The link cites a study on this site but omits its exact English title. In the Korean title, “작은 코인이 가진 가치” also weakens “tiny” to “small” and describes the coin as holding value rather than referring to the amount it contains.  
+  Proposed fix: <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold? [새 비트코인 서명을 쓰는 비용이 아주 작은 비트코인 코인에 담긴 금액보다 클까요?]</a>
+- **F57** (major, segment 10): “새 비트코인 서명 때문에” frames the signatures as a cause rather than explicitly posing their use as hypothetical. “그 코인이 가진 가치” describes what the coin holds instead of naming the amount it contains.  
+  Proposed fix: <strong>질문.</strong> 새 비트코인 서명을 쓴다면, 작은 코인을 트랜잭션에 추가하는 비용이 그 코인에 담긴 금액보다 클까요?
+- **F58** (major, segment 11): “각각 입력 하나를 더 추가하는 고정 수수료로 평가합니다” leaves unclear whether “각각” refers to individual coins or to the groups. It can also read as valuing the coins at the fee rather than assigning each coin the fixed cost of one additional input.  
+  Proposed fix: <strong>측정 대상.</strong> 코인(지출되지 않은, 즉 아직 옮겨지지 않은 트랜잭션 출력)을 출력 유형과 금액 구간별로 나눕니다. 각 코인에는 트랜잭션 입력을 하나 더 추가하는 데 드는 비용으로 고정 수수료를 적용합니다. 기록된 출력 금액은 형태와 금액 구간별로 나눕니다.
+- **F59** (major, segment 155): “백분위수는 블록 무게 기준” does not make clear that the fee-rate percentiles are calculated within each block using weight. “연속한 기간의 로그 변화” can mean changes within consecutive periods rather than changes between them. “coinbase” is also unexplained at its first supplied occurrence.  
+  Proposed fix: <strong>측정 대상.</strong> 2,016개 블록이 모두 있는 난이도 기간, 하루 블록 수, 각 블록의 10번째, 50번째, 90번째 백분위 수수료율의 기간별 중앙값(가상 바이트당 sats, 각 sat는 비트코인의 일억분의 일이며, 백분위수는 각 블록 내 트랜잭션의 가중치를 기준으로 산출하고 블록 보상을 지급하는 coinbase 트랜잭션은 제외합니다), 연속한 두 난이도 기간 사이의 로그 변화량
+- **F60** (critical, segment 188): “더 자주 지출되었고, 그 차이는 계속되었나요?” presents the higher spending frequency of large coins as given and asks only whether the difference lasted. The English asks whether the difference existed at all as well as whether it lasted.  
+  Proposed fix: <strong>질문.</strong> 큰 비트코인 코인은 작은 코인보다 더 자주 지출되었나요(즉, 더 자주 옮겨졌나요)? 차이가 있었다면 그 차이는 계속되었나요?
+- **F61** (major, segment 210): “코인에 담긴 양” leaves the measured quantity unnamed in the standalone question. The BTC range applies to each coin, while the increase concerns the amount of bitcoin contained in those coins.  
+  Proposed fix: 개당 0.001~1 BTC인 코인에 담긴 비트코인 양은 왜 2016년과 2025년 사이에 그렇게 많이 늘었나요?
+- **F62** (critical, segment 214): “기존 비트코인은 예전보다 덜 지출됩니다” can be read as saying existing bitcoin moves less often, whereas “Less existing bitcoin is spent” compares how much bitcoin moves. “그 나이에 비해” also obscures that the second sentence asks about frequency after taking coin age into account.  
+  Proposed fix: <strong>질문.</strong> 기존 비트코인 가운데 지출되는(즉, 옮겨지는) 양은 예전보다 적습니다. 그렇다면 코인이 만들어진 뒤 얼마나 지났는지를 감안했을 때, 작은 코인은 왜 더 자주 지출되나요?
+- **F63** (major, segment 267): “$20.00 같은 달러로” attaches the example to “달러,” making $20.00 sound like a kind of dollar. It is an example of a small amount that looks as though it was set in dollars. “소액 금액” also makes the standalone question harder to parse.  
+  Proposed fix: <strong>질문.</strong> 2025년의 소액은 달러를 기준으로 정해진 것처럼 보였나요(예: $20.00), 아니면 비트코인을 기준으로 정해진 것처럼 보였나요?

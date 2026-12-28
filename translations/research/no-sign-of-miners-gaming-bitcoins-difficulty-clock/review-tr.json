@@ -1,8 +1,8 @@
 {
  "page": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
  "lang": "tr",
- "translation_sha256": "c0e527ba22a7791bf2e4afc6f23878cf8d1e7b474b1accb8573be20198c40080",
- "source_sha256": "b39839fa9cd5ffce49682cf4a99951f9c0765e0dd71ef4ab64dc87a8dc6149bd",
+ "translation_sha256": "f59f9c81351f29fa2f87a69808b9fab973e63cca6f183f840b607f42c1206921",
+ "source_sha256": "afe856ec22e134824e606d3e78a8b82e4203d8ee3ee7cd30440c8952aff54d63",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -497,6 +497,134 @@
    "problem": "“sıfırlanma anında” suggests that something is reset to zero and does not name the event. Here “the reset” is the difficulty adjustment, called “zorluk ayarı” elsewhere on the page.",
    "fix": "zorluk ayarı sırasında",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F67",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Geç blok tarihi” can read as a late calendar date or a late-arriving block. The description is referring to the times written on blocks, a separate measure from the slowdown.",
+   "fix": "2009-2026 arasında Bitcoin'in iki haftalık 235 dönemini inceledik. Ortalama olarak ne blokların gelişinde önem taşıyacak büyüklükte bir yavaşlama ne de bloklara yazılan zamanlarda önem taşıyacak büyüklükte bir gecikme bulduk. Küçük ya da tekil etkiler dışlanamaz.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F68",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Her iki haftanın son günü” can mean the last day of both weeks, rather than the last day of each two-week period. “Aynı karşılaştırma” also adds a methodological detail: the English says only that the result was adjusted for a mid-period check.",
+   "fix": "Test ettiğimiz iki haftalık dönemlerin son gününde bloklar, önceki günlere bakıldığında beklenenden ortalama yalnızca %1,6 daha yavaş geldi. Bu oran, dönem ortasında yapılan bir kontrole göre düzeltildi. Yavaşlama %5 olsaydı önem taşırdı.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F69",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“Ne kadar geçti?” reads as a question about elapsed time, not how much later the recorded times were than expected. “Her iki haftanın son bloğu” can also suggest a last block for each of two weeks rather than one closing block per two-week period.",
+   "fix": "Bloklara yazılan zamanlar beklenenden ne kadar sonraydı? İki haftalık dönemleri kapatan bloklara yazılan zamanlar, ortalama olarak beklenenden 74 saniye sonraydı.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F70",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“600 saniyenin önem taşıyacağını belirlemiştik” can sound as though the study had established that the effect mattered. The English reports what the authors had said beforehand.",
+   "fix": "600 saniyelik bir gecikmenin önem taşıyacağını daha önce belirtmiştik.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F71",
+   "severity": "major",
+   "segment": 27,
+   "problem": "“Bitcoin'in blokları … daha yavaştı” makes the blocks themselves sound slow, which a standalone reader could mistake for slower processing within blocks. The result concerns how slowly blocks arrived. “Büyüklük” should likewise refer to the differences, not the blocks.",
+   "fix": "İncelediğimiz iki haftalık dönemlerde Bitcoin blokları (işlem grupları) 14. günde olağana göre ortalama %1,4 daha yavaş geldi. Bu, 14 günün en yavaşıydı. Kesik çizgi yalnızca farkların büyüklüğü hakkında fikir verir.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F72",
+   "severity": "major",
+   "segment": 33,
+   "problem": "“Bitcoin'in blokları … daha yavaştı” makes the blocks themselves sound slow, which a standalone reader could mistake for slower processing within blocks. The result concerns how slowly blocks arrived. “Büyüklük” should likewise refer to the differences, not the blocks.",
+   "fix": "İncelediğimiz iki haftalık dönemlerde Bitcoin blokları (işlem grupları) 14. günde olağana göre ortalama %1,4 daha yavaş geldi. Bu, 14 günün en yavaşıydı. Kesik çizgi yalnızca farkların büyüklüğü hakkında fikir verir.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F73",
+   "severity": "critical",
+   "segment": 46,
+   "problem": "“Dönemin eğiliminin yaklaşık %1,5 içinde kalır” does not clearly identify %1,5 as the approximate maximum deviation from the trend. It can be read as a share of the trend value instead.",
+   "fix": "Gün gün bakıldığında, iki haftalık profil neredeyse düzdür: her günün değeri dönemin eğiliminden en fazla yaklaşık %1,5 sapar.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F74",
+   "severity": "major",
+   "segment": 46,
+   "problem": "“Son günü yükseltme eğiliminde olurdu” does not say what would rise. The quantity that would tend to increase is the time between blocks on the last day.",
+   "fix": "Ayarlamadan önce bir yavaşlama olsaydı, son gün bloklar arasındaki süre uzama eğiliminde olurdu; ancak böyle bir artışın bir bölümü düz eğilim çizgisine de yansır.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F75",
+   "severity": "major",
+   "segment": 48,
+   "problem": "Read on its own, “Bitcoin'in son bloğu … biraz geç tarihlendi” can sound like Bitcoin's latest block was dated late. The title concerns the times written on the closing blocks of the tested periods, on average.",
+   "fix": "İncelenen iki haftalık dönemleri kapatan Bitcoin bloklarına yazılan zamanlar ortalama olarak beklenenden biraz sonraydı",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F76",
+   "severity": "major",
+   "segment": 49,
+   "problem": "“Her iki haftayı bitiren blok için beklenenden kaç saniye geç olduğu” leaves the measured quantity unnamed and can sound like elapsed time or a delay in the block's arrival. It also obscures that there is one closing block per two-week period.",
+   "fix": "İncelenen iki haftalık dönemleri kapatan bloklara yazılan zamanların beklenenden ne kadar sonra olduğu (yıl gruplarına göre, saniye cinsinden ortalama)",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F77",
+   "severity": "major",
+   "segment": 50,
+   "problem": "“Her iki haftayı kapatan blok … geç tarihlendi” can be read as a block closing both weeks being dated late. The bars show how much later than expected the recorded time on each two-week period's closing block was. “Neyin önemli olacağını” also leaves the 600-second line's reference unclear.",
+   "fix": "Çubuk grafik. İki haftalık dönemleri kapatan bloklara yazılan zamanlar ortalama olarak beklenenden daha sonraydı: 2012'ye kadar 35 saniye, 2013–2017'de 73 saniye, 2018–2021'de 32 saniye ve 2022–2026'da 131 saniye (yıl aralıkları yaklaşık olarak verilmiştir). 600 saniyeyi gösteren kesik çizgi, önem taşıyacak gecikme düzeyini belirtir.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F78",
+   "severity": "major",
+   "segment": 61,
+   "problem": "“Her iki haftayı kapatan blok … geç tarihlendi” can be read as a block closing both weeks being dated late. The bars show how much later than expected the recorded time on each two-week period's closing block was. “Neyin önemli olacağını” also leaves the 600-second line's reference unclear.",
+   "fix": "Çubuk grafik. İki haftalık dönemleri kapatan bloklara yazılan zamanlar ortalama olarak beklenenden daha sonraydı: 2012'ye kadar 35 saniye, 2013–2017'de 73 saniye, 2018–2021'de 32 saniye ve 2022–2026'da 131 saniye (yıl aralıkları yaklaşık olarak verilmiştir). 600 saniyeyi gösteren kesik çizgi, önem taşıyacak gecikme düzeyini belirtir.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F79",
+   "severity": "major",
+   "segment": 72,
+   "problem": "“Bir yıl aralığının ortalamasıdır; tek başına test edilmedi” leaves it unclear what each column averages and what was not tested separately. The column shows the average recorded-time delay for the year group; the year group was not tested on its own.",
+   "fix": "Her sütun, verinin test edilen yarısında bir yıl aralığı için hesaplanan ortalama gecikmeyi gösterir. Yıl aralıklarının hiçbiri tek başına test edilmedi; verinin öteki yarısı farklı rakamlar verdi (2022–26 için −12 saniye).",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F80",
+   "severity": "major",
+   "segment": 211,
+   "problem": "“Çağ” obscures that these are year groups defined by block heights, and “225.000, 500.000 ve 700.000 yüksekliklerinde” leaves the unit implicit. Use the year-group wording used elsewhere and the glossary term “blok yüksekliği.”",
+   "fix": "<b>H1 ölçütüne göre %5'i aşan tek yıl grubu:</b> 2018–2021'de (yıl gruplarının sınırları 225.000, 500.000 ve 700.000 blok yükseklikleridir; her dönem ilk bloğuna göre gruplandırılır, dolayısıyla bu grup 501.984. bloktan 701.567. bloğa kadar uzanır)",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F81",
+   "severity": "critical",
+   "segment": 211,
+   "problem": "“Ortalama son gün fazlası %5,1 daha yavaştı” makes the excess itself the thing that was slower, and “aynı çağ %0,8'di” makes the period itself a percentage. Both percentages describe the last-day slowdown on the H1 measure. “Keşfedilen yarı” also means the half that was discovered, not the half used for exploration.",
+   "fix": "Replace the clause after the parenthesis with “verinin test edilen yarısında bloklar son gün H1 ölçütüne göre ortalama %5,1 daha yavaş geldi (49 dönem).” Replace the sentence beginning “Keşfedilen yarıda” with “Verinin keşif için kullanılan yarısında, aynı yıl grubunda son günkü yavaşlama %0,8'di.”",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F82",
+   "severity": "major",
+   "segment": 211,
+   "problem": "“Tek tek çağlar gürültülüdür” attributes noise to the periods themselves. The English means that estimates for individual year groups are subject to substantial random variation.",
+   "fix": "Tek tek yıl gruplarının tahminlerinde rastlantısal dalgalanma yüksektir; doğrulayıcı sonuç, dönemleri bir arada değerlendiren testten gelir. Buradaki yıl grubu, verinin keşif için kullanılan yarısı ve son 12 blok karşılaştırmaları betimleyicidir; sağlamlık testleri değildir.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -534,12 +662,37 @@
    ],
    "reason": "Study link review (PR 1236): new Builds on / Built on by / Possible connections text and media-kit DOI row",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "c0e527ba22a7791bf2e4afc6f23878cf8d1e7b474b1accb8573be20198c40080",
+   "date": "2026-12-28",
+   "segments": 15,
+   "delta": [
+    2,
+    3,
+    15,
+    16,
+    27,
+    33,
+    44,
+    46,
+    48,
+    49,
+    50,
+    61,
+    72,
+    211,
+    232
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "74d3d9a63ec2",
-  "9c8ad73cf210",
-  "5ef7e009c228",
+  "8a2b3b4dab93",
+  "94bf4dc610b1",
   "5a9a11d49099",
   "5acfa4eef4b7",
   "10c455761360",
@@ -551,8 +704,8 @@
   "265ddf8e4bdf",
   "5578c509e7bd",
   "6c6175fcd338",
-  "c4a0c8785ded",
-  "c869e17257f5",
+  "3297ac0bb7b1",
+  "7c2d990c5c95",
   "204310c6b5f4",
   "7132530d85ce",
   "7596c4ae0f32",
@@ -563,13 +716,13 @@
   "9e8c2fb0f588",
   "55418e94058d",
   "3f42b48f510d",
-  "3b2dbb5e96d9",
+  "31df2834859c",
   "67bf3f23dd4a",
   "98ccc9d84494",
   "93d4eb60b218",
   "e5a24954da69",
   "d05baa7463ff",
-  "3b2dbb5e96d9",
+  "31df2834859c",
   "67bf3f23dd4a",
   "98ccc9d84494",
   "93d4eb60b218",
@@ -580,13 +733,13 @@
   "c5017c2c9bf6",
   "076cb99076e1",
   "20dd0e26bcfe",
-  "ff4b33c9c9c5",
+  "d0aeb30d8c51",
   "e2cf6d4e07bb",
-  "9b3f2d907768",
+  "017dc697d030",
   "fc2e7d220bab",
-  "c8a7504ecd60",
-  "93a3ac2bf4c6",
-  "230e235164c1",
+  "9ba1e9cd4e86",
+  "6f08c340d8bc",
+  "d7208c035a9c",
   "2d0c1556a765",
   "4556e5b74734",
   "f8683c503443",
@@ -597,7 +750,7 @@
   "373c84a71970",
   "5075e4fa90c4",
   "93682e72946a",
-  "230e235164c1",
+  "d7208c035a9c",
   "2d0c1556a765",
   "4556e5b74734",
   "f8683c503443",
@@ -608,7 +761,7 @@
   "373c84a71970",
   "5075e4fa90c4",
   "93682e72946a",
-  "648abfd6fde2",
+  "6e3f33dded6a",
   "35eca1aac6f7",
   "0c611ddd6295",
   "9a596f4d0cb4",
@@ -747,7 +900,7 @@
   "6bebcbc31436",
   "4d8874cc6a93",
   "82c049862544",
-  "f1876a85a33a",
+  "0250462824d1",
   "1574ae2b493c",
   "06cbc9c2a60f",
   "8d36353e56eb",
@@ -768,7 +921,7 @@
   "2f983799c624",
   "f9ac7da5dd2c",
   "91c374efe32c",
-  "616c216444e2",
+  "a59248a23a72",
   "25b497924f30",
   "5006df3230ec",
   "c8daaefd6832",
@@ -906,6 +1059,49 @@
     "F64",
     "F65",
     "F66"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    3,
+    15,
+    16,
+    27,
+    33,
+    44,
+    46,
+    48,
+    49,
+    50,
+    61,
+    72,
+    211,
+    232
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14556,
+   "tokens_out": 7665,
+   "cost_usd": 0.0529,
+   "verdict": "Only after the fixes below. The translation should distinguish when blocks arrived from the times written on them, and make clear what the percentages and subgroup averages measure.",
+   "findings": [
+    "F67",
+    "F68",
+    "F69",
+    "F70",
+    "F71",
+    "F72",
+    "F73",
+    "F74",
+    "F75",
+    "F76",
+    "F77",
+    "F78",
+    "F79",
+    "F80",
+    "F81",
+    "F82"
    ]
   }
  ]

@@ -1,9 +1,9 @@
 {
  "page": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
  "lang": "ja",
- "translation_sha256": "66e4661c6ae8edcb1faa592f37b318b2c80112629785f24d20c734db30e52799",
- "source_sha256": "b39839fa9cd5ffce49682cf4a99951f9c0765e0dd71ef4ab64dc87a8dc6149bd",
- "round": 4,
+ "translation_sha256": "c013825ceedae5f0a575299a3990b211ef06af6b3cc34be5c2ac4391362c204e",
+ "source_sha256": "afe856ec22e134824e606d3e78a8b82e4203d8ee3ee7cd30440c8952aff54d63",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
@@ -138,6 +138,134 @@
    "problem": "「毎週月曜日に…短いメールをお送りします」 retains the schedule but omits the explicit promise of one email each Monday.",
    "fix": "毎週月曜日に、その週の新しいビットコイン研究をお知らせする短いメールを一通お送りします。",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In this standalone description, 「減速やブロックの日時の遅れ」 does not say what slowed down and can make a later recorded time sound like a delay in producing the block. 「個別の効果」 also does not clearly convey effects confined to isolated cases.",
+   "fix": "2009-2026 年のビットコインについて、二週間ごとの期間を 235 回分調べました。ブロック生成の減速も、ブロックに記録された時刻の遅れも、平均で意味を持つほど大きなものは見つかりませんでした。小さな効果や、限られた事例での効果は否定できません。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 15,
+   "problem": "「期間の中ほどでの同じ比較」 says the same comparison was repeated. The English specifies a mid-period check, not that it was the same comparison. 「最終日は……遅い」 also leaves unclear that the 1.6% refers to the pace of block generation.",
+   "fix": "検定した期間の平均では、期間の中ほどのチェックに基づいて調整すると、各二週間の最終日のブロック生成ペースは、それ以前の日々から見込まれるペースより 1.6% 遅いだけでした。5% の減速なら意味を持つ大きさでした。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "「意味を持つとしたのは 600 秒です」 states the threshold but does not make clear, as “we had said” does, that it had already been stated before the result.",
+   "fix": "一方、600 秒なら意味を持つと、あらかじめ示していました。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 27,
+   "problem": "「ブロックは……14日間で最も遅い日でした」 makes blocks the subject of “was the slowest day” and leaves the 1.4% open to being read as a delay in the blocks rather than a slower generation pace.",
+   "fix": "検定した二週間ごとの期間を平均すると、ビットコインのブロック（トランザクションのまとまり）が生成されるペースは、14 日間のうち 14 日目が最も遅く、通常より 1.4% 遅くなっていました。破線は差の大きさの目安にすぎません。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 33,
+   "problem": "「ブロックは……14日間で最も遅い日でした」 makes blocks the subject of “was the slowest day” and leaves the 1.4% open to being read as a delay in the blocks rather than a slower generation pace.",
+   "fix": "検定した二週間ごとの期間を平均すると、ビットコインのブロック（トランザクションのまとまり）が生成されるペースは、14 日間のうち 14 日目が最も遅く、通常より 1.4% 遅くなっていました。破線は差の大きさの目安にすぎません。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 44,
+   "problem": "「最終日がわずかに遅い」 can mean that the final day fell slightly later. The English says activity on that day was slightly slower.",
+   "fix": "意外だったのは、最終日のブロック生成ペースがわずかに遅いだけだったことです",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 46,
+   "problem": "「最終日が上がりやすくなります」 leaves the quantity that would rise unspecified. A reader could take it to mean a higher block generation pace, the opposite of the slowdown represented by a higher plotted value.",
+   "fix": "リセット前にブロック生成のペースが落ちたとすれば、最終日の値は遅い側にずれやすくなるはずです。ただし、そのずれの一部は傾向を表す直線にも反映されます。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 48,
+   "problem": "「ビットコインの最後のブロックの日時は……遅れていました」 can be read as saying that Bitcoin's final block arrived late. The chart title refers to the time recorded on the last block of each tested period.",
+   "fix": "ビットコインの二週間ごとの期間を調べると、各期間の最後のブロックに記録された時刻は、平均で予想よりわずかに後でした",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 49,
+   "problem": "「ブロックの日時が予想より遅れた秒数」 can be read as the number of seconds by which the block itself arrived late. The metric uses the time recorded on the block.",
+   "fix": "検定した二週間ごとの期間について、各期間の最後のブロックに記録された時刻が予想より何秒後だったかを、年のまとまりごとに平均した値",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F25",
+   "severity": "critical",
+   "segment": 50,
+   "problem": "「影響が出る大きさ」 turns the 600-second threshold for what would matter into a claim about when an effect occurs. 「ブロックの日時は……遅くなっていました」 also blurs the distinction between the recorded time and the time the block was produced.",
+   "fix": "棒グラフ。各二週間を締めくくるブロックに記録された時刻は、平均で予想より後でした。2012 年までは 35 秒、2013 年から 2017 年は 73 秒、2018 年から 2021 年は 32 秒、2022 年から 2026 年は 131 秒です（年の区切りはおおよそです）。600 秒の破線は、どの程度のずれなら意味を持つかの基準を示します。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F26",
+   "severity": "critical",
+   "segment": 61,
+   "problem": "「影響が出る大きさ」 turns the 600-second threshold for what would matter into a claim about when an effect occurs. 「ブロックの日時は……遅くなっていました」 also blurs the distinction between the recorded time and the time the block was produced.",
+   "fix": "棒グラフ。各二週間を締めくくるブロックに記録された時刻は、平均で予想より後でした。2012 年までは 35 秒、2013 年から 2017 年は 73 秒、2018 年から 2021 年は 32 秒、2022 年から 2026 年は 131 秒です（年の区切りはおおよそです）。600 秒の破線は、どの程度のずれなら意味を持つかの基準を示します。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F27",
+   "severity": "major",
+   "segment": 72,
+   "problem": "「あらかじめ定めた 600 秒の破線」 makes the dashed line, rather than the 600-second magnitude, sound pre-set. 「ある年のまとまりの平均」 can sound like an average of years; each bar averages the measured time differences for periods in one group of years, and that group was not tested separately.",
+   "fix": "<b>図の読み方：</b>どの棒も、あらかじめ定めた基準の 600 秒を示す破線をはるかに下回っています。各棒は、検定に使った半分のデータについて、ひとまとまりの年に含まれる期間の時刻のずれを平均したものです。年のまとまりごとの検定はしていません。もう半分のデータでは数値が異なりました（2022–26 年は −12 秒）。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F28",
+   "severity": "critical",
+   "segment": 211,
+   "problem": "「検定に使った半分のデータ（49 期間）」 attaches the 49 periods to the entire tested half. It is the count for the 2018–2021 subgroup within that half.",
+   "fix": "検定に使った半分のデータのうち、この時代に当たる 49 期間では、H1 の指標で測った最終日のブロック生成ペースは、調整後の平均で、それ以前の日々の傾向より 5.1% 遅くなっていました。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F29",
+   "severity": "critical",
+   "segment": 211,
+   "problem": "「時代ごとに見ると推定値のばらつきが大きく」 suggests that estimates vary substantially across eras. “Single eras are noisy” is a limitation on the precision of an estimate for any one era, not a finding about differences across eras.",
+   "fix": "個々の時代の推定値には不確かさが大きく、確認的な結果は、検定対象の全期間をまとめた検定の結果です。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 211,
+   "problem": "「探索の半分」 can mean half of the exploration. The comparison concerns the half of the data used for exploration.",
+   "fix": "ここで示した時代別の比較、探索に使った半分のデータに関する比較、最後の 12 ブロックを使った比較は、いずれも記述的なもので、頑健性の検定ではありません。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F31",
+   "severity": "major",
+   "segment": 232,
+   "problem": "「意味を持つ大きさ（100%）」 can be read as saying that a 100% change is the threshold, rather than that 100% represents reaching the threshold. 「データの両方の半分」 also obscures that the comparison is shown separately for each half.",
+   "fix": "意味を持つ大きさの基準を 100% とし、各結果がその基準にどれだけ近かったかを、二つに分けたデータのそれぞれについて示しています。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -196,12 +324,38 @@
    ],
    "reason": "Study link review (PR 1236): new Builds on / Built on by / Possible connections text and media-kit DOI row",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "66e4661c6ae8edcb1faa592f37b318b2c80112629785f24d20c734db30e52799",
+   "date": "2026-12-28",
+   "segments": 16,
+   "delta": [
+    2,
+    3,
+    15,
+    16,
+    27,
+    33,
+    44,
+    46,
+    48,
+    49,
+    50,
+    61,
+    72,
+    118,
+    211,
+    232
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "74d3d9a63ec2",
-  "9c8ad73cf210",
-  "5ef7e009c228",
+  "8a2b3b4dab93",
+  "94bf4dc610b1",
   "5a9a11d49099",
   "5acfa4eef4b7",
   "10c455761360",
@@ -213,8 +367,8 @@
   "265ddf8e4bdf",
   "5578c509e7bd",
   "6c6175fcd338",
-  "c4a0c8785ded",
-  "c869e17257f5",
+  "3297ac0bb7b1",
+  "7c2d990c5c95",
   "204310c6b5f4",
   "7132530d85ce",
   "7596c4ae0f32",
@@ -225,13 +379,13 @@
   "9e8c2fb0f588",
   "55418e94058d",
   "3f42b48f510d",
-  "3b2dbb5e96d9",
+  "31df2834859c",
   "67bf3f23dd4a",
   "98ccc9d84494",
   "93d4eb60b218",
   "e5a24954da69",
   "d05baa7463ff",
-  "3b2dbb5e96d9",
+  "31df2834859c",
   "67bf3f23dd4a",
   "98ccc9d84494",
   "93d4eb60b218",
@@ -242,13 +396,13 @@
   "c5017c2c9bf6",
   "076cb99076e1",
   "20dd0e26bcfe",
-  "ff4b33c9c9c5",
+  "d0aeb30d8c51",
   "e2cf6d4e07bb",
-  "9b3f2d907768",
+  "017dc697d030",
   "fc2e7d220bab",
-  "c8a7504ecd60",
-  "93a3ac2bf4c6",
-  "230e235164c1",
+  "9ba1e9cd4e86",
+  "6f08c340d8bc",
+  "d7208c035a9c",
   "2d0c1556a765",
   "4556e5b74734",
   "f8683c503443",
@@ -259,7 +413,7 @@
   "373c84a71970",
   "5075e4fa90c4",
   "93682e72946a",
-  "230e235164c1",
+  "d7208c035a9c",
   "2d0c1556a765",
   "4556e5b74734",
   "f8683c503443",
@@ -270,7 +424,7 @@
   "373c84a71970",
   "5075e4fa90c4",
   "93682e72946a",
-  "648abfd6fde2",
+  "6e3f33dded6a",
   "35eca1aac6f7",
   "0c611ddd6295",
   "9a596f4d0cb4",
@@ -409,7 +563,7 @@
   "6bebcbc31436",
   "4d8874cc6a93",
   "82c049862544",
-  "f1876a85a33a",
+  "0250462824d1",
   "1574ae2b493c",
   "06cbc9c2a60f",
   "8d36353e56eb",
@@ -430,7 +584,7 @@
   "2f983799c624",
   "f9ac7da5dd2c",
   "91c374efe32c",
-  "616c216444e2",
+  "a59248a23a72",
   "25b497924f30",
   "5006df3230ec",
   "c8daaefd6832",
@@ -566,6 +720,50 @@
     "F13",
     "F14",
     "F15"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    3,
+    15,
+    16,
+    27,
+    33,
+    44,
+    46,
+    48,
+    49,
+    50,
+    61,
+    72,
+    118,
+    211,
+    232
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 15596,
+   "tokens_out": 8398,
+   "cost_usd": 0.0576,
+   "verdict": "Only after the fixes below. Several standalone texts blur the distinction between when a block was generated and the time recorded on it. The translation also needs to keep the pre-set thresholds distinct from measured effects and make clear that the 49 periods belong to one subgroup.",
+   "findings": [
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21",
+    "F22",
+    "F23",
+    "F24",
+    "F25",
+    "F26",
+    "F27",
+    "F28",
+    "F29",
+    "F30",
+    "F31"
    ]
   }
  ]

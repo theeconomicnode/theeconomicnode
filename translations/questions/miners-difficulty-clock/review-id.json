@@ -1,8 +1,8 @@
 {
  "page": "/questions/miners-difficulty-clock/",
  "lang": "id",
- "translation_sha256": "b26c66c6a7f30cb98e6a8eb5adfd19a4f9287cb8187b752f34c0d1896b0dc3b6",
- "source_sha256": "7898904f75b7b7246cd2da875fe2e574d8baf6dbdde1858c2b9cbd052b4c27d3",
+ "translation_sha256": "643a2d1c8e6303ac2ccd5a4bd919112a89c9cdbd43cbb8f7000ae006e200bf95",
+ "source_sha256": "8831898a6643aa336c9908844b0c5753f6862f515c905d2d81c974afed1771cd",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -156,6 +156,38 @@
    "problem": "The link gives only “Penambang Bitcoin bisa bersama-sama memperlambat Bitcoin. Apakah mereka melakukannya?” A citation to the project's own study must retain the exact English title and append the Indonesian title in square brackets.",
    "fix": "Ditulis berdasarkan studi <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they? [Penambang Bitcoin bisa bersama-sama memperlambat Bitcoin. Apakah mereka melakukannya?]</a>, 17 Desember 2026.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In “menyesuaikan kesulitan menemukan blok tiap dua minggu,” the two-week interval can be read as applying to finding blocks rather than adjusting difficulty. “Rata-rata dari 235 periode tidak menunjukkan” also leaves the standalone description unclear about what was averaged: the English reports that the researchers found no practically meaningful slowdown on average across the periods, not that they averaged the periods themselves.",
+   "fix": "Setiap dua minggu, Bitcoin menyesuaikan tingkat kesulitan untuk menemukan blok. Dalam 235 periode penyesuaian, kami tidak menemukan perlambatan yang secara rata-rata cukup besar untuk dianggap penting.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“Blok ditemukan setiap dua minggu” can be read as saying that blocks were found every two weeks. The interval applies to Bitcoin’s difficulty adjustment.",
+   "fix": "Setiap dua minggu, Bitcoin menyesuaikan tingkat kesulitan untuk menemukan blok.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Dicap sekitar 74 detik lebih lambat” can imply that the act of stamping took longer or was delayed. The figure refers to how much later the recorded timestamp was than expected, not to the speed of stamping.",
+   "fix": "Pada separuh data yang diuji, cap waktu blok terakhir suatu periode rata-rata menunjukkan waktu sekitar 74 detik lebih akhir daripada yang diperkirakan.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Pengelompokan data yang berbeda” specifically offers to regroup the data. “A different cut of the data” also allows testing a differently selected portion without regrouping it.",
+   "fix": "Ingin hal ini diuji untuk periode lain atau pada bagian data yang dipilih dengan cara lain?",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -224,6 +256,23 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "b26c66c6a7f30cb98e6a8eb5adfd19a4f9287cb8187b752f34c0d1896b0dc3b6",
+   "date": "2026-12-28",
+   "segments": 7,
+   "delta": [
+    2,
+    8,
+    9,
+    10,
+    13,
+    14,
+    15
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
@@ -234,7 +283,7 @@
   "819d490d5c13",
   "1da8b349f3de",
   "e82f698f67e5",
-  "325f48c9ebc5",
+  "e9d4baaba873",
   "4ef529c93f7d",
   "7d14eb7cded7",
   "645a29a2ee0b",
@@ -271,6 +320,29 @@
     "F15",
     "F16",
     "F17"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    9,
+    10,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12260,
+   "tokens_out": 1847,
+   "cost_usd": 0.0215,
+   "verdict": "Only after the fixes below. The description and study summary should make clear what happens every two weeks and what the 74-second figure measures. The offer should not narrow a different selection of the data to a different grouping.",
+   "findings": [
+    "F18",
+    "F19",
+    "F20",
+    "F21"
    ]
   }
  ]

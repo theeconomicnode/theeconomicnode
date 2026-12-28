@@ -45,3 +45,24 @@ Only after the fixes below. The standalone description needs to make clear what 
   Proposed fix: हम सार्वजनिक Bitcoin ब्लॉकचेन के डेटा का विश्लेषण करते हैं, हर विश्लेषण में एक ही प्रश्न पर।
 - **F13** (major, segment 15): “आकार” reads as physical size and does not tell the reader that the link lists commissioned analyses of different scopes.  
   Proposed fix: <a href="/work-with-us/">विश्लेषण के अलग-अलग दायरे और प्रश्नों के उदाहरण देखें</a>
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The description obscures the main comparison, and the body needs to distinguish the later observation period from a deadline and movement on the blockchain from payment.
+
+- **F14** (critical, segment 2): “आने के लगभग एक घंटे (छह से सात ब्लॉक) बाद ठीक पहले या बाद से” does not clearly say that the count about an hour after the coins arrived was higher than the counts just before or just after that one-hour mark.  
+  Proposed fix: 2015 से 2018 के दौरान, बिटकॉइन के सिक्कों के आने के लगभग एक घंटे (छह से सात ब्लॉक) बाद, उससे ठीक पहले या ठीक बाद की तुलना में ज़्यादा सिक्के खर्च हुए। सालों बाद, सिक्कों की गिनती में दिखा वह अतिरिक्त हिस्सा ज़्यादातर खत्म हो चुका था।
+- **F15** (major, segment 2): In the standalone description, “बिटकॉइन सिक्के खर्च हुए” can read as whole bitcoins used for payments, rather than separate pieces of bitcoin moved on the blockchain.  
+  Proposed fix: In the corrected sentence, use “बिटकॉइन के सिक्कों (बिटकॉइन के अलग-अलग हिस्सों)” at first mention and “खर्च हुए (यानी ब्लॉकचेन पर आगे भेजे गए, ज़रूरी नहीं कि भुगतान के लिए)” for “खर्च हुए”.
+- **F16** (major, segment 8): “सिक्के खर्च हुए” can be read as a count of payments without the prescribed gloss explaining what “spent” means here.  
+  Proposed fix: Use “सिक्के खर्च हुए (यानी चेन पर आगे भेजे गए, ज़रूरी नहीं कि भुगतान के लिए)” unless that gloss has already appeared in the page body.
+- **F17** (critical, segment 8): “2022 से 2025 तक” can make 2025 sound like the deadline by which the excess disappeared. The English gives 2022–2025 as the later observation period.  
+  Proposed fix: 2022 से 2025 के आँकड़ों में सिक्कों की गिनती में पहले दिखी बढ़त का ज़्यादातर हिस्सा नहीं दिखा।
+- **F18** (major, segment 8): “यह सिक्कों को गिनता है” leaves the subject unclear after the sentence about the decline. The English specifies what the reported count measures.  
+  Proposed fix: यह गिनती सिक्कों की है, लोगों की नहीं।
+- **F19** (major, segment 14): “पद्धति पर एक छोटा नोट” does not use the fixed label “पद्धति नोट” for the methodological deliverable.  
+  Proposed fix: और उसके साथ एक छोटा पद्धति नोट, डेटा और कोड दिया जाता है।
+- **F20** (major, segment 15): “दायरे के विकल्प” suggests choices about the scope of an individual commission, especially after “अंतिम दायरा”. The link instead points to the different sizes of commissioned analysis on offer.  
+  Proposed fix: <a href="/work-with-us/">विश्लेषण के अलग-अलग पैकेज और प्रश्नों के उदाहरण देखें</a>
