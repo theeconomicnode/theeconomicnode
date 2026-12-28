@@ -34,3 +34,14 @@ Only after the fixes below. The translation needs to preserve what was counted, 
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [6, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 13 should make clear that the alternative period applies to the data, and segment 14 should distinguish the data source from the scope of the analysis.
+
+- **F12** (major, segment 13): “在另一个时期……来检验” can mean doing the test at a different time, rather than testing data from a different period. “用数据的另一种切分” also leaves it unclear that the reader can request a different selection or grouping of the data.  
+  Proposed fix: 想换用另一时段的数据，或用不同的方式选取或分组数据，再做一次检验吗？
+- **F13** (major, segment 14): “针对比特币公开区块链” makes the blockchain sound like the subject of the analysis rather than its data source. “只回答一个问题” describes what the analysis answers, while “one-question” defines what it investigates.  
+  Proposed fix: 我们使用比特币公开区块链上的数据开展分析，每项分析只针对一个问题。

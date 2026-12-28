@@ -22,3 +22,18 @@ Only after the fixes below. The standalone description loses the comparison that
 ## Could not verify
 
 - Segment 2: the supplied English description ends at “round fig,” so the exact end of the comparison and any qualification that follows cannot be verified.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The standalone description should make clear that the question is which currency prices are set in, and the offer should distinguish what the analysis uses from what the client receives.
+
+- **F6** (major, segment 2): In the standalone description, “em que algo tem o preço definido” does not clearly say that the unknown is the currency used to set prices. “$100” also leaves the dollar currency implicit for Brazilian readers.  
+  Proposed fix: A blockchain do Bitcoin não permite saber em que moeda os preços são definidos; os valores abaixo de US$ 100 em 2025 dão apenas um indício fraco.
+- **F7** (major, segment 14): “Sobre a blockchain pública do Bitcoin” makes the blockchain the topic of every analysis rather than the source of the public data used to answer each question.  
+  Proposed fix: Fazemos análises de uma única pergunta com dados da blockchain pública do Bitcoin.
+- **F8** (major, segment 14): “Uma nota curta sobre o método, os dados e o código” can be read as one note about all three, rather than a short methods note with the data and code supplied separately.  
+  Proposed fix: Uma análise focada tem uma única pergunta e um único método explicitado. A entrega inclui uma breve nota metodológica, além dos dados e do código.
+- **F9** (major, segment 15): “Veja os tamanhos” is a literal rendering that does not tell a Brazilian reader what varies in size: the scope of the analysis on offer.  
+  Proposed fix: <a href="/work-with-us/">Veja as opções de escopo e exemplos de perguntas</a>

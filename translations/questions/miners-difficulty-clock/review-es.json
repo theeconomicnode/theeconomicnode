@@ -57,6 +57,46 @@
    "segment": 10,
    "problem": "«Que un minero o un grupo actúe por su cuenta» puede leerse como una posibilidad presente o futura. La limitación se refiere a lo que pudo haber ocurrido durante el periodo estudiado.",
    "fix": "El estudio no puede descartar que un minero o un grupo haya actuado por su cuenta, ni que se hayan producido efectos menores que el umbral que fijamos de antemano."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "«Una ralentización que importe» conserva la idea de relevancia, pero omite que el hallazgo se refiere específicamente a la magnitud de la ralentización, no a cualquier criterio por el que pudiera importar.",
+   "fix": "En 235 periodos no encontramos, en promedio, una ralentización lo bastante grande como para importar.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 13,
+   "problem": "«En otro periodo» puede leerse como una fecha distinta para realizar la prueba, y «otro recorte de los datos» sugiere eliminar parte de los datos en vez de usar otra selección.",
+   "fix": "¿Quiere que se pruebe esto para otro periodo o con otra selección de los datos?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 14,
+   "problem": "«Sobre la cadena de bloques pública de Bitcoin» presenta la cadena como tema del análisis, en vez de identificarla como la fuente de los datos que se analizan.",
+   "fix": "Hacemos análisis de una sola pregunta con datos de la cadena de bloques pública de Bitcoin.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 14,
+   "problem": "«Con una nota breve del método, los datos y el código» no dice expresamente que los tres elementos se entregan con el análisis y no usa el término fijo «nota metodológica».",
+   "fix": "Un análisis enfocado aborda una sola pregunta con un solo método que se especifica. Se entrega con una nota metodológica breve, los datos y el código.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 15,
+   "problem": "«Vea los tamaños» no aclara que el enlace lleva a opciones de análisis que se distinguen por su alcance.",
+   "fix": "<a href=\"/work-with-us/\">Consulte las opciones según el alcance del análisis y las preguntas de ejemplo</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -66,7 +106,12 @@
   "F1": "rejected: English description is itself cut off at source ('This cannot rule out is'); nothing more to translate",
   "F2": "rejected: the English has no gloss of spent here; meaning preserved",
   "F3": "rejected: meaning preserved; 'se selló unos 74 segundos más tarde de lo esperado' is the English 'stamped about 74 seconds later than expected'",
-  "F4": "rejected: meaning preserved; 'actúe por su cuenta' follows the English 'acting alone'"
+  "F4": "rejected: meaning preserved; 'actúe por su cuenta' follows the English 'acting alone'",
+  "F5": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F6": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F7": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F8": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F9": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -76,7 +121,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "0b6ef0525465deb2c799f76d6c719466886847fc3473174dcb1fb1d120511504",
@@ -85,7 +131,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1216: complete-sentence description"
+   "reason": "English fix PR 1216: complete-sentence description",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "6c41924119a3b01dddb81e0866b95ad9e017efe3c1db7d7272e3e222da94d2d0",
@@ -96,7 +143,50 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "d43a2d60f30c",
+  "8c9b8dc86f65",
+  "07674c4c87b2",
+  "1fb6a6a6adeb",
+  "819d490d5c13",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "325f48c9ebc5",
+  "4ef529c93f7d",
+  "7d14eb7cded7",
+  "645a29a2ee0b",
+  "4371d10b3226",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "33852dea9fa0",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11826,
+   "tokens_out": 1607,
+   "cost_usd": 0.0199,
+   "verdict": "Solo después de las correcciones indicadas. La descripción debe conservar el criterio de magnitud del hallazgo, y la oferta debe precisar qué datos se analizan, qué se entrega y a qué se refiere el enlace.",
+   "findings": [
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9"
+   ]
   }
  ]
 }

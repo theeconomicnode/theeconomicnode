@@ -78,6 +78,30 @@
    "segment": 29,
    "problem": "“公开方案登记册” uses the same term as the publication register in segment 6, obscuring the distinction between that index and the separate protocol ledger. The glossary specifies “账本” for “ledger”.",
    "fix": "我们的公开方案账本"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“注明我们所用的数据和前人的研究” says the data and studies are identified, but does not clearly say their sources are credited. “前人的研究” also narrows “earlier work” to other people's research, excluding the project's own prior work and work other than studies.",
+   "fix": "并注明所用数据的来源，以及所用既有工作的出处。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“发现不如预期的研究” can mean studies whose findings were disappointing or inferior. The English says that results are listed even when the researchers found less than they expected.",
+   "fix": "按时间从新到旧排列；没有任何发现或实际发现少于我们预期的研究结果也一并列出。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“每项已发布研究方案的指纹” can be read as the fingerprint of each published protocol. In the English, it is the study that has been published; the ledger lists the fingerprint of that study's protocol.",
+   "fix": "我们的公开方案账本列出每项已发布研究所用方案的指纹和该方案的实际日期，并注明该方案的比特币时间戳是在运行之前还是之后打下的。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -99,7 +123,8 @@
     4,
     29
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "934c289bf9655d7242f92e40891f2fb5531db88f5f97c3962dc131ccffce4927",
@@ -109,7 +134,8 @@
     4,
     29
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "934c289bf9655d7242f92e40891f2fb5531db88f5f97c3962dc131ccffce4927",
@@ -119,7 +145,60 @@
     10,
     12
    ],
-   "reason": "Not findings reworded to It holds no findings (writing-tells fix)"
+   "reason": "Not findings reworded to It holds no findings (writing-tells fix)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "cb1e7ef8ffba",
+  "56795de3d3da",
+  "b2684c5cd71c",
+  "42f6fa6cabf4",
+  "ac587c382437",
+  "78e1f767cc31",
+  "f3277f9f3eaa",
+  "417ace406d12",
+  "1836e998e15c",
+  "c19148c8ed69",
+  "5e9b78a7aa91",
+  "b1c7250fd4b5",
+  "67adfee28421",
+  "cf09e6d471e5",
+  "deda9e7e5236",
+  "80281e96262a",
+  "07b97b0a7fee",
+  "42a76ce8d71c",
+  "f4afe404309e",
+  "903e5dac9f93",
+  "9be029ddd459",
+  "83a8cac7f0e9",
+  "d04fdaee6453",
+  "b21e301398b3",
+  "6792ef0a77cf",
+  "611fbf33af08",
+  "b4f59ece9d0f",
+  "6ebeb213d1f0",
+  "8f97f56572b0"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    4,
+    10,
+    12,
+    29
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12028,
+   "tokens_out": 1188,
+   "cost_usd": 0.018,
+   "verdict": "Only after the fixes below. Segments 4 and 29 need corrections to preserve what the English says about source attribution, which results are listed, and what the public protocol ledger records.",
+   "findings": [
+    "F8",
+    "F9",
+    "F10"
+   ]
   }
  ]
 }
