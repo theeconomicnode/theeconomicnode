@@ -30,7 +30,7 @@ class Explorer(unittest.TestCase):
     def test_reaching_the_count_launches_nothing_without_the_founders_go(self):
         os.environ.pop('TEN_EXPLORER_PREVIEW', None)
         with mock.patch.object(X, 'LAUNCH_APPROVED', False):
-            self.assertFalse(X.live(20)); self.assertFalse(X.live(500)); self.assertEqual(X.card(20), '')
+            self.assertFalse(X.live(20)); self.assertFalse(X.live(500)); self.assertEqual(X.card(X.LAUNCH_AT), '')
 
     def test_only_stated_and_untested_links_between_published_studies(self):
         edges = [{'source': 'a1', 'target': 'b2', 'type': 'provides_context', 'status': 'substantiated', 'explanation': 'Same bands.'},
@@ -61,22 +61,22 @@ class Explorer(unittest.TestCase):
     @mock.patch.object(X, 'LAUNCH_APPROVED', True)
     def test_shared_card_follows_the_launch_gate(self):
         os.environ.pop('TEN_EXPLORER_PREVIEW', None)
-        self.assertEqual(X.card(19), '')
-        c = X.card(20)
+        self.assertEqual(X.card(X.LAUNCH_AT - 1), '')
+        c = X.card(X.LAUNCH_AT)
         self.assertIn('Explore how our research connects', c); self.assertIn('href="/research/explore/"', c)
         os.environ['TEN_EXPLORER_PREVIEW'] = '1'
         try: self.assertEqual(X.card(3), c)
         finally: os.environ.pop('TEN_EXPLORER_PREVIEW')
 
     @mock.patch.object(X, 'LAUNCH_APPROVED', True)
-    def test_page_waits_for_twenty_studies(self):
+    def test_page_waits_for_the_launch_count(self):
         os.environ.pop('TEN_EXPLORER_PREVIEW', None)
-        self.assertFalse(X.live(5)); self.assertTrue(X.live(20))
+        self.assertFalse(X.live(5)); self.assertTrue(X.live(X.LAUNCH_AT))
         os.environ['TEN_EXPLORER_PREVIEW'] = '1'
         try: self.assertTrue(X.live(5))
         finally: os.environ.pop('TEN_EXPLORER_PREVIEW')
         page = X.body(self.d, S, {'nodes': NODES, 'edges': []})
-        self.assertIn('Link the studies state', page); self.assertNotIn('Tested link', page)
+        self.assertIn('One study explains the link', page); self.assertNotIn('Tested link', page)
         self.assertIn('<a href="/research/a1/">A1</a>', page)
 
 
