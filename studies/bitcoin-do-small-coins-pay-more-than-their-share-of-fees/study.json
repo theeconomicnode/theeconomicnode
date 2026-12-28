@@ -150,10 +150,10 @@
    "date": "2026-12-28",
    "version": "1.1",
    "type": "correction",
-   "text": "The page said the two amendments that fixed the analysis code were both timestamped before the run. Their Bitcoin timestamps were requested before the run started on December 20, 2026, but the block that confirms them came 27 minutes after it started. That was before any result was scored on December 21. The page now says so in its methods section, its freeze history, its checks table and its study card, and the protocol folder's README says the same. The page also gave December 17 as the date of the main protocol's Bitcoin timestamp. That protocol, with the pass bar and the five test years, was frozen on December 17 and timestamped on December 18, two days before the run.",
+   "text": "The page said the two amendments that fixed the analysis code were both timestamped before the run. Their Bitcoin timestamps were requested before the run that read the blockchain started on December 20, 2026, but the block that confirms them came 27 minutes after it started. That was before any result was scored on December 21. The page also now says that an earlier start stopped in its own test and read no blocks. The page now says so in its methods section, its freeze history, its checks table and its study card, and the protocol folder's README says the same. The page also gave December 17 as the date of the main protocol's Bitcoin timestamp. That protocol, with the pass bar and the five test years, was frozen on December 17 and timestamped on December 18, before the run.",
    "why": "Error corrected.",
    "affects_conclusion": false,
-   "affects": "The description of when three timestamps were made. No number, test, finding or conclusion changed."
+   "affects": "The description of when three timestamps were made. No result, test, finding or conclusion changed."
   }
  ],
  "reviews": [
@@ -355,7 +355,7 @@
   "sample": "The whole record, no sample; five test years (2018, 2020, 2022, 2024, 2025) with 107,365,111 to 328,800,941 coins under 0.01 bitcoin spent per year",
   "measure": "R = (share of the year's fees assigned to coins under 0.01 BTC) ÷ (time-weighted share of bitcoin held in coins under 0.01 BTC), each fee split across inputs in proportion to input value",
   "result": "R = 62.6, 70.9, 81.4, 112.6, 139.6 in the five test years against a bar of 3; 5th percentile of a block-concentration interval above 60 in every year (a sensitivity interval, not a sampling interval). The size depends on the size line: in 2025 the ratio runs from 33.2 (line at 0.1 BTC) to 505.7 (line at 0.001 BTC); the direction holds in every case",
-  "set_in_advance": "Protocol, the pass bar (R of at least 3, interval floor above 1.5, at least 4 of 5 years) and the five years fixed December 17, 2026, after exploring a 1-in-100 sample, and timestamped on Bitcoin December 18; two code amendments written December 20 before the run, with timestamps requested before it and confirmed 27 minutes into it. The run read the whole record, that sample included",
+  "set_in_advance": "Protocol, the pass bar (R of at least 3, interval floor above 1.5, at least 4 of 5 years) and the five years fixed December 17, 2026, after exploring a 1-in-100 sample, and timestamped on Bitcoin December 18; two code amendments written December 20 before the run that read the blockchain, with timestamps requested before it and confirmed 27 minutes into it. The run read the whole record, that sample included",
   "verdicts": [
    "Supported: 5 of 5 chosen years pass",
    "Sensitivities (equal split, immature coinbase out, size line at 0.001 or 0.1 BTC, year-end holdings) all stay above 1.5 in every test year",
