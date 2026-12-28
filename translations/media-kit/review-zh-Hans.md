@@ -180,3 +180,64 @@ Only after the fixes below. Several linked study titles are missing the required
 - The destination pages’ exact Chinese headings for “What it doesn't show” and “Embed this chart” were not supplied, so exact cross-page label matching could not be checked.
 - Segment 48 does not identify what the denominator of 100 represents. The proposed fix preserves the rate without guessing the denominator.
 - The supplied segments do not define every spacing or tolerance used to classify amounts as round. The fixes do not assume that every whole currency unit qualifies or add numerical cutoffs absent from the source.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [12, 13, 14, 15, 16, 17, 19, 20, 22, 23, 30, 83, 86, 87, 90, 92, 95, 121, 122, 125, 126, 128, 129, 131, 132, 170, 173, 174, 176, 179, 180, 183, 192, 195, 196, 198, 199, 201, 202, 204, 205] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.07.
+
+Only after the fixes below. Several translations obscure what the charts compare, and some change the reading of a finding or limitation. The most consequential fixes concern the fee model, the basis for comparing round amounts, and the distinction between a count of coins and an amount of bitcoin.
+
+- **F84** (major, segment 12): “新的比特币签名，会比小额币本身的价值更贵吗？” sounds as if the signature itself has a purchase price. The comparison is between the fee to move a coin using the new signature and the value the coin contains. “小额币” also loses “tiny,” and the link to the project's own study must retain its exact English title.  
+  Proposed fix: <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold? [采用新的比特币签名时，转移极小额币的手续费会超过这些币本身的价值吗？]</a>
+- **F85** (major, segment 15): “手续费价格” can be read as a fixed fee amount rather than a fixed fee rate. “最轻的新签名” and “全都极小” leave unclear that signature size refers to block space and coin size refers to the amount of bitcoin in each coin.  
+  Proposed fix: 在采用单一固定手续费费率的模型中，若使用占用区块空间最少的新签名，比特币中近一半的币（按枚数计）的转移手续费会超过各自所含比特币的价值。这些币全是极小额币。
+- **F86** (major, segment 16): “固定手续费价格” can suggest a fixed fee amount, while “最轻的新签名” and “全都极小” leave both kinds of size unexplained in the standalone finding.  
+  Proposed fix: <b>发现。</b> 在采用单一固定手续费费率的模型中，若使用占用区块空间最少的新签名，比特币中近一半的币（按枚数计）的转移手续费会超过各自所含比特币的价值。这些币全是极小额币。
+- **F87** (critical, segment 17): “它没有显示什么。” can mean that the study did not show much or did not show anything. It does not clearly put the three specific limitations that follow under the negation.  
+  Proposed fix: <b>这项研究没有说明的事项。</b> 人们会怎么做、这些币归谁所有，或手续费会如何变化。
+- **F88** (major, segment 19): “固定手续费价格” does not clearly identify the fixed rate, and “会至少等于” makes the inclusive threshold harder to read. The fees are for moving the coins, and they may equal or exceed the value in each coin.  
+  Proposed fix: 六种新签名类型的柱状图。在手续费费率固定的模型中，46% 至 67% 的币，其转移手续费会等于或超过各自所含比特币的价值。这些币所含的比特币很少。
+- **F89** (major, segment 20): “比特币有这一占比的币” obscures what the share counts, and “固定手续费价格” can be mistaken for a fixed fee amount. The caption compares the share of coins whose transfer fees would exceed the value they contain.  
+  Proposed fix: 在手续费费率固定的情况下，图中所示比例的币，其转移手续费会超过各自所含比特币的价值。各柱比较不同的新签名类型。
+- **F90** (major, segment 22): “手续费占比” leaves its denominator implicit, and “最重的类型” does not tell a standalone reader what makes that signature type heavy. “固定手续费价格” also blurs the distinction between a fee rate and a fee amount.  
+  Proposed fix: 七种签名类型的柱状图。在采用单一固定手续费费率的模型中，以记录中的一笔典型小额金额为例，手续费占该金额的比例为：已在使用的最新签名类型为 3%，ML-DSA 为 23%，占用区块空间最多的签名类型为 96%。
+- **F91** (major, segment 23): “同一固定手续费价格” can be read as giving all seven types the same fee. The model fixes the rate; the fee as a share of the reference amount is what varies.  
+  Proposed fix: 在采用单一固定手续费费率的模型中，图表比较七种签名类型下，一笔标准比特币交易的手续费占一笔典型小额金额（约 11 美元）的比例。
+- **F92** (critical, segment 86): “以邻近金额估算预期笔数……比预期多” recasts the reported comparison with nearby amounts as a comparison with an estimated expected count. The alt text should state the comparison the English makes.  
+  Proposed fix: 条形图，2023 年至 2026 年 11 月。每 100 笔金额中，美元整额比相邻金额多出现 2.57 笔，欧元多 0.19 笔，人民币多 0.15 笔（不视为规律：其 16 个虚构汇率中，有 3 个得出的结果达到了这一水平）。日元为 −0.01 笔，英镑为 −0.09 笔，两者均未发现整额多出的现象。仅限低于 10,000 美元的比特币金额。
+- **F93** (critical, segment 92): “比偶然预期多” and “超出偶然预期” add a chance-based benchmark the English does not claim. The alt text reports where the plotted excess lies relative to zero.  
+  Proposed fix: 图表按年显示 2020 年至 2026 年 11 月期间低于 10,000 美元的比特币金额。美元整额的折线每年都明显高于零，每 100 笔金额多出 1.9 至 3.2 笔。欧元整额的折线始终低于每 100 笔多出 0.4 笔的水平；2020 年至 2022 年的欧元数据点无法解读，因为该方法会使这几年的欧元结果失真。
+- **F94** (critical, segment 95): “未能超过各自的虚构汇率，英镑则低于其虚构汇率” compares the observed results with the exchange rates themselves. The comparison is with results produced using those rates. The yuan and yen did not clear all their comparison results; the wording should not suggest that they cleared none.  
+  Proposed fix: 点图显示 2023 年至 2026 年 11 月低于 10,000 美元的比特币金额。作为检验，每种货币都用 16 个虚构汇率重新测试。欧元每 100 笔多出 0.19 笔，高于用其全部 16 个虚构汇率得出的结果。人民币和日元各自的实际结果未能超过各自全部虚构汇率下的结果，英镑的实际结果则低于用其虚构汇率得出的结果。
+- **F95** (major, segment 126): “每单位空间” leaves the denominator of the fee measure unclear in a standalone caption. It is a unit of space in a Bitcoin block, not an unspecified unit of space.  
+  Proposed fix: 2016 年至 2024 年，当比特币每天新增的区块（成批的交易）比前一个周期少 10% 时，按我们的估计，每单位区块空间的典型手续费约高 36%。
+- **F96** (major, segment 128): “周期越慢” can suggest that the two-week period itself takes longer. The dots indicate a slower pace of block production. “每单位空间” also leaves the fee denominator unnamed.  
+  Proposed fix: 2016 年至 2024 年，在比特币每天产生的区块（成批的交易）较少的 124 个两周周期中，有 78 个周期每单位区块空间的典型手续费上升。点越靠右，表示该周期产生区块的速度越慢。
+- **F97** (critical, segment 129): “当……较少时，在 124 个两周周期中的 78 个里” leaves it unclear whether all 124 periods had fewer blocks per day. The 124 are specifically the periods with fewer blocks per day; the fee measure rose in 78 of those.  
+  Proposed fix: 2016 年至 2024 年，在比特币每天产生的交易批次（区块）较少的 124 个两周周期中，有 78 个周期每单位区块空间的典型手续费上升。
+- **F98** (critical, segment 131): “真实两周周期远高于和远低于这一数字” compares the periods themselves with a target of 144 blocks per day. The line compares the actual daily block count in each two-week period with that target.  
+  Proposed fix: 比特币的规则以每天稳定产生 144 个区块（成批的交易）为目标。折线显示，2016 年至 2024 年，有些两周周期的日均区块数远高于这一目标，有些则远低于这一目标。
+- **F99** (critical, segment 132): “真实两周周期曾远高于和远低于这一数字” assigns the comparison with 144 to the periods, not to the daily number of blocks within them.  
+  Proposed fix: 比特币的规则以每天稳定产生 144 个交易批次（区块）为目标，但在 2016 年至 2024 年的实际运行中，有些两周周期的日均区块数远高于这一目标，有些则远低于这一目标。
+- **F100** (critical, segment 170): After a comparison of spending frequency, “已经存在的比特币被花费得更少” can be read as another frequency claim. The second result concerns how much of the bitcoin already in existence was spent.  
+  Proposed fix: <b>发现。</b>2023–25 年，小额币被花费的频率高于 2013–16 年同龄的币，而当时已存在的比特币中，被花费的份额更小；原因尚未弄清。
+- **F101** (major, segment 173): “不足 0.01 比特币的币从 2018 年起高于零” makes the coins, rather than the difference in spending frequency, the thing above zero. “每年 +0.18” should retain the unit of spending events per coin per year.  
+  Proposed fix: 折线图，2014 年至 2026 年，按币的大小显示每枚币每年被花费的次数与 2013–16 年同龄币相比相差多少。对不足 0.01 比特币的币，这一差值从 2018 年起为正，2023–25 年约为每枚每年多 0.18 次；较大的币的差值在 2017 年达到峰值，从 2022 年起接近零或低于零。
+- **F102** (critical, segment 179): “每 100 个中的 99 个……约为 63 个” reads as counts of individual coins and leaves the second denominator implicit. Both values are amounts spent per 100 units of already-existing bitcoin, with some bitcoin spent more than once.  
+  Proposed fix: 折线图，2012 年至 2026 年，呈下降趋势。以当时已存在的比特币量为基准，2016–17 年每 100 份比特币对应的一年内花费量约为 99 份，2023–25 年约为 63 份。其中一部分比特币在同一年内被花费了不止一次。币龄较长的币可能是下降的部分原因。
+- **F103** (major, segment 192): “在一种步长下” and “在更细的步长下” leave a standalone reader guessing what changes. Only the unit used to identify round bitcoin amounts changes, not the rule for dollar amounts.  
+  Proposed fix: <b>发现。</b>2025 年，用较大的比特币金额单位来认定整额（即该单位的整数倍）时，按美元计为整额的金额更常见；换用更小的比特币金额单位后，按比特币计为整额的金额反而更常见。
+- **F104** (major, segment 195): “比特币步长” does not explain how the chart decides whether an amount is round. “先为……后为……” also leaves readers to infer that the second pair refers to 2014 and 2025, not the full chart's 2014–2026 span.  
+  Proposed fix: 三条折线显示 2014 年至 2026 年小额金额中整额所占的比例（2026 年仅含部分时段的数据）。按比特币计，以较大单位 0.0001 比特币的整数倍为整额：2014 年为 30.5%，2025 年为 2.0%；以较小单位 0.00001 比特币的整数倍为整额：2014 年为 37.5%，2025 年为 5.6%。按美元计，2025 年为 3.9%，始终在 1.7% 至 5.1% 之间。
+- **F105** (major, segment 196): “整齐的美元数值胜过较大的比特币步长” makes it sound as if values are being compared with a step size. The comparison is between the proportions classified as round.  
+  Proposed fix: 2025 年，按美元计为整额的比例，高于以较大比特币金额单位的整数倍为整额时的比例，但低于以较小单位的整数倍为整额时的比例。标题中的年度平均值采用较小的比特币金额单位。
+- **F106** (major, segment 198): “以较粗的比特币步长……计为 2.0%” and its finer-step counterpart do not tell a standalone reader what the step is used for. These are shares of amounts that are exact multiples of the specified bitcoin unit.  
+  Proposed fix: 2025 年的柱状图，按金额大小划分。低于 100 美元的金额中，按美元计为整额的占 3.9%，恰好是较大单位 0.0001 比特币整数倍的占 2.0%，恰好是较小单位 0.00001 比特币整数倍的占 5.6%。100 美元至 10,000 美元：依次为 3.0%、5.8%、8.4%。超过 10,000 美元：依次为 0.4%、10.9%、12.2%。
+- **F107** (major, segment 199): “整额比特币金额” and “整额美元金额” can read as two sets of amounts originally denominated in different currencies. The comparison classifies the same amounts in bitcoin and in dollars, and the unexplained “较细的步长” obscures what changes.  
+  Proposed fix: 2025 年，在大额金额中，按比特币计为整额的比例远高于按美元计为整额的比例。美元整额只在小额金额中更常见；如果改用更小的比特币金额单位，把它的整数倍算作整额，那么在小额金额中也是比特币整额更常见。
+- **F108** (major, segment 201): “比特币按 0.0001 的步长计算” does not tell a standalone reader whether the amounts were rounded or tested for being round. The chart counts exact multiples of 0.0001 bitcoin as round.  
+  Proposed fix: 柱状图按当天比特币价格的变动幅度对 2025 年的小额金额（低于 100 美元）分组。在价格变动最小的日子，5.5% 按美元计为整额，1.9% 按比特币计为整额；在价格变动最大的日子，分别为 1.2% 和 2.8%。按比特币计，以 0.0001 比特币的整数倍为整额。
+- **F109** (major, segment 204): “整额美元金额比整额比特币金额更常见” can sound like a comparison of separate dollar and bitcoin records. “按 0.0001 的步长计算” does not explain the rule used to classify the same amounts as round in bitcoin.  
+  Proposed fix: 2018 年至 2026 年 12 月 8 日的逐年柱状图。柱高于零，表示按美元计为整额的金额比按比特币计为整额的更常见。2025 年和 2026 年的柱高于零；如果只看价格波动较小的日子，2020 年至 2022 年的柱也高于零。按比特币计，以 0.0001 比特币的整数倍为整额。
+- **F110** (critical, segment 205): “无论是在所有日子还是在平静的日子” can be read as a day-by-day claim. The finding compares two groups: all days pooled and calm days pooled. The finer bitcoin unit reverses the result for the all-days group.  
+  Proposed fix: 2025 年，无论把所有日子合在一起看，还是只看价格波动较小的日子，按美元计为整额的小额金额都比按比特币计为整额的多。若改用更小的比特币金额单位，把它的整数倍算作整额，则在所有日子合计时，按比特币计为整额的小额金额更多。

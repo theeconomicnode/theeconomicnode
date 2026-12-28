@@ -1,7 +1,7 @@
 {
  "page": "/methods/notes/why-we-timestamp-protocols/",
  "lang": "zh-Hans",
- "translation_sha256": "7327bb49edd2ad65fc3693b84d31d282a8cde399be8af838e2a3445c405cedda",
+ "translation_sha256": "ee28587bb17e34bb925955839dfb46e70b27c180c5abdfba90c25a8a62d95253",
  "source_sha256": "4743f4d7d4c65ed2483c8a24d8af3e9db1fbd72262dceece0c4c52a892c702f8",
  "round": 3,
  "reviewer": "openai",
@@ -43,6 +43,62 @@
    "segment": 39,
    "problem": "“自12月10日以来冻结的其他几份方案” can be read as referring to the entire remaining set of protocols frozen since December 10. The English says several other protocols were timestamped late, without saying whether that was all of them.",
    "fix": "自12月10日以来冻结的方案中，还有几份也是在各自的检验结束后才加盖时间戳的。"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 1,
+   "problem": "In the standalone title, “确定检验” can read as deciding to conduct a test, rather than settling in advance how the tests will be done.",
+   "fix": "为什么我们要在看到结果之前就定好怎么检验？",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“确定检验” repeats the title’s ambiguity about what is decided before the results are seen.",
+   "fix": "为什么我们要在看到结果之前就定好怎么检验？",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“用于确认结果的检验” suggests a check of results that already exist. The English names the confirmation run itself, which the description calls “确认检验”.",
+   "fix": "确认检验按书面方案执行，且只执行一次。理想情况下，这次检验使用此前无人查看过的数据。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“证明文件就会更新为通往该区块的路径” says the proof file is replaced by, or becomes, the path. The English says the path is added to the file.",
+   "fix": "交易一旦进入区块，就会把通往该区块的路径补充到证明文件中，证明也就完整了。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“关于方案是否被严格遵循、列出任何偏差的说明” does not clearly make the statement responsible for listing deviations. “对照比特币进行核查” also leaves the reference for that check unclear: readers check the materials against Bitcoin’s record, not against the currency.",
+   "fix": "<b>现已可供核查：</b>每项已发表的研究都附有方案、证明文件和一份说明。说明会交代方案是否得到严格遵循，并列出所有偏差（如有），以便任何人对照比特币账本核查这些材料。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 39,
+   "problem": "In the translated study title, “比特币的花费” can mean expenses or purchases paid for in bitcoin. Here “spent” means moved on the ledger, not necessarily paid to anyone.",
+   "fix": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [比特币的花费（即在比特币账本上转移，不一定是支付）比以前多了，还是少了？]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 60,
+   "problem": "The citation replaces “Why do we fix our tests before we see the results?” with a Chinese-only title. The glossary requires the exact English title of an Economic Node page, followed by its translation in square brackets.",
+   "fix": "The Economic Node (2026). Why do we fix our tests before we see the results? [为什么我们要在看到结果之前就定好怎么检验？]. 方法说明. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -51,7 +107,14 @@
  ],
  "responses": {
   "F1": "rejected: round 3 of 3; reverses the fix made for the previous round's finding on this label (which asked to drop \"尚未得到外部验证\"); the paragraph that follows states exactly what outsiders could not yet check.",
-  "F2": "rejected: round 3 of 3; \"其他几份方案\" means several other protocols, matching \"Several other protocols\"; it does not say all."
+  "F2": "rejected: round 3 of 3; \"其他几份方案\" means several other protocols, matching \"Several other protocols\"; it does not say all.",
+  "F3": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F4": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F5": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F6": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F7": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F8": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F9": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -72,7 +135,8 @@
     52,
     60
    ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "9d4c1681d82a91a0f0b230534b9fcdc80f606f688bfa8037c4637568fb2681e1",
@@ -81,7 +145,8 @@
    "delta": [
     5
    ],
-   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)"
+   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "87cdf73df9f88cf324fff53bada93d3bf0e5ec34d963c5db6bd0ef3da8099e39",
@@ -90,7 +155,8 @@
    "delta": [
     42
    ],
-   "reason": "English dates written month first (founder, Dec 23, 2026); translations keep their own date style"
+   "reason": "English dates written month first (founder, Dec 23, 2026); translations keep their own date style",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "91657bfc69124558a3db3649928652d61f4e992f258c14752460087731b56825",
@@ -100,7 +166,122 @@
     19,
     39
    ],
-   "reason": "English edits from PR 1106"
+   "reason": "English edits from PR 1106",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "7327bb49edd2ad65fc3693b84d31d282a8cde399be8af838e2a3445c405cedda",
+   "date": "2026-12-28",
+   "segments": 6,
+   "delta": [
+    1,
+    19,
+    24,
+    38,
+    39,
+    60
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "be8785269ebf",
+  "004a077b6ffa",
+  "fd7db65cc124",
+  "6236212e44e8",
+  "9f968bbbf334",
+  "119752785f6d",
+  "f992e606b7b9",
+  "737fde34e565",
+  "0a523f2e06fd",
+  "42478e94bacd",
+  "f11645df876c",
+  "6000a646cb43",
+  "28f3bee47bd1",
+  "14cf5fc856d4",
+  "31cd90404b38",
+  "bdcea1a4d5bc",
+  "4a2d9b69c5fc",
+  "45b98a588b99",
+  "7729ccec0bb8",
+  "9662a15da36c",
+  "401abade85d0",
+  "7bed0854f762",
+  "73ff84bec392",
+  "b64ca0121ef8",
+  "cd43af502a0c",
+  "b677ddcd028a",
+  "3d84c8fdd5c7",
+  "e4641644ed1d",
+  "e1b0b69d0152",
+  "8ebea4ca7613",
+  "414d9cdf8c40",
+  "6305b1f82820",
+  "6a1875167af4",
+  "de7064357bda",
+  "fdb929e97c2b",
+  "58a141a4ac28",
+  "ebcdfe143bb0",
+  "057f58c22818",
+  "7a5a7055fdbd",
+  "a5ec830f6203",
+  "2faf2a148d37",
+  "61c724f95b28",
+  "8f9b7b8e4156",
+  "7602fb126217",
+  "9b78c9888a6e",
+  "25739e73c84d",
+  "505930d64460",
+  "53a1e482274b",
+  "a41f44efdace",
+  "9c795a1d4574",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "ee94d562e7af"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    1,
+    4,
+    5,
+    6,
+    8,
+    12,
+    19,
+    24,
+    38,
+    39,
+    42,
+    45,
+    51,
+    52,
+    55,
+    60
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14525,
+   "tokens_out": 4737,
+   "cost_usd": 0.0382,
+   "verdict": "Only after the fixes below. The revised segments need clearer wording for what is fixed before the results, what the confirmation run does, how the proof file is updated, and what readers can check. The cited study title must also distinguish movement on the Bitcoin ledger from spending on purchases, and the methods-note citation must retain its English title.",
+   "findings": [
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9"
+   ]
   }
  ]
 }

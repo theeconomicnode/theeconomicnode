@@ -32,3 +32,26 @@ Only after the fixes below. The translation changes a key limitation, blurs the 
 ## Could not verify
 
 - The complete currency comparison in segment 2: the supplied English ends at “Far less for eu”. Segment 8 supplies context but does not establish the intended ending of the standalone description.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 9, 12, 13, 14, 15, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The translation needs to clarify the comparison in the standalone description, preserve the distinction between what the study suggests and what it does not claim, and correct the analysis offer and study attribution.
+
+- **F11** (major, segment 2): 「近い金額」 does not say what the amounts are close to, and 「100件につき約2.7件多くが」 makes the comparison hard to parse. The finding is about 2.7 more round dollar amounts per 100 than expected from the amounts just above and below the round figures.  
+  Proposed fix: 2020年から2026年11月までの10,000ドル未満の金額のうち、きりのよいドル額に当たるものは、そのすぐ上下の金額から見込まれる件数より、100件あたり約2.7件多くありました。
+- **F12** (critical, segment 9): 「確立できない」 says the study cannot establish something. The heading says what the study does not establish, without making a claim about what it is capable of establishing.  
+  Proposed fix: この研究で確立されていないこと
+- **F13** (critical, segment 12): 「ドルで決められていた可能性を示しています」 says the excess points to the possibility that some amounts were set in dollars. The English says the excess suggests that some actually were, while still stopping short of confirmation.  
+  Proposed fix: きりのよいドル額が見込みより多いことは、一部の金額が人またはソフトウェアによってドルで決められたことを示唆しています。
+- **F14** (critical, segment 12): 「大半の人がドルを使っているとは言えません」 says that conclusion cannot be drawn. The English specifically states that the study does not make that claim.  
+  Proposed fix: この研究では、どの金額がドルで決められたかは分かりません。そのため、この研究は、大半の人がドルを使っているとは述べていません。
+- **F15** (major, segment 13): 「確かめたいですか」 asks whether the reader wants to check it. The English asks whether the reader wants to have the same question tested, leading into the analysis service.  
+  Proposed fix: 別の期間を対象に、あるいはデータを別の切り口から見て、同じ問いを検証する分析をご希望ですか。
+- **F16** (major, segment 14): 「公開ブロックチェーンについて」 makes the public Bitcoin blockchain the topic of the analyses. The English identifies it as the source of the data used to answer each question.  
+  Proposed fix: ビットコインの公開ブロックチェーンのデータを使い、一つの問いに絞った分析を行っています。
+- **F17** (major, segment 14): 「方法メモ」 reads as a memo rather than the specified methods-note deliverable. The glossary term is 「方法ノート」.  
+  Proposed fix: 短い方法ノート、データ、コードを添えてお届けします。
+- **F18** (major, segment 16): 「研究…から書いています」 is an unnatural source credit that reads like an ongoing act of writing rather than stating that this answer was written on the basis of the cited study.  
+  Proposed fix: この回答は、2026年12月19日付の研究 <a href="/research/which-currencies-do-bitcoin-amounts-round-to/">Do Bitcoin amounts match round dollar figures, like $50?</a> [ビットコインの金額は、50ドルのようなきりのよいドル額と一致するのでしょうか] に基づいて作成しました。

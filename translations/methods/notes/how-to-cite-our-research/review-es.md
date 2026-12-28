@@ -33,3 +33,12 @@ Only after the fixes below. The translation needs to restore the distinction bet
 
 - The exact Spanish title of the linked study and the exact label displayed for «Cite this study» on Spanish study pages were not supplied.
 - The BibTeX and Python examples and the Python output referenced in the prose were not included in the numbered segments.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [19, 33] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. Segment 33 should make clear that the downloadable data themselves are archived.
+
+- **F11** (major, segment 33): «Su descarga de datos» can be read as the act of downloading or the download feature, rather than the downloadable data that the English says are saved to the Internet Archive.  
+  Proposed fix: Replace «su descarga de datos» with «sus datos descargables».

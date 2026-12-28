@@ -1,7 +1,7 @@
 {
  "page": "/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
  "lang": "de",
- "translation_sha256": "c58981660d70e7b3d29bfe36b3ab5b916c67ad9d17a06cdab1469debb6ec8236",
+ "translation_sha256": "c7ae7cc0ec25ec5ab0183589fa56e7e02ecf264ec497ee1e7080069f13ee5dee",
  "source_sha256": "af58626d4045b25464f12b1e0f79be68cfd89541764faa958e8bb494631b3924",
  "round": 3,
  "reviewer": "openai",
@@ -64,6 +64,78 @@
    "segment": 47,
    "problem": "\"braucht unabhängige Stützung\" obscures the distinction between outside sources adding evidence and independent evidence being needed to link those sources to specific blockchain records.",
    "fix": "Externe Quellen wie Umfragen oder Handelsvolumen können zusätzliche Belege liefern. Um solche Quellen mit bestimmten Einträgen in der Blockchain zu verknüpfen, braucht es jedoch unabhängige Belege für diese Verknüpfung, und sie ist oft nicht möglich."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 1,
+   "problem": "„Welche Bitcoin-Fragen beantwortet das öffentliche Register?“ asks what the register answers, rather than what can be answered from it. As a standalone title, „das öffentliche Register“ also leaves its connection to Bitcoin implicit.",
+   "fix": "Welche Fragen zu Bitcoin lassen sich anhand seines öffentlichen Registers beantworten?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 4,
+   "problem": "„beantwortet“ drops the distinction between what the public record answers and what it can answer. Use the same wording as in the title.",
+   "fix": "Welche Fragen zu Bitcoin lassen sich anhand seines öffentlichen Registers beantworten?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 5,
+   "problem": "„Coins“ is not explained at first use. A general reader could take it to mean whole bitcoins or separate currencies rather than separate pieces of bitcoin of any size.",
+   "fix": "Geht es in der Aussage um Coins (einzelne Stücke Bitcoin beliebiger Größe) und Transaktionen oder um Menschen?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 6,
+   "problem": "At its first use, „ausgegeben“ can be read as meaning paid to someone. The record answers the question about movements, not necessarily payments.",
+   "fix": "<b>Zum Beispiel:</b> „Wie oft wird Bitcoin ausgegeben?“ lässt sich aus dem Register beantworten. „Ausgegeben“ bedeutet hier: bewegt, nicht unbedingt als Zahlung. „Wie viele Menschen nutzen Bitcoin?“ lässt sich nicht beantworten, weil das Register Transaktionen und Beträge verzeichnet, nicht Menschen.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 30,
+   "problem": "„als beantworte sie die Frage“ points to a single unspecified question, although the passage concerns several limits and the different questions that a blockchain measure may appear to answer.",
+   "fix": "Manche dieser Grenzen sind leicht zu übersehen, weil eine Messgröße aus der Blockchain den Eindruck erwecken kann, die jeweilige Frage zu beantworten.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 35,
+   "problem": "„der Auszug der Studie“ can mean an excerpt from the publication. The limitation is that the data extract used for the study lacks the data needed for the test, not that a portion of the write-up omits them.",
+   "fix": "braucht Daten, die der für die Studie verwendete Datenauszug nicht enthält, sodass dieser Teil der Frage bis zu einem späteren Scan ungetestet bleibt.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 38,
+   "problem": "„ihre Prüfung an ruhigen Tagen“ reads as a claim about when the researchers ran the check. The English identifies what the check examines: days with little price movement.",
+   "fix": "Für die Prüfung der Tage mit geringen Kursschwankungen verwendet die Studie für jeden Tag den Höchst- und Tiefstkurs einer Börse.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 42,
+   "problem": "„als runder Dollarbetrag festgelegt“ replaces the act of entering a round dollar amount with setting the amount. The example is about how a payment entered that way can be missed when it is matched to the closing price.",
+   "fix": "sodass eine Zahlung, die als runder Dollarbetrag eingegeben wurde, übersehen werden kann, wenn sich der Preis innerhalb des Tages stark bewegt.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 70,
+   "problem": "The translated citation title repeats „beantwortet“, which drops the source title’s distinction between what the record answers and what can be answered from it. The bracketed title should match the corrected page title.",
+   "fix": "The Economic Node (2026). Which Bitcoin questions can the public record answer? [Welche Fragen zu Bitcoin lassen sich anhand seines öffentlichen Registers beantworten?]. Methodennotiz. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -72,7 +144,16 @@
   "F2": "rejected: round 3, börsennotiert is the standard German rendering of 'public company'; the exclusion for private persons and companies is not weakened.",
   "F3": "rejected: round 3, 'braucht unabhängige Stützung' says the link needs independent support, and the same sentence says it may be impossible; wording preference only. Repeated in F5.",
   "F4": "rejected: round 3, 'mit der anhängenden Unsicherheit' is understandable German for the uncertainty reported with the result; style only.",
-  "F5": "rejected: round 3, repeat of F3; 'unabhängige Stützung' is acceptable and not a meaning error."
+  "F5": "rejected: round 3, repeat of F3; 'unabhängige Stützung' is acceptable and not a meaning error.",
+  "F6": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F7": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F8": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F9": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F10": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F11": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F12": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F13": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F14": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -94,7 +175,132 @@
     62,
     70
    ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "c58981660d70e7b3d29bfe36b3ab5b916c67ad9d17a06cdab1469debb6ec8236",
+   "date": "2026-12-28",
+   "segments": 7,
+   "delta": [
+    1,
+    5,
+    6,
+    30,
+    35,
+    38,
+    42
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "9498ebdea4db",
+  "391335840e51",
+  "f9deee1bc853",
+  "aad178491d51",
+  "1b459dfcf9e9",
+  "710e567f0b59",
+  "f992e606b7b9",
+  "737fde34e565",
+  "b7281ae455cd",
+  "43dc40cf6c90",
+  "476eda6bdf24",
+  "64fd4080430b",
+  "3c879af8df80",
+  "89cfbc832316",
+  "5f785430a7ae",
+  "1582cd16d69e",
+  "48084588c9eb",
+  "d0e8c3bcdf55",
+  "4b9c8c82bdbe",
+  "7fc2c491d092",
+  "ea5eda12b8be",
+  "2e764afeaaab",
+  "7185a5e1b61a",
+  "485f1b080193",
+  "c523ae55b76b",
+  "50e8c88b19a2",
+  "cdb1584ebd0f",
+  "5c557c18f2ba",
+  "e73a8846200b",
+  "e4492ae9baac",
+  "254c73fa3c9b",
+  "d24b14c786d8",
+  "0df53500c4fe",
+  "68525401aa88",
+  "1ee3bd849e9d",
+  "f38e0d1fef03",
+  "475f67c1b233",
+  "9920225c0bc3",
+  "52272a424948",
+  "e04b2fde3ea3",
+  "421a6dacc4b2",
+  "c4a37689d0d2",
+  "0152bcd4211c",
+  "d2b7e64d61ef",
+  "52697aae2506",
+  "2a7f045ee212",
+  "323e3cad9405",
+  "f3691bbd9042",
+  "df521b5c661a",
+  "8254608e636c",
+  "9931f8094b1c",
+  "3ea649461011",
+  "9c9aba95c567",
+  "ad494fa72dac",
+  "0f8a580c9f2d",
+  "25739e73c84d",
+  "505930d64460",
+  "53a1e482274b",
+  "a41f44efdace",
+  "16a7ae0d6ac3",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "714f66d4158c"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    1,
+    4,
+    5,
+    6,
+    8,
+    30,
+    35,
+    38,
+    42,
+    55,
+    61,
+    62,
+    70
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14191,
+   "tokens_out": 4734,
+   "cost_usd": 0.0379,
+   "verdict": "Only after the fixes below. The title and its repeated forms should preserve the question about what the record can answer. The text also needs the first-use explanations for Coins and ausgegeben, and several methodological passages need more precise wording.",
+   "findings": [
+    "F6",
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14"
+   ]
   }
  ]
 }
