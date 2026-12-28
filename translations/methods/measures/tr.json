@@ -1,0 +1,1401 @@
+{
+ "lang": "tr",
+ "source": "/methods/measures/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Measures",
+   "tr": "Bitcoin ölçüleri"
+  },
+  {
+   "kind": "description",
+   "en": "The measures our Bitcoin studies use, with stable names, versioned definitions and the studies that use each one.",
+   "tr": "Bitcoin çalışmalarımızın kullandığı ölçüler: sabit adlar, sürümlü tanımlar ve her ölçüyü kullanan çalışmalar."
+  },
+  {
+   "kind": "text",
+   "en": "Measures",
+   "tr": "Bitcoin ölçüleri"
+  },
+  {
+   "kind": "text",
+   "en": "<b>In short:</b> this page holds the exact, technical definition of each thing our studies count, for people who want to check or reuse a number. For the same words in plain language, use the <a href=\"/glossary/\">glossary</a>.",
+   "tr": "<b>Kısaca:</b> Bu sayfa, çalışmalarımızın saydığı her şeyin kesin, teknik tanımını içerir; bir sayıyı denetlemek veya yeniden kullanmak isteyenler içindir. Aynı terimlerin sade dildeki karşılıkları için <a href=\"/glossary/\">sözlüğe</a> bakın."
+  },
+  {
+   "kind": "text",
+   "en": "Here is every measure our studies use, with its name and definition. Old definitions stay listed when new ones replace them.",
+   "tr": "İşte çalışmalarımızın kullandığı her ölçü, adı ve tanımıyla. Yeni tanımlar eskilerinin yerini aldığında eski tanımlar listede kalır."
+  },
+  {
+   "kind": "text",
+   "en": "Plain-language versions, with how to cite each one: <a href=\"/glossary/\">Glossary</a>.",
+   "tr": "Sade dildeki karşılıkları ve her birinin nasıl anılacağı: <a href=\"/glossary/\">Sözlük</a>."
+  },
+  {
+   "kind": "text",
+   "en": "Round in dollars, net of chance",
+   "tr": "Dolar cinsinden yuvarlak, şansa göre düzeltilmiş"
+  },
+  {
+   "kind": "text",
+   "en": "<code>round-usd-net</code> · version 1, December 10, 2026 · percent of counted outputs",
+   "tr": "<code>round-usd-net</code> · sürüm 1, 10 Aralık 2026 · sayılan çıktıların yüzdesi"
+  },
+  {
+   "kind": "text",
+   "en": "Share of counted outputs within ±1% (log-symmetric) of 1, 2, 2.5 or 5 × 10ⁿ dollars at the day&#x27;s closing price, from $0.50, minus half the share in the bands 3–5% away (which are about twice as wide). A net estimate of amounts written in round dollars beyond chance, not a count of identified outputs. Outputs under $0.50 are never tagged but stay in the denominator.",
+   "tr": "Sayılan çıktılardan, günün kapanış fiyatıyla 1, 2, 2,5 veya 5 × 10ⁿ dolarlık yuvarlak noktaların ±1% (log-simetrik) içine düşenlerin payı, 0,50 $'dan başlayarak, eksi 3–5% uzaklıktaki bantlardaki payın yarısı (bu bantlar yaklaşık iki kat geniştir). Şansın ötesinde yuvarlak dolarla yazılmış tutarların net bir tahminidir, tanımlanmış çıktıların sayımı değildir. 0,50 $ altındaki çıktılar hiçbir zaman işaretlenmez ama paydada kalır."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> near(±1%) − 0.5 × band(3–5% away), each as a share of counted outputs, over the round points 1, 2, 2.5, 5 × 10ⁿ dollars from $0.50",
+   "tr": "<b>Formül:</b> near(±1%) − 0,5 × band(3–5% uzakta), her biri sayılan çıktıların payı olarak, 0,50 $'dan başlayan 1, 2, 2,5, 5 × 10ⁿ dolarlık yuvarlak noktalar üzerinden"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> All counted outputs in the group (outputs under $0.50 included, never tagged)",
+   "tr": "<b>Payda:</b> Gruptaki tüm sayılan çıktılar (0,50 $ altındakiler dahil, hiçbir zaman işaretlenmez)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block from the genesis block to 979,414 (UTC days August 16, 2010 to December 9, 2026) with a daily closing price; outputs of 1,000 sats or more, not OP_RETURN, not coinbase.",
+   "tr": "<b>Kapsam:</b> Başlangıç bloğundan 979.414 numaralı bloğa kadar, günlük kapanış fiyatı bulunan UTC günlerindeki tüm bloklar (16 Ağustos 2010–9 Aralık 2026). OP_RETURN çıktılarına ve coinbase işlemlerinin (blok ödülünü ve işlem ücretlerini madenciye aktaran işlemlerin) çıktılarına yer verilmez. Kalan çıktılardan tutarı en az 1.000 sats olanlar kapsama girer. Bir sat, bir bitcoin’in yüz milyonda biridir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> A net estimate, not a count of identified outputs; daily closing prices miss some round amounts on volatile days; outputs, not payments (change included).",
+   "tr": "<b>Sınırlılıklar:</b> Net bir tahmindir, tanımlanmış çıktıların sayımı değildir; günlük kapanış fiyatları oynak günlerde bazı yuvarlak tutarları kaçırır; ödemeler değil, çıktılar sayılır (para üstü dahil)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>Bilinen hassasiyetler:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Calm days only (calm-day) keep the 2025 crossover with sats rounding.",
+   "tr": "Yalnızca sakin günler (calm-day), sats yuvarlamasıyla 2025'teki kesişmeyi korur."
+  },
+  {
+   "kind": "text",
+   "en": "Window and background band widths were fixed before the run; other widths are untested.",
+   "tr": "Pencere ve arka plan bandı genişlikleri çalıştırmadan önce sabitlendi; diğer genişlikler denenmedi."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>Alternatif tanımlar:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Mask-aware version with an expected-near baseline per round point (used for currencies near round ratios to the dollar in the currency-rounding study).",
+   "tr": "Her yuvarlak nokta için beklenen-yakın taban çizgisi olan, maske farkındalıklı sürüm (para birimi yuvarlama çalışmasında dolara yakın yuvarlak oranlı para birimleri için kullanıldı)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "<b>Tanıtan:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin'de bir şey fiyatlanıyor mu, yoksa her şey dolar mı?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "Kullanıldığı yer: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin'de bir şey fiyatlanıyor mu, yoksa her şey dolar mı?]"
+  },
+  {
+   "kind": "text",
+   "en": "Round in bitcoin (10,000 sats)",
+   "tr": "Bitcoin cinsinden yuvarlak (10.000 sats)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>round-sats-10k</code> · version 1, December 10, 2026 · percent of counted outputs",
+   "tr": "<code>round-sats-10k</code> · sürüm 1, 10 Aralık 2026 · sayılan çıktıların yüzdesi"
+  },
+  {
+   "kind": "text",
+   "en": "Share of counted outputs whose amount is an exact multiple of 10,000 sats. Outputs below 10,000 sats cannot pass.",
+   "tr": "Tutarı tam olarak 10.000 sats'ın katı olan sayılan çıktıların payı. 10.000 sats altındaki çıktılar geçemez."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> count(amount mod 10,000 sats = 0) ÷ counted outputs",
+   "tr": "<b>Formül:</b> count(tutar mod 10.000 sats = 0) ÷ sayılan çıktılar"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> All counted outputs in the group",
+   "tr": "<b>Payda:</b> Gruptaki tüm sayılan çıktılar"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block from the genesis block to 979,414 (UTC days August 16, 2010 to December 9, 2026) with a daily closing price; outputs of 1,000 sats or more, not OP_RETURN, not coinbase.",
+   "tr": "<b>Kapsam:</b> Başlangıç bloğundan 979.414 numaralı bloğa kadar, günlük kapanış fiyatı bulunan UTC günlerindeki tüm bloklar (16 Ağustos 2010–9 Aralık 2026). Tutarı en az 1.000 sats olan çıktılar kapsama girer; OP_RETURN çıktıları ve coinbase işlemlerinin çıktıları hariçtir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> A fixed sat step: it grows stricter for small outputs as the price rises; outputs below 10,000 sats cannot pass.",
+   "tr": "<b>Sınırlılıklar:</b> Adım büyüklüğü sats cinsinden sabittir; fiyat yükseldikçe küçük çıktılar için yuvarlaklık ölçütü daha katı hale gelir. 10.000 sats’ın altındaki çıktılar bu ölçüte göre yuvarlak sayılmaz."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>Bilinen hassasiyetler:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "The 1,000-sat version (round-sats-1k) reverses the 2025 comparison with dollars for small outputs.",
+   "tr": "1.000 sats’lık sürümde (round-sats-1k), küçük çıktılar için sats ve dolar cinsinden yuvarlaklık ölçütlerinin 2025’teki sıralaması tersine döner."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>Alternatif tanımlar:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "round-sats-1k",
+   "tr": "round-sats-1k"
+  },
+  {
+   "kind": "text",
+   "en": "A step that scales with the amount (open question scaling-rounding-test).",
+   "tr": "Tutarla birlikte ölçeklenen bir adım (açık soru scaling-rounding-test)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "<b>Tanıtan:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin'de bir şey fiyatlanıyor mu, yoksa her şey dolar mı?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "Kullanıldığı yer: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin'de bir şey fiyatlanıyor mu, yoksa her şey dolar mı?]"
+  },
+  {
+   "kind": "text",
+   "en": "Round in bitcoin (1,000 sats)",
+   "tr": "Bitcoin cinsinden yuvarlak (1000 sats)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>round-sats-1k</code> · version 1, December 10, 2026 · percent of counted outputs",
+   "tr": "<code>round-sats-1k</code> · sürüm 1, 10 Aralık 2026 · sayılan çıktıların yüzdesi"
+  },
+  {
+   "kind": "text",
+   "en": "Share of counted outputs whose amount is an exact multiple of 1,000 sats.",
+   "tr": "Tutarı tam olarak 1000 sats'ın katı olan sayılan çıktıların payı."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> count(amount mod 1,000 sats = 0) ÷ counted outputs",
+   "tr": "<b>Formül:</b> count(tutar mod 1000 sats = 0) ÷ sayılan çıktılar"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> All counted outputs in the group",
+   "tr": "<b>Payda:</b> Gruptaki tüm sayılan çıktılar"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block from the genesis block to 979,414 (UTC days August 16, 2010 to December 9, 2026) with a daily closing price; outputs of 1,000 sats or more, not OP_RETURN, not coinbase.",
+   "tr": "<b>Kapsam:</b> Başlangıç bloğundan 979.414 numaralı bloğa kadar, günlük kapanış fiyatı bulunan UTC günlerindeki tüm bloklar (16 Ağustos 2010–9 Aralık 2026). Tutarı en az 1.000 sats olan çıktılar kapsama girer; OP_RETURN çıktıları ve coinbase işlemlerinin çıktıları hariçtir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Includes amounts that are round only by chance more often than the 10,000-sat test; no chance correction.",
+   "tr": "<b>Sınırlılıklar:</b> Yalnızca şans eseri yuvarlak olan tutarları 10.000 sats'lık testten daha sık içerir; şans düzeltmesi yoktur."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>Alternatif tanımlar:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "round-sats-10k",
+   "tr": "round-sats-10k"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "<b>Tanıtan:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin'de bir şey fiyatlanıyor mu, yoksa her şey dolar mı?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "Kullanıldığı yer: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin'de bir şey fiyatlanıyor mu, yoksa her şey dolar mı?]"
+  },
+  {
+   "kind": "text",
+   "en": "Size class of an output (dollars)",
+   "tr": "Bir çıktının boyut sınıfı (dolar)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>size-class-output-usd</code> · version 1, December 10, 2026 · class",
+   "tr": "<code>size-class-output-usd</code> · sürüm 1, 10 Aralık 2026 · sınıf"
+  },
+  {
+   "kind": "text",
+   "en": "A single output&#x27;s dollar value at the day&#x27;s closing price: small under $100, mid $100 to $10,000, large over $10,000.",
+   "tr": "Tek bir çıktının günün kapanış fiyatındaki dolar değeri: küçük 100 $ altı, orta 100 $ ile 10.000 $ arası, büyük 10.000 $ üstü."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> value_sats × close_usd ÷ 100,000,000, classed &lt;100, 100–10,000, &gt;10,000",
+   "tr": "<b>Formül:</b> value_sats × close_usd ÷ 100.000.000, sınıflar &lt;100, 100–10.000, &gt;10.000"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block from the genesis block to 979,414 (UTC days August 16, 2010 to December 9, 2026) with a daily closing price; outputs of 1,000 sats or more, not OP_RETURN, not coinbase.",
+   "tr": "<b>Kapsam:</b> Başlangıç bloğundan 979.414 numaralı bloğa kadar, günlük kapanış fiyatı bulunan UTC günlerindeki tüm bloklar (16 Ağustos 2010–9 Aralık 2026). Tutarı en az 1.000 sats olan çıktılar kapsama girer; OP_RETURN çıktıları ve coinbase işlemlerinin çıktıları hariçtir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Uses the daily close, so classes near a boundary shift with intraday moves.",
+   "tr": "<b>Sınırlılıklar:</b> Günlük kapanışı kullanır, bu yüzden sınır yakınındaki sınıflar gün içi hareketlerle kayar."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>Alternatif tanımlar:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "size-class-transaction-usd (whole transactions)",
+   "tr": "size-class-transaction-usd (tüm işlemler)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "<b>Tanıtan:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin'de bir şey fiyatlanıyor mu, yoksa her şey dolar mı?]"
+  },
+  {
+   "kind": "text",
+   "en": "Same dollar bands as size-class-transaction-usd, applied to single outputs rather than whole transactions.",
+   "tr": "size-class-transaction-usd ile aynı dolar bantları, tüm işlemlere değil tek tek çıktılara uygulanır."
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "Kullanıldığı yer: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin'de bir şey fiyatlanıyor mu, yoksa her şey dolar mı?]"
+  },
+  {
+   "kind": "text",
+   "en": "Size class of a transaction (dollars)",
+   "tr": "Bir işlemin boyut sınıfı (dolar)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>size-class-transaction-usd</code> · version 1, December 10, 2026 · class",
+   "tr": "<code>size-class-transaction-usd</code> · sürüm 1, 10 Aralık 2026 · sınıf"
+  },
+  {
+   "kind": "text",
+   "en": "A transaction&#x27;s recorded value (the sum of its outputs of 1,000 sats or more, excluding OP_RETURN, change included) at the day&#x27;s closing price, truncated to whole dollars: small under $100, mid $100 to under $10,000, large $10,000 or more.",
+   "tr": "Bir işlemin kayıtlı değeri (1000 sats veya daha büyük çıktılarının toplamı, OP_RETURN hariç, para üstü dahil) günün kapanış fiyatıyla, tam dolara kırpılarak: küçük 100 $ altı, orta 100 $ ile 10.000 $ altı, büyük 10.000 $ veya üstü."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> floor(sum of eligible output values in sats × close_usd ÷ 100,000,000), classed &lt;100, 100–10,000, ≥10,000",
+   "tr": "<b>Formül:</b> floor(uygun çıktı değerlerinin sats toplamı × close_usd ÷ 100.000.000), sınıflar &lt;100, 100–10.000, ≥10.000"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block to 979,414; annual results 2012 to 2025; non-coinbase transactions with at least one output of 1,000 sats or more (OP_RETURN excluded), on UTC days with a closing price.",
+   "tr": "<b>Kapsam:</b> 979.414 numaralı bloğa kadar tüm bloklar; yıllık sonuçlar 2012’den 2025’e. Kapanış fiyatı bulunan UTC günlerinde, OP_RETURN olmayan ve tutarı en az 1.000 sats olan en az bir çıktısı bulunan coinbase dışı işlemler."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Change is included, so a payment and its change count together; a batch is classed by its total; values truncated to whole dollars.",
+   "tr": "<b>Sınırlılıklar:</b> Para üstü dahildir, bu yüzden bir ödeme ve para üstü birlikte sayılır; bir toplu işlem toplamına göre sınıflanır; değerler tam dolara kırpılır."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>Alternatif tanımlar:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "size-class-output-usd (single outputs)",
+   "tr": "size-class-output-usd (tek çıktılar)"
+  },
+  {
+   "kind": "text",
+   "en": "Same dollar bands as size-class-output-usd, applied to whole transactions rather than single outputs.",
+   "tr": "size-class-output-usd ile aynı dolar bantları, tek tek çıktılara değil tüm işlemlere uygulanır."
+  },
+  {
+   "kind": "text",
+   "en": "Calm day",
+   "tr": "Sakin gün"
+  },
+  {
+   "kind": "text",
+   "en": "<code>calm-day</code> · version 1, December 10, 2026 · day classification",
+   "tr": "<code>calm-day</code> · sürüm 1, 10 Aralık 2026 · gün sınıflaması"
+  },
+  {
+   "kind": "text",
+   "en": "A UTC day on which the natural log of the Kraken XBTUSD daily high over the daily low is 0.03 or less, so the price moved about 3% or less during the day.",
+   "tr": "Kraken XBTUSD günlük en yükseğinin günlük en düşüğüne oranının doğal logaritmasının 0,03 veya daha az olduğu bir UTC günü; yani fiyat gün içinde yaklaşık %3 veya daha az hareket etti."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> ln(high ÷ low) ≤ 0.03 on the Kraken XBTUSD daily bar",
+   "tr": "<b>Formül:</b> Kraken XBTUSD günlük çubuğunda ln(high ÷ low) ≤ 0,03"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> UTC days with a Kraken XBTUSD daily bar (from 2013-09); earlier days are not classified.",
+   "tr": "<b>Kapsam:</b> Kraken XBTUSD günlük çubuğu olan UTC günleri (2013-09'dan itibaren); daha önceki günler sınıflandırılmaz."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> One exchange&#x27;s range; a calm day can still have a large move outside its trading.",
+   "tr": "<b>Sınırlılıklar:</b> Tek bir borsanın aralığı; sakin bir günde bile o borsanın dışında büyük bir hareket olabilir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "<b>Tanıtan:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin'de bir şey fiyatlanıyor mu, yoksa her şey dolar mı?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "Kullanıldığı yer: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin'de bir şey fiyatlanıyor mu, yoksa her şey dolar mı?]"
+  },
+  {
+   "kind": "text",
+   "en": "Fee burden (fee rate)",
+   "tr": "Ücret yükü (ücret oranı)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>fee-burden</code> · version 1, December 10, 2026 · percent of recorded value",
+   "tr": "<code>fee-burden</code> · sürüm 1, 10 Aralık 2026 · kayıtlı değerin yüzdesi"
+  },
+  {
+   "kind": "text",
+   "en": "Total fees divided by total recorded value, per size class and year (value-weighted), for non-coinbase transactions with at least one output of 1,000 sats or more on days with a closing price.",
+   "tr": "Toplam ücretlerin toplam kayıtlı değere bölümü, boyut sınıfı ve yıl başına (değer ağırlıklı); en az bir çıktısı 1000 sats veya daha büyük olan, kapanış fiyatı olan günlerdeki coinbase olmayan işlemler için."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> Σ fees ÷ Σ recorded value, per size class and year",
+   "tr": "<b>Formül:</b> Σ ücretler ÷ Σ kayıtlı değer, boyut sınıfı ve yıl başına"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Total recorded value of eligible transactions in the class (change included)",
+   "tr": "<b>Payda:</b> Sınıftaki uygun işlemlerin toplam kayıtlı değeri (para üstü dahil)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block to 979,414; annual results 2012 to 2025; non-coinbase transactions with at least one output of 1,000 sats or more (OP_RETURN excluded), on UTC days with a closing price.",
+   "tr": "<b>Kapsam:</b> 979.414 numaralı bloğa kadar tüm bloklar; yıllık sonuçlar 2012’den 2025’e. Kapanış fiyatı bulunan UTC günlerinde, OP_RETURN olmayan ve tutarı en az 1.000 sats olan en az bir çıktısı bulunan coinbase dışı işlemler."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Value-weighted, so large transactions in a class dominate it; change raises recorded value; truncation to whole dollars raises the rate slightly.",
+   "tr": "<b>Sınırlılıklar:</b> Değer ağırlıklıdır, bu yüzden bir sınıftaki büyük işlemler onu belirler; para üstü kayıtlı değeri artırır; tam dolara kırpma oranı biraz yükseltir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>Bilinen hassasiyetler:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Share-of-transactions version (high-fee-share) tells the same ordering.",
+   "tr": "İşlem payı sürümü (high-fee-share) aynı sıralamayı verir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>Alternatif tanımlar:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Median fee as a share of value per transaction (not computed).",
+   "tr": "İşlem başına değerin payı olarak medyan ücret (hesaplanmadı)."
+  },
+  {
+   "kind": "text",
+   "en": "High-fee share (fee of 1% or more)",
+   "tr": "Yüksek ücret payı (%1 veya daha fazla ücret)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>high-fee-share</code> · version 1, December 10, 2026 · percent of transactions",
+   "tr": "<code>high-fee-share</code> · sürüm 1, 10 Aralık 2026 · işlemlerin yüzdesi"
+  },
+  {
+   "kind": "text",
+   "en": "Share of transactions whose fee is at least 1% of their recorded value, computed in sats; exactly 1% counts.",
+   "tr": "Ücreti kayıtlı değerinin en az %1'i olan işlemlerin payı, sats cinsinden hesaplanır; tam %1 de sayılır."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> count(fee ≥ 0.01 × value, in sats) ÷ eligible transactions",
+   "tr": "<b>Formül:</b> count(ücret ≥ 0,01 × değer, sats cinsinden) ÷ uygun işlemler"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Eligible transactions in the class",
+   "tr": "<b>Payda:</b> Sınıftaki uygun işlemler"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block to 979,414; annual results 2012 to 2025; non-coinbase transactions with at least one output of 1,000 sats or more (OP_RETURN excluded), on UTC days with a closing price.",
+   "tr": "<b>Kapsam:</b> 979.414 numaralı bloğa kadar tüm bloklar; yıllık sonuçlar 2012’den 2025’e. Kapanış fiyatı bulunan UTC günlerinde, OP_RETURN olmayan ve tutarı en az 1.000 sats olan en az bir çıktısı bulunan coinbase dışı işlemler."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> A threshold measure: says nothing about how far above 1% the fee is.",
+   "tr": "<b>Sınırlılıklar:</b> Bir eşik ölçüsüdür: ücretin %1'in ne kadar üstünde olduğunu söylemez."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>Alternatif tanımlar:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "fee-burden (value-weighted rate)",
+   "tr": "fee-burden (değer ağırlıklı oran)"
+  },
+  {
+   "kind": "text",
+   "en": "Value spending velocity of the existing stock",
+   "tr": "Mevcut stokun değer harcama hızı"
+  },
+  {
+   "kind": "text",
+   "en": "<code>value-velocity-existing-stock</code> · version 1, December 13, 2026 · times per year",
+   "tr": "<code>value-velocity-existing-stock</code> · sürüm 1, 13 Aralık 2026 · yılda kez"
+  },
+  {
+   "kind": "text",
+   "en": "For each calendar quarter, 4 × (sats spent during the quarter from outputs that existed at its start) ÷ (sats in those outputs); outputs of 1,000 sats or more; a window figure is the mean of its quarters.",
+   "tr": "Her takvim çeyreği için, 4 × (çeyrek içinde, çeyreğin başında var olan çıktılardan harcanan sats) ÷ (bu çıktılardaki sats); 1000 sats veya daha büyük çıktılar; bir pencere değeri çeyreklerinin ortalamasıdır."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> 4 × Σ sats spent in Q from the Q-start stock ÷ Σ sats in the Q-start stock",
+   "tr": "<b>Formül:</b> 4 × Q içinde Q başlangıç stokundan harcanan sats toplamı ÷ Q başlangıç stokundaki sats toplamı"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Sats in unspent outputs at the quarter start",
+   "tr": "<b>Payda:</b> Çeyrek başında harcanmamış çıktılardaki sats"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every output of 1,000 sats or more from block 0 to 979,718, quarters 2012 to 2026, creation bins split at quarter starts.",
+   "tr": "<b>Kapsam:</b> 0. bloktan 979.718. bloğa kadar 1000 sats veya daha büyük her çıktı, 2012–2026 çeyrekleri, oluşturma kutuları çeyrek başlangıçlarında bölünmüştür."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Leaves out everything created and spent within a quarter; includes own-wallet moves, change and consolidation; outputs, not people.",
+   "tr": "<b>Sınırlılıklar:</b> Bir çeyrek içinde oluşturulup harcanan her şeyi dışarıda bırakır; kişinin kendi cüzdanları arasındaki hareketleri, para üstünü ve birleştirmeyi içerir; insanlar değil, çıktılar sayılır."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>Bilinen hassasiyetler:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Dating outputs at the start of their 1,000-block bin instead of exactly at quarter starts roughly doubles the level (version 1 of the study that introduced this measure).",
+   "tr": "Çıktıları tam çeyrek başlangıçlarında değil, 1000 bloklu kutularının başında tarihlemek düzeyi kabaca iki katına çıkarır (bu ölçüyü getiren çalışmanın 1. sürümü)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>Alternatif tanımlar:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "count-velocity-existing-stock",
+   "tr": "count-velocity-existing-stock"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "<b>Tanıtan:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [Bitcoin eskisinden daha çok mu, daha az mı harcanıyor?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "Kullanıldığı yer: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [Bitcoin eskisinden daha çok mu, daha az mı harcanıyor?]"
+  },
+  {
+   "kind": "text",
+   "en": "Count spending velocity of the existing stock",
+   "tr": "Mevcut stokun sayı harcama hızı"
+  },
+  {
+   "kind": "text",
+   "en": "<code>count-velocity-existing-stock</code> · version 1, December 13, 2026 · times per year per output",
+   "tr": "<code>count-velocity-existing-stock</code> · sürüm 1, 13 Aralık 2026 · yılda çıktı başına kez"
+  },
+  {
+   "kind": "text",
+   "en": "As value spending velocity of the existing stock, with numbers of outputs instead of sats: 4 × (outputs spent during the quarter from the quarter-start stock) ÷ (number of outputs in that stock).",
+   "tr": "Mevcut stokun değer harcama hızı gibi, ancak sats yerine çıktı sayılarıyla: 4 × (çeyrek içinde çeyrek başı stokundan harcanan çıktılar) ÷ (bu stoktaki çıktı sayısı)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> 4 × outputs spent in Q from the Q-start stock ÷ outputs in the Q-start stock",
+   "tr": "<b>Formül:</b> 4 × Q içinde Q başlangıç stokundan harcanan çıktılar ÷ Q başlangıç stokundaki çıktılar"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Number of unspent outputs at the quarter start",
+   "tr": "<b>Payda:</b> Çeyrek başında harcanmamış çıktıların sayısı"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> As value-velocity-existing-stock.",
+   "tr": "<b>Kapsam:</b> value-velocity-existing-stock ile aynı."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Each output counts once whatever its value; an output can be spent only once, so this is a rate per starting output, not repeated spends.",
+   "tr": "<b>Sınırlılıklar:</b> Her çıktı değeri ne olursa olsun bir kez sayılır; bir çıktı yalnızca bir kez harcanabilir, bu yüzden bu, başlangıçtaki her çıktı için bir orandır, tekrarlanan harcamalar değil."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>Alternatif tanımlar:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "value-velocity-existing-stock",
+   "tr": "value-velocity-existing-stock"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "<b>Tanıtan:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [Bitcoin eskisinden daha çok mu, daha az mı harcanıyor?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "Kullanıldığı yer: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [Bitcoin eskisinden daha çok mu, daha az mı harcanıyor?]"
+  },
+  {
+   "kind": "text",
+   "en": "Age-standardized spending velocity (aging-only and fixed-mix)",
+   "tr": "Yaşa göre standartlaştırılmış harcama hızı (yalnızca yaşlanma ve sabit karışım)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>age-standardised-velocity</code> · version 1, December 13, 2026 · times per year",
+   "tr": "<code>age-standardised-velocity</code> · sürüm 1, 13 Aralık 2026 · yılda kez"
+  },
+  {
+   "kind": "text",
+   "en": "With base-period (2013–16) hazards H_b and age mix MIX_b by age band b, for each quarter: actual A = Σ mix_b h_b; ageing-only M = Σ mix_b H_b; fixed-mix F = Σ MIX_b h_b; residual R = A − M. Base parameters pool base-quarter stock and spends; a band under 0.5% of base stock borrows the next younger band&#x27;s hazard.",
+   "tr": "Yaş bandı b'ye göre temel dönem (2013–16) riskleri H_b ve yaş karışımı MIX_b ile, her çeyrek için: gerçek A = Σ mix_b h_b; yalnızca yaşlanma M = Σ mix_b H_b; sabit karışım F = Σ MIX_b h_b; kalıntı R = A − M. Temel parametreler temel çeyrek stokunu ve harcamaları birleştirir; temel stokun %0,5'inden az olan bir bant, bir sonraki daha genç bandın riskini ödünç alır."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> A = Σ mix_b h_b; M = Σ mix_b H_b; F = Σ MIX_b h_b; R = A − M",
+   "tr": "<b>Formül:</b> A = Σ mix_b h_b; M = Σ mix_b H_b; F = Σ MIX_b h_b; R = A − M"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Stock in each age band at the quarter start (value or count)",
+   "tr": "<b>Payda:</b> Çeyrek başında her yaş bandındaki stok (değer veya sayı)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> As value-velocity-existing-stock; age bands under 3 months, 3–12 months, 1–2, 2–4, 4–8, 8+ years (primary).",
+   "tr": "<b>Kapsam:</b> value-velocity-existing-stock ile aynı; yaş bantları 3 aydan az, 3–12 ay, 1–2, 2–4, 4–8, 8+ yıl (birincil)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Reference-based standardization, not an exact two-term decomposition; results depend on the base period and the age grouping; residuals are not measures of behavior.",
+   "tr": "<b>Sınırlılıklar:</b> Referansa dayalı standartlaştırmadır, tam bir iki terimli ayrıştırma değildir; sonuçlar temel döneme ve yaş gruplamasına bağlıdır; kalıntılar davranış ölçüsü değildir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>Bilinen hassasiyetler:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Age grouping changes the aging share of the 2016–17 to 2023–25 value fall from 53–60% to 37–43%.",
+   "tr": "Yaş gruplaması, 2016–17'den 2023–25'e değer düşüşündeki yaşlanma payını 53–60%'tan 37–43%'e değiştirir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>Alternatif tanımlar:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "value-velocity-existing-stock",
+   "tr": "value-velocity-existing-stock"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "<b>Tanıtan:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [Bitcoin eskisinden daha çok mu, daha az mı harcanıyor?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "Kullanıldığı yer: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [Bitcoin eskisinden daha çok mu, daha az mı harcanıyor?]"
+  },
+  {
+   "kind": "text",
+   "en": "Value turnover by output size band",
+   "tr": "Çıktı boyut bandına göre değer devir hızı"
+  },
+  {
+   "kind": "text",
+   "en": "<code>value-turnover-by-band</code> · version 1, December 11, 2026 · times per year",
+   "tr": "<code>value-turnover-by-band</code> · sürüm 1, 11 Aralık 2026 · yılda kez"
+  },
+  {
+   "kind": "text",
+   "en": "For an output size band in sats, the sats spent from the band over a period divided by the number of years, over the mean of the band&#x27;s yearly average daily stock in sats (stock = cumulative sats created minus spent in the band, rebuilt from the first block).",
+   "tr": "Sats cinsinden belirlenen bir çıktı tutarı aralığında, dönem boyunca harcanan sats toplamı önce dönemdeki yıl sayısına bölünür. Sonuç, aynı aralığın sats cinsinden hesaplanan yıllık ortalama günlük stoklarının ortalamasına bölünür. Stok, o aralıkta oluşturulan birikimli sats toplamından harcanan birikimli sats toplamı çıkarılarak ilk bloktan itibaren yeniden hesaplanır."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> (Σ sats spent from band over the period ÷ years) ÷ mean of yearly average daily stock in sats",
+   "tr": "<b>Formül:</b> (dönem boyunca banttan harcanan sats toplamı ÷ yıl) ÷ yıllık ortalama günlük stokun sats cinsinden ortalaması"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Mean yearly average daily stock of the band, in sats",
+   "tr": "<b>Payda:</b> Bandın yıllık ortalama günlük stokunun ortalaması, sats cinsinden"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every output of 1,000 sats or more from block 0 to 979,414; flows 2014 to 2025; stock rebuilt from genesis.",
+   "tr": "<b>Kapsam:</b> 0. bloktan 979.414 numaralı bloğa kadar 1000 sats veya daha büyük her çıktı; akışlar 2014–2025; stok başlangıç bloğundan yeniden kurulur."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Turnover of outputs, not of people; one operator moving a working balance many times raises a band&#x27;s turnover; bands are fixed in sats, so their dollar value drifts with the price.",
+   "tr": "<b>Sınırlılıklar:</b> İnsanların değil çıktıların devir hızı; bir işletmecinin çalışma bakiyesini defalarca taşıması bandın devir hızını artırır; bantlar sats cinsinden sabittir, bu yüzden dolar değerleri fiyatla kayar."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>Bilinen hassasiyetler:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Count turnover (count-turnover-by-band) gives the same ordering of bands.",
+   "tr": "Sayı devir hızı (count-turnover-by-band) bantların aynı sıralamasını verir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>Alternatif tanımlar:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "count-turnover-by-band",
+   "tr": "count-turnover-by-band"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "<b>Tanıtan:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [Büyük coin'ler daha çok harcandı, ama son zamanlarda fark azaldı]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "Kullanıldığı yer: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [Büyük coin'ler daha çok harcandı, ama son zamanlarda fark azaldı]"
+  },
+  {
+   "kind": "text",
+   "en": "Count turnover by output size band",
+   "tr": "Çıktı boyut bandına göre sayı devir hızı"
+  },
+  {
+   "kind": "text",
+   "en": "<code>count-turnover-by-band</code> · version 1, December 11, 2026 · times per year",
+   "tr": "<code>count-turnover-by-band</code> · sürüm 1, 11 Aralık 2026 · yılda kez"
+  },
+  {
+   "kind": "text",
+   "en": "As value turnover by output size band, with numbers of outputs instead of sats: outputs used up per year over the mean of the band&#x27;s yearly average daily number of unspent outputs.",
+   "tr": "Çıktı tutarı aralığına göre değer devir hızıyla aynı yöntem kullanılır, ancak sats yerine çıktılar sayılır: yıllık harcanan çıktı sayısı, o aralıktaki yıllık ortalama günlük harcanmamış çıktı sayılarının ortalamasına bölünür."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> (outputs used up per year) ÷ mean yearly average daily number of unspent outputs in the band",
+   "tr": "<b>Formül:</b> (yılda tüketilen çıktılar) ÷ banttaki yıllık ortalama günlük harcanmamış çıktı sayısının ortalaması"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Mean yearly average daily number of unspent outputs in the band",
+   "tr": "<b>Formül:</b> (yıllık harcanan çıktı sayısı) ÷ (aralıktaki yıllık ortalama günlük harcanmamış çıktı sayılarının ortalaması)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> As value-turnover-by-band.",
+   "tr": "<b>Kapsam:</b> value-turnover-by-band ile aynı."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Each output counts once whatever its value; dust and spam waves move it.",
+   "tr": "<b>Sınırlılıklar:</b> Her çıktı değeri ne olursa olsun bir kez sayılır; toz çıktı ve spam dalgaları onu oynatır."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>Alternatif tanımlar:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "value-turnover-by-band",
+   "tr": "value-turnover-by-band"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "<b>Tanıtan:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [Büyük coin'ler daha çok harcandı, ama son zamanlarda fark azaldı]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "Kullanıldığı yer: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [Büyük coin'ler daha çok harcandı, ama son zamanlarda fark azaldı]"
+  },
+  {
+   "kind": "text",
+   "en": "Mean age at spending",
+   "tr": "Harcanma anındaki ortalama yaş"
+  },
+  {
+   "kind": "text",
+   "en": "<code>age-at-spending</code> · version 1, December 11, 2026 · days",
+   "tr": "<code>age-at-spending</code> · sürüm 1, 11 Aralık 2026 · gün"
+  },
+  {
+   "kind": "text",
+   "en": "For outputs used up in a period, the mean of (spending block height minus creating block height), each output weighted equally, divided by 144 blocks per day.",
+   "tr": "Bir dönemde tüketilen çıktılar için, (harcama bloğu yüksekliği eksi oluşturan blok yüksekliği) ortalaması; her çıktı eşit ağırlıklı, günde 144 bloğa bölünür."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> mean(spending height − creating height) ÷ 144",
+   "tr": "<b>Formül:</b> mean(harcama yüksekliği − oluşturma yüksekliği) ÷ 144"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Outputs used up in the period (equal weights)",
+   "tr": "<b>Payda:</b> Dönemde tüketilen çıktılar (eşit ağırlıklar)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> As value-turnover-by-band.",
+   "tr": "<b>Kapsam:</b> value-turnover-by-band ile aynı."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> A mean only (the scan keeps a daily sum per band, no distribution); 144 blocks a day is an approximation.",
+   "tr": "<b>Sınırlılıklar:</b> Yalnızca bir ortalama (tarama bant başına günlük bir toplam tutar, dağılım tutmaz); günde 144 blok bir yaklaşıktır."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>Alternatif tanımlar:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Median age at spending (needs a per-output scan, not computed).",
+   "tr": "Harcanma anındaki medyan yaş (çıktı başına tarama gerektirir, hesaplanmadı)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "<b>Tanıtan:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [Büyük coin'ler daha çok harcandı, ama son zamanlarda fark azaldı]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "Kullanıldığı yer: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [Büyük coin'ler daha çok harcandı, ama son zamanlarda fark azaldı]"
+  },
+  {
+   "kind": "text",
+   "en": "Blocks per day in a difficulty period",
+   "tr": "Bir zorluk döneminde günlük blok sayısı"
+  },
+  {
+   "kind": "text",
+   "en": "<code>blocks-per-day-period</code> · version 1, December 13, 2026 · blocks per day",
+   "tr": "<code>blocks-per-day-period</code> · sürüm 1, 13 Aralık 2026 · günde blok"
+  },
+  {
+   "kind": "text",
+   "en": "For a complete 2,016-block difficulty period: 2,015 block intervals divided by the span in days from the first to the last block&#x27;s timestamp.",
+   "tr": "Tamamlanmış 2016 bloklu bir zorluk dönemi için: 2015 blok aralığı, ilk bloğun zaman damgasından sonuncusununkine kadar gün cinsinden süreye bölünür."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> 2015 / ((t_last − t_first) / 86400)",
+   "tr": "<b>Formül:</b> 2015 / ((t_last − t_first) / 86400)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> One complete difficulty period (2,016 blocks)",
+   "tr": "<b>Payda:</b> Tamamlanmış bir zorluk dönemi (2016 blok)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every complete difficulty period from block 1; periods with a non-positive time span or fewer than 100 blocks with at least two transactions are dropped.",
+   "tr": "<b>Kapsam:</b> 1. bloktan itibaren tamamlanmış her zorluk dönemi; süresi pozitif olmayan veya en az iki işlemi olan 100'den az bloğa sahip dönemler çıkarılır."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Block timestamps are set by miners and can be out of order by up to about two hours; small against a two-week span. Measures the pace of blocks, not capacity actually used.",
+   "tr": "<b>Sınırlılıklar:</b> Blok zaman damgalarını madenciler belirler. Zaman damgaları blok sırasına uymayabilir; aradaki fark yaklaşık iki saate kadar çıkabilir. Bu fark iki haftalık bir süreye göre küçüktür. Ölçüt, fiilen kullanılan kapasiteyi değil, blokların oluşma hızını ölçer."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>",
+   "tr": "<b>Tanıtan:</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a> [Bitcoin bazen yavaş çalıştı. Bu olunca ücretler yükseldi mi?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>",
+   "tr": "Kullanıldığı yer: <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a> [Bitcoin bazen yavaş çalıştı. Bu olunca ücretler yükseldi mi?]"
+  },
+  {
+   "kind": "text",
+   "en": "Period fee-rate percentile (median over blocks)",
+   "tr": "Dönem ücret oranı yüzdelik dilimi (bloklar üzerinde medyan)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>period-fee-rate-percentile</code> · version 1, December 13, 2026 · sats per virtual byte",
+   "tr": "<code>period-fee-rate-percentile</code> · sürüm 1, 13 Aralık 2026 · sanal bayt başına sats"
+  },
+  {
+   "kind": "text",
+   "en": "For a difficulty period and percentile q in {10, 50, 90}: the median, over the period&#x27;s blocks with at least two transactions, of each block&#x27;s q-th percentile fee rate over all its transactions (getblockstats).",
+   "tr": "Bir zorluk dönemi ve yüzdelik dilim q ∈ {10, 50, 90} için: dönemin en az iki işlemi olan blokları üzerinde, her bloğun tüm işlemleri arasındaki q. yüzdelik ücret oranının medyanı (getblockstats)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> median_blocks( feerate_percentile_q(block) )",
+   "tr": "<b>Formül:</b> median_blocks( feerate_percentile_q(block) )"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Blocks in the period with at least two transactions",
+   "tr": "<b>Payda:</b> Dönemde en az iki işlemi olan bloklar"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every complete difficulty period from block 1 to 979,892.",
+   "tr": "<b>Kapsam:</b> 1. bloktan 979.892. bloğa kadar tamamlanmış her zorluk dönemi."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Fee rates offered per unit of block space inside each block, not what any user paid in total; percentiles are over transactions, not weighted by size.",
+   "tr": "<b>Sınırlılıklar:</b> Her blok içinde blok alanı birimi başına teklif edilen ücret oranları, herhangi bir kullanıcının toplamda ne ödediği değil; yüzdelik dilimler işlemler üzerindendir, boyuta göre ağırlıklandırılmaz."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>",
+   "tr": "<b>Tanıtan:</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a> [Bitcoin bazen yavaş çalıştı. Bu olunca ücretler yükseldi mi?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>",
+   "tr": "Kullanıldığı yer: <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a> [Bitcoin bazen yavaş çalıştı. Bu olunca ücretler yükseldi mi?]"
+  },
+  {
+   "kind": "text",
+   "en": "Last-day slowdown before a difficulty reset",
+   "tr": "Zorluk sıfırlamasından önceki son gün yavaşlaması"
+  },
+  {
+   "kind": "text",
+   "en": "<code>difficulty-reset-last-day-excess</code> · version 1, December 17, 2026 · log ratio (per period)",
+   "tr": "<code>difficulty-reset-last-day-excess</code> · sürüm 1, 17 Aralık 2026 · log oranı (dönem başına)"
+  },
+  {
+   "kind": "text",
+   "en": "For one difficulty period: ln of the time its last 144 block intervals took, minus a straight line through the five previous one-day windows (in logs) evaluated at the last window; minus the same quantity for window 7 from windows 2 to 6 (placebo).",
+   "tr": "Bir zorluk dönemi için, son 144 blok aralığının toplam süresinin doğal logaritması alınır. Bundan, önceki beş bir günlük pencerenin logaritmik sürelerine dayanan doğrunun son pencereye karşılık gelen değeri çıkarılır. Ardından, 2–6. pencereler esas alınarak 7. pencere için aynı biçimde hesaplanan fark çıkarılır (plasebo)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> ln T14 − line(ln T9..T13)(14) − [ln T7 − line(ln T2..T6)(7)]",
+   "tr": "<b>Formül:</b> ln T14 − line(ln T9..T13)(14) − [ln T7 − line(ln T2..T6)(7)]"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Difficulty periods 16 to 485 (blocks 32,256 to 979,776; December 30, 2009 to December 12, 2026); even periods confirmatory, odd exploratory.",
+   "tr": "<b>Kapsam:</b> 16. ile 485. arası zorluk dönemleri (32.256. ile 979.776. bloklar; 30 Aralık 2009'dan 12 Aralık 2026'ya); çift dönemler doğrulayıcı, tek dönemler keşif amaçlı."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Computing power inferred from random block times; network-wide, so offsetting behaviour by different miners is invisible.",
+   "tr": "<b>Sınırlılıklar:</b> Hesaplama gücü rastgele blok sürelerinden çıkarılır; ağ geneli olduğu için farklı madencilerin dengeleyici davranışları görünmez."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>",
+   "tr": "<b>Tanıtan:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a> [Bitcoin'in madencileri onu birlikte yavaşlatabilirdi. Yavaşlattılar mı?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>",
+   "tr": "Kullanıldığı yer: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a> [Bitcoin'in madencileri onu birlikte yavaşlatabilirdi. Yavaşlattılar mı?]"
+  },
+  {
+   "kind": "text",
+   "en": "Forward shift of the last timestamp before a difficulty reset",
+   "tr": "Zorluk sıfırlamasından önceki son zaman damgasının ileri kayması"
+  },
+  {
+   "kind": "text",
+   "en": "<code>difficulty-reset-timestamp-shift</code> · version 1, December 17, 2026 · seconds (per period)",
+   "tr": "<code>difficulty-reset-timestamp-shift</code> · sürüm 1, 17 Aralık 2026 · saniye (dönem başına)"
+  },
+  {
+   "kind": "text",
+   "en": "For one difficulty period with last block h: ((t_h − t_{h−1}) − (t_{h+1} − t_h) ÷ r) ÷ 2, r the retarget ratio from the consensus rule; minus the same unscaled quantity averaged over the period&#x27;s other blocks.",
+   "tr": "Son bloğu h olan bir zorluk dönemi için: ((t_h − t_{h−1}) − (t_{h+1} − t_h) ÷ r) ÷ 2, r konsensüs kuralından gelen yeniden ayarlama oranıdır; eksi dönemin diğer bloklarında ortalaması alınmış aynı ölçeklenmemiş nicelik."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> S − mean_j ((t_j − t_{j−1}) − (t_{j+1} − t_j)) ÷ 2",
+   "tr": "<b>Formül:</b> S − mean_j ((t_j − t_{j−1}) − (t_{j+1} − t_j)) ÷ 2"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Difficulty periods 16 to 485 (blocks 32,256 to 979,776; December 30, 2009 to December 12, 2026); even periods confirmatory, odd exploratory.",
+   "tr": "<b>Kapsam:</b> 16. ile 485. arası zorluk dönemleri (32.256. ile 979.776. bloklar; 30 Aralık 2009'dan 12 Aralık 2026'ya); çift dönemler doğrulayıcı, tek dönemler keşif amaçlı."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Header timestamps can differ from true time by up to about two hours; network-wide average.",
+   "tr": "<b>Sınırlılıklar:</b> Başlık zaman damgaları gerçek zamandan yaklaşık iki saate kadar farklı olabilir; ağ geneli ortalama."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>",
+   "tr": "<b>Tanıtan:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a> [Bitcoin'in madencileri onu birlikte yavaşlatabilirdi. Yavaşlattılar mı?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>",
+   "tr": "Kullanıldığı yer: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a> [Bitcoin'in madencileri onu birlikte yavaşlatabilirdi. Yavaşlattılar mı?]"
+  },
+  {
+   "kind": "text",
+   "en": "Six-confirmation bunching (W)",
+   "tr": "Altı onay yığılması (W)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>six-confirmation-bunching</code> · version 1, December 29, 2026 · percentage points",
+   "tr": "<code>six-confirmation-bunching</code> · sürüm 1, 29 Aralık 2026 · yüzde puan"
+  },
+  {
+   "kind": "text",
+   "en": "For each year (or month): the excess of coin spends at ages six and seven blocks over the counts the neighbouring ages five and eight predict, E67 = (n6 + n7) / (e6 + e7) - 1 with e6 = n5^(2/3) n8^(1/3) and e7 = n5^(1/3) n8^(2/3), minus the mean of the same single-age excess at placebo ages 4, 9, 10 and 11 (W), in percentage points.",
+   "tr": "Her yıl (veya ay) için, altı ve yedi blok yaşındaki coin’lerin toplam harcanma sayısının, beş ve sekiz blok yaşındaki coin’lerin harcanma sayılarından tahmin edilen toplama göre oransal fazlası hesaplanır: E67 = (n6 + n7) / (e6 + e7) - 1; burada e6 = n5^(2/3) n8^(1/3) ve e7 = n5^(1/3) n8^(2/3). Bundan, plasebo olarak kullanılan 4, 9, 10 ve 11 blok yaşlarının her biri için aynı şekilde hesaplanan oransal fazlaların ortalaması çıkarılır. Sonuç W, yüzde puan cinsinden ifade edilir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> W = 100 * [ (n6 + n7) / (n5^(2/3) n8^(1/3) + n5^(1/3) n8^(2/3)) - 1 ] - mean_{k in 4,9,10,11} 100 * [ n_k / e_k - 1 ]",
+   "tr": "<b>Formül:</b> W = 100 * [ (n6 + n7) / (n5^(2/3) n8^(1/3) + n5^(1/3) n8^(2/3)) - 1 ] - mean_{k in 4,9,10,11} 100 * [ n_k / e_k - 1 ]"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Counts the neighbouring ages predict (geometric interpolation between ages 5 and 8)",
+   "tr": "<b>Payda:</b> Komşu çıktı yaşları için gözlenen harcanma sayılarından tahmin edilen sayılar (5 ve 8 blokluk yaşlardaki harcanma sayıları arasında geometrik ara değerleme)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Monthly and yearly, January 2015 to November 2026, every spend of an earlier output outside the 1-in-100 discovery sample, ages 0 to 24 blocks.",
+   "tr": "<b>Kapsam:</b> Ocak 2015’ten Kasım 2026’ya kadar aylık ve yıllık. 1/100’lük keşif örneklemi dışında, daha önce oluşturulmuş ve harcandığında 0 ile 24 blok yaşında olan çıktıların tüm harcanma olayları."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Spends, not decisions; depends on the baseline (a second baseline sits 3 to 4 points lower in 2022-25); one large automated spender can create bunching; coin value is not payment value.",
+   "tr": "<b>Sınırlılıklar:</b> Ölçüt, kararları değil, coin’lerin harcanma olaylarını esas alır. Sonuç referans hesabına bağlıdır (ikinci bir referans hesabı 2022-25 döneminde 3 ila 4 yüzde puan daha düşük sonuç verir). Yüksek hacimli tek bir otomatik harcama sistemi yığılma yaratabilir. Coin değeri, ödeme değeri değildir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/\">After an hour, was bitcoin spent more often than usual?</a>",
+   "tr": "<b>Tanıtan:</b> <a href=\"/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/\">After an hour, was bitcoin spent more often than usual?</a> [Bir saat sonra bitcoin olağandan sık mı harcandı?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/\">After an hour, was bitcoin spent more often than usual?</a>",
+   "tr": "Kullanıldığı yer: <a href=\"/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/\">After an hour, was bitcoin spent more often than usual?</a> [Bir saat sonra bitcoin olağandan sık mı harcandı?]"
+  },
+  {
+   "kind": "text",
+   "en": "Round in a currency, net of chance (mask-aware)",
+   "tr": "Bir para biriminde yuvarlak, şansa göre düzeltilmiş (maske farkındalıklı)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>round-currency-net-masked</code> · version 1, December 19, 2026 · percentage points of eligible outputs",
+   "tr": "<code>round-currency-net-masked</code> · sürüm 1, 19 Aralık 2026 · uygun çıktı payındaki fark (yüzde puan)"
+  },
+  {
+   "kind": "text",
+   "en": "For a currency and size bins, the sum over UTC days and round amounts (1, 2, 2.5 or 5 × 10ⁿ units at the day&#x27;s closing bitcoin price and ECB reference rate) of outputs within ±1% (log-symmetric) of the round amount minus the expected count (outputs in the bands 3–5% either side times the ratio of usable near to background widths), divided by all eligible outputs (at least 1,000 sats, not OP_RETURN) in the same bins. For currencies other than the US dollar, outputs within 5% of a round dollar amount and multiples of 0.001 BTC are set aside first and the bands masked to match.",
+   "tr": "Bir para birimi ve boyut kutuları için, UTC günleri ve yuvarlak tutarlar (günün kapanış bitcoin fiyatı ve AMB referans kuruyla 1, 2, 2,5 veya 5 × 10ⁿ birim) üzerinden toplam: yuvarlak tutarın ±1% (log-simetrik) içindeki çıktılar eksi beklenen sayı (her iki yandaki 3–5% bantlardaki çıktılar çarpı kullanılabilir yakın genişliğin arka plan genişliğine oranı), aynı kutulardaki tüm uygun çıktılara (en az 1000 sats, OP_RETURN değil) bölünür. ABD doları dışındaki para birimleri için, yuvarlak bir dolar tutarının 5% içindeki ve 0,001 BTC'nin katı olan çıktılar önce ayrılır ve bantlar buna uygun maskelenir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> Σ_days,round points (near(±1%) − background(3–5% either side) × usable near ÷ background width) ÷ eligible outputs",
+   "tr": "<b>Formül:</b> Σ_gün,yuvarlak noktalar (near(±1%) − background(her iki yanda 3–5%) × kullanılabilir yakın ÷ arka plan genişliği) ÷ uygun çıktılar"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> All eligible outputs (1,000 sats or more, not OP_RETURN) in the size bin",
+   "tr": "<b>Payda:</b> Boyut kutusundaki tüm uygun çıktılar (1000 sats veya daha fazla, OP_RETURN değil)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Blocks 610,000 to 979,414 (January 1, 2020 to November 30, 2026), outside the 1-in-100 discovery sample; days with a closing price and an ECB reference rate.",
+   "tr": "<b>Kapsam:</b> 610.000. ile 979.414. bloklar (1 Ocak 2020'den 30 Kasım 2026'ya), 1/100 keşif örneğinin dışında; kapanış fiyatı ve AMB referans kuru olan günler."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Outputs, not payments; a net excess over chance, not a count; dollar-lookalike masking removes part of each currency&#x27;s window, which the expected count corrects for.",
+   "tr": "<b>Sınırlılıklar:</b> Ödemeler değil, çıktılar ölçülür. Sonuç bir sayım değil, rastlantıyla beklenenin üzerindeki net fazlalıktır. Dolar cinsinden yuvarlak tutarlara benzeyen çıktılar maskelendiğinde her para biriminin ölçüm penceresinin bir bölümü dışarıda kalır; beklenen sayı bu kaybı hesaba katar."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>Bilinen hassasiyetler:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Weekdays only and published-rate days only leave the dollar results unchanged.",
+   "tr": "Yalnızca hafta içi günler ve yalnızca yayımlanmış kur günleri dolar sonuçlarını değiştirmez."
+  },
+  {
+   "kind": "text",
+   "en": "Unmasked estimators inflate currencies near round ratios to the dollar (euro, Swiss franc, pound).",
+   "tr": "Maskeleme yapmayan tahmin yöntemleri, dolarla kuru yuvarlak bir orana yakın olan para birimleri (euro, İsviçre frangı, sterlin) için yuvarlak tutar payını olduğundan yüksek tahmin eder."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>Alternatif tanımlar:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "round-usd-net (dollars only, unmasked; Is anything priced in bitcoin, or is it all dollars?)",
+   "tr": "round-usd-net (yalnızca dolar, maskesiz; Bitcoin'de bir şey fiyatlanıyor mu, yoksa her şey dolar mı?)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a>",
+   "tr": "<b>Tanıtan:</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a> [Bitcoin tutarları yuvarlak dolar rakamlarına denk geliyor mu?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a>",
+   "tr": "Kullanıldığı yer: <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a> [Bitcoin tutarları yuvarlak dolar rakamlarına denk geliyor mu?]"
+  },
+  {
+   "kind": "text",
+   "en": "Size bin of a round amount (dollars)",
+   "tr": "Yuvarlak tutarın boyut kutusu (dolar)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>round-amount-size-bin-usd</code> · version 1, December 19, 2026 · bin",
+   "tr": "<code>round-amount-size-bin-usd</code> · sürüm 1, 19 Aralık 2026 · kutu"
+  },
+  {
+   "kind": "text",
+   "en": "The dollar value of the round amount at the day&#x27;s close: under $3,000; $3,000 to $10,000; $10,000 to $30,000; $30,000 or more. Denominators use the same bins applied to each output&#x27;s own dollar value.",
+   "tr": "Yuvarlak tutarın günün kapanışındaki dolar değeri: 3000 $ altı; 3000 $ ile 10.000 $ arası; 10.000 $ ile 30.000 $ arası; 30.000 $ veya üstü. Paydalar, her çıktının kendi dolar değerine uygulanan aynı kutuları kullanır."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> round amount × close_usd, binned &lt;3,000; 3,000–10,000; 10,000–30,000; ≥30,000 dollars",
+   "tr": "<b>Formül:</b> yuvarlak tutar × close_usd, kutular &lt;3000; 3000–10.000; 10.000–30.000; ≥30.000 dolar"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> As round-currency-net-masked.",
+   "tr": "<b>Kapsam:</b> round-currency-net-masked ile aynı."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Numerators use the round amount&#x27;s dollar value, denominators each output&#x27;s own; the two differ by up to 1%.",
+   "tr": "<b>Sınırlılıklar:</b> Paylar için yuvarlak tutarın dolar değeri, paydalar için her çıktının kendi dolar değeri esas alınır. Bu iki dolar değeri en fazla %1 farklı olabilir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>Alternatif tanımlar:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "size-class-output-usd",
+   "tr": "size-class-output-usd"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a>",
+   "tr": "<b>Tanıtan:</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a> [Bitcoin tutarları yuvarlak dolar rakamlarına denk geliyor mu?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a>",
+   "tr": "Kullanıldığı yer: <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a> [Bitcoin tutarları yuvarlak dolar rakamlarına denk geliyor mu?]"
+  },
+  {
+   "kind": "text",
+   "en": "Revealed multisig share by coin size",
+   "tr": "Coin boyutuna göre ortaya çıkan çoklu imza payı"
+  },
+  {
+   "kind": "text",
+   "en": "<code>revealed-multisig-share-by-coin-size</code> · version 1, December 29, 2026 · share of spends",
+   "tr": "<code>revealed-multisig-share-by-coin-size</code> · sürüm 1, 29 Aralık 2026 · harcamaların payı"
+  },
+  {
+   "kind": "text",
+   "en": "For each period and coin-size band: the share of inputs of single-input (one-coin) transactions whose revealed spending script is classified as multisig (2-of-2, 2-of-3 or other m-of-n patterns) by the frozen spend classifier. Bands by the input&#x27;s value in bitcoin: under 0.01, 0.01–0.1, 0.1–1, 1–10, 10–100, 100+. Count-weighted.",
+   "tr": "Her dönem ve coin boyutu bandı için: tek girdili (tek coin'li) işlemlerin girdilerinden, ortaya çıkan harcama betiği dondurulmuş harcama sınıflandırıcısı tarafından çoklu imza (2-of-2, 2-of-3 veya diğer m-of-n desenleri) olarak sınıflandırılanların payı. Bantlar girdinin bitcoin cinsinden değerine göre: 0,01 altı, 0,01–0,1, 0,1–1, 1–10, 10–100, 100+. Sayı ağırlıklı."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> share(b, era) = #single-input spends in band b revealing multisig / #single-input spends in band b",
+   "tr": "<b>Formül:</b> share(b, era) = b aralığında çoklu imza koşulunun açığa çıktığı tek girdili harcanma olaylarının sayısı / b aralığındaki tüm tek girdili harcanma olaylarının sayısı"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Single-input spends (inputs of one-coin transactions) in that coin-size band and period",
+   "tr": "<b>Payda:</b> O coin boyutu bandı ve dönemdeki tek girdili harcamalar (tek coin'li işlemlerin girdileri)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Spends from January 1, 2013 to December 17, 2025, about 99 in 100 transactions (those outside the 1-in-100 discovery sample); four periods.",
+   "tr": "<b>Kapsam:</b> 1 Ocak 2013’ten 17 Aralık 2025’e kadar, 1/100’lük keşif örnekleminin dışında kalan işlemlerdeki harcanma olayları (her 100 işlemin yaklaşık 99’u); dört dönem."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Reads the written lock pattern, not how many keys signed; Taproot can hide multisig spends (most in 2023–25); a coin is not a holding and only spent coins are seen.",
+   "tr": "<b>Sınırlılıklar:</b> Yazılı kilit desenini okur, kaç anahtarın imzaladığını değil; Taproot çoklu imza harcamalarını gizleyebilir (en çok 2023–25'te); bir coin bir varlık değildir ve yalnızca harcanmış coin'ler görülür."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>Bilinen hassasiyetler:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "2-of-2 not counted",
+   "tr": "2-of-2 sayılmadı"
+  },
+  {
+   "kind": "text",
+   "en": "value-weighted",
+   "tr": "değer ağırlıklı"
+  },
+  {
+   "kind": "text",
+   "en": "Taproot ceiling",
+   "tr": "Taproot tavanı"
+  },
+  {
+   "kind": "text",
+   "en": "dollar bands",
+   "tr": "dolar bantları"
+  },
+  {
+   "kind": "text",
+   "en": "spends of several coins",
+   "tr": "birkaç coin'in harcamaları"
+  },
+  {
+   "kind": "text",
+   "en": "P2WSH only",
+   "tr": "yalnızca P2WSH"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a>",
+   "tr": "<b>Tanıtan:</b> <a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a> [Büyük Bitcoin coin'lerinin kilitlerinde daha çok anahtar var mı?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a>",
+   "tr": "Kullanıldığı yer: <a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a> [Büyük Bitcoin coin'lerinin kilitlerinde daha çok anahtar var mı?]"
+  },
+  {
+   "kind": "text",
+   "en": "Fee share to held share, by coin size",
+   "tr": "Coin boyutuna göre ücret payının tutulan paya oranı"
+  },
+  {
+   "kind": "text",
+   "en": "<code>fee-share-to-held-share-ratio-by-coin-size</code> · version 1, December 24, 2026 · ratio",
+   "tr": "<code>fee-share-to-held-share-ratio-by-coin-size</code> · sürüm 1, 24 Aralık 2026 · oran"
+  },
+  {
+   "kind": "text",
+   "en": "For each calendar year: the share of the year&#x27;s transaction fees assigned to coins under 0.01 bitcoin, divided by those coins&#x27; time-weighted share of all bitcoin held. Each transaction&#x27;s fee is split across the coins it spends in proportion to their value; held value is counted at the end of every block of the year and averaged over the year&#x27;s blocks.",
+   "tr": "Her takvim yılı için, yılın işlem ücretlerinden 0,01 bitcoin’in altındaki coin’lere atanan pay, bu coin’lerin harcanmamış toplam bitcoin içindeki zamana göre ağırlıklandırılmış değer payına bölünür. Her işlemin ücreti, işlemde harcanan coin’lere değerleriyle orantılı olarak dağıtılır. Harcanmamış coin’lerdeki değer her bloğun sonunda hesaplanır ve yılın blokları üzerinden ortalaması alınır."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> R = (fees assigned to coins under 0.01 BTC ÷ all fees) ÷ (time-weighted value held in coins under 0.01 BTC ÷ all value held)",
+   "tr": "<b>Formül:</b> R = (0,01 BTC’nin altındaki coin’lere atanan ücretler ÷ tüm ücretler) ÷ (0,01 BTC’nin altındaki coin’lerde bulunan, zamana göre ağırlıklandırılmış değer ÷ harcanmamış coin’lerde bulunan toplam değer)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> All fees of non-coinbase transactions in the year, and all bitcoin held in unspent coins, averaged over the year&#x27;s blocks",
+   "tr": "<b>Payda:</b> Birinci payda, yıl içindeki coinbase dışı işlemlerin toplam ücretidir. İkinci payda, harcanmamış coin’lerde bulunan toplam bitcoin miktarının yılın blokları üzerinden alınan ortalamasıdır."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block from 0 to 980,955 (December 20, 2026); table from 2015; five test years 2018, 2020, 2022, 2024 and 2025.",
+   "tr": "<b>Kapsam:</b> 0'dan 980.955'e (20 Aralık 2026) her blok; 2015'ten tablo; beş test yılı 2018, 2020, 2022, 2024 ve 2025."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> A coin is not an owner and a fee belongs to a transaction; the fee side counts spending while the holding side counts sitting, so the ratio is not a fee bill per person.",
+   "tr": "<b>Sınırlılıklar:</b> Bir coin sahibini temsil etmez; ücret ise bir işleme aittir. Ücret payı, harcanan coin’lere atanan ücretlere; değer payı, harcanmamış coin’lerde bulunan bitcoin’e dayanır. Dolayısıyla oran, kişi başına düşen bir ücret tutarı değildir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>Bilinen hassasiyetler:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "equal split of each fee across inputs",
+   "tr": "her ücretin girdilere eşit bölünmesi"
+  },
+  {
+   "kind": "text",
+   "en": "freshly mined coins left out of holdings",
+   "tr": "yeni madenle çıkarılan coin'lerin tutulandan çıkarılması"
+  },
+  {
+   "kind": "text",
+   "en": "size line at 0.001 or 0.1 bitcoin",
+   "tr": "0,001 veya 0,1 bitcoin'de boyut çizgisi"
+  },
+  {
+   "kind": "text",
+   "en": "year-end holdings instead of the average",
+   "tr": "ortalama yerine yıl sonu tutulanlar"
+  },
+  {
+   "kind": "text",
+   "en": "top 1% of fee-paying blocks dropped",
+   "tr": "ücret ödeyen blokların ilk %1'i çıkarıldı"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a>",
+   "tr": "<b>Tanıtan:</b> <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a> [Bitcoin'de küçük coin'ler değerlerinden çok daha fazla ücret taşıyor]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a>",
+   "tr": "Kullanıldığı yer: <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a> [Bitcoin'de küçük coin'ler değerlerinden çok daha fazla ücret taşıyor]"
+  },
+  {
+   "kind": "text",
+   "en": "Share of coins costing more to add than they hold",
+   "tr": "Eklenmesi tuttuklarından pahalıya gelen coin'lerin payı"
+  },
+  {
+   "kind": "text",
+   "en": "<code>share-of-coins-costing-more-than-they-hold</code> · version 1, December 24, 2026 · share of coins",
+   "tr": "<code>share-of-coins-costing-more-than-they-hold</code> · sürüm 1, 24 Aralık 2026 · coin'lerin payı"
+  },
+  {
+   "kind": "text",
+   "en": "For each signature type and fee rate: the share of coins whose value is at most the fee for adding one input of that type to a transaction (fee rate times input virtual size), counted from the unspent-output set at one block, with each coin priced at one fixed fee rate; also the share of all bitcoin those coins hold, and the share newly past that line compared with every coin priced as Taproot or at its own current type.",
+   "tr": "Her imza türü ve ücret oranı için, değeri o türden bir girdiyi işleme ekleme ücretini aşmayan coin’lerin payı hesaplanır (ücret oranı × girdinin sanal boyutu). Hesap, belirli bir bloktaki harcanmamış çıktı kümesine dayanır ve her coin’e tek bir sabit ücret oranı uygulanır. Ayrıca, bu coin’lerde bulunan bitcoin’in tüm harcanmamış bitcoin içindeki payı ve her coin’in Taproot türünde veya kendi mevcut türünde fiyatlandığı referans hesaba kıyasla eşiğin kapsadığı gruba yeni giren coin’lerin payı hesaplanır."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> share(scheme, fee rate) = #coins with value &lt;= fee rate x input virtual size / #coins at the snapshot (coins inside a value band placed evenly on a log scale)",
+   "tr": "<b>Formül:</b> share(scheme, fee rate) = değeri &lt;= fee rate x input virtual size olan coin’lerin sayısı / anlık kayıttaki coin’lerin sayısı (bir değer aralığındaki coin’ler logaritmik ölçekte eşit aralıklarla yerleştirilir)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> All coins (unspent outputs, zero-value ones included) at the snapshot block",
+   "tr": "<b>Payda:</b> Anlık görüntü bloğundaki tüm coin'ler (harcanmamış çıktılar, sıfır değerliler dahil)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> The unspent-output set at block 979,536 (December 10, 2026) and block 980,538; seven signature types; fee rates of 1, 5, 20 and 100 sats per unit of size.",
+   "tr": "<b>Kapsam:</b> 979.536. bloktaki (10 Aralık 2026) ve 980.538. bloktaki harcanmamış çıktı kümesi; yedi imza türü; boyut birimi başına 1, 5, 20 ve 100 sats ücret oranları."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> The marginal input cost of one more input, not the cost of spending a coin alone; one fixed fee price; draft signature sizes and an assumed spend layout; a coin is not an owner.",
+   "tr": "<b>Sınırlılıklar:</b> Bir girdi daha eklemenin marjinal girdi maliyeti, bir coin'i tek başına harcamanın maliyeti değil; tek sabit ücret fiyatı; taslak imza boyutları ve varsayılan bir harcama düzeni; bir coin bir sahip değildir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>Bilinen hassasiyetler:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "input sizes counted literally (Amendment 1)",
+   "tr": "girdi boyutları harfi harfine sayıldı (Değişiklik 1)"
+  },
+  {
+   "kind": "text",
+   "en": "a second coin set 1,002 blocks later",
+   "tr": "1002 blok sonra ikinci bir coin kümesi"
+  },
+  {
+   "kind": "text",
+   "en": "exact counts at the cutoffs",
+   "tr": "kesim noktalarında kesin sayılar"
+  },
+  {
+   "kind": "text",
+   "en": "own-type baseline",
+   "tr": "kendi türüne göre taban çizgisi"
+  },
+  {
+   "kind": "text",
+   "en": "fee rate",
+   "tr": "ücret oranı"
+  },
+  {
+   "kind": "text",
+   "en": "coins of 1,000 sats or more only",
+   "tr": "yalnızca 1000 sats veya daha büyük coin'ler"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>",
+   "tr": "<b>Tanıtan:</b> <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a> [Yeni Bitcoin imzaları küçük coin'lerin değerinden fazlaya mı mal olur?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>",
+   "tr": "Kullanıldığı yer: <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a> [Yeni Bitcoin imzaları küçük coin'lerin değerinden fazlaya mı mal olur?]"
+  }
+ ]
+}
