@@ -114,7 +114,7 @@
     }
    ],
    "note": "Same dollar bands as size-class-output-usd, applied to whole transactions rather than single outputs.",
-   "introduced_by": "why-bitcoin-fees-weigh-more-on-small-transactions",
+   "introduced_by": "bitcoin-fees-weigh-most-on-small-transactions",
    "coverage": "Every block to 979,414; annual results 2012 to 2025; non-coinbase transactions with at least one output of 1,000 sats or more (OP_RETURN excluded), on UTC days with a closing price.",
    "limitations": "Change is included, so a payment and its change count together; a batch is classed by its total; values truncated to whole dollars.",
    "sensitivities": [],
@@ -157,7 +157,7 @@
      "spec_sha256": "10e3feafe9be303c26b531c22cc28a41d58ba3c7c648bd9c70bab5b3d06a2d7b"
     }
    ],
-   "introduced_by": "why-bitcoin-fees-weigh-more-on-small-transactions",
+   "introduced_by": "bitcoin-fees-weigh-most-on-small-transactions",
    "coverage": "Every block to 979,414; annual results 2012 to 2025; non-coinbase transactions with at least one output of 1,000 sats or more (OP_RETURN excluded), on UTC days with a closing price.",
    "limitations": "Value-weighted, so large transactions in a class dominate it; change raises recorded value; truncation to whole dollars raises the rate slightly.",
    "sensitivities": [
@@ -182,7 +182,7 @@
      "spec_sha256": "185faffbdfa33615a1f6a0c6219fa6a955486b35f42b7fe4ea28fb6c493a5fe6"
     }
    ],
-   "introduced_by": "why-bitcoin-fees-weigh-more-on-small-transactions",
+   "introduced_by": "bitcoin-fees-weigh-most-on-small-transactions",
    "coverage": "Every block to 979,414; annual results 2012 to 2025; non-coinbase transactions with at least one output of 1,000 sats or more (OP_RETURN excluded), on UTC days with a closing price.",
    "limitations": "A threshold measure: says nothing about how far above 1% the fee is.",
    "sensitivities": [],
@@ -567,67 +567,42 @@
    "alternatives": []
   },
   {
-   "id": "merge-count-fee-elasticity",
-   "name": "Merge count fee elasticity",
-   "unit": "elasticity (per era)",
+   "id": "small-transaction-gap-own-trend",
+   "name": "Small-transaction gap against own pre-surge trend",
+   "unit": "percent",
    "versions": [
     {
      "version": "1",
-     "date": "2026-12-26",
-     "definition": "Within an era, the coefficient on the log of the day's median fee rate (confirmed non-inscription transactions) in a daily regression of the log number of strict merges (three or more inputs, exactly one non-OP_RETURN output, not inscription-shaped), controlling for log transaction count, inscription share, mean block fullness, day of week and calendar month.",
-     "sha256": "7aff2d956d4fbb0439ea3bb246f8abf055396e35fa3c71c3ddc610cc82f98329",
-     "formula": "log(strict merges per day) ~ b·log(median fee rate) + controls",
-     "denominator": "strict merges per UTC day",
-     "spec_sha256": "3f47066e79150a30d344e0b0357b16a2d0f18d48b9a7656851583cd223de6d56"
+     "date": "2027-01-02",
+     "definition": "For a fee surge ending in week e: the mean log weekly count of payment-shaped transactions (1 to 2 inputs, 1 to 2 non-OP_RETURN outputs, non-inscription, no OP_RETURN output) whose smallest output is under $20 in 2024 dollars, over weeks e+49 to e+56, minus the mean of a log-linear trend fitted to the 104 weeks before the surge began and extended to those weeks; reported as 100 x (exp(gap) - 1).",
+     "sha256": "eaa4c149ac0df6d556cf62053668337b0214d0adb66291f12f62aa3dec5bebe6",
+     "formula": "mean_{w in e+49..e+56} log n_small(w) - mean_{w in e+49..e+56} (a + b t_w), (a, b) fitted on the 104 weeks before the surge start",
+     "denominator": "Weekly counts; no denominator (log level against trend)",
+     "spec_sha256": "3ee507a6cbde2809fde088a2a850677a751065e931efe13ade829a6308b595fb"
     }
    ],
-   "introduced_by": "when-fees-rise-bitcoin-clean-ups-get-smaller",
-   "coverage": "UTC days January 1, 2015 to December 13, 2026 (blocks 336,000 to 980,170), non-coinbase transactions outside the 1-in-100 discovery sample; eras 2015-19, 2020-22, 2023 to the end.",
-   "limitations": "Association conditional on controls, not a causal price effect; shape is a stand-in for consolidation; the fee measure includes the merges themselves.",
-   "sensitivities": [],
-   "alternatives": []
+   "introduced_by": "bitcoin-fees-weigh-most-on-small-transactions",
+   "coverage": "Weekly, January 2015 to December 2026, every non-coinbase transaction outside the 1-in-100 discovery sample.",
+   "limitations": "Trend extrapolation over 65 to 103 weeks; sensitive to the trend window; dollar bands move in sats with the price; a proxy for small-value activity, not payments or people."
   },
   {
-   "id": "coins-per-merge-fee-elasticity",
-   "name": "Coins per merge fee elasticity",
-   "unit": "elasticity (per era)",
+   "id": "small-transaction-gap-vs-large",
+   "name": "Small-to-large transaction count ratio change",
+   "unit": "percent",
    "versions": [
     {
      "version": "1",
-     "date": "2026-12-26",
-     "definition": "Within an era, the coefficient on the log of the day's median fee rate in a daily regression of the log mean number of inputs per strict merge, with the same controls as the merge count elasticity.",
-     "sha256": "61a8500dd704f706af47a2847ae20e952995b1de71fb5a0848cdba33a05da024",
-     "formula": "log(inputs per strict merge per day) ~ b·log(median fee rate) + controls",
-     "denominator": "inputs over strict merges, per UTC day",
-     "spec_sha256": "36e23a7b63fd057a2eb7ae378bf31b3291421a474dd3b8ad4a84ef0752a211ee"
+     "date": "2027-01-02",
+     "definition": "For a fee surge starting in week s and ending in week e: the mean over weeks e+49 to e+56 of log(under-$20 count / $1,000-or-more count) minus the same mean over the 13 weeks before s, for payment-shaped transactions valued by their smallest output in 2024 dollars; reported as 100 x (exp(change) - 1).",
+     "sha256": "2d064ffbffa0ceb2c0aff0d7978c9e5e53b3f02aaef2a3a67483884ac4420fe6",
+     "formula": "mean_{e+49..e+56} log(n_small/n_large) - mean_{s-13..s-1} log(n_small/n_large)",
+     "denominator": "Weekly count of payment-shaped transactions with smallest output $1,000 or more (2024 dollars)",
+     "spec_sha256": "9ce66a9007c802b58fa6fdeff4824a908910149292090c7d76c1159fcf3cf7c6"
     }
    ],
-   "introduced_by": "when-fees-rise-bitcoin-clean-ups-get-smaller",
-   "coverage": "UTC days January 1, 2015 to December 13, 2026 (blocks 336,000 to 980,170), non-coinbase transactions outside the 1-in-100 discovery sample; eras 2015-19, 2020-22, 2023 to the end.",
-   "limitations": "Counts inputs, not bytes, value or fees saved; sender mix can differ between cheap and dear days.",
-   "sensitivities": [],
-   "alternatives": []
-  },
-  {
-   "id": "merge-small-coin-share",
-   "name": "Small-coin share of merged coins",
-   "unit": "percentage points per log-fee unit",
-   "versions": [
-    {
-     "version": "1",
-     "date": "2026-12-26",
-     "definition": "The coefficient on the log of the day's median fee rate in a daily regression of the percentage of strict-merge inputs under 10,000 sats, controlling for the log mean inputs per strict merge and the same controls as the merge count elasticity.",
-     "sha256": "87dcfb661017f243888dc48542c663b7106bbe1f0f0d4985483c22d8738f59b3",
-     "formula": "100·(strict-merge inputs < 10,000 sats)/(strict-merge inputs) ~ b·log(median fee rate) + log(inputs per merge) + controls",
-     "denominator": "strict-merge inputs per UTC day",
-     "spec_sha256": "703687d23708aa3f11eaaf5f00a10c280791bd8facc590301b5138268feb4e35"
-    }
-   ],
-   "introduced_by": "when-fees-rise-bitcoin-clean-ups-get-smaller",
-   "coverage": "UTC days January 1, 2015 to December 13, 2026 (blocks 336,000 to 980,170), non-coinbase transactions outside the 1-in-100 discovery sample; eras 2015-19, 2020-22, 2023 to the end.",
-   "limitations": "Measures included inputs only; cannot show which coins were available and left out; 10,000 sats is a fixed cut-off, not an economic dust threshold.",
-   "sensitivities": [],
-   "alternatives": []
+   "introduced_by": "bitcoin-fees-weigh-most-on-small-transactions",
+   "coverage": "Weekly, January 2015 to December 2026, every non-coinbase transaction outside the 1-in-100 discovery sample.",
+   "limitations": "The $1,000-or-more count is a moving reference, not an unaffected group; a ratio change is not a change in small counts alone; dollar bands shift with the price."
   }
  ]
 }
