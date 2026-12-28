@@ -832,7 +832,9 @@ def assemble(doc, path, lang, trs, segs, base, langs, interim=False):
         doc = doc.replace('</head>', f'<meta property="og:locale" content="{L["og_locale"]}">\n</head>', 1)
     doc = re.sub(r'(<link rel="canonical" href=")[^"]*(")', lambda m: m.group(1) + url + m.group(2), doc, count=1)
     doc = _ld(doc, en_url, url, L['html_lang'], title, desc)
-    doc = doc.replace('</head>', hreflang_block(base, en_path, langs) + '</head>', 1)
+    # An interim page is not in the language cluster (the English and live pages do not list it), so it declares no
+    # alternates: hreflang must be reciprocal, and a one-way list fails the link audit (Dec 28, 2026).
+    if not interim: doc = doc.replace('</head>', hreflang_block(base, en_path, langs) + '</head>', 1)
     label = (f'<!--tr--><aside class="tr-label" lang="{L["html_lang"]}" aria-label="{L["name"]}"><p>{INTERIM[lang] if interim else L["label"]}'
              + (f' <a href="{en_path}" hreflang="en" lang="en">{L["read_en"]}</a>.' if path != HOME or interim else '') + '</p></aside><!--/tr-->\n')
     if interim: label = '<!--interim-->' + label
