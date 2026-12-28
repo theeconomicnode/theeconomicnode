@@ -372,7 +372,7 @@
    ],
    "introduced_by": "when-bitcoin-blocks-come-slower-fees-rise",
    "coverage": "Every complete difficulty period from block 1 to 979,892.",
-   "limitations": "Fee rates offered per unit of block space inside each block, not what any user paid in total; percentiles are over transactions, not weighted by size.",
+   "limitations": "Fee rates offered per unit of block space inside each block, not what any user paid in total; percentiles are taken over block weight, so a large transaction counts for more than a small one.",
    "sensitivities": [],
    "alternatives": []
   },

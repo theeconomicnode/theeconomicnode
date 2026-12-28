@@ -3176,7 +3176,7 @@ def finish_study_pages():
                         new = re.sub(r'(<h3 id="revisions">.*?</p>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
                     else:
                         new = re.sub(r'(<details class="layer" id="materials">.*?</summary>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
-                new = CLAIM_BOX.add(add_check_claim(add_who_answers(add_layer_citation(add_label_key(add_method_notes(add_glance(compact_top(new, s['slug']), s, sj), sj)), s), s, sj), s, sj), S, s['slug'])
+                new = CLAIM_BOX.add(add_check_claim(add_who_answers(add_layer_citation(add_rerun_links(add_label_key(add_method_notes(add_glance(compact_top(new, s['slug']), s, sj), sj)), s), s), s, sj), s, sj), S, s['slug'])
                 new = regroup_layers(layer_contents(new), s)
             if new != doc: open(f, 'w', encoding='utf-8').write(new)
 
@@ -3489,6 +3489,7 @@ def add_label_key(doc):
     block = label_key_block() if m else ''
     return doc[:m.end()] + '\n' + block + doc[m.end():] if block else doc
 
+REPO_SLUG = 'theeconomicnode/theeconomicnode'
 CITE_MARK = re.compile(r'<!--\s*how-to-cite\s*-->')
 
 def _layer_citation(text, bib=None):
@@ -3507,6 +3508,19 @@ def add_layer_citation(doc, entry):
     rec = CORPUS.study_record(ROOT, S, REG, entry)
     bib = REUSE.bibtex_text(ROOT, S, entry)
     return CITE_MARK.sub(lambda m: _layer_citation(rec['citation'], bib), doc, count=1)
+
+def add_rerun_links(doc, entry):
+    """Rebuild script and reproduce notebook, listed on the study page (coordinator request, Dec 28, 2026: the notebooks in
+    notebooks/ and the code/rebuild.py of every study were not linked from the page). Generated from the files that exist, so
+    a link can never point at nothing; English page only, so no translation segment changes."""
+    if not CITE_MARK.search(doc): return doc
+    slug = entry['slug']
+    if not os.path.isfile(os.path.join(ROOT, 'studies', slug, 'code', 'rebuild.py')): return doc
+    b = f'/research/{slug}'
+    nb = os.path.isfile(os.path.join(ROOT, 'notebooks', f'{slug}.ipynb'))
+    line = (f'<p><b>Rerun it.</b> The <a href="{b}/code/rebuild.py">rebuild script</a> redraws every chart and table in this study from the published data'
+            + (f'. The <a href="https://github.com/{REPO_SLUG}/blob/main/notebooks/{slug}.ipynb">notebook</a> walks through it step by step.' if nb else '.') + '</p>')
+    return CITE_MARK.sub(lambda m: '<!--en-only-->' + line + '<!--/en-only-->' + m.group(0), doc, count=1)
 
 def add_kept_citation(doc, entry, v, year):
     """The same marker on a kept earlier version (/research/<slug>/v<N>/): that version's own citation, from the kept
