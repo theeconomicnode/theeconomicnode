@@ -3,25 +3,25 @@
  "slug": "bitcoins-six-confirmation-bunching-shrank-to-a-seventh",
  "kind": "study",
  "title": "After an hour, was bitcoin spent more often than usual?",
- "version": "1.1",
+ "version": "1.2",
  "date": "2026-12-21",
- "reader_question": "Do Bitcoin transactions still need 6 confirmations to finalize?",
+ "reader_question": "Was bitcoin spent unusually often an hour after it arrived, and did that last?",
  "question": "From January 2015 to November 2026, how strongly do coin spends on Bitcoin bunch at six to seven blocks of age relative to neighboring ages, did that bunching exist in 2015-18, fade by 2022-25, and differ by coin value?",
- "short_answer": "From 2015 to 2018, coins on Bitcoin were spent more often at about an hour old than slightly sooner or later. That bump then mostly faded. The record cannot show whether anyone ever waited.",
+ "short_answer": "From 2015 to 2018, coins on Bitcoin were spent more often at about an hour old than slightly sooner or later. Years later, most of that bump was gone. The record cannot show whether anyone ever waited.",
  "finding_sentence": "More coins than expected were spent on Bitcoin about an hour after arriving in the four years from 2015; by 2025 only a small part of that bump was left.",
  "does_not_show": "Bitcoin's record shows coins, not people, so this finding cannot show that anyone ever waited an hour, or waits less now.",
  "feed_summary": "More bitcoin coins than expected were spent about an hour after they arrived, in the four years from 2015. By 2025, only a small part of that extra was left. The record shows coins, not people, so it cannot show that anyone waited an hour, or waits less now.",
  "why_it_matters": "When a payment counts as final is a question for any money, and on Bitcoin no rule answers it: each service picks its own wait.",
  "for_you": "Bitcoin's record lists coins and the blocks they moved in, not what anyone decided. This finding is about reading that record, not how long to wait. When a payment counts as final is a question for any money, and on Bitcoin no rule answers it: each service picks its own wait. Picture parcels leaving a warehouse. For years, more leave three days after they arrive than after two days or four. Then that bump fades. The shipping dates alone cannot say why. Sellers may ship sooner, later, or from somewhere you cannot see.",
  "discovery": {
-  "number": "26 → 4 per 100",
+  "number": "26 → 4 points",
   "sentence": "More coins than expected were spent on Bitcoin about an hour after arriving in the four years from 2015; by 2025 only a small part of that bump was left."
  },
  "surprise": {
   "text": "On Bitcoin in 2015–18, coins of 1 bitcoin or more showed a smaller one-hour bump than mid-size coins, not a bigger one."
  },
  "counterargument": "Services may simply have changed their own rules. If large exchanges moved from an hour's wait to a shorter one, the one-hour bump would shrink without any one person changing anything.",
- "finding_type": "supported (existed 2015–18; shrank by 2022–25; largest coins not stronger); contradicted (faded by 2022)",
+ "finding_type": "supported (existed 2015–18; shrank by 2022–25; largest coins not stronger); contradicted (faded in every year 2022–25)",
  "outcome": "H1 supported; H2 contradicted; H2b supported; H3 supported",
  "unit": "calendar months x value band x spend age in blocks",
  "population": "Every transaction input spending an earlier output, outside the 1-in-100 discovery sample (ages 0 to 24 blocks)",
@@ -51,7 +51,8 @@
   "One automated spender can create bunching; placebo ages and value bands guard against it imperfectly.",
   "H2 is decided by the B1 baseline; B2 sits 3 to 4 points lower in 2022-25 and would make H2 inconclusive.",
   "Coin value is not payment value; H3 says nothing about waits deeper than six blocks.",
-  "The public chronology of service confirmation policies (descriptive context in the protocol, deciding nothing) is not included in v1.0; recorded as follow-up."
+  "The ranges reflect month-to-month variation within each year, not the choice of baseline.",
+  "The public chronology of service confirmation policies (descriptive context in the protocol, deciding nothing) is not included in this study; recorded as follow-up."
  ],
  "references": [
   {
@@ -76,8 +77,8 @@
   {
    "file": "monthly.svg",
    "figure": "chart-monthly",
-   "caption": "Month by month, the extra spending of coins six to seven blocks old faded on Bitcoin from 2015 to 2026, with the best-fitting single step down in November 2018.",
-   "alt": "Bitcoin spending used to rise one hour after coins arrived. The monthly line shows this rise fading from 2015 until almost nothing is left. It is mostly lower after November 2018, where a dashed line is drawn."
+   "caption": "The jump in Bitcoin spending about an hour after coins arrived was much smaller by 2026 than in 2015. The dashed line, at November 2018, is where splitting the months into two levels fits best.",
+   "alt": "One line, month by month from 2015 to 2026. In the early years, spending on Bitcoin jumped about an hour after coins arrived. The line falls over time, and by 2026 only a small part of that jump is left. A dashed line marks November 2018."
   },
   {
    "file": "years.svg",
@@ -121,7 +122,7 @@
    }
   }
  ],
- "what_it_adds": "Among the work we reviewed, we found no measurement of how strongly Bitcoin spending bunches at six confirmations, or how that changed over time and by coin value; this study adds one for every spend from 2015 to November 2026, with its tests fixed in advance.",
+ "what_it_adds": "Among the work we reviewed, we found no measurement of how strongly Bitcoin spending bunches at about six confirmations, or how that changed over time and by coin value; this study adds one for spends of coins up to 24 blocks old from January 2015 to November 2026, leaving out a 1-in-100 sample used for planning, with its tests fixed in advance.",
  "changelog": [
   {
    "date": "2026-12-21",
@@ -140,6 +141,16 @@
    "why": "Plainer wording and layout",
    "affects_conclusion": false,
    "affects": "Wording, order and chart presentation. No number, finding, period or limit changed."
+  },
+  {
+   "date": "2026-12-28",
+   "version": "1.2",
+   "type": "correction",
+   "text": "Labels and wording that did not match what the study measures were corrected. A label inside the month-by-month chart called November 2018 the \"biggest single step down\". It is where splitting the months into two levels fits best; three other months fell more. The main chart, the short summary and the text said about 26 and 4 more coins \"for every 100 expected\". Those figures are percentage points: how far spending at about an hour old ran above the number expected, minus the average of the same figure for four other nearby ages. They are now given as points. The month-by-month chart's title and description said the bump \"faded\"; they now say it shrank, because our test that it had faded in every year from 2022 to 2025 failed. The line under that chart's title said higher meant more coins than expected; it now says what the line measures, spending at about an hour compared with nearby ages. The methods section wrongly said the code leaves out one rule set in advance; it applies the rule to every bootstrap denominator, but checks the point-estimate denominator only for being positive. That denominator was 26.0 points, above the 5-point limit. Two sentences gave the bump in 2019 to 2021 as about 10 points; the yearly values are 10.5, 10.6 and 10.9, so they now say about 11. The short answer said the bump had \"mostly faded\"; it now says most of it was gone. A sentence that read as if the six-confirmation habit had caused the pattern now says the record cannot show that. The question shown with the study asked whether six confirmations are still needed, which the study does not measure; it now asks what was measured. The one-sentence finding is unchanged here, but it was reworded on December 21, 2026 without an entry in this list: it now reads \"More coins than expected were spent on Bitcoin about an hour after arriving in the four years from 2015; by 2025 only a small part of that bump was left.\"",
+   "why": "Error corrected.",
+   "affects_conclusion": false,
+   "affects": "Wording, labels, chart text and one rounded figure in the text. No measured value, test result, finding or conclusion changed.",
+   "updated": "Chart labels and wording corrected to match what was measured. No measured value or finding changed."
   }
  ],
  "reviews": [
@@ -309,5 +320,11 @@
   "needs": "A freshness block in a new version, or a rerun on later months published as a separate dated update."
  },
  "doi": "10.5281/zenodo.25497700",
- "concept_doi": "10.5281/zenodo.25497699"
+ "concept_doi": "10.5281/zenodo.25497699",
+ "supersedes": [
+  {
+   "version": "1.1",
+   "doi": "10.5281/zenodo.25497700"
+  }
+ ]
 }
