@@ -215,7 +215,7 @@
   {
    "kind": "text",
    "en": "A shortcut for dating coins that our spending study first used and then replaced.",
-   "tr": "Jalan pintas untuk menentukan usia koin yang pertama dipakai studi pembelanjaan kami, lalu kami gantikan."
+   "tr": "Jalan pintas untuk menentukan usia koin, yang mula-mula dipakai studi pembelanjaan kami lalu kami gantikan."
   },
   {
    "kind": "text",
@@ -965,12 +965,12 @@
   {
    "kind": "text",
    "en": "Fee share to held share, by coin size<a class=\"perm\" href=\"#fee-share-to-held-share-ratio\" aria-label=\"Link to Fee share to held share, by coin size\">#</a>",
-   "tr": "Porsi biaya terhadap porsi yang dimuat, menurut ukuran koin<a class=\"perm\" href=\"#fee-share-to-held-share-ratio\" aria-label=\"Link to Fee share to held share, by coin size\">#</a>"
+   "tr": "Porsi biaya terhadap porsi dari seluruh bitcoin yang dimuat, menurut ukuran koin<a class=\"perm\" href=\"#fee-share-to-held-share-ratio\" aria-label=\"Link to Fee share to held share, by coin size\">#</a>"
   },
   {
    "kind": "attr",
    "en": "Link to Fee share to held share, by coin size",
-   "tr": "Tautan ke Rasio porsi biaya terhadap porsi dari seluruh bitcoin, menurut ukuran koin"
+   "tr": "Tautan ke Porsi biaya terhadap porsi dari seluruh bitcoin yang dimuat, menurut ukuran koin"
   },
   {
    "kind": "text",
@@ -1010,7 +1010,7 @@
   {
    "kind": "text",
    "en": "A coin is not an owner and a fee belongs to a transaction. The fee side counts spending and the holding side counts sitting, so the ratio is not a fee bill per person.",
-   "tr": "Koin bukan pemilik, dan biaya melekat pada transaksi. Sisi biaya menghitung pemindahan koin, sedangkan sisi nilai menghitung bitcoin dalam koin yang belum dibelanjakan. Jadi, rasio ini bukan tagihan biaya per orang."
+   "tr": "Koin bukan pemilik, dan biaya melekat pada transaksi. Sisi biaya menghitung biaya yang dialokasikan saat koin dibelanjakan, sedangkan sisi nilai menghitung bitcoin dalam koin yang belum dibelanjakan. Jadi, rasio ini bukan tagihan biaya per orang."
   },
   {
    "kind": "text",
@@ -1560,12 +1560,12 @@
   {
    "kind": "text",
    "en": "Revealed multisig share, by coin size<a class=\"perm\" href=\"#revealed-multisig-share\" aria-label=\"Link to Revealed multisig share, by coin size\">#</a>",
-   "tr": "Porsi multisig yang terungkap, menurut ukuran koin<a class=\"perm\" href=\"#revealed-multisig-share\" aria-label=\"Link to Revealed multisig share, by coin size\">#</a>"
+   "tr": "Porsi pemindahan koin dengan aturan penguncian multisig yang terungkap, menurut ukuran koin<a class=\"perm\" href=\"#revealed-multisig-share\" aria-label=\"Link to Revealed multisig share, by coin size\">#</a>"
   },
   {
    "kind": "attr",
    "en": "Link to Revealed multisig share, by coin size",
-   "tr": "Tautan ke Porsi koin bitcoin dengan aturan penguncian yang terungkap sebagai multisig, menurut ukuran koin"
+   "tr": "Tautan ke Porsi pemindahan koin dengan aturan penguncian multisig yang terungkap, menurut ukuran koin"
   },
   {
    "kind": "text",
@@ -1585,7 +1585,7 @@
   {
    "kind": "text",
    "en": "For each period and size band: the share of single-coin spends whose revealed lock is classified as multisig (2-of-2, 2-of-3 or another m-of-n pattern) by the study&#x27;s frozen classifier. Bands by the coin&#x27;s value in bitcoin: under 0.01, 0.01 to 0.1, 0.1 to 1, 1 to 10, 10 to 100, and 100 or more. Each spend counts once.",
-   "tr": "Untuk setiap periode dan rentang ukuran: dari semua koin yang dibelanjakan sebagai satu-satunya input dalam transaksi, dihitung porsi koin yang aturan pengunciannya, setelah terungkap, digolongkan sebagai multisig (2-dari-2, 2-dari-3, atau pola m-dari-n lain) oleh pengklasifikasi studi yang telah dibekukan. Rentang berdasarkan nilai koin dalam bitcoin: di bawah 0,01, 0,01 hingga 0,1, 0,1 hingga 1, 1 hingga 10, 10 hingga 100, dan 100 atau lebih. Setiap pemindahan tersebut dihitung satu kali."
+   "tr": "Untuk setiap periode dan rentang ukuran: porsi pemindahan satu koin yang aturan pengunciannya, setelah terungkap, digolongkan sebagai multisig (2-dari-2, 2-dari-3, atau pola m-dari-n lain) oleh pengklasifikasi studi yang telah dibekukan. Rentang berdasarkan nilai koin dalam bitcoin: di bawah 0,01, 0,01 hingga 0,1, 0,1 hingga 1, 1 hingga 10, 10 hingga 100, dan 100 atau lebih. Setiap pemindahan tersebut dihitung satu kali."
   },
   {
    "kind": "text",
@@ -1965,7 +1965,7 @@
   {
    "kind": "text",
    "en": "Share of coins costing more to add than they hold<a class=\"perm\" href=\"#share-of-coins-costing-more-than-they-hold\" aria-label=\"Link to Share of coins costing more to add than they hold\">#</a>",
-   "tr": "Bagian koin yang lebih mahal ditambahkan daripada nilai yang dikandungnya<a class=\"perm\" href=\"#share-of-coins-costing-more-than-they-hold\" aria-label=\"Link to Share of coins costing more to add than they hold\">#</a>"
+   "tr": "Porsi koin bitcoin yang biaya penambahannya ke transaksi melebihi nilainya<a class=\"perm\" href=\"#share-of-coins-costing-more-than-they-hold\" aria-label=\"Link to Share of coins costing more to add than they hold\">#</a>"
   },
   {
    "kind": "attr",
@@ -1990,7 +1990,7 @@
   {
    "kind": "text",
    "en": "For each signature type and fee rate: the share of coins whose value is at most the fee for adding one input of that type to a transaction (fee rate times input virtual size), counted from the unspent-output set at one block, with each coin priced at one fixed fee rate; also the share of all bitcoin those coins hold, and the share newly past that line compared with every coin priced as Taproot or at its own current type.",
-   "tr": "Untuk setiap jenis tanda tangan dan tarif biaya: bagian koin yang nilainya paling banyak sama dengan biaya menambahkan satu input jenis itu ke transaksi (tarif biaya dikali ukuran virtual input), dihitung dari kumpulan output yang belum dibelanjakan pada satu blok, dengan setiap koin dihargai pada satu tarif biaya tetap; juga bagian dari seluruh bitcoin yang dikandung koin-koin itu, dan bagian yang baru melewati batas itu dibandingkan dengan jika setiap koin dihargai sebagai Taproot atau menurut jenisnya sendiri saat ini."
+   "tr": "Untuk setiap jenis tanda tangan dan tarif biaya: bagian koin yang nilainya paling banyak sama dengan biaya menambahkan satu input jenis itu ke transaksi (tarif biaya dikali ukuran virtual input), dihitung dari kumpulan output yang belum dibelanjakan pada satu blok, dengan biaya setiap koin dihitung pada satu tarif biaya tetap; juga bagian dari seluruh bitcoin yang dikandung koin-koin itu, dan bagian yang baru melewati batas itu dibandingkan dengan jika biaya setiap koin dihitung sebagai input Taproot atau menurut jenisnya sendiri saat ini."
   },
   {
    "kind": "text",
@@ -2110,7 +2110,7 @@
   {
    "kind": "text",
    "en": "How many more coins were spent six or seven blocks after they were created than the ages on either side predict, in percentage points.",
-   "tr": "Dalam poin persentase, seberapa besar kelebihan jumlah koin yang dibelanjakan enam atau tujuh blok setelah dibuat dibandingkan dengan perkiraan berdasarkan jumlah koin yang dibelanjakan tepat sebelum dan sesudah rentang usia tersebut?"
+   "tr": "Dalam poin persentase, seberapa besar kelebihan jumlah koin yang dibelanjakan enam atau tujuh blok setelah dibuat dibandingkan dengan perkiraan berdasarkan jumlah koin yang dibelanjakan pada usia-usia di kedua sisi rentang tersebut?"
   },
   {
    "kind": "text",
@@ -2140,7 +2140,7 @@
   {
    "kind": "text",
    "en": "Spends, not decisions. It depends on the baseline: a second baseline sits 3 to 4 points lower in 2022 to 2025. One large automated spender can create bunching, and coin value is not payment value.",
-   "tr": "Yang dihitung adalah pemindahan koin, bukan keputusan. Hasilnya bergantung pada acuan pembanding: dengan acuan kedua, hasilnya 3 hingga 4 poin persentase lebih rendah pada 2022 hingga 2025. Satu sistem otomatis yang memindahkan banyak koin dapat membuat pemindahan terkonsentrasi pada usia tertentu, dan nilai koin bukan nilai pembayaran."
+   "tr": "Yang dihitung adalah pemindahan koin, bukan keputusan. Hasilnya bergantung pada acuan pembanding: acuan kedua berada 3 hingga 4 poin persentase lebih rendah pada 2022 hingga 2025. Satu sistem otomatis yang memindahkan banyak koin dapat membuat pemindahan terkonsentrasi pada usia tertentu, dan nilai koin bukan nilai pembayaran."
   },
   {
    "kind": "text",
@@ -2520,7 +2520,7 @@
   {
    "kind": "text",
    "en": "Supported: the result passed the rule we wrote down before the run. Unresolved: the range was too wide, or crossed the bar, so the data could not settle it. Ruled out: the whole range stayed below the smallest effect that matters.",
-   "tr": "Didukung: hasilnya memenuhi aturan yang kami tuliskan sebelum pengujian dijalankan. Belum terjawab: rentangnya terlalu lebar, atau mencakup nilai di kedua sisi batas, sehingga data tidak memberikan jawaban yang pasti. Dikesampingkan: seluruh rentang tetap di bawah efek terkecil yang berarti."
+   "tr": "Didukung: hasilnya memenuhi aturan yang kami tuliskan sebelum pengujian dijalankan. Belum terjawab: rentangnya terlalu lebar, atau mencakup nilai di kedua sisi batas, sehingga data tidak dapat menjawab pertanyaan itu. Dikesampingkan: seluruh rentang tetap di bawah efek terkecil yang berarti."
   },
   {
    "kind": "text",
@@ -2530,7 +2530,7 @@
   {
    "kind": "text",
    "en": "Unresolved is not the same as no effect. It means we could not tell.",
-   "tr": "Belum terjawab tidak sama dengan tidak ada efek. Artinya kami tidak dapat memastikannya dari data yang ada."
+   "tr": "Belum terjawab tidak sama dengan tidak ada efek. Artinya kami tidak dapat mengatakannya dari data yang ada."
   },
   {
    "kind": "text",
