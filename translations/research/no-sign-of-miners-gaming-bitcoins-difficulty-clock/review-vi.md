@@ -49,3 +49,16 @@ Only after the fixes below. The translation needs to preserve the limits of the 
 
 - Whether the first use of “chuỗi” on the page is glossed, since the preceding segments were not supplied.
 - Whether “block times” in segment 215 refers specifically to recorded timestamps or to intervals between blocks; the English does not specify.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [27, 33, 104, 105, 106, 118] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The two chart descriptions should make clear that the measured slowdown was in the rate of block creation, and the related-research entry should distinguish that slowdown from shifts in recorded timestamps.
+
+- **F18** (major, segment 27): “Các khối … chậm lại” can read as the payment batches themselves taking longer to process, and “ngày 14 chậm hơn bình thường 1,4%” does not make clear on its own that the percentage refers to the rate at which new blocks were created.  
+  Proposed fix: Nhịp tạo khối của Bitcoin (mỗi khối là một lô thanh toán) chậm lại đôi chút vào cuối mỗi chu kỳ hai tuần: tính trung bình, nhịp tạo khối vào ngày 14 chậm hơn bình thường 1,4%, chậm nhất trong 14 ngày. Đường nét đứt chỉ giúp hình dung mức chậm lại.
+- **F19** (major, segment 33): “Các khối … chậm lại” can read as the payment batches themselves taking longer to process, and “ngày 14 chậm hơn bình thường 1,4%” does not make clear on its own that the percentage refers to the rate at which new blocks were created.  
+  Proposed fix: Nhịp tạo khối của Bitcoin (mỗi khối là một lô thanh toán) chậm lại đôi chút vào cuối mỗi chu kỳ hai tuần: tính trung bình, nhịp tạo khối vào ngày 14 chậm hơn bình thường 1,4%, chậm nhất trong 14 ngày. Đường nét đứt chỉ giúp hình dung mức chậm lại.
+- **F20** (major, segment 106): “Cùng những khối đó, cùng các chu kỳ độ khó hai tuần, ở đây được kiểm tra xem có chậm lại và lệch dấu thời gian” blurs the data reused and the two things tested. The study checked whether the rate of block creation slowed and whether recorded timestamps shifted at the difficulty reset; “lệch dấu thời gian” can instead suggest that the timestamps were incorrect.  
+  Proposed fix: Dùng lại bảng khối đã thu thập lần đầu cho nghiên cứu về phí và nguồn cung khối: lần này, chúng tôi dùng cùng các khối và cùng các chu kỳ độ khó hai tuần để kiểm tra xem vào lúc đặt lại độ khó, nhịp tạo khối có chậm lại hay không và dấu thời gian trên các khối có dịch chuyển hay không.

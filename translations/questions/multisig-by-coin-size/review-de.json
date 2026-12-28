@@ -1,7 +1,7 @@
 {
  "page": "/questions/multisig-by-coin-size/",
  "lang": "de",
- "translation_sha256": "24d79ed2d2d92fef895ce03c7bb0c232247718d77c0101c26d976ae2eb155598",
+ "translation_sha256": "cd131ec11754f463902e7a4dc942a37fa963d6e741cb1b6eda5da4af75e82007",
  "source_sha256": "535112117f00f53360b6c853113d02d8fe75e2685c58fc084f662b59142dcd1c",
  "round": 1,
  "reviewer": "openai",
@@ -99,6 +99,62 @@
    "segment": 12,
    "problem": "«Nach Bitcoin-Größe» does not clearly identify the grouping variable as the amount of bitcoin in each coin, as distinct from that coin’s dollar value.",
    "fix": "Das Muster hängt davon ab, ob die Coins nach ihrem Betrag in Bitcoin oder nach ihrem Dollarwert gruppiert werden."
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“eine Sperre mit mehreren Schlüsseln” can imply that several keys were required. The finding counts locks that listed several keys, without establishing how many were needed.",
+   "fix": "Von 2017 bis 2025 waren bei Bitcoin-Coins mittlerer Größe mehr als viermal so oft mehrere Schlüssel in der Sperre angegeben wie bei sehr kleinen Bitcoin-Coins.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 10,
+   "problem": "“nur eine Unterschrift verlangen” gives the signature count but omits that one of the listed keys can suffice.",
+   "fix": "Eine Sperre kann mehrere Schlüssel nennen und trotzdem nur eine Unterschrift mit einem dieser Schlüssel verlangen.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“mit einem anderen Datenschnitt” can be read as using a snapshot from another date. The English separately offers to test a different selection of the data.",
+   "fix": "Möchten Sie das für einen anderen Zeitraum oder anhand einer anderen Auswahl der Daten prüfen lassen?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Analysen … auf der öffentlichen Bitcoin-Blockchain durch” suggests that the analyses run on the blockchain rather than using its public data.",
+   "fix": "Wir analysieren Daten aus der öffentlichen Bitcoin-Blockchain und gehen dabei jeweils einer Frage nach.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 15,
+   "problem": "“2 bis 3 Werktage” can count Saturdays in German, changing the unit of the quoted turnaround from business days.",
+   "fix": "Eine fokussierte Analyse beginnt bei 1.000 US-Dollar und dauert in der Regel 2 bis 3 Arbeitstage.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 15,
+   "problem": "In “Umfang und endgültige Gebühr,” only the fee is described as final. The English also specifies that the final scope is agreed in writing.",
+   "fix": "Der endgültige Leistungsumfang und die endgültige Gebühr werden schriftlich vereinbart.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Größen” leaves the link’s subject unclear and can refer back to coin sizes. It refers to the available scopes of commissioned analysis.",
+   "fix": "<a href=\"/work-with-us/\">Analyseangebote und Beispielfragen ansehen</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -114,7 +170,13 @@
   "F8": "rejected: \"große Besitzer\" follows the English \"big holders\"; meaning preserved",
   "F9": "rejected: \"ein datiertes Bild\" follows the English \"a dated picture\"; meaning preserved",
   "F10": "rejected: \"nach Bitcoin-Größe\" follows the English \"by bitcoin size\"; meaning preserved",
-  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F12": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F13": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F14": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F15": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F16": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F17": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -124,7 +186,8 @@
    "delta": [
     2
    ],
-   "reason": "Reworded card text (PR 1194)"
+   "reason": "Reworded card text (PR 1194)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "66e55fa7435434de0a60555ed519b6edbe15e68c7ba4ac9861853a105f3d3ced",
@@ -133,7 +196,8 @@
    "delta": [
     10
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "0bd1f044e0ef892dd9b441283cac56627c848f22967cd2d198345f4ff02952be",
@@ -142,7 +206,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "bcf307727bd6e2517d3630d1dad65437df30b97eafe23df8f330e0adc0c6a15a",
@@ -153,7 +218,8 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "1bb86ebf864c49b9ad372a8830931d0ba77efb8e674041a6b2c32fc6bb3e5f94",
@@ -172,6 +238,64 @@
     2
    ],
    "reason": "Triage audit Dec 28, 2026: scope words added to one sentence (spent alone)"
+  },
+  {
+   "from_translation_sha256": "24d79ed2d2d92fef895ce03c7bb0c232247718d77c0101c26d976ae2eb155598",
+   "date": "2026-12-28",
+   "segments": 4,
+   "delta": [
+    10,
+    13,
+    14,
+    15
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "f931be86381d",
+  "e0aa2f540ef5",
+  "07674c4c87b2",
+  "578a0fbbaf9e",
+  "da3f3feddbef",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "6a660c689980",
+  "4ef529c93f7d",
+  "5b04be5d4196",
+  "645a29a2ee0b",
+  "4244e162a9fd",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "660151f8ff1a",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    10,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12220,
+   "tokens_out": 2097,
+   "cost_usd": 0.0227,
+   "verdict": "Only after the fixes below. The description blurs what was counted, the limitations paragraph loses a qualification about the listed keys, and the offer text contains wording that can mislead readers about the analysis and its terms.",
+   "findings": [
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17"
+   ]
   }
  ]
 }

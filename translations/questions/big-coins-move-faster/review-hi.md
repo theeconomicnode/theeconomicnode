@@ -30,3 +30,18 @@ Only after the fixes below. The Hindi needs to distinguish how often bitcoin mov
 ## Could not verify
 
 - The end of the English description in segment 2: the supplied text stops at “Big coins still”, so the exact final clause cannot be verified.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 10, 12, 13, 14, 15, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The description must make clear that the 39-fold comparison is between two amounts of bitcoin, and the Hindi study title must retain the period covered by the finding.
+
+- **F10** (critical, segment 2): “सिक्कों का बिटकॉइन सबसे छोटे सिक्कों से” compares bitcoin in the larger coins with the smallest coins themselves. The 39-fold figure compares how often the bitcoin in each group was spent, not how many coins were spent.  
+  Proposed fix: बारह वर्षों में, 100 बिटकॉइन या उससे ज़्यादा वाले सिक्कों में मौजूद बिटकॉइन के खर्च होने की दर सबसे छोटे सिक्कों में मौजूद बिटकॉइन के खर्च होने की दर के मुकाबले लगभग 39 गुनी थी।
+- **F11** (major, segment 2): In the standalone description, “खर्च हुआ” can be read as spending on purchases. The required gloss is missing: the study counts bitcoin moved on the blockchain, whether or not the move was a payment.  
+  Proposed fix: After the comparison, add: यहाँ ‘खर्च होने’ का मतलब है ब्लॉकचेन पर आगे भेजा जाना, ज़रूरी नहीं कि किसी को भुगतान किया गया हो।
+- **F12** (major, segment 15): “आकार” reads as physical size and does not tell readers that the link shows the available scopes of commissioned work.  
+  Proposed fix: <a href="/work-with-us/">काम के अलग-अलग दायरे और प्रश्नों के उदाहरण देखें</a>
+- **F13** (critical, segment 16): The bracketed Hindi title omits “In 2014–25,” the period to which the finding applies. The date after the title is the publication date, not the study period.  
+  Proposed fix: यह उत्तर <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 में बिटकॉइन के बड़े सिक्के ज़्यादा बार खर्च हुए, पर हाल में यह अंतर कम हुआ] (14 दिसंबर 2026) पर आधारित है।

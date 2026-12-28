@@ -64,6 +64,38 @@
    "segment": 13,
    "problem": "“Çalışmadan yazıldı” can mean “was written without doing any work,” rather than making clear that the answer is based on the linked study.",
    "fix": "Bu yanıt, <a href=\"/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/\">After an hour, was bitcoin spent more often than usual?</a> [Bir saat sonra bitcoin olağandan daha sık mı harcandı?] başlıklı çalışmaya dayanır (21 Aralık 2026)."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Daha çok harcandı” can mean that a greater amount of bitcoin was spent, rather than that more individual coins were spent. “Öncesine veya sonrasına göre” also drops “just” from both sides of the comparison.",
+   "fix": "2015–2018 döneminde, geldikten yaklaşık bir saat (altı ila yedi blok) sonra harcanan bitcoin coin'leri, hemen önce ya da hemen sonra harcananlardan sayıca fazlaydı",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Çoğu silindi” reads as “most of them were erased,” with the coins as the apparent referent. The English says that the difference in coin counts largely faded.",
+   "fix": "; bu fark büyük ölçüde azaldı.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “bitcoin coin'leri” does not explain that these are separate pieces of bitcoin, “geldikten” leaves their point of arrival unstated, and “harcandı” can be read as a purchase rather than movement on the blockchain.",
+   "fix": "In the corrected first clause, replace “geldikten” with “blokzincirde kayda geçtikten” and “harcanan bitcoin coin'leri” with “harcanan (yani blokzincirde aktarılan) bitcoin coin'leri (ayrı bitcoin parçaları)”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Boyutlara” is a literal rendering of “sizes” that does not clearly refer to analysis offerings with different scopes.",
+   "fix": "<a href=\"/work-with-us/\">Farklı kapsamlardaki analizleri ve örnek soruları inceleyin</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -74,7 +106,8 @@
   "F3": "rejected: meaning preserved; the Turkish body says more coins were spent about an hour after arriving than just before or after, with the same years, as the English does",
   "F4": "rejected: meaning preserved; \"bu artış büyük ölçüde azalmıştı\" renders \"that bump had mostly faded\", with the same years",
   "F5": "rejected: wording preference; \"çalışmadan yazıldı\" renders \"Written from the study\" and the linked study follows it",
-  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F9": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -84,7 +117,8 @@
    "delta": [
     2
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "2edc0196d416fa62a794a03846755bf8ae714a4fa5890c093c20e9f660bcbe6b",
@@ -93,7 +127,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "a3380c71e1dac5829c54100929d0c53de6323074033c7d830882db030b8e96fe",
@@ -102,7 +137,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1216: complete-sentence description"
+   "reason": "English fix PR 1216: complete-sentence description",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "51111b91073133c4f406339236d679a1de6e7ce8e235e83dcbfc15439291fb9d",
@@ -113,7 +149,49 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "27c033062ae7",
+  "a5dbaeee794a",
+  "07674c4c87b2",
+  "831a0d1022af",
+  "6a2108f56d92",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "9442d6fd3d44",
+  "4ef529c93f7d",
+  "08fedda0e84e",
+  "645a29a2ee0b",
+  "07cff402b534",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "3682dc1bd0fd",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12186,
+   "tokens_out": 2217,
+   "cost_usd": 0.0233,
+   "verdict": "Only after the fixes below. The description needs to make clear that the finding concerns a count of coins, that the comparison is with the times immediately before and after, and that the difference—not the coins—mostly disappeared.",
+   "findings": [
+    "F6",
+    "F7",
+    "F8",
+    "F9"
+   ]
   }
  ]
 }

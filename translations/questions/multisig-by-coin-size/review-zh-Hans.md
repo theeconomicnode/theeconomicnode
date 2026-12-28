@@ -38,3 +38,16 @@ Outside AI review, not peer review. Round 1 of at most 1. Reviewer gpt-6.2-sol (
 ## Could not verify
 
 - 第 2 段英文在“This counts”处中断，无法核实该句如何结尾，也无法核实其后是否还有关于安全性的限制说明。
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 6, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The description needs to make clear that coin size means the amount of bitcoin per coin, and the offer needs to distinguish the period to be studied from when the work would take place and identify the blockchain as the data source.
+
+- **F14** (major, segment 2): “中等大小的比特币币” is hard to parse on its own and does not make clear that “mid-sized” refers to the amount of bitcoin in each coin. “出现……的频率” also leaves it unclear whether the comparison is between shares of coins or rates of occurrence over time.  
+  Proposed fix: 2017 至 2025 年，按每枚币所含的比特币数额分组，带有指明多个密钥的锁的币，在中等金额组中的占比是极小金额组中的四倍多。
+- **F15** (major, segment 13): “在另一个时期……检验” can mean running the test at a different time. The English asks about testing with data from a different period.  
+  Proposed fix: 想换一个数据时段，或换一种数据分组方式，再做一次检验吗？
+- **F16** (major, segment 14): “针对比特币公开区块链” makes the blockchain itself sound like the subject of every analysis, rather than the source of data used to investigate each question.  
+  Proposed fix: 我们使用比特币公开区块链上的数据，每项分析只针对一个问题。

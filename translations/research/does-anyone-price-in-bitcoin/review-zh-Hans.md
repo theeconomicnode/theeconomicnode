@@ -77,3 +77,56 @@ Only after the fixes below. Several passages obscure which amounts were counted,
 - Whether the required first-use glosses appear at the actual first occurrences on the page, since intervening segments were omitted.
 - Whether “all shapes except consolidations” in segment 90 refers to one pooled group or to each remaining transaction shape separately; the English permits both readings.
 - Exactly how the $0.50 floor in segment 134 is applied. The translation makes it a minimum target value; the English excerpt does not define the implementation precisely enough to verify that choice.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 3, 8, 11, 12, 13, 14, 15, 21, 23, 25, 31, 32, 33, 43, 74, 76, 77, 83, 100, 103, 137, 141, 152, 180, 181, 187, 188, 253, 255, 257, 262, 266, 269, 297, 298, 307] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.07.
+
+Only after the fixes below. Several passages obscure what was counted or compared, and a few change the scope of a finding or limitation.
+
+- **F31** (major, segment 2): “数据截至2026年12月9日的区块” does not say that the block records were used to test the predictions. “第二次扫描的输出” also risks being read as Bitcoin transaction outputs in a standalone description.  
+  Proposed fix: Replace the second sentence with “研究用截至2026年12月9日的区块记录进行检验；在打开第二次扫描的结果之前，研究团队已定下要检验的预测。”
+- **F32** (major, segment 8): The standalone finding uses “一种步长” and “更细的步长” without telling readers that the step is the Bitcoin unit used to decide which amounts count as round. It can sound as though the dollar criterion changes too.  
+  Proposed fix: <b>2025 年，以较大的比特币单位的整数倍为比特币整额时，美元整额更常见；改用较小的比特币单位判断时，比特币整额更常见。</b>
+- **F33** (critical, segment 11): “这一比例高于较粗的比特币步长” compares a share with a step size; “较细的比特币步长又高于美元” compares a step size with a currency. The finding compares how often amounts meet each criterion.  
+  Proposed fix: 2025 年，低于 100 美元的金额按美元计常为整额。美元整额的占比高于恰为较大比特币单位整数倍的金额占比，但低于恰为较小比特币单位整数倍的金额占比。
+- **F34** (major, segment 21): “以较细的步长……为单位时” sounds like a change in the unit used to express amounts, not an exact-multiple test. “占比仍高于” also replaces the source's comparison of counts with a comparison of shares.  
+  Proposed fix: Replace the text after the colon with “用 0.00001 比特币的整数倍来判断是否为比特币整额时，符合这一条件的金额仍比按美元计为整额的金额多。”
+- **F35** (major, segment 25): “按 100,000 美元的价格计算，分别约值 10 美元和 1 美元” leaves the price denominator unstated and can make the equivalents sound like values of the plotted amounts or shares rather than of the two steps.  
+  Proposed fix: Replace that clause with “按每比特币 100,000 美元的价格折算，这两个步长分别约合 10 美元和 1 美元。”
+- **F36** (major, segment 25): “2026 年只统计了部分日期” can imply that particular days were selected. The English says the 2026 data do not cover the full year.  
+  Proposed fix: 2026 年的数据未覆盖全年。
+- **F37** (major, segment 31): In this standalone chart title, “按较粗的比特币步长计为整额” leaves “步长” unexplained and does not tell a general reader what qualified for the 10.9%.  
+  Proposed fix: 大额金额中，10.9% 恰为所用较大比特币单位的整数倍，0.4% 按美元计为整额
+- **F38** (major, segment 32): “按美元计和按比特币计为整额的金额占比” can be read as one share for amounts round in both currencies. The chart compares separate shares.  
+  Proposed fix: 2025 年各金额档的整额占比：分别按美元和比特币计算
+- **F39** (major, segment 33): “按 100,000 美元的价格计算” does not identify the price as per bitcoin, and “颜色较浅的柱采用 0.00001 比特币” does not say that the lighter bar represents exact multiples of that amount.  
+  Proposed fix: Replace the orange-bar parenthesis with “（金额恰为 0.0001 比特币的整数倍；按每比特币 100,000 美元的价格折算，这一步长约合 10 美元；浅橙色柱表示金额恰为 0.00001 比特币整数倍的占比）”。
+- **F40** (major, segment 83): “A2 则划分为不同类别” says that A2 itself is divided into categories. It is the outcome of A2 that is assigned a class.  
+  Proposed fix: A2 的结果则归入相应的类别。
+- **F41** (major, segment 137): “无论哪一方” refers to parties rather than cases. “美元数字已扣除偶然背景” also leaves unclear what was subtracted: the share expected to qualify by chance.  
+  Proposed fix: Use “<b>无论哪种情况：</b>” for the lead-in and “美元整额占比已扣除随机情况下预期出现的整额占比，比特币整额占比则未作这项校正。” for the sentence explaining the comparison.
+- **F42** (critical, segment 181): “在全部日期、平静日和极平静日，都是 2025 年” can be read as saying those dates all fall in 2025. The year is the crossover result calculated separately for each of the three sets of days.  
+  Proposed fix: 未按修订原文运行。我们采用的变体得到 C1 类：用全部日期、仅用平静日或仅用极平静日的数据计算，交叉年份均为 2025 年。
+- **F43** (major, segment 187): The standalone title uses “按比特币较大步长计为整额” without saying what it means for an amount to meet that criterion.  
+  Proposed fix: 2025 年，按美元计为整额的小额金额，多于恰为所用较大比特币单位整数倍的小额金额
+- **F44** (major, segment 188): “符合较粗的比特币步长” leaves the counting rule unclear in a standalone chart description. It could mean meeting a minimum amount rather than being an exact multiple.  
+  Proposed fix: 按年比较：每 100 笔小额金额中，按美元计为整额的，比恰为所用较大比特币单位整数倍的多多少笔
+- **F45** (critical, segment 253): “并非已识别的垃圾交易” can sound as though the removed records were determined not to be spam. The limitation is that the exclusion was based on dates, not on identifying spam.  
+  Proposed fix: 从早期时段中去掉 2015 年 7 月至 9 月（仅按日期排除这段时期的数据，未区分哪些是垃圾交易）
+- **F46** (critical, segment 255): “未识别垃圾交易” can be read as a report that no spam was detected, rather than a limitation that the analysis does not distinguish spam.  
+  Proposed fix: 早期时段从 2016 年而非 2015 年开始（未区分哪些是垃圾交易）
+- **F47** (critical, segment 266): “按交易形态和规模划分” reads as grouping by transaction shape and transaction size. The size grouping is by output amount.  
+  Proposed fix: 按交易形态和输出金额大小分组
+- **F48** (major, segment 266): “长期的算术变化” leaves unclear what changed. As the supplied context makes explicit, the arithmetic explains most of the long-run change in the gap between the two shares.  
+  Proposed fix: 从算术上看，两种整额占比之间的差距之所以长期变化，主要是因为按比特币计为整额的占比下降。
+- **F49** (critical, segment 266): “频率远高于按美元” supplies a comparator that the English does not explicitly name. In context, “the contrast by size” can also be read as comparing large and small outputs.  
+  Proposed fix: 按输出金额大小比较时，大额输出按比特币计为整额的情况要常见得多。这也是一项新的测量，不过这种差异可能部分来自固定的 sat 步长。
+- **F50** (major, segment 297): “再减去……的输出” can imply that particular outputs were identified and removed. The adjustment subtracts an expected count, not specific records.  
+  Proposed fix: 蓝线统计按当日价格折算后与某个美元整额相差不超过 1% 的输出数量，再扣除随机情况下预计落入这一范围的输出数量。
+- **F51** (major, segment 297): In “携带写入比特币网络的数据，例如图片的小额币”, the placement of “例如图片” makes it sound like an example of the coins rather than of the data.  
+  Proposed fix: Replace the parenthetical definition after “<dfn>铭文</dfn>输出” with “（携带数据的小额币；这些数据写入比特币网络，可以是图片等）”。
+- **F52** (major, segment 298): The standalone heading “按较粗的比特币步长计为整额” leaves the rule behind the 10.9% unexplained.  
+  Proposed fix: <b>大额金额中，10.9% 恰为所用较大比特币单位的整数倍，0.4% 按美元计为整额</b>
+- **F53** (major, segment 307): “按规模” does not identify what is grouped by size. The comparison is by the monetary size of the outputs, not by transaction or study scale.  
+  Proposed fix: Replace “在同一批输出上、按规模、跨越比特币有价格的历史（2010年8月至2026年12月）” with “在比特币有价格数据的整个时期（2010年8月至2026年12月），对同一批输出按金额大小分组”。

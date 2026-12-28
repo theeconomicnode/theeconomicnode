@@ -71,6 +71,54 @@
    "segment": 13,
    "problem": "The bracketed German title drops “2014–25”. Its “zuletzt aber weniger” can also mean that large Coins were spent less often in absolute terms, rather than that the difference narrowed.",
    "fix": "Replace only the bracketed translation with: [2014–25 wurden große Bitcoin-Coins häufiger ausgegeben, zuletzt war der Abstand aber kleiner]"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 2,
+   "problem": "Read on its own, “Coins ab 100 Bitcoin” does not explain that Coins are separate pieces of bitcoin, and “ausgegeben” can be read as referring only to payments rather than to movements on the Blockchain.",
+   "fix": "Über zwölf Jahre wurde Bitcoin in Coins (einzelnen Stücken Bitcoin) von mindestens 100 Bitcoin etwa 39-mal so oft ausgegeben (auf der Blockchain weiterbewegt, nicht unbedingt als Zahlung) wie Bitcoin in den kleinsten Coins.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Mit einem anderen Datenschnitt” can be read as referring to a different data cutoff date. The English offers a different selection of the data as an alternative to a different time period.",
+   "fix": "Möchten Sie das für einen anderen Zeitraum oder anhand einer anderen Auswahl aus den Daten prüfen lassen?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Auf der öffentlichen Bitcoin-Blockchain durch” can imply that the analyses are performed on-chain. The public Blockchain is the data source, not where the analysis runs.",
+   "fix": "Wir führen anhand von Daten der öffentlichen Bitcoin-Blockchain Analysen zu jeweils einer Frage durch.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 15,
+   "problem": "“2 bis 3 Werktage” can include Saturdays, changing the unit of the stated turnaround from business days.",
+   "fix": "Eine fokussierte Analyse beginnt bei 1.000 US-Dollar und dauert in der Regel 2 bis 3 Geschäftstage.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Größen” does not tell German readers that the link shows the available scopes of commissioned analysis.",
+   "fix": "<a href=\"/work-with-us/\">Leistungsumfänge und Beispielfragen ansehen</a>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "“Über den genannten Zeitraum” omits the explicit 2014–25 period from the German title and makes readers recover it from the English link.",
+   "fix": "Geschrieben auf Grundlage der Studie <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 wurden große Bitcoin-Coins öfter ausgegeben, zuletzt war der Unterschied aber geringer], 14. Dezember 2026.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -82,7 +130,12 @@
   "F3": "rejected: the sentence follows the English \"waiting to be spent\"; the glossary gloss is wording preference, not a number, limit, hedge or result claim",
   "F5": "rejected: \"große Besitzer\" follows the English \"big holders\"; meaning preserved",
   "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
-  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F8": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F9": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F10": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F11": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F12": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -92,7 +145,8 @@
    "delta": [
     2
    ],
-   "reason": "Reworded card text (PR 1194)"
+   "reason": "Reworded card text (PR 1194)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "3ea889ee6338a01a045bcd09f5edd9d09218ba0f0937eb301e385d13f9f606ba",
@@ -102,7 +156,8 @@
     8,
     13
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "6502490d1605cbce3638232f65a41c9aba13f2114d3a1f1bc0b42c7ff0db2f5f",
@@ -111,7 +166,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "5d081d9523b56d8f38d4f23a27b688a07b25f0859fe96c3ca940dddd07e47d82",
@@ -122,7 +178,53 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "44e33a190102",
+  "61a3407bf872",
+  "07674c4c87b2",
+  "ebaad0ace6cc",
+  "32117a3da997",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "0301748d946d",
+  "4ef529c93f7d",
+  "5b202f0e1f86",
+  "645a29a2ee0b",
+  "7f1047c462e9",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "f93d82af9e6d",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    13,
+    14,
+    15,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12180,
+   "tokens_out": 2520,
+   "cost_usd": 0.0248,
+   "verdict": "Only after the fixes below. The standalone description needs to make clear what is counted as spending, and the revised text needs to preserve the turnaround unit and the years in the cited study title.",
+   "findings": [
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12"
+   ]
   }
  ]
 }

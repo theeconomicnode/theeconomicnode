@@ -40,3 +40,12 @@ Only after the fixes below. The title needs to identify Bitcoin, and the methods
 ## Could not verify
 
 - Whether the required first-use glosses for terms such as “코인,” “지출되다,” “sats,” and “코인베이스” appear elsewhere on the page; only selected segments were supplied.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [98] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Only after the fix below. The Korean specifies the Monday schedule but does not explicitly say that subscribers receive one email each week.
+
+- **F14** (critical, segment 98): “짧은 이메일을 보냅니다” omits the explicit count in “One short email every Monday.”  
+  Proposed fix: 매주 월요일, 그 주의 새로운 비트코인 연구를 담은 짧은 이메일을 한 통 보냅니다.

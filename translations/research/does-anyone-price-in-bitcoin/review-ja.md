@@ -41,3 +41,58 @@ Only after the fixes below. The translation needs to distinguish overlapping cla
 
 - The excerpts do not establish where terms such as Lightning, coin, and transaction output first appear on the full page, so page-wide first-use glosses could not be verified.
 - The heading at #calm-day was not identified separately in the supplied material, so an exact match between the link text and its target heading could not be verified.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 3, 8, 11, 12, 13, 14, 15, 21, 23, 25, 31, 32, 33, 43, 74, 76, 77, 83, 100, 103, 137, 141, 152, 180, 181, 187, 188, 253, 255, 257, 262, 266, 269, 297, 298, 307] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.08.
+
+Only after the fixes below. The Japanese needs to distinguish differences between measurement thresholds from changes over time, make the frequency comparisons explicit, and preserve which outputs and days each result covers.
+
+- **F14** (major, segment 2): In the standalone description, 「二回目のスキャンの出力」 is unexplained and can be mistaken for Bitcoin transaction outputs. It means the results produced by the second scan.  
+  Proposed fix: ビットコインに記録された少額の金額は、ドルで切りがいいのでしょうか、それともビットコインで切りがいいのでしょうか。2026年12月9日までのブロックを対象に、二回目の集計結果を開く前に固定した予測を検証しました。
+- **F15** (critical, segment 8): 「より細かい刻みでは少なくなりました」 reads as a decline in the number of round-dollar amounts. The English says that at the finer step, round-dollar amounts were less common than round-bitcoin amounts, still in 2025.  
+  Proposed fix: <b>2025 年には、ビットコインのある刻み幅では、ドルで切りのいい金額のほうがビットコインで切りのいい金額より多く見られましたが、より細かい刻み幅では、その関係が逆でした。</b>
+- **F16** (major, segment 11): 「粗いビットコインの刻みを上回りました」「細かいビットコインの刻みはドルを上回りました」 compare a frequency to a step size and a step size to a currency. Both comparisons are between frequencies of qualifying amounts.  
+  Proposed fix: 2025 年の少額の金額（100 ドル未満）では、ドルで切りのいい金額がよく見られました。その割合は、ビットコインの大きいほうの刻み幅の整数倍に当たる金額の割合より高く、小さいほうの刻み幅の整数倍に当たる金額の割合より低いものでした。
+- **F17** (major, segment 13): 「ドルがビットコインを上回りました」「ドルはそれを上回りませんでした」 leave the metric unstated on the dollar side. The finding compares shares of small amounts that were round, not the currencies themselves.  
+  Proposed fix: 2025 年の少額の金額では、ドルで切りのいい金額の割合は、ビットコインの大きいほうの刻み幅の整数倍に当たる金額の割合を上回りました。小さいほうの刻み幅では、ビットコインで切りのいい金額は 5.6% で、ドルで切りのいい金額の割合はそれを上回りませんでした。
+- **F18** (major, segment 14): 「粗いビットコインの刻みよりも」「細かい刻みよりも多くはありませんでした」 make step sizes the comparators rather than counts of amounts that were round at those steps.  
+  Proposed fix: 2025 年の少額の金額（100 ドル未満）では、ドルで切りのいい金額は、ビットコインの大きいほうの刻み幅の整数倍に当たる金額より多く見られましたが、小さいほうの刻み幅の整数倍に当たる金額より多くはありませんでした。
+- **F19** (major, segment 15): 「ビットコインの主な切りのいい単位よりも」 compares round-dollar amounts with the units themselves, not with amounts that are round in those units.  
+  Proposed fix: 手がかりであって、証明ではありません。2025 年の少額の金額では、ドルで切りのいい金額のほうが、ビットコインの主な切りのいい単位の整数倍に当たる金額より多く見られました。
+- **F20** (critical, segment 21): 「今も」 adds a claim of persistence over time. Here, “still” means that the bitcoin count is higher when the finer step is used, not that a previous lead has persisted to the present.  
+  Proposed fix: 細かい刻み（0.00001 ビットコイン）では、ビットコインで切りのいい金額のほうが、ドルで切りのいい金額より多いからです。
+- **F21** (major, segment 25): After describing the lines as shares, 「価格が 100,000 ドルなら、それぞれ約 10 ドルと 1 ドルに当たります」 leaves unclear what is priced at $100,000 and what converts to about $10 and $1. The dollar equivalents refer to the two step sizes, not the shares.  
+  Proposed fix: <b>グラフの見方：</b>オレンジの実線と破線は、それぞれ 0.0001 ビットコインと 0.00001 ビットコインの整数倍に当たる金額の割合を示します。ビットコインの価格が 100,000 ドルなら、この二つの刻み幅はそれぞれ約 10 ドルと約 1 ドルに当たります。
+- **F22** (major, segment 31): 「粗いビットコインの刻みで切りがよかった」 does not make the larger-step criterion clear in a standalone chart label. It can sound like approximate rounding rather than counting multiples of the larger step.  
+  Proposed fix: 大口の金額のうち、ビットコインの大きいほうの刻み幅の整数倍に当たるものは 10.9%、ドルで切りがよかったものは 0.4% でした
+- **F23** (major, segment 83): 「A2 は区分で評価します」「A2 はそこに入りません」 do not clearly distinguish the class assigned to A2 from the protocol outcome. The latter can be read as saying only that A2 is not listed in the table, rather than that it does not determine the outcome.  
+  Proposed fix: その他（T2、T3、T5、T6、A1）はそれぞれ独自のルールで合否が決まり、A2 には結果に応じた区分を割り当てます。プロトコルの結果表では、T2、T3、T5 に基づいて最終判定を決めます。A2 はその判定には使いません。
+- **F24** (major, segment 137): 「偶然の背景」 and 「sats に対する一様な偶然の補正」 obscure what is subtracted and what is assumed to be uniform. Uniformity is an assumption used to estimate chance matches, not a description of how the same correction is applied.  
+  Proposed fix: また、ドルの数値は偶然に一致すると見込まれる分を差し引いた値ですが、ビットコインの数値は未補正です。プロトコルでは、sats で測った金額について、一様分布を仮定して偶然の一致分を差し引く補正を定めています（10,000 sats 刻みの割合から 0.01%、1,000 sats 刻みの割合から 0.1% を差し引きます）。最後の文は「ドル側だけで偶然の一致分を差し引くと、両方とも未補正の場合や両方とも補正した場合より、ドルの優位を示しにくくなります。」とします。
+- **F25** (major, segment 141): 「見出しの数値」 points to numbers literally printed in the headline, which is a question with no numbers. “Headline numbers” means the study’s main reported figures.  
+  Proposed fix: 主な数値は、<b>シンプルなトランザクション</b>（出力が一つか二つで、統合ではないもの）を対象に集計しています。
+- **F26** (major, segment 180): 「平穏日の交差年」 is an opaque label: it does not tell a Japanese reader that this is the year when the ordering of the two shares reversed.  
+  Proposed fix: 平穏日だけで集計したときに、ドルとビットコインで切りのいい金額の割合の順位が逆転した年（私たちの実装。A2 の別方式であり、修正の文面どおりではありません。一日の価格の変動幅が約 3% 以内）
+- **F27** (major, segment 181): 「すべての日、平穏日、非常に穏やかな日のいずれでも 2025 年」 can be read as a result for each individual day. The variant reports the same crossover year in three separate sets of days.  
+  Proposed fix: 修正の文面どおりには実行していません。私たちの別方式での判定は区分 C1 です。全日を対象にした場合も、平穏日だけの場合も、非常に穏やかな日だけの場合も、逆転年は 2025 年でした。
+- **F28** (major, segment 187): 「ビットコインの大きいほうの刻みより」 compares the number of round-dollar amounts to the size of a bitcoin step. The chart title needs to compare two sets of amounts.  
+  Proposed fix: 2025 年の少額の金額では、ドルで切りのいい金額のほうが、ビットコインの大きいほうの刻み幅の整数倍に当たる金額より多く見られました
+- **F29** (major, segment 253): 「暦の上の区間であり、特定されたスパムではない」 describes the interval as not being spam rather than explaining the exclusion rule: the check dropped a calendar window, not records identified as spam.  
+  Proposed fix: （暦で区切った期間を除外したもので、スパムを特定して除外したわけではありません）
+- **F30** (critical, segment 257): 「それを超える出力」 can be read as outputs whose individual amounts exceed a cutoff. The cap is on the number of outputs; only the excess above that count is assumed non-round and omitted from the denominator.  
+  Proposed fix: 2022–26 年のシンプルなトランザクションの小口出力の件数には、2022 年の水準（年 60.0 百万件、2026 年は 343 日分で按分）を上限として設けます。上限件数を超えた分の出力は、すべて切りのいい金額ではないと仮定し、分母から除きます。これにより直近の期間の分母が小さくなるため、その期間の割合は上がります
+- **F31** (critical, segment 266): 「トランザクションの形状と規模で分け」 makes both categories sound like transaction attributes. The comparisons are grouped by transaction shape and by the size of the recorded output amount, not by the size of the transaction.  
+  Proposed fix: トランザクションの形状と、出力に記録された金額の大きさで分け
+- **F32** (critical, segment 266): 「すべての日でも平穏日でも」 can imply the finding held on every individual day. The sentence also lets that scope carry over to the 1,000-sat comparison, although the calm-day check was run only at the coarse step.  
+  Proposed fix: シンプルなトランザクションの小口出力について、2025 年と 2026 年の集計済み期間のそれぞれで全日をまとめて集計すると、ドルで切りのいい金額の割合（偶然による分を差し引いた値）は、10,000 sats の整数倍に当たる金額の割合を上回りましたが、1,000 sats の整数倍に当たる金額の割合は上回りませんでした。平穏日だけのチェックは大きいほうの刻み幅についてのみ行い、どちらの期間でもドルの割合が上回りました。
+- **F33** (critical, segment 269): 「シンプルなトランザクション（出力が一つか二つのもの）の 100 ドル未満」 can attach the $100 cutoff to the total transaction amount. It applies to each recorded output amount in those transactions.  
+  Proposed fix: ここで対象とするのは、シンプルなトランザクション（出力が一つか二つのもの）に含まれる、金額が 100 ドル未満の出力です。
+- **F34** (major, segment 297): 「10,000 sats（0.0001 BTC）のちょうど整数倍である出力」 makes an output itself a numerical multiple. The chart counts outputs based on their recorded amounts.  
+  Proposed fix: <b>グラフの見方：</b>オレンジの実線は、金額が 10,000 sats（0.0001 BTC）の整数倍に当たる出力を数えています。オレンジの破線は、金額が 1,000 sats の整数倍に当たる出力も数えます。
+- **F35** (critical, segment 297): 「ここでは分けられません」 follows the statement that the hypothesis cannot be tested, but leaves out what cannot be separated. The distinct limitation is that inscription outputs cannot be separated from other outputs here.  
+  Proposed fix: このデータでは、インスクリプション出力をほかの出力と区別できません。
+- **F36** (major, segment 297): 「目盛りは小さい数値を引き伸ばし」 can suggest that the plotted values themselves were inflated. The scale gives the range of small values more space without changing the values.  
+  Proposed fix: 三本の線がすべて見えるように、小さい値の範囲を軸上で広く取っています。
+- **F37** (major, segment 298): 「粗いビットコインの刻みで切りがよかった」 does not make the larger-step criterion clear in this repeated standalone chart title.  
+  Proposed fix: <b>大口の金額のうち、ビットコインの大きいほうの刻み幅の整数倍に当たるものは 10.9%、ドルで切りがよかったものは 0.4% でした</b>

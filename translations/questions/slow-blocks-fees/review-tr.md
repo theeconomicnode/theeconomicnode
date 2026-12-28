@@ -24,3 +24,12 @@ Only after the fixes below. The titles should distinguish less frequent block pr
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Only after the fix below. The link in segment 15 should make clear that it leads to service options, not physical dimensions.
+
+- **F7** (major, segment 15): “Boyutlara” suggests physical dimensions. In this offer, “sizes” refers to the available analysis packages.  
+  Proposed fix: <a href="/work-with-us/">Analiz paketlerine ve örnek sorulara bakın</a>

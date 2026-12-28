@@ -40,3 +40,14 @@ Only after the fixes below. The nine study links lack the Vietnamese titles requ
 ## Could not verify
 
 - Whether the English link labels match the current titles on the linked research pages. The fixes preserve the English labels supplied for this page.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [12, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 12 needs to preserve the hypothetical comparison and make clear what a coin is. Both study links need the exact English title followed by the Vietnamese title in square brackets.
+
+- **F15** (critical, segment 12): “Chữ ký Bitcoin mới có tốn hơn…” can be read as a question about what new signatures already cost, rather than what they would cost if Bitcoin adopted them. “Coin siêu nhỏ” can suggest physical size and leaves “coin” unexplained; the comparison is with the amount of bitcoin in a very low-value coin. The link also omits the original English study title.  
+  Proposed fix: Replace the study link text with: Would new Bitcoin signatures cost more than tiny coins hold? [Nếu Bitcoin dùng chữ ký mới, liệu chi phí sẽ vượt quá lượng bitcoin trong một coin có giá trị rất nhỏ (mỗi coin là một phần bitcoin riêng biệt) hay không?]
+- **F16** (major, segment 16): “Do Bitcoin amounts match round dollar figures, like $50?” is left entirely in English. Keep the original study title, but add its Vietnamese translation so readers can understand the question without following the link.  
+  Proposed fix: Replace the study link text with: Do Bitcoin amounts match round dollar figures, like $50? [Khi quy đổi sang đô la Mỹ, các số tiền bằng bitcoin có khớp với những số tròn như $50 không?]

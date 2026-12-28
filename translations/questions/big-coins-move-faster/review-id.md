@@ -26,3 +26,22 @@ Only after the fixes below. The standalone description leaves the 100-bitcoin cu
 ## Could not verify
 
 - The exact continuation of the English description in segment 2: the supplied text ends at “Big coins still”. The proposed completion is based on segment 8.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 9, 13, 14, 15, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The description needs to preserve what was compared and make clear that spending means moving bitcoin, not necessarily making a payment. The limitations heading, offer wording, and study citation also need correction.
+
+- **F8** (critical, segment 2): “Daripada koin terkecil” compares bitcoin in large coins with the smallest coins themselves. The English compares how often bitcoin was moved in each size group, not how often the coins themselves were moved.  
+  Proposed fix: Replace “sekitar 39 kali lebih sering daripada koin terkecil” with “sekitar 39 kali lebih sering daripada bitcoin dalam koin terkecil”.
+- **F9** (major, segment 2): In the standalone description, “dibelanjakan” can be read as spending on purchases. The body glosses it as movement, but that gloss does not travel with the description.  
+  Proposed fix: Replace “dibelanjakan” with “dibelanjakan (dipindahkan)”.
+- **F10** (critical, segment 9): “Apa yang tidak ditunjukkan” can mean what the study does not show at all. “What it does not establish” limits what can be concluded without ruling out suggestive evidence.  
+  Proposed fix: Apa yang tidak dapat dipastikan dari studi ini
+- **F11** (major, segment 13): “Pemotongan data” sounds like cutting or truncating the data, rather than testing the same question on a different subset.  
+  Proposed fix: Ingin pertanyaan ini diuji untuk periode lain atau pada bagian lain dari data yang sama?
+- **F12** (major, segment 15): “Lihat ukuran” leaves readers to guess what is being sized. The link refers to the available scopes of commissioned analysis.  
+  Proposed fix: <a href="/work-with-us/">Lihat pilihan cakupan analisis dan contoh pertanyaan</a>
+- **F13** (major, segment 16): The link gives only the Indonesian title, “Pada 2014–25, koin bitcoin besar lebih sering dibelanjakan, tetapi belakangan selisihnya lebih kecil”. A citation to the project's own study must retain the exact English title and give the translation in square brackets.  
+  Proposed fix: Ditulis berdasarkan studi <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately [Pada 2014–25, koin bitcoin besar lebih sering dibelanjakan, tetapi belakangan selisihnya lebih kecil]</a>, 14 Desember 2026.

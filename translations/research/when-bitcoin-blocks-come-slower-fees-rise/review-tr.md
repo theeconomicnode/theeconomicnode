@@ -168,3 +168,80 @@ Only after the fixes below. The translation sometimes obscures what was measured
 - The English in segments 96 and 152 does not explicitly identify the two quantities meant by “both.” The Turkish preserves that ambiguity.
 - Segment 186 does not unambiguously say whether a mixed pair of classifications—one opposite and one showing no material interaction—is sufficient for “not supported.” The protocol would be needed to verify that case.
 - Linked Turkish pages and the rendered charts were not supplied, so exact linked-page heading matches and the placement of chart text could not be checked.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 3, 10, 13, 14, 15, 17, 21, 23, 24, 26, 27, 28, 31, 32, 33, 35, 38, 40, 44, 48, 53, 68, 79, 87, 117, 118, 119, 120, 121, 122, 123, 124, 125, 133, 143, 166, 174, 214, 230, 232, 239, 241, 243, 249, 250, 251, 257, 278, 283, 284] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.07.
+
+Only after the fixes below. The translation obscures which fee levels and block counts were compared, and in several places it risks turning an unresolved result into a finding of no effect.
+
+- **F78** (critical, segment 2): “Dolu bloklar, büyük gruplar: belirsiz” drops both what was unresolved—whether either factor mattered—and the fact that the groups are mining groups. “Bloklar yavaşken” also obscures that blocks arrived less frequently.  
+  Proposed fix: 2016–2024'te Bitcoin blokları daha seyrek geldiğinde ücretler daha yüksek olma eğilimindeydi; yüzde olarak en çok düşük ücretler arttı. Blokların dolu olmasının veya büyük madenci gruplarının rol oynayıp oynamadığı netleşmedi.
+- **F79** (critical, segment 13): “Her gün bir önceki döneme göre daha az blok” can mean that every individual day had to meet the condition. The comparison is between daily block counts for successive two-week periods.  
+  Proposed fix: 2016'dan 2024'e kadar, günlük blok (işlem grubu) sayısının bir önceki döneme göre daha düşük olduğu iki haftalık dönemlerde Bitcoin ücretleri daha yüksek olma eğilimindeydi.
+- **F80** (major, segment 14): “Ucuz ücretler”, “ucuz uç” and “pahalı uç” are literal renderings that obscure which fee levels the figures describe.  
+  Proposed fix: <b>Yüzde olarak en çok düşük ücretler arttı.</b> Günlük blok sayısı onda bir daha düşük olduğunda ücretler, ücret aralığının alt ucunda yaklaşık %79, üst ucunda ise %16 daha yüksekti.
+- **F81** (major, segment 15): “Blokların daha fazlası” can mean a larger absolute count rather than a larger share of the blocks. “Söyleyemedik” can sound as if the authors were unable to voice an answer rather than unable to determine it.  
+  Proposed fix: Bloklar (işlem grupları) daha doluyken ücretler daha fazla mı arttı? Ya da blokların daha büyük bir payını birkaç büyük madenci grubu ürettiğinde mi? Bunu belirleyemedik.
+- **F82** (major, segment 17): “Ucuz uç ... hareket etmiş olabilir” does not clearly tell the reader that it is the low end of the fee range that may have changed the most in percentage terms.  
+  Proposed fix: Aşağıda, düşük ücretlerin yüzde olarak neden en çok değişmiş olabileceğini ve verilerden neleri belirleyemediğimizi ele alıyoruz.
+- **F83** (major, segment 21): “Yüzde olarak en çok ucuz uç hareket etti” leaves the subject of the largest percentage change unclear.  
+  Proposed fix: İncelediğimiz 2016–2024 döneminde, blokların bir önceki döneme göre daha seyrek geldiği dönemlerde ücret oranları daha yüksek olma eğilimindeydi; yüzde olarak en büyük değişim düşük ücretlerde görüldü.
+- **F84** (major, segment 23): “Bitcoin'in ortadaki ücreti” does not identify the typical fee clearly in a standalone chart title.  
+  Proposed fix: Günde %10 daha az işlem grubu olduğunda Bitcoin'de tipik ücret yaklaşık %36 daha yüksekti
+- **F85** (major, segment 26): “Ucuz uç (%10 noktası)” does not identify the plotted point as the low-fee cutoff.  
+  Proposed fix: Düşük ücret eşiği (%10)
+- **F86** (major, segment 28): “Pahalı uç (%90 noktası)” does not identify the plotted point as the high-fee cutoff.  
+  Proposed fix: Yüksek ücret eşiği (%90)
+- **F87** (major, segment 31): “Ucuz uç (%10 noktası)” does not identify the plotted point as the low-fee cutoff.  
+  Proposed fix: Düşük ücret eşiği (%10)
+- **F88** (major, segment 33): “Pahalı uç (%90 noktası)” does not identify the plotted point as the high-fee cutoff.  
+  Proposed fix: Yüksek ücret eşiği (%90)
+- **F89** (major, segment 35): “Ucuz ve pahalı uçlar kesim noktalarıdır” and “bir bloktaki yerin ... onda birini işaretleyen” obscure the fact that the cutoffs are fee rates separating the cheapest and dearest tenths of block space.  
+  Proposed fix: <b>Nasıl okunur:</b> Günlük blok sayısının bir önceki döneme göre %10 daha düşük olduğu iki haftalık dönemlerde tipik ücret oranı yaklaşık %36 daha yüksekti. Düşük ücret eşiğinde yaklaşık %79, yüksek ücret eşiğinde yaklaşık %16 daha yüksekti. Bu iki eşik, blok alanının en düşük ücretli onda birini ve en yüksek ücretli onda birini ayıran ücret oranlarıdır. Rakamlar, fiyat hareketleri hesaba katılarak hesaplanan model tahminleridir. İnce çizgiler, verilerle uyumlu değer aralığını (%95) gösterir.
+- **F90** (major, segment 40): “Ucuz uç (%10 noktası)” does not identify the plotted point as the low-fee cutoff.  
+  Proposed fix: Düşük ücret eşiği (%10)
+- **F91** (major, segment 44): “Pahalı uç (%90 noktası)” does not identify the plotted point as the high-fee cutoff.  
+  Proposed fix: Yüksek ücret eşiği (%90)
+- **F92** (major, segment 48): “Alan başına” does not clearly specify a unit of block space. “Ucuz uç ... hareket etti” and “bloklar arasındaki tipik değer olarak alınmıştır” obscure which fee rate changed and how the low-fee cutoff was summarized across blocks.  
+  Proposed fix: Ücret piyasasında tek bir fiyat yoktur. Bazı işlemler için birim blok alanı başına düşük, bazıları için yüksek ücret teklif edilir. Yüzde olarak düşük ücret eşiğindeki değişim çok daha büyüktü: günlük blok sayısı %10 daha düşük olduğunda bu eşikteki ücret oranı yaklaşık %79, yüksek ücret eşiğindeki oran ise yaklaşık %16 daha yüksekti. Düşük bir ücretin büyük bir yüzdesi yine de küçük bir tutar olabilir; dolayısıyla bu, parasal tutar olarak en büyük artışın düşük ücretlerde olduğunu göstermez. Düşük ücret eşiği, blok alanının en düşük ücretli onda birini ayıran ücret oranıdır; bu bir ortalama değil, bir eşiktir. Burada bu eşiğin bloklar genelindeki tipik değeri kullanılır.
+- **F93** (major, segment 53): “Sağa daha uzak noktalar” can mean points farther from the right, reversing the direction in the chart.  
+  Proposed fix: Daha sağdaki noktalar, blokların daha seyrek geldiği dönemleri gösterir.
+- **F94** (major, segment 68): “Sağa daha uzak noktalar” can mean points farther from the right, reversing the direction in the chart.  
+  Proposed fix: Daha sağdaki noktalar, blokların daha seyrek geldiği dönemleri gösterir.
+- **F95** (major, segment 87): “Bir okuma, olağan kıtlıktır” obscures that scarcity is a possible explanation. “Kimin girdiği” can refer to people rather than transactions. “Alanın tutulması” does not convey withholding block space, and “alanı tutan madenciler” can read as though such miners were observed.  
+  Proposed fix: Olası bir açıklama olağan kıtlıktır: blok sayısı az olduğunda ücret oranları yükselir; yüzde olarak en büyük artış düşük ücretlerde görülür. Ücret teklifi verme, hangi işlemlerin bloklara alınacağını seçme ve blok alanının bir kısmını bilerek boş bırakma burada olası mekanizmalardır; hiçbiri gözlemlenmedi. Ancak başka etkenler de aynı sonuçları doğurabilir. Madencilerin veya madencilik havuzlarının blok alanının bir kısmını bilerek boş bırakması da ücretleri yükseltebilir ve önce en düşük ücretli işlemleri etkileyebilir. Fiyat dalgalanması sırasında faaliyetin aniden artması gibi, madenciliği ve talebi birlikte etkileyen bir gelişme de bu ikisi arasında bağlantı kurabilir.
+- **F96** (major, segment 120): “Değerlerine kıyasla çok daha fazla ücret taşıyor” reads as a comparison between the amount of fees and the coins' value, rather than between their share of fees and their share of value.  
+  Proposed fix: [Bitcoin'de düşük tutarlı coin'lerin toplam ücretlerdeki payı, toplam değerdeki paylarından çok daha yüksek]
+- **F97** (critical, segment 124): The Turkish title in brackets starts with “büyük coin'ler” and omits the cited finding's 2014–25 period. The English title retains it, but the Turkish rendering does not.  
+  Proposed fix: [2014–25'te yüksek tutarlı bitcoin coin'leri daha sık harcandı, ancak son dönemde fark azaldı]
+- **F98** (critical, segment 125): “0,01 BTC'den küçük coin'ler” replaces transaction outputs with coins, changing the unit of observation and departing from the fixed glossary.  
+  Proposed fix: Yaşları hesaba katıldığında, 0,01 BTC'nin altındaki çıktılar, ücret oranlarının en düşük olduğu iki haftalık dönemlerde daha sık mı harcandı?
+- **F99** (critical, segment 143): “979.892'ye kadar bloklar” leaves it unclear whether 979.892 is a block count or the final block height covered.  
+  Proposed fix: Alan: Ekonomik kısıtlar · Çalışma · Her tam zorluk dönemi; 979.892 blok yüksekliğine kadar olan bloklar (Aralık 2026); test dönemi 2016–2024; 2025–26 betimleyici · Veriler kendi tam düğümümüzden
+- **F100** (critical, segment 166): “Kalan blokların medyanı” makes blocks themselves the quantity being summarized. The period value is the median across blocks of the corresponding per-block fee-rate statistic.  
+  Proposed fix: <b>Ücret oranı:</b> getblockstats verilerindeki ücret oranı yüzdelikleri (Bitcoin Core: blok ağırlığına göre 10., 50. ve 90. yüzdeliklerdeki ücret oranları; coinbase işlemi hariç; sat/vB). İkiden az işlem içeren bloklar bu medyanlara katılmaz. Her yüzdelik için dönem değeri, kalan bloklardaki ilgili ücret oranlarının medyanıdır. Bu değer, dönemdeki tüm işlemler bir araya getirilerek hesaplanan bir yüzdelik değildir ve herhangi bir kullanıcının ne ödediğini göstermez. Tahminler regresyon sonuçlarıdır (istatistiksel tahminler); sayım değildir.
+- **F101** (critical, segment 174): “Ücret yüzdelik dilimi sıfır olan” can be read as a percentile rank of zero. The exclusion is for a fee-rate value of zero at the relevant percentile.  
+  Proposed fix: fiyat getirisi eksik olan ya da ilgili yüzdelikteki ücret oranı sıfır olan çiftler.
+- **F102** (major, segment 230): “İki haftalık dönemlerin bunun ... üstünde ve ... altında seyrettiğini” compares the periods themselves with 144 blocks a day. The line compares the observed daily block counts with that target.  
+  Proposed fix: Bitcoin&#x27;in kuralları günlük blok (işlem grubu) sayısını 144 düzeyinde tutmayı hedefler. Çizgi, 2016'dan 2024'e kadar gözlenen günlük blok sayısının kimi iki haftalık dönemlerde bu hedefin epey üstünde, kimilerinde ise epey altında kaldığını gösterir.
+- **F103** (major, segment 232): “İki haftalık dönemlerin bunun ... üstünde ve ... altında seyrettiğini” compares the periods themselves with 144 blocks a day. The line compares the observed daily block counts with that target.  
+  Proposed fix: Bitcoin&#x27;in kuralları günlük blok (işlem grubu) sayısını 144 düzeyinde tutmayı hedefler. Çizgi, 2016'dan 2024'e kadar gözlenen günlük blok sayısının kimi iki haftalık dönemlerde bu hedefin epey üstünde, kimilerinde ise epey altında kaldığını gösterir.
+- **F104** (major, segment 239): “Her yılı sırayla dışarıda bırakmak ... ücret oranlarını daha yüksek bıraktı” makes removing years sound like something that affected the fees, rather than a check that left the estimated relationship intact.  
+  Proposed fix: 2016'dan 2024'e kadar her yılı sırayla analiz dışında bıraktığımızda da blokların daha seyrek geldiği dönemlerde ücret oranlarının daha yüksek olduğu sonucu değişmedi. Bu, tüm yıllar birlikte kullanılarak elde edilen tahmini sınar; her yıl için ayrı bir tahmin değildir.
+- **F105** (major, segment 241): “Ucuz uç hareket etti” does not tell a reader seeing the heading alone what changed.  
+  Proposed fix: Yüzde olarak en çok düşük ücretler değişti
+- **F106** (major, segment 243): “Ucuz uç ... hareket etti” obscures the subject, and “ucuz ve pahalı uç arasındaki fark” can be read as the difference between fee levels rather than the difference between their percentage increases.  
+  Proposed fix: Yüzde olarak düşük ücretlerdeki değişim çok daha büyüktü. Günlük blok sayısı %10 daha düşük olduğunda ücret oranları düşük ücret eşiğinde yaklaşık %79 (aralık %46 ile %104), ortada yaklaşık %36, yüksek ücret eşiğinde ise yaklaşık %16 (aralık %8 ile %24) daha yüksekti. Düşük ve yüksek ücret eşiklerindeki yüzdesel artışlar arasındaki fark, Duyarlılık analizleri bölümünde listelenen her ek kontrolde korundu.
+- **F107** (critical, segment 249): “Açıkça daha çok yükselmedi” can mean that the fees clearly did not rise more. The English says that a larger rise was not clear.  
+  Proposed fix: Bitcoin ücretlerinin daha dolu bloklarla veya daha büyük madenci gruplarıyla daha fazla artıp artmadığı netleşmedi
+- **F108** (critical, segment 251): “Ücretler açıkça daha çok yükselmedi” can turn an unresolved result into a clear negative finding. The caption also leaves “bunların daha fazlası” vague where the comparison concerns the share of blocks made by a few large groups.  
+  Proposed fix: Noktalar ve verilerle uyumlu değer aralıkları, 2016–2024: Bitcoin blokları (işlem grupları) daha seyrek geldiğinde, blokların daha dolu olması ya da birkaç büyük madenci grubunun blokların daha büyük bir payını üretmesi durumunda ücretlerin daha fazla artıp artmadığı netleşmedi.
+- **F109** (critical, segment 257): “Ücretler açıkça daha çok yükselmedi” can turn an unresolved result into a clear negative finding. The caption also leaves “bunların daha fazlası” vague where the comparison concerns the share of blocks made by a few large groups.  
+  Proposed fix: Noktalar ve verilerle uyumlu değer aralıkları, 2016–2024: Bitcoin blokları (işlem grupları) daha seyrek geldiğinde, blokların daha dolu olması ya da birkaç büyük madenci grubunun blokların daha büyük bir payını üretmesi durumunda ücretlerin daha fazla artıp artmadığı netleşmedi.
+- **F110** (major, segment 278): “Bir tabanın bağlayıcı olduğu” and “tabanın düz sonuca yol açtığı” obscure the limitation: the counts do not establish that a lower bound constrained fees or caused the near-zero response.  
+  Proposed fix: Bu sayımların hiçbiri bir alt sınırın ücretleri fiilen kısıtladığını göstermez. Ücretlerin tepki vermesinin mümkün olmadığını ya da sıfıra yakın tepkinin bu alt sınırdan kaynaklandığını da göstermez.
+- **F111** (major, segment 283): “Bir okuma, olağan kıtlıktır” obscures that scarcity is a possible explanation. “Kimin girdiğinin seçilmesi” suggests selection of people, and “alanın tutulması” does not clearly convey withholding block space.  
+  Proposed fix: Olası bir açıklama olağan kıtlıktır: blok sayısı az olduğunda ücret oranları yükselir; yüzde olarak en büyük artış düşük ücretlerde görülür. Ücret teklifi verme, hangi işlemlerin bloklara alınacağını seçme ve blok alanının bir kısmını bilerek boş bırakma burada olası mekanizmalardır; hiçbiri gözlemlenmedi.
+- **F112** (major, segment 284): “Alanı tutan madenciler” can read as though the authors had identified miners withholding space, rather than presenting withholding as a hypothetical mechanism. “Madenciliği ve talebi birlikte oynatan” can also suggest deliberate manipulation where the English only describes a factor affecting both.  
+  Proposed fix: Ancak başka etkenler de aynı sonuçları doğurabilir. Madencilerin veya madencilik havuzlarının blok alanının bir kısmını bilerek boş bırakması da ücretleri yükseltebilir ve önce en düşük ücretli işlemleri etkileyebilir. Fiyat dalgalanması sırasında faaliyetin aniden artması gibi, madenciliği ve talebi birlikte etkileyen bir gelişme de bu ikisi arasında bağlantı kurabilir.
