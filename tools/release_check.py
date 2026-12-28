@@ -1115,6 +1115,9 @@ def main(d):
     import card_check
     cd_r = card_check.check_study(d)
     out('FAIL' if any(l == 'FAIL' for l, _ in cd_r) else ('WARN' if cd_r else 'PASS'), 'cards match their sources' + (': ' + '; '.join(m for _, m in cd_r[:3]) if cd_r else ': every card was drawn from the current chart and text'))
+    import outcome_label_check
+    ol_r = outcome_label_check.check_study(d)
+    out('FAIL' if any(l == 'FAIL' for l, _ in ol_r) else ('WARN' if ol_r else 'PASS'), 'outcome label matches the preset tests' + (': ' + '; '.join(m for _, m in ol_r[:3]) if ol_r else ': "confirmed" only where every preset test was met'))
     import calendar_words
     cw_hits = [h for h in calendar_words.scan() if h[1] == os.path.basename(os.path.abspath(d))]
     cw_h = [calendar_words.fmt(h) for h in cw_hits]

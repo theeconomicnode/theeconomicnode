@@ -4667,6 +4667,13 @@ def check():
             if lvl == 'FAIL': bad.append(m)
             else: print('WARNING: ' + m)
     for pth in card_check.none_links(ROOT): bad.append(f'{pth}: prints the link "/s/None" (no short address for the study yet)')
+    # Outcome labels come from the tests table (founder, December 28, 2026; tools/outcome_label_check.py).
+    import outcome_label_check
+    for sd in sorted(glob.glob(os.path.join(ROOT, 'studies', '*', 'study.json'))):
+        for lvl, msg in outcome_label_check.check_study(os.path.dirname(sd)):
+            m = f'{os.path.basename(os.path.dirname(sd))}: outcome label: {msg}'
+            if lvl == 'FAIL': bad.append(m)
+            else: print('WARNING: ' + m)
     # Calendar words (founder, December 28, 2026; tools/calendar_words.py): "now", "lately", "last year" need a named period.
     import calendar_words
     for h in calendar_words.scan(ROOT):
