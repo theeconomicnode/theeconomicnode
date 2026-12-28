@@ -22,7 +22,7 @@ FROM = '2026-12-28'
 FIELDS = ('finding_sentence', 'short_answer', 'quote_line')
 TIE = re.compile(r"\bjust as (?:often|much|many|likely)\b|\bequally\b|\bno (?:more|less) (?:often )?than\b|\bon par\b|\bno different\b|"
                  r"\bas (?:often|common|likely) as\b", re.I)
-RATIO = re.compile(r"(?:times|twice|thrice|half|double|\d|[×x]|percent|%)\s*$", re.I)
+RATIO = re.compile(r"(?:\b(?:times|twice|thrice|half|double|percent|x)|\d|[×%])\s*$", re.I)
 NUM = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d+)?")
 
 
@@ -41,7 +41,8 @@ def numbers(t):
         s = m.group(0).rstrip(',.').replace(',', '')
         try: v = float(s)
         except ValueError: continue
-        if v <= 10 or 1900 <= v <= 2100: continue
+        pct = t[m.end():m.end() + 1] == '%'
+        if (v <= 10 and '.' not in s and not pct) or ('.' not in s and ',' not in m.group(0) and not pct and 1900 <= v <= 2100): continue
         out.add(s)
     return out
 
