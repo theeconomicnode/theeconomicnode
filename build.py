@@ -4333,12 +4333,13 @@ def seo_check(files):
     Open Graph and Twitter tags, and the sitemap listing exactly the indexable pages."""
     bad = []; b = S['base_url']
     sitemap = set(re.findall(r'<loc>([^<]+)</loc>', open(os.path.join(DIST, 'sitemap.xml')).read()))
+    short_roots = {SHORT.code(s['slug']) + '/index.html' for s in REG['studies'] if s.get('published')}  # /<code>/ redirects (short_links())
     indexable = set()
     for f in files:
         if not f.endswith('.html'): continue
         rel = os.path.relpath(f, DIST)
         if rel.startswith('RePEc/'): continue  # plain file listings for RePEc's harvester (tools/repec.py), not pages
-        if rel.startswith('s/'): continue  # short-link redirects printed on chart images (short_links()), noindex
+        if rel.startswith('s/') or rel in short_roots: continue  # short-link redirects printed on chart images (short_links()), noindex
         if rel == 'chartbook/index.html' or rel in {k + '/index.html' for k in REMOVED_PAGES}: continue  # noindex redirects (chartbook_redirect(), removed_page_redirects())
         doc = open(f, encoding='utf-8').read()
         if '<!--landing-stub-->' in doc: continue  # forward to the English homepage for a language whose landing page is not live yet (translation.landing_stub)
