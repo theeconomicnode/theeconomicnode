@@ -110,6 +110,8 @@ test('list_findings filters by evidence and study', async () => {
   assert.ok(all.total >= studies.length);
   const conf = (await call('list_findings', { evidence: 'confirmatory' })).structuredContent;
   assert.ok(conf.findings.every((f) => f.evidence === 'confirmatory'));
+  const tested = (await call('list_findings', { evidence_status: 'protocol-tested' })).structuredContent;
+  assert.ok(tested.total > 0 && tested.findings.every((f) => f.evidenceStatus === 'protocol-tested'));
   const one = (await call('list_findings', { study: studies[0].url })).structuredContent;
   assert.ok(one.findings.every((f) => f.studyUrl === studies[0].url));
 });
