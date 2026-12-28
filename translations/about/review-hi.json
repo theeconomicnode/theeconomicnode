@@ -1,8 +1,8 @@
 {
  "page": "/about/",
  "lang": "hi",
- "translation_sha256": "a86e7957afe81b2327b631ca9d383cfa887f4d6cc62671b5049d6da9ad1cc7eb",
- "source_sha256": "e0c7e9d8b92293fdcbecbb3307fc73c2704e7d06b99a6fc0bebd3f7650f4e414",
+ "translation_sha256": "072e354fba19917a147269f444e5dbcff79e84965995d583292a0cf16815ec3d",
+ "source_sha256": "8de959d26bbec019889fd5f8846d75e492453dbfec608ed284a1de7bdff2d915",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -113,6 +113,62 @@
    "segment": 47,
    "problem": "“बंद की गई परीक्षण योजनाएँ आज चल रही हैं” makes it sound as though discontinued plans are running. The status disclosure says that plans fixed in advance are already in use.",
    "fix": "फुल नोड और डेटा स्कैन अभी चल रहे हैं, और जिन परीक्षण योजनाओं को पहले से अंतिम रूप दिया गया है, वे अभी अमल में हैं।"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“उसमें फिर बदलाव नहीं होता” adds an unqualified promise that the plan never changes afterward. The English says the plan is locked before the run that confirms the result; it does not make a blanket claim about later changes.",
+   "fix": "Replace “लिखकर अंतिम रूप दे दी जाती है (उसमें फिर बदलाव नहीं होता)” with “लिखकर लॉक कर दी जाती है”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 24,
+   "problem": "The unexplained “रन” in “परीक्षण रन से पहले तय” and “टाइमस्टैम्प रन से पहले आया या बाद में” obscures what is being timed: the execution of the tests that confirm the result.",
+   "fix": "<b>परीक्षण चलाने से पहले तय।</b> हर अध्ययन की परीक्षण योजना नतीजे की पुष्टि करने वाले परीक्षण चलाने से पहले लिखकर लॉक कर दी जाती है और फिर अध्ययन के साथ प्रकाशित की जाती है। जहाँ हम योजना का एक तारीख़ वाला प्रमाण Bitcoin के सार्वजनिक बहीखाते पर भी दर्ज करते हैं (एक टाइमस्टैम्प), वहाँ वह प्रमाण दिखाता है कि उसे कब दर्ज किया गया था; <a href=\"/methods/timestamps/\">टाइमस्टैम्प रिकॉर्ड</a> में हर प्रकाशित अध्ययन की परीक्षण योजना सूचीबद्ध है और यह भी कि उसका टाइमस्टैम्प नतीजे की पुष्टि करने वाले परीक्षण चलाने से पहले दर्ज हुआ था या बाद में। <a href=\"/methods/\">हमारे तरीके</a> बताते हैं कि ऐसे किसी टाइमस्टैम्प की जाँच कैसे की जाए।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 37,
+   "problem": "“उनका श्रेय देते हैं” leaves the recipient of the credit unclear. The English says the project acknowledges the sources of the data and earlier work it uses.",
+   "fix": "Replace “और जिन आँकड़ों व पहले के कामों का हम उपयोग करते हैं, उनका श्रेय देते हैं” with “और हम जिन आँकड़ों और पहले के काम का इस्तेमाल करते हैं, उनके स्रोतों को श्रेय देते हैं”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 24,
+   "problem": "The heading “परीक्षण रन से पहले तय” can be read as saying that something unspecified is decided before a test run. In the body, the wording between “उस रन” and “जो नतीजे की पुष्टि करता है” obscures which run the plan is locked before. The timestamp comparison then repeats “रन” without clarifying the reference.",
+   "fix": "<b>परीक्षण पहले तय किए जाते हैं, फिर चलाए जाते हैं।</b> हर अध्ययन की परीक्षण योजना लिखकर लॉक कर दी जाती है। यह उस दौर से पहले किया जाता है जिसमें परीक्षण चलाकर नतीजे की पुष्टि की जाती है। फिर योजना अध्ययन के साथ प्रकाशित की जाती है। जिन मामलों में हम योजना का तारीख़ सहित प्रमाण Bitcoin के सार्वजनिक बहीखाते पर भी दर्ज करते हैं (इसे टाइमस्टैम्प कहते हैं), वहाँ प्रमाण से पता चलता है कि वह कब दर्ज किया गया था; <a href=\"/methods/timestamps/\">टाइमस्टैम्प रिकॉर्ड</a> में हर प्रकाशित अध्ययन की योजना सूचीबद्ध है और बताया गया है कि उस पर टाइमस्टैम्प नतीजे की पुष्टि करने वाले परीक्षण चलाने से पहले लगाया गया था या बाद में। <a href=\"/methods/\">हमारे तरीके</a> बताते हैं कि ऐसे किसी टाइमस्टैम्प की जाँच कैसे की जाए।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 37,
+   "problem": "“बिटकॉइन की अर्थव्यवस्था” uses the spelling this page uses for the asset, although the English refers to Bitcoin as the system whose public record is used to check what people say.",
+   "fix": "Bitcoin की अर्थव्यवस्था के बारे में लोग जो कहते हैं, उसे हम Bitcoin के सार्वजनिक रिकॉर्ड के आधार पर परखते हैं।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 37,
+   "problem": "“उनका श्रेय देते हैं” leaves it unclear who or what receives credit. The English says the project acknowledges the data sources and prior work it uses.",
+   "fix": "हम जिन आँकड़ों और पहले के काम का इस्तेमाल करते हैं, उनके स्रोतों को श्रेय देते हैं।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 45,
+   "problem": "“नतीजे की पुष्टि करने वाला रन चलाने” leaves a general Hindi reader to infer that the run means running the tests. This obscures the sequence the summary is meant to convey.",
+   "fix": "<b>जाँचे जा सकने वाले तरीके</b><span>परीक्षण पहले तय किए जाते हैं, फिर उन्हें चलाकर नतीजे की पुष्टि की जाती है। इसके बाद अलग AI समीक्षक उन परीक्षणों पर सवाल उठाते हैं।</span>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -130,7 +186,14 @@
   "F7": "fixed: text edited 2026-12-23; the edited segments go to the next minimal-diff review",
   "F10": "fixed: text edited 2026-12-23; the edited segments go to the next minimal-diff review",
   "F11": "fixed: text edited 2026-12-23; the edited segments go to the next minimal-diff review",
-  "F12": "fixed: text edited 2026-12-23; the edited segments go to the next minimal-diff review"
+  "F12": "fixed: text edited 2026-12-23; the edited segments go to the next minimal-diff review",
+  "F13": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F14": "rejected: checked against the English; the change touches wording only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F15": "rejected: checked against the English; the change touches wording only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F16": "rejected: checked against the English; the change touches wording only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F17": "rejected: checked against the English; the change touches wording only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F18": "rejected: checked against the English; the change touches wording only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F19": "rejected: checked against the English; the change touches wording only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -139,13 +202,13 @@
    "segments": 6,
    "delta": [
     20,
-    24,
     31,
-    44,
-    46,
-    47
+    45,
+    47,
+    48
    ],
-   "reason": "round-1 fixes: hedges, evidence wording, number references"
+   "reason": "round-1 fixes: hedges, evidence wording, number references",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "0903b926aa5c7ce34a7cd7495a87ddf3547ff99c25181dc2ab5cbc3cb8775e75",
@@ -156,7 +219,128 @@
     24,
     43
    ],
-   "reason": "About: founder is also the editor; not a company selling bitcoin or trading product; timestamp record lists plan behind each published study"
+   "reason": "About: founder is also the editor; not a company selling bitcoin or trading product; timestamp record lists plan behind each published study",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "a86e7957afe81b2327b631ca9d383cfa887f4d6cc62671b5049d6da9ad1cc7eb",
+   "date": "2026-12-28",
+   "segments": 4,
+   "delta": [
+    5,
+    24,
+    37,
+    44
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "38558da7cdbef0cbb1c275255e10142576f5e0224143bce9dffb0d9e33e9726c",
+   "date": "2026-12-28",
+   "segments": 1,
+   "delta": [
+    24
+   ],
+   "reason": "fixes for findings of the Dec 28, 2026 review of changed lines collected on PR 1413 (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "d46af6a33684",
+  "cadbf03cb981",
+  "fe37bcec10be",
+  "7ae8a997a273",
+  "d36c3393bda0",
+  "63a2b121d9b1",
+  "f6e5565d1190",
+  "6da7d90e81f9",
+  "ad079e521a97",
+  "6af2aad4c7cb",
+  "a9b06f626e81",
+  "25122e088ce8",
+  "fb039ba84aa3",
+  "3a800f2fea8c",
+  "7325a8246031",
+  "424eff35a9ae",
+  "aeb789d4213f",
+  "79da971720a1",
+  "8db76a1181d5",
+  "3a28e42597d3",
+  "c311b1e10e5a",
+  "4b05b436f4d5",
+  "f2baa8320a5d",
+  "e17741f792b3",
+  "335a2b2e2832",
+  "8328ef46c3cc",
+  "a5a89917ddf1",
+  "0dd44a1b0399",
+  "3352bce85216",
+  "cf27f2279efb",
+  "bd3de78e811c",
+  "abfc6b2cedff",
+  "815d3e5a6422",
+  "cd6a28303a84",
+  "196238583398",
+  "9d58c93d6374",
+  "5b81ccf0af59",
+  "36c225cf7190",
+  "0da561ed3d95",
+  "77eb6f2fc41d",
+  "e7d3b5083151",
+  "0e4c5864ac1f",
+  "a8953da53f12",
+  "761d595cc59f",
+  "ff28d71a9959",
+  "7e272ce79294",
+  "7c17a858ac6c",
+  "141c837f1b3a"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    5,
+    24,
+    37,
+    44
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12950,
+   "tokens_out": 3264,
+   "cost_usd": 0.0293,
+   "verdict": "Only after the fixes below. The translation overstates what locking a test plan means, leaves the timing comparison unclear in Hindi, and obscures who receives credit for the data and earlier work.",
+   "findings": [
+    "F13",
+    "F14",
+    "F15"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    5,
+    20,
+    24,
+    31,
+    37,
+    44,
+    45,
+    47,
+    48
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13822,
+   "tokens_out": 5226,
+   "cost_usd": 0.04,
+   "verdict": "Only after the fixes below. The Hindi should make clear which test run the plans are locked before, preserve the page’s distinction between Bitcoin the network and bitcoin the asset, and say plainly that the sources used receive credit.",
+   "findings": [
+    "F16",
+    "F17",
+    "F18",
+    "F19"
+   ]
   }
  ]
 }
