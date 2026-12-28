@@ -3,14 +3,14 @@
  "slug": "no-sign-of-miners-gaming-bitcoins-difficulty-clock",
  "kind": "study",
  "title": "Bitcoin's miners could slow it down together. Did they?",
- "version": "1.1",
+ "version": "1.2",
  "date": "2026-12-17",
  "reader_question": "Do blocks near the end of two weeks carry later times than they should?",
  "question": "In the 235 even-numbered Bitcoin difficulty periods 16 to 484 (December 30, 2009 to November 27, 2026), do blocks come measurably slower on the last day before a difficulty reset than the trend predicts, and is the last block's timestamp pushed forward, by at least the smallest economically meaningful amounts set in advance (5% slower; 600 seconds)?",
  "short_answer": "Bitcoin resets its mining pace every two weeks. In 235 of these stretches, we found no slowdown or late timestamps big enough to matter, on average.",
  "finding_sentence": "In 235 of Bitcoin's two-week periods, the network-wide average showed no pattern in block times, or in the times written on blocks, big enough to matter.",
  "does_not_show": "It cannot rule out one miner or group of miners acting alone. It also cannot rule out effects smaller than the size we decided in advance would matter.",
- "feed_summary": "Nothing big enough to matter showed up in 235 two-week periods of Bitcoin: not in how long blocks (batches of payments) took, and not in the times written on them, across the whole network. This cannot exclude one miner or group acting alone, or effects below the size we set in advance.",
+ "feed_summary": "On average, in 235 two-week periods, Bitcoin's blocks (batches of transactions) did not slow down enough to matter, and the times written on them were not late enough to matter. The study cannot rule out one miner or group acting alone, or smaller effects.",
  "why_it_matters": "Slowing down together could ease mining for all miners, yet the tested periods showed no slowdown or late recorded times big enough to matter, on average.",
  "for_you": "If you hold or use bitcoin, the two-week reset is one of the rules that keeps blocks coming about every ten minutes. Across the network, on average, we found no slowdown or timestamp push big enough to matter. A group of miners could still have moved the average, but these data cannot say what any group did. Nor does this say an attack on the rule is impossible. A proposed rule change, BIP 54, aims to close one, where miners with most of the computing power misdate blocks. This study does not test that attack, or whether the change would work. The question is older than Bitcoin. In a shared flat, everyone's bill falls if all turn the heating down, but each person is warmer leaving theirs on. Economists call it a collective-action problem. The comparison is loose: a miner who holds back gives up a reward now for a gain that comes later and is shared. In the periods we tested, the network-wide average showed no sign big enough to matter. This is one case, not evidence about other markets.",
  "discovery": {
@@ -70,6 +70,15 @@
    "brief_sha256": null,
    "cost_usd": 0.0586,
    "file": "reviews/outside-editorial-openai-2026-12-15.md"
+  },
+  {
+   "reviewer": "outside AI review, wording correction 1.2, changed text only (OpenAI)",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-28",
+   "brief_sha256": "543faffe929d057c6bfb18b27bed69baac99e1d996ed375083ac936ff8dd297f",
+   "cost_usd": 0.03,
+   "file": "reviews/outside-review-v1.2-diffs-2026-12-28.md",
+   "finding_sha256": "b26e96a8a2ae26d0772e5d60d6e7919c2ca006cf811cece2ffc196850bdc5175"
   }
  ],
  "limitations": [
@@ -218,21 +227,21 @@
   {
    "file": "phase.svg",
    "figure": "chart-phase",
-   "caption": "Averaged over the tested periods, Bitcoin's blocks ran 1.4% slower than usual on each two-week period's last day. The dashed 5% line is for scale.",
-   "alt": "Blocks (Bitcoin's batches of payments) slowed a little at the end of each two-week period: on average, day 14 ran 1.4% slower than usual, the slowest of the 14 days. The dashed line only gives a sense of size."
+   "caption": "On average, Bitcoin's blocks ran 1.4% slower than usual on the last day of the two-week periods we tested. The dashed 5% line is for scale.",
+   "alt": "On average over the two-week periods we tested, Bitcoin's blocks (batches of transactions) ran 1.4% slower than usual on day 14, the slowest of the 14 days. The dashed line only gives a sense of size."
   },
   {
    "file": "eras.svg",
    "figure": "chart-eras",
-   "caption": "Each bar is a group of years. A block is a batch of payments, and the one closing each two weeks was dated 32 to 131 seconds late, on average. Too small to matter.",
-   "alt": "Bar chart. The block that closes each two weeks was dated late by an average of 35 seconds up to 2012, 73 in 2013 to 2017, 32 in 2018 to 2021 and 131 in 2022 to 2026. A dashed line at 600 seconds shows what would matter. Every bar is far under it."
+   "caption": "Each bar is a group of years. A block is a batch of transactions, and the one closing each two weeks was dated 32 to 131 seconds later than expected, on average. Too small to matter.",
+   "alt": "Bar chart. The block that closes each two weeks was dated later than expected, on average: 35 seconds up to 2012, 73 in 2013 to 2017, 32 in 2018 to 2021 and 131 in 2022 to 2026 (years approximate). A dashed line at 600 seconds shows what would matter."
   }
  ],
  "key_chart": {
   "file": "phase.svg",
   "figure": "chart-phase",
-  "caption": "Averaged over the tested periods, Bitcoin's blocks ran 1.4% slower than usual on each two-week period's last day. The dashed 5% line is for scale.",
-  "alt": "Blocks (Bitcoin's batches of payments) slowed a little at the end of each two-week period: on average, day 14 ran 1.4% slower than usual, the slowest of the 14 days. The dashed line only gives a sense of size."
+  "caption": "On average, Bitcoin's blocks ran 1.4% slower than usual on the last day of the two-week periods we tested. The dashed 5% line is for scale.",
+  "alt": "On average over the two-week periods we tested, Bitcoin's blocks (batches of transactions) ran 1.4% slower than usual on day 14, the slowest of the 14 days. The dashed line only gives a sense of size."
  },
  "themes": {
   "question": "Understanding what the blockchain reveals",
@@ -521,11 +530,25 @@
    "why": "Wording and scope brought in line with the evidence.",
    "affects_conclusion": false,
    "affects": "Wording, descriptive labels and scope statements only; no number, test, finding or conclusion changed."
+  },
+  {
+   "date": "2026-12-28",
+   "version": "1.2",
+   "type": "correction",
+   "text": "Wording corrected after an audit of our own texts. \"In 30 seconds\" said the last day was 1.6% slower \"compared with the middle days\"; the 1.6%, from the half of the periods we tested, is measured against the trend of the five days before it, after subtracting the same measure from mid-period. The chart of the last block's recorded time said blocks \"ran 32 to 131 seconds behind\"; it now says they were dated later than expected. Chart descriptions and the feed summary called a block a batch of payments; it is a batch of transactions. The search description now says the result is an average and names no motive. The article said the last day \"does not stand out\"; it now says that, measured against the trend, it was the slowest of the 14 in the tested periods, but only just. Also corrected: the block range of the 2018 to 2021 group, the note that year groups are approximate, the description of the 95% range on one chart, and that chart's subtitle, which now says it shows both halves of the data.",
+   "why": "Wording brought in line with the evidence.",
+   "affects_conclusion": false,
+   "affects": "Wording, chart text and one block range only; no result, test, finding or conclusion changed.",
+   "updated": "Wording corrected: what the 1.6% is measured against, and what the last block's date shows. No result or finding changed."
   }
  ],
  "search_title": "Do Bitcoin's blocks slow on the last day of each two weeks?",
- "search_description": "No evidence that Bitcoin miners slow down or move the clock to ease the next difficulty reset, 2009 to 2026; small or isolated effects can't be ruled out.",
+ "search_description": "In 235 of Bitcoin's two-week periods, 2009-2026, we found no average slowdown or late block dates that mattered. Small or isolated effects can't be ruled out.",
  "supersedes": [
+  {
+   "version": "1.1",
+   "doi": "10.5281/zenodo.25475286"
+  },
   {
    "version": "1.0",
    "doi": "10.5281/zenodo.25328529"

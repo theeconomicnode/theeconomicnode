@@ -325,6 +325,12 @@ def make(src, upload=True, video=True):
                     'ai_generated': True, 'model_revision': tts.REVISION},
           'release': tag(src['id'], N.script_sha(blocks) + vsha, tts.VOICE), 'assets': assets,
           'chapters': [[c['startTime'], c['title']] for c in ch], **({'video': vinfo} if vinfo else {})}
+    try:   # a feed text reworded after the newcomer read stays through a re-narration (Dec 28, 2026)
+        keep = json.load(open(os.path.join(d, 'episode.json'), encoding='utf-8')).get('feed_description')
+    except (OSError, ValueError):
+        keep = None
+    if keep:
+        ep = {**{k: v for k, v in ep.items() if k != 'description'}, 'feed_description': keep, 'description': ep['description']}
     json.dump(ep, open(os.path.join(d, 'episode.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     open(os.path.join(d, 'episode.json'), 'a').write('\n')
     print(f'[{src["id"]}] podcast {clock(total)}, audio {assets["audio.mp3"]["bytes"] / 1e6:.1f} MB'
