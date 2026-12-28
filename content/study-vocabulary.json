@@ -112,5 +112,22 @@
         "source": "triage Dec 28: the comparison holds for coins of the same age, not for all small coins"
       }
     ]
-  }
+  },
+ "no-sign-of-miners-gaming-bitcoins-difficulty-clock": {
+  "avoid": [
+   {
+    "pattern": "payments?",
+    "say": "transactions (a block is a batch of transactions)",
+    "source": "glossary.json \"Block\": A batch of transactions; the study reads block times only (triage Dec 28)"
+   }
+  ],
+  "require": [
+   {
+    "when": "\\b(?:74|131) seconds",
+    "must": "on average|average",
+    "say": "say the seconds are an average",
+    "source": "triage Dec 28: the shift was negative in 106 of the 235 tested periods"
+   }
+  ]
+ }
 }

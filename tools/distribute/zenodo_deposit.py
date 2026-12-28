@@ -281,7 +281,9 @@ def sync(root, z, dry=False, log=print):
 
 
 def apply(root, state, log=print):
-    """Writes every recorded DOI that the study files lack. Returns the slugs changed."""
+    """Writes every recorded DOI that the study files lack, then refreshes the deposit metadata of every study, because
+    studies cite each other's DOIs (December 28, 2026: five new DOIs left three citing studies out of date and the trust
+    check failed on main). Returns the slugs whose DOI changed."""
     sys.path.insert(0, os.path.dirname(HERE))
     import zenodo_meta
     reg_p = os.path.join(root, 'studies.json')
@@ -307,15 +309,35 @@ def apply(root, state, log=print):
         json.dump(sj, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         open(p, 'a', encoding='utf-8').write('\n')
         s['doi'] = rec['doi']
-        d = os.path.join(root, 'studies', s['slug'])
-        for name, text in zenodo_meta.outputs(d).items():
-            open(os.path.join(d, name), 'w', encoding='utf-8').write(text)
         changed.append(s['slug'])
         log(f'{s["slug"]}: DOI {rec["doi"]} written')
     if changed:
         json.dump(reg, open(reg_p, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
         open(reg_p, 'a', encoding='utf-8').write('\n')
+        refresh_metadata(root, reg, zenodo_meta, log)
     return changed
+
+
+def refresh_metadata(root, reg, zenodo_meta, log=print):
+    """Regenerates zenodo.json and CITATION.cff of every study from the register given. Returns the slugs written."""
+    zenodo_meta.REG = reg   # read at import, before the new DOIs were written
+    written = []
+    for s in reg['studies']:
+        d = os.path.join(root, 'studies', s['slug'])
+        if not os.path.isfile(os.path.join(d, 'study.json')):
+            continue
+        for name, text in zenodo_meta.outputs(d).items():
+            p = os.path.join(d, name)
+            if os.path.isfile(p):
+                with open(p, encoding='utf-8') as f:
+                    if f.read() == text:
+                        continue
+            with open(p, 'w', encoding='utf-8') as f:
+                f.write(text)
+            if s['slug'] not in written:
+                written.append(s['slug'])
+                log(f'{s["slug"]}: deposit metadata refreshed, sign again')
+    return written
 
 
 def main(argv):
