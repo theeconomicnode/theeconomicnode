@@ -10,7 +10,7 @@
   last-timestamp shift minus placebo, in seconds, the retarget ratio and the last-12-block measure).
 - `periods-f19.csv`: every confirmation period's values from `resultsf19.json` in table form (period, first height, D1, D2 in seconds, last-12-block measure, retarget ratio); the same table as outputs/periods.csv.
 - `exploration-odd.json`: the same code's output on the odd periods, run before the freeze and disclosed in the protocol.
-  Not evidence; shown for comparison.
+  This run is not evidence; it is shown for comparison.
 
 No transaction-level records or addresses: block heights and times only.
 
