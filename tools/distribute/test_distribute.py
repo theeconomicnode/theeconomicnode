@@ -823,7 +823,6 @@ class MediaDataTests(unittest.TestCase):
         st = {'slug': 'no-such-study-media', 'video': {'slides': []}}
         self.assertIs(q.with_media(st), st)
 
-<<<<<<< HEAD
     def test_narrated_post_text_reads_the_hand_set_post_or_falls_back(self):
         import package
         with tempfile.TemporaryDirectory() as d:
@@ -837,7 +836,6 @@ class MediaDataTests(unittest.TestCase):
                     self.assertEqual(package.narrated_post_text({'slug': 'absent'}, {}), 'From the page.')
             finally:
                 q.MEDIA_DIR = saved
-=======
 
 def test_launch_early_only_for_launch_posts_in_window_with_live_page(monkeypatch=None):
     import datetime as dt, publish
@@ -858,4 +856,3 @@ def test_launch_early_only_for_launch_posts_in_window_with_live_page(monkeypatch
         assert not publish.launch_early(P('launch', 1), NOW)        # page not live yet
     finally:
         publish.page_live = orig
->>>>>>> origin/claude/f23-release-1797448068
