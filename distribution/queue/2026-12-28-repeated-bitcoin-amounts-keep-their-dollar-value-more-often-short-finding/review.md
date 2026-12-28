@@ -1,12 +1,12 @@
 # Outside review of 2026-12-28-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-short-finding
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-27, about $0.01 (one call shared by 4 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-28, about $0.00 (one call shared by 8 posts on the same source).
 
-The finding and limit are supported. The description and title need more context for a newcomer.
+The description is supported, but its comparison and the title need more context for a newcomer.
 
 ## Findings
 
-- **F1** (major, rule 8, YouTube description and video title): “An address gets bitcoin twice” does not explain what a Bitcoin address is.  
-  Fix: In the description, use “a Bitcoin address, the code that bitcoin is sent to.” For the title, use “When bitcoin's price swings, do repeated bitcoin amounts keep their dollar value?”
-- **F2** (major, rule 8, YouTube description): “More often in recent years than early on” leaves the comparison periods unnamed.  
-  Fix: Replace it with “more often in 2024–26 than in 2011–15.”
+- **F1** (major, rule 8, YouTube part 1): “An address gets bitcoin twice” leaves address unexplained, and “in recent years than early on” does not name the comparison periods.  
+  Fix: Say “Bitcoin is sent twice to the same code, with a big price swing in between. Both amounts were worth about the same in dollars more often in 2024–26 than in 2011–15.”
+- **F2** (major, rule 8, Video title): “An address gets bitcoin twice” relies on the reader knowing what an address is.  
+  Fix: Say “Two amounts sent to the same Bitcoin code: do their dollar values match?”

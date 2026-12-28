@@ -1,43 +1,43 @@
 {
  "post": "2026-12-28-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-thread",
- "post_sha256": "c51c412d3d0a9b6fe51cb68f0f2310e863a99e4b352fafea8eccdd8636925ffd",
+ "post_sha256": "ce18b861192100a00a5a9d652bbd131d0c4aaae12d52a1f95ad28679291eda6f",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-28",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "315eabf116d09b389fca42935bde87fdc180ca7381eb5b5ff31c018030ce85c3",
+ "source_sha256": "af86f543174b76a5d7c8e483153fc8218c84a280d7020ecbd749f3fa08435140",
  "source_sent": true,
- "reviewed_with": 6,
+ "reviewed_with": 8,
  "cost_usd": 0.0048,
  "usage": {
-  "prompt_tokens": 32140,
-  "completion_tokens": 4980,
-  "total_tokens": 37120,
+  "prompt_tokens": 33536,
+  "completion_tokens": 8649,
+  "total_tokens": 42185,
   "prompt_tokens_details": {
    "cached_tokens": 9583,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3072,
+   "reasoning_tokens": 6089,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The finding and limit are supported. The first part should explain what an address is.",
+ "verdict": "The finding and limit are supported. Explain the address in the first part.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 8,
    "where": "Bluesky, Nostr and X part 1",
-   "problem": "“An address gets $100 of bitcoin” leaves the Bitcoin term “address” unexplained.",
-   "fix": "Replace “an address” with “a Bitcoin address, the code that bitcoin is sent to,”."
+   "problem": "“An address gets $100 of bitcoin” assumes the reader knows what a Bitcoin address is.",
+   "fix": "Say “Say $100 of bitcoin is sent to a code, the price swings, and the next amount is worth about $100 again.”"
   }
  ],
  "could_not_verify": [
-  "The supplied alt text does not show whether the chart image itself retains its source line, labels and caption."
+  "The shared chart's visible source line and labels were not provided; only its alt text was supplied."
  ],
  "responses": {}
 }

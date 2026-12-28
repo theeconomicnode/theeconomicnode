@@ -1,12 +1,14 @@
 # Outside review of 2026-12-28-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-bank-big-swings
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-28, about $0.00 (one call shared by 6 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-28, about $0.00 (one call shared by 8 posts on the same source).
 
-The comparison matches the study, but the posts need a limit sentence. The image alt text also leaves one comparison unclear.
+Hold for a correction to the stated price-swing comparison.
 
 ## Findings
 
-- **F1** (major, rule 2, Bluesky, Nostr and X part 1): The posts give the comparison without saying what the record cannot show. “You might expect the reverse” on X is not a limit.  
-  Fix: Add: “The record shows amounts and dates, not who sent them or why.” On X, replace “You might expect the reverse” with that sentence.
-- **F2** (major, rule 8, Bluesky and Nostr part 1 image alt): “After the price halved, about 24 more” does not name the comparison for falls. The preceding comparison is with a price rise.  
-  Fix: Say: “After the price halved, about 24 more than after a smaller fall, from only 62 pairs.”
+- **F1** (critical, rule 1, Bluesky, Nostr and X part 1): “20–30% price swings” naturally includes falls of 20–30%. The study's smaller-fall comparison instead covers falls of about 17–23%, so the stated range includes falls the comparison did not measure.  
+  Fix: Replace “20–30% price swings” and “moved 20–30%” with “smaller price swings.”
+- **F2** (major, rule 2, Bluesky, Nostr and X part 1): The posts give no limit on the comparison. In particular, the result after a halving rests on only 62 pairs.  
+  Fix: Add “Only 62 pairs followed a halving.” On X, replace “You might expect the reverse.” with that sentence.
+- **F3** (major, rule 8, Bluesky, Nostr and X image alt): “After the price halved, about 24 more” does not name the comparison. The preceding comparison is a price rise, whereas this figure compares falls.  
+  Fix: Say “After the price halved, about 24 more than after a smaller fall, from only 62 pairs.”

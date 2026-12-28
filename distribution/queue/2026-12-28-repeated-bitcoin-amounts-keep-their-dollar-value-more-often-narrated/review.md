@@ -1,16 +1,12 @@
 # Outside review of 2026-12-28-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-narrated
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-28, about $0.02.
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-28, about $0.00 (one call shared by 8 posts on the same source).
 
-The finding and its limit are supported. The description and title need clearer language for a newcomer.
+The description is supported, but its comparison and the title need more context for a newcomer.
 
 ## Findings
 
-- **F1** (major, rule 8, YouTube part 1): “an address gets bitcoin twice” uses “address” without explaining what it means in Bitcoin.  
-  Fix: Replace the opening sentence with: “Say bitcoin is sent twice to the same code, with a big price swing in between.”
-- **F2** (major, rule 8, YouTube part 1): “more often in recent years than early on” leaves the comparison period unclear.  
-  Fix: Replace “early on” with “in Bitcoin’s early years.”
-- **F3** (major, rule 8, Video title): “An address gets bitcoin twice” uses “address” without explaining what it means in Bitcoin.  
-  Fix: Use: “Summary, read aloud: Bitcoin is sent twice to the same code: do the dollar values match?”
-- **F4** (minor, rule 0, YouTube part 1): “Say an address gets bitcoin twice” opens with the study setup rather than an everyday comparison or an expectation and its turn.  
-  Fix: Before the setup, add: “If you pay a bill set in another currency, the amount you send moves with the exchange rate while the bill stays put.”
+- **F1** (major, rule 8, YouTube part 1): “An address gets bitcoin twice” leaves address unexplained, and “in recent years than early on” does not name the comparison periods.  
+  Fix: Say “Bitcoin is sent twice to the same code, with a big price swing in between. Both amounts were worth about the same in dollars more often in 2024–26 than in 2011–15.”
+- **F2** (major, rule 8, Video title): “An address gets bitcoin twice” relies on the reader knowing what an address is.  
+  Fix: Say “Two amounts sent to the same Bitcoin code: do their dollar values match?”

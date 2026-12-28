@@ -1,68 +1,76 @@
 {
  "post": "2026-12-28-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-video",
- "post_sha256": "348b2ab3bc8913e29e5041908a37cbe6a0f255c9561f70c8b7112b0a88af30bd",
+ "post_sha256": "d713820605809d3a62d9b00956b537cf20ed9e44cb8abf89cb643e80efd3063c",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-28",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "315eabf116d09b389fca42935bde87fdc180ca7381eb5b5ff31c018030ce85c3",
+ "source_sha256": "af86f543174b76a5d7c8e483153fc8218c84a280d7020ecbd749f3fa08435140",
  "source_sent": true,
- "reviewed_with": 6,
+ "reviewed_with": 8,
  "cost_usd": 0.0048,
  "usage": {
-  "prompt_tokens": 32140,
-  "completion_tokens": 4980,
-  "total_tokens": 37120,
+  "prompt_tokens": 33536,
+  "completion_tokens": 8649,
+  "total_tokens": 42185,
   "prompt_tokens_details": {
    "cached_tokens": 9583,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3072,
+   "reasoning_tokens": 6089,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The stated finding is supported. The social posts need a limit and an explanation of “address”; the YouTube description and title also need clearer standalone context.",
+ "verdict": "The stated finding is supported. The social posts need a limit, and the supplied video alt text is incomplete.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "rule": 2,
+   "rule": 8,
    "where": "Bluesky and X part 1",
-   "problem": "The finding has no sentence saying what the record cannot show.",
-   "fix": "Add: “The record shows amounts and dates, not who sent them or why.”"
+   "problem": "“The same Bitcoin address” is unexplained for a newcomer.",
+   "fix": "Say “Two bitcoin amounts sent to the same code kept their dollar value through price swings more often in 2024–26 than in 2011–15, and their bitcoin amount less often.”"
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 8,
+   "rule": 2,
    "where": "Bluesky and X part 1",
-   "problem": "“Bitcoin address” is unexplained for a newcomer.",
-   "fix": "Replace “Bitcoin address” with “Bitcoin address, the code that bitcoin is sent to,”."
+   "problem": "The finding has no sentence saying what it does not show.",
+   "fix": "Add “Keeping a dollar value does not show that anyone thinks in dollars.”"
   },
   {
    "id": "F3",
    "severity": "major",
    "rule": 8,
    "where": "YouTube part 1",
-   "problem": "“An address” is unexplained, and “more often in recent years than early on” does not name the comparison periods.",
-   "fix": "Use: “Say a Bitcoin address, the code that bitcoin is sent to, gets two amounts in a row, with a big price swing in between. In 2024–26, about 9 in 100 second amounts were worth about the same in dollars as the first, up from under 1 in 2011–15.”"
+   "problem": "“An address gets bitcoin twice” leaves address unexplained, and “in recent years than early on” does not name the comparison periods.",
+   "fix": "Say “Bitcoin is sent twice to the same code, with a big price swing in between. Both amounts were worth about the same in dollars more often in 2024–26 than in 2011–15.”"
   },
   {
    "id": "F4",
    "severity": "major",
    "rule": 8,
    "where": "Video title",
-   "problem": "“An address gets bitcoin twice” uses an unexplained Bitcoin term in a standalone title.",
-   "fix": "Replace the title with: “Bitcoin is sent to the same code twice: do the dollar values match?”"
+   "problem": "“An address gets bitcoin twice” relies on the reader knowing what an address is.",
+   "fix": "Say “Two amounts sent to the same Bitcoin code: do their dollar values match?”"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video alt",
+   "problem": "The third chart's description cuts off at “after the price d”, leaving its comparison incomplete.",
+   "fix": "Complete it: “In 2024–26, after the price doubled or halved, more second amounts matched neither way than after smaller price swings. Only 62 pairs followed a halving.”"
   }
  ],
  "could_not_verify": [
-  "The video alt text is truncated during the third chart, so its full description cannot be checked.",
-  "The supplied description does not establish the exact narration, captions, chart labels or source lines in the video."
+  "The supplied video alt text is truncated, so the remainder of the video and its chart presentation cannot be checked.",
+  "The audio, subtitles and visible chart source lines were not supplied."
  ],
  "responses": {}
 }
