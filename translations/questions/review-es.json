@@ -1,8 +1,8 @@
 {
  "page": "/questions/",
  "lang": "es",
- "translation_sha256": "acc552789e67e55d6e2a237a8ed104c1721419d8dbe00a213b399f1fe743ce85",
- "source_sha256": "e4f889cfd6332b1499dd172f0a4cdff93b8867a47bf2ff5ffa71a82657d40328",
+ "translation_sha256": "d18ee16a6bd90c264399df49f7fd3ba47c9a7c8df4172e40f21046f132761f2b",
+ "source_sha256": "04668aec8c4b7ce88f94465d7a294b14e0337d8ebe3cd72e21f9cdd05de3cb0f",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -134,6 +134,78 @@
    "segment": 48,
    "problem": "«Halving» queda sin explicar en una pregunta que debe poder entenderse por sí sola. Un lector no familiarizado con el término no puede saber qué se reduce a la mitad.",
    "fix": "<span>¿Pueden las comisiones cubrir el costo de la seguridad de Bitcoin después de que se reduzca a la mitad la cantidad de bitcoin nuevo que reciben los mineros por bloque?</span><span class=\"qst qst-planned\">Prevista</span>"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 17,
+   "problem": "«Unas 39 veces más a menudo» can be read as an increase over the comparison frequency. The English gives a ratio: about 39 times as often, not 39 times more.",
+   "fix": "A lo largo de doce años, la frecuencia con que se gastó el bitcoin contenido en monedas de 100 bitcoin o más fue unas 39 veces la del bitcoin contenido en las monedas más pequeñas.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 37,
+   "problem": "«Más de cuatro veces más a menudo» obscures the ratio: the observed frequency was more than four times that for tiny coins. «Un bloqueo que nombra varias claves» also sounds like funds were frozen, rather than that a condition for spending specified several keys.",
+   "fix": "De 2017 a 2025, la frecuencia con que las monedas de Bitcoin de importe intermedio mostraron una condición de gasto que especificaba varias claves superó el cuádruple de la frecuencia observada en las monedas de importe muy bajo.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 37,
+   "problem": "«No muestra seguridad» can sound like a negative assessment of security. The English says the observation does not tell us how safe the coins were.",
+   "fix": "Estos datos no permiten determinar qué tan seguras eran las monedas.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 44,
+   "problem": "«Actualización cuántica» can suggest an upgrade that uses quantum computing. In context, the question is about an upgrade to protect Bitcoin against quantum attacks; the title should make that clear on its own.",
+   "fix": "<a href=\"/questions/new-signatures-small-coins/\">¿Una actualización para resistir ataques cuánticos haría demasiado caro gastar las monedas pequeñas de Bitcoin?</a>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 45,
+   "problem": "«Demuestra que puedes gastar» can imply that spending is feasible or affordable. A signature proves authorization to spend, which is distinct from whether the fee makes spending worthwhile.",
+   "fix": "Una firma demuestra que usted tiene autorización para gastar una moneda de Bitcoin.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 45,
+   "problem": "«Se están redactando otras más grandes» sounds as if individual signatures are being written, and «la más ligera» does not make clear what size means. The comparison is between signature designs that occupy different amounts of space.",
+   "fix": "Use «Se están diseñando tipos de firma que ocupan más espacio.» and replace «la más ligera» with «el tipo de firma que menos espacio ocupa».",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
+   "segment": 45,
+   "problem": "«Un precio fijo de comisión» can mean a fixed total fee per spend. The model fixes the fee rate, not the total fee, which depends on how much space the signature takes up.",
+   "fix": "En un modelo con una tasa de comisión fija (el mismo precio por unidad de espacio de bloque),",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 55,
+   "problem": "«¿Subirá bitcoin si la Fed baja los tipos de interés?» asks whether the price will rise if rates fall, not whether the rate cuts will cause the price to rise.",
+   "fix": "<span>¿Harán subir el precio del bitcoin los recortes de las tasas de interés de la Fed?</span><span class=\"qst qst-out-of-scope\">No lo estudiamos</span>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 56,
+   "problem": "«Un precio objetivo» leaves implicit that the target is set in advance. The English asks whether bitcoin will reach a predetermined target this year.",
+   "fix": "<span>¿Alcanzará el bitcoin este año un precio objetivo fijado de antemano?</span><span class=\"qst qst-out-of-scope\">No lo estudiamos</span>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -165,7 +237,8 @@
     17,
     37
    ],
-   "reason": "Reworded big-coins and multisig cards (PR 1194)"
+   "reason": "Reworded big-coins and multisig cards (PR 1194)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "8ac32acc73a3dc44d128b1a2ccac36440f98cdda3b3fe100d5374866fb15c039",
@@ -193,7 +266,111 @@
    "delta": [
     44
    ],
-   "reason": "quantum wording PR 1303"
+   "reason": "quantum wording PR 1303",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "acc552789e67e55d6e2a237a8ed104c1721419d8dbe00a213b399f1fe743ce85",
+   "date": "2026-12-28",
+   "segments": 6,
+   "delta": [
+    17,
+    37,
+    44,
+    45,
+    55,
+    56
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  }
+ ],
+ "read_segments": [
+  "bf5383024fa2",
+  "fc6b005566e5",
+  "7e9c0772a3bb",
+  "d0dddbf54ecb",
+  "a552e7aefb4a",
+  "a5c77b07cbbb",
+  "578a0fbbaf9e",
+  "642539aa494b",
+  "017855c40e05",
+  "f31cea5e3087",
+  "578a0fbbaf9e",
+  "ecd9ad8281d1",
+  "aa9eb0a370a6",
+  "f31cea5e3087",
+  "ebaad0ace6cc",
+  "57f4d81d1afa",
+  "f83bcbaab664",
+  "f31cea5e3087",
+  "578a0fbbaf9e",
+  "a5cea14c450b",
+  "46212ccc4061",
+  "f31cea5e3087",
+  "1fb6a6a6adeb",
+  "1a23339ba32e",
+  "1cbb27fcb1e6",
+  "f31cea5e3087",
+  "831a0d1022af",
+  "68eec1d4ab20",
+  "3928c12223c2",
+  "f31cea5e3087",
+  "ebaad0ace6cc",
+  "8d10de217f5c",
+  "e7394a30d0a3",
+  "f31cea5e3087",
+  "578a0fbbaf9e",
+  "f0b7e89475d8",
+  "7a1790232625",
+  "f31cea5e3087",
+  "ebaad0ace6cc",
+  "9c57f3c85d8a",
+  "2fe71ec9f32f",
+  "f31cea5e3087",
+  "ebaad0ace6cc",
+  "34199f52a06f",
+  "207d214ac7b5",
+  "f31cea5e3087",
+  "bde280b9d4a5",
+  "7460832d1366",
+  "7d2f5d3eefcb",
+  "18696ffa333e",
+  "015e474fc09d",
+  "334d5f1cb0d2",
+  "9c01e1dee799",
+  "a7b208c28bf4",
+  "71ac2de89e53",
+  "2a80e87370bd"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    17,
+    37,
+    44,
+    45,
+    55,
+    56
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12599,
+   "tokens_out": 4162,
+   "cost_usd": 0.0334,
+   "verdict": "Only after the fixes below. The translation needs to make the two frequency ratios unambiguous, preserve the limits of the security finding and the fee model, and restore distinctions lost in the questions.",
+   "findings": [
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21",
+    "F22",
+    "F23",
+    "F24"
+   ]
   }
  ]
 }

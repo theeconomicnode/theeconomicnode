@@ -1,8 +1,8 @@
 {
  "page": "/podcast/",
  "lang": "pt-BR",
- "translation_sha256": "6a023affd44bd5f7c60911b5ba92507b0272c2558d548cb62046321fbb605258",
- "source_sha256": "d56a0c8256bdd685a1f26c4c0827147f7ecabf999756dcaa8f5495a598bf74fd",
+ "translation_sha256": "a72f0f8b110225a08f61f15dab7a9f2e778a977edd3671ddd87a2fc17235d0cb",
+ "source_sha256": "088b74fb2d772d384c429ca9284ef01650f44432269fe11a7d96980d07351368",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -99,6 +99,30 @@
    "segment": 19,
    "problem": "“O bitcoin é gasto mais ou menos do que antes?” pode ser lido como uma pergunta sobre o volume usado em compras, em vez de sobre a frequência com que o bitcoin é movido.",
    "fix": "[O bitcoin é gasto (isto é, movido, não necessariamente em um pagamento) com mais ou com menos frequência do que antes?]"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "The bracketed text «No Bitcoin, as moedas pequenas carregam muito mais taxas do que valor» states a finding from a different study. The English asks a conditional question about whether new signatures would cost more than the value in very small bitcoin coins. Replace the bracketed text with a translation of that question, using «moedas de bitcoin de valor muito baixo» so that «tiny» clearly refers to value, not physical size.",
+   "fix": "[Novas assinaturas do Bitcoin custariam mais do que valem as moedas de bitcoin de valor muito baixo?]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 12,
+   "problem": "The linked text «As novas assinaturas do Bitcoin custariam mais do que as moedas minúsculas contêm?» replaces the study’s exact English title. For links to TEN’s own studies, keep the English title inside the link and put the Portuguese translation in square brackets after it.",
+   "fix": "Would new Bitcoin signatures cost more than tiny coins hold?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 16,
+   "problem": "The linked title «Do Bitcoin amounts match round dollar figures, like $50?» correctly stays in English, but the Portuguese translation is missing. Insert it in square brackets immediately after the title link and before the audio element.",
+   "fix": "[Quantias em bitcoin correspondem a valores redondos em dólares, como US$ 50?]",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -122,11 +146,65 @@
    "date": "2026-12-26",
    "segments": 3,
    "delta": [
-    12,
     13,
     14
    ],
    "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated"
+  },
+  {
+   "from_translation_sha256": "6a023affd44bd5f7c60911b5ba92507b0272c2558d548cb62046321fbb605258",
+   "date": "2026-12-28",
+   "segments": 2,
+   "delta": [
+    12,
+    16
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  }
+ ],
+ "read_segments": [
+  "f3f610fc6cfb",
+  "71b59e3a7808",
+  "e0f2eab22a7e",
+  "c2968ba44874",
+  "e2828688cfe0",
+  "7c521ac899b7",
+  "dcf3132c777e",
+  "0f2eb0b4713d",
+  "f624310ba4c5",
+  "fff63b9dfab5",
+  "4abadb74e68d",
+  "c7f8d7d0ccee",
+  "683bfa03a5d3",
+  "1a6bf22d6871",
+  "7bc425abef94",
+  "2f39c1f66688",
+  "f095375268d8",
+  "34e230aa84a1",
+  "6570dd491d42",
+  "09348170bdc0",
+  "fa55dd53956c",
+  "ca75518d3f1b"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    12,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13294,
+   "tokens_out": 1354,
+   "cost_usd": 0.0201,
+   "verdict": "Only after the fixes below. Segment 12 appends a finding from a different study, and segment 16 lacks the required Portuguese title.",
+   "findings": [
+    "F11",
+    "F12",
+    "F13"
+   ]
   }
  ]
 }

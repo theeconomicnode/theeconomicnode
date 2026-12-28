@@ -64,6 +64,30 @@
    "segment": 29,
    "problem": "“Registro público de protocolos” drops the glossary distinction between the protocol ledger and the publication register. “O carimbo de tempo do Bitcoin” again makes it sound like a timestamp of the network rather than one made using Bitcoin.",
    "fix": "Nosso registro contábil público de protocolos lista a impressão digital do protocolo de cada estudo publicado, com as datas reais do protocolo e a indicação de se o carimbo de tempo foi feito por meio da blockchain do Bitcoin antes ou depois da execução."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Testamos o que se diz sobre a economia do Bitcoin contra o seu registro público” is a calque that can read as opposition to the public record rather than testing claims against the evidence it contains.",
+   "fix": "Usamos o registro público do Bitcoin para testar o que se diz sobre sua economia",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Damos crédito aos dados” can mean that the project trusts the data. The English says that the project gives attribution for the data and earlier work it uses.",
+   "fix": "e citamos as fontes dos dados e os trabalhos anteriores que usamos.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Os resultados que não encontraram nada, ou menos do que esperávamos” makes the results themselves sound as if they did the looking. The English means that the list also includes results from studies that found nothing or less than expected.",
+   "fix": "Os mais recentes vêm primeiro, e também listamos os resultados dos estudos em que não encontramos nada ou encontramos menos do que esperávamos.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -83,7 +107,59 @@
     10,
     12
    ],
-   "reason": "Not findings reworded to It holds no findings (writing-tells fix)"
+   "reason": "Not findings reworded to It holds no findings (writing-tells fix)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "cb1e7ef8ffba",
+  "56795de3d3da",
+  "b2684c5cd71c",
+  "42f6fa6cabf4",
+  "ac587c382437",
+  "78e1f767cc31",
+  "f3277f9f3eaa",
+  "417ace406d12",
+  "1836e998e15c",
+  "c19148c8ed69",
+  "5e9b78a7aa91",
+  "b1c7250fd4b5",
+  "67adfee28421",
+  "cf09e6d471e5",
+  "deda9e7e5236",
+  "80281e96262a",
+  "07b97b0a7fee",
+  "42a76ce8d71c",
+  "f4afe404309e",
+  "903e5dac9f93",
+  "9be029ddd459",
+  "83a8cac7f0e9",
+  "d04fdaee6453",
+  "b21e301398b3",
+  "6792ef0a77cf",
+  "611fbf33af08",
+  "b4f59ece9d0f",
+  "6ebeb213d1f0",
+  "8f97f56572b0"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    4,
+    10,
+    12
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11873,
+   "tokens_out": 1777,
+   "cost_usd": 0.0208,
+   "verdict": "Only after the fixes below. Segment 4 should make clear that the public record is the evidence used to test claims, that the project credits its sources rather than merely trusting them, and that it also lists results from studies that found nothing or less than expected.",
+   "findings": [
+    "F6",
+    "F7",
+    "F8"
+   ]
   }
  ]
 }

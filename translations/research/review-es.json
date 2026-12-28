@@ -57,6 +57,14 @@
    "segment": 29,
    "problem": "«Registro público de protocolos» drops the glossary term for «ledger». Also, «cada protocolo de los estudios publicados» shifts the scope from each published study to each protocol, obscuring the commitment to list a fingerprint for every published study.",
    "fix": "Nuestro registro contable público de protocolos recoge la huella del protocolo de cada estudio publicado, con sus fechas reales e indicación de si su sello de tiempo de Bitcoin fue anterior o posterior a la ejecución."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 4,
+   "problem": "«Reconocemos los datos y los trabajos previos que usamos» no deja claro que se da crédito por ellos. El inglés dice que se atribuyen los datos y los trabajos previos utilizados, no solo que se reconoce su uso.",
+   "fix": "«Y damos crédito a las fuentes de los datos y a los trabajos previos que usamos».",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -74,7 +82,8 @@
    "delta": [
     22
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "a3d15772f1a27f66c10a08511dab1475b56e15bba1975a140fa8774f00df0a00",
@@ -84,7 +93,58 @@
     10,
     12
    ],
-   "reason": "Not findings reworded to It holds no findings (writing-tells fix)"
+   "reason": "Not findings reworded to It holds no findings (writing-tells fix)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "cb1e7ef8ffba",
+  "56795de3d3da",
+  "b2684c5cd71c",
+  "42f6fa6cabf4",
+  "ac587c382437",
+  "78e1f767cc31",
+  "f3277f9f3eaa",
+  "417ace406d12",
+  "1836e998e15c",
+  "c19148c8ed69",
+  "5e9b78a7aa91",
+  "b1c7250fd4b5",
+  "67adfee28421",
+  "cf09e6d471e5",
+  "deda9e7e5236",
+  "80281e96262a",
+  "07b97b0a7fee",
+  "42a76ce8d71c",
+  "f4afe404309e",
+  "903e5dac9f93",
+  "9be029ddd459",
+  "83a8cac7f0e9",
+  "d04fdaee6453",
+  "b21e301398b3",
+  "6792ef0a77cf",
+  "611fbf33af08",
+  "b4f59ece9d0f",
+  "6ebeb213d1f0",
+  "8f97f56572b0"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    4,
+    10,
+    12,
+    22
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11939,
+   "tokens_out": 484,
+   "cost_usd": 0.0144,
+   "verdict": "Solo después de aplicar la corrección indicada puede publicarse como traducción identificada.",
+   "findings": [
+    "F5"
+   ]
   }
  ]
 }
