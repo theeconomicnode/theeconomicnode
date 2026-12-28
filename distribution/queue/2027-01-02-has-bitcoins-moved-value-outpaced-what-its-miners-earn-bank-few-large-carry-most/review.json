@@ -1,55 +1,63 @@
 {
  "post": "2027-01-02-has-bitcoins-moved-value-outpaced-what-its-miners-earn-bank-few-large-carry-most",
- "post_sha256": "688c98a3f2ecd86461bb18115d57b34558a90952472203bd8e5c8e49de511917",
+ "post_sha256": "76ba417fdb1015c621a745b57fee244c5ca3d6229042d879c63922b03fb98a6f",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-28",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "80b79db55fbdfb4bc5f9aa587376a3a066d1908c98bfb94a886e27ed91fb31db",
+ "source_sha256": "d5c22d4adedb5ce7325ca92789d71f7116a77803a45e1e592d8596e5b61ae1d8",
  "source_sent": true,
- "reviewed_with": 4,
- "cost_usd": 0.0072,
+ "reviewed_with": 1,
+ "cost_usd": 0.0217,
  "usage": {
-  "prompt_tokens": 26352,
-  "completion_tokens": 6283,
-  "total_tokens": 32635,
+  "prompt_tokens": 24056,
+  "completion_tokens": 3875,
+  "total_tokens": 27931,
   "prompt_tokens_details": {
-   "cached_tokens": 9583,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 9583,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4723,
+   "reasoning_tokens": 3385,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The figures are supported, but the post needs a limit and a clearer explanation for newcomers.",
+ "verdict": "The figures match the study. The post needs a limit and plainer explanations for newcomers.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 2,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The post gives the concentration finding without saying what it does not show. Readers could take the large transactions to be large payments.",
-   "fix": "Add: “This does not show that these were large payments.”"
+   "problem": "The post gives no limit on interpreting the value “recorded as moving.” Bitcoin can move without changing owners, so this is not a measure of payments.",
+   "fix": "Add: “Bitcoin can move without changing owners.”"
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 8,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Miner pay” assumes the reader knows who miners are.",
-   "fix": "Use “miners, who add transactions to Bitcoin's public record” when introducing miners."
+   "problem": "“Transactions” and “miner pay” are not explained for a newcomer.",
+   "fix": "Use “transactions, which record bitcoin moving” and “pay to miners, who add transactions to the record.”"
   },
   {
    "id": "F3",
    "severity": "minor",
    "rule": 0,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“On Bitcoin” opens directly with the finding rather than an everyday comparison or an expectation and its turn.",
-   "fix": "Open with: “A few very valuable parcels can swing a comparison.”"
+   "problem": "The post opens with the finding rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open: “A few very valuable parcels can carry most of the value.”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The finding uses three numerical details: “2 in 1,000,” “92%” and “an hour.” The social voice calls for at most one or two.",
+   "fix": "Replace “fewer than 2 in 1,000” with “a small share of.”"
   }
  ],
  "could_not_verify": [],
