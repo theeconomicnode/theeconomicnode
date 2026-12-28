@@ -449,6 +449,12 @@ LINK_LINE = ("This post comes from a study by The Economic Node. You can read al
              "can't show, here:")
 
 
+def has_graphic(p):
+    """No text-only posts (founder, December 28, 2026): a bank post is queued only when it names a chart or a card.
+    One without waits in the bank (bank.py check warns) until it gets one."""
+    return bool(p.get('chart') or p.get('card'))
+
+
 def write_post(b, p, when, slot, launch, at=None):
     import package as P
     slug = b['slug']
@@ -494,7 +500,7 @@ def queue_initial(b, after=None, extra_taken=()):
     launch = launch_day(slug)
     done = set(queued_ids(slug)) | held_ids(slug)
     todo = [p for p in b['post'] if p.get('status') == 'initial' and p.get('use') not in CARRIED and p['id'] not in done
-            and p.get('type') not in NOT_STANDALONE]
+            and p.get('type') not in NOT_STANDALONE and has_graphic(p)]
     todo.sort(key=lambda p: PRIORITIES.index(p['priority']))
     posts, _ = q.load_all()
     promised = list(extra_taken)
@@ -519,7 +525,7 @@ def release(count=1, after=None, state=None, exclude=()):
         done = set(queued_ids(b['slug'])) | sent_ids(b['slug'], state)
         for p in b.get('post', []):
             if (p.get('status') == 'reserve' and p.get('use') not in CARRIED and p['id'] not in done
-                    and p.get('type') not in NOT_STANDALONE):
+                    and p.get('type') not in NOT_STANDALONE and has_graphic(p)):
                 cands.append((not p.get('reshare_of'), launch_day(b['slug']), PRIORITIES.index(p['priority']), b, p))
     cands.sort(key=lambda c: c[:3])   # reshares first: an agent wrote them on purpose (reshare.py)
     posts, _ = q.load_all()
