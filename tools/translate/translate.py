@@ -21,7 +21,7 @@ prepare and check build the site first (python3 build.py), because segments are 
 After prepare, fill every empty "tr" in the .json files (keep "en" untouched), following translations/README.md and
 translations/GLOSSARY.md, then run check. The outside review runs in CI on the pull request (tools/translate/review.py).
 """
-import argparse, os, re, subprocess, sys
+import argparse, json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import translation as T
 
@@ -259,10 +259,10 @@ def impact(base):
     if os.environ.get('GITHUB_STEP_SUMMARY'):
         with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as fh: fh.write('\n'.join(lines) + '\n')
 
-WINDOW_DAY = None   # Dec 23, 2026: the Monday-only window (0 = Monday, New York time) was lifted by the founder; None = any day
+WINDOW_DAY = 0   # Dec 27, 2026: the Monday-only window (0 = Monday, New York time) is back (founder, cost); lifted Dec 23, 2026, restored Dec 27, 2026. None = any day
 
 def window_open(now=None):
-    """Lifted Dec 23, 2026 (founder): always open while WINDOW_DAY is None. Was: English edits to translated pages merge on one day a week (founder, Dec 20, 2026, to cut review cost: each restart
+    """Restored Dec 27, 2026 (founder): open on Mondays only while WINDOW_DAY = 0 (None = always open; it was lifted Dec 23, 2026). English edits to translated pages merge on one day a week (founder, Dec 20, 2026, to cut review cost: each restart
     of a page sends every language back to round 1; a full restart of all pages costs about $15-20). Open on Mondays,
     New York time, so the edits ride in that night's batch. Returns (open, day name)."""
     import datetime, zoneinfo
@@ -298,6 +298,22 @@ def pending_batches(repo, exclude=''):
         out[pr['head']['ref']] = [(i['page'], i['lang']) for i in items]
     return out
 
+def adds_new_study(base):
+    """True when this branch publishes a study that is not at base: a new studies/<slug>/index.html, or a new entry in
+    studies.json. A release makes the generated index pages (research, reading paths, data, glossary and so on) change, but
+    that is a publication, not an English correction, so the Monday window does not apply to it (founder, Dec 27, 2026)."""
+    r = subprocess.run(['git', 'diff', '--name-only', '--diff-filter=A', f'{base}...HEAD', '--', 'studies/*/index.html'],
+                       cwd=T.ROOT, capture_output=True, text=True)
+    if r.returncode == 0 and r.stdout.strip(): return True
+    def slugs(text):
+        try: return {x.get('slug') or x.get('id') for x in json.loads(text).get('studies', []) if x.get('published')}
+        except (ValueError, AttributeError, TypeError): return set()
+    old = subprocess.run(['git', 'show', f'{base}:studies.json'], cwd=T.ROOT, capture_output=True, text=True)
+    if old.returncode: return False
+    try: new = open(os.path.join(T.ROOT, 'studies.json'), encoding='utf-8').read()
+    except OSError: return False
+    return bool(slugs(new) - slugs(old.stdout))
+
 def freeze(base, repo, branch, override):
     """English-freeze gate (CI, pull requests to main). Fails when this branch edits the English of a page whose
     translations are in a review batch that has not been collected. Pass the pull request label english-correction
@@ -308,7 +324,9 @@ def freeze(base, repo, branch, override):
     hits = frozen_pages(lost, pending_batches(repo, exclude=branch)) if lost else []
     lines, extra = ['## English-freeze gate (translations)', ''], []
     is_open, day = window_open()
-    off_window = bool(lost) and not is_open
+    new_study = bool(lost) and not is_open and adds_new_study(base)
+    if new_study: print('This branch publishes a new study: the Monday English window does not apply to a release (founder, Dec 27, 2026).')
+    off_window = bool(lost) and not is_open and not new_study
     if off_window:
         n = sum(len(l) for _, l in lost)
         lines += [f'This branch edits the English of {len(lost)} translated page(s) ({n} translations restart review) and today is {day}: '
