@@ -29,7 +29,11 @@ def old_phrases(sentence):
     """Quoted phrases that sit before the first removal verb: the wording that was supposed to go."""
     m = VERB.search(sentence)
     if not m or KEEP.search(sentence): return []
-    return [q.group(1).strip() for q in QUOTE.finditer(sentence[:m.start()])]
+    before = [q.group(1).strip() for q in QUOTE.finditer(sentence[:m.start()])]
+    if before: return before
+    # verb first: 'Removed "X" from the caption', 'Replaced "X" with "Y"': the old wording is the first quote after the verb
+    after = QUOTE.search(sentence[m.end():])
+    return [after.group(1).strip()] if after else []
 
 
 def page_text(d):
@@ -51,7 +55,7 @@ def check_study(d, root=ROOT):
     except Exception: return []
     lvl = 'FAIL' if str(sj.get('date') or '') >= FROM else 'WARN'
     texts = [('page', page_text(d))] + vc.study_texts(slug, root)
-    texts = [(w, norm(t)) for w, t in texts if not w.startswith('queued post') or True]
+    texts = [(w, norm(t)) for w, t in texts]
     out, seen = [], set()
     for line in open(rp, encoding='utf-8').read().splitlines():
         for sent in re.split(r'(?<=[.;])\s+', line):

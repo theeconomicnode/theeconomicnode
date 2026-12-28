@@ -25,6 +25,10 @@ class Fixed(unittest.TestCase):
         d = study('| 2 | The reviewer wrote "just as often round in bitcoin". Kept as written. |', 'Small coins were just as often round in bitcoin.')
         self.assertEqual(rf.check_study(d, d), [])
 
+    def test_verb_first_response_is_read(self):
+        d = study('| 1 | Removed "just as often round in bitcoin" from the caption. |', 'Small coins were just as often round in bitcoin.')
+        self.assertEqual([l for l, _ in rf.check_study(d, d)], ['FAIL'])
+
     def test_old_study_warns(self):
         d = study('| 1 | Fixed. "just as often round in bitcoin" removed. |', 'just as often round in bitcoin', '2026-12-10')
         self.assertEqual([l for l, _ in rf.check_study(d, d)], ['WARN'])

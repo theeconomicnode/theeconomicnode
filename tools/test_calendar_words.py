@@ -12,6 +12,9 @@ class Calendar(unittest.TestCase):
         for t in ("Lately, in 2025-26, the gap has shrunk.", "Since 2015, round amounts fell.", "In 2025 small coins are now rarer than in March 2020."):
             self.assertFalse(cw.hits_in(t), t)
 
+    def test_may_the_verb_is_not_a_month(self):
+        self.assertTrue(cw.hits_in('Coins may now be spent more often.'))
+
     def test_because_since_and_metadata_pass(self):
         self.assertFalse(cw.hits_in("Only a hint, since the chain shows amounts, not intentions."))
         self.assertFalse(cw.hits_in('id = "one-in-ten-today"'))

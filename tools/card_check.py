@@ -26,13 +26,16 @@ def source_hash(d, stem):
     h = hashlib.sha256()
     if stem == 'discovery':
         sj = json.load(open(os.path.join(d, 'study.json'), encoding='utf-8'))
-        h.update(json.dumps([sj.get('title'), sj.get('discovery')], sort_keys=True, ensure_ascii=False).encode())
+        h.update(json.dumps([sj.get('title'), sj.get('discovery'), sj.get('finding_sentence'), sj.get('quote_line')], sort_keys=True, ensure_ascii=False).encode())
         return h.hexdigest()
     found = False
     for f in (stem + '.svg', stem + '.csv'):
         p = os.path.join(d, 'outputs', f)
         if os.path.isfile(p): h.update(open(p, 'rb').read()); found = True
-    return h.hexdigest() if found else None
+    if found: return h.hexdigest()
+    sj = json.load(open(os.path.join(d, 'study.json'), encoding='utf-8'))   # a card with no chart of its own (quote, finding): drawn from the study's headline texts
+    h.update(json.dumps([sj.get('title'), sj.get('finding_sentence'), sj.get('quote_line'), sj.get('short_answer')], sort_keys=True, ensure_ascii=False).encode())
+    return h.hexdigest()
 
 
 def cards(d):
@@ -48,7 +51,6 @@ def check_study(d):
     out, missing = [], []
     for stem in cards(d):
         cur = source_hash(d, stem)
-        if cur is None: continue
         if stem not in rec: missing.append(stem)
         elif rec[stem] != cur: out.append((lvl, f'cards/{stem}.png is stale: its source changed since the card was drawn; redraw it, then python3 tools/card_check.py --stamp studies/<slug>'))
     if missing:

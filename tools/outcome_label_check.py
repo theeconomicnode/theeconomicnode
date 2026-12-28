@@ -27,12 +27,14 @@ def check_study(d):
     if not pt:
         return [(lvl, f'finding_type "{ft}" needs study.json preset_tests (each test set in advance, met true or false, from the tests table) so the label can be checked')]
     out = []
+    if not isinstance(pt, list) or not all(isinstance(t, dict) and t.get('id') for t in pt):
+        return [(lvl, 'preset_tests must be a list of {"id": ..., "met": true|false}')]
     met = [t for t in pt if t.get('met')]; not_met = [t for t in pt if not t.get('met')]
     if ft == 'confirmed' and not_met:
         out.append((lvl, 'finding_type "confirmed" but ' + ', '.join(t['id'] for t in not_met) + ' were not met; use "confirmed-narrower" (and name them in outcome) or "mixed"'))
     if ft == 'confirmed-narrower':
         if not met: out.append((lvl, 'finding_type "confirmed-narrower" but no preset test was met'))
-        miss = [t['id'] for t in not_met if t['id'] not in str(sj.get('outcome') or '')]
+        miss = [t['id'] for t in not_met if not re.search(r'\b' + re.escape(t['id']) + r'\b', str(sj.get('outcome') or ''))]
         if miss: out.append((lvl, 'finding_type "confirmed-narrower": the outcome text does not name the tests not met (' + ', '.join(miss) + ')'))
     tests = ''
     for p in glob.glob(os.path.join(d, 'outputs', 'tests.*')): tests += open(p, encoding='utf-8', errors='ignore').read()

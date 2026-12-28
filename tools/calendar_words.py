@@ -21,8 +21,9 @@ import vocabulary_check as vc
 BASE = os.path.join(ROOT, 'content', 'calendar-grandfathered.json')
 CAL = re.compile(r"\b(?:now|lately|recently|currently|nowadays|these days|at present|today|"
                  r"(?:last|this) (?:full )?(?:year|decade)|since (?:then|last|early|late|the (?:start|end|spring|summer|fall|winter))|ever since)\b", re.I)
-PERIOD = re.compile(r"\b(?:19|20)\d\d\b|\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\b|"
-                    r"\b(?:Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\b\.?\s*\d|\bthe (?:halving|genesis block)\b|\bsince (?:the )?(?:Taproot|SegWit|halving|launch|genesis)\b", re.I)
+PERIOD = re.compile(r"\b(?:19|20)\d\d\b|\b(?:January|February|March|April|June|July|August|September|October|November|December)\b|"
+                    r"\bMay \d|\b(?:in|of|since|from|until|by) May\b|\b(?:Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.? \d|"
+                    r"\b(?:the )?(?:halving|genesis block)\b|\bsince (?:the )?(?:Taproot|SegWit|launch|genesis)\b", re.I)
 SKIP = re.compile(r"\b(?:right now|just now|now that|by now|for now)\b", re.I)   # not a time claim about the data
 SENT = re.compile(r"(?<=[.!?])\s+|\n+")
 

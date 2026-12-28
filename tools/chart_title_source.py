@@ -19,7 +19,7 @@ import standalone_check as sc
 FROM = '2026-12-28'
 
 
-def norm(t): return re.sub(r'\s+', ' ', html.unescape(t or '')).strip()
+def norm(t): return re.sub(r'\s+', ' ', html.unescape(t or '').replace('’', "'").replace('‘', "'").replace('“', '"').replace('”', '"')).strip()
 
 
 def spec_of(path):
@@ -54,6 +54,8 @@ def check_study(d):
         t, s, _ = sc.chart_texts(svg)
         if norm(t) != norm(title):
             out.append((lvl, f'{name}: the drawn title "{norm(t)[:70]}" is not the title set in code/standalone.py "{norm(title)[:70]}"; one place sets it, and the image must be rebuilt from it'))
+        if sub and norm(s) != norm(sub) and s:
+            out.append((lvl, f'{name}: the drawn subtitle "{norm(s)[:70]}" is not the subtitle set in code/standalone.py "{norm(sub)[:70]}"'))
         if title and others:
             for lit in re.findall(r"""['"]([^'"\n]{20,140})['"]""", others):
                 if norm(lit) != norm(title) and SequenceLike(norm(lit), norm(title)):
