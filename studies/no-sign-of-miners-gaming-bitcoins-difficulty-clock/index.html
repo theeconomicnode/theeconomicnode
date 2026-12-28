@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="No evidence that Bitcoin miners slow down or move the clock to ease the next difficulty reset, 2009 to 2026; small or isolated effects can't be ruled out.">
+<meta name="description" content="In 235 of Bitcoin's two-week periods, 2009 to 2026, we found no average slowdown or late dates on blocks big enough to matter. Small effects can't be ruled out.">
 <title>Bitcoin's miners could slow it down together. Did they?</title>
 <style>
 @font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/source-serif-4-latin-wght-normal.woff2) format("woff2")}
@@ -165,7 +165,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="in"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><nav aria-label="Main"><a href="https://theeconomicnode.com/research/" aria-current="page">Research</a><a href="https://theeconomicnode.com/methods/">Methods</a><a href="https://theeconomicnode.com/about/">About</a><a href="https://theeconomicnode.com/contact/">Contact</a></nav></div></header>
 <main id="main">
-<p class="kicker"><span class="badge b-study">Study</span> <span class="muted">Version 1.1 · December 17, 2026</span></p>
+<p class="kicker"><span class="badge b-study">Study</span> <span class="muted">Version 1.2 · December 17, 2026</span></p>
 <h1>Bitcoin's miners could slow it down together. Did they?</h1>
 
 <div id="article">
@@ -183,7 +183,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <section class="keys" aria-label="Key findings">
 <h2>In 30 seconds</h2>
 <ul>
-<li>Only 1.6% slower, on average, on the last day of each two weeks, compared with the middle days. That is not enough to matter; we had set 5%.</li>
+<li>On average, the last day of each two weeks ran only 1.6% slower than the days before it suggested, adjusted for a mid-period check. 5% would have mattered.</li>
 <li>How late were the times written on blocks? On average, each two weeks' last block was dated 74 seconds late, while we had said 600 seconds would matter.</li>
 <li>One group of years looked slower on the last day: 5.1% in the half we tested, 0.8% in the other half. We did not test that group alone.</li>
 <li><b>What it doesn't show:</b> what any one miner or group did.</li>
@@ -265,12 +265,12 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 
 <h2>The surprising part: the last day was not unusual</h2>
 <p>The incentive is shared and comes back every two weeks. Yet across the 470 eligible periods since December 2009, the last day before the reset stayed close to its trend in both halves of the data. After subtracting the same comparison from mid-period, it was −0.8% in one half and +1.6% in the other, both within 2%.</p>
-<p>Seen day by day, the two-week profile is nearly flat: every day sits within about 1.5% of the period's trend. A slowdown before the reset would tend to lift the last day, though the straight line absorbs part of any such rise. The last day does not stand out.</p>
+<p>Seen day by day, the two-week profile is nearly flat: every day sits within about 1.5% of the period's trend. A slowdown before the reset would tend to lift the last day, though the straight line absorbs part of any such rise. The last day was the slowest of the 14, but only just: +1.4%, against +1.2% for day 1.</p>
 <p>The clock test found one small thing. On average, a period's last block was dated 74 seconds later than expected, about an eighth of the 600 seconds that would matter. We read it as a small side observation, not as evidence of coordinated manipulation.</p>
 
 <figure class="fig" id="chart-eras">
-<p class="ctitle">Bitcoin's end-of-stretch blocks ran 32 to 131 seconds behind</p>
-<p class="csub">The block that closes each two weeks, average seconds late, years grouped</p>
+<p class="ctitle">In tested two-week periods, Bitcoin's last block was dated slightly late, on average</p>
+<p class="csub">Average seconds later than expected for the block that ends each two weeks, by group of years, in the periods we tested</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 284" width="600" height="284" role="img">
 <line x1="20" x2="580" y1="226" y2="226" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
 <line x1="20" x2="580" y1="44.2" y2="44.2" stroke="currentColor" stroke-opacity="0.9" stroke-width="1" stroke-dasharray="4 3"/>
@@ -314,7 +314,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <text x="350.2" y="306" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="currentColor">69 periods</text>
 </svg>
 </div>
-<p class="read"><b>How to read this:</b> every column sits far below the dashed 600-second line, the size we set in advance. Each column averages one stretch of years in the tested half; it was not tested alone, and the other half gave different figures (−12 seconds for 2022–26). "Later than expected" is measured against nearby recorded times, not true time.</p>
+<p class="read"><b>How to read this:</b> every column sits far below the dashed 600-second line, the size we set in advance. Each column averages one stretch of years in the tested half; it was not tested alone, and the other half gave different figures (−12 seconds for 2022–26). "Later than expected" is measured against nearby recorded times, not true time. Years are approximate: periods are grouped by block height.</p>
 <details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th scope="col">Era</th><th scope="col">Tested periods</th><th scope="col">Timestamp shift, tested half (s)</th><th scope="col">Exploration half (s; 48, 68, 50 and 69 periods)</th></tr></thead><tbody><tr><th scope="row">To 2012</th><td>48</td><td>+35</td><td>−19</td></tr><tr><th scope="row">2013–17</th><td>69</td><td>+73</td><td>−52</td></tr><tr><th scope="row">2018–21</th><td>49</td><td>+32</td><td>−120</td></tr><tr><th scope="row">2022–26</th><td>69</td><td>+131</td><td>−12</td></tr></tbody></table></div></details>
 <p class="src">Source: <a href="/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data">The Economic Node</a>.</p>
 </figure>
@@ -402,7 +402,7 @@ S  = ((t_h − t_h−1) − (t_h+1 − t_h) ÷ ratio) ÷ 2,   D2 = S − the sam
 <h3>What we checked after the run</h3>
 <ul>
 <li><b>Exploration against confirmation:</b> both halves read "ruled out" on both tests; the exploration half is not a second test. H1 moved from −0.8% to 1.6%; H2 from −48 s to 74 s. The H2 interval excludes zero in the confirmation half but not in the exploration half; excluding zero was not a separate frozen decision, so we report it as a small, sub-threshold shift that the exploration half did not show, not as an established change in clocks or a known cause.</li>
-<li><b>One era above 5% on the H1 measure:</b> in 2018 to 2021 (blocks 500,000 to 699,999; eras are height ranges at 225,000, 500,000 and 700,000) the average last-day excess in the tested half was 5.1% slower (49 periods). This is a descriptive subgroup average, with no interval and no test, not a confirmatory result: the protocol tests only the pooled estimate. In the explored half the same era was 0.8%. Single eras are noisy; the pooled test is the confirmatory result, and the era, exploration-half and last-12-block comparisons here are descriptive, not robustness tests.</li>
+<li><b>One era above 5% on the H1 measure:</b> in 2018 to 2021 (eras are cut at heights 225,000, 500,000 and 700,000 by each period's first block, so this one runs from block 501,984 to 701,567) the average last-day excess in the tested half was 5.1% slower (49 periods). This is a descriptive subgroup average, with no interval and no test, not a confirmatory result: the protocol tests only the pooled estimate. In the explored half the same era was 0.8%. Single eras are noisy; the pooled test is the confirmatory result, and the era, exploration-half and last-12-block comparisons here are descriptive, not robustness tests.</li>
 <li><b>Last two hours:</b> comparing the last 12 blocks of a period with the rest of the last day, minus the same comparison mid-period, gave −0.6% (bootstrap interval −5.7% to +4.8%). It is a descriptive contrast, not a raw speed difference. Like the last window, this includes the gap into the next period's first block.</li>
 <li><b>What else moves H2:</b> a longer gap into the last block or a shorter gap out of it raises the measure without any clock change, as would boundary changes in computing power, pool or template timing conventions, or errors in either neighboring timestamp. Boundary changes in actual block spacing and unrelated shifts in computing power can also move the measures without any strategic action.</li>
 <li><b>Direction of the shift</b> (added descriptive count, not a test or a count of manipulations): D2 was positive in 129 of 235 periods and negative in the rest.</li>
