@@ -18,6 +18,12 @@ import re
 NOCHG = 'No number or finding changed.'
 
 HAND = {
+ ('would-new-bitcoin-signatures-cost-more-than-small-coins-hold', 1): (
+  'The finding sentence said nearly half of Bitcoin\'s coins would cost more than they hold, without saying that this depends on the fee price. '
+  'It holds at the main fee price tested, 5 sats per unit of size. At 1 sat, the lowest tested, only about 1 in 100 coins would, with or without '
+  'the lightest new signature. The sentence, the chart title and the summaries now say that the result is for one fixed fee price. A chart note, a count of which '
+  'expectations held, a start date and one small figure were also corrected.',
+  'Wording, labels and one added comparison row. No test result changed.'),
  ('small-bitcoin-coins-are-spent-more-often', 0): (
   'First published after a rebuild. An earlier draft was never published: when we rebuilt it on corrected data, '
   'two of its main results moved from supported to unresolved.', 'Changed two main results before first publication; see the study.'),
