@@ -169,8 +169,28 @@ class ShortsLayout(unittest.TestCase):
         import shorts
         long_sc = {'lines': [('word ' * 30, None)], 'outro': shorts.OUTRO}
         short_sc = {'lines': [('three short words', None)], 'outro': shorts.OUTRO}
-        self.assertTrue(any('words and chart' in w for w in shorts.pacing_warnings(long_sc)))
+        self.assertTrue(any('line 1' in w for w in shorts.pacing_warnings(long_sc)))
         self.assertEqual(shorts.pacing_warnings(short_sc), [])
+        # Dec 29, 2026: the picture changes with every spoken line, so several short lines no longer trip the check.
+        many = {'lines': [('six short words on this line', None)] * 5, 'outro': shorts.OUTRO_HOOK}
+        self.assertEqual([w for w in shorts.pacing_warnings(many) if w.startswith('line')], [])
+
+    def test_each_line_gets_its_own_picture_and_a_focus_box_dims_the_rest(self):
+        import shorts
+        sj = {'slug': 'x', 'title': 'A title'}
+        sc = {'heading': 'The finding', 'lines': [('First line.', None), ('Second line, a little longer.', None)],
+              'chart': None, 'opens_plain': True, 'focus': [[], [0.5, 0.1, 0.9, 0.8]]}
+        a, b = shorts.frame(sj, '.', sc, step=0), shorts.frame(sj, '.', sc, step=1)
+        self.assertIn('First line.', a)
+        self.assertNotIn('Second line', a)
+        self.assertIn('Second line, a little longer.', b)
+        self.assertEqual(a.count('min-height:'), b.count('min-height:'))   # same reserved height, so the chart does not jump
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, 'outputs'))
+            open(os.path.join(d, 'outputs', 'c.png'), 'wb').write(b'x')
+            sc['chart'] = {'file': 'c.png'}
+            self.assertNotIn('rgba(255,255,255,.72)', shorts.frame(sj, d, sc, step=0))
+            self.assertIn('left:50.00%', shorts.frame(sj, d, sc, step=1))
 
     def test_the_chart_follows_the_words_and_stops_at_the_content_band(self):
         import shorts
