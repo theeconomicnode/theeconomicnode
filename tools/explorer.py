@@ -98,7 +98,7 @@ CARD_TITLE = 'Our Bitcoin research map'
 CARD_TEXT = ('See which of our published studies link to each other, why, and which questions between them we have '
              'not tested yet.')
 CARD_GO = 'Open the map'
-RING = 'Each dot is a study. The one with a ring is the study you are reading.'
+RING = 'The dot with a ring around it is this study.'
 
 
 def card(root, S, graph, n_published):
@@ -119,6 +119,14 @@ def _card(d, w, tag='h2', words=(CARD_TITLE, CARD_TEXT), me=None):
     return (f'<a class="card linked mapcard rx" href="{PATH}">{_thumb(d, me)}'
             f'<div><{tag}>{w(head)}</{tag}><p>{" ".join(w(t) for t in text)}</p><p class="go">{w(CARD_GO)} <span aria-hidden="true">→</span></p>'
             '</div></a>')
+
+
+def card_css(root):
+    """The map card's rules from static/style.css, for study pages, which carry their own styles."""
+    with open(os.path.join(root, 'static', 'style.css'), encoding='utf-8') as f:
+        css = f.read()
+    colors = re.search(r'^\.rx(\{--c0:.*?\})$', css, re.M).group(1)
+    return '.mapcard' + colors + re.search(r'/\* map card:.*?\*/\n(.*?)\n\n', css, re.S).group(1).replace('\n', '')
 
 
 def next_card(root, S, graph, slug, entry):

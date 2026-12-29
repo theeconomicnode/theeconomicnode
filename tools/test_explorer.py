@@ -116,6 +116,12 @@ class Explorer(unittest.TestCase):
         self.assertIn('placeholder="Buscar un estudio"', out)
         self.assertNotIn('data-map', out); self.assertIn('<a href="/es/research/a1/">Uno</a>', out)
 
+    def test_study_pages_get_every_rule_the_card_needs(self):
+        css = X.card_css(X.ROOT)   # they do not load style.css: without these the picture is a black shape
+        for rule in ('--c0:', '.mapcard svg{', '.mapcard path{fill:none', '.mapcard .me{fill:none', 'border:1px solid', '@media (max-width:600px)'):
+            self.assertIn(rule, css)
+        self.assertEqual(css.count('{'), css.count('}')); self.assertNotIn('</', css)
+
     @mock.patch.object(X, 'LAUNCH_APPROVED', True)
     def test_translated_pages_get_their_own_card_and_next_line_only_while_the_map_is_live(self):
         s = dict(S, where_next={'entries': [{'lead': 'See how.', 'text': 'Open it.', 'href': X.PATH}]})
@@ -123,7 +129,7 @@ class Explorer(unittest.TestCase):
         page = X.CARD_MARK + '<ul></ul>' + '<!--map:next:a1-->'
         self.assertEqual(X.localize(page, d, None), '<ul></ul>')
         out = X.localize(page, d, {X.CARD_TITLE: 'Mapa', 'See how.': 'Vea.'})
-        self.assertIn('Mapa</h2>', out); self.assertIn('<h3>Vea.</h3><p>Open it. Each dot is a study. The one with a ring is the study you are reading.</p>', out)
+        self.assertIn('Mapa</h2>', out); self.assertIn('<h3>Vea.</h3><p>Open it. The dot with a ring around it is this study.</p>', out)
         self.assertEqual(out.count('class="me"'), 1)   # only the study page's card rings a study
         home = X.localize_home('<main><section class="tr-group" data-group="research">x</section><h2>y</h2></main>', d, {X.CARD_TITLE: 'Mapa'})
         self.assertLess(home.index('</section>'), home.index('mapcard')); self.assertLess(home.index('mapcard'), home.index('<h2>y'))

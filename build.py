@@ -1844,7 +1844,7 @@ def add_build_css(dest):
                      lambda m: m.group(1) + f'<a class="nav-sub" href="{S["base_url"]}/subscribe/">Subscribe</a>' + m.group(2),
                      doc, count=1, flags=re.S)
     if 'id="build-parts"' not in doc and '</head>' in doc:
-        doc = doc.replace('</head>', BUILD_CSS + '</head>', 1)
+        doc = doc.replace('</head>', BUILD_CSS.replace('</style>', EXPLORER.card_css(ROOT) + '</style>') + '</head>', 1)
     open(f, 'w', encoding='utf-8').write(doc)
 
 def add_layer3_extra(entry, dest):
