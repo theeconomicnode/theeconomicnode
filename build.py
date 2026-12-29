@@ -1694,7 +1694,8 @@ def corrections_body():
                          + (f'<p class="muted">Why: {e(why)}</p>' if why else '') + '</li>')
             days.setdefault(c.get('date', ''), []).append((label, li))
         for d, v in days.items():   # same-day entries fold into one line; every entry stays listed (founder, Dec 29, 2026)
-            if len(v) == 1: items.append(v[0][1]); continue
+            for _lab, _li in v: items.append(_li)   # listed one by one, newest first (founder, Dec 29, 2026: no same-day folding)
+            continue
             cnt = {}
             for lab, _ in v: cnt[lab] = cnt.get(lab, 0) + 1
             tags = ', '.join(f'{n} {lab}' for lab, n in sorted(cnt.items(), key=lambda kv: ('Correction', 'Revision', 'Editorial').index(kv[0]) if kv[0] in ('Correction', 'Revision', 'Editorial') else 9))
@@ -1717,20 +1718,13 @@ def corrections_body():
     if n_aff:
         lede = f'Every change we have made to a published study is listed here. {n_aff} of them altered a finding.'
     else:
-        lede = ('Every change we have made to a published study is listed here, with its date, what changed and why. '
-                'Most are wording, headline, layout and chart changes. Corrections, where something we wrote was wrong or said more than the study measured, '
-                'are marked and listed first. No correction changed the outcome of a test or a study\'s published verdict.')
-    def _first(t):
-        m = re.match(r'(.{40,260}?[.!?])(\s|$)', t); return m.group(1) if m else t
-    gl = ''.join(f'<li><a href="#c-{e(sl)}-{k}"><b>{long_date(d)}</b> · {e(ti)}</a>' + (' · <b class="caff">Finding sentence clarified</b>' if ff else '') + f'<br>{e(_first(pt))}</li>'
-                 for d, ti, sl, k, pt, ff in sorted(glance, key=lambda g: g[0], reverse=True))
+        lede = ('Every change to a published study is listed here, newest first, with its date, what changed and why. '
+                'Most are wording, headline, layout and chart changes. Corrections are marked: they fix something we wrote that was wrong or said more than the study measured. '
+                'No correction changed the outcome of a test or a study\'s published verdict.')
     body = ('<h1>Corrections and revisions</h1>'
             f'<p class="lede">{e(lede)}</p>'
             '<p>Earlier versions stay online at their own addresses, and a correction never silently replaces a published number. '
-            'Each change is listed under its study, newest first, with its date, what changed and why. Changes made on the same day are folded into one line that counts each kind; '
-            'days with a correction start open.</p>'
-            f'<h2 id="glance">Corrections at a glance</h2><p>Newest first. Each line opens the full entry in its study.</p>'
-            f'<ul class="corrections cglance">{gl}</ul>')
+            'Open a study to see its changes.</p>')
     css = ('<style>details.cstudy{border-top:1px solid var(--line);padding:4px 0}details.cstudy:last-of-type{border-bottom:1px solid var(--line)}'
            'details.cstudy>summary{cursor:pointer;padding:12px 0;list-style-position:outside}details.cstudy>summary .ctitle{display:block;font-weight:600;color:var(--acc)}'
            'details.cstudy>summary .csum{display:block;font-family:var(--sans);font-size:var(--t-small);color:var(--ink2);margin-top:2px}'
