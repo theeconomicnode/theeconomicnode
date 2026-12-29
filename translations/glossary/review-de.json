@@ -1,8 +1,8 @@
 {
  "page": "/glossary/",
  "lang": "de",
- "translation_sha256": "300f38c9359584714577528e2446ef02a02cf02e835821ffc7b941fe051c3e56",
- "source_sha256": "443f740c2ce88122dbe2c4b154c557ed13e11165f30bc0458457764c1ebdadec",
+ "translation_sha256": "02af9a36bb78bdcd8107afb0a6a076c5298f5bbf3741889ea52e320c46c698e9",
+ "source_sha256": "1282cf60d2cc07c7446f2cc1ee57209c2c077b3810c1c43da05853c51f634a8b",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -1141,6 +1141,78 @@
    "problem": "“In diesen Jahren” leaves the dates unstated in German, and the cited title does not identify the coins as Bitcoin coins.",
    "fix": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 wurden große Bitcoin-Coins öfter ausgegeben als kleine, doch zuletzt war der Unterschied kleiner]",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F149",
+   "severity": "major",
+   "segment": 180,
+   "problem": "“Überschuss wiederholter Beträge, die … ihren Dollarwert oder ihren Betrag in Bitcoin behalten” reads as one combined excess for amounts meeting either condition. The English names two separate excess measures.",
+   "fix": "Wiederholte Bitcoin-Beträge bei Kursschwankungen: Überschuss über das Zufallsniveau, getrennt nach stabilem US-Dollar-Wert und stabilem Betrag in Bitcoin<a class=\"perm\" href=\"#recurring-amount-dollar-excess\" aria-label=\"Link to Dollar-kept and bitcoin-kept excess of repeated amounts through price swings\">#</a>",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F150",
+   "severity": "major",
+   "segment": 181,
+   "problem": "“Überschuss … ihren Dollarwert oder ihren Betrag in Bitcoin behalten” makes the accessible link label sound as though it points to one combined measure rather than two separate measures.",
+   "fix": "Link zum Eintrag „Wiederholte Bitcoin-Beträge bei Kursschwankungen: Überschuss über das Zufallsniveau, getrennt nach stabilem US-Dollar-Wert und stabilem Betrag in Bitcoin“",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F151",
+   "severity": "critical",
+   "segment": 185,
+   "problem": "In “vom Rest der Anteil, dessen USD-Wert innerhalb von 2 % blieb”, “dessen” assigns the USD value to the share itself rather than to the remaining output pairs. Both tolerances describe changes between the two outputs in a pair.",
+   "fix": "Bitcoin-Seite: der Anteil dieser Paare, bei denen sich der Betrag in sats um höchstens 0,5 % änderte; Dollar-Seite: der Anteil der übrigen Paare, bei denen sich der Wert in US-Dollar um höchstens 2 % änderte.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F152",
+   "severity": "critical",
+   "segment": 185,
+   "problem": "“In Prozentpunkten der Schwankungspaare” can be read as referring to pairs of price swings. The reference is to pairs of counted outputs that meet the price-move threshold stated above.",
+   "fix": "Die Differenz wird in Prozentpunkten angegeben und bezieht sich auf die Output-Paare, die die genannte Schwelle für die Kursänderung erfüllen.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F153",
+   "severity": "major",
+   "segment": 187,
+   "problem": "The inline code was changed: “share”, “mean_perm” and “price” were replaced with “Anteil”, “Perm.-Mittel” and “Preis”, and the numeric notation and parenthetical were also altered. The inline formula must be preserved verbatim.",
+   "fix": "<code class=\"f\">share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δlog price| ≥ log 1.2 (sats band checked first)</code>",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F154",
+   "severity": "critical",
+   "segment": 189,
+   "problem": "“Ein erhaltener Dollarwert zeigt kein Denken in Dollar” can be read as saying that a received dollar value shows an absence of dollar thinking. The English says that an unchanged dollar value does not establish how anyone thinks.",
+   "fix": "Aus einem gleichbleibenden Dollarwert lässt sich nicht schließen, dass jemand in Dollar denkt.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F155",
+   "severity": "major",
+   "segment": 326,
+   "problem": "In the standalone heading, “nach Coin-Wert” can mean by market value rather than by the amount in bitcoin. “Sperrregel für mehrere Schlüssel” also does not explain what the rule specifies: how many of the available keys are needed.",
+   "fix": "Einzeln ausgegebene Bitcoin-Coins: Anteil mit offengelegter Regel dafür, wie viele von mehreren Schlüsseln zur Freigabe nötig sind (Multisig), nach Betrag in Bitcoin<a class=\"perm\" href=\"#revealed-multisig-share\" aria-label=\"Link to Revealed multisig share, by coin size\">#</a>",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F156",
+   "severity": "major",
+   "segment": 327,
+   "problem": "The accessible link label repeats the ambiguous “nach Coin-Wert” and the opaque “Sperrregel für mehrere Schlüssel”. It should identify the grouping by amount in bitcoin and explain what the revealed rule specifies.",
+   "fix": "Link zum Eintrag „Einzeln ausgegebene Bitcoin-Coins: Anteil mit offengelegter Regel dafür, wie viele von mehreren Schlüsseln zur Freigabe nötig sind (Multisig), nach Betrag in Bitcoin“",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F157",
+   "severity": "critical",
+   "segment": 349,
+   "problem": "“Erwartete Anzahl” makes the chance baseline an absolute count in both sentences. The English specifies a net excess over chance without specifying that the baseline is a count.",
+   "fix": "Es geht um Coins, nicht um Zahlungen. Angegeben wird der Nettoüberschuss gegenüber dem, was durch Zufall zu erwarten wäre, nicht die Zahl der Coins, die wir identifiziert haben. Werden Coins mit einem Wert nahe an einem runden Dollarbetrag beiseitegelassen, fällt ein Teil des betrachteten Wertebereichs jeder Währung weg. Bei der Schätzung dessen, was durch Zufall zu erwarten wäre, wird dieser Wegfall berücksichtigt.",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -1487,7 +1559,32 @@
     335
    ],
    "reason": "fixes for findings of the Dec 28, 2026 review of changed lines collected on PR 1413 (one review round)",
-   "numbers_kept": true
+   "numbers_kept": true,
+   "delta_reviewed": "2026-12-29"
+  },
+  {
+   "from_translation_sha256": "300f38c9359584714577528e2446ef02a02cf02e835821ffc7b941fe051c3e56",
+   "date": "2026-12-29",
+   "segments": 14,
+   "delta": [
+    11,
+    180,
+    181,
+    182,
+    183,
+    185,
+    187,
+    189,
+    191,
+    193,
+    326,
+    327,
+    331,
+    349
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
   }
  ],
  "read_segments": [
@@ -1501,7 +1598,7 @@
   "cbeae5d2c6a6",
   "7304f159fa73",
   "596f815f4d0f",
-  "e6e7ac64b276",
+  "205bb69a84b1",
   "e2344b9f846a",
   "c6a30f39f5a5",
   "1a7bc6b3addd",
@@ -1670,6 +1767,20 @@
   "58924cd37500",
   "7c98a9b5f0e3",
   "612f801fb678",
+  "78dbe6dd5016",
+  "c9536221082f",
+  "5c93c8305aa5",
+  "ff6d9495b901",
+  "a29a14ad7ef1",
+  "b2ee0947b933",
+  "c6908c8f525e",
+  "05b56bbf6f54",
+  "ddf7f22a04ea",
+  "1da0aa0f9dd2",
+  "8de865df05e0",
+  "214d33bfd8d0",
+  "7c98a9b5f0e3",
+  "4b6c4ec9d820",
   "ed62ea28414a",
   "b2d79cd4c3cb",
   "71a5bae649d8",
@@ -2297,6 +2408,41 @@
     "F146",
     "F147",
     "F148"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    11,
+    180,
+    181,
+    182,
+    183,
+    185,
+    187,
+    189,
+    191,
+    193,
+    326,
+    327,
+    331,
+    349
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14869,
+   "tokens_out": 4735,
+   "cost_usd": 0.0385,
+   "verdict": "Only after the fixes below. The changed segments need to distinguish the two excess measures, identify which pairs the percentages refer to, preserve the limitation on inferring how people think, and keep the inline formula unchanged.",
+   "findings": [
+    "F149",
+    "F150",
+    "F151",
+    "F152",
+    "F153",
+    "F154",
+    "F155",
+    "F156",
+    "F157"
    ]
   }
  ]

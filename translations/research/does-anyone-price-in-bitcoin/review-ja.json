@@ -1,8 +1,8 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "ja",
- "translation_sha256": "1be9b17a2761d0174d68db88edecfa6b08cf89f2103511f2369b8cb834cda03a",
- "source_sha256": "eb333eb848efbd121d30fa103f660a7b523ab9b55f8b16b62319202f8b62c860",
+ "translation_sha256": "1336e11533290d55dd3894859f5c9838d9c7da94e905a7ac5fe61c67621e40db",
+ "source_sha256": "de0f7bf3b32e373b96f5334f87eae1ddb442a75c5c058240b62758aa54599bfd",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -312,6 +312,14 @@
    "problem": "「粗いビットコインの刻みで切りがよかった」 does not make the larger-step criterion clear in this repeated standalone chart title.",
    "fix": "<b>大口の金額のうち、ビットコインの大きいほうの刻み幅の整数倍に当たるものは 10.9%、ドルで切りがよかったものは 0.4% でした</b>",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F38",
+   "severity": "major",
+   "segment": 67,
+   "problem": "「背景を与える先」 is an unnatural label in Japanese and leaves the relationship between the two studies unclear. “Gives context to” means that the current study helps readers understand the background to the linked study.",
+   "fix": "<b>この研究は、次の研究の背景を理解するのに役立ちます：</b>",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -451,15 +459,26 @@
     13,
     21,
     25,
-    180,
-    187,
-    257,
-    266,
-    269,
-    297
+    181,
+    188,
+    258,
+    267,
+    270,
+    298
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
    "numbers_kept": true
+  },
+  {
+   "from_translation_sha256": "1be9b17a2761d0174d68db88edecfa6b08cf89f2103511f2369b8cb834cda03a",
+   "date": "2026-12-29",
+   "segments": 1,
+   "delta": [
+    67
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
   }
  ],
  "read_segments": [
@@ -529,6 +548,7 @@
   "fe396c7b4b84",
   "88f7a1cd370d",
   "23ce204313a7",
+  "a25400d02fb3",
   "12ea22ec1154",
   "b8cd7e89cf20",
   "6320244ad5cf",
@@ -911,6 +931,20 @@
     "F35",
     "F36",
     "F37"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    67
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11474,
+   "tokens_out": 584,
+   "cost_usd": 0.0144,
+   "verdict": "Only after the fix below. The label should make clear that the current study provides context for the linked study, not the other way around.",
+   "findings": [
+    "F38"
    ]
   }
  ]

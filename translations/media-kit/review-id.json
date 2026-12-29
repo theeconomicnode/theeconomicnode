@@ -1,8 +1,8 @@
 {
  "page": "/media-kit/",
  "lang": "id",
- "translation_sha256": "9ae7441547fb4254e623eaa11705f72f42cae904aa5e3d7f42032d77583b950d",
- "source_sha256": "f84029b468caa7b77e0262dfac6b4ff0cbab7c5ee434e7993bc3da7ad6a436c2",
+ "translation_sha256": "86b50b7c6cdbf77ee970e54499c83dc6e8311e946e6fa9aed41916ef752e51b3",
+ "source_sha256": "73ac7ee47228b7c56cf23bb04aabf94d762ff2854804e50c2d0935b3f0bf6240",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -1352,6 +1352,134 @@
    "problem": "“Bitcoin dihitung pada langkah 0,0001” leaves the chart’s numeric criterion unexplained. The number is the multiple used to decide whether a bitcoin amount is round.",
    "fix": "Jumlah dalam bitcoin dianggap bulat jika merupakan kelipatan 0,0001 bitcoin.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F178",
+   "severity": "major",
+   "segment": 12,
+   "problem": "In the standalone title, «apakah nilai dolar AS-nya cocok?» leaves unclear what the dollar value is supposed to match. The question compares the dollar values of the two receipts.",
+   "fix": "<a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a> [Satu alamat menerima bitcoin dua kali: apakah kedua penerimaan itu bernilai sama dalam dolar AS?]",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F179",
+   "severity": "major",
+   "segment": 14,
+   "problem": "«Jumlah bitcoin yang berulang» reads as the same numerical amounts recurring. As segment 15 explains, the receipts recur; whether their amounts match is what the study measures.",
+   "fix": "Jumlah bitcoin dalam penerimaan berulang",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F180",
+   "severity": "critical",
+   "segment": 15,
+   "problem": "«Kebetulan saja akan menghasilkan sekitar 3» uses an unconditioned future for a hypothetical benchmark, not an observed count or a prediction.",
+   "fix": "Pada 2024–26, nilai dalam dolar AS tetap sama pada sekitar 9 pasangan; jika hanya kebetulan yang berperan, angkanya akan sekitar 3 pasangan. Pada 2011–15, angkanya kurang dari 1 pasangan.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F181",
+   "severity": "major",
+   "segment": 16,
+   "problem": "«Jumlah berulang ke alamat Bitcoin yang sama» can mean that identical numerical amounts were sent repeatedly. The finding compares how often amounts received at the same address matched in dollars and how often they matched in bitcoin.",
+   "fix": "<b>Temuannya.</b> Dibandingkan dengan 2011–15, pada 2024–26 dua penerimaan di alamat Bitcoin yang sama lebih sering bernilai sama dalam dolar AS meskipun harga berubah di antara keduanya, tetapi lebih jarang memiliki jumlah bitcoin yang sama.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F182",
+   "severity": "major",
+   "segment": 17,
+   "problem": "«Bertahannya nilai dolar AS» can mean that the US dollar itself held its value. The limitation concerns a bitcoin receipt retaining its value when measured in dollars.",
+   "fix": "<b>Yang tidak ditunjukkannya.</b> Tetap samanya nilai suatu penerimaan bitcoin dalam dolar AS tidak menunjukkan bahwa ada orang yang berpikir dalam dolar AS.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F183",
+   "severity": "critical",
+   "segment": 19,
+   "problem": "«Per 100 pasangan, di atas yang dihasilkan kebetulan saja» can make the figures read as total matches above a benchmark rather than excess matches over what chance alone would produce. «Ukuran terkecil» also leaves unclear that the line at 1 marks a threshold for that excess.",
+   "fix": "Ketika harga berubah tajam di antara dua penerimaan di alamat Bitcoin yang sama, nilai kedua penerimaan dalam dolar AS makin sering sama dari periode ke periode. Per 100 pasangan, jumlah yang bernilai sama dalam dolar AS melampaui perkiraan jika hanya kebetulan yang berperan, dengan selisih sekitar 0,2 pada 2011–15, 1,8 pada 2016–20, 2,9 pada 2021–23, dan 5,8 pada 2024–26. Garis putus-putus pada angka 1 menandai selisih terkecil yang sebelum analisis dinilai cukup besar untuk dianggap berarti.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F184",
+   "severity": "critical",
+   "segment": 20,
+   "problem": "«Yang dihasilkan kebetulan saja» states what chance produces rather than what would be expected under a chance-only benchmark. The 6 is an excess over that hypothetical count.",
+   "fix": "Pada 2024–26, dari setiap 100 pasangan penerimaan bitcoin di alamat yang sama dengan perubahan harga besar di antara kedua penerimaan, ada sekitar 6 pasangan lebih banyak yang bernilai sama dalam dolar AS daripada yang diperkirakan jika hanya kebetulan yang berperan.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F185",
+   "severity": "critical",
+   "segment": 22,
+   "problem": "«Per 100 pasangan, di atas yang dihasilkan kebetulan saja» can make 43, 29, 22 and 18 read as total matches. They are the excess numbers of pairs matching in bitcoin, relative to what chance alone would produce.",
+   "fix": "Ketika harga berubah tajam di antara dua penerimaan di alamat Bitcoin yang sama, jumlah bitcoin pada kedua penerimaan itu makin jarang sama dari periode ke periode. Per 100 pasangan, jumlah yang cocok dalam bitcoin melampaui perkiraan jika hanya kebetulan yang berperan, dengan selisih sekitar 43 pada 2011–15, 29 pada 2016–20, 22 pada 2021–23, dan 18 pada 2024–26.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F186",
+   "severity": "critical",
+   "segment": 23,
+   "problem": "«Daripada yang dihasilkan kebetulan saja» does not retain the hypothetical comparison. The figures are excess matches over the count expected if chance alone were at work.",
+   "fix": "Per 100 pasangan penerimaan bitcoin di alamat yang sama dengan perubahan harga besar di antara kedua penerimaan, jumlah pasangan yang cocok dalam bitcoin melampaui perkiraan jika hanya kebetulan yang berperan, dengan selisih sekitar 43 pada 2011–15 dan 18 pada 2024–26.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F187",
+   "severity": "major",
+   "segment": 25,
+   "problem": "«Sekitar 20 lebih banyak jumlah kedua dari setiap 100» obscures what is counted: second receipts that match the first in neither unit. «Porsi biasa» does not clearly distinguish the observed shares from the excess-over-chance figures in the other charts.",
+   "fix": "Pada 2024–26, ketika harga menjadi dua kali lipat di antara dua penerimaan di alamat yang sama, per 100 pasangan ada sekitar 20 lebih banyak penerimaan kedua yang tidak cocok dengan penerimaan pertama, baik dalam bitcoin maupun dalam dolar AS, dibandingkan setelah harga naik 20–30%. Setelah harga turun menjadi separuh, selisihnya sekitar 24 per 100, berdasarkan hanya 62 pasangan. Perbandingan ini memakai proporsi yang teramati, tanpa membandingkannya dengan perkiraan berdasarkan kebetulan semata.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F188",
+   "severity": "critical",
+   "segment": 37,
+   "problem": "«Jika tanda tangan baru digunakan» adds a condition the English does not put on the limitation. The source does not restrict what the study fails to show to that scenario.",
+   "fix": "<b>Yang tidak ditunjukkannya.</b> Apa yang akan dilakukan orang, siapa pemilik koin tersebut, atau bagaimana biaya akan berubah.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F189",
+   "severity": "major",
+   "segment": 49,
+   "problem": "In the standalone title, «porsi bitcoin di dalamnya» can read as the fraction of each coin made up of bitcoin. The comparison is between the small coins’ share of all fees and their share of all bitcoin.",
+   "fix": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a> [Di Bitcoin, porsi total biaya yang dialokasikan kepada koin kecil (bagian bitcoin yang terpisah) jauh lebih besar daripada porsi seluruh bitcoin yang termuat dalam koin-koin itu]",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F190",
+   "severity": "critical",
+   "segment": 56,
+   "problem": "«Koin di bawah 0,01 bitcoin berisi kurang dari setengah persen» can be read as a statement about each individual coin. The 0.01 bitcoin cutoff applies to each coin; the half-percent figure applies to the group as a whole.",
+   "fix": "Di Bitcoin, setiap tahun dari 2015 sampai 20 Desember 2026, kelompok koin yang masing-masing memuat kurang dari 0,01 bitcoin secara keseluruhan memuat kurang dari setengah persen dari seluruh bitcoin, tetapi sekitar 12% sampai 57% dari seluruh biaya dialokasikan kepada kelompok itu. Koin bukan pemilik.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F191",
+   "severity": "critical",
+   "segment": 57,
+   "problem": "«Koin di bawah 0,01 bitcoin berisi kurang dari setengah persen» can be read as a statement about each individual coin. The 0.01 bitcoin cutoff applies to each coin; the half-percent figure applies to the group as a whole.",
+   "fix": "Di Bitcoin, setiap tahun dari 2015 sampai 20 Desember 2026, kelompok koin yang masing-masing memuat kurang dari 0,01 bitcoin secara keseluruhan memuat kurang dari setengah persen dari seluruh bitcoin, tetapi sekitar 12% sampai 57% dari seluruh biaya dialokasikan kepada kelompok itu. Koin bukan pemilik.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F192",
+   "severity": "major",
+   "segment": 106,
+   "problem": "«Jumlah kemunculan angka bulat dibandingkan dengan angka di sekitarnya» compares a count of occurrences with nearby numerical values. The chart compares the frequencies of round and nearby amounts.",
+   "fix": "Untuk setiap 100 jumlah bitcoin yang tercatat, selisih antara frekuensi nominal bulat dan frekuensi nominal di sekitarnya adalah 2,57 untuk dolar AS, 0,19 untuk euro, dan 0,15 untuk yuan.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F193",
+   "severity": "major",
+   "segment": 110,
+   "problem": "«Angka dolar bulat» can be read as any whole-dollar figure rather than a round price point, and «dolar» drops the US currency designation used for the same measure in segment 102.",
+   "fix": "Dari 2020 hingga November 2026, untuk jumlah bitcoin yang bernilai di bawah $3.000, ada 2,8 kemunculan tambahan pada nominal bulat dalam dolar AS per 100 jumlah bitcoin. Untuk nilai $30.000 ke atas, selisih itu mendekati nol.",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -1715,7 +1843,37 @@
     90
    ],
    "reason": "fixes for findings of the Dec 28, 2026 review of changed lines collected on PR 1413 (one review round)",
-   "numbers_kept": true
+   "numbers_kept": true,
+   "delta_reviewed": "2026-12-29"
+  },
+  {
+   "from_translation_sha256": "9ae7441547fb4254e623eaa11705f72f42cae904aa5e3d7f42032d77583b950d",
+   "date": "2026-12-29",
+   "segments": 19,
+   "delta": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    22,
+    23,
+    25,
+    26,
+    37,
+    49,
+    56,
+    57,
+    93,
+    106,
+    110
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
   }
  ],
  "read_segments": [
@@ -1730,6 +1888,26 @@
   "b88a3dbf3f14",
   "2d0d56563cbc",
   "0897a7635270",
+  "214d33bfd8d0",
+  "e6d2f081f953",
+  "8dddd5a9e782",
+  "231530264cfa",
+  "4d5a591ba211",
+  "953f853c5c8f",
+  "c480c73a92c8",
+  "12ebf3e82515",
+  "a53b8ea56009",
+  "70cbbb2ee1f7",
+  "b9d62bc39376",
+  "17b855b43856",
+  "70cbbb2ee1f7",
+  "805bfaccb7bc",
+  "6365d4eaaf6a",
+  "70cbbb2ee1f7",
+  "78cf8d1a0cc0",
+  "38ea3c931c35",
+  "69f430c5cd27",
+  "fb089f2dfd59",
   "72dddc5b57d7",
   "b7ed17cfff95",
   "a68d56908106",
@@ -2237,6 +2415,53 @@
     "F175",
     "F176",
     "F177"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    22,
+    23,
+    25,
+    26,
+    37,
+    49,
+    56,
+    57,
+    93,
+    106,
+    110
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14665,
+   "tokens_out": 8961,
+   "cost_usd": 0.0595,
+   "verdict": "Only after the fixes below. The translation needs to distinguish repeated receipts from identical bitcoin amounts, identify the chance benchmark as hypothetical, and preserve the scope of the stated limitations.",
+   "findings": [
+    "F178",
+    "F179",
+    "F180",
+    "F181",
+    "F182",
+    "F183",
+    "F184",
+    "F185",
+    "F186",
+    "F187",
+    "F188",
+    "F189",
+    "F190",
+    "F191",
+    "F192",
+    "F193"
    ]
   }
  ]

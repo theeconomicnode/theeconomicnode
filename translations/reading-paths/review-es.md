@@ -130,3 +130,14 @@ Only after the fixes below. Segment 24 drops the study period and leaves the spe
 - **F47** (major, segment 63): The anchor replaces the English study title with the Spanish title. Citations to the project's own pages must retain the exact English title and add the translation in square brackets.  
   Proposed fix: <span class="badge b-study">Estudio</span> <span class="muted">26 de diciembre de 2026</span>
 <a class="pt" href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold?</a> [¿Costarían las nuevas firmas de Bitcoin más de lo que contienen las monedas diminutas de bitcoin?]
+
+## Minimal-diff review, 2026-12-29
+
+Segments [36, 37, 38, 39] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 37 changes when the reported pattern was observed, and segment 38 misstates what the study tests.
+
+- **F48** (critical, segment 37): “Tras cambios de precio” places the comparison after price changes. The finding is about whether the amounts kept their dollar value through price swings.  
+  Proposed fix: Los importes enviados repetidamente a una misma dirección de Bitcoin conservaron su valor en dólares pese a las oscilaciones del precio con más frecuencia en 2024–26 que en 2011–15, y conservaron su cantidad de bitcoin con menos frecuencia.
+- **F49** (major, segment 38): “Pone a prueba esta pregunta” makes the question itself sound like what is being tested. “Cambia mucho” emphasizes the size of a price change rather than the price fluctuations the study examines.  
+  Proposed fix: <b>Por qué está en esta ruta:</b> El estudio examina si, cuando oscila el precio del bitcoin, los importes repetidos en bitcoin conservan su valor en dólares o su cantidad de bitcoin.

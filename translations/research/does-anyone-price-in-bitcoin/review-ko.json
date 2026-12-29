@@ -1,8 +1,8 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "ko",
- "translation_sha256": "da575169851b37418f225d2193fdb62bc0d6ca4b77819e937c4e803ab067491b",
- "source_sha256": "eb333eb848efbd121d30fa103f660a7b523ab9b55f8b16b62319202f8b62c860",
+ "translation_sha256": "b6c90a02cb2c6971ded5e4b4f28746e239cd10229b199c8ceb7387fa394d24cc",
+ "source_sha256": "de0f7bf3b32e373b96f5334f87eae1ddb442a75c5c058240b62758aa54599bfd",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -309,6 +309,14 @@
    "problem": "“비트코인에 가격이 있는 역사” obscures that the comparison covers the full historical period for which Bitcoin price data were available.",
    "fix": "비트코인 가격 자료가 있는 전체 기간(2010년 8월~2026년 12월)에 걸쳐",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F38",
+   "severity": "major",
+   "segment": 67,
+   "problem": "“맥락을 제공하는 연구” reads as if the linked study provides context. “Gives context to” says that the current study provides context for the linked study.",
+   "fix": "<b>이 연구가 맥락을 제공하는 연구:</b>",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -453,16 +461,27 @@
     15,
     25,
     32,
-    74,
-    187,
-    262,
-    266,
-    269,
-    298,
-    307
+    75,
+    188,
+    263,
+    267,
+    270,
+    299,
+    308
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
    "numbers_kept": true
+  },
+  {
+   "from_translation_sha256": "da575169851b37418f225d2193fdb62bc0d6ca4b77819e937c4e803ab067491b",
+   "date": "2026-12-29",
+   "segments": 1,
+   "delta": [
+    67
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
   }
  ],
  "read_segments": [
@@ -532,6 +551,7 @@
   "fe396c7b4b84",
   "88f7a1cd370d",
   "23ce204313a7",
+  "a25400d02fb3",
   "12ea22ec1154",
   "b8cd7e89cf20",
   "6320244ad5cf",
@@ -911,6 +931,20 @@
     "F35",
     "F36",
     "F37"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    67
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11462,
+   "tokens_out": 381,
+   "cost_usd": 0.0134,
+   "verdict": "Only after the fix below. The label in segment 67 can make readers reverse the relationship between the two studies.",
+   "findings": [
+    "F38"
    ]
   }
  ]

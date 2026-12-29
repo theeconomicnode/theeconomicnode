@@ -1,8 +1,8 @@
 {
  "page": "/glossary/",
  "lang": "vi",
- "translation_sha256": "3beff3edb4445a644fe8762782ea6e8563edf554887e720ba143f946d6d559e7",
- "source_sha256": "443f740c2ce88122dbe2c4b154c557ed13e11165f30bc0458457764c1ebdadec",
+ "translation_sha256": "8f00bc57d43fbd36a9ec55ab02baef0a0e2a56ec22fb7999376fae5f33088d9e",
+ "source_sha256": "1282cf60d2cc07c7446f2cc1ee57209c2c077b3810c1c43da05853c51f634a8b",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -957,6 +957,78 @@
    "problem": "“Trong cả giai đoạn nghiên cứu” omits 2014–25 from the Vietnamese title, and “được chi tiêu nhiều hơn” can be read as a greater amount of bitcoin rather than more frequent spending.",
    "fix": "[Trong giai đoạn 2014–25, coin bitcoin có giá trị lớn được chi tiêu thường xuyên hơn coin có giá trị nhỏ, nhưng gần đây chênh lệch đã thu hẹp]",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F126",
+   "severity": "major",
+   "segment": 180,
+   "problem": "“Phần vượt của các số tiền lặp lại giữ giá trị đô la và giữ lượng bitcoin” sounds like an excess in the amounts themselves and suggests that the same amounts retain both values. The heading names two separate shares measured against their chance levels.",
+   "fix": "Chênh lệch so với mức ngẫu nhiên khi giá bitcoin biến động: tỷ lệ các cặp số tiền lặp lại có giá trị tính bằng đô la Mỹ gần như không đổi và tỷ lệ có lượng bitcoin gần như không đổi<a class=\"perm\" href=\"#recurring-amount-dollar-excess\" aria-label=\"Link to Dollar-kept and bitcoin-kept excess of repeated amounts through price swings\">#</a>",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F127",
+   "severity": "major",
+   "segment": 181,
+   "problem": "“Phần vượt của các số tiền lặp lại giữ giá trị đô la và giữ lượng bitcoin” carries the same ambiguity into the standalone link label: it does not distinguish the two shares or what they exceed.",
+   "fix": "Liên kết đến mục “Chênh lệch so với mức ngẫu nhiên khi giá bitcoin biến động: tỷ lệ các cặp số tiền lặp lại có giá trị tính bằng đô la Mỹ gần như không đổi và tỷ lệ có lượng bitcoin gần như không đổi”",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F128",
+   "severity": "critical",
+   "segment": 183,
+   "problem": "“Các chuỗi lặp lại tới cùng một script nhận” makes the series itself sound repeated. “Đầu ra được tính trên 1.000 sats” does not clearly apply the strict threshold to each output; “thay đổi logarit tuyệt đối” does not clearly identify the absolute value of the log change; and “đầu ra được tính liên tiếp” can make consecutiveness refer to the counting rather than to the outputs in each pair.",
+   "fix": "Với mỗi chuỗi trong đó cùng một script nhận xuất hiện ở nhiều đầu ra (gồm từ 4 đến 500 đầu ra được tính, mỗi đầu ra có số tiền lớn hơn 1.000 sats, cách nhau ít nhất bảy ngày theo quy tắc trượt; số sats hầu như không đổi khi giá ổn định: trung vị của trị tuyệt đối của mức thay đổi trên thang logarit không quá 0,02, tính trên ít nhất hai cặp có biến động giá dưới 5%), chọn các cặp gồm hai đầu ra liền kề trong chuỗi đầu ra được tính sao cho giá đóng cửa hằng ngày của BTC/USD tăng ít nhất 20% hoặc giảm ít nhất 16,67% giữa hai đầu ra (|Δlog p| ≥ log 1,2).",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F129",
+   "severity": "critical",
+   "segment": 185,
+   "problem": "The opening repeats the ambiguous wording from segment 183: “các chuỗi lặp lại tới cùng một script nhận”, “đầu ra được tính trên 1.000 sats”, “thay đổi logarit tuyệt đối” and “đầu ra được tính liên tiếp” obscure what recurs, what the threshold applies to, how the log change is measured and which outputs are paired.",
+   "fix": "Replace the first sentence with: Với mỗi chuỗi trong đó cùng một script nhận xuất hiện ở nhiều đầu ra (gồm từ 4 đến 500 đầu ra được tính, mỗi đầu ra có số tiền lớn hơn 1.000 sats, cách nhau ít nhất bảy ngày theo quy tắc trượt; số sats hầu như không đổi khi giá ổn định: trung vị của trị tuyệt đối của mức thay đổi trên thang logarit không quá 0,02, tính trên ít nhất hai cặp có biến động giá dưới 5%), chọn các cặp gồm hai đầu ra liền kề trong chuỗi đầu ra được tính sao cho giá đóng cửa hằng ngày của BTC/USD tăng ít nhất 20% hoặc giảm ít nhất 16,67% giữa hai đầu ra (|Δlog p| ≥ log 1,2).",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F130",
+   "severity": "critical",
+   "segment": 185,
+   "problem": "“Số sats giữ trong khoảng 0,5%” and “giá trị USD giữ trong khoảng 2%” do not say clearly that these are maximum differences between the two outputs, not levels around 0.5% and 2%.",
+   "fix": "Phía bitcoin: tỷ lệ các cặp như vậy có số sats chênh nhau không quá 0,5%; phía đô la: trong số các cặp còn lại, tỷ lệ có giá trị tính bằng USD chênh nhau không quá 2%.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F131",
+   "severity": "major",
+   "segment": 185,
+   "problem": "“Đây là mức ngẫu nhiên” follows the description of the shared price-move group, making that group sound like the chance level. The chance level is the mean across permutations. “Điểm phần trăm trên số cặp biến động” can also be read as dividing percentage points by the pair count rather than reporting a difference in shares for the qualifying pairs.",
+   "fix": "Với mỗi tỷ lệ, lấy tỷ lệ quan sát được trừ đi mức ngẫu nhiên, tức trung bình của chính tỷ lệ đó qua 100 hoán vị. Mỗi hoán vị xáo trộn các mức thay đổi giá giữa các cặp trong cùng một tầng, xác định theo năm dương lịch, tuổi chuỗi, khoảng thời gian giữa hai đầu ra và nhóm biến động giá. Mọi biến động giá đạt ngưỡng nêu trên đều thuộc cùng một nhóm. Chênh lệch được biểu thị bằng điểm phần trăm cho tập các cặp có biến động giá đạt ngưỡng.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F132",
+   "severity": "major",
+   "segment": 187,
+   "problem": "The inline code was changed: “share”, “mean_perm”, “price” and the trailing note were translated, and decimal separators were localized. The inline formula must remain verbatim.",
+   "fix": "<code class=\"f\">share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δlog price| ≥ log 1.2 (sats band checked first)</code>",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F133",
+   "severity": "critical",
+   "segment": 189,
+   "problem": "“Giữ nguyên giá trị đô la” can suggest deliberate preservation, while “những số tiền không có gì làm thay đổi” describes the absence of a cause. The English distinguishes an observed stable dollar value from anyone’s thinking and says that the bitcoin category includes amounts that did not change at all.",
+   "fix": "Việc giá trị tính bằng đô la vẫn gần như không đổi không cho thấy người ta suy nghĩ bằng đô la, và phía bitcoin bao gồm cả những số tiền có lượng bitcoin hoàn toàn không đổi.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F134",
+   "severity": "major",
+   "segment": 335,
+   "problem": "“Không đại diện cho lượng bitcoin mà một người nắm giữ” turns the distinction between a coin and a holding into a claim about what a coin represents, and narrows holdings to those of an individual.",
+   "fix": "Một coin không đồng nghĩa với một khoản bitcoin được nắm giữ, và phép đo chỉ quan sát được các coin đã được chi tiêu.",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -1246,7 +1318,29 @@
     321
    ],
    "reason": "fixes for findings of the Dec 28, 2026 review of changed lines collected on PR 1413 (one review round)",
-   "numbers_kept": true
+   "numbers_kept": true,
+   "delta_reviewed": "2026-12-29"
+  },
+  {
+   "from_translation_sha256": "3beff3edb4445a644fe8762782ea6e8563edf554887e720ba143f946d6d559e7",
+   "date": "2026-12-29",
+   "segments": 11,
+   "delta": [
+    11,
+    180,
+    181,
+    182,
+    183,
+    185,
+    187,
+    189,
+    191,
+    193,
+    335
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
   }
  ],
  "read_segments": [
@@ -1260,7 +1354,7 @@
   "cbeae5d2c6a6",
   "7304f159fa73",
   "596f815f4d0f",
-  "e6e7ac64b276",
+  "205bb69a84b1",
   "e2344b9f846a",
   "c6a30f39f5a5",
   "1a7bc6b3addd",
@@ -1429,6 +1523,20 @@
   "58924cd37500",
   "7c98a9b5f0e3",
   "612f801fb678",
+  "78dbe6dd5016",
+  "c9536221082f",
+  "5c93c8305aa5",
+  "ff6d9495b901",
+  "a29a14ad7ef1",
+  "b2ee0947b933",
+  "c6908c8f525e",
+  "05b56bbf6f54",
+  "ddf7f22a04ea",
+  "1da0aa0f9dd2",
+  "8de865df05e0",
+  "214d33bfd8d0",
+  "7c98a9b5f0e3",
+  "4b6c4ec9d820",
   "ed62ea28414a",
   "b2d79cd4c3cb",
   "71a5bae649d8",
@@ -2002,6 +2110,38 @@
     "F123",
     "F124",
     "F125"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    11,
+    180,
+    181,
+    182,
+    183,
+    185,
+    187,
+    189,
+    191,
+    193,
+    335
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14474,
+   "tokens_out": 6009,
+   "cost_usd": 0.0445,
+   "verdict": "Only after the fixes below. The glossary heading blurs two separate measures, the definition leaves several inclusion rules open to misreading, and the inline formula was translated rather than preserved.",
+   "findings": [
+    "F126",
+    "F127",
+    "F128",
+    "F129",
+    "F130",
+    "F131",
+    "F132",
+    "F133",
+    "F134"
    ]
   }
  ]

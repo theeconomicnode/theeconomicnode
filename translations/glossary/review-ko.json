@@ -1,8 +1,8 @@
 {
  "page": "/glossary/",
  "lang": "ko",
- "translation_sha256": "782b0ead62526e10dcdbb42ebe0d3799b7fb7f61079dc4b956dd778db3090af2",
- "source_sha256": "443f740c2ce88122dbe2c4b154c557ed13e11165f30bc0458457764c1ebdadec",
+ "translation_sha256": "44c577a63f780f879b149ccf73c5e68f830ac27da57057672b132c554174eb00",
+ "source_sha256": "1282cf60d2cc07c7446f2cc1ee57209c2c077b3810c1c43da05853c51f634a8b",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -850,6 +850,78 @@
    "problem": "The Korean title omits “In 2014–25” and leaves “더 많이” open to a reading about the total amount spent.",
    "fix": "Replace only the bracketed title with [2014–25년에 비트코인 금액이 큰 코인이 작은 코인보다 더 높은 비율로 지출되었지만, 최근에는 그 차이가 줄었습니다].",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F111",
+   "severity": "major",
+   "segment": 180,
+   "problem": "In the standalone heading, “달러 가치를 유지한 초과분과 비트코인 수량을 유지한 초과분” can read as surplus dollar or bitcoin amounts. The excess is a difference between proportions, not an amount of money.",
+   "fix": "가격 변동기에 반복해서 나타난 금액 중 달러 가치가 유지된 비율과 비트코인 양이 유지된 비율에서 각각 우연만으로 예상되는 비율을 뺀 값<a class=\"perm\" href=\"#recurring-amount-dollar-excess\" aria-label=\"Link to Dollar-kept and bitcoin-kept excess of repeated amounts through price swings\">#</a>",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F112",
+   "severity": "major",
+   "segment": 181,
+   "problem": "“달러 가치를 유지한 초과분과 비트코인 수량을 유지한 초과분” carries the same ambiguity into the standalone link label: it can sound like surplus amounts rather than differences between proportions.",
+   "fix": "링크: 가격 변동기에 반복해서 나타난 금액 중 달러 가치가 유지된 비율과 비트코인 양이 유지된 비율에서 각각 우연만으로 예상되는 비율을 뺀 값",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F113",
+   "severity": "major",
+   "segment": 183,
+   "problem": "“같은 수신 스크립트가 되풀이해 받은 계열” makes the series itself sound like what the script received. “이동 규칙” can also sound like a rule for moving bitcoin rather than a spacing rule that uses the last counted output as its reference.",
+   "fix": "같은 수신 스크립트에 해당하는 출력이 반복해서 나타나는 계열(1,000 sats를 넘는 출력 4~500개를 집계하되, 직전에 집계한 출력으로부터 최소 이레 간격을 둡니다. 가격 변동이 작을 때 sats 금액이 거의 변하지 않는 계열로, 가격 변화가 5% 미만인 쌍 둘 이상에서 sats 금액의 로그 변화 절댓값의 중앙값이 0.02 이하입니다)에서, 연이은 두 집계 출력 사이에 일별 종가 기준 BTC/USD 가격이 20% 이상 오르거나 16.67% 이상 내린 쌍을 고릅니다(|Δlog p| ≥ log 1.2).",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F114",
+   "severity": "major",
+   "segment": 185,
+   "problem": "The repeated definition again says “같은 수신 스크립트가 되풀이해 받은 계열” and “이동 규칙,” obscuring what forms the series and how the minimum spacing is applied.",
+   "fix": "Replace the opening sentence with the corrected sentence in segment 183.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F115",
+   "severity": "critical",
+   "segment": 185,
+   "problem": "In “이 크기의 변동은 모두 한 구간에 들어갑니다. 이것이 우연 수준이며,” the immediate referent of “이것” is the single bucket. The chance level is the mean proportion from the 100 permutations, not the bucket.",
+   "fix": "달력 연도·계열의 경과 기간·출력 간격·가격 변동폭 구간이 같은 쌍끼리 가격 변화를 섞습니다. 이 크기의 가격 변동은 모두 하나의 구간에 넣습니다. 100회 섞어서 얻은 같은 비율의 평균을 우연만으로 예상되는 비율로 삼아, 각각 원래 비율에서 뺍니다. 결과는 가격 변동 조건을 충족한 출력 쌍에 대한 퍼센트포인트로 나타냅니다.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F116",
+   "severity": "major",
+   "segment": 187,
+   "problem": "The inline formula was translated, including “share” and “Δlog price.” Inline code must be kept verbatim.",
+   "fix": "<code class=\"f\">share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δlog price| ≥ log 1.2 (sats band checked first)</code>",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F117",
+   "severity": "critical",
+   "segment": 189,
+   "problem": "“아무것도 바꾸지 않은 금액” uses an active verb: it can suggest either that the amounts changed nothing or that someone chose not to change them. The limitation is simply that the bitcoin side includes cases where the amount did not change.",
+   "fix": "비트코인 쪽에는 sats 금액이 전혀 변하지 않은 경우도 포함됩니다.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F118",
+   "severity": "critical",
+   "segment": 331,
+   "problem": "“0.01 이상 0.1 미만, 0.1 이상 1 미만, 1 이상 10 미만” assigns exact internal boundary values to the higher band. The English “to” ranges do not specify which band gets those values.",
+   "fix": "구간은 코인에 들어 있는 비트코인 양을 기준으로 0.01 미만, 0.01~0.1, 0.1~1, 1~10, 10~100, 100 이상입니다.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F119",
+   "severity": "major",
+   "segment": 442,
+   "problem": "“지출을 센 것이며” can be read as counting expenditures. The English distinguishes recorded coin movements from decisions; those movements need not be payments.",
+   "fix": "코인이 지출된 건(옮겨진 건으로, 반드시 지불을 뜻하지는 않습니다)을 센 것이지, 사람의 결정을 센 것이 아닙니다.",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -1132,7 +1204,32 @@
     428
    ],
    "reason": "fixes for findings of the Dec 28, 2026 review of changed lines collected on PR 1413 (one review round)",
-   "numbers_kept": true
+   "numbers_kept": true,
+   "delta_reviewed": "2026-12-29"
+  },
+  {
+   "from_translation_sha256": "782b0ead62526e10dcdbb42ebe0d3799b7fb7f61079dc4b956dd778db3090af2",
+   "date": "2026-12-29",
+   "segments": 14,
+   "delta": [
+    11,
+    180,
+    181,
+    182,
+    183,
+    185,
+    187,
+    189,
+    191,
+    193,
+    207,
+    208,
+    331,
+    442
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
   }
  ],
  "read_segments": [
@@ -1146,7 +1243,7 @@
   "cbeae5d2c6a6",
   "7304f159fa73",
   "596f815f4d0f",
-  "e6e7ac64b276",
+  "205bb69a84b1",
   "e2344b9f846a",
   "c6a30f39f5a5",
   "1a7bc6b3addd",
@@ -1315,6 +1412,20 @@
   "58924cd37500",
   "7c98a9b5f0e3",
   "612f801fb678",
+  "78dbe6dd5016",
+  "c9536221082f",
+  "5c93c8305aa5",
+  "ff6d9495b901",
+  "a29a14ad7ef1",
+  "b2ee0947b933",
+  "c6908c8f525e",
+  "05b56bbf6f54",
+  "ddf7f22a04ea",
+  "1da0aa0f9dd2",
+  "8de865df05e0",
+  "214d33bfd8d0",
+  "7c98a9b5f0e3",
+  "4b6c4ec9d820",
   "ed62ea28414a",
   "b2d79cd4c3cb",
   "71a5bae649d8",
@@ -1892,6 +2003,41 @@
     "F108",
     "F109",
     "F110"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    11,
+    180,
+    181,
+    182,
+    183,
+    185,
+    187,
+    189,
+    191,
+    193,
+    207,
+    208,
+    331,
+    442
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 15067,
+   "tokens_out": 5210,
+   "cost_usd": 0.0411,
+   "verdict": "Only after the fixes below. The heading and its link label obscure what the excess measures, and several passages need corrections to the sampling rule, the chance comparison, the size-band boundaries, or the distinction between coin movements and spending decisions. The formula must also be restored verbatim.",
+   "findings": [
+    "F111",
+    "F112",
+    "F113",
+    "F114",
+    "F115",
+    "F116",
+    "F117",
+    "F118",
+    "F119"
    ]
   }
  ]

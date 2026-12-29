@@ -1,8 +1,8 @@
 {
  "page": "/podcast/",
  "lang": "ko",
- "translation_sha256": "84687aedea987c8ab0354562867d4c07acb9061c0b09d5dc2034c76eab64a8ef",
- "source_sha256": "088b74fb2d772d384c429ca9284ef01650f44432269fe11a7d96980d07351368",
+ "translation_sha256": "772db77bd6c4d33cb8d31f024250cd48e5c90f452d1547a047b0a2b785dacdb4",
+ "source_sha256": "53f5b21c55e0266177c52c1479970c266446e7a592c7ea0bdd15cd5b29d6fa10",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -130,6 +130,22 @@
    "problem": "“Do Bitcoin amounts match round dollar figures, like $50?” is left entirely in English. Keep the English title for the research link, but add the Korean translation in square brackets.",
    "fix": "Do Bitcoin amounts match round dollar figures, like $50? [비트코인 금액을 미 달러로 환산하면 50달러처럼 딱 떨어지는 금액과 일치합니까?]",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 12,
+   "problem": "The Korean title follows `</a>`, so the clickable episode title is English-only. The glossary requires retaining the English title with its bracketed translation, but the Korean title should also be part of the link.",
+   "fix": "Move the bracketed Korean title inside the existing link, immediately after the English title and before `</a>`. Keep the link target unchanged.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“달러 가치는 일치할까요?” can be read as asking about the value of the dollar itself. The English compares the dollar values of the bitcoin received on the two occasions.",
+   "fix": "[한 비트코인 주소에 비트코인이 두 번 들어오면, 각각 달러로 환산한 금액은 같을까요?]",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -157,8 +173,8 @@
    "date": "2026-12-26",
    "segments": 3,
    "delta": [
-    13,
-    14
+    14,
+    15
    ],
    "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated"
   },
@@ -172,6 +188,17 @@
    ],
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-28",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "84687aedea987c8ab0354562867d4c07acb9061c0b09d5dc2034c76eab64a8ef",
+   "date": "2026-12-29",
+   "segments": 1,
+   "delta": [
+    12
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
    "english": true
   }
  ],
@@ -187,6 +214,7 @@
   "f624310ba4c5",
   "fff63b9dfab5",
   "4abadb74e68d",
+  "fb6de70e4471",
   "c7f8d7d0ccee",
   "683bfa03a5d3",
   "1a6bf22d6871",
@@ -215,6 +243,21 @@
     "F12",
     "F13",
     "F14"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    12
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12851,
+   "tokens_out": 961,
+   "cost_usd": 0.0177,
+   "verdict": "Only after the fixes below. The Korean title should be part of the clickable title, and it should make clear that the comparison is between the dollar values of the two bitcoin receipts.",
+   "findings": [
+    "F15",
+    "F16"
    ]
   }
  ]

@@ -333,3 +333,30 @@ Only after the fixes below. Several entries change what a measure counts, what i
   Proposed fix: Belum terjawab tidak sama dengan tidak ada efek. Artinya, kami tidak dapat menentukan jawabannya dari data yang ada.
 - **F153** (major, segment 541): The category label “Pembelanjaan” suggests purchases rather than coin movements and should match the topic filter.  
   Proposed fix: Replace “Pembelanjaan” with “Pemindahan koin bitcoin”.
+
+## Minimal-diff review, 2026-12-29
+
+Segments [11, 180, 181, 182, 183, 185, 187, 189, 191, 193, 335] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The revised entries need to distinguish the two measures, make the pair-selection and percentage thresholds unambiguous, and preserve the inline formula.
+
+- **F154** (critical, segment 180): “Mempertahankan nilai dolar AS dan jumlah bitcoin” reads as if the same repeated amounts stayed stable in both units. The heading names two separate proportions, each measured against its own chance level.  
+  Proposed fix: Replace the heading text before the link with: “Jumlah bitcoin yang berulang saat harga bergejolak: selisih dari tingkat kebetulan untuk proporsi pasangan dengan nilai dolar AS yang stabil dan, secara terpisah, untuk proporsi pasangan dengan jumlah bitcoin yang stabil”.
+- **F155** (critical, segment 181): The link label repeats “mempertahankan nilai dolar AS dan jumlah bitcoin”, making the two measures sound like one joint condition.  
+  Proposed fix: Tautan ke Jumlah bitcoin yang berulang saat harga bergejolak: selisih dari tingkat kebetulan untuk proporsi pasangan dengan nilai dolar AS yang stabil dan, secara terpisah, untuk proporsi pasangan dengan jumlah bitcoin yang stabil
+- **F156** (critical, segment 183): “4 sampai 500 output yang dihitung di atas 1.000 sats” does not clearly attach the sats threshold to each output’s amount. “Pasangan output berurutan yang dihitung dengan harga” can also read as pairs calculated using the price, rather than pairs formed from successive counted outputs and then selected by the price change between them.  
+  Proposed fix: Untuk rangkaian output berulang ke script penerima yang sama (4 sampai 500 output yang dihitung, masing-masing dengan jumlah lebih dari 1.000 sats; output tersebut berjarak sedikitnya tujuh hari menurut aturan bergulir dan jumlah dalam sats hampir tidak berubah ketika harga tenang: median perubahan logaritmik absolut paling banyak 0,02 pada sedikitnya dua pasangan dengan perubahan harga di bawah 5%), pasangkan setiap output yang dihitung dengan output berikutnya yang juga dihitung. Pilih pasangan yang dari output pertama ke output kedua harga penutupan harian BTC/USD-nya naik 20% atau lebih atau turun 16,67% atau lebih (|Δlog p| ≥ log 1,2).
+- **F157** (critical, segment 185): The opening repeats “output yang dihitung di atas 1.000 sats” and “pasangan output berurutan yang dihitung dengan harga”, obscuring what the sats threshold applies to and which outputs are paired before the price filter is applied.  
+  Proposed fix: Replace the opening through “(‖Δlog p‖ ≥ log 1,2)” with the corrected opening in segment 183, retaining the single absolute-value bars in the expression.
+- **F158** (critical, segment 185): “Tetap dalam rentang 0,5%” and “tetap dalam rentang 2%” do not clearly say that these are maximum changes between the two outputs, not ranges for the amounts or values themselves.  
+  Proposed fix: Sisi bitcoin: proporsi pasangan tersebut yang besarnya perubahan jumlah dalam sats paling banyak 0,5%. Sisi dolar: dari pasangan yang tersisa, proporsi yang besarnya perubahan nilai dalam USD paling banyak 2%.
+- **F159** (critical, segment 185): “Semua perubahan sebesar ini” can imply identical price changes rather than one bucket for all changes meeting the threshold. “Inilah tingkat kebetulan” can point to that bucket instead of the average across permutations, and “pasangan perubahan” does not identify the output pairs to which the percentage-point differences refer.  
+  Proposed fix: Kurangi setiap proporsi teramati dengan rata-rata proporsi yang sama dari 100 permutasi, yaitu tingkat kebetulan untuk proporsi tersebut. Dalam tiap permutasi, acak perubahan harga antarpasangan dalam strata yang sama menurut tahun kalender, usia rangkaian, jeda waktu antar-output, dan kategori besarnya perubahan harga (semua perubahan harga yang memenuhi ambang tadi masuk dalam satu kategori). Nyatakan selisihnya dalam poin persentase untuk pasangan output yang memenuhi ambang perubahan harga tersebut.
+- **F160** (major, segment 187): The protected inline formula was altered: “porsi”, “rerata_perm”, “harga” and the localized decimal separators replace text and notation that must remain unchanged inside the code element.  
+  Proposed fix: <code class="f">share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δlog price| ≥ log 1.2 (sats band checked first)</code>
+- **F161** (critical, segment 189): “Jumlah yang tidak diubah oleh apa pun” reads as a claim that nothing acted on the amounts. The limitation is observational: the bitcoin side includes amounts that did not change.  
+  Proposed fix: Replace the final clause with: “dan sisi bitcoin mencakup jumlah dalam bitcoin yang tidak berubah”.
+- **F162** (major, segment 191): In the standalone linked title, “apakah nilai dolar AS-nya cocok?” can ask whether a dollar value is suitable, rather than whether the two receipts have the same dollar value.  
+  Proposed fix: Keep the linked English title and replace the bracketed translation with “[Satu alamat menerima bitcoin dua kali: apakah nilai keduanya dalam dolar AS sama?]”.
+- **F163** (major, segment 335): “Pembelanjaan multisig” can read as purchases made with multisig. The English refers to coins being spent in the technical sense, not necessarily used to make a payment.  
+  Proposed fix: Replace the clause before the comma with: “Taproot dapat menyembunyikan penggunaan multisig saat koin dibelanjakan”.

@@ -1,8 +1,8 @@
 {
  "page": "/glossary/",
  "lang": "es",
- "translation_sha256": "be5b55a19a3defc4d76e1e595286a66ed73032e643a65ab2e80af8d094dd43d1",
- "source_sha256": "443f740c2ce88122dbe2c4b154c557ed13e11165f30bc0458457764c1ebdadec",
+ "translation_sha256": "6dd5c662a8cc08bc79935b60a2f1e40b492514ff8699932cb626122f3be5e9e3",
+ "source_sha256": "1282cf60d2cc07c7446f2cc1ee57209c2c077b3810c1c43da05853c51f634a8b",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -815,6 +815,86 @@
    "problem": "«Sats gastados de la banda» repeats the unclear group label from segment 542. «El promedio de sats que la banda contuvo cada día» also leaves it unclear whether an average is taken within each day or across the daily balances.",
    "fix": "Se divide la cantidad de sats gastada por las monedas del grupo durante el año entre el promedio de las cantidades de sats que contenía el grupo en cada uno de esos días. Una rotación de 10 significa que se gastó diez veces ese promedio. No significa que cada moneda se moviera diez veces.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F106",
+   "severity": "major",
+   "segment": 180,
+   "problem": "“Conservan su valor en dólares o su cantidad en bitcoin tras cambios de precio” reads as one combined category measured after price changes. The English names two separate excess measures across price swings.",
+   "fix": "Replace the heading text before the link with: “Importes repetidos durante oscilaciones del precio de bitcoin: exceso sobre lo esperado por azar para los que conservan su valor en dólares y para los que conservan su cantidad de bitcoin”.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F107",
+   "severity": "major",
+   "segment": 181,
+   "problem": "“Enlace a Exceso de importes repetidos que conservan su valor en dólares o su cantidad en bitcoin tras cambios de precio” repeats the combined category and the changed timing in the accessible label.",
+   "fix": "Enlace a «Importes repetidos durante oscilaciones del precio de bitcoin: exceso sobre lo esperado por azar para los que conservan su valor en dólares y para los que conservan su cantidad de bitcoin»",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F108",
+   "severity": "major",
+   "segment": 183,
+   "problem": "“Series recurrentes a un mismo script receptor” does not clearly say what recurs. The series consists of outputs sent to the same receiving script.",
+   "fix": "Para las series de salidas enviadas repetidamente a un mismo script receptor",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F109",
+   "severity": "major",
+   "segment": 185,
+   "problem": "“Series recurrentes a un mismo script receptor” again leaves unclear what is grouped into a series.",
+   "fix": "Para las series de salidas enviadas repetidamente a un mismo script receptor",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F110",
+   "severity": "major",
+   "segment": 185,
+   "problem": "“Se mantuvo dentro del 0.5 %” and “se mantuvo dentro del 2 %” do not clearly identify the percentages as maximum changes between the two outputs in a pair.",
+   "fix": "Lado del bitcoin: la proporción de esos pares en los que el importe en sats varió como máximo un 0.5 % entre ambas salidas. Lado del dólar: entre los pares restantes, la proporción en la que el valor en USD varió como máximo un 2 % entre ambas salidas.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F111",
+   "severity": "major",
+   "segment": 185,
+   "problem": "“Es el nivel del azar” can attach to the price-move bucket rather than to the permutation mean. “Pares de cambio” also obscures that the unit refers to output pairs selected because the price moved by the stated amount.",
+   "fix": "A cada proporción se le resta la media de esa misma proporción en 100 permutaciones, en las que los cambios de precio se barajan entre pares del mismo estrato de año natural, antigüedad de la serie, separación y grupo por magnitud de la variación del precio (todas las variaciones de esta magnitud se incluyen en un solo grupo). Esa media es el nivel esperado por azar. Las diferencias se expresan en puntos porcentuales para los pares seleccionados por esas variaciones del precio.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F112",
+   "severity": "major",
+   "segment": 187,
+   "problem": "The formula inside the code tag changes “share”, “mean_perm” and “price”, among other text. Inline code must be preserved verbatim.",
+   "fix": "<code class=\"f\">share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δlog price| ≥ log 1.2 (sats band checked first)</code>",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F113",
+   "severity": "major",
+   "segment": 189,
+   "problem": "“Importes que nada cambió” obscures the caveat: the bitcoin measure includes cases in which the amount in sats did not change.",
+   "fix": "y el lado del bitcoin incluye importes en sats que no variaron.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F114",
+   "severity": "major",
+   "segment": 216,
+   "problem": "“Se basa en las comisiones atribuidas a las monedas al gastarse” and “en el valor de las monedas” replace the English distinction between spending and remaining unspent with accounting details not stated in this limitation.",
+   "fix": "Una moneda no es un dueño y cada comisión corresponde a una transacción. La parte de las comisiones contabiliza lo que se gasta y la de la tenencia contabiliza lo que sigue sin gastarse. Por eso, el cociente no representa una factura de comisiones por persona.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F115",
+   "severity": "major",
+   "segment": 442,
+   "problem": "“Que gaste muchas monedas” defines the size of the automated spender by the number of coins spent. The English does not specify how size is measured.",
+   "fix": "Un solo actor que gaste a gran escala de forma automatizada puede generar esa concentración",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -1095,7 +1175,32 @@
     428
    ],
    "reason": "fixes for findings of the Dec 28, 2026 review of changed lines collected on PR 1413 (one review round)",
-   "numbers_kept": true
+   "numbers_kept": true,
+   "delta_reviewed": "2026-12-29"
+  },
+  {
+   "from_translation_sha256": "be5b55a19a3defc4d76e1e595286a66ed73032e643a65ab2e80af8d094dd43d1",
+   "date": "2026-12-29",
+   "segments": 14,
+   "delta": [
+    11,
+    180,
+    181,
+    182,
+    183,
+    185,
+    187,
+    189,
+    191,
+    193,
+    216,
+    410,
+    412,
+    442
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
   }
  ],
  "read_segments": [
@@ -1109,7 +1214,7 @@
   "cbeae5d2c6a6",
   "7304f159fa73",
   "596f815f4d0f",
-  "e6e7ac64b276",
+  "205bb69a84b1",
   "e2344b9f846a",
   "c6a30f39f5a5",
   "1a7bc6b3addd",
@@ -1278,6 +1383,20 @@
   "58924cd37500",
   "7c98a9b5f0e3",
   "612f801fb678",
+  "78dbe6dd5016",
+  "c9536221082f",
+  "5c93c8305aa5",
+  "ff6d9495b901",
+  "a29a14ad7ef1",
+  "b2ee0947b933",
+  "c6908c8f525e",
+  "05b56bbf6f54",
+  "ddf7f22a04ea",
+  "1da0aa0f9dd2",
+  "8de865df05e0",
+  "214d33bfd8d0",
+  "7c98a9b5f0e3",
+  "4b6c4ec9d820",
   "ed62ea28414a",
   "b2d79cd4c3cb",
   "71a5bae649d8",
@@ -1857,6 +1976,42 @@
     "F103",
     "F104",
     "F105"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    11,
+    180,
+    181,
+    182,
+    183,
+    185,
+    187,
+    189,
+    191,
+    193,
+    216,
+    410,
+    412,
+    442
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 15000,
+   "tokens_out": 5689,
+   "cost_usd": 0.0434,
+   "verdict": "Only after the fixes below. The heading and its accessible label blur the distinction between two measures, parts of the definition obscure what is being compared, and the formula does not preserve the source code.",
+   "findings": [
+    "F106",
+    "F107",
+    "F108",
+    "F109",
+    "F110",
+    "F111",
+    "F112",
+    "F113",
+    "F114",
+    "F115"
    ]
   }
  ]

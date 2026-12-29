@@ -1,9 +1,9 @@
 {
  "page": "/research/which-currencies-do-bitcoin-amounts-round-to/",
  "lang": "ja",
- "translation_sha256": "c2d3243fda59a7719f9fc68678d479f3f2b2b1225f315b88932788c5e65c2ca1",
- "source_sha256": "f6b679ea8b390c8204268e84404d2d977fefd121cce0e08fe8463ef1834bc55e",
- "round": 4,
+ "translation_sha256": "7272633ed5636c75658f5f1a987127b71f2f7d1dc4581b4cce0cb376636ceecb",
+ "source_sha256": "ec6216933d79878d4d11f0b42579389eb160eb599483db702611c2674406564e",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
@@ -205,6 +205,14 @@
    "problem": "“切りのいい額での上乗せの大半は切りのいいドルの額にあり、その大半は少額でした” can read as a finding about monetary additions and their size. The English is about excess observations falling at round dollar figures, chiefly in the small-amount range.",
    "fix": "それでも、調べた五つの通貨を通して見ると、切りのいい額に当てはまった件数が見込みを上回った分の大半は、ドルで切りのいい額に当てはまったもので、主に少額の金額帯に集中していました。",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 103,
+   "problem": "「背景を与える先」 sounds like a destination label and obscures the relationship: the current study helps readers understand the linked study.",
+   "fix": "<b>本研究は次の研究を理解するための背景情報を提供します：</b>",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -315,11 +323,22 @@
     15,
     39,
     66,
-    312,
-    334
+    313,
+    335
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
    "numbers_kept": true
+  },
+  {
+   "from_translation_sha256": "c2d3243fda59a7719f9fc68678d479f3f2b2b1225f315b88932788c5e65c2ca1",
+   "date": "2026-12-29",
+   "segments": 1,
+   "delta": [
+    103
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
   }
  ],
  "read_segments": [
@@ -425,6 +444,7 @@
   "fe396c7b4b84",
   "88f7a1cd370d",
   "2a8a349997e1",
+  "a25400d02fb3",
   "b2d3eb65ba78",
   "3aef9222b8ad",
   "735c940c9230",
@@ -801,6 +821,20 @@
     "F21",
     "F22",
     "F23"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    103
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11571,
+   "tokens_out": 708,
+   "cost_usd": 0.0151,
+   "verdict": "Only after the fix below. The label should make clear that the current study provides context for the linked study.",
+   "findings": [
+    "F24"
    ]
   }
  ]

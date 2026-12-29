@@ -1,8 +1,8 @@
 {
  "page": "/glossary/",
  "lang": "tr",
- "translation_sha256": "cd317ad078fa625e7ba937d119a06c57f3d8b0256276b2a632db68d7f971377d",
- "source_sha256": "443f740c2ce88122dbe2c4b154c557ed13e11165f30bc0458457764c1ebdadec",
+ "translation_sha256": "ba1f3b7051e7235189537e514c040ad45810ef7fab01a8a82fc37ad4be7c1734",
+ "source_sha256": "1282cf60d2cc07c7446f2cc1ee57209c2c077b3810c1c43da05853c51f634a8b",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -826,6 +826,86 @@
    "problem": "The Turkish title omits “In 2014–25,” leaving the finding without its study period when read on its own.",
    "fix": "Replace the bracketed title with [2014–25 döneminde yüksek tutarlı bitcoin coin'leri daha sık harcandı, ancak son dönemde sıklık farkı azaldı].",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F107",
+   "severity": "critical",
+   "segment": 180,
+   "problem": "“Dolar değerini ve bitcoin miktarını koruyan” describes one group that keeps both values, rather than separate dollar and bitcoin measures. “Tutarlardaki fazlalık” also makes the excess sound like extra bitcoin rather than a difference between rates.",
+   "fix": "Fiyat dalgalanmalarında tekrarlanan tutarlar: dolar değeri ve bitcoin miktarı için ayrı ayrı hesaplanan yaklaşık sabit kalma oranlarının rastlantı düzeyinden farkı<a class=\"perm\" href=\"#recurring-amount-dollar-excess\" aria-label=\"Link to Dollar-kept and bitcoin-kept excess of repeated amounts through price swings\">#</a>",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F108",
+   "severity": "critical",
+   "segment": 181,
+   "problem": "The accessible label repeats “dolar değerini ve bitcoin miktarını koruyan,” making the two measures sound like a single condition, and “tutarlardaki fazlalık” does not identify the excess as a difference between rates.",
+   "fix": "Bağlantı: Fiyat dalgalanmalarında tekrarlanan tutarlar: dolar değeri ve bitcoin miktarı için ayrı ayrı hesaplanan yaklaşık sabit kalma oranlarının rastlantı düzeyinden farkı",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F109",
+   "severity": "major",
+   "segment": 183,
+   "problem": "“Aynı alıcı betiğe yinelenen seriler” does not clearly say that the outputs in a series share the same receiving script, and it replaces the fixed term “script.” “Ardışık sayılan çıktı çiftleri” can be read as pairs deemed consecutive, rather than consecutive pairs formed from the outputs included in the count.",
+   "fix": "Aynı alıcı script'in tekrarlandığı çıktı serilerinde (tutarı 1.000 sats'ın üzerinde olan ve kayan bir kurala göre aralarında en az yedi gün bulunan 4 ila 500 çıktı sayıma alınır; fiyat sakinken sats cinsinden tutarlar neredeyse hiç değişmez: fiyatın %5'ten az değiştiği en az iki çiftte tutarın mutlak logaritmik değişiminin medyanı en fazla 0,02'dir), sayıma alınan çıktılardan ardışık çiftler oluşturulur. Bu çiftlerden, iki çıktı arasında günlük BTC/USD kapanış fiyatının %20 veya daha fazla yükseldiği ya da %16,67 veya daha fazla düştüğü çiftler seçilir (|Δlog p| ≥ log 1,2).",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F110",
+   "severity": "major",
+   "segment": 185,
+   "problem": "The repeated opening “Aynı alıcı betiğe yinelenen seriler” obscures what shares the receiving script and replaces the fixed term “script.” “Ardışık sayılan çıktı çiftleri” obscures that consecutiveness is assessed among outputs already included in the count.",
+   "fix": "Replace the opening through the first formula with: Aynı alıcı script'in tekrarlandığı çıktı serilerinde (tutarı 1.000 sats'ın üzerinde olan ve kayan bir kurala göre aralarında en az yedi gün bulunan 4 ila 500 çıktı sayıma alınır; fiyat sakinken sats cinsinden tutarlar neredeyse hiç değişmez: fiyatın %5'ten az değiştiği en az iki çiftte tutarın mutlak logaritmik değişiminin medyanı en fazla 0,02'dir), sayıma alınan çıktılardan ardışık çiftler oluşturulur. Bu çiftlerden, iki çıktı arasında günlük BTC/USD kapanış fiyatının %20 veya daha fazla yükseldiği ya da %16,67 veya daha fazla düştüğü çiftler seçilir (|Δlog p| ≥ log 1,2).",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F111",
+   "severity": "major",
+   "segment": 185,
+   "problem": "“Sats tutarı %0,5 içinde” and “USD değeri %2 içinde” do not clearly attach the percentages to the change between the two outputs in each pair.",
+   "fix": "Bitcoin tarafı: bu çiftler arasında sats cinsinden tutarı en fazla %0,5 değişenlerin payı. Dolar tarafı: geri kalan çiftler arasında USD cinsinden değeri en fazla %2 değişenlerin payı.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F112",
+   "severity": "critical",
+   "segment": 185,
+   "problem": "“Dalgalanma grubundaki tabakanın çiftleri” makes the stratum sound as if it sits inside the price-move group, instead of being defined jointly by all four criteria. “Dalgalanma çiftlerinin yüzde puanı” can be read as referring to pairs of price movements rather than the qualifying output pairs.",
+   "fix": "Fiyat değişimleri; takvim yılı, seri yaşı, iki çıktı arasındaki süre ve fiyat değişiminin büyüklük grubu aynı olan çıktı çiftleri arasında karıştırılır. Bu büyüklükteki tüm fiyat değişimleri tek bir grupta yer alır. Her paydan, 100 permütasyonda aynı pay için elde edilen ortalama (rastlantı düzeyi) çıkarılır. Sonuçlar, bu büyüklükte fiyat değişimi görülen çıktı çiftleri üzerinden yüzde puan olarak verilir.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F113",
+   "severity": "major",
+   "segment": 187,
+   "problem": "The inline code was changed: “share,” “mean_perm,” “price,” the percentage notation, and the parenthetical check order were rewritten inside the code element. The brief requires its contents to remain unchanged.",
+   "fix": "<code class=\"f\">share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δlog price| ≥ log 1.2 (sats band checked first)</code>",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F114",
+   "severity": "major",
+   "segment": 189,
+   "problem": "“Alıcı betikler … bir betik” replaces the fixed term “script,” breaking the terminology link to the definition of the series.",
+   "fix": "Alıcı script'ler kişi değildir: bir script bir borsaya, bir hizmete ya da otomatik bir sisteme ait olabilir.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F115",
+   "severity": "major",
+   "segment": 189,
+   "problem": "“Hiçbir şeyin değiştirmediği tutarlar” frames the limitation in terms of what caused a change. The point is that the bitcoin side includes amounts that did not change at all.",
+   "fix": "Bitcoin tarafı, hiç değişmeyen tutarları da içerir.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F116",
+   "severity": "critical",
+   "segment": 442,
+   "problem": "“Beklenen harcanma sayısının nasıl hesaplandığına” adds a specific definition of the baseline that the excerpt does not give. “3 ila 4 yüzde puan daha düşük bir değer verir” also specifies percentage points where the English says only “points” and can make the difference sound like a change in the expected spend count.",
+   "fix": "Sonuç, kullanılan referansa bağlıdır: 2022–2025 döneminde ikinci referans 3 ila 4 puan daha düşüktür.",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -1085,7 +1165,29 @@
     428
    ],
    "reason": "fixes for findings of the Dec 28, 2026 review of changed lines collected on PR 1413 (one review round)",
-   "numbers_kept": true
+   "numbers_kept": true,
+   "delta_reviewed": "2026-12-29"
+  },
+  {
+   "from_translation_sha256": "cd317ad078fa625e7ba937d119a06c57f3d8b0256276b2a632db68d7f971377d",
+   "date": "2026-12-29",
+   "segments": 11,
+   "delta": [
+    11,
+    180,
+    181,
+    182,
+    183,
+    185,
+    187,
+    189,
+    191,
+    193,
+    442
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
   }
  ],
  "read_segments": [
@@ -1099,7 +1201,7 @@
   "cbeae5d2c6a6",
   "7304f159fa73",
   "596f815f4d0f",
-  "e6e7ac64b276",
+  "205bb69a84b1",
   "e2344b9f846a",
   "c6a30f39f5a5",
   "1a7bc6b3addd",
@@ -1268,6 +1370,20 @@
   "58924cd37500",
   "7c98a9b5f0e3",
   "612f801fb678",
+  "78dbe6dd5016",
+  "c9536221082f",
+  "5c93c8305aa5",
+  "ff6d9495b901",
+  "a29a14ad7ef1",
+  "b2ee0947b933",
+  "c6908c8f525e",
+  "05b56bbf6f54",
+  "ddf7f22a04ea",
+  "1da0aa0f9dd2",
+  "8de865df05e0",
+  "214d33bfd8d0",
+  "7c98a9b5f0e3",
+  "4b6c4ec9d820",
   "ed62ea28414a",
   "b2d79cd4c3cb",
   "71a5bae649d8",
@@ -1833,6 +1949,39 @@
     "F104",
     "F105",
     "F106"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    11,
+    180,
+    181,
+    182,
+    183,
+    185,
+    187,
+    189,
+    191,
+    193,
+    442
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14508,
+   "tokens_out": 5097,
+   "cost_usd": 0.04,
+   "verdict": "Only after the fixes below. The heading merges two separately calculated measures, the methods text obscures which outputs and pairs are counted, and the baseline note gives the numerical comparison a more specific meaning and unit than the English supplies.",
+   "findings": [
+    "F107",
+    "F108",
+    "F109",
+    "F110",
+    "F111",
+    "F112",
+    "F113",
+    "F114",
+    "F115",
+    "F116"
    ]
   }
  ]

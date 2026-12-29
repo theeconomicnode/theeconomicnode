@@ -47,3 +47,11 @@ Only after the fixes below. Segment 12 substitutes a different study’s finding
   Proposed fix: Replace only the text inside the existing study link with: Would new Bitcoin signatures cost more than tiny coins hold?
 - **F14** (major, segment 16): “美元整额” can be read as any amount with no cents, rather than a round figure like $50. The bracketed translation also spells out “五十” instead of retaining the source digits as required.  
   Proposed fix: Replace only the bracketed text with [比特币金额折合成美元后，会不会正好是 50 美元这样尾数整齐的金额？]
+
+## Minimal-diff review, 2026-12-29
+
+Segments [12] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 12 is faithful enough to publish as a labelled translation.
+
+None.

@@ -1,8 +1,8 @@
 {
  "page": "/podcast/",
  "lang": "ja",
- "translation_sha256": "9ca88d7942b313d6d18735c5a14f4a9ad4f6c76ede1342bf26a8a91c961db69d",
- "source_sha256": "088b74fb2d772d384c429ca9284ef01650f44432269fe11a7d96980d07351368",
+ "translation_sha256": "50ec3f4bd08f9c51db9efa6f8c1111980dd889e6ee9220c735910a0f1bac555e",
+ "source_sha256": "53f5b21c55e0266177c52c1479970c266446e7a592c7ea0bdd15cd5b29d6fa10",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -115,6 +115,14 @@
    "problem": "“Do Bitcoin amounts match round dollar figures, like $50?” is left entirely in English. Keep the original title, but add a Japanese translation that makes clear that 50 is an example of a round US-dollar amount.",
    "fix": "<a class=\"pt\" href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50? [ビットコインの金額は、米ドルに換算すると、50ドルのようなきりのよい金額と一致しますか？]</a>",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 12,
+   "problem": "The Japanese title, “［一つのアドレスが二度ビットコインを受け取るとき、ドルでの価値は一致するのか？］”, appears after the closing </a> tag. The link therefore has an English-only title when read on its own.",
+   "fix": "<a class=\"pt\" href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match? [ビットコインが同じ受取先（アドレス）に二度届いた場合、それぞれのドル換算額は一致しますか？]</a>",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [],
@@ -138,8 +146,8 @@
    "date": "2026-12-26",
    "segments": 3,
    "delta": [
-    13,
-    14
+    14,
+    15
    ],
    "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated"
   },
@@ -153,6 +161,17 @@
    ],
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-28",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "9ca88d7942b313d6d18735c5a14f4a9ad4f6c76ede1342bf26a8a91c961db69d",
+   "date": "2026-12-29",
+   "segments": 1,
+   "delta": [
+    12
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
    "english": true
   }
  ],
@@ -168,6 +187,7 @@
   "f624310ba4c5",
   "fff63b9dfab5",
   "4abadb74e68d",
+  "fb6de70e4471",
   "c7f8d7d0ccee",
   "683bfa03a5d3",
   "1a6bf22d6871",
@@ -195,6 +215,20 @@
    "findings": [
     "F11",
     "F12"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    12
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12874,
+   "tokens_out": 785,
+   "cost_usd": 0.0168,
+   "verdict": "Only after the fix below. The Japanese title is visible beside the link, but the linked title itself is still English-only.",
+   "findings": [
+    "F13"
    ]
   }
  ]

@@ -1,8 +1,8 @@
 {
  "page": "/podcast/",
  "lang": "id",
- "translation_sha256": "8ce3ab093ac512fa0881473150ac93761d3c75f6c1ffeb043d54a3ea48d5fc38",
- "source_sha256": "088b74fb2d772d384c429ca9284ef01650f44432269fe11a7d96980d07351368",
+ "translation_sha256": "ad5999f1ebea66229cd8846121f0289ce3d2d86df54c8121d229dae75b3ca681",
+ "source_sha256": "53f5b21c55e0266177c52c1479970c266446e7a592c7ea0bdd15cd5b29d6fa10",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -144,6 +144,14 @@
    "problem": "“Jumlah Bitcoin berupa angka dolar AS bulat” treats the bitcoin amounts themselves as dollar figures. The English asks whether those amounts match round dollar values; $50 is an example of the dollar equivalent. The link also replaces the exact English study title instead of retaining it.",
    "fix": "<a class=\"pt\" href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a> [Apakah jumlah bitcoin setara dengan angka bulat dalam dolar AS, seperti $50?]",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Apakah nilai dolar AS-nya cocok?” leaves unclear whose value is meant and what it is supposed to match. The English asks whether the bitcoin received on the two occasions had the same value in US dollars.",
+   "fix": "[Satu alamat menerima bitcoin dua kali: apakah kedua penerimaan itu bernilai sama dalam dolar AS?]",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -173,8 +181,8 @@
    "date": "2026-12-25",
    "segments": 4,
    "delta": [
-    14,
-    18
+    15,
+    19
    ],
    "reason": "fix review findings (number/hedge/claim)"
   },
@@ -183,8 +191,8 @@
    "date": "2026-12-26",
    "segments": 3,
    "delta": [
-    13,
-    14
+    14,
+    15
    ],
    "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated"
   },
@@ -205,11 +213,22 @@
    "date": "2026-12-28",
    "segments": 2,
    "delta": [
-    12,
-    16
+    13,
+    17
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
    "numbers_kept": true
+  },
+  {
+   "from_translation_sha256": "8ce3ab093ac512fa0881473150ac93761d3c75f6c1ffeb043d54a3ea48d5fc38",
+   "date": "2026-12-29",
+   "segments": 1,
+   "delta": [
+    12
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
   }
  ],
  "read_segments": [
@@ -224,6 +243,7 @@
   "f624310ba4c5",
   "fff63b9dfab5",
   "4abadb74e68d",
+  "fb6de70e4471",
   "c7f8d7d0ccee",
   "683bfa03a5d3",
   "1a6bf22d6871",
@@ -252,6 +272,20 @@
     "F14",
     "F15",
     "F16"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    12
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12856,
+   "tokens_out": 794,
+   "cost_usd": 0.0168,
+   "verdict": "Only after the fix below. The standalone episode title should make clear that the comparison is between the US-dollar values of the two bitcoin receipts.",
+   "findings": [
+    "F17"
    ]
   }
  ]

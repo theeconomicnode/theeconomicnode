@@ -1,8 +1,8 @@
 {
  "page": "/media-kit/",
  "lang": "pt-BR",
- "translation_sha256": "696b440ae23c5725ad807a80b4db2c1c766e1d7a50a907894d1c3a432b5aa523",
- "source_sha256": "f84029b468caa7b77e0262dfac6b4ff0cbab7c5ee434e7993bc3da7ad6a436c2",
+ "translation_sha256": "e177f68951a6cbd07ca7b1356aaea73ec2044e3ca2af88d14b1fb3fbf18e7b27",
+ "source_sha256": "73ac7ee47228b7c56cf23bb04aabf94d762ff2854804e50c2d0935b3f0bf6240",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -1108,6 +1108,102 @@
    "problem": "“Produtos [...] de corretoras (exchanges)” identifies who supplies the products, not the type of product. The disclosure says the project does not sell the exchange or trading products it studies, regardless of who supplies them.",
    "fix": "Não vendemos os produtos financeiros, de negociação de ativos, de custódia ou de análise que estudamos, e não temos token.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F144",
+   "severity": "major",
+   "segment": 14,
+   "problem": "As a standalone label, “Valores repetidos em bitcoin” can mean that the same numerical bitcoin amounts recurred. It is the receipts at the same address that recur; whether the amounts match is the question.",
+   "fix": "Valores em bitcoin recebidos em ocasiões diferentes por um mesmo endereço",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F145",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Uma grande oscilação de preço entre eles” can be read as a difference between the two amounts rather than a change in bitcoin’s price between the two receipts. “Cerca de 9 mantiveram” also leaves the reader to infer that 9 counts pairs, not individual amounts.",
+   "fix": "Imagine 100 pares. Cada par reúne dois valores recebidos pelo mesmo endereço de Bitcoin, usado repetidas vezes, com uma grande variação no preço do bitcoin entre os dois recebimentos. Em 2024–26, os valores em dólares coincidiram em cerca de 9 pares; só o acaso daria cerca de 3. Em 2011–15, foram menos de 1.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F146",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "“Valores repetidos” can imply amounts that were already equal, and “após oscilações de preço” puts the result after the price moves. The finding compares amounts received at the same address on either side of a price move, with opposite results for dollar matches and bitcoin matches.",
+   "fix": "<b>O achado.</b> Nos pares de valores recebidos pelo mesmo endereço de Bitcoin, apesar das oscilações de preço entre os recebimentos, os valores em dólares coincidiram com mais frequência em 2024–26 do que em 2011–15, e as quantidades de bitcoin coincidiram com menos frequência.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F147",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“Manter um valor em dólares” can mean that someone keeps money in dollars. The limitation concerns an observed match between two dollar values, not something a person chose to do.",
+   "fix": "<b>O que ele não mostra.</b> O fato de os valores coincidirem em dólares não mostra que alguém pensa em dólares.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F148",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“Valores repetidos” and “após grandes oscilações de preço” obscure what the chart compares: values from two receipts at the same address, with a large price move between the receipts. The figures are excess matching pairs per 100 pairs, not total matches.",
+   "fix": "Nos pares de valores recebidos por um mesmo endereço de Bitcoin, os valores em dólares coincidiram com frequência cada vez maior, apesar das grandes variações de preço entre os recebimentos. A cada 100 pares, o número de coincidências em dólares superou o que só o acaso daria em cerca de 0,2 em 2011–15, 1,8 em 2016–20, 2,9 em 2021–23 e 5,8 em 2024–26.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F149",
+   "severity": "critical",
+   "segment": 19,
+   "problem": "“O menor tamanho” leaves the dashed line’s numerical reference unclear and can suggest the size of a bitcoin amount. The line marks the smallest excess over chance judged in advance to matter.",
+   "fix": "Uma linha tracejada no valor 1 marca o menor excesso em relação ao acaso definido de antemão como relevante.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F150",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“Valores repetidos em bitcoin” can imply that pairs were selected for an exact bitcoin match, and “entre eles” can refer to the pairs rather than the two receipts within each pair.",
+   "fix": "Em 2024–26, a cada 100 pares de valores recebidos pelo mesmo endereço de Bitcoin com uma grande variação de preço entre os dois recebimentos, os valores em dólares coincidiram em cerca de 6 pares a mais do que só o acaso daria.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F151",
+   "severity": "critical",
+   "segment": 22,
+   "problem": "“Ficaram iguais em bitcoin após grandes oscilações de preço” can say that the amounts became equal after the price moved. The chart counts whether the bitcoin amounts at the two receipts matched across the move.",
+   "fix": "Nos pares de valores recebidos por um mesmo endereço de Bitcoin, as quantidades de bitcoin coincidiram com frequência cada vez menor, apesar das grandes variações de preço entre os recebimentos. A cada 100 pares, o número de coincidências em bitcoin superou o que só o acaso daria em cerca de 43 em 2011–15, 29 em 2016–20, 22 em 2021–23 e 18 em 2024–26.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F152",
+   "severity": "major",
+   "segment": 23,
+   "problem": "“Pares de valores repetidos em bitcoin” makes equality in bitcoin sound like a condition for inclusion. Equality in bitcoin is the outcome being counted, and 43 and 18 are excess matching pairs per 100 pairs.",
+   "fix": "A cada 100 pares de valores recebidos pelo mesmo endereço de Bitcoin com uma grande variação de preço entre os recebimentos, as quantidades de bitcoin coincidiram em cerca de 43 pares a mais do que só o acaso daria em 2011–15, e em 18 pares a mais em 2024–26.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F153",
+   "severity": "major",
+   "segment": 25,
+   "problem": "“Cerca de 20 segundos valores a mais em cada 100” is liable to be read as a time in seconds and does not clearly identify the second receipt in each pair as the observation being counted.",
+   "fix": "Em 2024–26, quando o preço do bitcoin dobrou entre dois recebimentos pelo mesmo endereço, o segundo valor não coincidiu com o primeiro nem em bitcoin nem em dólares em cerca de 20 casos a mais a cada 100 pares do que quando o preço subiu 20–30%. Quando o preço caiu pela metade, foram cerca de 24 casos a mais, com base em apenas 62 pares. São proporções simples, sem comparação com o acaso.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F154",
+   "severity": "major",
+   "segment": 26,
+   "problem": "“Fora das duas margens” does not name the two ranges and can suggest margins of error rather than the ranges used to judge a match in bitcoin and in dollars.",
+   "fix": "Em 2024–26, quando o preço do bitcoin dobrou ou caiu pela metade, mais valores ficaram fora tanto da faixa de correspondência em bitcoin quanto da faixa em dólares do que após variações de 20–30%, qualquer que fosse a direção do preço; apenas 62 pares vieram depois de uma queda pela metade.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F155",
+   "severity": "major",
+   "segment": 103,
+   "problem": "“Valores em dólares próximos deles” leaves the comparison open to any nearby values. The English compares round dollar figures with the values immediately beside them, as the earlier wording “logo acima e logo abaixo” makes explicit.",
+   "fix": "do que os que correspondiam a valores em dólares logo acima ou logo abaixo dos valores redondos",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -1419,7 +1515,32 @@
     90
    ],
    "reason": "fixes for findings of the Dec 28, 2026 review of changed lines collected on PR 1413 (one review round)",
-   "numbers_kept": true
+   "numbers_kept": true,
+   "delta_reviewed": "2026-12-29"
+  },
+  {
+   "from_translation_sha256": "696b440ae23c5725ad807a80b4db2c1c766e1d7a50a907894d1c3a432b5aa523",
+   "date": "2026-12-29",
+   "segments": 14,
+   "delta": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    22,
+    23,
+    25,
+    26,
+    103,
+    110
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
   }
  ],
  "read_segments": [
@@ -1434,6 +1555,26 @@
   "b88a3dbf3f14",
   "2d0d56563cbc",
   "0897a7635270",
+  "214d33bfd8d0",
+  "e6d2f081f953",
+  "8dddd5a9e782",
+  "231530264cfa",
+  "4d5a591ba211",
+  "953f853c5c8f",
+  "c480c73a92c8",
+  "12ebf3e82515",
+  "a53b8ea56009",
+  "70cbbb2ee1f7",
+  "b9d62bc39376",
+  "17b855b43856",
+  "70cbbb2ee1f7",
+  "805bfaccb7bc",
+  "6365d4eaaf6a",
+  "70cbbb2ee1f7",
+  "78cf8d1a0cc0",
+  "38ea3c931c35",
+  "69f430c5cd27",
+  "fb089f2dfd59",
   "72dddc5b57d7",
   "b7ed17cfff95",
   "a68d56908106",
@@ -1914,6 +2055,44 @@
     "F141",
     "F142",
     "F143"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    22,
+    23,
+    25,
+    26,
+    103,
+    110
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13948,
+   "tokens_out": 5244,
+   "cost_usd": 0.0402,
+   "verdict": "Only after the fixes below. The Portuguese can make the repeated-receipt study sound as though it selected amounts that were already equal in bitcoin, rather than comparing amounts received by the same address on different occasions. Several chart descriptions also need to identify the comparison or the unit being counted more clearly.",
+   "findings": [
+    "F144",
+    "F145",
+    "F146",
+    "F147",
+    "F148",
+    "F149",
+    "F150",
+    "F151",
+    "F152",
+    "F153",
+    "F154",
+    "F155"
    ]
   }
  ]

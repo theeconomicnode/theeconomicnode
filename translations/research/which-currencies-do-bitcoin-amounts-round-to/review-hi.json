@@ -1,8 +1,8 @@
 {
  "page": "/research/which-currencies-do-bitcoin-amounts-round-to/",
  "lang": "hi",
- "translation_sha256": "f7a99550cc9797f51ff25c599269da72cc3da50672fd2a8c7d0839110afde7d5",
- "source_sha256": "f6b679ea8b390c8204268e84404d2d977fefd121cce0e08fe8463ef1834bc55e",
+ "translation_sha256": "ed57f4fa2820c3a2c134c41b193f3cc81111cf9a7416728dc252a7097dd2a496",
+ "source_sha256": "ec6216933d79878d4d11f0b42579389eb160eb599483db702611c2674406564e",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -782,6 +782,14 @@
    "problem": "“इसके अनुरूप है कि कुछ राशियाँ डॉलर में तय हुईं” can read as treating dollar-setting as a fact. The English says the observed pattern fits that possibility; it does not establish how the amounts were set.",
    "fix": "यह पैटर्न इस संभावना के अनुरूप है कि कुछ राशियाँ डॉलर में तय की गई हों, चाहे भेजने वाले ने तय की हों या सॉफ़्टवेयर ने। रिकॉर्ड से यह नहीं पता चलता कि इन दोनों में से किसने तय किया।",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F106",
+   "severity": "major",
+   "segment": 103,
+   "problem": "“इसे संदर्भ देता है” can read as a reference to the linked study rather than a statement that the current study provides background for understanding it.",
+   "fix": "<b>जिस अध्ययन को समझने के लिए यह पृष्ठभूमि देता है:</b>",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -966,12 +974,23 @@
     25,
     27,
     66,
-    312,
-    334,
-    368
+    313,
+    335,
+    369
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
    "numbers_kept": true
+  },
+  {
+   "from_translation_sha256": "f7a99550cc9797f51ff25c599269da72cc3da50672fd2a8c7d0839110afde7d5",
+   "date": "2026-12-29",
+   "segments": 1,
+   "delta": [
+    103
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
   }
  ],
  "read_segments": [
@@ -1077,6 +1096,7 @@
   "fe396c7b4b84",
   "88f7a1cd370d",
   "2a8a349997e1",
+  "a25400d02fb3",
   "b2d3eb65ba78",
   "3aef9222b8ad",
   "735c940c9230",
@@ -1456,6 +1476,20 @@
     "F103",
     "F104",
     "F105"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    103
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11537,
+   "tokens_out": 648,
+   "cost_usd": 0.0148,
+   "verdict": "Only after the fix below. The link label should make clear that the current study provides context for the linked study.",
+   "findings": [
+    "F106"
    ]
   }
  ]
