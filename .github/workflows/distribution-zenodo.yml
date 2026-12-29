@@ -39,7 +39,7 @@ jobs:
     # Only the branch here. ZENODO_ENABLED is a variable of the `distribution` environment, and a job-level `if` is
     # evaluated before the environment loads, so `vars.ZENODO_ENABLED` read here was always empty: every push and
     # scheduled run was skipped and study #20 got no DOI (Dec 15, 2026). zenodo_deposit.py checks ZENODO_ENABLED itself.
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_dispatch' || inputs.community == '')
     runs-on: ubuntu-latest
     environment: distribution
     steps:

@@ -385,8 +385,8 @@ def main(argv):
         return 0
     token = os.environ.get('ZENODO_TOKEN', '')
     if os.environ.get('ZENODO_ENABLED') != 'true' and not a.dry_run:
-        print('ZENODO_ENABLED is not "true": nothing deposited.')
-        return 0
+        print('ZENODO_ENABLED is not "true": nothing ' + ('sent.' if a.cmd == 'community' else 'deposited.'))
+        return 1 if a.cmd == 'community' else 0   # a request someone asked for by hand must not look sent
     if not token and not a.dry_run:
         print('ZENODO_TOKEN is not set (SETUP.md section 17): nothing deposited.')
         return 1
