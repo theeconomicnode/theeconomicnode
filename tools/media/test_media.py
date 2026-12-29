@@ -169,8 +169,44 @@ class ShortsLayout(unittest.TestCase):
         import shorts
         long_sc = {'lines': [('word ' * 30, None)], 'outro': shorts.OUTRO}
         short_sc = {'lines': [('three short words', None)], 'outro': shorts.OUTRO}
-        self.assertTrue(any('sentence 1' in w for w in shorts.pacing_warnings(long_sc)))
+        self.assertTrue(any('line 1' in w for w in shorts.pacing_warnings(long_sc)))
         self.assertEqual(shorts.pacing_warnings(short_sc), [])
+        # Dec 29, 2026: the picture changes with every spoken line, so several short lines no longer trip the check.
+        many = {'lines': [('six short words on this line', None)] * 5, 'outro': shorts.OUTRO_HOOK}
+        self.assertEqual([w for w in shorts.pacing_warnings(many) if w.startswith('line')], [])
+
+    def test_each_line_gets_its_own_picture_and_a_focus_box_dims_the_rest(self):
+        import shorts
+        sj = {'slug': 'x', 'title': 'A title'}
+        sc = {'heading': 'The finding', 'lines': [('First line.', None), ('Second line, a little longer.', None)],
+              'chart': None, 'opens_plain': True, 'focus': [[], [0.5, 0.1, 0.9, 0.8]]}
+        a, b = shorts.frame(sj, '.', sc, step=0), shorts.frame(sj, '.', sc, step=1)
+        self.assertIn('First line.', a)
+        self.assertNotIn('Second line', a)
+        self.assertIn('Second line, a little longer.', b)
+        self.assertEqual(a.count('min-height:'), b.count('min-height:'))   # same reserved height, so the chart does not jump
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, 'outputs'))
+            open(os.path.join(d, 'outputs', 'c.svg'), 'w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 400"></svg>')
+            sc['chart'] = {'file': 'c.svg'}
+            self.assertEqual(shorts.picture_ratio(os.path.join(d, 'outputs', 'c.svg')), 0.25)
+            self.assertNotIn('rgba(255,255,255,.72)', shorts.frame(sj, d, sc, step=0))
+            doc = shorts.frame(sj, d, sc, step=1)
+            self.assertIn('left:50.00%', doc)
+            # A tall chart is held above the caption band: its drawn height never passes the room left under the words.
+            import re
+            hgt = int(re.search(r'position:relative;width:\d+px;height:(\d+)px;line-height:0', doc).group(1))
+            self.assertLess(260 + hgt, shorts.CONTENT_BOTTOM)
+
+    def test_every_chart_frame_carries_the_article_link_and_the_limits_short_has_a_chart(self):
+        import shorts
+        sj = {'slug': 'would-new-bitcoin-signatures-cost-more-than-small-coins-hold', 'title': 'T'}
+        sc = {'heading': 'The limits', 'lines': [('One limit.', None)], 'chart': {'file': 'c.svg'}, 'opens_plain': False, 'focus': []}
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, 'outputs')); open(os.path.join(d, 'outputs', 'c.svg'), 'w').write('<svg/>')
+            doc = shorts.frame(sj, d, sc, step=0)
+        self.assertIn('theeconomicnode.com/', doc)
+        self.assertIn('c.svg', doc)
 
     def test_the_chart_follows_the_words_and_stops_at_the_content_band(self):
         import shorts

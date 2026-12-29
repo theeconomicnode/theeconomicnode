@@ -671,3 +671,105 @@ class KaggleCreateFallback(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+def test_shared_links_keeps_only_public_youtube():
+    """A study page links a narrated video only when YouTube says it is public (founder, Dec 29, 2026)."""
+    import shared_links as sl
+    res = {'a-narrated': {'youtube': 'https://youtube.com/watch?v=pub', 'x': 'https://x.com/1'},
+           'b-narrated': {'youtube': 'https://youtube.com/watch?v=priv'}}
+    kept, dropped = sl.keep_public(res, is_public=lambda u: u.endswith('pub'))
+    assert kept == {'a-narrated': {'youtube': 'https://youtube.com/watch?v=pub', 'x': 'https://x.com/1'}}
+    assert dropped == 1
+
+
+def test_shared_links_drop_takes_the_date_too():
+    import shared_links as sl
+    res = {'b-narrated': {'youtube': 'https://youtube.com/watch?v=priv', 'youtube_at': '2026-12-20', 'x': 'https://x.com/2'}}
+    kept, dropped = sl.keep_public(res, is_public=lambda u: False)
+    assert kept == {'b-narrated': {'x': 'https://x.com/2'}} and dropped == 1
+
+
+def test_watch_line_skips_a_video_older_than_the_latest_correction():
+    """build.shared_line links a narrated video only if it went out on or after the study's latest correction."""
+    sys.path.insert(0, os.path.join(HERE, '..', '..'))
+    import build
+    slug = 'which-currencies-do-bitcoin-amounts-round-to'   # corrected December 28, 2026
+    with tempfile.TemporaryDirectory() as d:
+        p = os.path.join(d, 'shared.json')
+        for day, want in (('2026-12-23', False), ('2026-12-28', False), ('2026-12-30', True)):
+            json.dump({f'2026-12-19-{slug}-narrated-v2': {'youtube': 'https://www.youtube.com/watch?v=x', 'youtube_at': day}},
+                      open(p, 'w'))
+            with mock.patch.dict(os.environ, {'SHARED_FILE': p}):
+                assert ('youtube.com/watch?v=x' in build.shared_line(slug)) is want
+
+
+class YouTubeNumbers(unittest.TestCase):
+    """Weekly YouTube numbers (founder, Dec 29, 2026): yt_stats.py inside metrics.py's report."""
+
+    def setUp(self):
+        import yt_stats
+        self.yt = yt_stats
+        self.rec = {'post': '2026-12-22-s-short-finding', 'platform': 'youtube', 'ids': ['vid1'],
+                    'urls': ['https://www.youtube.com/watch?v=vid1'], 'labels': {}, 'kind': 'video',
+                    'scheduled': dt.datetime(2026, 12, 22, 15, tzinfo=dt.timezone.utc)}
+
+    def fake_get(self, fail=()):
+        def get(url, params, tok):
+            m = params.get('metrics', '')
+            if any(f in m for f in fail):
+                raise RuntimeError('400')
+            if url == self.yt.DATA:
+                return {'items': [{'id': 'vid1', 'statistics': {'viewCount': '40', 'likeCount': '2'},
+                                   'contentDetails': {'duration': 'PT40S'}}]}
+            if 'averageViewDuration' in m:
+                return {'columnHeaders': [{'name': n} for n in ('video', 'views', 'averageViewDuration', 'averageViewPercentage')],
+                        'rows': [['vid1', 38, 12, 30.0]]}
+            if 'videoThumbnailImpressions' in m:
+                return {'columnHeaders': [{'name': n} for n in ('video', 'videoThumbnailImpressions', 'videoThumbnailImpressionsClickRate')],
+                        'rows': [['vid1', 900, 4.2]]}
+            if m == 'audienceWatchRatio':
+                return {'columnHeaders': [{'name': 'elapsedVideoTimeRatio'}, {'name': 'audienceWatchRatio'}],
+                        'rows': [[0.1, 1.1], [0.25, 0.7], [0.4, 0.45], [0.5, 0.4], [0.75, 0.2], [1.0, 0.1]]}
+            return {'columnHeaders': [{'name': 'insightTrafficSourceType'}, {'name': 'views'}],
+                    'rows': [['SHORTS', 30], ['YT_SEARCH', 8]]}
+        return get
+
+    def test_length_and_curve_helpers(self):
+        self.assertEqual(self.yt.seconds('PT1M5S'), 65)
+        self.assertEqual(self.yt.seconds(''), 0)
+        curve = [(0.1, 1.1), (0.25, 0.7), (0.4, 0.45), (1.0, 0.1)]
+        self.assertEqual(self.yt.at_points(curve)[0.5], 0.45)
+        self.assertEqual(self.yt.half_left(curve), 0.4)
+        self.assertIsNone(self.yt.half_left([(0.5, 0.9)]))
+
+    def test_collect_and_section(self):
+        extra = self.yt.collect([self.rec], get=self.fake_get(), token='t', today=dt.date(2026, 12, 29))
+        y = self.rec['yt']
+        self.assertEqual((y['views'], y['length_s'], y['impressions'], y['half_left_at']), (38, 40, 900, 0.4))
+        self.assertEqual(extra['sources'][0], ('Shorts feed', 30))
+        text = '\n'.join(self.yt.section([self.rec], extra))
+        self.assertIn('| 40 s | 38 | 12 s | 30% | 70% | 40% | 20% | 10% | 40% (16 s) | 900 | 4% |', text)
+        self.assertIn('| Shorts feed | 30 | 79% |', text)
+
+    def test_missing_parts_do_not_fail(self):
+        extra = self.yt.collect([self.rec], get=self.fake_get(fail=('videoThumbnailImpressions', 'audienceWatchRatio')),
+                                token='t', today=dt.date(2026, 12, 29))
+        self.assertNotIn('impressions', self.rec['yt'])
+        self.assertEqual(len(extra['notes']), 2)
+        self.assertIn('YouTube Studio', extra['notes'][0])
+
+    def test_not_connected_says_so(self):
+        self.assertFalse(self.yt.configured({}))
+        self.assertIn('Not connected', '\n'.join(self.yt.section([], None, connected=False)))
+        import metrics
+        text = metrics.report([], '2026-12-29', None, None)
+        self.assertIn('Not connected', text)
+
+    def test_a_failed_read_keeps_its_note(self):
+        text = '\n'.join(self.yt.section([self.rec], {'sources': [], 'notes': ['YouTube could not be read this week (X).']}))
+        self.assertIn('could not be read', text)
+        def boom(url, params, tok):
+            raise RuntimeError('403')
+        extra = self.yt.collect([self.rec], get=boom, token='t', today=dt.date(2026, 12, 29))
+        self.assertTrue(extra['notes'])
