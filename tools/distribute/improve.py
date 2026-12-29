@@ -78,8 +78,8 @@ def rank_p(a, b):
     return math.erfc(z / math.sqrt(2))
 
 
-def platform_lines(pl, rows):
-    """Recommendation lines for one platform ([] when nothing clears the noise rule)."""
+def platform_hits(pl, rows):
+    """Comparisons that clear the noise rule on one platform: [(dim, best, worst, med_best, med_worst, n_best, n_worst)]."""
     out = []
     for dim in DIMENSIONS:
         g = {k: v for k, v in _groups(rows, dim).items() if len(v) >= MIN_GROUP}
@@ -89,10 +89,29 @@ def platform_lines(pl, rows):
         best, worst = max(med, key=med.get), min(med, key=med.get)
         if (med[best] >= MIN_BEST and med[best] >= RATIO * max(med[worst], 0.01)
                 and rank_p(g[best], g[worst]) < ALPHA / len(DIMENSIONS)):
-            out.append(f'**{pl}, {dim.replace("_", " ")}:** "{best}" posts got a median of {med[best]:g} interactions '
-                       f'({len(g[best])} posts) against {med[worst]:g} for "{worst}" ({len(g[worst])} posts), a gap too big to be luck at this size. Suggestion: '
-                       + SUGGEST[dim].format(pl=pl, best=best, worst=worst) + '.')
+            out.append((dim, best, worst, med[best], med[worst], len(g[best]), len(g[worst])))
     return out
+
+
+def platform_lines(pl, rows):
+    """Recommendation lines for one platform ([] when nothing clears the noise rule)."""
+    return [f'**{pl}, {dim.replace("_", " ")}:** "{best}" posts got a median of {mb:g} interactions ({nb} posts) against '
+            f'{mw:g} for "{worst}" ({nw} posts), a gap too big to be luck at this size. Suggestion: '
+            + SUGGEST[dim].format(pl=pl, best=best, worst=worst) + '.'
+            for dim, best, worst, mb, mw, nb, nw in platform_hits(pl, rows)]
+
+
+def cross_lines(by_platform):
+    """A pattern that clears the noise rule on two or more platforms is the best guide for a platform with no numbers of its
+    own to judge by (X numbers arrive late and cost money): offered as a test there, never as a finding about it."""
+    seen = {}
+    for pl, hits in by_platform.items():
+        for dim, best, worst, *_ in hits:
+            seen.setdefault((dim, best, worst), []).append(pl)
+    return [f'**Holds on {len(pls)} platforms ({", ".join(sorted(pls))}), {dim.replace("_", " ")}:** "{best}" beat "{worst}" on each. '
+            f'Suggestion: test it on X, where the numbers come late and cost money; treat the result as one more data point, '
+            f'not proof that X behaves the same.'
+            for (dim, best, worst), pls in sorted(seen.items()) if len(pls) >= 2]
 
 
 def video_lines(recs):
@@ -127,7 +146,7 @@ def recommendations(recs, visits=None, today=None):
          f'the schedule on its own. A comparison needs at least {MIN_GROUP} posts in each group and a gap of '
          f'{RATIO:g} times or more that a rank test says is not luck; anything smaller is noise and is left out. Only presentation and timing are '
          'ever recommended, never topics or claims (PLAYBOOK.md section 13).', '']
-    lines, status = [], []
+    lines, status, hits = [], [], {}
     for pl in sorted({r['platform'] for r in got}):
         rows = [r for r in got if r['platform'] == pl]
         inter = [interactions(r['counts']) for r in rows]
@@ -137,7 +156,9 @@ def recommendations(recs, visits=None, today=None):
         if len(rows) >= MIN_GROUP and quiet / len(rows) >= 0.75:
             lines.append(f'**{pl}, struggling:** {quiet} of {len(rows)} posts got no interactions. Suggestion: look at '
                          'whether the format fits the platform before posting more of it; the cause is not in these numbers.')
+        hits[pl] = platform_hits(pl, rows)
         lines += platform_lines(pl, rows)
+    lines += cross_lines(hits)
     lines += video_lines(recs)
     if visits:
         for ch, label in (('Bluesky', 'bluesky'), ('X', 'x'), ('Nostr', 'nostr'), ('Mastodon and the fediverse', 'mastodon')):

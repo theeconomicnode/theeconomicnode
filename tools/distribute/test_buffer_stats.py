@@ -102,5 +102,45 @@ class Recommendations(unittest.TestCase):
         self.assertIn('## TikTok, Instagram, Threads, Facebook', text)
 
 
+class XOnce(unittest.TestCase):
+    def test_each_post_is_read_once_after_seven_days(self):
+        import json, tempfile
+        now = dt.datetime(2026, 12, 29, tzinfo=dt.timezone.utc)
+        old, new = rec('x', 1, days=0), rec('x', 2, days=27)        # sent Dec 1 and Dec 28
+        calls = []
+
+        def fetch(ids):
+            calls.append(ids)
+            return {'data': [{'public_metrics': {'like_count': 3, 'retweet_count': 1, 'reply_count': 0, 'quote_count': 0,
+                                                 'impression_count': 100}}]}
+        with tempfile.TemporaryDirectory() as d:
+            metrics.P.STATE_DIR = d
+            metrics.x([old, new], now=now, fetch=fetch)
+            self.assertEqual(calls, [['id1']])                      # the young post waits
+            self.assertEqual(old['counts']['impressions'], 100)
+            self.assertNotIn('counts', new)
+            again = rec('x', 1, days=0)
+            metrics.x([again], now=now, fetch=fetch)                # next week: from the file, no new read
+            self.assertEqual(len(calls), 1)
+            self.assertEqual(again['counts']['likes'], 3)
+            self.assertTrue(os.path.exists(os.path.join(d, 'metrics', 'x-final.json')))
+
+
+class CrossPlatform(unittest.TestCase):
+    def test_pattern_on_two_platforms_is_offered_for_x(self):
+        recs = []
+        for pl in ('bluesky', 'instagram'):
+            recs += [rec(pl, i, days=i, labels={'format': 'chart-card'}, likes=9) for i in range(9)]
+            recs += [rec(pl, 50 + i, days=i, labels={'format': 'single'}, likes=1) for i in range(9)]
+        text = '\n'.join(improve.recommendations(recs))
+        self.assertIn('Holds on 2 platforms (bluesky, instagram), format', text)
+        self.assertIn('test it on X', text)
+
+    def test_pattern_on_one_platform_is_not(self):
+        recs = ([rec('bluesky', i, days=i, labels={'format': 'chart-card'}, likes=9) for i in range(9)] +
+                [rec('bluesky', 50 + i, days=i, labels={'format': 'single'}, likes=1) for i in range(9)])
+        self.assertNotIn('Holds on', '\n'.join(improve.recommendations(recs)))
+
+
 if __name__ == '__main__':
     unittest.main()
