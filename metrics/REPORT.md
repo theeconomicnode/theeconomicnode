@@ -1,4 +1,4 @@
-# Distribution metrics, 2026-12-28
+# Distribution metrics, 2026-12-29
 
 Public counts for posts sent in the last 90 days, summed over each thread's parts. Interactions = likes + reposts + replies + quotes. Visits to the site from each post: the public GoatCounter dashboard, Campaigns (campaign = post id).
 
@@ -11,25 +11,54 @@ Founder Dec 18: 1 post a day is provisional, to be reviewed against reach (impre
 | Platform | Period | Posts | Median interactions | Median impressions (X) | Engagement rate (X) |
 |---|---|---|---|---|---|
 | bluesky | before | 17 | 0 |  |  |
-| bluesky | after | 27 | 1 |  |  |
+| bluesky | after | 30 | 1 |  |  |
 | nostr | before | 13 | 3 |  |  |
-| nostr | after | 25 | 2 |  |  |
+| nostr | after | 28 | 2 |  |  |
 | x | before | 17 | 0 | 5.5 | 13.6% |
-| x | after | 27 | 0 | 1.5 | 12.7% |
+| x | after | 31 | 0 | 1 | 12.3% |
 
-Cadence since the standard: 36 post(s) over 10 day(s) with a post.
+Cadence since the standard: 39 post(s) over 11 day(s) with a post.
 
 ### Visitors to the site from social platforms (GoatCounter)
 
-| Platform | Last 7 days | 7 days before |
-|---|---|---|
-| Bluesky | 8 | 0 |
-| X | 0 | 0 |
-| Nostr | 0 | 0 |
-| YouTube | 40 | 3 |
-| Mastodon and the fediverse | 0 | 0 |
+Not connected: GOATCOUNTER_API_TOKEN is not set for this workflow. Link clicks per post are on the public GoatCounter dashboard (Campaigns).
 
 Profile visits: no free public API reports them, so they are not here.
+
+## YouTube: what viewers did
+
+Per video, last 90 days. "Still watching" is the share of a video's viewers still there at that point of its length; it can pass 100% early in a Short, because Shorts loop. "Half had left by" is the first point where fewer than half were still watching. Use: pacing and openings of later videos only. With few views a row is noise.
+
+| Video | Sent (UTC) | Length | Views | Avg watched | Avg % watched | Still watching at 25% | 50% | 75% | End | Half had left by | Shown (thumbnail) | Clicked |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| [2026-12-10-does-anyone-price-in-bitcoin-short-finding](https://www.youtube.com/watch?v=MiTtQlSi81U) | 2026-12-14 | 44 s | 24 | 13 s | 30% | 42% | 17% | 8% | 8% | 19% (8 s) |  |  |
+| [2026-12-17-when-bitcoin-blocks-come-slower-fees-rise-narrated-v3](https://www.youtube.com/watch?v=m-scaGK8inM) | 2026-12-17 | 183 s | 3 | 600 s | 328% |  |  |  |  |  |  |  |
+| [2026-12-17-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-narrated-v3](https://www.youtube.com/watch?v=UrrpjCd-D2c) | 2026-12-17 | 207 s | 1 | 4 s | 2% |  |  |  |  |  |  |  |
+| [2026-12-16-small-bitcoin-coins-are-spent-more-often-narrated-v2](https://www.youtube.com/watch?v=U7HujUJvLsU) | 2026-12-17 | 177 s | 0 |  |  |  |  |  |  |  |  |  |
+| [2026-12-17-when-bitcoin-blocks-come-slower-fees-rise-video-plain](https://www.youtube.com/watch?v=Nk6iWeJRrbA) | 2026-12-17 | 45 s | 15 | 13 s | 30% |  |  |  |  |  |  |  |
+| [2026-12-19-which-currencies-do-bitcoin-amounts-round-to-narrated](https://www.youtube.com/watch?v=n4z4Zc3UWWs) | 2026-12-21 | 48 s | 0 |  |  |  |  |  |  |  |  |  |
+| [2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-narrated](https://www.youtube.com/watch?v=kOsZSmjkhhU) | 2026-12-23 | 141 s | 0 |  |  |  |  |  |  |  |  |  |
+| [2026-12-22-bitcoin-do-bigger-coins-more-often-show-multisig-locks-video](https://www.youtube.com/watch?v=e8g-HeZFt_M) | 2026-12-23 | 42 s | 22 | 11 s | 28% |  |  |  |  |  |  |  |
+| [2026-12-22-bitcoin-do-bigger-coins-more-often-show-multisig-locks-narrated](https://www.youtube.com/watch?v=ADQ5qDg9jh4) | 2026-12-24 | 195 s | 0 |  |  |  |  |  |  |  |  |  |
+| [2026-12-24-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-short-finding](https://www.youtube.com/watch?v=G--l6pVBstg) | 2026-12-24 | 37 s | 33 | 9 s | 25% |  |  |  |  |  |  |  |
+| [2026-12-24-bitcoin-do-small-coins-pay-more-than-their-share-of-fees-video](https://www.youtube.com/watch?v=1Ec7ZFWxbP4) | 2026-12-25 | 74 s | 20 | 11 s | 16% |  |  |  |  |  |  |  |
+| [2026-12-25-small-bitcoin-coins-are-spent-more-often-short-finding](https://www.youtube.com/watch?v=LAi-vXJk6es) | 2026-12-25 | 40 s | 37 | 48 s | 120% |  |  |  |  |  |  |  |
+| [2026-12-22-bitcoin-do-bigger-coins-more-often-show-multisig-locks-short-finding](https://www.youtube.com/watch?v=iVsfaMBWFFE) | 2026-12-26 | 40 s | 43 | 12 s | 32% |  |  |  |  |  |  |  |
+| [2026-12-26-would-new-bitcoin-signatures-cost-more-than-small-coins-hold-video](https://www.youtube.com/watch?v=XxX6DIkVrtQ) | 2026-12-27 | 48 s | 2 | 0 s | 0% |  |  |  |  |  |  |  |
+| [2026-12-27-no-sign-of-miners-gaming-bitcoins-difficulty-clock-short-finding](https://www.youtube.com/watch?v=XX047NXZR-c) | 2026-12-27 | 46 s | 37 | 14 s | 31% | 60% | 10% | 10% | 10% | 33% (15 s) |  |  |
+| [2026-12-24-bitcoin-do-small-coins-pay-more-than-their-share-of-fees-short-finding](https://www.youtube.com/watch?v=sbbC_0eprIo) | 2026-12-28 | 41 s | 13 |  |  |  |  |  |  |  |  |  |
+
+### Where views came from (whole channel, last 90 days)
+
+| Source | Views | Share |
+|---|---|---|
+| Shorts feed | 354 | 84% |
+| YouTube search | 47 | 11% |
+| Other YouTube pages | 13 | 3% |
+| Our channel page | 6 | 1% |
+| Suggested videos | 2 | 0% |
+
+Thumbnail impressions and click-through rate are not offered to this report by the API; they are in YouTube Studio.
 
 ## By post
 
@@ -161,6 +190,16 @@ Profile visits: no free public API reports them, so they are not here.
 | [2026-12-28-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-link-reply](https://x.com/i/web/status/2137614142458794477) | x | Mon 2026-12-28 17:00 |  |  |  |  |  |  |
 | [2026-12-22-bitcoin-do-bigger-coins-more-often-show-multisig-locks-bank-services-not-owners](https://bsky.app/profile/theeconomicnode.com/post/3n5qqttolou2b) | bluesky | Mon 2026-12-28 17:30 | 0 | 0 | 1 | 0 |  | angle=implication, format=single, hook=finding, link_position=last, slot=follow-up, visual=none |
 | [2026-12-22-bitcoin-do-bigger-coins-more-often-show-multisig-locks-bank-services-not-owners](https://njump.me/note1xj8xme7ltq9drykr6zf8zjmxacz4dyscz8n74egfv3g3kua6ylxshrsa5d) | nostr | Mon 2026-12-28 17:30 | 0 | 0 | 1 |  |  | angle=implication, format=single, hook=finding, link_position=last, slot=follow-up, visual=none |
+| [2026-12-22-bitcoin-do-bigger-coins-more-often-show-multisig-locks-bank-services-not-owners](https://x.com/i/web/status/2137645019183903162) | x | Mon 2026-12-28 17:30 |  |  |  |  |  | angle=implication, format=single, hook=finding, link_position=last, slot=follow-up, visual=none |
+| [2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-old-coins-spent-more](https://bsky.app/profile/theeconomicnode.com/post/3n5qzvt5xop2c) | bluesky | Mon 2026-12-28 21:00 | 2 | 0 | 1 | 0 |  | angle=secondary, format=single, hook=number, link_position=last, slot=update, visual=chart |
+| [2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-old-coins-spent-more](https://njump.me/note1cxlecpunmd278m5nfk70fglrctxxlsj27s2c5l64fd6hggc9lmasm96m8w) | nostr | Mon 2026-12-28 21:00 | 1 | 0 | 0 |  |  | angle=secondary, format=single, hook=number, link_position=last, slot=update, visual=chart |
+| [2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-old-coins-spent-more](https://x.com/i/web/status/2137677769031008609) | x | Mon 2026-12-28 21:00 | 0 | 0 | 0 | 0 | 2 | angle=secondary, format=single, hook=number, link_position=last, slot=update, visual=chart |
+| [2026-12-29-bitcoin-fees-weigh-most-on-small-transactions-thread](https://bsky.app/profile/theeconomicnode.com/post/3n5sp5tf6qh2c) | bluesky | Tue 2026-12-29 14:45 | 0 | 0 | 2 | 0 |  | angle=finding, format=thread, hook=finding, link_position=last, slot=launch, visual=chart |
+| [2026-12-29-bitcoin-fees-weigh-most-on-small-transactions-thread](https://njump.me/naddr1qqm8yetnv4shycmg943xjarrda5kuttxv4jhxtthv45kw6pdd4hhxapddahz6umdv9kxctt5wfskuumpvd6xjmmwwvpzp4zueg3v6mnxmkyf8haywke58c8w08wvn9gvz7u6klm7hnk5m3mvqvzqqqr4gulerp4j) | nostr | Tue 2026-12-29 14:45 | 0 | 0 | 2 |  |  | angle=finding, format=thread, hook=finding, link_position=last, slot=launch, visual=chart |
+| [2026-12-29-bitcoin-fees-weigh-most-on-small-transactions-thread](https://x.com/i/web/status/2137894846765388091) | x | Tue 2026-12-29 14:45 | 0 | 0 | 2 | 0 | 0 | angle=finding, format=thread, hook=finding, link_position=last, slot=launch, visual=chart |
+| [2026-12-19-which-currencies-do-bitcoin-amounts-round-to-bank-not-american](https://bsky.app/profile/theeconomicnode.com/post/3n5tkos3xxl2c) | bluesky | Tue 2026-12-29 21:00 | 1 | 0 | 1 | 0 |  | angle=implication, format=single, hook=finding, link_position=last, slot=follow-up, visual=none |
+| [2026-12-19-which-currencies-do-bitcoin-amounts-round-to-bank-not-american](https://njump.me/note1qz0csajr0dyxamepv67mm65r3a7frg9ezs20c58nulve92rcfpfs5xml5k) | nostr | Tue 2026-12-29 21:00 | 0 | 0 | 1 |  |  | angle=implication, format=single, hook=finding, link_position=last, slot=follow-up, visual=none |
+| [2026-12-19-which-currencies-do-bitcoin-amounts-round-to-bank-not-american](https://x.com/i/web/status/2138018821902323897) | x | Tue 2026-12-29 21:00 | 0 | 0 | 0 | 0 | 0 | angle=implication, format=single, hook=finding, link_position=last, slot=follow-up, visual=none |
 
 ## By label (interactions per post, within each platform)
 
@@ -168,116 +207,116 @@ Profile visits: no free public API reports them, so they are not here.
 |---|---|---|---|---|---|
 | bluesky | angle | change | 1 (too few) | 1 | 1.0 |
 | bluesky | angle | discovery | 5 (too few) | 2 | 1.6 |
-| bluesky | angle | finding | 15 | 1 | 1.0 |
-| bluesky | angle | implication | 4 (too few) | 1 | 1.0 |
+| bluesky | angle | finding | 16 | 1 | 1.1 |
+| bluesky | angle | implication | 5 (too few) | 1 | 1.2 |
 | bluesky | angle | limits | 1 (too few) | 0 | 0.0 |
 | bluesky | angle | method | 1 (too few) | 0 | 0.0 |
 | bluesky | angle | myth | 1 (too few) | 1 | 1.0 |
 | bluesky | angle | next-question | 1 (too few) | 1 | 1.0 |
-| bluesky | angle | secondary | 2 (too few) | 1 | 1.0 |
+| bluesky | angle | secondary | 3 (too few) | 1 | 1.7 |
 | bluesky | format | short | 4 (too few) | 1 | 1.2 |
-| bluesky | format | single | 12 | 1 | 0.8 |
-| bluesky | format | thread | 20 | 1 | 1.1 |
+| bluesky | format | single | 14 | 1 | 1.0 |
+| bluesky | format | thread | 21 | 1 | 1.2 |
 | bluesky | format | video | 6 (too few) | 0.5 | 0.5 |
 | bluesky | hook | comparison | 1 (too few) | 1 | 1.0 |
-| bluesky | hook | finding | 25 | 1 | 0.9 |
+| bluesky | hook | finding | 27 | 1 | 1.0 |
 | bluesky | hook | method | 1 (too few) | 0 | 0.0 |
-| bluesky | hook | number | 13 | 1 | 1.2 |
+| bluesky | hook | number | 14 | 1 | 1.3 |
 | bluesky | hook | question | 2 (too few) | 0.5 | 0.5 |
 | bluesky | hour_utc | 00:00 | 1 (too few) | 1 | 1.0 |
 | bluesky | hour_utc | 13:00 | 1 (too few) | 0 | 0.0 |
-| bluesky | hour_utc | 14:00 | 16 | 0 | 0.6 |
+| bluesky | hour_utc | 14:00 | 17 | 0 | 0.6 |
 | bluesky | hour_utc | 15:00 | 10 | 1 | 0.7 |
 | bluesky | hour_utc | 17:00 | 6 (too few) | 1 | 1.7 |
 | bluesky | hour_utc | 20:00 | 1 (too few) | 1 | 1.0 |
-| bluesky | hour_utc | 21:00 | 9 | 1 | 1.4 |
-| bluesky | link_position | last | 32 | 1 | 1.0 |
-| bluesky | slot | follow-up | 14 | 1 | 1.1 |
-| bluesky | slot | launch | 11 | 1 | 0.6 |
-| bluesky | slot | update | 4 (too few) | 1 | 1.0 |
+| bluesky | hour_utc | 21:00 | 11 | 2 | 1.6 |
+| bluesky | link_position | last | 35 | 1 | 1.1 |
+| bluesky | slot | follow-up | 15 | 1 | 1.2 |
+| bluesky | slot | launch | 12 | 1 | 0.8 |
+| bluesky | slot | update | 5 (too few) | 1 | 1.4 |
 | bluesky | visual | card | 3 (too few) | 1 | 1.3 |
-| bluesky | visual | chart | 33 | 1 | 0.9 |
-| bluesky | visual | none | 5 (too few) | 1 | 1.0 |
+| bluesky | visual | chart | 35 | 1 | 1.0 |
+| bluesky | visual | none | 6 (too few) | 1 | 1.2 |
 | bluesky | weekday | Fri | 6 (too few) | 1 | 1.0 |
-| bluesky | weekday | Mon | 8 | 1 | 0.8 |
+| bluesky | weekday | Mon | 9 | 1 | 1.0 |
 | bluesky | weekday | Sat | 6 (too few) | 1 | 1.0 |
 | bluesky | weekday | Sun | 6 (too few) | 1.5 | 1.3 |
 | bluesky | weekday | Thu | 8 | 1 | 1.1 |
-| bluesky | weekday | Tue | 4 (too few) | 0.5 | 0.5 |
+| bluesky | weekday | Tue | 6 (too few) | 1 | 1.0 |
 | bluesky | weekday | Wed | 6 (too few) | 1 | 0.7 |
 | nostr | angle | change | 1 (too few) | 2 | 2.0 |
 | nostr | angle | discovery | 5 (too few) | 1 | 1.2 |
-| nostr | angle | finding | 15 | 2 | 1.9 |
-| nostr | angle | implication | 4 (too few) | 2.5 | 2.2 |
+| nostr | angle | finding | 16 | 2 | 1.9 |
+| nostr | angle | implication | 5 (too few) | 1 | 2.0 |
 | nostr | angle | limits | 1 (too few) | 3 | 3.0 |
 | nostr | angle | method | 1 (too few) | 4 | 4.0 |
 | nostr | angle | myth | 1 (too few) | 5 | 5.0 |
 | nostr | angle | next-question | 1 (too few) | 7 | 7.0 |
-| nostr | angle | secondary | 2 (too few) | 1.5 | 1.5 |
+| nostr | angle | secondary | 3 (too few) | 1 | 1.3 |
 | nostr | format | short | 4 (too few) | 2 | 2.5 |
-| nostr | format | single | 12 | 3 | 2.8 |
-| nostr | format | thread | 20 | 2 | 1.8 |
+| nostr | format | single | 14 | 2.5 | 2.5 |
+| nostr | format | thread | 21 | 2 | 1.8 |
 | nostr | hook | comparison | 1 (too few) | 2 | 2.0 |
-| nostr | hook | finding | 19 | 2 | 2.0 |
+| nostr | hook | finding | 21 | 2 | 2.0 |
 | nostr | hook | method | 1 (too few) | 0 | 0.0 |
-| nostr | hook | number | 13 | 2 | 2.1 |
+| nostr | hook | number | 14 | 2 | 2.0 |
 | nostr | hook | question | 2 (too few) | 5.5 | 5.5 |
 | nostr | hour_utc | 00:00 | 1 (too few) | 1 | 1.0 |
 | nostr | hour_utc | 13:00 | 1 (too few) | 5 | 5.0 |
-| nostr | hour_utc | 14:00 | 16 | 3 | 2.4 |
+| nostr | hour_utc | 14:00 | 17 | 3 | 2.4 |
 | nostr | hour_utc | 15:00 | 5 (too few) | 2 | 2.0 |
 | nostr | hour_utc | 17:00 | 6 (too few) | 2 | 2.5 |
-| nostr | hour_utc | 21:00 | 9 | 1 | 1.6 |
-| nostr | link_position | last | 32 | 2 | 2.1 |
-| nostr | slot | follow-up | 14 | 2 | 1.9 |
-| nostr | slot | launch | 11 | 3 | 2.2 |
-| nostr | slot | update | 4 (too few) | 4 | 3.8 |
+| nostr | hour_utc | 21:00 | 11 | 1 | 1.5 |
+| nostr | link_position | last | 35 | 2 | 2.1 |
+| nostr | slot | follow-up | 15 | 2 | 1.8 |
+| nostr | slot | launch | 12 | 2.5 | 2.2 |
+| nostr | slot | update | 5 (too few) | 4 | 3.2 |
 | nostr | visual | card | 3 (too few) | 2 | 1.7 |
-| nostr | visual | chart | 27 | 2 | 2.1 |
-| nostr | visual | none | 5 (too few) | 3 | 3.0 |
+| nostr | visual | chart | 29 | 2 | 2.1 |
+| nostr | visual | none | 6 (too few) | 2 | 2.7 |
 | nostr | weekday | Fri | 5 (too few) | 2 | 2.0 |
-| nostr | weekday | Mon | 7 (too few) | 1 | 1.4 |
+| nostr | weekday | Mon | 8 | 1 | 1.4 |
 | nostr | weekday | Sat | 6 (too few) | 2.5 | 2.8 |
 | nostr | weekday | Sun | 6 (too few) | 1.5 | 1.5 |
 | nostr | weekday | Thu | 7 (too few) | 3 | 2.7 |
-| nostr | weekday | Tue | 3 (too few) | 2 | 1.7 |
+| nostr | weekday | Tue | 5 (too few) | 2 | 1.6 |
 | nostr | weekday | Wed | 4 (too few) | 3 | 3.5 |
 | x | angle | change | 1 (too few) | 0 | 0.0 |
 | x | angle | discovery | 5 (too few) | 0 | 0.8 |
-| x | angle | finding | 15 | 0 | 0.4 |
-| x | angle | implication | 3 (too few) | 0 | 0.0 |
+| x | angle | finding | 16 | 0 | 0.5 |
+| x | angle | implication | 5 (too few) | 0 | 0.0 |
 | x | angle | limits | 1 (too few) | 0 | 0.0 |
 | x | angle | method | 1 (too few) | 0 | 0.0 |
 | x | angle | myth | 1 (too few) | 0 | 0.0 |
 | x | angle | next-question | 1 (too few) | 0 | 0.0 |
-| x | angle | secondary | 2 (too few) | 0 | 0.0 |
+| x | angle | secondary | 3 (too few) | 0 | 0.0 |
 | x | format | short | 4 (too few) | 0 | 0.0 |
-| x | format | single | 11 | 0 | 0.0 |
-| x | format | thread | 20 | 0 | 0.5 |
+| x | format | single | 14 | 0 | 0.0 |
+| x | format | thread | 21 | 0 | 0.6 |
 | x | format | video | 6 (too few) | 0 | 0.0 |
 | x | hook | comparison | 1 (too few) | 0 | 0.0 |
-| x | hook | finding | 24 | 0 | 0.2 |
+| x | hook | finding | 27 | 0 | 0.3 |
 | x | hook | method | 1 (too few) | 0 | 0.0 |
-| x | hook | number | 13 | 0 | 0.3 |
+| x | hook | number | 14 | 0 | 0.3 |
 | x | hook | question | 2 (too few) | 0 | 0.0 |
 | x | hour_utc | 00:00 | 1 (too few) | 0 | 0.0 |
 | x | hour_utc | 13:00 | 1 (too few) | 0 | 0.0 |
-| x | hour_utc | 14:00 | 16 | 0 | 0.2 |
+| x | hour_utc | 14:00 | 17 | 0 | 0.3 |
 | x | hour_utc | 15:00 | 10 | 0 | 0.0 |
-| x | hour_utc | 17:00 | 6 (too few) | 0 | 0.5 |
+| x | hour_utc | 17:00 | 7 (too few) | 0 | 0.4 |
 | x | hour_utc | 20:00 | 1 (too few) | 0 | 0.0 |
-| x | hour_utc | 21:00 | 9 | 0 | 0.4 |
-| x | link_position | last | 31 | 0 | 0.3 |
-| x | slot | follow-up | 13 | 0 | 0.4 |
-| x | slot | launch | 11 | 0 | 0.3 |
-| x | slot | update | 4 (too few) | 0 | 0.0 |
+| x | hour_utc | 21:00 | 11 | 0 | 0.4 |
+| x | link_position | last | 35 | 0 | 0.3 |
+| x | slot | follow-up | 15 | 0 | 0.3 |
+| x | slot | launch | 12 | 0 | 0.4 |
+| x | slot | update | 5 (too few) | 0 | 0.0 |
 | x | visual | card | 3 (too few) | 1 | 1.3 |
-| x | visual | chart | 33 | 0 | 0.2 |
-| x | visual | none | 4 (too few) | 0 | 0.0 |
+| x | visual | chart | 35 | 0 | 0.2 |
+| x | visual | none | 6 (too few) | 0 | 0.0 |
 | x | weekday | Fri | 6 (too few) | 0 | 0.2 |
-| x | weekday | Mon | 8 | 0 | 0.1 |
+| x | weekday | Mon | 10 | 0 | 0.1 |
 | x | weekday | Sat | 6 (too few) | 0 | 0.5 |
 | x | weekday | Sun | 6 (too few) | 0 | 0.5 |
 | x | weekday | Thu | 8 | 0 | 0.2 |
-| x | weekday | Tue | 4 (too few) | 0 | 0.0 |
+| x | weekday | Tue | 6 (too few) | 0 | 0.3 |
 | x | weekday | Wed | 6 (too few) | 0 | 0.0 |
