@@ -324,8 +324,18 @@
   },
   {
    "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "<b>Tanıtan:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [Bitcoin ücretleri küçük tutarlardan ne kadar büyük bir pay alıyor?]"
+  },
+  {
+   "kind": "text",
    "en": "Same dollar bands as size-class-output-usd, applied to whole transactions rather than single outputs.",
    "tr": "size-class-output-usd ile aynı dolar bantları kullanılır; ancak çıktılar ayrı ayrı değil, her işlem bir bütün olarak sınıflandırılır."
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "Kullanıldığı yer: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [Bitcoin ücretleri küçük tutarlardan ne kadar büyük bir pay alıyor?]"
   },
   {
    "kind": "text",
@@ -424,6 +434,16 @@
   },
   {
    "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "<b>Tanıtan:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [Bitcoin ücretleri küçük tutarlardan ne kadar büyük bir pay alıyor?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "Kullanıldığı yer: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [Bitcoin ücretleri küçük tutarlardan ne kadar büyük bir pay alıyor?]"
+  },
+  {
+   "kind": "text",
    "en": "High-fee share (fee of 1% or more)",
    "tr": "Yüksek ücret payı (%1 veya daha fazla ücret)"
   },
@@ -466,6 +486,16 @@
    "kind": "text",
    "en": "fee-burden (value-weighted rate)",
    "tr": "fee-burden (değer ağırlıklı oran)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "<b>Tanıtan:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [Bitcoin ücretleri küçük tutarlardan ne kadar büyük bir pay alıyor?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "Kullanıldığı yer: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [Bitcoin ücretleri küçük tutarlardan ne kadar büyük bir pay alıyor?]"
   },
   {
    "kind": "text",
@@ -1441,6 +1471,96 @@
    "kind": "text",
    "en": "Used in: <a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a>",
    "tr": "Kullanıldığı yer: <a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a> [Bir adres iki kez bitcoin alıyor: dolar değerleri aynı mı?]"
+  },
+  {
+   "kind": "text",
+   "en": "Small-transaction gap against own pre-surge trend",
+   "tr": "Kendi sıçrama öncesi eğilimine göre küçük işlem açığı"
+  },
+  {
+   "kind": "text",
+   "en": "<code>small-transaction-gap-own-trend</code> · version 1, January 2, 2027 · percent",
+   "tr": "<code>small-transaction-gap-own-trend</code> · sürüm 1, 2 Ocak 2027 · yüzde"
+  },
+  {
+   "kind": "text",
+   "en": "For a fee surge ending in week e: the mean log weekly count of payment-shaped transactions (1 to 2 inputs, 1 to 2 non-OP_RETURN outputs, non-inscription, no OP_RETURN output) whose smallest output is under $20 in 2024 dollars, over weeks e+49 to e+56, minus the mean of a log-linear trend fitted to the 104 weeks before the surge began and extended to those weeks; reported as 100 x (exp(gap) - 1).",
+   "tr": "e haftasında biten bir ücret sıçraması için: en küçük çıktısı 2024 dolarıyla 20 $ altında olan ödeme biçimli işlemlerin (1 ila 2 girdi, OP_RETURN olmayan 1 ila 2 çıktı, inscription olmayan, OP_RETURN çıktısı olmayan) e+49 ile e+56 arasındaki haftalardaki haftalık sayısının logaritmasının ortalaması, eksi sıçrama başlamadan önceki 104 haftaya uydurulup bu haftalara uzatılan log-doğrusal bir eğilimin ortalaması; 100 x (exp(açık) - 1) olarak bildirilir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> mean_{w in e+49..e+56} log n_small(w) - mean_{w in e+49..e+56} (a + b t_w), (a, b) fitted on the 104 weeks before the surge start",
+   "tr": "<b>Formül:</b> ortalama_{w, e+49..e+56} log n_küçük(w) - ortalama_{w, e+49..e+56} (a + b t_w), (a, b) sıçramanın başlangıcından önceki 104 haftaya uydurulur"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Weekly counts; no denominator (log level against trend)",
+   "tr": "<b>Payda:</b> Haftalık sayılar; payda yok (eğilime göre logaritmik düzey)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Weekly, January 2015 to December 2026, every non-coinbase transaction outside the 1-in-100 discovery sample.",
+   "tr": "<b>Kapsam:</b> Haftalık, Ocak 2015 ile Aralık 2026 arası, 1/100'lük keşif örneklemi dışındaki her coinbase dışı işlem."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Trend extrapolation over 65 to 103 weeks; sensitive to the trend window; dollar bands move in sats with the price; a proxy for small-value activity, not payments or people.",
+   "tr": "<b>Sınırlılıklar:</b> 65 ila 103 hafta boyunca eğilim ekstrapolasyonu; eğilim penceresine duyarlı; dolar bantları fiyatla birlikte sats cinsinden kayar; küçük değerli etkinliğin bir göstergesidir, ödemelerin ya da kişilerin değil."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "<b>Tanıtan:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [Bitcoin ücretleri küçük tutarlardan ne kadar büyük bir pay alıyor?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "Kullanıldığı yer: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [Bitcoin ücretleri küçük tutarlardan ne kadar büyük bir pay alıyor?]"
+  },
+  {
+   "kind": "text",
+   "en": "Small-to-large transaction count ratio change",
+   "tr": "Küçük/büyük işlem sayısı oranındaki değişim"
+  },
+  {
+   "kind": "text",
+   "en": "<code>small-transaction-gap-vs-large</code> · version 1, January 2, 2027 · percent",
+   "tr": "<code>small-transaction-gap-vs-large</code> · sürüm 1, 2 Ocak 2027 · yüzde"
+  },
+  {
+   "kind": "text",
+   "en": "For a fee surge starting in week s and ending in week e: the mean over weeks e+49 to e+56 of log(under-$20 count / $1,000-or-more count) minus the same mean over the 13 weeks before s, for payment-shaped transactions valued by their smallest output in 2024 dollars; reported as 100 x (exp(change) - 1).",
+   "tr": "s haftasında başlayıp e haftasında biten bir ücret sıçraması için: en küçük çıktısı 2024 dolarıyla değerlendirilen ödeme biçimli işlemlerde, e+49 ile e+56 arasındaki haftalarda log(20 $ altı sayısı / 1.000 $ ve üzeri sayısı) ortalaması, eksi s'den önceki 13 haftadaki aynı ortalama; 100 x (exp(değişim) - 1) olarak bildirilir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> mean_{e+49..e+56} log(n_small/n_large) - mean_{s-13..s-1} log(n_small/n_large)",
+   "tr": "<b>Formül:</b> ortalama_{e+49..e+56} log(n_küçük/n_büyük) - ortalama_{s-13..s-1} log(n_küçük/n_büyük)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Weekly count of payment-shaped transactions with smallest output $1,000 or more (2024 dollars)",
+   "tr": "<b>Payda:</b> En küçük çıktısı 1.000 $ ve üzeri olan (2024 doları) ödeme biçimli işlemlerin haftalık sayısı"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Weekly, January 2015 to December 2026, every non-coinbase transaction outside the 1-in-100 discovery sample.",
+   "tr": "<b>Kapsam:</b> Haftalık, Ocak 2015 ile Aralık 2026 arası, 1/100'lük keşif örneklemi dışındaki her coinbase dışı işlem."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> The $1,000-or-more count is a moving reference, not an unaffected group; a ratio change is not a change in small counts alone; dollar bands shift with the price.",
+   "tr": "<b>Sınırlılıklar:</b> 1.000 $ ve üzeri sayısı etkilenmemiş bir grup değil, hareketli bir referanstır; bir oran değişimi yalnızca küçük sayılardaki değişim demek değildir; dolar bantları fiyatla birlikte kayar."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "<b>Tanıtan:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [Bitcoin ücretleri küçük tutarlardan ne kadar büyük bir pay alıyor?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "Kullanıldığı yer: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [Bitcoin ücretleri küçük tutarlardan ne kadar büyük bir pay alıyor?]"
   }
  ]
 }

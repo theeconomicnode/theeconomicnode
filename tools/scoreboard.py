@@ -95,6 +95,17 @@ DATA_TAGS = {
 }
 
 
+PART_LABELS = {
+    'followup': 'second test, after the first result',
+    'fresh_followup': 'third test, on new data',
+}
+
+
+def part_label(r, first):
+    """Short label that tells apart two frozen files of the same study."""
+    return PART_LABELS.get(r['data'], 'first test' if first else 'another test')
+
+
 def kind(r):
     """Exclusive test kinds for the split of the counts (no percentages)."""
     if r['when'] != 'before':
@@ -168,7 +179,10 @@ def build():
         while aid in used:
             aid += '-b'
         used.add(aid)
-        p.append('<h3 id="{}"><a href="/research/{}/">{}</a></h3>'.format(aid, r0['study'], esc(r0['title'])))
+        multi = sum(1 for kk, _ in groups if kk[0] == r0['study']) > 1
+        first = all(kk[0] != r0['study'] for kk, _ in groups[:i])
+        tail = ' <small>({}, {})</small>'.format(esc(part_label(r0, first)), esc(us_date(r0['frozen']))) if multi else ''
+        p.append('<h3 id="{}"><a href="/research/{}/">{}</a>{}</h3>'.format(aid, r0['study'], esc(r0['title']), tail))
         p.append('<p><small>Frozen {}. {} {}</small></p>'.format(esc(us_date(r0['frozen'])), esc(r0['backing']), esc(DATA_TAGS[r0['data']])))
         p.append('<ul class="tr-list">')
         for r in g:
@@ -178,8 +192,18 @@ def build():
         if r0['study'] in ns and last_group[r0['study']] == i:
             p.append('<p><small>{}</small></p>'.format(esc(ns[r0['study']]['text'])))
     p.append('<h2>Notes on the dates</h2><dl class="topics">')
+    by_study, order = {}, []
     for r in notes:
-        p.append('<dt><a href="/research/{}/">{}</a></dt><dd>{}</dd>'.format(r['study'], esc(r['title']), esc(r['note'])))
+        if r['study'] not in by_study:
+            by_study[r['study']] = []
+            order.append(r['study'])
+        by_study[r['study']].append(r)
+    for sl in order:
+        g = by_study[sl]
+        p.append('<dt><a href="/research/{}/">{}</a></dt>'.format(sl, esc(g[0]['title'])))
+        for j, r in enumerate(g):
+            lead = '<b>{}.</b> '.format(esc(part_label(r, j == 0).capitalize())) if len(g) > 1 else ''
+            p.append('<dd>{}{}</dd>'.format(lead, esc(r['note'])))
     p.append('</dl>')
     p.append('<h2>What we leave out</h2><ul>')
     for k in d['excluded_kinds']:

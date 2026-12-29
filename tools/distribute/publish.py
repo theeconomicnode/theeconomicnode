@@ -42,6 +42,10 @@ MIRROR_GAP_HOURS = 2   # was 3 (founder, Dec 16); 2 since Dec 19 so three stagge
 # parts still go out together, as one post. Two hours is the founder's choice (December 26, 2026, 16:09Z: "Do 2 hours";
 # it was 90 minutes for an hour). The three daily slots (9:45 AM, 12:30 PM, 4 PM New York) are further apart than that.
 PLATFORM_GAP_MINUTES = 120
+# One YouTube upload a day (founder, December 29, 2026, card "Spread the queued, reviewed videos and posts into a steady
+# daily stream"): several videos booked for one slot go out one per New York calendar day, in due order. Nothing is
+# re-dated, so no review is lost. Mirrors (TikTok, Instagram) follow their own spacing.
+DAILY_CAP = {'youtube': 1}
 BACKFILL_REASON = 'expired before the platform was switched on'
 PROFILE = os.path.join(q.ROOT, 'distribution', 'profile.toml')
 REWRITE_MAP = os.path.join('distribution', 'history-rewrite-map.tsv')
@@ -250,7 +254,8 @@ def main(argv):
         pending = [p for p in targets if needs_send(state.get(post.id, p), p)]
         if not pending:
             continue
-        if post.expired(now):
+        # a post waiting only for its capped platform's next free day gets a week of grace instead of 72 hours
+        if post.expired(now) and not (any(p in DAILY_CAP for p in pending) and not post.expired(now - dt.timedelta(days=7))):
             for p in [p for p in pending if p not in q.MIRRORS]:
                 if not state.get(post.id, p):
                     log(f'[{post.id}] {p}: expired before it could be sent; recorded as skipped')
@@ -293,7 +298,7 @@ def main(argv):
                     log(f'[{post.id}] {p}: spacing mirror posts; next one after {wait:%Y-%m-%d %H:%M} UTC')
                     continue
             else:
-                wait = platform_wait(last_sent.get(p), now)
+                wait = platform_wait(last_sent.get(p), now) or daily_cap_wait(p, last_sent.get(p), now)
                 if wait:
                     log(f'[{post.id}] {p}: steady stream, another post went out less than {PLATFORM_GAP_MINUTES} minutes ago; '
                         f'this one goes after {wait:%Y-%m-%d %H:%M} UTC')
@@ -432,6 +437,20 @@ def platform_wait(last, now):
         return None
     nxt = last + dt.timedelta(minutes=PLATFORM_GAP_MINUTES)
     return nxt if nxt > now else None
+
+
+def daily_cap_wait(platform, last, now):
+    """None when the platform's once-a-day cap (DAILY_CAP) allows a post now, else the start of the next New York day.
+    Only the most recent send is known here, which is enough: sends go out in time order."""
+    if last is None or platform not in DAILY_CAP:
+        return None
+    from zoneinfo import ZoneInfo
+    ny = ZoneInfo('America/New_York')
+    day = last.astimezone(ny).date()
+    if now.astimezone(ny).date() != day:
+        return None
+    nxt = dt.datetime.combine(day + dt.timedelta(days=1), dt.time(0, 0), tzinfo=ny)
+    return nxt.astimezone(dt.timezone.utc)
 
 
 def mirror_wait(last, now):

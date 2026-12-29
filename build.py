@@ -94,7 +94,7 @@ def subs(text):
                 .replace('{{about_changes}}', about_changes())
                 .replace('{{trust_summary}}', trust_summary())
                 .replace('{{not_yet_in_place}}', not_yet_in_place())
-                .replace('{{territories}}', territories_html())
+                .replace('{{territories}}', territories_html() + home_map_card())
                 .replace('{{subscribe_form}}', subscribe_form())
                 .replace('{{promise}}', html.escape(S.get('promise', '')))
                 .replace('{{follow_list}}', follow_list())
@@ -452,6 +452,12 @@ def territory_id(name):
 def territory_name(name):
     """A study's territory as shown on the site, in US spelling (signed study.json files keep their recorded text)."""
     return (name or '').replace('behaviour', 'behavior')
+
+def home_map_card():
+    """The map card that closes "What we study" on the home page (EXPLORER.home_card)."""
+    n = sum(1 for x in REG['studies'] if x.get('published'))
+    return EXPLORER.home_card(ROOT, S, relations_graph(), n) if EXPLORER.live(n) else ''
+
 
 def territories_html():
     """Homepage "What we study": one card per big reader question (site.json research_themes), the same topics the
@@ -1235,7 +1241,7 @@ def relations_graph():
             add(x, c.get('study'), 'possible_connection', 'untested', c.get('question'), {'id': c.get('id')})
         for a in sj.get('addresses') or []:
             if isinstance(a, dict):
-                add(x, a.get('study'), 'answers_question', 'substantiated', f'Takes up the question {a.get("question")!r}', {'question': a.get('question')})
+                add(x, a.get('study'), 'answers_question', 'substantiated', a.get('note') or f'Takes up the question {a.get("question")!r}', {'question': a.get('question')})
     for x in pub:
         for kind, did, src, note in depends_on(study_json(x['slug'])):
             if src and src != x['slug']:
@@ -1665,15 +1671,15 @@ def corrections_body():
     Each study is one collapsed section whose summary line gives the count, the latest date and how many changes
     affected a conclusion (founder, Dec 13, 2026: less wall of text, still obvious; no
     page-level total). A link to /corrections/#<slug> opens that study's section."""
-    e = html.escape; parts = []; n_all = n_studies = n_aff = 0
+    e = html.escape; parts = []; n_all = n_studies = n_aff = n_corr = n_ffix = 0; glance = []
     for s in sorted((x for x in REG['studies'] if x.get('published')), key=lambda x: x.get('date') or '', reverse=True):
         log = study_json(s['slug']).get('changelog') or []
         if not log: continue
         fr = first_release(log)
         changes = [c for k, c in enumerate(log) if k != fr]
         aff = sum(1 for c in changes if c.get('affects_conclusion'))
-        n_all += len(changes); n_aff += aff; n_studies += 1
-        items = []
+        n_all += len(changes); n_aff += aff; n_studies += 1 if changes else 0
+        items = []; days = {}
         for k, c in sorted(enumerate(log), key=lambda kc: (kc[1].get('date', ''), kc[0]), reverse=True):
             label = change_label(c, k == fr)
             ptext, paff, matched = CORR_PLAIN.plain_entry(s['slug'], k, c)
@@ -1683,14 +1689,26 @@ def corrections_body():
             if why is None:
                 print(f'WARNING: corrections page: {s["slug"]} changelog entry {k} has a "why" no rule in tools/corrections_plain.py recognises: {c.get("why")!r}', file=sys.stderr)
                 why = ''
-            items.append(f'<li><div class="cmeta"><b>{long_date(c["date"])}</b> · <span class="ctype">{e(label)}</span>'
+            ffix = (s['slug'], k) in CORR_PLAIN.FINDING_CORRECTED
+            n_corr += label == 'Correction'; n_ffix += ffix
+            if label == 'Correction': glance.append((c.get('date', ''), s['title'], s['slug'], k, ptext, ffix))
+            li = (f'<li id="c-{e(s["slug"])}-{k}"><div class="cmeta"><b>{long_date(c["date"])}</b> · <span class="ctype">{e(label)}</span>'
+                         + (' · <b class="caff">Finding sentence clarified</b>' if ffix else '')
                          + ('' if k == fr else ' · <b class="caff">Affects the conclusion</b>' if c.get('affects_conclusion') else ' · does not affect the conclusion') + '</div>'
                          f'<p>{e(ptext)}'
-                         + (f' {e(paff)}' if paff and k != fr else '') + '</p>'
+                         + (' No test result or verdict changed.' if label == 'Correction' and not paff and k != fr else f' {e(paff)}' if paff and k != fr and label == 'Correction' else '') + '</p>'
                          + (f'<p class="muted">Why: {e(why)}</p>' if why else '') + '</li>')
+            days.setdefault(c.get('date', ''), []).append((label, li))
+        for d, v in days.items():   # same-day entries fold into one line; every entry stays listed (founder, Dec 29, 2026)
+            for _lab, _li in v: items.append(_li)   # listed one by one, newest first (founder, Dec 29, 2026: no same-day folding)
+            continue
+            cnt = {}
+            for lab, _ in v: cnt[lab] = cnt.get(lab, 0) + 1
+            tags = ', '.join(f'{n} {lab}' for lab, n in sorted(cnt.items(), key=lambda kv: ('Correction', 'Revision', 'Editorial').index(kv[0]) if kv[0] in ('Correction', 'Revision', 'Editorial') else 9))
+            items.append(f'<li class="cday"><details class="cdetails"' + (' open' if 'Correction' in cnt else '') +
+                         f'><summary><b>{long_date(d)}</b> · several changes' + (', including a correction' if 'Correction' in cnt else '') + '</summary><ul class="corrections">' + ''.join(li for _, li in v) + '</ul></details></li>')
         latest = max((c.get('date', '') for c in log), default='')
-        summ = (f'{len(changes)} change{"" if len(changes) == 1 else "s"}' if changes else 'No changes since first publication')
-        summ += f' · latest {long_date(latest)}' if latest else ''
+        summ = f'Latest change {long_date(latest)}' if changes else 'No changes since first publication'
         summ += f' · {aff} affect{"s" if aff == 1 else ""} the conclusion' if aff else ' · none affect the conclusion'
         parts.append(f'<details class="cstudy" id="{e(s["slug"])}"><summary><span class="ctitle">{e(s["title"])}</span>'
                      f'<span class="csum">{summ}</span></summary>'
@@ -1702,20 +1720,26 @@ def corrections_body():
                      '<ul class="corrections">' + ''.join(
             f'<li><div class="cmeta"><b>{long_date(c["date"]) if c.get("date") else ""}</b> · <span class="ctype">Correction</span></div><p>{e(CORR_PLAIN._no_version(c["text"]))}</p></li>'
             for c in sorted(general, key=lambda c: c.get('date', ''), reverse=True)) + '</ul></details>')
+    rest = n_all - n_corr
+    if n_aff:
+        lede = f'Every change we have made to a published study is listed here. {n_aff} of them altered a finding.'
+    else:
+        lede = ('Every change to a published study is listed here, newest first, with its date, what changed and why. '
+                'Changes include corrections to errors or claims that went beyond what a study measured, as well as revisions and editorial improvements to wording, headlines, charts and presentation. '
+                'Corrections are marked. No correction changed a test\'s outcome or reversed a study\'s published conclusion.')
     body = ('<h1>Corrections and revisions</h1>'
-            f'<p class="lede">Since they first appeared, we have made {n_all} change{"" if n_all == 1 else "s"} to our published studies. '
-            + ('None of those changes altered a finding.' if not n_aff else f'{n_aff} of those changes altered a finding.') + '</p>'
-            '<p>Each change is listed under its study, newest first, with its date, what changed and why. Earlier versions stay online at their own addresses, '
-            'and a correction never silently replaces a published number.</p>')
+            f'<p class="lede">{e(lede)}</p>'
+            '<p>Earlier versions stay online at their own addresses, and a correction never silently replaces a published number. '
+            'Open a study to see its changes.</p>')
     css = ('<style>details.cstudy{border-top:1px solid var(--line);padding:4px 0}details.cstudy:last-of-type{border-bottom:1px solid var(--line)}'
            'details.cstudy>summary{cursor:pointer;padding:12px 0;list-style-position:outside}details.cstudy>summary .ctitle{display:block;font-weight:600;color:var(--acc)}'
            'details.cstudy>summary .csum{display:block;font-family:var(--sans);font-size:var(--t-small);color:var(--ink2);margin-top:2px}'
            '.clink{font-family:var(--sans);font-size:var(--t-small);margin:0 0 8px}.clink a{display:inline-block;padding:3px 0}ul.corrections{list-style:none;padding:0;margin:0 0 12px}'
            'ul.corrections li{margin:0;padding:10px 0;border-top:1px dashed var(--line)}ul.corrections li p{margin:4px 0 0}'
            '.cmeta{font-family:var(--sans);font-size:var(--t-small);color:var(--ink2)}.ctype{text-transform:none}.caff{color:var(--acc)}'
-           '.ctotal{margin:16px 0 8px}</style>'
+           '.ctotal{margin:16px 0 8px}li.cday{padding:0}details.cdetails{margin-left:0}details.cdetails>summary{cursor:pointer;padding:10px 0}details.cdetails ul.corrections{margin:0 0 4px 14px}</style>'
            '<script>(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var d=document.getElementById(h);'
-           'if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView();}}addEventListener("hashchange",o);'
+           'if(!d)return;for(var a=d.parentElement;a;a=a.parentElement){if(a.tagName==="DETAILS")a.open=true;}if(d.tagName==="DETAILS")d.open=true;d.scrollIntoView();}addEventListener("hashchange",o);'
            'if(document.readyState!=="loading")o();else addEventListener("DOMContentLoaded",o);})();</script>')
     return css + body + (''.join(parts) if parts else '<p>None yet.</p>')
 
@@ -1820,7 +1844,7 @@ def add_build_css(dest):
                      lambda m: m.group(1) + f'<a class="nav-sub" href="{S["base_url"]}/subscribe/">Subscribe</a>' + m.group(2),
                      doc, count=1, flags=re.S)
     if 'id="build-parts"' not in doc and '</head>' in doc:
-        doc = doc.replace('</head>', BUILD_CSS + '</head>', 1)
+        doc = doc.replace('</head>', BUILD_CSS.replace('</style>', EXPLORER.card_css(ROOT) + '</style>') + '</head>', 1)
     open(f, 'w', encoding='utf-8').write(doc)
 
 def add_layer3_extra(entry, dest):
@@ -1844,6 +1868,8 @@ def where_next(paths, slug):
     have = set(paths) | {f'/research/{s["slug"]}/' for s in REG['studies'] if s.get('published')}
     items = [e for e in (S.get('where_next') or {}).get('entries', [])
              if e['href'] in have and e['href'] != f'/research/{slug}/' and not (e.get('until') and e['until'] in have)]
+    map_entry = next((e for e in items if e['href'] == EXPLORER.PATH), None)   # shown as a card with the map's picture, under the list
+    items = [e for e in items if e is not map_entry]
     if not items:
         return ''
     lis = [('<!--en-only-->' if e.get('en_only') else '') + f'<li><b>{html.escape(e["lead"])}</b> <a href="{e["href"]}">{html.escape(e["text"])}</a></li>'
@@ -1861,7 +1887,8 @@ def where_next(paths, slug):
         # question list (December 24, 2026: every answer page had one inbound link). One link per study, the question
         # in its approved wording, English-only like the line above.
         lis.insert(1, f'<!--en-only--><li><b>The short answer.</b> <a href="/questions/{html.escape(QUESTIONS.slug_of(ans["id"]))}/">{html.escape(ans["ask"])}</a></li><!--/en-only-->')
-    return f'<nav class="where-next" aria-label="Where to go next"><h2>Where to go next</h2><ul>{"".join(lis)}</ul></nav>'
+    map_card = EXPLORER.next_card(ROOT, S, relations_graph(), slug, map_entry) if map_entry else ''
+    return f'<nav class="where-next" aria-label="Where to go next"><h2>Where to go next</h2><ul>{"".join(lis)}</ul>{map_card}</nav>'
 
 def path_neighbour(slug):
     """(study, path): the published study listed after this one in its first reading path under its own big question
@@ -2091,7 +2118,7 @@ def register_body():
            'the <a href="/glossary/">glossary</a>. Earlier research by others on these questions, with full credit and plain notes: the '
            '<a href="/research-index/">Bitcoin economics research index</a>.</p><!--/en-only-->',
            # the shared explore card appears with the explorer page, on the founder's go (EXPLORER.live; December 28, 2026)
-           EXPLORER.card(len(pub)),
+           EXPLORER.card(ROOT, S, relations_graph(), len(pub)) if pub else '',
            '<h2 id="findings">Studies</h2>']
     if pub:
         # the list changes with every publication: its translations show it item by item (tools/translate/translation.py KEEP)
@@ -2585,7 +2612,7 @@ def data_page():
             'from the public Bitcoin blockchain; the study page explains how each was made and what it does not show.</p>'
             '<p>The numbers start with the public record that <a href="https://bitcoincore.org/">Bitcoin Core</a>, free open-source software, checks and stores on our own computer.</p>'
             '<p>For programs: <a href="/data/index.json">data API</a> (JSON, CSV, a machine-readable description of every file per study (<code>datapackage.json</code>), '
-            'no key) and the <a href="https://pypi.org/project/theeconomicnode/">Python package</a>. For AI assistants: '
+            'no key)<!--en-only-->, the <a href="/research/relations.json">links between our studies</a> (JSON)<!--/en-only--> and the <a href="https://pypi.org/project/theeconomicnode/">Python package</a>. For AI assistants: '
             '<a href="/ai/">connect your AI tool</a> to search our studies and read this data.</p>'
             '<p>Every study package is signed. <a href="/verify/">How to check a file came from us</a>.</p>'
             + ''.join(secs))
@@ -3904,7 +3931,7 @@ def build():
                    'seo_title': f'Start here: Bitcoin as an economy | {S["name"]}',
                    'description': 'New here? Start with a plain question about money, like is bitcoin spent or saved, and see what our studies found and what they can\'t show.'},
                   QUESTIONS.start_link(RPATHS.body(S, ROOT, REG, CHARTBOOK.releases(ROOT),
-                              EXPLORER.card(sum(1 for x in REG['studies'] if x.get('published'))),
+                              EXPLORER.card(ROOT, S, relations_graph(), sum(1 for x in REG['studies'] if x.get('published'))),
                               home_signup('/reading-paths/', 'sub-email-start', '')))))
     pages.append(({'title': 'Glossary of Bitcoin and money terms', 'path': '/glossary/', 'nav': 'research',
                    'ld_list': GLOSSARY.ld(S, ROOT, REG['studies']),
@@ -4081,6 +4108,7 @@ def build():
             f'- [Bitcoin economics research index in full]({S["base_url"]}/llms-research-index.txt): the outside works we have read in full, credited to their authors, in plain text (kept apart from our findings so llms-full.txt stays short)',
             f'- [Research catalog]({S["base_url"]}/research/catalogue.json): one JSON-LD index of everything published: question, short answer, '
             'result type, measure, limitations, open questions, datasets, code, protocol, DOIs and links between studies',
+            f'- [Links between studies]({S["base_url"]}/research/relations.json): every stated link and untested question between our studies, as JSON',
             f'- [MCP research server]({S["base_url"]}/ai/): read-only Model Context Protocol server, https://ten-research-mcp.theeconomicnode.workers.dev/mcp (Streamable HTTP, no key): search studies, findings with evidence labels and limits, measure definitions, datasets and rows, citations, and the research index',
             *([f'- [Podcast]({S["base_url"]}/podcast/): each publication read aloud by a disclosed AI voice, with transcripts; feed {S["base_url"]}/podcast/feed.xml'] if EPISODES else []),
             f'- [Privacy]({S["base_url"]}/privacy/) and [terms of use]({S["base_url"]}/terms/)', '', '## Studies']

@@ -324,8 +324,18 @@
   },
   {
    "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "<b>提出于：</b><a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>［比特币手续费会从小额交易中拿走多大一部分？］"
+  },
+  {
+   "kind": "text",
    "en": "Same dollar bands as size-class-output-usd, applied to whole transactions rather than single outputs.",
    "tr": "与 size-class-output-usd 相同的美元档，但用于整笔交易，而不是单个输出。"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "用于：<a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>［比特币手续费会从小额交易中拿走多大一部分？］"
   },
   {
    "kind": "text",
@@ -424,6 +434,16 @@
   },
   {
    "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "<b>提出于：</b><a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>［比特币手续费会从小额交易中拿走多大一部分？］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "用于：<a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>［比特币手续费会从小额交易中拿走多大一部分？］"
+  },
+  {
+   "kind": "text",
    "en": "High-fee share (fee of 1% or more)",
    "tr": "高手续费占比（手续费达 1% 或以上）"
   },
@@ -466,6 +486,16 @@
    "kind": "text",
    "en": "fee-burden (value-weighted rate)",
    "tr": "fee-burden（按价值加权的费率）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "<b>提出于：</b><a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>［比特币手续费会从小额交易中拿走多大一部分？］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "用于：<a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>［比特币手续费会从小额交易中拿走多大一部分？］"
   },
   {
    "kind": "text",
@@ -1441,6 +1471,96 @@
    "kind": "text",
    "en": "Used in: <a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a>",
    "tr": "用于：<a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a>［一个地址两次收到比特币：美元价值相符吗？］"
+  },
+  {
+   "kind": "text",
+   "en": "Small-transaction gap against own pre-surge trend",
+   "tr": "小额交易笔数与其激增前自身趋势的差距"
+  },
+  {
+   "kind": "text",
+   "en": "<code>small-transaction-gap-own-trend</code> · version 1, January 2, 2027 · percent",
+   "tr": "<code>small-transaction-gap-own-trend</code> · 第 1 版，2027 年 1 月 2 日 · 百分比"
+  },
+  {
+   "kind": "text",
+   "en": "For a fee surge ending in week e: the mean log weekly count of payment-shaped transactions (1 to 2 inputs, 1 to 2 non-OP_RETURN outputs, non-inscription, no OP_RETURN output) whose smallest output is under $20 in 2024 dollars, over weeks e+49 to e+56, minus the mean of a log-linear trend fitted to the 104 weeks before the surge began and extended to those weeks; reported as 100 x (exp(gap) - 1).",
+   "tr": "对于在第 e 周结束的手续费激增：取形似支付的交易（1 至 2 个输入，1 至 2 个非 OP_RETURN 输出，非铭文，没有 OP_RETURN 输出）中、最小输出按 2024 年美元计低于 20 美元者，在第 e+49 至 e+56 周的每周笔数对数的平均值，减去一条对数线性趋势在这些周的平均值；该趋势用激增开始前的 104 周拟合，再外推到这些周；结果以 100 x (exp(差距) - 1) 报告。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> mean_{w in e+49..e+56} log n_small(w) - mean_{w in e+49..e+56} (a + b t_w), (a, b) fitted on the 104 weeks before the surge start",
+   "tr": "<b>公式：</b>mean_{w in e+49..e+56} log n_small(w) - mean_{w in e+49..e+56} (a + b t_w)，(a, b) 用激增开始前的 104 周拟合"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Weekly counts; no denominator (log level against trend)",
+   "tr": "<b>分母：</b>每周笔数；没有分母（对数水平与趋势相比）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Weekly, January 2015 to December 2026, every non-coinbase transaction outside the 1-in-100 discovery sample.",
+   "tr": "<b>覆盖范围：</b>每周，2015 年 1 月至 2026 年 12 月，不在 1/100 探索样本中的每一笔非 coinbase 交易。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Trend extrapolation over 65 to 103 weeks; sensitive to the trend window; dollar bands move in sats with the price; a proxy for small-value activity, not payments or people.",
+   "tr": "<b>局限：</b>趋势外推跨 65 至 103 周；对趋势窗口敏感；美元档以 sats 计会随价格移动；它只是小额活动的替代指标，不是支付，也不是人。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "<b>提出于：</b><a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>［比特币手续费会从小额交易中拿走多大一部分？］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "用于：<a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>［比特币手续费会从小额交易中拿走多大一部分？］"
+  },
+  {
+   "kind": "text",
+   "en": "Small-to-large transaction count ratio change",
+   "tr": "小额与大额交易笔数之比的变化"
+  },
+  {
+   "kind": "text",
+   "en": "<code>small-transaction-gap-vs-large</code> · version 1, January 2, 2027 · percent",
+   "tr": "<code>small-transaction-gap-vs-large</code> · 第 1 版，2027 年 1 月 2 日 · 百分比"
+  },
+  {
+   "kind": "text",
+   "en": "For a fee surge starting in week s and ending in week e: the mean over weeks e+49 to e+56 of log(under-$20 count / $1,000-or-more count) minus the same mean over the 13 weeks before s, for payment-shaped transactions valued by their smallest output in 2024 dollars; reported as 100 x (exp(change) - 1).",
+   "tr": "对于始于第 s 周、结束于第 e 周的手续费激增：取第 e+49 至 e+56 周 log(低于 20 美元的笔数 / 1,000 美元或以上的笔数) 的平均值，减去第 s 周之前 13 周的同一平均值；对象为形似支付的交易，按其最小输出以 2024 年美元计价；结果以 100 x (exp(变化) - 1) 报告。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> mean_{e+49..e+56} log(n_small/n_large) - mean_{s-13..s-1} log(n_small/n_large)",
+   "tr": "<b>公式：</b>mean_{e+49..e+56} log(n_small/n_large) - mean_{s-13..s-1} log(n_small/n_large)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Weekly count of payment-shaped transactions with smallest output $1,000 or more (2024 dollars)",
+   "tr": "<b>分母：</b>最小输出为 1,000 美元或以上（2024 年美元）的形似支付的交易的每周笔数"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Weekly, January 2015 to December 2026, every non-coinbase transaction outside the 1-in-100 discovery sample.",
+   "tr": "<b>覆盖范围：</b>每周，2015 年 1 月至 2026 年 12 月，不在 1/100 探索样本中的每一笔非 coinbase 交易。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> The $1,000-or-more count is a moving reference, not an unaffected group; a ratio change is not a change in small counts alone; dollar bands shift with the price.",
+   "tr": "<b>局限：</b>1,000 美元或以上的笔数是一个会变动的参照，不是不受影响的对照组；比值的变化并不只是小额笔数的变化；美元档会随价格移动。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "<b>提出于：</b><a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>［比特币手续费会从小额交易中拿走多大一部分？］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "用于：<a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>［比特币手续费会从小额交易中拿走多大一部分？］"
   }
  ]
 }

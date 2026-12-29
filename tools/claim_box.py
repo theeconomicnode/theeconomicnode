@@ -21,7 +21,7 @@ LABELS = {'confirmatory': 'tested against a rule written down before the test wa
           'interpretive': "our reading of what the results mean"}
 SHARE = 0.67   # a typed sentence must also hit this share of a claim's word groups, or it gets the plain "not on our list" answer
 MIN_HITS = 2   # a typed sentence needs at least two of a claim's word groups to be matched to it
-REFUSE = (r"\b(?:will|won'?t|going to|gonna|should|shall|predict|forecast|invest|investing|advice|worth)\b|\$|"
+REFUSE = (r"\b(?:will|won'?t|going to|gonna|should|shall|predict|forecast|invest|investing|advice|worth)\b|\$\s?\d[\d,.]*\s?(?:k|m|b|thousand|million|billion)\b|\$\s?\d{5,}|"
           r"\bprice (?:of|target|prediction)\b|\bprice\b[^.?]*\b(?:next|tomorrow|soon|tonight|later|20\d\d)\b|\bgo (?:up|down)\b|\b(?:buy|sell)\s+(?:bitcoin|btc|now|the dip)\b|"
           r"\b(?:satoshi|nakamoto|saylor|musk|binance|coinbase|tesla|microstrategy|blackrock|bitmain|foundry|antpool|f2pool)\b")
 REFUSAL = ("We can't answer questions about prices, what will happen, or what someone should do, or claims about a named "
@@ -50,7 +50,7 @@ def validate(d):
         if c.get('cls') not in CLASSES: out.append(f'claim {k}: class must be one of {CLASSES}')
         if not str(c.get('text', '')).strip(): out.append(f'claim {k}: no text')
         for g in c.get('keys') or []:
-            if not g or any((not isinstance(w, str)) or not w.strip() or w != w.lower() or w.startswith(' ') for w in g):
+            if not g or any((not isinstance(w, str)) or not w.strip() or w != w.lower() or w.startswith(' ') or not norm(w) for w in g):
                 out.append(f'claim {k}: each word group needs lowercase words and no leading space')
         if len(c.get('keys') or []) < MIN_HITS: out.append(f'claim {k}: needs at least {MIN_HITS} word groups')
         if c.get('cls') == 'tested' and not (c.get('found') and c.get('limit') and c.get('label') in LABELS):
@@ -63,14 +63,22 @@ def validate(d):
     return out
 
 
+def norm(text):
+    """One normal form for typed text and for keys: a dollar sign reads as the word dollar, every other character outside
+    a-z, 0-9 and % becomes a space (so "0.01" is "0 01" and "low-fee" is "low fee" on both sides)."""
+    r = re.sub(r'\s+', ' ', re.sub(r'[^a-z0-9% ]+', ' ', text.lower().replace('$', ' dollar '))).strip()
+    return r + ' ' if r and text.endswith(' ') else r   # a key's trailing space ("age ") means a whole word: keep it
+
+
 def match(text, claims):
     """Deterministic word overlap: the claim with the most word groups hit (at least MIN_HITS), else None. Python twin
     of the page script, used by the tests."""
-    t = ' ' + re.sub(r'[^a-z0-9% ]+', ' ', text.lower()) + ' '
+    t = ' ' + norm(text) + ' '
     best, hits = None, 0   # more groups hit wins; on a tie, the larger share of the claim's own groups
     for c in claims:
-        n = sum(1 for g in c['keys'] if any((' ' + w) in t for w in g))
-        sc = n + n / len(c['keys']) / 10
+        n = sum(1 for g in c['keys'] if any(w and (' ' + w) in t for w in map(norm, g)))
+        v = sum(1 for g in c['keys'] for w in map(norm, g) if w and (' ' + w) in t)   # last tie-break: more distinct key words hit
+        sc = n + n / len(c['keys']) / 10 + v / 10000
         if n >= MIN_HITS and n / len(c['keys']) >= SHARE and sc > hits: best, hits = c, sc
     return best
 
@@ -87,8 +95,8 @@ var out=R.querySelector('.cb-out'),rate=R.querySelector('.cb-rate'),inp=R.queryS
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function show(cls,paras,link,n){out.textContent='';paras.forEach(function(p){out.appendChild(el('p',null,p))});
 if(link){var a=el('a',null,'Where this is in the study');a.href=link;var p=el('p');p.appendChild(a);out.appendChild(p)}
-gc('result-'+cls);rate.hidden=false;rate.querySelector('.cb-thanks').hidden=true;rated=false;
-rate.querySelectorAll('button').forEach(function(b){b.disabled=false});out.setAttribute('tabindex','-1');out.focus()}
+gc('result-'+cls);if(rate){rate.hidden=false;rate.querySelector('.cb-thanks').hidden=true;rated=false;
+rate.querySelectorAll('button').forEach(function(b){b.disabled=false})}out.setAttribute('tabindex','-1');out.focus()}
 function lab(c){return 'Kind of evidence: '+D.labels[c.label]+'.'}
 function answer(c,typed){var head=typed?(c.cls==='not'?'The closest claim we have on file: \u201c'+c.text+'\u201d.':'The closest thing this study looked at: \u201c'+c.text+'\u201d.'):'\u201c'+c.text+'\u201d';var P=[];
 if(c.cls==='tested'){P.push(head+(typed?'':' This study looked at that.'));if(c.plain)P.push(c.plain);P.push(c.found);P.push(lab(c)+' Main limit: '+c.limit);if(D.null_note)P.push(D.null_note)}
@@ -97,16 +105,17 @@ else{P.push(head+' This study did not test that, so it cannot say. What it did t
 return P}
 R.querySelectorAll('[data-pick]').forEach(function(b){b.addEventListener('click',function(){open1();var c=D.claims[+b.getAttribute('data-pick')];gc('pick/'+c.id);
 show(c.cls==='not'?'not-tested':c.cls,answer(c,false),c.cls==='not'?null:D.link)})});
+function nm(x){var r=x.toLowerCase().split('$').join(' dollar ').replace(/[^a-z0-9% ]+/g,' ').replace(/\s+/g,' ').trim();return r&&/ $/.test(x)?r+' ':r}
 var RF=new RegExp(D.refuse,'i');
 function ask(){open1();var t=inp.value.replace(/\s+/g,' ').trim();if(!t)return;gc('typed');
 if(RF.test(t)){show('refused',[D.refusal]);return}
-var s=' '+t.toLowerCase().replace(/[^a-z0-9% ]+/g,' ')+' ',best=null,hits=0;
-D.claims.forEach(function(c){var n=0;c.keys.forEach(function(g){if(g.some(function(w){return s.indexOf(' '+w)>=0}))n++});var sc=n+n/c.keys.length/10;if(n>=D.min&&n/c.keys.length>=D.share&&sc>hits){best=c;hits=sc}});
+var s=' '+nm(t)+' ',best=null,hits=0;
+D.claims.forEach(function(c){var n=0,v=0;c.keys.forEach(function(g){var k=0;g.forEach(function(w){w=nm(w);if(w&&s.indexOf(' '+w)>=0)k++;v+=w&&s.indexOf(' '+w)>=0?1:0});if(k)n++});var sc=n+n/c.keys.length/10+v/10000;if(n>=D.min&&n/c.keys.length>=D.share&&sc>hits){best=c;hits=sc}});
 if(best&&best.cls!=='not'){show(best.cls,answer(best,true),D.link)}
 else show('not-tested',['That is not one of the claims we have on file for this study, so we cannot say what it found about it. What it did test: '+D.tested+'.'])}
 R.querySelector('.cb-ask').addEventListener('click',ask);inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();ask()}});
 inp.addEventListener('focus',open1);
-rate.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){if(rated)return;rated=true;gc('helpful-'+b.getAttribute('data-rate'));
+(rate?rate.querySelectorAll('button'):[]).forEach(function(b){b.addEventListener('click',function(){if(rated)return;rated=true;gc('helpful-'+b.getAttribute('data-rate'));
 rate.querySelectorAll('button').forEach(function(x){x.disabled=true});rate.querySelector('.cb-thanks').hidden=false})});
 R.querySelectorAll('[data-ev]').forEach(function(a){a.addEventListener('click',function(){gc(a.getAttribute('data-ev'))})});
 })();"""
@@ -140,8 +149,8 @@ def block(S, slug):
             '<button type="button" class="cb-ask">Check it</button></div>'
             '<p class="cb-note">Typed text stays in your browser. We never see it.</p>'
             '<div class="cb-out" role="status" aria-live="polite"></div>'
-            '<p class="cb-rate" hidden>Did this help? <button type="button" data-rate="yes">Yes</button> <button type="button" data-rate="no">No</button> '
-            '<span class="cb-thanks" hidden>Thanks. We count the tap, nothing about you.</span></p>'
+            + ('<p class="cb-rate" hidden>Did this help? <button type="button" data-rate="yes">Yes</button> <button type="button" data-rate="no">No</button> '
+               '<span class="cb-thanks" hidden>Thanks. We count the tap, nothing about you.</span></p>' if counts else '') +
             f'<p class="cb-note">{FOOTER}</p>'
             f'<script type="application/json">{data}</script></div>{CSS}<script>{JS}</script><!--/en-only-->')
 
