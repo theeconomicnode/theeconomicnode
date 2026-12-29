@@ -1,67 +1,49 @@
 {
  "post": "2026-12-28-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-discovery",
- "post_sha256": "1938bbdb4e65d648d0611d8bf5b5a0c5cf9521e8955133934d9a9b27b58c6eb4",
+ "post_sha256": "45b590c7890bdfd60111b1526c72b8ba3995ba829b91f1803d285bc61f1aeed5",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "af86f543174b76a5d7c8e483153fc8218c84a280d7020ecbd749f3fa08435140",
+ "source_sha256": "2d8d35a9d65a99cabfb83f790dcbbbebf7d8bf4b1a679fa7c9aeebb156d752b6",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0313,
+ "cost_usd": 0.0272,
  "usage": {
-  "prompt_tokens": 29094,
-  "completion_tokens": 6698,
-  "total_tokens": 35792,
+  "prompt_tokens": 29271,
+  "completion_tokens": 5036,
+  "total_tokens": 34307,
   "prompt_tokens_details": {
    "cached_tokens": 9583,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5721,
+   "reasoning_tokens": 4423,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The figures match the source. The first-part text needs its own limit, and the second part needs to identify the subject.",
+ "verdict": "Publishable with a warning about the comparison period and a minor voice adjustment.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The first-part text gives the figures but does not say what they cannot show. That limit appears on the card and in part 2, rather than in the standalone text.",
-   "fix": "Replace the first-part text with: “Like a bill in dollars, repeated bitcoin amounts can keep their dollar value. In 2024–26, about 9 in 100 did so after a big price swing, up from under 1 in 2011–15. This does not show that anyone thinks in dollars.”"
+   "rule": 8,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Before 2016” leaves the beginning of the comparison period unnamed; the study compares 2024–26 with 2011–15.",
+   "fix": "Replace “Since 2024” with “In 2024–26” and “before 2016” with “in 2011–15.”"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Bitcoin address” is not explained for a newcomer.",
-   "fix": "Replace “two amounts received by one Bitcoin address that is used again and again” with “two amounts sent to the same code used to receive bitcoin.”"
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“What it doesn't show” points outside the part, and the sentence does not name Bitcoin.",
-   "fix": "Replace the sentence with: “Keeping a dollar value on Bitcoin does not show that anyone thinks in dollars.”"
-  },
-  {
-   "id": "F4",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Repeated bitcoin amounts” and “Picture 100 pairs” lead with the calculation rather than an everyday comparison or an expectation and its turn.",
-   "fix": "Use the replacement first-part text suggested above, which opens with a bill."
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Say bitcoin is sent twice” opens with a Bitcoin scenario rather than an everyday comparison or an expectation and its turn.",
+   "fix": "A bill set in another currency can stay the same as exchange rates move. Through big price swings, repeated amounts sent to one Bitcoin address (a code that receives bitcoin) kept their dollar value more often in 2024–26 than in 2011–15. That doesn't show anyone thinks in dollars."
   }
  ],
- "could_not_verify": [
-  "Whether the card image visually matches the supplied alt text; the image itself was not provided."
- ],
+ "could_not_verify": [],
  "responses": {}
 }
