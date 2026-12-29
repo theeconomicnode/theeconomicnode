@@ -55,7 +55,7 @@ def map_labels(root):
 
 
 LAUNCH_AT = 12            # founder, December 28, 2026: launch right after study 22, the twelfth (it was 20)
-LAUNCH_APPROVED = False   # founder's go, December 28, 2026, is for the day study 22 is live: set to True then
+LAUNCH_APPROVED = True    # founder's go of December 28, 2026, for the day study 22 went live (December 29, 2026)
 EXTRA_LABELS = {'answers_question': 'Takes up its question', 'uses_measure': 'Uses its measure',
                 'uses_dataset': 'Uses its dataset', 'uses_finding': 'Uses its finding'}
 e = html.escape
