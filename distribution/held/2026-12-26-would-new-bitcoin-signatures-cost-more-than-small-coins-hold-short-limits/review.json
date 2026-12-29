@@ -1,51 +1,59 @@
 {
  "post": "2026-12-26-would-new-bitcoin-signatures-cost-more-than-small-coins-hold-short-limits",
- "post_sha256": "e440986a01b18ebef519252c61e70d7d2e935dc11aeb10f3fd9fd0ea0d4912cd",
+ "post_sha256": "eb32652d20f01bc9fa36f5bf183d5fb04babaf19bcb1a75cf015649bb3611f0b",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-28",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "5b17414d84a9dc5678263232ec98b7334a5e14b81a0db9c86479c201c9eaf177",
+ "source_sha256": "6b83b7f71364dfed384df133702cae9eb435d22833ffb4e5e32ad4df18626ff5",
  "source_sent": true,
- "reviewed_with": 5,
- "cost_usd": 0.0061,
+ "reviewed_with": 1,
+ "cost_usd": 0.0214,
  "usage": {
-  "prompt_tokens": 31371,
-  "completion_tokens": 5940,
-  "total_tokens": 37311,
+  "prompt_tokens": 28722,
+  "completion_tokens": 2822,
+  "total_tokens": 31544,
   "prompt_tokens_details": {
    "cached_tokens": 9583,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4904,
+   "reasoning_tokens": 2376,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The description’s finding and limitations are supported. The title needs plainer wording, and the opening does not use the prescribed comparison or expectation.",
+ "verdict": "No critical findings. The video title and alt text need clearer standalone wording; the description’s opening could better follow the house format.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 8,
-   "where": "Video title",
-   "problem": "“New Bitcoin signatures” is unexplained in the standalone title; the description explains that a signature is proof that a coin may be spent.",
-   "fix": "Would new proof to spend a tiny Bitcoin coin cost more than it holds?"
+   "where": "YouTube video title",
+   "problem": "“Would new Bitcoin signatures cost more than tiny coins hold?” uses “signatures” without explaining what they are to a newcomer.",
+   "fix": "Use: “Would new proof that you may spend a tiny Bitcoin coin cost more than the coin holds?”"
   },
   {
    "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "YouTube video alt",
+   "problem": "“the study’s key chart” points outside the alt text and does not say what the chart compares or when the coins were counted.",
+   "fix": "Add: “Bar chart comparing the shares of Bitcoin coins on December 10, 2026 that would cost more in fees than they hold, with current and new signature types at one fixed fee price.”"
+  },
+  {
+   "id": "F3",
    "severity": "minor",
    "rule": 0,
-   "where": "YouTube, part 1",
-   "problem": "“Bigger signatures would make many tiny Bitcoin coins cost more to use than they hold” opens directly with the finding rather than an everyday comparison or an expectation and its turn.",
-   "fix": "Open with: “Think of postage. A bigger signature adds more weight.”"
+   "where": "YouTube part 1",
+   "problem": "“Bigger signatures would make many tiny Bitcoin coins cost more” opens directly with the finding rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open with: “Think of postage: a parcel is priced by its weight, not the value of what it holds.”"
   }
  ],
  "could_not_verify": [
-  "Without the video or a transcript, the narration, subtitles, duration and claim that the voice reads published sentences cannot be checked."
+  "The full spoken script, duration, subtitles, and the chart’s appearance, source line, units and date in the finished video were not supplied."
  ],
  "responses": {}
 }
