@@ -608,7 +608,7 @@ class ReviewRoundTests(unittest.TestCase):
             def version(text, rnd, critical):
                 open(path, 'w').write(text)
                 rec = {'post_sha256': 'old', 'round': rnd,
-                       'findings': [{'id': 'F1', 'severity': 'critical' if critical else 'major'}], 'responses': {}}
+                       'findings': [{'id': 'F1', 'severity': 'critical' if critical else 'minor'}], 'responses': {}}
                 json.dump(rec, open(os.path.join(d, 'review.json'), 'w'))
             version('a', 1, True)
             self.assertEqual(q.review_round(post), 2)
