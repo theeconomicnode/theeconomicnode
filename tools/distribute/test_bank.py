@@ -124,6 +124,14 @@ class BankTests(unittest.TestCase):
         finally:
             os.unlink(f.name)
 
+class NoTextOnlyBankTests(unittest.TestCase):
+    """Founder, December 28, 2026: no text-only posts. The bank queues only posts that name a chart or a card."""
+
+    def test_has_graphic(self):
+        self.assertTrue(B.has_graphic({'chart': 'x.svg'}))
+        self.assertTrue(B.has_graphic({'card': {'kind': 'bar'}}))
+        self.assertFalse(B.has_graphic({'text': 'words only'}))
+
 
 if __name__ == '__main__':
     unittest.main()

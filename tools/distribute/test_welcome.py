@@ -1,5 +1,6 @@
 """Tests for welcome.py (the welcome email for new subscribers)."""
 import datetime as dt, json, os, sys, tempfile, unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import welcome as w  # noqa: E402
@@ -13,9 +14,10 @@ class WelcomeTest(unittest.TestCase):
         s, b = w.load()
         self.assertTrue(any('Start here' in e for e in w.check(s, b.replace(w.START, 'https://theeconomicnode.com/research/'))))
 
-    def test_no_explorer_link_yet(self):
-        s, b = w.load()
-        self.assertTrue(any('explorer' in e for e in w.check(s, b + '\n[Map](https://theeconomicnode.com/explore/)\n')))
+    def test_no_explorer_link_before_launch(self):
+        with mock.patch.object(w, 'explorer_live', lambda root=None: False):
+            s, b = w.load()
+            self.assertTrue(any('explorer' in e for e in w.check(s, b + '\n[Map](https://theeconomicnode.com/explore/)\n')))
 
     def test_price_prediction_claim_refused(self):
         s, b = w.load()

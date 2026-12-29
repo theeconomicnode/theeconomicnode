@@ -88,6 +88,10 @@ Why: the 41 texts of the first answer pages took three rounds because they were 
 
 **A founder's wording vote becomes a rule the same day (founder, December 24, 2026: "when i vote on things like this or give instructions it should get implemented into voice or not ask me future questions, you should be self improving").** When he picks a wording or settles a style point, the agent that asked writes the choice and its reason here (or in `distribution/VOICE.md` for voice, the reviewer's brief when the reviewer raised it) in the same pass, as an edit to the operative line, and adds a decision-log row. Later cases of the same kind are decided by that rule without asking. He is asked only for a new kind of choice, with options and a recommendation.
 
+## New studies lead with the question (founder, December 28, 2026; going forward only)
+
+Studies that open on or after December 28, 2026 (a study whose opening date is earlier, or that is booked or already drafted, keeps its title) lead the title with the fundamental economic question, and the test mechanism goes in the subtitle. The same question is the study's `card_question`, and `card_takeaway` (about 30 words) is set with it, or the standard card is drawn instead of the question card (`tools/cards/README.md`); these checks are manual, `release_check.py` does not enforce them. The question must stay honest: the study speaks to it and does not claim to settle it. It must pass the newcomer title test and the evidence-words rule, and the finding sentence keeps its strict form unchanged. Title limits still apply: the headline and the `search_title` are each at most 60 characters (`tools/release_check.py` `TITLE_MAX`), so a long question cannot be rescued by a short search title; the question itself must fit. Confirmed by the founder ("do it"). Never retroactive: no published, booked or already-drafted title changes.
+
 ## "record" or "blockchain" in titles (read test, December 26, 2026)
 
 Two feeds of six search-style titles, 24 simulated newcomers per wording (12 per feed), three texts each way: the home search title, the "what can't it tell us" note title and the "which questions can the public record answer" note title. "Record" was tapped 10 times and "blockchain" 6; the reader's expectation matched the page 17 times against 12 (of 36). "Blockchain" was named as the word they could not picture by 8 to 10 of 12 readers on each title and was pictured as "computer code" or "a chain of computers"; "record" was pictured as a ledger or history, with some "hospital records" and "price history" reads. Rule: keep "record" ("Bitcoin's record", "public record") in titles and search titles; use "blockchain" only where a text defines it in the same clause. No title needed to change. Raw reads: project files status/record-vs-blockchain-dec26/.
@@ -134,6 +138,7 @@ For narrated videos, threads and posts. These are tips only: no check, gate, rea
 
 1. **Open on the finding or the change** (the 5-second moment), and **end on the strongest number**. No wind-down line after it.
 2. **In threads, join parts with "but" or "therefore"**, never "and then". Each post should follow from the one before it.
+2b. **In Shorts with more than one point, the same "but" or "therefore" link** (Dec 28, 2026): choose page sentences that follow from the one before; never reword one to add it. PLAYBOOK 12b has the pacing check (a visual change at least every 10 s) and the retention-overlay step.
 3. **In narrated videos, raise the question early and answer it at the end** (an open loop).
 
 4. **Keep one odd, true detail.** Pick the one specific fact from the data that a reader would repeat to a friend (a single number, date or comparison), and keep it in the text instead of a general statement.

@@ -147,6 +147,7 @@ export const TOOLS = [
     inputSchema: { type: 'object', properties: {
       study: str('Optional: a study address, slug or title words.'),
       evidence: { type: 'string', enum: ['any', 'confirmatory', 'exploratory', 'interpretive'], description: 'Default any.' },
+      evidence_status: { type: 'string', enum: ['protocol-tested', 'exploratory', 'interpretation', 'independently-reproduced', 'independently-replicated', 'challenged', 'corrected-or-withdrawn'], description: 'Derived evidence status. Outside values (reproduced, replicated, challenged) appear only once someone outside has checked a finding.' },
       query: str('Optional words the finding must relate to.') } },
   },
   {
@@ -221,7 +222,7 @@ const handlers = {
       question: p.question, finding: p.findingSentence, shortAnswer: p.shortAnswer, resultType: p.findingType, claimType: p.claimType,
       doesNotShow: p.doesNotShow, limitations: p.limitations || [], strongestAlternative: p.strongestAlternative || null,
       measure: p.measure, measures: (p.measures || []).map((u) => u.split('#')[1]),
-      findings: (p.findings || []).map(({ id, text, kind, status, evidence, url }) => ({ id, text, kind, status, evidence, url })),
+      findings: (p.findings || []).map(({ id, text, kind, status, evidence, evidenceStatus, url }) => ({ id, text, kind, status, evidence, evidenceStatus, url })),
       openQuestions: (p.openQuestions || []).map(({ text, url }) => ({ text, url })),
       related: p.related || [], connections: (p.connections || []).map(({ text, url, status }) => ({ text, url, status })),
       themes: p.themes, protocol: p.protocol, code: p.code, reviews: p.reviews, charts: p.charts,
@@ -235,8 +236,9 @@ const handlers = {
     let items = (await catalogue(env)).filter((p) => p.kind === 'study');
     if (a.study) items = [await resolveStudy(env, a.study)];
     let rows = items.flatMap((p) => (p.findings || []).map((f) => ({ study: p.name, studyUrl: p.url, id: f.id, text: f.text,
-      kind: f.kind, status: f.status, evidence: f.evidence, url: f.url, _s: p })));
+      kind: f.kind, status: f.status, evidence: f.evidence, evidenceStatus: f.evidenceStatus, url: f.url, _s: p })));
     if (a.evidence && a.evidence !== 'any') rows = rows.filter((r) => r.evidence === a.evidence);
+    if (a.evidence_status) rows = rows.filter((r) => r.evidenceStatus === a.evidence_status);
     if (a.query && String(a.query).trim()) {
       rows = rows.map((r) => [score(a.query, [[r.text, 3], [r._s.name, 1], [r._s.question, 1]]), r]).filter(([s]) => s > 0)
         .sort((x, y) => y[0] - x[0]).map(([, r]) => r);
@@ -372,7 +374,7 @@ export async function scanCsv(env, url, where, cursor, limit) {
   // Pre-filter on the raw line only for values a CSV writes unchanged (a quote is written doubled).
   const plain = where.filter(([, v]) => !v.includes('"'));
   const rows = [];
-  while (scanned < SCAN_BUDGET) {
+  while (scanned + CHUNK <= SCAN_BUDGET) {  // a chunk is cut back to a line start, so "scanned < budget" could fetch a third chunk
     const bytes = await readRange(env, url, pos, pos + CHUNK - 1);
     if (!bytes.length) return { columns, rows, next: null };
     const eof = bytes.length < CHUNK;

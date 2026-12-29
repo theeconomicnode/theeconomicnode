@@ -780,13 +780,15 @@ def main(argv):
     try:
         card = discovery_card(st, entry, url, ed, disc, os.path.join(a.study_dir, 'cards'))   # published with the study
     except (SystemExit, ImportError, OSError) as e:
-        print(f'discovery card not rendered ({e}); the post goes out as text')
+        print(f'discovery card not rendered ({e}); check.py will refuse the post until it has a picture (no text-only posts)')
     for i, x in enumerate(dparts):
         L += ['', '[[parts]]', f'text = {toml_str(x)}']
         if i == 0 and card:
             L += ['[[parts.images]]', 'file = "discovery.png"', f'alt = {toml_str(card)}', f'url = "{url}cards/discovery.png"']
-    for x in xd:
+    for i, x in enumerate(xd):
         L += ['', '[[variants.x.parts]]', f'text = {toml_str(x)}']
+        if i == 0 and card:   # no text-only posts (founder, December 28, 2026): X carries the card too
+            L += ['[[variants.x.parts.images]]', 'file = "discovery.png"', f'alt = {toml_str(card)}', f'url = "{url}cards/discovery.png"']
     made.append(write(a.queue, pid, L))
     if card:
         shutil.copy(os.path.join(a.study_dir, 'cards', 'discovery.png'), os.path.join(made[-1], 'discovery.png'))
