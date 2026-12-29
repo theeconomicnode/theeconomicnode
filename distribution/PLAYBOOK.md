@@ -363,6 +363,7 @@ Avatars, banners and post templates live in `static/brand/` and are made by `too
 - Scheduled times are in UTC in the post file (`scheduled = 2027-01-14T15:00:00Z`).
 
 - **Steady stream on each platform (founder, December 26, 2026: "all posts on same platform should have steady stream not two separate posts same time").** Two different posts never reach the same platform less than 2 hours apart (`publish.py` `PLATFORM_GAP_MINUTES`; founder, December 26, 2026: "Do 2 hours"; the mirrors have the same 2-hour gap). When two slots sit closer than that, or a late run finds several posts due, the earliest slot goes out and each later post waits for a later run. A thread's own parts still go out together, as one post. Do not move a reviewed post's `scheduled` time just to clear a gap (that changes the file and its review); the publisher spaces them. Book new slots at least 2 hours from another post on the same platform where you can.
+- **One YouTube upload a day (founder, December 29, 2026, card "Spread the queued, reviewed videos and posts into a steady daily stream").** `publish.py` `DAILY_CAP` lets one video a New York calendar day go to YouTube, in due order; the rest wait for the next day and are not re-dated (no review is lost). A video waiting only for its YouTube day is not skipped as expired for 7 days (instead of 72 hours).
 
 ## 11. Replies and challenges
 
