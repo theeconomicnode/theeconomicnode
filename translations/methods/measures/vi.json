@@ -324,8 +324,18 @@
   },
   {
    "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "<b>Giới thiệu bởi:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [Phí Bitcoin lấy đi bao nhiêu từ các khoản tiền nhỏ?]"
+  },
+  {
+   "kind": "text",
    "en": "Same dollar bands as size-class-output-usd, applied to whole transactions rather than single outputs.",
    "tr": "Cùng các dải đô la như size-class-output-usd, áp dụng cho toàn bộ giao dịch thay vì từng đầu ra."
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "Được dùng trong: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [Phí Bitcoin lấy đi bao nhiêu từ các khoản tiền nhỏ?]"
   },
   {
    "kind": "text",
@@ -424,6 +434,16 @@
   },
   {
    "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "<b>Giới thiệu bởi:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [Phí Bitcoin lấy đi bao nhiêu từ các khoản tiền nhỏ?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "Được dùng trong: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [Phí Bitcoin lấy đi bao nhiêu từ các khoản tiền nhỏ?]"
+  },
+  {
+   "kind": "text",
    "en": "High-fee share (fee of 1% or more)",
    "tr": "Tỷ lệ phí cao (phí từ 1% trở lên)"
   },
@@ -466,6 +486,16 @@
    "kind": "text",
    "en": "fee-burden (value-weighted rate)",
    "tr": "fee-burden (tỷ lệ có trọng số theo giá trị)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "<b>Giới thiệu bởi:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [Phí Bitcoin lấy đi bao nhiêu từ các khoản tiền nhỏ?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "Được dùng trong: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [Phí Bitcoin lấy đi bao nhiêu từ các khoản tiền nhỏ?]"
   },
   {
    "kind": "text",
@@ -1441,6 +1471,96 @@
    "kind": "text",
    "en": "Used in: <a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a>",
    "tr": "Được dùng trong: <a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a> [Một địa chỉ nhận bitcoin hai lần: giá trị theo đô la có khớp nhau không?]"
+  },
+  {
+   "kind": "text",
+   "en": "Small-transaction gap against own pre-surge trend",
+   "tr": "Chênh lệch của giao dịch nhỏ so với xu hướng riêng trước đợt phí tăng vọt"
+  },
+  {
+   "kind": "text",
+   "en": "<code>small-transaction-gap-own-trend</code> · version 1, January 2, 2027 · percent",
+   "tr": "<code>small-transaction-gap-own-trend</code> · phiên bản 1, ngày 2 tháng 1 năm 2027 · phần trăm"
+  },
+  {
+   "kind": "text",
+   "en": "For a fee surge ending in week e: the mean log weekly count of payment-shaped transactions (1 to 2 inputs, 1 to 2 non-OP_RETURN outputs, non-inscription, no OP_RETURN output) whose smallest output is under $20 in 2024 dollars, over weeks e+49 to e+56, minus the mean of a log-linear trend fitted to the 104 weeks before the surge began and extended to those weeks; reported as 100 x (exp(gap) - 1).",
+   "tr": "Với một đợt phí tăng vọt kết thúc ở tuần e: trung bình của logarit số giao dịch có dạng thanh toán mỗi tuần (1 đến 2 đầu vào, 1 đến 2 đầu ra không phải OP_RETURN, không phải inscription, không có đầu ra OP_RETURN) có đầu ra nhỏ nhất dưới 20 đô la tính theo đô la năm 2024, trên các tuần e+49 đến e+56, trừ đi trung bình của một xu hướng log-tuyến tính được khớp trên 104 tuần trước khi đợt tăng vọt bắt đầu và kéo dài sang các tuần đó; được báo cáo là 100 x (exp(chênh lệch) - 1)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> mean_{w in e+49..e+56} log n_small(w) - mean_{w in e+49..e+56} (a + b t_w), (a, b) fitted on the 104 weeks before the surge start",
+   "tr": "<b>Công thức:</b> mean_{w in e+49..e+56} log n_small(w) - mean_{w in e+49..e+56} (a + b t_w), (a, b) được khớp trên 104 tuần trước khi đợt tăng vọt bắt đầu"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Weekly counts; no denominator (log level against trend)",
+   "tr": "<b>Mẫu số:</b> Số đếm hằng tuần; không có mẫu số (mức logarit so với xu hướng)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Weekly, January 2015 to December 2026, every non-coinbase transaction outside the 1-in-100 discovery sample.",
+   "tr": "<b>Phạm vi:</b> Hằng tuần, từ tháng 1 năm 2015 đến tháng 12 năm 2026, mọi giao dịch không phải coinbase nằm ngoài mẫu khám phá 1 trên 100."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Trend extrapolation over 65 to 103 weeks; sensitive to the trend window; dollar bands move in sats with the price; a proxy for small-value activity, not payments or people.",
+   "tr": "<b>Hạn chế:</b> Ngoại suy xu hướng trên 65 đến 103 tuần; nhạy với cửa sổ xu hướng; các dải đô la di chuyển theo sats khi giá thay đổi; là một đại diện gần đúng cho hoạt động giá trị nhỏ, không phải thanh toán hay con người."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "<b>Giới thiệu bởi:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [Phí Bitcoin lấy đi bao nhiêu từ các khoản tiền nhỏ?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "Được dùng trong: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [Phí Bitcoin lấy đi bao nhiêu từ các khoản tiền nhỏ?]"
+  },
+  {
+   "kind": "text",
+   "en": "Small-to-large transaction count ratio change",
+   "tr": "Thay đổi tỷ số giữa số giao dịch nhỏ và số giao dịch lớn"
+  },
+  {
+   "kind": "text",
+   "en": "<code>small-transaction-gap-vs-large</code> · version 1, January 2, 2027 · percent",
+   "tr": "<code>small-transaction-gap-vs-large</code> · phiên bản 1, ngày 2 tháng 1 năm 2027 · phần trăm"
+  },
+  {
+   "kind": "text",
+   "en": "For a fee surge starting in week s and ending in week e: the mean over weeks e+49 to e+56 of log(under-$20 count / $1,000-or-more count) minus the same mean over the 13 weeks before s, for payment-shaped transactions valued by their smallest output in 2024 dollars; reported as 100 x (exp(change) - 1).",
+   "tr": "Với một đợt phí tăng vọt bắt đầu ở tuần s và kết thúc ở tuần e: trung bình trên các tuần e+49 đến e+56 của log(số giao dịch dưới 20 đô la / số giao dịch từ 1.000 đô la trở lên) trừ đi chính trung bình đó trên 13 tuần trước tuần s, đối với các giao dịch có dạng thanh toán được định giá theo đầu ra nhỏ nhất của chúng tính theo đô la năm 2024; được báo cáo là 100 x (exp(thay đổi) - 1)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> mean_{e+49..e+56} log(n_small/n_large) - mean_{s-13..s-1} log(n_small/n_large)",
+   "tr": "<b>Công thức:</b> mean_{e+49..e+56} log(n_small/n_large) - mean_{s-13..s-1} log(n_small/n_large)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Weekly count of payment-shaped transactions with smallest output $1,000 or more (2024 dollars)",
+   "tr": "<b>Mẫu số:</b> Số giao dịch có dạng thanh toán hằng tuần có đầu ra nhỏ nhất từ 1.000 đô la trở lên (đô la năm 2024)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Weekly, January 2015 to December 2026, every non-coinbase transaction outside the 1-in-100 discovery sample.",
+   "tr": "<b>Phạm vi:</b> Hằng tuần, từ tháng 1 năm 2015 đến tháng 12 năm 2026, mọi giao dịch không phải coinbase nằm ngoài mẫu khám phá 1 trên 100."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> The $1,000-or-more count is a moving reference, not an unaffected group; a ratio change is not a change in small counts alone; dollar bands shift with the price.",
+   "tr": "<b>Hạn chế:</b> Số giao dịch từ 1.000 đô la trở lên là một mốc tham chiếu di động, không phải một nhóm không bị ảnh hưởng; thay đổi tỷ số không phải là thay đổi chỉ ở số giao dịch nhỏ; các dải đô la dịch chuyển theo giá."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "<b>Giới thiệu bởi:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [Phí Bitcoin lấy đi bao nhiêu từ các khoản tiền nhỏ?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "Được dùng trong: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [Phí Bitcoin lấy đi bao nhiêu từ các khoản tiền nhỏ?]"
   }
  ]
 }
