@@ -490,16 +490,46 @@ def check_post(post, published=None):
 VIDEO_KEYS = {'file', 'title', 'alt', 'release', 'sha256', 'synthetic', 'mirror', 'youtube_from'}
 
 
-def release_asset(release, name):
-    """The media/<id>/episode.json entry for a video kept in a GitHub release (tools/media/make_media.py), or None."""
+def release_episode(release):
+    """The media/<id>/episode.json record whose current release this is, or None."""
     d = os.path.join(ROOT, 'media')
     for ep_id in (os.listdir(d) if os.path.isdir(d) else []):
         f = os.path.join(d, ep_id, 'episode.json')
         if os.path.isfile(f):
             ep = json.load(open(f, encoding='utf-8'))
             if ep.get('release') == release:
-                return ep.get('assets', {}).get(name)
+                return ep
     return None
+
+
+def release_asset(release, name):
+    """The entry of one file kept in a GitHub release (tools/media/make_media.py), or None."""
+    return ((release_episode(release) or {}).get('assets') or {}).get(name)
+
+
+def _seconds(clock):
+    n = 0
+    for x in clock.split(':'):
+        n = n * 60 + int(x)
+    return n
+
+
+def stale_video_text(post, vid):
+    """A narrated video that was made again has a new length and new chapter times; the post must state the new ones (outside
+    audit R3-03, Dec 29, 2026: a re-made video kept "1:54 long" for a 2:54 video). One second of rounding is allowed."""
+    ep = release_episode(vid['release']) or {}
+    v = ep.get('video') or {}
+    said, real = re.match(r'Narrated video, ([\d:]+) long\.', vid.get('alt') or ''), v.get('duration_s', ep.get('duration_s'))
+    E = []
+    if said and real and abs(_seconds(said[1]) - real) > 1.5:
+        E.append(f'video.alt says {said[1]} long, but the video is {int(real) // 60}:{int(real) % 60:02d} (it was made again): run package.py, or fix the text')
+    text = '\n'.join(p.get('text', '') for p in post.parts('youtube')) if 'youtube' in (post.platforms or []) else ''
+    if '\nChapters\n' in text:
+        have = [ln.split(' ', 1) for ln in text.split('\nChapters\n', 1)[1].splitlines() if re.match(r'[\d:]+ ', ln)]
+        want = v.get('chapters', ep.get('chapters', []))
+        if [t for _, t in have] != [t for _, t in want] or any(abs(_seconds(a) - b) > 1.5 for (a, _), (b, _) in zip(have, want)):
+            E.append('the chapters in the description are not those of the current video (it was made again): run package.py, or fix the text')
+    return E
 
 
 def check_video(post, vid):
@@ -530,6 +560,8 @@ def check_video(post, vid):
             E.append(f'video {f} is not listed in any media/<id>/episode.json with release {vid["release"]}')
         elif a.get('sha256') != vid.get('sha256'):
             E.append(f'video.sha256 does not match media episode.json for {vid["release"]}/{f}')
+        if majors_block(post):
+            E += stale_video_text(post, vid)
         if [p for p in post.platforms or [] if p != 'youtube']:
             E.append('a release (long-form) video goes to youtube only')
         if vid.get('synthetic') is not True:
@@ -820,6 +852,16 @@ def current_review(post):
 MAX_REVIEW_ROUNDS = 3
 
 
+# Founder, Dec 29, 2026: a valid major finding is fixed before a post or video goes out. So from this date's slots on, every major
+# has one of two endings: the text is fixed, or the finding is answered under "responses" with the reason it needs no change
+# (for example: the text is true, its plain reading is right and it passed the newcomer read). Earlier posts went out under the old rule.
+MAJORS_BLOCK_FROM = dt.datetime(2026, 12, 30, tzinfo=dt.timezone.utc)
+
+
+def majors_block(post):
+    return not isinstance(post.scheduled, dt.datetime) or post.scheduled >= MAJORS_BLOCK_FROM
+
+
 def open_criticals(rec):
     answered = (rec or {}).get('responses', {})
     return [x for x in (rec or {}).get('findings', []) if x.get('severity') == 'critical' and x.get('id') not in answered]
@@ -851,8 +893,8 @@ def review_round(post):
 def check_review(post):
     """The outside review (tools/distribute/review_posts.py). Founder decision, December 10, 2026: only a critical finding
     on the post's current text blocks it, until the post is fixed or the finding is answered under "responses" in
-    review.json. Critical includes a missing qualification that changes a finding's scope or population. Major and minor
-    findings are warnings the founder sees in the pull request; posts are not rewritten until every warning disappears."""
+    review.json. Critical includes a missing qualification that changes a finding's scope or population. Since December 29,
+    2026 an open major blocks too (MAJORS_BLOCK_FROM): fixed, or answered with a reason. Minor findings are warnings."""
     if not needs_review(post):
         return [], []
     f, rec = current_review(post)
@@ -867,10 +909,11 @@ def check_review(post):
             return [], [f'the outside review is of an earlier version of this post; {when}']
         return [], [f'no outside review yet ({when}; it is never sent unreviewed)']
     answered = rec.get('responses', {})
-    open_ = [x for x in rec.get('findings', []) if x.get('severity') == 'critical' and x['id'] not in answered]
+    open_ = [x for x in rec.get('findings', []) if x['id'] not in answered
+             and (x.get('severity') == 'critical' or x.get('severity') == 'major' and majors_block(post))]
     return ([f'outside review {x["id"]} ({x["severity"]}, rule {x.get("rule")}): {x.get("problem", "")[:160]}' for x in open_],
             [f'outside review {x["id"]} ({x["severity"]}): {x.get("problem", "")[:120]}' for x in rec.get('findings', [])
-             if x.get('severity') in ('major', 'minor') and x['id'] not in answered])
+             if x.get('severity') in ('major', 'minor') and x['id'] not in answered and x not in open_])
 
 
 # ---- mirrored platforms (TikTok, Instagram, Threads, Facebook via Buffer) -------------------------------------------

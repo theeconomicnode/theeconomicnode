@@ -341,6 +341,26 @@ def make(src, upload=True, video=True):
     return ep
 
 
+def package():
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'distribute'))
+    import package as P
+    return P
+
+
+def retime(text, ep, by_hand):
+    """The post's length and chapter lines from the new video (outside audit R3-03, Dec 29, 2026). Nothing else in the text
+    changes. A post edited by hand is left alone: check.py names what no longer fits."""
+    if by_hand:
+        return text
+    v = ep.get('video') or {}
+    text = re.sub(r'(?<=^alt = """Narrated video, )[\d:]+(?= long\.)', clock(v.get('duration_s', ep['duration_s'])), text, count=1, flags=re.M)
+    lines = '\n'.join(f'{clock(t)} {c}' for t, c in v.get('chapters', ep.get('chapters', [])))
+    text = re.sub(r'(?<=\n\nChapters\n)(?:[\d:]+ [^\n"]*\n?)+(?="""|\n)', lambda m: lines, text, count=1)
+    P = package()
+    body, sep, _ = text.rpartition(P.GEN_MARK)
+    return P.generated_text(body.splitlines()) if sep else text      # still a generated file: its mark follows its text
+
+
 def repoint_narrated_posts(ep):
     """A remade narration gets a new release name. Queued narrated YouTube posts for the same study still name the old
     release, which fails distribution/check.py on every branch (Dec 13, 2026, twice). Point them at the new one."""
@@ -355,6 +375,9 @@ def repoint_narrated_posts(ep):
         t = open(post, encoding='utf-8').read()
         u = re.sub(r'^release = "[^"]*"', f'release = "{ep["release"]}"', t, count=1, flags=re.M)
         u = re.sub(r'^sha256 = "[0-9a-f]{64}"', f'sha256 = "{v["sha256"]}"', u, count=1, flags=re.M)
+        when = re.search(r'^scheduled = (\S+)', t, flags=re.M)
+        if u != t and when and dt.datetime.fromisoformat(when[1].replace('Z', '+00:00')) > dt.datetime.now(dt.timezone.utc):
+            u = retime(u, ep, by_hand=package().hand_edited(post))
         if u != t:
             open(post, 'w', encoding='utf-8').write(u)
             print(f'repointed {os.path.relpath(post, ROOT)} to {ep["release"]}', file=sys.stderr)
