@@ -164,6 +164,14 @@ class ShortsLayout(unittest.TestCase):
         self.assertLessEqual(shorts.CONTENT_BOTTOM, caption_top)
         self.assertIn(f',{shorts.CAPTION_MARGIN_V},1', shorts.ass([(0, 1, 'x')]))
 
+    def test_pacing_check_flags_a_picture_that_stays_unchanged_over_ten_seconds(self):
+        # Dec 28, 2026: no static talking or static card for 10+ seconds (a warning, not a block; today's one-frame Shorts all trip it).
+        import shorts
+        long_sc = {'lines': [('word ' * 30, None)], 'outro': shorts.OUTRO}
+        short_sc = {'lines': [('three short words', None)], 'outro': shorts.OUTRO}
+        self.assertTrue(any('words and chart' in w for w in shorts.pacing_warnings(long_sc)))
+        self.assertEqual(shorts.pacing_warnings(short_sc), [])
+
     def test_the_chart_follows_the_words_and_stops_at_the_content_band(self):
         import shorts
         with tempfile.TemporaryDirectory() as d:

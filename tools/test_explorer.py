@@ -1,5 +1,6 @@
 """Tests for tools/explorer.py: which links the research explorer may draw, and when the page is built."""
 import json, os, shutil, sys, tempfile, unittest
+from unittest import mock
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import explorer as X
 
@@ -26,6 +27,11 @@ class Explorer(unittest.TestCase):
     def setUp(self): self.d = repo({'a1': TH, 'b2': TH})
     def tearDown(self): shutil.rmtree(self.d, ignore_errors=True)
 
+    def test_reaching_the_count_launches_nothing_without_the_founders_go(self):
+        os.environ.pop('TEN_EXPLORER_PREVIEW', None)
+        with mock.patch.object(X, 'LAUNCH_APPROVED', False):
+            self.assertFalse(X.live(20)); self.assertFalse(X.live(500)); self.assertEqual(X.card(X.LAUNCH_AT), '')
+
     def test_only_stated_and_untested_links_between_published_studies(self):
         edges = [{'source': 'a1', 'target': 'b2', 'type': 'provides_context', 'status': 'substantiated', 'explanation': 'Same bands.'},
                  {'source': 'a1', 'target': 'b2', 'type': 'possible_connection', 'status': 'untested', 'explanation': 'Is it the same change?'},
@@ -44,6 +50,17 @@ class Explorer(unittest.TestCase):
         edges = [{'source': 'a1', 'target': 'b2', 'type': 'provides_context', 'status': 'substantiated', 'explanation': 'Same bands.'}]
         self.assertEqual(X.data(self.d, S, {'nodes': NODES, 'edges': edges})['links'], [])  # b2 is not on the map
 
+    def test_map_label_replaces_the_name_and_keeps_the_page_title(self):
+        def label(m):
+            p = os.path.join(self.d, 'explorer-themes.json')
+            with open(p) as f: r = json.load(f)
+            with open(p, 'w') as f: json.dump(dict(r, map_labels=m), f)
+            return X.check(self.d, S, {'nodes': NODES, 'edges': []})
+        self.assertEqual(label({'a1': 'Is it so?'}), [])
+        d = X.data(self.d, S, {'nodes': NODES, 'edges': []})
+        self.assertEqual([(s['title'], s['page_title']) for s in d['studies']], [('Is it so?', 'A1'), ('B2', 'B2')])
+        self.assertEqual(len(label({'a1': 'A statement', 'c3': 'Not out yet?'})), 2)
+
     def test_theme_registry_is_enforced(self):
         shutil.rmtree(self.d); self.d = repo({'a1': TH, 'b2': TH}, {'a1': 'Velocity of money', 'c3': 'Made-up theme'})
         errs = X.check(self.d, S, {'nodes': NODES, 'edges': []})
@@ -52,23 +69,25 @@ class Explorer(unittest.TestCase):
         d = X.data(self.d, S, {'nodes': NODES, 'edges': []})
         self.assertEqual([(s['id'], s['idea']) for s in d['studies']], [('a1', 'Velocity of money')])
 
+    @mock.patch.object(X, 'LAUNCH_APPROVED', True)
     def test_shared_card_follows_the_launch_gate(self):
         os.environ.pop('TEN_EXPLORER_PREVIEW', None)
-        self.assertEqual(X.card(19), '')
-        c = X.card(20)
-        self.assertIn('Explore how our research connects', c); self.assertIn('href="/research/explore/"', c)
+        self.assertEqual(X.card(X.LAUNCH_AT - 1), '')
+        c = X.card(X.LAUNCH_AT)
+        self.assertIn('Our Bitcoin research map', c); self.assertIn('href="/research/explore/"', c)
         os.environ['TEN_EXPLORER_PREVIEW'] = '1'
         try: self.assertEqual(X.card(3), c)
         finally: os.environ.pop('TEN_EXPLORER_PREVIEW')
 
-    def test_page_waits_for_twenty_studies(self):
+    @mock.patch.object(X, 'LAUNCH_APPROVED', True)
+    def test_page_waits_for_the_launch_count(self):
         os.environ.pop('TEN_EXPLORER_PREVIEW', None)
-        self.assertFalse(X.live(5)); self.assertTrue(X.live(20))
+        self.assertFalse(X.live(5)); self.assertTrue(X.live(X.LAUNCH_AT))
         os.environ['TEN_EXPLORER_PREVIEW'] = '1'
         try: self.assertTrue(X.live(5))
         finally: os.environ.pop('TEN_EXPLORER_PREVIEW')
         page = X.body(self.d, S, {'nodes': NODES, 'edges': []})
-        self.assertIn('Link stated in a published study (solid)', page); self.assertNotIn('Tested link', page)
+        self.assertIn('One study explains the link', page); self.assertNotIn('Tested link', page)
         self.assertIn('<a href="/research/a1/">A1</a>', page)
 
 

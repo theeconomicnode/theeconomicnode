@@ -40,6 +40,7 @@ CAPTION_MARGIN_V = 400
 TARGET_S = 58          # estimated from words; YouTube treats vertical videos up to 3 minutes as Shorts
 TARGET_S_HOOK = 40     # studies with a published hook (study.json `hook`): video/audio audit Dec 20, 2026
 HARD_MAX_S = 90        # measured after synthesis
+MAX_STATIC_S = 10      # pacing check (founder, Dec 28, 2026): no picture on screen unchanged for more than about 10 s. Captions changing do not count.
 WPS = 2.6              # about 155 words a minute, the narration's pace
 RESULT = {'confirmed': 'Confirmed', 'confirmed-narrower': 'Confirmed, narrower than first stated', 'null': 'Null result',
           'inconclusive': 'Inconclusive'}
@@ -66,6 +67,19 @@ plain_line = N.plain_line   # kept as a module name: tests patch it
 
 def seconds(lines, outro=OUTRO):
     return sum(len(l.split()) for l in lines + [outro]) / WPS + 1.5 + 0.6 * len(lines)
+
+
+def static_spans(lines, outro):
+    """Pacing check: seconds each unchanged picture stays on screen, estimated from the words. Today a Short is one
+    frame (the words and chart) until the end card, so the first span is the whole spoken part; burned-in captions
+    change but are not a visual change. Returns [(label, seconds)]."""
+    spoken = seconds(lines, outro) - (len(outro.split()) / WPS + 0.6)
+    return [('words and chart', round(spoken, 1)), ('end card', round(len(outro.split()) / WPS + 0.6, 1))]
+
+
+def pacing_warnings(sc):
+    return [f'{lbl}: about {s:.0f} s with no visual change (over {MAX_STATIC_S} s)'
+            for lbl, s in static_spans([x for x, _ in sc['lines']], sc.get('outro', OUTRO)) if s > MAX_STATIC_S]
 
 
 def scripts(sj, page_text):
@@ -261,7 +275,10 @@ def main(argv):
             print(f'## {sc["heading"]} (about {sc["estimate_s"]:.0f} s)')
             for x, s in sc['lines']:
                 print(f'- {x}\n    support: {s}')
-            print(f'- {sc.get("outro", OUTRO)}\n')
+            print(f'- {sc.get("outro", OUTRO)}')
+            for w in pacing_warnings(sc):
+                print(f'  WARN pacing: {w}')
+            print()
         return 0
     make(argv[1], argv[2])
     return 0
