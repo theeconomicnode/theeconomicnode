@@ -1,43 +1,51 @@
 {
  "post": "2026-12-26-would-new-bitcoin-signatures-cost-more-than-small-coins-hold-bank-small-amount-fee",
- "post_sha256": "483c5c4786c575dff17db1052940582f9371ab3ad3c2973eb7277b6613faffbb",
+ "post_sha256": "401ed6001b890705ef0ee5fa448cb2cbe1372739bfbee092ade2f3b8f80fcf18",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "5b17414d84a9dc5678263232ec98b7334a5e14b81a0db9c86479c201c9eaf177",
+ "source_sha256": "1c374dd82d440da3b9c16b050c008c434919d530512d7f164591cc81b25fed6b",
  "source_sent": true,
- "reviewed_with": 5,
- "cost_usd": 0.0061,
+ "reviewed_with": 1,
+ "cost_usd": 0.0487,
  "usage": {
-  "prompt_tokens": 31371,
-  "completion_tokens": 5940,
-  "total_tokens": 37311,
+  "prompt_tokens": 28963,
+  "completion_tokens": 3949,
+  "total_tokens": 32912,
   "prompt_tokens_details": {
    "cached_tokens": 9583,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4904,
+   "reasoning_tokens": 3583,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The fee figures are supported, but the dollar amount needs context for a cold reader.",
+ "verdict": "Hold for correction: the post attributes the modeled whole-transaction fees to the signatures themselves.",
  "findings": [
   {
    "id": "F1",
+   "severity": "critical",
+   "rule": 1,
+   "where": "bluesky, nostr and x part 1",
+   "problem": "“one in use costs about 3%, a bigger one about 23%” attributes the percentages to the signatures. They are the modeled fees for a whole transaction using each signature type.",
+   "fix": "Replace the sentence with: “For a small recorded amount, the fee is about 3% with one in use and 23% with a bigger one.”"
+  },
+  {
+   "id": "F2",
    "severity": "major",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“On $10.82” does not explain what the amount represents. It is a recorded amount used in the model.",
-   "fix": "Replace “On $10.82” with “On a small recorded amount”."
+   "rule": 2,
+   "where": "bluesky, nostr and x part 1",
+   "problem": "“a bigger one” does not say that the larger signature is a draft rather than a type in use on Bitcoin.",
+   "fix": "Replace “a bigger one” with “a bigger draft”."
   }
  ],
  "could_not_verify": [
-  "The image itself was not supplied, so its source line, units, dates and caption cannot be checked."
+  "The image itself was not supplied, so its chart labels, source line, date range and caption cannot be checked; only the alt text was supplied."
  ],
  "responses": {}
 }
