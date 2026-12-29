@@ -75,15 +75,16 @@ def readme(sj, d):
     L = [f'# {sj["title"]} (v{sj["version"]})', '',
          f'A study by {S["name"]}. The page for readers, with the DOI of every version: {url}']
     L += ['', '## Rerun the published tables and charts', '',
-          'From this folder:', '', '    mkdir -p rerun && python3 -I code/rebuild.py rerun/', '',
-          f'This reads the files in `data/` and writes {len(files)} file{"" if len(files) == 1 else "s"} into `rerun/`. '
+          'From this folder:', '', '    mkdir -p /tmp/rerun && TZ=UTC SOURCE_DATE_EPOCH=0 python3 -I -B code/rebuild.py /tmp/rerun', '',
+          f'This reads the files in `data/` and writes {len(files)} file{"" if len(files) == 1 else "s"} into `/tmp/rerun`, a folder outside the package '
+          '(a file added inside the package would no longer match its signed list of files). '
           'Each one should be identical, byte for byte, to the file of the same name in `outputs/`:', '']
     L += [f'- `{f}`' for f in files]
     L += ['',
           ('It needs Python 3 and the packages pinned in `code/requirements.txt`.' if pins else
            'It needs Python 3 and nothing else: no packages to install and no internet connection.'),
-          'Our own checks run it with these settings, which keep the output stable: `PYTHONHASHSEED=0 TZ=UTC SOURCE_DATE_EPOCH=0`.',
-          'To compare the two folders: `diff -r outputs rerun`. No output means every file matches.', '',
+          'This is how our own checks run it on every change to the site (`tools/rebuild_check.py` in the public repository).',
+          'To compare the two folders: `diff -r outputs /tmp/rerun`. No output means every file matches.', '',
           '## What a rerun checks, and what it does not', '',
           'It checks that the published tables and charts follow from the data files in this package.',
           'It does not repeat the first step, which read Bitcoin\'s full record on our own node to produce those data files. '
