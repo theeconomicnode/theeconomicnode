@@ -101,6 +101,10 @@ HAND = {
   'The article was rewritten in shorter sentences with a new opening and a new one-sentence finding that names the period and the size limit, and the dollar is drawn in blue in every chart.',
   'Wording, chart presentation and added method detail. No number, finding or conclusion changed.'),
 
+ ('bitcoin-fees-weigh-most-on-small-transactions', 1): (
+  'One statement was added to the research outcome and to the limits. The 2020-07 label of "shortfall" depends on a statistics setting the plan left open. '
+  'With the setting we used, the label is shortfall. With the more common setting, the same data give "material shortfall". The label for 2023-24 is the same under both.',
+  'One added statement. No number, label or finding changed.'),
  ('does-anyone-price-in-bitcoin', 18): (
   'The answer to "Will these numbers change?" said a weekly check compares them with newer blocks. No such check runs on this study yet. '
   'The answer now says we plan to compare them with newer blocks, and that any change would be published as a new, dated version with the original kept.',
