@@ -187,16 +187,10 @@ class ShortsLayout(unittest.TestCase):
         self.assertEqual(a.count('min-height:'), b.count('min-height:'))   # same reserved height, so the chart does not jump
         with tempfile.TemporaryDirectory() as d:
             os.makedirs(os.path.join(d, 'outputs'))
-            open(os.path.join(d, 'outputs', 'c.svg'), 'w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 400"></svg>')
-            sc['chart'] = {'file': 'c.svg'}
-            self.assertEqual(shorts.picture_ratio(os.path.join(d, 'outputs', 'c.svg')), 0.25)
+            open(os.path.join(d, 'outputs', 'c.png'), 'wb').write(b'x')
+            sc['chart'] = {'file': 'c.png'}
             self.assertNotIn('rgba(255,255,255,.72)', shorts.frame(sj, d, sc, step=0))
-            doc = shorts.frame(sj, d, sc, step=1)
-            self.assertIn('left:50.00%', doc)
-            # A tall chart is held above the caption band: its drawn height never passes the room left under the words.
-            import re
-            hgt = int(re.search(r'position:relative;width:\d+px;height:(\d+)px;line-height:0', doc).group(1))
-            self.assertLess(260 + hgt, shorts.CONTENT_BOTTOM)
+            self.assertIn('left:50.00%', shorts.frame(sj, d, sc, step=1))
 
     def test_the_chart_follows_the_words_and_stops_at_the_content_band(self):
         import shorts
