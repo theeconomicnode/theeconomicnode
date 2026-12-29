@@ -98,7 +98,7 @@ CARD_TITLE = 'Our Bitcoin research map'
 CARD_TEXT = ('See which of our published studies link to each other, why, and which questions between them we have '
              'not tested yet.')
 CARD_GO = 'Open the map'
-RING = 'The ringed dot is this study.'
+RING = 'Each dot is a study. The one with a ring is the study you are reading.'
 
 
 def card(root, S, graph, n_published):

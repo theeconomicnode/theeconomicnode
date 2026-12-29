@@ -123,7 +123,7 @@ class Explorer(unittest.TestCase):
         page = X.CARD_MARK + '<ul></ul>' + '<!--map:next:a1-->'
         self.assertEqual(X.localize(page, d, None), '<ul></ul>')
         out = X.localize(page, d, {X.CARD_TITLE: 'Mapa', 'See how.': 'Vea.'})
-        self.assertIn('Mapa</h2>', out); self.assertIn('<h3>Vea.</h3><p>Open it. The ringed dot is this study.</p>', out)
+        self.assertIn('Mapa</h2>', out); self.assertIn('<h3>Vea.</h3><p>Open it. Each dot is a study. The one with a ring is the study you are reading.</p>', out)
         self.assertEqual(out.count('class="me"'), 1)   # only the study page's card rings a study
         home = X.localize_home('<main><section class="tr-group" data-group="research">x</section><h2>y</h2></main>', d, {X.CARD_TITLE: 'Mapa'})
         self.assertLess(home.index('</section>'), home.index('mapcard')); self.assertLess(home.index('mapcard'), home.index('<h2>y'))
