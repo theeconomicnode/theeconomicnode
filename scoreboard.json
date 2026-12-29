@@ -62,6 +62,11 @@
    "freeze": "3daa47b8",
    "data": "holdout",
    "freeze_note": "Stamped on Bitcoin (block time) before the run. Addresses were split into two groups by a code computed from each address's script (its locking rule). The tests were chosen after exploring one group, and the run used the other, over the same years."
+  },
+  "bitcoin-fees-weigh-most-on-small-transactions": {
+   "freeze": "2619bd38",
+   "data": "explored",
+   "freeze_note": "Frozen in our own record and stamped on Bitcoin about ten hours later; the run came the next day. The test confirms a pattern first seen in a small sample of the same years, scored on nearly all the rest, so it is not a test on data we had not examined."
   }
  },
  "entries": [
@@ -321,6 +326,34 @@
    "expected": "In the same kind of pairs, matches in the bitcoin amount (within 0.5%), above the chance baseline, would be less common in 2024–26 than in 2011–15.",
    "rule": "Supported if the lower end of the likely range for the fall is at least 5 percentage points. Contradicted if the upper end is below 2.5 points. Otherwise not settled.",
    "happened": "24.37 points lower (likely range 23.79 to 24.94).",
+   "result": "held"
+  },
+  {
+   "study": "bitcoin-fees-weigh-most-on-small-transactions",
+   "expected": "Bitcoin fees would be much less than proportional to the value sent: a fee-to-value elasticity below 0.5 in every year from 2017 to 2026.",
+   "rule": "Supported if the upper end of the likely range is below 0.5 in every year. Contradicted if the lower end is at or above 0.5 in any year.",
+   "happened": "Every year was below 0.5, from 0.08 in 2017 to 0.32 in 2026 (likely range for 2026 0.30 to 0.33).",
+   "result": "held"
+  },
+  {
+   "study": "bitcoin-fees-weigh-most-on-small-transactions",
+   "expected": "In the typical transaction, most of the small rise of fee with value would come from the fee rate, not from the transaction's size.",
+   "rule": "Supported if the lower end of the likely range for the fee-rate share is at least 0.5. Contradicted if the upper end is below 0.5.",
+   "happened": "The fee-rate share was 0.72 (likely range 0.71 to 0.73).",
+   "result": "held"
+  },
+  {
+   "study": "bitcoin-fees-weigh-most-on-small-transactions",
+   "expected": "Transaction size would account for most of the gap in average fee between large and small transactions.",
+   "rule": "Supported if the lower end of the likely range for the size share is at least 0.5. Contradicted if the upper end is below 0.5. An operational comparison, not an exact split.",
+   "happened": "The size share was 0.80 (likely range 0.79 to 0.82).",
+   "result": "held"
+  },
+  {
+   "study": "bitcoin-fees-weigh-most-on-small-transactions",
+   "expected": "From 2024, counting data-carrying transactions would change the small-transaction share by at least 10 percentage points in every year.",
+   "rule": "Supported if the lower end of the likely range is at least 10 points in every year from 2024. Contradicted if the upper end is below 10 in any year.",
+   "happened": "The change was 22.1, 13.2 and 30.9 points in 2024, 2025 and 2026 (lowest likely-range end 10.9).",
    "result": "held"
   }
  ],
