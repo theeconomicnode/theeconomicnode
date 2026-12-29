@@ -56,8 +56,12 @@ def collect(state):
             urls = rec.get('urls') or []
             if rec.get('status') == 'posted' and urls and str(urls[0]).startswith('https://'):
                 out.setdefault(pid, {})[fn[:-5]] = urls[0]
-                if fn == 'youtube.json' and rec.get('recorded_at'):
-                    out[pid]['youtube_at'] = str(rec['recorded_at'])[:10]   # the day it went out, for build.shared_line
+                if fn == 'youtube.json':
+                    # The day it went out, for build.shared_line. recorded_at can move when a record is written again
+                    # (publish.py), so the earliest of the dates the record carries is used.
+                    days = [str(rec[k])[:10] for k in ('sent_at', 'scheduled', 'recorded_at') if rec.get(k)]
+                    if days:
+                        out[pid]['youtube_at'] = min(days)
     return out
 
 

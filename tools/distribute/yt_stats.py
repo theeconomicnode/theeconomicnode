@@ -106,7 +106,11 @@ def collect(recs, env=os.environ, get=None, token=None, today=None):
         r['yt'] = {}
     for i in range(0, len(ids), 50):
         chunk = ids[i:i + 50]
-        res = get(DATA, {'part': 'statistics,contentDetails', 'id': ','.join(chunk), 'maxResults': 50}, tok)
+        try:
+            res = get(DATA, {'part': 'statistics,contentDetails', 'id': ','.join(chunk), 'maxResults': 50}, tok)
+        except Exception as e:
+            notes.append(f'Public view counts could not be read ({type(e).__name__}).')
+            res = {}
         for it in res.get('items', []):
             s = it.get('statistics', {})
             by_id[it['id']]['yt'].update({'public_views': int(s.get('viewCount', 0)), 'likes': int(s.get('likeCount', 0)),
@@ -115,8 +119,12 @@ def collect(recs, env=os.environ, get=None, token=None, today=None):
     base = {'ids': 'channel==MINE', 'startDate': start, 'endDate': end}
     for i in range(0, len(ids), 50):
         chunk = ids[i:i + 50]
-        res = get(REPORTS, {**base, 'dimensions': 'video', 'filters': 'video==' + ','.join(chunk), 'maxResults': 200,
-                            'metrics': 'views,averageViewDuration,averageViewPercentage'}, tok)
+        try:
+            res = get(REPORTS, {**base, 'dimensions': 'video', 'filters': 'video==' + ','.join(chunk), 'maxResults': 200,
+                                'sort': '-views', 'metrics': 'views,averageViewDuration,averageViewPercentage'}, tok)
+        except Exception as e:
+            notes.append(f'Seconds and percentage watched could not be read ({type(e).__name__}).')
+            res = {}
         for row in rows(res):
             if row.get('video') in by_id:
                 by_id[row['video']]['yt'].update({'views': row.get('views'), 'avg_seconds': row.get('averageViewDuration'),
@@ -134,8 +142,8 @@ def collect(recs, env=os.environ, get=None, token=None, today=None):
                              'they are in YouTube Studio.')
     failed = 0
     for vid, r in by_id.items():
-        if not r['yt'].get('views'):
-            continue                      # no views in the window: YouTube has no curve to give
+        if not (r['yt'].get('views') or r['yt'].get('public_views')):
+            continue                      # no views: YouTube has no curve to give
         try:
             res = get(REPORTS, {**base, 'dimensions': 'elapsedVideoTimeRatio', 'filters': f'video=={vid}',
                                 'metrics': 'audienceWatchRatio'}, tok)
@@ -169,9 +177,13 @@ def section(recs, extra=None, connected=True):
     if not connected:
         return L + ['Not connected: YOUTUBE_ANALYTICS_REFRESH_TOKEN is not set for this workflow (distribution/SETUP.md, '
                     'YouTube, "Read-only numbers"). Until then this report has no YouTube views or retention.', '']
+    extra = extra or {}
     got = [r for r in recs if r.get('yt')]
     if not got:
-        return L + ['No YouTube videos with numbers in the last 90 days.', '']
+        L += ['No YouTube videos with numbers in the last 90 days.']
+        for n in extra.get('notes', []):
+            L += ['', n]
+        return L + ['']
     L += ['Per video, last 90 days. "Still watching" is the share of a video\'s viewers still there at that point of its '
           'length; it can pass 100% early in a Short, because Shorts loop. "Half had left by" is the first point where '
           'fewer than half were still watching. Use: pacing and openings of later videos only. With few views a row is noise.', '',
@@ -190,7 +202,6 @@ def section(recs, extra=None, connected=True):
                  f'{_pct(y.get("avg_percent"), True)} | ' + ' | '.join(_pct(ret.get(str(p))) for p in POINTS)
                  + f' | {half_txt} | {y.get("impressions", "") if y.get("impressions") is not None else ""} | '
                  f'{_pct(y.get("ctr"), True) if y.get("ctr") is not None else ""} |')
-    extra = extra or {}
     if extra.get('sources'):
         tot = sum(v for _, v in extra['sources']) or 1
         L += ['', '### Where views came from (whole channel, last 90 days)', '', '| Source | Views | Share |', '|---|---|---|']

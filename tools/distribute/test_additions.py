@@ -697,7 +697,7 @@ def test_watch_line_skips_a_video_older_than_the_latest_correction():
     slug = 'which-currencies-do-bitcoin-amounts-round-to'   # corrected December 28, 2026
     with tempfile.TemporaryDirectory() as d:
         p = os.path.join(d, 'shared.json')
-        for day, want in (('2026-12-23', False), ('2026-12-30', True)):
+        for day, want in (('2026-12-23', False), ('2026-12-28', False), ('2026-12-30', True)):
             json.dump({f'2026-12-19-{slug}-narrated-v2': {'youtube': 'https://www.youtube.com/watch?v=x', 'youtube_at': day}},
                       open(p, 'w'))
             with mock.patch.dict(os.environ, {'SHARED_FILE': p}):
@@ -765,3 +765,11 @@ class YouTubeNumbers(unittest.TestCase):
         import metrics
         text = metrics.report([], '2026-12-29', None, None)
         self.assertIn('Not connected', text)
+
+    def test_a_failed_read_keeps_its_note(self):
+        text = '\n'.join(self.yt.section([self.rec], {'sources': [], 'notes': ['YouTube could not be read this week (X).']}))
+        self.assertIn('could not be read', text)
+        def boom(url, params, tok):
+            raise RuntimeError('403')
+        extra = self.yt.collect([self.rec], get=boom, token='t', today=dt.date(2026, 12, 29))
+        self.assertTrue(extra['notes'])

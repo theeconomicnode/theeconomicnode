@@ -3066,9 +3066,10 @@ def shared_line(slug):
         # A re-made video carries a version tail on its id ("-narrated-v2"); the newest one with a link wins.
         pat = re.compile(r'-' + re.escape(slug) + r'-' + re.escape(suffix) + r'(-v\d+)?$')
         hits = sorted(k for k in recs if pat.search(k) and recs[k].get('youtube')
-                      and str(recs[k].get('youtube_at') or '') >= corrected)
+                      and str(recs[k].get('youtube_at') or '') > corrected)
         return recs[hits[-1]] if hits else {}
-    # A video made before the study's latest correction reads the old wording aloud, so it gets no link: the page
+    # A video made before the study's latest correction (or on the same day: the dates carry no hour) reads the old
+    # wording aloud, so it gets no link: the page
     # never sends a reader to a superseded text (founder, Dec 29, 2026; corrections program of Dec 28, 2026).
     try:
         log = json.load(open(os.path.join(ROOT, 'studies', slug, 'study.json'), encoding='utf-8')).get('changelog') or []
