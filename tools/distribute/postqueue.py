@@ -507,6 +507,12 @@ def release_asset(release, name):
     return ((release_episode(release) or {}).get('assets') or {}).get(name)
 
 
+def can_still_send(post, now=None):
+    """False once a video's slot is more than 7 days past: it was sent or has expired (publish.py), so its text is only a record."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    return not isinstance(post.scheduled, dt.datetime) or now - post.scheduled <= dt.timedelta(days=7)
+
+
 def _seconds(clock):
     n = 0
     for x in clock.split(':'):
@@ -523,10 +529,12 @@ def stale_video_text(post, vid):
     E = []
     if said and real and abs(_seconds(said[1]) - real) > 1.5:
         E.append(f'video.alt says {said[1]} long, but the video is {int(real) // 60}:{int(real) % 60:02d} (it was made again): run package.py, or fix the text')
-    text = '\n'.join(p.get('text', '') for p in post.parts('youtube')) if 'youtube' in (post.platforms or []) else ''
-    if '\nChapters\n' in text:
-        have = [ln.split(' ', 1) for ln in text.split('\nChapters\n', 1)[1].splitlines() if re.match(r'[\d:]+ ', ln)]
+    if 'youtube' in (post.platforms or []):
+        text = '\n'.join(p.get('text', '') for p in post.parts('youtube'))
+        have = [ln.split(' ', 1) for ln in text.partition('\nChapters\n')[2].splitlines() if re.match(r'[\d:]+ ', ln)]
         want = v.get('chapters', ep.get('chapters', []))
+        if len(want) < 3 or '\nChapters\n' not in text:      # package.py lists three chapters or more; a post may leave them out
+            want = []
         if [t for _, t in have] != [t for _, t in want] or any(abs(_seconds(a) - b) > 1.5 for (a, _), (b, _) in zip(have, want)):
             E.append('the chapters in the description are not those of the current video (it was made again): run package.py, or fix the text')
     return E
@@ -560,7 +568,7 @@ def check_video(post, vid):
             E.append(f'video {f} is not listed in any media/<id>/episode.json with release {vid["release"]}')
         elif a.get('sha256') != vid.get('sha256'):
             E.append(f'video.sha256 does not match media episode.json for {vid["release"]}/{f}')
-        if majors_block(post):
+        if can_still_send(post) and majors_block(post):      # from Dec 30 on; earlier ones are out
             E += stale_video_text(post, vid)
         if [p for p in post.platforms or [] if p != 'youtube']:
             E.append('a release (long-form) video goes to youtube only')
@@ -846,7 +854,7 @@ def current_review(post):
 
 
 # Founder, Dec 19, 2026 (release-process audit item 2): at most three outside-review rounds per post, as for translations.
-# A round is a review of a new version made after the previous version had an open critical finding. After the third,
+# A round is a review of a new version made after the previous version had an open finding that blocks. After the third,
 # the post is not reviewed again: the writer holds it (distribution/held/ with the reason) or asks the coordinator,
 # instead of looping against its send time. #6's thread took seven rounds on Dec 19, 2026.
 MAX_REVIEW_ROUNDS = 3
@@ -862,9 +870,11 @@ def majors_block(post):
     return not isinstance(post.scheduled, dt.datetime) or post.scheduled >= MAJORS_BLOCK_FROM
 
 
-def open_criticals(rec):
+def open_blocking(rec, post):
+    """Findings that stop the post: not answered, and critical (or major, where majors block)."""
     answered = (rec or {}).get('responses', {})
-    return [x for x in (rec or {}).get('findings', []) if x.get('severity') == 'critical' and x.get('id') not in answered]
+    levels = ('critical', 'major') if majors_block(post) else ('critical',)
+    return [x for x in (rec or {}).get('findings', []) if x.get('severity') in levels and x.get('id') not in answered]
 
 
 def latest_review(post):
@@ -887,7 +897,7 @@ def review_round(post):
         return 1
     if prev.get('post_sha256') == hashlib.sha256(open(post.path, 'rb').read()).hexdigest():
         return prev.get('round', 1)
-    return prev.get('round', 1) + 1 if open_criticals(prev) else 1
+    return prev.get('round', 1) + 1 if open_blocking(prev, post) else 1
 
 
 def check_review(post):
@@ -903,14 +913,13 @@ def check_review(post):
                 if not in_review_window(post) else 'the nightly review workflow reviews it')
         if review_files(post):
             if review_round(post) > MAX_REVIEW_ROUNDS:
-                return [f'REVIEW ROUND CAP: {MAX_REVIEW_ROUNDS} outside-review rounds ended with an open critical finding, '
+                return [f'REVIEW ROUND CAP: {MAX_REVIEW_ROUNDS} outside-review rounds ended with a finding still open, '
                             'so this version is not reviewed again and is never sent; hold the post (distribution/held/, '
                             'with the reason) or ask the coordinator (founder, Dec 19, 2026)'], []
             return [], [f'the outside review is of an earlier version of this post; {when}']
         return [], [f'no outside review yet ({when}; it is never sent unreviewed)']
     answered = rec.get('responses', {})
-    open_ = [x for x in rec.get('findings', []) if x['id'] not in answered
-             and (x.get('severity') == 'critical' or x.get('severity') == 'major' and majors_block(post))]
+    open_ = open_blocking(rec, post)
     return ([f'outside review {x["id"]} ({x["severity"]}, rule {x.get("rule")}): {x.get("problem", "")[:160]}' for x in open_],
             [f'outside review {x["id"]} ({x["severity"]}): {x.get("problem", "")[:120]}' for x in rec.get('findings', [])
              if x.get('severity') in ('major', 'minor') and x['id'] not in answered and x not in open_])

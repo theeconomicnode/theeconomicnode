@@ -578,16 +578,23 @@ class PostReviewBatchTests(unittest.TestCase):
                 self.assertEqual(rec['round'], 1); self.assertTrue(rec['reviewed_at'].endswith('Z'))
                 os.remove(os.path.join(d, 'review.json')); RP.main(['--batch']); RP._SOURCE_SHA.clear()
                 with mock.patch.object(RP, 'source_text', lambda p: 'a corrected source'):
-                    RP.main(['--collect'])
+                    self.assertEqual(rec['findings'][0]['severity'], 'minor'); RP.main(['--collect'])
                     self.assertFalse(os.path.isfile(RP.STATE)); self.assertFalse(os.path.isfile(os.path.join(d, 'review.json')))
                     self.assertEqual([p.id for p in RP.todo(q.load_all()[0])], ['p'])
                 RP._SOURCE_SHA.clear()
+
+    def test_a_new_doi_does_not_throw_a_review_away(self):
+        import review_posts as RP
+        src = lambda doi, claim='c': lambda p: f'===== PAGE TEXT (x) =====\n{claim} {doi}\n\n===== study.json =====\n' + json.dumps({'title': claim, 'zenodo_doi': doi})
+        def h(f):
+            with mock.patch.object(RP, 'source_text', f): return RP.claims_sha(None)
+        self.assertEqual(h(src('10.5281/zenodo.1')), h(src('10.5281/zenodo.22'))); self.assertNotEqual(h(src('')), h(src('', 'other')))
 
     def test_the_writer_counts_rounds_and_the_scheduler_stops_at_three(self):
         import review_posts as RP
         with tempfile.TemporaryDirectory() as root:
             queue = os.path.join(root, 'queue'); d = os.path.join(queue, 'p'); os.makedirs(d); orig = q.load_all
-            bad = {'findings': [{'severity': 'critical', 'problem': 'x'}]}
+            bad = {'findings': [{'severity': 'major', 'problem': 'x'}]}
             def version(n):
                 open(os.path.join(d, 'post.toml'), 'w').write(f'id = "p"\nkind = "study"\nscheduled = 2027-01-14T15:00:00Z\nplatforms = ["bluesky"]\n'
                                                               f'source = "https://theeconomicnode.com/research/s/"\n\n[[parts]]\ntext = "v{n}"\n')
@@ -622,20 +629,34 @@ class RemadeVideoTests(unittest.TestCase):
         sys.path.insert(0, os.path.join(HERE, '..', 'media'))
         import make_media as M
         ep = {'release': 'new', 'source': 'studies/s/x', 'duration_s': 900, 'assets': {'video.mp4': {'sha256': 'b' * 64}},
-              'video': {'duration_s': 174.29, 'chapters': [[0, 'Introduction'], [75.2, 'In 30 seconds'], [146.9, 'About']]}}
+              'video': {'duration_s': 174.29, 'chapters': [[0, 'Introduction'], [75.2, 'In 30 seconds'], [146.9, 'About "it"']]}}
         lines = lambda when: ['id = "p-s-narrated"', f'scheduled = {when}', '[video]', 'release = "old"', f'sha256 = "{"a" * 64}"',
-                              'alt = """Narrated video, 1:54 long. A voice reads."""', '', '[[parts]]', 'text = """Lead.', '', 'Chapters', '0:00 Introduction', '1:26 About"""']
+                              'alt = """Narrated video, 1:54 long. A voice reads."""', '', '[[parts]]', 'text = """Lead.', '', 'Chapters', '0:00 Introduction', '0:40 What "fee" means', '1:26 About"""']
         for when, edit, moves in (('2099-01-01T15:00:00Z', False, True), ('2099-01-01T15:00:00Z', True, False), ('2020-01-01T15:00:00Z', False, False)):
             with tempfile.TemporaryDirectory() as root:
                 d = os.path.join(root, 'distribution', 'queue', 'p-s-narrated'); os.makedirs(d); f = os.path.join(d, 'post.toml')
                 text = P.generated_text(lines(when)); open(f, 'w').write(text.replace('Lead.', 'My lead.') if edit else text)
                 with mock.patch.object(M, 'ROOT', root), mock.patch.object(M, 'package', lambda: P): M.repoint_narrated_posts(ep)
                 t = open(f).read(); self.assertIn('release = "new"', t); self.assertIn('b' * 64, t)
-                self.assertEqual('2:54 long' in t, moves); self.assertEqual('0:00 Introduction\n1:15 In 30 seconds\n2:26 About"""\n' in t, moves)
+                self.assertEqual('2:54 long' in t, moves); self.assertEqual('0:00 Introduction\n1:15 In 30 seconds\n2:26 About "it"' in t, moves)
                 if moves: self.assertFalse(P.hand_edited(f)); self.assertNotIn('1:26', t)
                 import tomllib; vid = {**tomllib.loads(t)['video'], 'alt': tomllib.loads(t)['video']['alt']}
                 post = q.Post(f, {**tomllib.loads(t), 'platforms': ['youtube']})
                 with mock.patch.object(q, 'release_episode', return_value=ep): self.assertEqual(len(q.stale_video_text(post, vid)), 0 if moves else 2)
+                self.assertEqual(q.can_still_send(post), when > '2026')
+                two = {**ep, 'video': {**ep['video'], 'chapters': ep['video']['chapters'][:2]}}
+                if moves: self.assertNotIn('Chapters', M.retime(t, two, False)); tomllib.loads(M.retime(t, two, False))
+
+    def test_the_reading_moves_with_the_chapter_times_only(self):
+        sys.path.insert(0, os.path.join(HERE, '..', 'media')); sys.path.insert(0, os.path.join(HERE, '..', 'reader_sim'))
+        import make_media as M, short_items as si
+        P = lambda lead, t: f'[[parts]]\ntext = """{lead}\n\nChapters\n0:00 Introduction\n{t} About"""\n'
+        S = lambda t: si.sha(si.post_text(__import__('tomllib').loads(t)['parts'][0]['text'])); long = 'This is a lead that newcomers read and could say back.'
+        with tempfile.TemporaryDirectory() as root, mock.patch.object(M, 'ROOT', root):
+            os.makedirs(os.path.join(root, 'content')); f = os.path.join(root, 'content', 'comprehension.json')
+            json.dump({S(P(long, '1:00')): {'passed': True}}, open(f, 'w'))
+            M.keep_reading(P(long, '1:00'), P(long, '2:00')); M.keep_reading(P(long, '1:00'), P('Another ' + long, '1:00')); r = json.load(open(f))
+        self.assertEqual(set(r), {S(P(long, '1:00')), S(P(long, '2:00'))})
 
 
 class JustInTimeReviewTests(unittest.TestCase):
