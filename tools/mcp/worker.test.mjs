@@ -194,10 +194,11 @@ test('read_data pages through the largest file and a late filter exactly', async
   assert.deepEqual(await readAll(env, small.url, {}), fileRows(small.url.split('/').slice(-2)[0]));
 });
 
+// only the data file is counted: the study catalogue is read too and grows with every study
 test('one read_data call scans a bounded amount of a large file', async () => {
   const slug = 'does-anyone-price-in-bitcoin';
   let bytes = 0;
-  const e = { ...env, fetch: async (u, i) => { const r = await env.fetch(u, i); const b = await r.arrayBuffer(); bytes += b.byteLength; return new Response(b, { status: r.status }); } };
+  const e = { ...env, fetch: async (u, i) => { const r = await env.fetch(u, i); const b = await r.arrayBuffer(); if (String(u).includes('/data/')) bytes += b.byteLength; return new Response(b, { status: r.status }); } };
   const r = await call.call(null, 'search_research', {});  // warm the catalogue
   assert.ok(r);
   clearCache();
