@@ -324,8 +324,18 @@
   },
   {
    "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "<b>Introducida por:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [¿Cuánto se llevan las comisiones de Bitcoin de los importes pequeños?]"
+  },
+  {
+   "kind": "text",
    "en": "Same dollar bands as size-class-output-usd, applied to whole transactions rather than single outputs.",
    "tr": "Las mismas bandas en dólares que size-class-output-usd, aplicadas a transacciones completas y no a salidas individuales."
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "Usada en: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [¿Cuánto se llevan las comisiones de Bitcoin de los importes pequeños?]"
   },
   {
    "kind": "text",
@@ -424,6 +434,16 @@
   },
   {
    "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "<b>Introducida por:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [¿Cuánto se llevan las comisiones de Bitcoin de los importes pequeños?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "Usada en: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [¿Cuánto se llevan las comisiones de Bitcoin de los importes pequeños?]"
+  },
+  {
+   "kind": "text",
    "en": "High-fee share (fee of 1% or more)",
    "tr": "Proporción de comisiones altas (comisión del 1 % o más)"
   },
@@ -466,6 +486,16 @@
    "kind": "text",
    "en": "fee-burden (value-weighted rate)",
    "tr": "fee-burden (tasa ponderada por valor)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "<b>Introducida por:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [¿Cuánto se llevan las comisiones de Bitcoin de los importes pequeños?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "Usada en: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [¿Cuánto se llevan las comisiones de Bitcoin de los importes pequeños?]"
   },
   {
    "kind": "text",
@@ -1441,6 +1471,96 @@
    "kind": "text",
    "en": "Used in: <a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a>",
    "tr": "Usada en: <a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a> [Una dirección recibe bitcoin dos veces: ¿coinciden los valores en dólares?]"
+  },
+  {
+   "kind": "text",
+   "en": "Small-transaction gap against own pre-surge trend",
+   "tr": "Brecha de transacciones pequeñas frente a su propia tendencia previa al alza"
+  },
+  {
+   "kind": "text",
+   "en": "<code>small-transaction-gap-own-trend</code> · version 1, January 2, 2027 · percent",
+   "tr": "<code>small-transaction-gap-own-trend</code> · versión 1, 2 de enero de 2027 · porcentaje"
+  },
+  {
+   "kind": "text",
+   "en": "For a fee surge ending in week e: the mean log weekly count of payment-shaped transactions (1 to 2 inputs, 1 to 2 non-OP_RETURN outputs, non-inscription, no OP_RETURN output) whose smallest output is under $20 in 2024 dollars, over weeks e+49 to e+56, minus the mean of a log-linear trend fitted to the 104 weeks before the surge began and extended to those weeks; reported as 100 x (exp(gap) - 1).",
+   "tr": "Para un alza de las comisiones que termina en la semana e: la media del logaritmo del recuento semanal de transacciones con forma de pago (de 1 a 2 entradas, de 1 a 2 salidas que no sean OP_RETURN, que no sean inscripciones y sin salida OP_RETURN) cuya salida más pequeña es de menos de 20 dólares de 2024, en las semanas e+49 a e+56, menos la media de una tendencia log-lineal ajustada a las 104 semanas anteriores al inicio del alza y extendida a esas semanas; se expresa como 100 x (exp(brecha) - 1)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> mean_{w in e+49..e+56} log n_small(w) - mean_{w in e+49..e+56} (a + b t_w), (a, b) fitted on the 104 weeks before the surge start",
+   "tr": "<b>Fórmula:</b> media_{w en e+49..e+56} log n_small(w) - media_{w en e+49..e+56} (a + b t_w), (a, b) ajustados sobre las 104 semanas anteriores al inicio del alza"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Weekly counts; no denominator (log level against trend)",
+   "tr": "<b>Denominador:</b> Recuentos semanales; sin denominador (nivel logarítmico frente a la tendencia)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Weekly, January 2015 to December 2026, every non-coinbase transaction outside the 1-in-100 discovery sample.",
+   "tr": "<b>Cobertura:</b> Semanal, de enero de 2015 a diciembre de 2026, todas las transacciones que no son coinbase fuera de la muestra de descubrimiento de 1 de cada 100."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Trend extrapolation over 65 to 103 weeks; sensitive to the trend window; dollar bands move in sats with the price; a proxy for small-value activity, not payments or people.",
+   "tr": "<b>Limitaciones:</b> Extrapolación de la tendencia a lo largo de 65 a 103 semanas; sensible a la ventana de la tendencia; las bandas en dólares se desplazan en sats con el precio; una aproximación a la actividad de poco valor, no a los pagos ni a las personas."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "<b>Introducida por:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [¿Cuánto se llevan las comisiones de Bitcoin de los importes pequeños?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "Usada en: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [¿Cuánto se llevan las comisiones de Bitcoin de los importes pequeños?]"
+  },
+  {
+   "kind": "text",
+   "en": "Small-to-large transaction count ratio change",
+   "tr": "Cambio en la razón entre los recuentos de transacciones pequeñas y grandes"
+  },
+  {
+   "kind": "text",
+   "en": "<code>small-transaction-gap-vs-large</code> · version 1, January 2, 2027 · percent",
+   "tr": "<code>small-transaction-gap-vs-large</code> · versión 1, 2 de enero de 2027 · porcentaje"
+  },
+  {
+   "kind": "text",
+   "en": "For a fee surge starting in week s and ending in week e: the mean over weeks e+49 to e+56 of log(under-$20 count / $1,000-or-more count) minus the same mean over the 13 weeks before s, for payment-shaped transactions valued by their smallest output in 2024 dollars; reported as 100 x (exp(change) - 1).",
+   "tr": "Para un alza de las comisiones que empieza en la semana s y termina en la semana e: la media, en las semanas e+49 a e+56, de log(recuento de menos de 20 dólares / recuento de 1000 dólares o más) menos esa misma media en las 13 semanas anteriores a s, para transacciones con forma de pago valoradas por su salida más pequeña en dólares de 2024; se expresa como 100 x (exp(cambio) - 1)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> mean_{e+49..e+56} log(n_small/n_large) - mean_{s-13..s-1} log(n_small/n_large)",
+   "tr": "<b>Fórmula:</b> media_{e+49..e+56} log(n_small/n_large) - media_{s-13..s-1} log(n_small/n_large)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Weekly count of payment-shaped transactions with smallest output $1,000 or more (2024 dollars)",
+   "tr": "<b>Denominador:</b> Recuento semanal de transacciones con forma de pago cuya salida más pequeña es de 1000 dólares o más (dólares de 2024)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Weekly, January 2015 to December 2026, every non-coinbase transaction outside the 1-in-100 discovery sample.",
+   "tr": "<b>Cobertura:</b> Semanal, de enero de 2015 a diciembre de 2026, todas las transacciones que no son coinbase fuera de la muestra de descubrimiento de 1 de cada 100."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> The $1,000-or-more count is a moving reference, not an unaffected group; a ratio change is not a change in small counts alone; dollar bands shift with the price.",
+   "tr": "<b>Limitaciones:</b> El recuento de 1000 dólares o más es una referencia móvil, no un grupo que no se vea afectado; un cambio en la razón no es un cambio solo en los recuentos pequeños; las bandas en dólares se desplazan con el precio."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "<b>Introducida por:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [¿Cuánto se llevan las comisiones de Bitcoin de los importes pequeños?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "Usada en: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [¿Cuánto se llevan las comisiones de Bitcoin de los importes pequeños?]"
   }
  ]
 }
