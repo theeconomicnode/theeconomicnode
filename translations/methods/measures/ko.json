@@ -324,8 +324,18 @@
   },
   {
    "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "<b>도입한 연구:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [비트코인 수수료는 소액에서 얼마나 큰 몫을 가져갈까요?]"
+  },
+  {
+   "kind": "text",
    "en": "Same dollar bands as size-class-output-usd, applied to whole transactions rather than single outputs.",
    "tr": "size-class-output-usd와 같은 달러 구간을, 개별 출력이 아니라 트랜잭션 전체에 적용합니다."
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "사용한 연구: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [비트코인 수수료는 소액에서 얼마나 큰 몫을 가져갈까요?]"
   },
   {
    "kind": "text",
@@ -424,6 +434,16 @@
   },
   {
    "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "<b>도입한 연구:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [비트코인 수수료는 소액에서 얼마나 큰 몫을 가져갈까요?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "사용한 연구: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [비트코인 수수료는 소액에서 얼마나 큰 몫을 가져갈까요?]"
+  },
+  {
+   "kind": "text",
    "en": "High-fee share (fee of 1% or more)",
    "tr": "높은 수수료 비율(수수료 1% 이상)"
   },
@@ -466,6 +486,16 @@
    "kind": "text",
    "en": "fee-burden (value-weighted rate)",
    "tr": "fee-burden(가치 가중 비율)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "<b>도입한 연구:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [비트코인 수수료는 소액에서 얼마나 큰 몫을 가져갈까요?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "사용한 연구: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [비트코인 수수료는 소액에서 얼마나 큰 몫을 가져갈까요?]"
   },
   {
    "kind": "text",
@@ -1441,6 +1471,96 @@
    "kind": "text",
    "en": "Used in: <a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a>",
    "tr": "사용한 연구: <a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a> [한 주소가 비트코인을 두 번 받을 때, 달러 가치는 일치할까요?]"
+  },
+  {
+   "kind": "text",
+   "en": "Small-transaction gap against own pre-surge trend",
+   "tr": "급등 이전 자체 추세 대비 소액 트랜잭션 격차"
+  },
+  {
+   "kind": "text",
+   "en": "<code>small-transaction-gap-own-trend</code> · version 1, January 2, 2027 · percent",
+   "tr": "<code>small-transaction-gap-own-trend</code> · 버전 1, 2027년 1월 2일 · 퍼센트"
+  },
+  {
+   "kind": "text",
+   "en": "For a fee surge ending in week e: the mean log weekly count of payment-shaped transactions (1 to 2 inputs, 1 to 2 non-OP_RETURN outputs, non-inscription, no OP_RETURN output) whose smallest output is under $20 in 2024 dollars, over weeks e+49 to e+56, minus the mean of a log-linear trend fitted to the 104 weeks before the surge began and extended to those weeks; reported as 100 x (exp(gap) - 1).",
+   "tr": "주 e에 끝나는 수수료 급등에 대해: 지불 형태 트랜잭션(입력 1~2개, OP_RETURN이 아닌 출력 1~2개, 인스크립션이 아니며 OP_RETURN 출력이 없음) 가운데 가장 작은 출력이 2024년 달러 기준 20달러 미만인 트랜잭션의 주별 건수에 로그를 취해, e+49주부터 e+56주까지 평균을 낸 값에서, 급등이 시작되기 전 104주에 맞춘 로그 선형 추세를 그 주들까지 연장해 구한 평균을 뺀 값입니다. 100 x (exp(gap) - 1)로 나타냅니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> mean_{w in e+49..e+56} log n_small(w) - mean_{w in e+49..e+56} (a + b t_w), (a, b) fitted on the 104 weeks before the surge start",
+   "tr": "<b>공식:</b> mean_{w in e+49..e+56} log n_small(w) - mean_{w in e+49..e+56} (a + b t_w), (a, b)는 급등 시작 전 104주에 맞춘 값"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Weekly counts; no denominator (log level against trend)",
+   "tr": "<b>분모:</b> 주별 건수. 분모 없음(추세에 대한 로그 수준)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Weekly, January 2015 to December 2026, every non-coinbase transaction outside the 1-in-100 discovery sample.",
+   "tr": "<b>범위:</b> 주별, 2015년 1월부터 2026년 12월까지, 100분의 1 탐색 표본 밖의 coinbase가 아닌 모든 트랜잭션."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Trend extrapolation over 65 to 103 weeks; sensitive to the trend window; dollar bands move in sats with the price; a proxy for small-value activity, not payments or people.",
+   "tr": "<b>한계:</b> 65~103주에 걸친 추세 외삽입니다. 추세를 맞춘 기간에 민감합니다. 달러 구간은 가격에 따라 sats 값이 달라집니다. 소액 활동의 대리 지표이며, 지불이나 사람을 나타내지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "<b>도입한 연구:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [비트코인 수수료는 소액에서 얼마나 큰 몫을 가져갈까요?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "사용한 연구: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [비트코인 수수료는 소액에서 얼마나 큰 몫을 가져갈까요?]"
+  },
+  {
+   "kind": "text",
+   "en": "Small-to-large transaction count ratio change",
+   "tr": "작은 트랜잭션 대 큰 트랜잭션 건수 비율의 변화"
+  },
+  {
+   "kind": "text",
+   "en": "<code>small-transaction-gap-vs-large</code> · version 1, January 2, 2027 · percent",
+   "tr": "<code>small-transaction-gap-vs-large</code> · 버전 1, 2027년 1월 2일 · 퍼센트"
+  },
+  {
+   "kind": "text",
+   "en": "For a fee surge starting in week s and ending in week e: the mean over weeks e+49 to e+56 of log(under-$20 count / $1,000-or-more count) minus the same mean over the 13 weeks before s, for payment-shaped transactions valued by their smallest output in 2024 dollars; reported as 100 x (exp(change) - 1).",
+   "tr": "주 s에 시작해 주 e에 끝나는 수수료 급등에 대해: e+49주부터 e+56주까지 log(20달러 미만 건수 / 1,000달러 이상 건수)의 평균에서, s 이전 13주의 같은 평균을 뺀 값입니다. 지불 형태 트랜잭션을 가장 작은 출력의 2024년 달러 가치로 구분합니다. 100 x (exp(change) - 1)로 나타냅니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> mean_{e+49..e+56} log(n_small/n_large) - mean_{s-13..s-1} log(n_small/n_large)",
+   "tr": "<b>공식:</b> mean_{e+49..e+56} log(n_small/n_large) - mean_{s-13..s-1} log(n_small/n_large)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Weekly count of payment-shaped transactions with smallest output $1,000 or more (2024 dollars)",
+   "tr": "<b>분모:</b> 가장 작은 출력이 1,000달러 이상(2024년 달러 기준)인 지불 형태 트랜잭션의 주별 건수"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Weekly, January 2015 to December 2026, every non-coinbase transaction outside the 1-in-100 discovery sample.",
+   "tr": "<b>범위:</b> 주별, 2015년 1월부터 2026년 12월까지, 100분의 1 탐색 표본 밖의 coinbase가 아닌 모든 트랜잭션."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> The $1,000-or-more count is a moving reference, not an unaffected group; a ratio change is not a change in small counts alone; dollar bands shift with the price.",
+   "tr": "<b>한계:</b> 1,000달러 이상 건수는 영향을 받지 않은 집단이 아니라 함께 움직이는 기준입니다. 비율의 변화는 작은 건수만의 변화가 아닙니다. 달러 구간은 가격에 따라 이동합니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "<b>도입한 연구:</b> <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [비트코인 수수료는 소액에서 얼마나 큰 몫을 가져갈까요?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a>",
+   "tr": "사용한 연구: <a href=\"/research/bitcoin-fees-weigh-most-on-small-transactions/\">How big a bite do Bitcoin fees take from small amounts?</a> [비트코인 수수료는 소액에서 얼마나 큰 몫을 가져갈까요?]"
   }
  ]
 }
