@@ -2,4 +2,4 @@
 
 **All checks passed**
 
-- 11 episode(s) in the feed; 11 merged.
+- 12 episode(s) in the feed; 12 merged.
