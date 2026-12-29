@@ -1871,7 +1871,7 @@ def where_next(paths, slug):
     if not items:
         return ''
     lis = [('<!--en-only-->' if e.get('en_only') else '') + f'<li><b>{html.escape(e["lead"])}</b> <a href="{e["href"]}">{html.escape(e["text"])}</a></li>'
-           + ('<!--/en-only-->' if e.get('en_only') else '') for e in items]
+           + ('<!--/en-only-->' if e.get('en_only') else '') + (EXPLORER.NEXT_MARK if e['href'] == EXPLORER.PATH else '') for e in items]
     other = path_neighbour(slug)
     if other:
         # A specific study to read, not only general pages (UX audit, founder decision Dec 19, 2026), after "Explore the
@@ -2609,7 +2609,7 @@ def data_page():
             'from the public Bitcoin blockchain; the study page explains how each was made and what it does not show.</p>'
             '<p>The numbers start with the public record that <a href="https://bitcoincore.org/">Bitcoin Core</a>, free open-source software, checks and stores on our own computer.</p>'
             '<p>For programs: <a href="/data/index.json">data API</a> (JSON, CSV, a machine-readable description of every file per study (<code>datapackage.json</code>), '
-            'no key) and the <a href="https://pypi.org/project/theeconomicnode/">Python package</a>. For AI assistants: '
+            'no key)<!--en-only-->, the <a href="/research/relations.json">links between our studies</a> (JSON)<!--/en-only--> and the <a href="https://pypi.org/project/theeconomicnode/">Python package</a>. For AI assistants: '
             '<a href="/ai/">connect your AI tool</a> to search our studies and read this data.</p>'
             '<p>Every study package is signed. <a href="/verify/">How to check a file came from us</a>.</p>'
             + ''.join(secs))
@@ -4105,6 +4105,7 @@ def build():
             f'- [Bitcoin economics research index in full]({S["base_url"]}/llms-research-index.txt): the outside works we have read in full, credited to their authors, in plain text (kept apart from our findings so llms-full.txt stays short)',
             f'- [Research catalog]({S["base_url"]}/research/catalogue.json): one JSON-LD index of everything published: question, short answer, '
             'result type, measure, limitations, open questions, datasets, code, protocol, DOIs and links between studies',
+            f'- [Links between studies]({S["base_url"]}/research/relations.json): every stated link and untested question between our studies, as JSON',
             f'- [MCP research server]({S["base_url"]}/ai/): read-only Model Context Protocol server, https://ten-research-mcp.theeconomicnode.workers.dev/mcp (Streamable HTTP, no key): search studies, findings with evidence labels and limits, measure definitions, datasets and rows, citations, and the research index',
             *([f'- [Podcast]({S["base_url"]}/podcast/): each publication read aloud by a disclosed AI voice, with transcripts; feed {S["base_url"]}/podcast/feed.xml'] if EPISODES else []),
             f'- [Privacy]({S["base_url"]}/privacy/) and [terms of use]({S["base_url"]}/terms/)', '', '## Studies']

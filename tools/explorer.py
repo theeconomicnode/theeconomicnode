@@ -28,7 +28,7 @@ theme, so the page reads without JavaScript.
 
   python3 tools/explorer.py check
 """
-import html, json, math, os, sys
+import html, json, math, os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 SCRIPT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'explorer.js')
@@ -59,6 +59,16 @@ LAUNCH_APPROVED = True    # founder's go of December 28, 2026, for the day study
 EXTRA_LABELS = {'answers_question': 'Takes up its question', 'uses_measure': 'Uses its measure',
                 'uses_dataset': 'Uses its dataset', 'uses_finding': 'Uses its finding'}
 e = html.escape
+PATH = '/research/explore/'
+# Every word explorer.js shows besides the studies' own; {n} is a number. In DATA.t, so a translated map needs only other
+# data. The last five are the card's and the "Where to go next" line's (see WORDS below).
+UI = {'one': '1 study', 'many': '{n} studies', 'all': 'All {n} studies', 'themes': 'Themes', 'read': 'Read the study',
+      'links': 'Links the studies explain', 'open': 'Questions we have not tested', 'from': 'From that study:',
+      'none': 'No link to another study yet.', 'tap': 'Tap one to see its links.',
+      'most': 'The map shows the {n} with the most links.',
+      'intro': 'Tap a study to see what it found and what it connects to.', 'nomatch': 'No match'}
+FIXED = {'stop': '. ', 'en': ''}   # not translated as text: tools/translate/translation.py sets them per language
+CARD_MARK, NEXT_MARK = '<!--map:card-->', '<!--map:next-->'   # where a translated page shows its own card or line
 
 
 # Links whose reviewed wording waits for the Monday window (English edits to translated pages merge on Mondays). The
@@ -87,17 +97,23 @@ def live(n_published):
 CARD_TITLE = 'Our Bitcoin research map'
 CARD_TEXT = ('See which of our published studies link to each other, why, and which questions between them we have '
              'not tested yet.')
+CARD_GO = 'Open the map'
 
 
 def card(n_published):
     """The one shared "Our Bitcoin research map" card for /reading-paths/ and the /research/ register
     (founder, December 17, 2026): an alternative way in, not a destination of its own, so it is in neither header nor
-    nav. Empty until the page exists (same gate as the page, live()), so no link ever points at a missing page. English pages only (the
-    map is in English)."""
+    nav. Empty until the page exists (same gate as the page, live()), so no link ever points at a missing page. The English card is English-only;
+    CARD_MARK is where a translated page gets its own (localize)."""
     if not live(n_published):
         return ''
-    return (f'<!--en-only--><aside class="xcard" aria-labelledby="xcard-h"><h2 id="xcard-h">{e(CARD_TITLE)}</h2><p>{e(CARD_TEXT)}</p>'
-            '<p style="margin-bottom:0"><a class="xgo" href="/research/explore/">Open the map</a></p></aside><!--/en-only-->')
+    return f'<!--en-only-->{_card(e)}<!--/en-only-->{CARD_MARK}'
+
+
+def _card(w):
+    """The card's HTML; w gives a string in the page's language, escaped."""
+    return (f'<aside class="xcard" aria-labelledby="xcard-h"><h2 id="xcard-h">{w(CARD_TITLE)}</h2><p>{w(CARD_TEXT)}</p>'
+            f'<p style="margin-bottom:0"><a class="xgo" href="{PATH}">{w(CARD_GO)}</a></p></aside>')
 
 
 def _thumb(d):
@@ -134,12 +150,16 @@ def _thumb(d):
 
 def home_card(root, S, graph, n_published):
     """The card under "What we study" on the home page (founder, December 29, 2026, on the HTML preview: "Now"). Same
-    words and same gate as card(). English page only (the map is in English)."""
+    words and same gate as card(). The landing page of each language gets its own (localize_home)."""
     if not live(n_published):
         return ''
-    return (f'<!--en-only--><a class="card linked mapcard rx" href="/research/explore/">{_thumb(data(root, S, graph))}'
-            f'<div><h3>{e(CARD_TITLE)}</h3><p>{e(CARD_TEXT)}</p><p class="go">Open the map <span aria-hidden="true">→</span></p>'
-            '</div></a><!--/en-only-->')
+    return f'<!--en-only-->{_home_card(data(root, S, graph), e)}<!--/en-only-->'
+
+
+def _home_card(d, w):
+    return (f'<a class="card linked mapcard rx" href="{PATH}">{_thumb(d)}'
+            f'<div><h3>{w(CARD_TITLE)}</h3><p>{w(CARD_TEXT)}</p><p class="go">{w(CARD_GO)} <span aria-hidden="true">→</span></p>'
+            '</div></a>')
 
 
 def data(root, S, graph):
@@ -176,7 +196,9 @@ def data(root, S, graph):
         links.append({'a': x['source'], 'b': x['target'], 'kind': kind,
                       'label': 'Possible connection' if kind == 'open' else labels.get(x['type'], 'Stated link'),
                       'text': x['explanation']})
-    return {'themes': themes, 'studies': studies, 'links': links}
+    nxt = next((x for x in (S.get('where_next') or {}).get('entries', []) if x['href'] == PATH), None)
+    words = [CARD_TITLE, CARD_TEXT, CARD_GO] + ([nxt['lead'], nxt['text']] if nxt else [])
+    return {'themes': themes, 'studies': studies, 'links': links, 't': dict(UI, **FIXED), 'words': words}
 
 
 def check(root, S, graph):
@@ -241,18 +263,11 @@ def ld(root, S, graph):
 
 def body(root, S, graph):
     d = data(root, S, graph)
-    with open(SCRIPT, encoding='utf-8') as f:
-        js = f.read()
-    blob = json.dumps(d, ensure_ascii=False).replace('</', '<\\/')
-    k = sum(1 for x in d['links'] if x['kind'] == 'stated')
-    o = len(d['links']) - k
-    dots = ''.join(f'<li><span class="dot d{i}"></span>{e(q)}</li>' for i, q in enumerate(d['themes'])
-                   if any(s['theme'] == q for s in d['studies']))
     return f'''<div class="rx">
 <p class="kicker-top muted small"><a href="/research/">Research</a> / Bitcoin research map</p>
 <h1>Bitcoin research map: how our studies connect</h1>
 <p class="lede">This is our Bitcoin research map. Every dot is one of our studies. Tap a dot to see what it found. Solid lines join studies where one explains how it connects to the other. Each dotted line marks an untested question about the two studies it joins.</p>
-<div class="bar" hidden><ul class="key">{dots}</ul>
+<div class="bar" hidden><!--map:legend-->{_legend(d)}<!--/map:legend-->
  <div class="find"><input type="search" id="q" placeholder="Find a study" aria-label="Find a study" autocomplete="off"><ul id="hits" hidden></ul></div>
 </div>
 <div class="wrap" hidden>
@@ -261,14 +276,92 @@ def body(root, S, graph):
  <aside><div id="panel" aria-live="polite"></div></aside>
 </div>
 <p>Each study asks a question about money, what Bitcoin transactions cost, or what the blockchain reveals, and says what it found and what it can't tell you. Studies on the same topic share a color band, which is not a link.</p>
-<p class="muted small">All links are also published as data in <a href="/research/relations.json">relations.json</a>: {k} explained link{"" if k == 1 else "s"} and {o} untested question{"" if o == 1 else "s"} so far.</p>
 <section class="rx-list" aria-labelledby="rx-h"><h2 id="rx-h">Questions our published studies asked</h2>
-{_static(d)}</section>
+<!--map:list-->{_static(d)}<!--/map:list--></section>
 </div>
-<script>{{const DATA={blob};
+<!--map:script-->{_script(d)}<!--/map:script-->'''
+
+
+def _legend(d):
+    return '<ul class="key">' + ''.join(f'<li><span class="dot d{i}"></span>{e(q)}</li>' for i, q in enumerate(d['themes'])
+                                        if any(s['theme'] == q for s in d['studies'])) + '</ul>'
+
+
+def _script(d):
+    with open(SCRIPT, encoding='utf-8') as f:
+        js = f.read()
+    blob = json.dumps(d, ensure_ascii=False).replace('</', '<\\/')
+    return f'''<script>{{const DATA={blob};
 document.querySelector('.rx .bar').hidden=false;document.querySelector('.rx .wrap').hidden=false;
 {js}
 }}</script>'''
+
+
+# ---------- the map in other languages (founder, December 29, 2026: "we want map all languages and on all language
+# homepages") ----------
+# The page is translated like any page (tools/translate/translation.py), with one difference. Its legend, study list and
+# script change with every new study, so they are cut out (PART) and rebuilt from the same data in the reader's language.
+# Every string in that data is listed at the end of the text to translate (WORDS), so one file per language holds, and one
+# review reads, the page and its map. A string not translated yet, say a new study's, shows in English and never takes the
+# map offline; `translate.py todo` lists the page until it is translated.
+PART = re.compile(r'<!--map:(legend|list|script)-->.*?<!--/map:\1-->', re.S)
+SLOT = re.compile(r'<div data-map="(legend|list|script)"></div>')
+WORDS = '<section data-map-words>'
+WORDS_BLOCK = re.compile(re.escape(WORDS) + r'.*?</section>', re.S)
+
+
+def page_data(doc):
+    """The map's data, read back from the built English page."""
+    return json.loads(re.search(r'<script>\{const DATA=(.*);\n', doc).group(1).replace('<\\/', '</'))
+
+
+def words(d):
+    """Every English string of the map's data, once each, in an order that new studies and links only add to."""
+    out = d['words'] + [v for k, v in d['t'].items() if k not in FIXED]
+    out += [q for q in d['themes'] if any(s['theme'] == q for s in d['studies'])]
+    for s in d['studies']:
+        out += [s['idea'], s['title'], s['finding']]
+    return list(dict.fromkeys(x for x in out + [x['text'] for x in d['links']] if x))
+
+
+def source(doc):
+    """The English text a translation of the map is made from: the page with its changing parts cut out and their strings listed."""
+    listed = WORDS + ''.join(f'<p>{html.escape(x, quote=False)}</p>' for x in words(page_data(doc))) + '</section>'
+    return PART.sub(r'<div data-map="\1"></div>', doc).replace('</main>', listed + '</main>', 1)
+
+
+def fill(page, d, tr, live, tr_url, fixed):
+    """The translated page with its map: d is the English data, tr {English: translation}, live {English address: (title,
+    description)} of the pages in that language, tr_url(address) their address, fixed the language's FIXED values."""
+    w = lambda x: tr.get(x, x)
+    def study(s):
+        here = s['url'] in live
+        title = w(s['title'])
+        page_title = title if s['page_title'] == s['title'] else html.unescape(live[s['url']][0]) if here else s['page_title']
+        return dict(s, title=title, page_title=page_title, theme=w(s['theme']), idea=w(s['idea']), finding=w(s['finding']),
+                    url=tr_url(s['url']) if here else s['url'], **({} if here else {'en': True}))
+    d = dict(d, themes=[w(q) for q in d['themes']], studies=[study(s) for s in d['studies']],
+             links=[dict(x, text=w(x['text'])) for x in d['links']], words=[],
+             t=dict({k: w(v) for k, v in d['t'].items()}, **fixed))
+    parts = {'legend': _legend, 'list': _static, 'script': _script}
+    page = page.replace('placeholder="Find a study"', f'placeholder="{e(w("Find a study"))}"')
+    return SLOT.sub(lambda m: parts[m.group(1)](d), WORDS_BLOCK.sub('', page))
+
+
+def localize(page, d, tr):
+    """A translated page with its own map card and "Where to go next" line (marks left by card() and build.py where_next);
+    tr is None while the map is not live in that language, and the marks then go."""
+    w = lambda x: html.escape(tr.get(x, x))
+    nxt = f'<li><b>{w(d["words"][3])}</b> <a href="{PATH}">{w(d["words"][4])}</a></li>' if tr and len(d['words']) > 4 else ''
+    return page.replace(CARD_MARK, _card(w) if tr else '').replace(NEXT_MARK, nxt)
+
+
+def localize_home(page, d, tr):
+    """A language's landing page with the map card, after its list of studies."""
+    card = '\n' + _home_card(d, lambda x: html.escape(tr.get(x, x))) + '\n'
+    m = re.search(r'<section class="tr-group" data-group="research">.*?</section>', page, re.S)
+    at = m.end() if m else page.rindex('</main>')
+    return page[:at] + card + page[at:]
 
 
 if __name__ == '__main__' and sys.argv[1:] == ['check']:
