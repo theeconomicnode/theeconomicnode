@@ -193,6 +193,24 @@ def scripts(sj, page_text):
     return out
 
 
+def picture_ratio(path):
+    """Width over height of a chart file (SVG viewBox or width/height, PNG header), or None when it cannot be read."""
+    try:
+        head = open(path, 'rb').read(4096)
+        if head[:8] == b'\x89PNG\r\n\x1a\n':
+            w, h = int.from_bytes(head[16:20], 'big'), int.from_bytes(head[20:24], 'big')
+        else:
+            t = head.decode('utf-8', 'ignore')
+            m = re.search(r'viewBox="[\d.\-]+[ ,]+[\d.\-]+[ ,]+([\d.]+)[ ,]+([\d.]+)"', t)
+            if not m:
+                mw, mh = re.search(r'<svg[^>]*\swidth="([\d.]+)', t), re.search(r'<svg[^>]*\sheight="([\d.]+)', t)
+                m = None if not (mw and mh) else type('M', (), {'group': lambda self, i: (mw.group(1), mh.group(1))[i - 1]})()
+            w, h = (float(m.group(1)), float(m.group(2))) if m else (0, 0)
+        return w / h if w > 0 and h > 0 else None
+    except (OSError, ValueError):
+        return None
+
+
 def frame(sj, study_dir, sc, end=False, step=None):
     """One picture of the Short. step=None is the single older frame; step=i is the picture shown while line i is
     spoken (render_short draws one per line), so the screen changes when the voice moves to the next point."""
@@ -215,19 +233,8 @@ def frame(sj, study_dir, sc, end=False, step=None):
             # The chart sits right under the words and ends above the caption band (founder, Dec 26, 2026: a caption
             # covered the chart's source line, and a fixed chart position left an empty gap under a short headline).
             box = (sc.get('focus') or [None] * (step + 1))[step] if step is not None else None
-            if any(sc.get('focus') or []) and step is not None:   # the same chart box on every step, so it never changes size
-                # The picture is drawn at full width and its own height (no letterbox), so the shares of the
-                # focus box land on the chart itself. Four dim panels leave the box clear; a thin frame marks it.
-                l, t, r, b = (f'{v * 100:.2f}%' for v in (box or (0, 0, 1, 1)))
-                dim = 'position:absolute;background:rgba(255,255,255,.72)'
-                over = '' if not box else (f'<div style="{dim};left:0;top:0;right:0;height:{t}"></div><div style="{dim};left:0;top:{b};right:0;bottom:0"></div>'
-                        f'<div style="{dim};left:0;top:{t};width:{l};height:calc({b} - {t})"></div>'
-                        f'<div style="{dim};left:{r};top:{t};right:0;height:calc({b} - {t})"></div>'
-                        f'<div style="position:absolute;left:{l};top:{t};width:calc({r} - {l});height:calc({b} - {t});'
-                        f'box-sizing:border-box;border:5px solid {BTC_BRAND};border-radius:10px"></div>')
-                chart = (f'<div style="flex:1;min-height:0;margin-top:44px;display:flex;justify-content:center;align-items:flex-start">'
-                         f'<div style="position:relative;width:100%;line-height:0">'
-                         f'<img src="file://{os.path.abspath(img)}" style="display:block;width:100%;height:auto">{over}</div></div>')
+            if any(sc.get('focus') or []) and step is not None and picture_ratio(img):
+                chart = 'FOCUS'   # drawn below, once the height the words take is known
             else:
                 chart = (f'<div style="flex:1;min-height:0;margin-top:44px;display:flex;justify-content:center;align-items:flex-start">'
                          f'<img src="file://{os.path.abspath(img)}" style="width:100%;max-height:100%;'
@@ -251,6 +258,27 @@ def frame(sj, study_dir, sc, end=False, step=None):
             f'<div style="width:{56 if i == step else 20}px;height:10px;border-radius:5px;background:{BTC_BRAND if i <= step else LINE}"></div>'
             for i in range(len(texts))) + '</div>')
         first = big if plain_open else ''              # a Short that opens on the title's heading keeps that small heading on every step
+    if chart == 'FOCUS':
+        # The same chart box on every step, sized from the picture's own shape so that it fills the width or the
+        # room left above the caption band, whichever is smaller (a tall chart never runs into the captions), and
+        # so the shares of the focus box land on the chart itself. Four dim panels leave the box clear.
+        img = os.path.join(study_dir, 'outputs', sc['chart']['file'])
+        ratio = picture_ratio(img)
+        room = CONTENT_BOTTOM - 260 - (0 if first else 36) - 22 - int(rows * size * 1.12) - 36 - 44
+        cw = int(min(W - 80, room * ratio))
+        box = sc['focus'][step]
+        over = ''
+        if box:
+            l, t, r, b = (f'{v * 100:.2f}%' for v in box)
+            dim = 'position:absolute;background:rgba(255,255,255,.72)'
+            over = (f'<div style="{dim};left:0;top:0;right:0;height:{t}"></div><div style="{dim};left:0;top:{b};right:0;bottom:0"></div>'
+                    f'<div style="{dim};left:0;top:{t};width:{l};height:calc({b} - {t})"></div>'
+                    f'<div style="{dim};left:{r};top:{t};right:0;height:calc({b} - {t})"></div>'
+                    f'<div style="position:absolute;left:{l};top:{t};width:calc({r} - {l});height:calc({b} - {t});'
+                    f'box-sizing:border-box;border:5px solid {BTC_BRAND};border-radius:10px"></div>')
+        chart = (f'<div style="flex:1;min-height:0;margin-top:44px;display:flex;justify-content:center;align-items:flex-start">'
+                 f'<div style="position:relative;width:{cw}px;height:{int(cw / ratio)}px;line-height:0">'
+                 f'<img src="file://{os.path.abspath(img)}" style="display:block;width:100%;height:100%">{over}</div></div>')
     mid = ';justify-content:center' if step is not None and not chart else ''   # no chart: the words sit mid-screen, not over a blank page
     head = '' if first else (f'<div style="font:600 30px/1.2 {SANS};letter-spacing:.06em;text-transform:uppercase;color:{INK2}">'
                              f'{html.escape(sc["heading"])}</div>')
@@ -288,6 +316,8 @@ def render_short(sj, study_dir, angle, sc, out):
         # One picture per spoken line (founder, Dec 29, 2026): test viewers swiped away from a screen that stayed the
         # same while the voice read. Each picture holds from its line's first word to the next line's first word.
         starts = [t for t, k, _ in marks if k == 'para'] + [t_out]
+        if len(starts) != len(sc['lines']) + 1:
+            sys.exit(f'{angle} Short: {len(starts) - 1} spoken blocks for {len(sc["lines"])} lines; the pictures cannot be timed to the voice')
         stills = []
         for i in range(len(sc['lines'])):
             png = os.path.join(d, f's{i}.png')
