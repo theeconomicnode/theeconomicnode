@@ -94,7 +94,7 @@ def subs(text):
                 .replace('{{about_changes}}', about_changes())
                 .replace('{{trust_summary}}', trust_summary())
                 .replace('{{not_yet_in_place}}', not_yet_in_place())
-                .replace('{{territories}}', territories_html())
+                .replace('{{territories}}', territories_html() + home_map_card())
                 .replace('{{subscribe_form}}', subscribe_form())
                 .replace('{{promise}}', html.escape(S.get('promise', '')))
                 .replace('{{follow_list}}', follow_list())
@@ -452,6 +452,12 @@ def territory_id(name):
 def territory_name(name):
     """A study's territory as shown on the site, in US spelling (signed study.json files keep their recorded text)."""
     return (name or '').replace('behaviour', 'behavior')
+
+def home_map_card():
+    """The map card that closes "What we study" on the home page (EXPLORER.home_card)."""
+    n = sum(1 for x in REG['studies'] if x.get('published'))
+    return EXPLORER.home_card(ROOT, S, relations_graph(), n) if EXPLORER.live(n) else ''
+
 
 def territories_html():
     """Homepage "What we study": one card per big reader question (site.json research_themes), the same topics the
