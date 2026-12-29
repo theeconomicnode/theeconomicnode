@@ -283,6 +283,9 @@ def main(argv):
         mirrored = [r for r in recs if r['platform'] in buffer_stats.MIRRORS]
         try:
             buf = buffer_stats.collect(mirrored)
+            if buf['asked'] and buf['failed'] == buf['asked']:
+                log('buffer: FAILED every request (key revoked or Buffer down?)')
+                ok = False
             log(f'buffer: numbers for {sum(1 for r in mirrored if r.get("buf", {}).get("metrics"))} of {len(mirrored)} post(s)')
         except Exception as e:
             log(f'buffer: FAILED {type(e).__name__}: {e}')

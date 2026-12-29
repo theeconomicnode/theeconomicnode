@@ -29,7 +29,7 @@ class BufferNumbers(unittest.TestCase):
                              'p1': {'metrics': [{'type': 'averageTimeWatched', 'value': 7.5}], 'metricsUpdatedAt': 'x'},
                              'p2': {'metrics': None, 'metricsUpdatedAt': None}}}
         buffer_stats.collect(recs, gql=gql)
-        self.assertEqual(recs[0]['counts'], {'likes': 5, 'impressions': 120})
+        self.assertEqual(recs[0]['counts'], {'likes': 5})
         self.assertEqual(recs[1]['buf']['metrics']['averageTimeWatched'], 7.5)
         self.assertNotIn('counts', recs[2])
         self.assertNotIn('buf', recs[3])
@@ -37,12 +37,25 @@ class BufferNumbers(unittest.TestCase):
         self.assertIn('| instagram |', text)
         self.assertIn('| 7.5 |', text)
 
+    def test_double_counts_zeros_and_watch_only(self):
+        recs = [rec('facebook', 1), rec('instagram', 2), rec('tiktok', 3)]
+        gql = lambda q: {'data': {'p0': {'metrics': [{'type': 'reactions', 'value': 10}, {'type': 'likes', 'value': 10}]},
+                                  'p1': {'metrics': [{'type': 'reach', 'value': 0}, {'type': 'saves', 'value': 0}]},
+                                  'p2': {'metrics': [{'type': 'averageTimeWatched', 'value': 7}]}}}
+        out = buffer_stats.collect(recs, gql=gql)
+        self.assertEqual(recs[0]['counts'], {'likes': 10})
+        self.assertNotIn('counts', recs[1])
+        self.assertNotIn('counts', recs[2])
+        self.assertTrue(recs[1]['buf']['unreported'])
+        self.assertTrue(any('every number 0' in n for n in out['notes']))
+
     def test_failure_is_a_note_not_a_crash(self):
         def boom(q):
             raise RuntimeError('401')
         recs = [rec('instagram', 1)]
         out = buffer_stats.collect(recs, gql=boom)
         self.assertIn('could not be read', out['notes'][0])
+        self.assertEqual((out['failed'], out['asked']), (1, 1))
         self.assertNotIn('counts', recs[0])
 
     def test_not_connected(self):
@@ -64,6 +77,11 @@ class Recommendations(unittest.TestCase):
         text = '\n'.join(improve.recommendations(recs))
         self.assertIn('"chart-card" posts got a median of 6', text)
         self.assertIn('use chart-card more often on bluesky', text)
+
+    def test_three_against_two_is_luck(self):
+        a = [rec('bluesky', i, days=i, labels={'hook': 'question'}, likes=3 if i % 3 else 1) for i in range(9)]
+        b = [rec('bluesky', 20 + i, days=i, labels={'hook': 'number'}, likes=2 if i % 3 else 1) for i in range(9)]
+        self.assertIn('None this week', '\n'.join(improve.recommendations(a + b)))
 
     def test_small_gap_is_left_out(self):
         recs = ([rec('x', i, days=i, labels={'hook': 'number'}, likes=5) for i in range(9)] +

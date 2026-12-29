@@ -12,11 +12,12 @@ Noise rule: a group needs at least MIN_GROUP posts on the platform to be compare
 least RATIO times, or it is called noise. With fewer, the report says so instead of guessing. Recommendations are rules,
 not opinions: every line names the numbers it rests on.
 """
-import statistics
+import math, statistics
 
 MIN_GROUP = 8
 RATIO = 1.5          # best group's median must be at least this many times the worst's
 MIN_BEST = 2         # ... and at least this many interactions, so 0.5 vs 0.2 is never a finding
+ALPHA = 0.05         # shared across the comparisons made in one run (Bonferroni), so a lucky split is rare
 DIMENSIONS = ('format', 'hook', 'visual', 'angle', 'link_position', 'kind', 'daypart', 'weekday')
 SUGGEST = {
     'format': 'use {best} more often on {pl} and {worst} less',
@@ -55,6 +56,28 @@ def _groups(rows, dim):
     return g
 
 
+def rank_p(a, b):
+    """Two-sided p-value of a rank-sum (Mann-Whitney) test, normal approximation with a tie correction."""
+    n1, n2 = len(a), len(b)
+    allv = sorted(a + b)
+    ranks = {}
+    i = 0
+    while i < len(allv):
+        j = i
+        while j + 1 < len(allv) and allv[j + 1] == allv[i]:
+            j += 1
+        ranks[allv[i]] = (i + j) / 2 + 1
+        i = j + 1
+    u = sum(ranks[x] for x in a) - n1 * (n1 + 1) / 2
+    n = n1 + n2
+    ties = sum((allv.count(v) ** 3 - allv.count(v)) for v in set(allv))
+    var = n1 * n2 / 12 * ((n + 1) - ties / (n * (n - 1)))
+    if var <= 0:
+        return 1.0
+    z = abs(u - n1 * n2 / 2) / math.sqrt(var)
+    return math.erfc(z / math.sqrt(2))
+
+
 def platform_lines(pl, rows):
     """Recommendation lines for one platform ([] when nothing clears the noise rule)."""
     out = []
@@ -64,9 +87,10 @@ def platform_lines(pl, rows):
             continue
         med = {k: statistics.median(v) for k, v in g.items()}
         best, worst = max(med, key=med.get), min(med, key=med.get)
-        if med[best] >= MIN_BEST and med[best] >= RATIO * max(med[worst], 0.01):
+        if (med[best] >= MIN_BEST and med[best] >= RATIO * max(med[worst], 0.01)
+                and rank_p(g[best], g[worst]) < ALPHA / len(DIMENSIONS)):
             out.append(f'**{pl}, {dim.replace("_", " ")}:** "{best}" posts got a median of {med[best]:g} interactions '
-                       f'({len(g[best])} posts) against {med[worst]:g} for "{worst}" ({len(g[worst])} posts). Suggestion: '
+                       f'({len(g[best])} posts) against {med[worst]:g} for "{worst}" ({len(g[worst])} posts), a gap too big to be luck at this size. Suggestion: '
                        + SUGGEST[dim].format(pl=pl, best=best, worst=worst) + '.')
     return out
 
@@ -101,7 +125,7 @@ def recommendations(recs, visits=None, today=None):
     L = ['## Recommendations: where each platform is working or struggling', '',
          'Written from this week\'s numbers by fixed rules, for the founder to decide. Nothing here changes a post, a rule or '
          f'the schedule on its own. A comparison needs at least {MIN_GROUP} posts in each group and a gap of '
-         f'{RATIO:g} times or more; anything smaller is noise and is left out. Only presentation and timing are '
+         f'{RATIO:g} times or more that a rank test says is not luck; anything smaller is noise and is left out. Only presentation and timing are '
          'ever recommended, never topics or claims (PLAYBOOK.md section 13).', '']
     lines, status = [], []
     for pl in sorted({r['platform'] for r in got}):

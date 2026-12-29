@@ -25,7 +25,7 @@ API = 'https://api.buffer.com'
 TIMEOUT = 30
 CHUNK = 25
 # Buffer metric type -> the field names the report already uses
-TO_COUNTS = {'reactions': 'likes', 'likes': 'likes', 'reposts': 'reposts', 'comments': 'replies', 'quotes': 'quotes'}
+TO_COUNTS = {'reactions': 'likes', 'reposts': 'reposts', 'comments': 'replies', 'quotes': 'quotes'}   # 'likes' only if no 'reactions'
 WATCH = ('averageTimeWatched', 'totalTimeWatched')
 
 
@@ -57,7 +57,7 @@ def collect(recs, gql=None):
     gql = gql or _gql
     notes = []
     todo = [r for r in recs if r['platform'] in MIRRORS and r['ids']]
-    failed = 0
+    failed = unreported = 0
     for i in range(0, len(todo), CHUNK):
         chunk = todo[i:i + CHUNK]
         try:
@@ -72,22 +72,33 @@ def collect(recs, gql=None):
             r['buf'] = {'metrics': m, 'updated': p.get('metricsUpdatedAt')}
             if not m:
                 continue
+            if not any(v for v in m.values()):
+                r['buf']['unreported'] = True      # Buffer reads 0 for "not reported", so all zeros is not a measured zero
+                unreported += 1
+                continue
             c = {}
             for t, field in TO_COUNTS.items():
                 if t in m:
                     c[field] = c.get(field, 0) + int(m[t])
-            seen = m.get('impressions') or m.get('views')
-            if seen:
-                c['impressions'] = int(seen)
-            r['counts'] = c
+            if 'reactions' not in m and 'likes' in m:      # Facebook's Like subcount is part of reactions: never add both
+                c['likes'] = int(m['likes'])
+            if m.get('impressions'):
+                c['impressions'] = int(m['impressions'])    # plays ("views") stay separate: a different denominator
+            if c:                                           # a post with only watch time has no interaction data
+                r['counts'] = c
+    if unreported:
+        notes.append(f'{unreported} post(s) came back with every number 0; Buffer reads 0 for "not reported", so they are '
+                     'left out of the comparisons instead of counted as no interest.')
     if todo and failed < len(todo):
         notes.append('Buffer passes on what each network reports once a day and stops 30 days after a post is sent. A '
                      'number a network did not report reads 0, so a 0 can mean "not reported".')
-    return {'notes': notes}
+    return {'notes': notes, 'failed': failed, 'asked': len(todo)}
 
 
-def _num(v, fmt='{:g}'):
-    return '' if v is None else fmt.format(v)
+def _num(v):
+    if v is None:
+        return ''
+    return f'{v:,.0f}' if float(v).is_integer() else f'{v:,.1f}'
 
 
 def section(recs, connected=True, extra=None):
@@ -108,8 +119,9 @@ def section(recs, connected=True, extra=None):
         for r in sorted(got, key=lambda r: (r['scheduled'], r['platform'])):
             m = r['buf']['metrics']
             g = lambda t: _num(m.get(t))
+            first = lambda *ts: next((g(t) for t in ts if m.get(t)), '')
             L.append(f'| [{r["post"]}]({r["urls"][0] if r["urls"] else ""}) | {r["platform"]} | {r["scheduled"]:%Y-%m-%d} | '
-                     f'{g("views") or g("impressions")} | {g("reach")} | {g("reactions") or g("likes")} | {g("comments")} | '
+                     f'{first("views", "impressions")} | {g("reach")} | {first("reactions", "likes")} | {g("comments")} | '
                      f'{g("reposts")} | {g("saves")} | {g("shares")} | {g("averageTimeWatched")} |')
     for n in (extra or {}).get('notes', []):
         L += ['', n]
