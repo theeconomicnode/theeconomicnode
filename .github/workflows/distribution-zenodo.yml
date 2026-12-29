@@ -15,6 +15,18 @@ on:
         description: 'Dry run: list what would be deposited, deposit nothing'
         type: boolean
         default: true
+      community:
+        description: 'Ask a Zenodo community to include a study: the community id (leave empty for a normal run)'
+        type: string
+        default: ''
+      community_study:
+        description: 'the study slug to ask for'
+        type: string
+        default: ''
+      community_note:
+        description: 'a short note to the community curators (optional)'
+        type: string
+        default: ''
 permissions:
   contents: write        # deposit records on distribution-log; the DOI branch
   pull-requests: write   # the DOI write-back pull request
@@ -105,4 +117,31 @@ jobs:
             gh api "repos/${{ github.repository }}/issues" -f title="Merge Zenodo DOIs from branch $branch" \
               -f body="The workflow could not open a pull request (repository setting: Actions may not create pull requests). Open one from \`$branch\` and merge it once checks pass. $body" \
               -f "labels[]=escalation" --jq .html_url
+          fi
+  community:
+    # Asks a Zenodo community's curators to include one study's record (zenodo_deposit.py community). By hand only;
+    # the curators decide, and nothing in the deposit changes.
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.community != ''
+    runs-on: ubuntu-latest
+    environment: distribution
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Ask the community
+        env:
+          ZENODO_ENABLED: ${{ vars.ZENODO_ENABLED }}
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+          ZENODO_URL: ${{ vars.ZENODO_URL }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          COMMUNITY: ${{ inputs.community }}
+          STUDY: ${{ inputs.community_study }}
+          NOTE: ${{ inputs.community_note }}
+        run: |
+          [[ "$STUDY" =~ ^[a-z0-9-]+$ ]] || { echo "::error::bad or missing study slug"; exit 1; }
+          if [ "$DRY_RUN" = "true" ]; then
+            python3 tools/distribute/zenodo_deposit.py community --study "$STUDY" --community "$COMMUNITY" --comment "$NOTE" --dry-run
+          else
+            python3 tools/distribute/zenodo_deposit.py community --study "$STUDY" --community "$COMMUNITY" --comment "$NOTE"
           fi
