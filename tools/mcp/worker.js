@@ -374,7 +374,7 @@ export async function scanCsv(env, url, where, cursor, limit) {
   // Pre-filter on the raw line only for values a CSV writes unchanged (a quote is written doubled).
   const plain = where.filter(([, v]) => !v.includes('"'));
   const rows = [];
-  while (scanned < SCAN_BUDGET) {
+  while (scanned + CHUNK <= SCAN_BUDGET) {  // a chunk is cut back to a line start, so "scanned < budget" could fetch a third chunk
     const bytes = await readRange(env, url, pos, pos + CHUNK - 1);
     if (!bytes.length) return { columns, rows, next: null };
     const eof = bytes.length < CHUNK;
