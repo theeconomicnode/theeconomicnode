@@ -1235,7 +1235,7 @@ def relations_graph():
             add(x, c.get('study'), 'possible_connection', 'untested', c.get('question'), {'id': c.get('id')})
         for a in sj.get('addresses') or []:
             if isinstance(a, dict):
-                add(x, a.get('study'), 'answers_question', 'substantiated', f'Takes up the question {a.get("question")!r}', {'question': a.get('question')})
+                add(x, a.get('study'), 'answers_question', 'substantiated', a.get('note') or f'Takes up the question {a.get("question")!r}', {'question': a.get('question')})
     for x in pub:
         for kind, did, src, note in depends_on(study_json(x['slug'])):
             if src and src != x['slug']:

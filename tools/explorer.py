@@ -55,10 +55,22 @@ def map_labels(root):
 
 
 LAUNCH_AT = 12            # founder, December 28, 2026: launch right after study 22, the twelfth (it was 20)
-LAUNCH_APPROVED = False   # founder's go, December 28, 2026, is for the day study 22 is live: set to True then
+LAUNCH_APPROVED = True    # founder's go of December 28, 2026, for the day study 22 went live (December 29, 2026)
 EXTRA_LABELS = {'answers_question': 'Takes up its question', 'uses_measure': 'Uses its measure',
                 'uses_dataset': 'Uses its dataset', 'uses_finding': 'Uses its finding'}
 e = html.escape
+
+
+# Links whose reviewed wording waits for the Monday window (English edits to translated pages merge on Mondays). The
+# older wording did not pass the map's outside review, so these stay off the map until then (January 4, 2027). Empty
+# this with that merge.
+WAITING = {
+    ('small-bitcoin-coins-are-spent-more-often', 'provides_context', 'big-bitcoin-coins-move-faster-but-the-gap-has-narrowed'),
+    ('small-bitcoin-coins-are-spent-more-often', 'possible_connection', 'big-bitcoin-coins-move-faster-but-the-gap-has-narrowed'),
+    ('no-sign-of-miners-gaming-bitcoins-difficulty-clock', 'possible_connection', 'when-bitcoin-blocks-come-slower-fees-rise'),
+    ('which-currencies-do-bitcoin-amounts-round-to', 'builds_on', 'does-anyone-price-in-bitcoin'),
+    ('which-currencies-do-bitcoin-amounts-round-to', 'uses_finding', 'does-anyone-price-in-bitcoin'),
+}
 
 
 def _study(root, slug):
@@ -111,6 +123,8 @@ def data(root, S, graph):
         if x['type'] in NEVER or x['status'] == 'pending' or not (x.get('explanation') or '').strip():
             continue
         if x['source'] not in pub or x['target'] not in pub or x['source'] == x['target']:
+            continue
+        if (x['source'], x['type'], x['target']) in WAITING:
             continue
         kind = 'open' if x['status'] == 'untested' else 'stated'
         key = (kind, x['type'], *sorted((x['source'], x['target'])))
