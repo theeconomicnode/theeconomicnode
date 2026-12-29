@@ -38,6 +38,9 @@ jobs:
           X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
           X_TOKEN_KEY: ${{ secrets.X_TOKEN_KEY }}
           GOATCOUNTER_API_TOKEN: ${{ secrets.GOATCOUNTER_API_TOKEN }}
+          # TikTok, Instagram, Threads and Facebook numbers through Buffer's Post Metrics (tools/distribute/buffer_stats.py): the same
+          # key that posts; the weekly job only reads.
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           # Read-only YouTube numbers (tools/distribute/yt_stats.py). Not the upload token: this one cannot upload or edit.
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}

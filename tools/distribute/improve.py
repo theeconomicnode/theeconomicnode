@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""
+improve.py: the weekly "where each platform is succeeding or struggling" list inside the Monday metrics report.
+
+Founder request, December 29, 2026: make the free analytics a standing loop. Each week, from the numbers metrics.py already
+collected, say where each platform is doing well or badly (formats, hooks, posting times, opening seconds of video) and write
+specific recommendations. This is part of the existing report: no new review stage, no new job. It only writes
+recommendations. It changes no post, rule or schedule; the founder decides (PLAYBOOK.md section 13: results may change
+presentation and timing, never topics, studies, findings or claim wording).
+
+Noise rule: a group needs at least MIN_GROUP posts on the platform to be compared, and the gap between two groups must be at
+least RATIO times, or it is called noise. With fewer, the report says so instead of guessing. Recommendations are rules,
+not opinions: every line names the numbers it rests on.
+"""
+import math, statistics
+
+MIN_GROUP = 8
+RATIO = 1.5          # best group's median must be at least this many times the worst's
+MIN_BEST = 2         # ... and at least this many interactions, so 0.5 vs 0.2 is never a finding
+ALPHA = 0.05         # shared across the comparisons made in one run (Bonferroni), so a lucky split is rare
+DIMENSIONS = ('format', 'hook', 'visual', 'angle', 'link_position', 'kind', 'daypart', 'weekday')
+SUGGEST = {
+    'format': 'use {best} more often on {pl} and {worst} less',
+    'hook': 'open with a {best} on {pl}',
+    'visual': 'on {pl}, prefer posts with {best} over {worst}',
+    'angle': 'give {pl} more {best} posts and fewer {worst}',
+    'link_position': 'on {pl}, put the link {best}',
+    'kind': 'on {pl}, lean toward {best} posts over {worst}',
+    'daypart': 'on {pl}, move posts toward the {best} (UTC) and away from the {worst}',
+    'weekday': 'on {pl}, favor {best} over {worst} for the slots that can move',
+}
+
+
+def interactions(c):
+    return sum(c.get(k, 0) for k in ('likes', 'reposts', 'replies', 'quotes'))
+
+
+def daypart(when):
+    h = when.hour
+    return 'night 00-06' if h < 6 else 'morning 06-12' if h < 12 else 'afternoon 12-18' if h < 18 else 'evening 18-24'
+
+
+def _groups(rows, dim):
+    g = {}
+    for r in rows:
+        if dim == 'daypart':
+            v = daypart(r['scheduled'])
+        elif dim == 'weekday':
+            v = f'{r["scheduled"]:%a}'
+        elif dim == 'kind':
+            v = r.get('kind')
+        else:
+            v = r['labels'].get(dim)
+        if v:
+            g.setdefault(str(v), []).append(interactions(r['counts']))
+    return g
+
+
+def rank_p(a, b):
+    """Two-sided p-value of a rank-sum (Mann-Whitney) test, normal approximation with a tie correction."""
+    n1, n2 = len(a), len(b)
+    allv = sorted(a + b)
+    ranks = {}
+    i = 0
+    while i < len(allv):
+        j = i
+        while j + 1 < len(allv) and allv[j + 1] == allv[i]:
+            j += 1
+        ranks[allv[i]] = (i + j) / 2 + 1
+        i = j + 1
+    u = sum(ranks[x] for x in a) - n1 * (n1 + 1) / 2
+    n = n1 + n2
+    ties = sum((allv.count(v) ** 3 - allv.count(v)) for v in set(allv))
+    var = n1 * n2 / 12 * ((n + 1) - ties / (n * (n - 1)))
+    if var <= 0:
+        return 1.0
+    z = abs(u - n1 * n2 / 2) / math.sqrt(var)
+    return math.erfc(z / math.sqrt(2))
+
+
+def platform_lines(pl, rows):
+    """Recommendation lines for one platform ([] when nothing clears the noise rule)."""
+    out = []
+    for dim in DIMENSIONS:
+        g = {k: v for k, v in _groups(rows, dim).items() if len(v) >= MIN_GROUP}
+        if len(g) < 2:
+            continue
+        med = {k: statistics.median(v) for k, v in g.items()}
+        best, worst = max(med, key=med.get), min(med, key=med.get)
+        if (med[best] >= MIN_BEST and med[best] >= RATIO * max(med[worst], 0.01)
+                and rank_p(g[best], g[worst]) < ALPHA / len(DIMENSIONS)):
+            out.append(f'**{pl}, {dim.replace("_", " ")}:** "{best}" posts got a median of {med[best]:g} interactions '
+                       f'({len(g[best])} posts) against {med[worst]:g} for "{worst}" ({len(g[worst])} posts), a gap too big to be luck at this size. Suggestion: '
+                       + SUGGEST[dim].format(pl=pl, best=best, worst=worst) + '.')
+    return out
+
+
+def video_lines(recs):
+    """Opening-seconds lines from YouTube retention and from Buffer's average watch time on TikTok and Instagram."""
+    out = []
+    yt = [r for r in recs if r['platform'] == 'youtube' and r.get('yt', {}).get('retention')]
+    halves = [r['yt']['half_left_at'] * r['yt']['length_s'] for r in yt
+              if r['yt'].get('half_left_at') is not None and r['yt'].get('length_s')]
+    if len(yt) >= MIN_GROUP and halves:
+        out.append(f'**YouTube, opening seconds:** across {len(yt)} videos the median video had lost half its viewers by '
+                   f'{statistics.median(halves):.0f} seconds. Suggestion: the finding and the number go in the first '
+                   f'{max(3, round(statistics.median(halves) * 0.6)):.0f} seconds, before any setup.')
+    elif yt:
+        out.append(f'**YouTube, opening seconds:** {len(yt)} video(s) have retention so far; fewer than {MIN_GROUP}, so '
+                   'the pattern is not yet readable.')
+    for pl in ('tiktok', 'instagram'):
+        v = [r['buf']['metrics']['averageTimeWatched'] for r in recs
+             if r['platform'] == pl and r.get('buf', {}).get('metrics', {}).get('averageTimeWatched')]
+        if len(v) >= MIN_GROUP:
+            out.append(f'**{pl}, watch time:** the median video was watched {statistics.median(v):.0f} seconds on average '
+                       f'({len(v)} videos). Suggestion: whatever must be understood goes inside that window.')
+        elif v:
+            out.append(f'**{pl}, watch time:** {len(v)} video(s) with watch time so far; fewer than {MIN_GROUP}, so noise.')
+    return out
+
+
+def recommendations(recs, visits=None, today=None):
+    """Markdown lines for the section. recs: metrics.py records (counts, labels, scheduled, kind, optional yt/buf)."""
+    got = [r for r in recs if 'counts' in r]
+    L = ['## Recommendations: where each platform is working or struggling', '',
+         'Written from this week\'s numbers by fixed rules, for the founder to decide. Nothing here changes a post, a rule or '
+         f'the schedule on its own. A comparison needs at least {MIN_GROUP} posts in each group and a gap of '
+         f'{RATIO:g} times or more that a rank test says is not luck; anything smaller is noise and is left out. Only presentation and timing are '
+         'ever recommended, never topics or claims (PLAYBOOK.md section 13).', '']
+    lines, status = [], []
+    for pl in sorted({r['platform'] for r in got}):
+        rows = [r for r in got if r['platform'] == pl]
+        inter = [interactions(r['counts']) for r in rows]
+        quiet = sum(1 for x in inter if x == 0)
+        status.append(f'- **{pl}:** {len(rows)} post(s), median {statistics.median(inter):g} interactions, '
+                      f'{quiet} with none.' + ('' if len(rows) >= MIN_GROUP else f' Fewer than {MIN_GROUP} posts: noise.'))
+        if len(rows) >= MIN_GROUP and quiet / len(rows) >= 0.75:
+            lines.append(f'**{pl}, struggling:** {quiet} of {len(rows)} posts got no interactions. Suggestion: look at '
+                         'whether the format fits the platform before posting more of it; the cause is not in these numbers.')
+        lines += platform_lines(pl, rows)
+    lines += video_lines(recs)
+    if visits:
+        for ch, label in (('Bluesky', 'bluesky'), ('X', 'x'), ('Nostr', 'nostr'), ('Mastodon and the fediverse', 'mastodon')):
+            sent = sum(1 for r in recs if r['platform'] == label)
+            if sent >= MIN_GROUP and visits['this'].get(ch, 0) + visits['prev'].get(ch, 0) == 0:
+                lines.append(f'**{ch}, visits:** {sent} posts in 90 days and no visits to the site in the last 14 days. '
+                             'Suggestion: check that the link sits where readers see it (link position).')
+    L += ['### What to look at', ''] + (status or ['- No posts with numbers yet.']) + ['']
+    L += ['### Recommendations', ''] + ([f'{i}. {t}' for i, t in enumerate(lines, 1)] or
+          ['None this week: no comparison cleared the noise rule. Keep posting as planned and let the groups fill.']) + ['']
+    return L
