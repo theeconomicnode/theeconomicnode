@@ -1,0 +1,49 @@
+{
+ "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-bank-not-american",
+ "post_sha256": "bc59589838f428e17418415d7326f2908670e5e1fce8a25766d06955dcebef02",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-29",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "16ed299f8e6ff39f3c5f5011623b653de8e00c00f95b088ba76c55f263175f61",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0466,
+ "usage": {
+  "prompt_tokens": 32016,
+  "completion_tokens": 2924,
+  "total_tokens": 34940,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 9583,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2613,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The findings are defensible. Two minor presentation edits are advisable.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The opening, “The record shows bitcoin amounts, not people,” is not an everyday comparison or an expectation and its turn.",
+   "fix": "Replace the first sentence with: “Say a friend sends you ‘$100 of bitcoin’. The record could then hold an awkward-looking number of bitcoin.” Shorten the last sentence to: “The record doesn't show where anyone lives.”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 5,
+   "where": "Bluesky and Nostr, part 1 image alt",
+   "problem": "“none found a small one could be missed” runs two statements together.",
+   "fix": "Change to “none found, though a small one could be missed.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
