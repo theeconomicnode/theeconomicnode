@@ -445,6 +445,7 @@ research into Bitcoin as an economic system."). Never link them to a personal ac
    Environments → `distribution` → Add secret **BUFFER_API_KEY**.
 3. For each connected account add a variable in the same environment: **TIKTOK_ENABLED**, **INSTAGRAM_ENABLED**,
    **THREADS_ENABLED**, **FACEBOOK_ENABLED** = `true`. A platform without its variable stays off.
+**Numbers (added December 29, 2026).** The weekly metrics report reads each mirrored post's views, reach, reactions, saves, shares and average watch time from Buffer's Post Metrics with the same `BUFFER_API_KEY` (a personal key; Buffer does not give app clients these numbers). Nothing to sign in to and nothing to add. Without the key the report says "Not connected".
 4. Only if Buffer holds two accounts of the same service: set `BUFFER_CHANNEL_<NAME>` to the channel id to use.
 
 Posts expire 72 hours after their time, so switching an account on later sends only recent posts. No follows: none of
