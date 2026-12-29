@@ -80,6 +80,17 @@ class Explorer(unittest.TestCase):
         finally: os.environ.pop('TEN_EXPLORER_PREVIEW')
 
     @mock.patch.object(X, 'LAUNCH_APPROVED', True)
+    def test_home_card_draws_every_study_and_each_linked_pair_once(self):
+        os.environ.pop('TEN_EXPLORER_PREVIEW', None)
+        edges = [{'source': 'a1', 'target': 'b2', 'type': 'possible_connection', 'status': 'untested', 'explanation': 'Is it the same change?'},
+                 {'source': 'a1', 'target': 'b2', 'type': 'provides_context', 'status': 'substantiated', 'explanation': 'Same bands.'}]
+        g = {'nodes': NODES, 'edges': edges}
+        self.assertEqual(X.home_card(self.d, S, g, X.LAUNCH_AT - 1), '')
+        c = X.home_card(self.d, S, g, X.LAUNCH_AT)
+        self.assertEqual((c.count('<circle'), c.count('<path'), c.count('class="o"')), (2, 1, 0))
+        self.assertIn('href="/research/explore/"', c)
+
+    @mock.patch.object(X, 'LAUNCH_APPROVED', True)
     def test_page_waits_for_the_launch_count(self):
         os.environ.pop('TEN_EXPLORER_PREVIEW', None)
         self.assertFalse(X.live(5)); self.assertTrue(X.live(X.LAUNCH_AT))

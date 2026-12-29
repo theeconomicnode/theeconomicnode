@@ -28,7 +28,7 @@ theme, so the page reads without JavaScript.
 
   python3 tools/explorer.py check
 """
-import html, json, os, sys
+import html, json, math, os, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 SCRIPT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'explorer.js')
@@ -98,6 +98,48 @@ def card(n_published):
         return ''
     return (f'<!--en-only--><aside class="xcard" aria-labelledby="xcard-h"><h2 id="xcard-h">{e(CARD_TITLE)}</h2><p>{e(CARD_TEXT)}</p>'
             '<p style="margin-bottom:0"><a class="xgo" href="/research/explore/">Open the map</a></p></aside><!--/en-only-->')
+
+
+def _thumb(d):
+    """The small picture of the map on the home page: the same dots, colours and lines as the map (explorer.js), drawn at
+    build time from the same data, so it follows every new study. Decorative: the card's words carry the link."""
+    q = {t: i for i, t in enumerate(d['themes'])}
+    groups = {}
+    for s in d['studies']:
+        groups.setdefault(s['idea'], []).append(s)
+    L = [s for _, v in sorted(groups.items(), key=lambda kv: (q[kv[1][0]['theme']], -len(kv[1]), kv[0])) for s in v]
+    W, H, rx, ry, right_n, pos = 250, 190, 96, 78, math.ceil(len(L) / 2), {}
+    for i, s in enumerate(L):
+        right = i < right_n
+        m, k = (right_n, i) if right else (len(L) - right_n, len(L) - 1 - i)
+        v = (-1 + 2 * k / (m - 1)) * .94 if m > 1 else 0
+        pos[s['id']] = (W / 2 + (rx if right else -rx) * math.sqrt(1 - v * v * .86), H / 2 + v * ry)
+    pairs = {}  # one line per linked pair; solid if any of its links is stated
+    for x in d['links']:
+        k = tuple(sorted((x['a'], x['b'])))
+        if k not in pairs or x['kind'] == 'stated':
+            pairs[k] = x
+    out = ''
+    for x in pairs.values():
+        (ax, ay), (bx, by) = pos[x['a']], pos[x['b']]
+        cls = ' class="o"' if x['kind'] == 'open' else ''
+        out += (f'<path{cls} d="M{ax:.0f},{ay:.0f} '
+                f'Q{(ax + bx) / 4 + W / 4:.0f},{(ay + by) / 4 + H / 4:.0f} {bx:.0f},{by:.0f}"/>')
+    r = max(1.5, min(7, .42 * 2 * ry * .94 / max(1, right_n - 1)))  # dots shrink before they touch
+    for s in L:
+        x, y = pos[s['id']]
+        out += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.3g}" style="fill:var(--c{q[s["theme"]]})"/>'
+    return f'<svg viewBox="0 0 {W} {H}" aria-hidden="true" focusable="false">{out}</svg>'
+
+
+def home_card(root, S, graph, n_published):
+    """The card under "What we study" on the home page (founder, December 29, 2026, on the HTML preview: "Now"). Same
+    words and same gate as card(). English page only (the map is in English)."""
+    if not live(n_published):
+        return ''
+    return (f'<!--en-only--><a class="card linked mapcard rx" href="/research/explore/">{_thumb(data(root, S, graph))}'
+            f'<div><h3>{e(CARD_TITLE)}</h3><p>{e(CARD_TEXT)}</p><p class="go">Open the map <span aria-hidden="true">→</span></p>'
+            '</div></a><!--/en-only-->')
 
 
 def data(root, S, graph):
