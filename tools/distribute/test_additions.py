@@ -515,7 +515,7 @@ class ShortsScriptTests(unittest.TestCase):
 
 
 class ReviewGateTests(unittest.TestCase):
-    def test_open_critical_finding_blocks_until_answered_major_only_warns(self):
+    def test_open_critical_and_major_findings_block_until_answered(self):
         with tempfile.TemporaryDirectory() as root:
             study_root(root)
             d = os.path.join(root, 'queue', 'p'); os.makedirs(d)
@@ -530,9 +530,8 @@ class ReviewGateTests(unittest.TestCase):
                 post = q.load_all(os.path.join(root, 'queue'))[0][0]
                 errs, warns = q.check_post(post, {'s'})
                 self.assertTrue(any('outside review F1' in e for e in errs))
-                self.assertFalse(any('outside review F2' in e for e in errs))
-                self.assertTrue(any('outside review F2' in w for w in warns))
-                rec['responses'] = {'F1': 'rejected: the caveat is in part 2'}
+                self.assertTrue(any('outside review F2' in e for e in errs))      # founder, Dec 29, 2026: majors are fixed or answered
+                rec['responses'] = {'F1': 'rejected: the caveat is in part 2', 'F2': 'rejected: true as it reads'}
                 json.dump(rec, open(os.path.join(d, 'review.json'), 'w'))
                 self.assertFalse(any('outside review' in e for e in q.check_post(post, {'s'})[0]))
 
@@ -575,6 +574,89 @@ class PostReviewBatchTests(unittest.TestCase):
                 self.assertEqual(rec['cost_usd'], RP.PRICE[0])   # the posts route's batch rate, not twice it
                 self.assertEqual(len(rec['findings']), 1)
                 self.assertNotIn(('POST', '/chat/completions'), calls)
+                # outside audit R3-02 (Dec 29, 2026): the page changes while a batch is out, so its review is not used
+                self.assertEqual(rec['round'], 1); self.assertTrue(rec['reviewed_at'].endswith('Z'))
+                os.remove(os.path.join(d, 'review.json')); RP.main(['--batch']); RP._SOURCE_SHA.clear()
+                with mock.patch.object(RP, 'source_text', lambda p: 'a corrected source'):
+                    self.assertEqual(rec['findings'][0]['severity'], 'minor'); RP.main(['--collect'])
+                    self.assertFalse(os.path.isfile(RP.STATE)); self.assertFalse(os.path.isfile(os.path.join(d, 'review.json')))
+                    self.assertEqual([p.id for p in RP.todo(q.load_all()[0])], ['p'])
+                RP._SOURCE_SHA.clear()
+
+    def test_a_new_doi_does_not_throw_a_review_away(self):
+        import review_posts as RP
+        src = lambda doi, claim='c': lambda p: f'===== PAGE TEXT (x) =====\n{claim} {doi}\n\n===== study.json =====\n' + json.dumps({'title': claim, 'zenodo_doi': doi})
+        def h(f):
+            with mock.patch.object(RP, 'source_text', f): return RP.claims_sha(None)
+        self.assertEqual(h(src('10.5281/zenodo.1')), h(src('10.5281/zenodo.22'))); self.assertNotEqual(h(src('')), h(src('', 'other')))
+
+    def test_the_writer_counts_rounds_and_the_scheduler_stops_at_three(self):
+        import review_posts as RP
+        with tempfile.TemporaryDirectory() as root:
+            queue = os.path.join(root, 'queue'); d = os.path.join(queue, 'p'); os.makedirs(d); orig = q.load_all
+            bad = {'findings': [{'severity': 'major', 'problem': 'x'}]}
+            def version(n):
+                open(os.path.join(d, 'post.toml'), 'w').write(f'id = "p"\nkind = "study"\nscheduled = 2027-01-14T15:00:00Z\nplatforms = ["bluesky"]\n'
+                                                              f'source = "https://theeconomicnode.com/research/s/"\n\n[[parts]]\ntext = "v{n}"\n')
+                return RP.todo(orig(queue)[0])
+            with mock.patch.object(RP, 'source_text', lambda p: 's'), mock.patch.object(q, 'REVIEWS', os.path.join(root, 'none')):
+                for n in (1, 2, 3):
+                    work = version(n); self.assertEqual(len(work), 1, n); RP.write(work[0], bad, RP.brief_sha(), True, 0.1, 1)
+                    self.assertEqual(json.load(open(os.path.join(d, 'review.json')))['round'], n)
+                self.assertEqual(version(4), [])
+            RP._SOURCE_SHA.clear()
+
+
+class MajorsBlockTests(unittest.TestCase):
+    """Founder, Dec 29, 2026: a valid major is fixed before release; one that needs no change is answered with the reason."""
+    def test_an_open_major_blocks_until_answered_and_only_from_the_date(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, 'post.toml'); open(path, 'w').write('x'); sha = hashlib.sha256(b'x').hexdigest()
+            def errors(day, **resp):
+                post = q.Post(path, {'id': 'x', 'scheduled': day}); post.dir = d
+                json.dump({'post_sha256': sha, 'findings': [{'id': 'F1', 'severity': 'major'}, {'id': 'F2', 'severity': 'minor'}], 'responses': resp},
+                          open(os.path.join(d, 'review.json'), 'w'))
+                with mock.patch.object(q, 'needs_review', return_value=True): return [len(x) for x in q.check_review(post)]
+            new, old = dt.datetime(2026, 12, 30, 15, tzinfo=dt.timezone.utc), dt.datetime(2026, 12, 29, 15, tzinfo=dt.timezone.utc)
+            self.assertEqual(errors(new), [1, 1]); self.assertEqual(errors(new, F1='rejected: true, and read 6 of 6'), [0, 1]); self.assertEqual(errors(old), [0, 2])
+
+
+class RemadeVideoTests(unittest.TestCase):
+    """Outside audit R3-03 (Dec 29, 2026): a re-made narrated video takes its length and chapters into the unsent post."""
+    def test_text_follows_the_new_video(self):
+        import package as P
+        sys.path.insert(0, os.path.join(HERE, '..', 'media'))
+        import make_media as M
+        ep = {'release': 'new', 'source': 'studies/s/x', 'duration_s': 900, 'assets': {'video.mp4': {'sha256': 'b' * 64}},
+              'video': {'duration_s': 174.29, 'chapters': [[0, 'Introduction'], [75.2, 'In 30 seconds'], [146.9, 'About "it"']]}}
+        lines = lambda when: ['id = "p-s-narrated"', f'scheduled = {when}', '[video]', 'release = "old"', f'sha256 = "{"a" * 64}"',
+                              'alt = """Narrated video, 1:54 long. A voice reads."""', '', '[[parts]]', 'text = """Lead.', '', 'Chapters', '0:00 Introduction', '0:40 What "fee" means', '1:26 About"""']
+        for when, edit, moves in (('2099-01-01T15:00:00Z', False, True), ('2099-01-01T15:00:00Z', True, False), ('2020-01-01T15:00:00Z', False, False)):
+            with tempfile.TemporaryDirectory() as root:
+                d = os.path.join(root, 'distribution', 'queue', 'p-s-narrated'); os.makedirs(d); f = os.path.join(d, 'post.toml')
+                text = P.generated_text(lines(when)); open(f, 'w').write(text.replace('Lead.', 'My lead.') if edit else text)
+                with mock.patch.object(M, 'ROOT', root), mock.patch.object(M, 'package', lambda: P): M.repoint_narrated_posts(ep)
+                t = open(f).read(); self.assertIn('release = "new"', t); self.assertIn('b' * 64, t)
+                self.assertEqual('2:54 long' in t, moves); self.assertEqual('0:00 Introduction\n1:15 In 30 seconds\n2:26 About "it"' in t, moves)
+                if moves: self.assertFalse(P.hand_edited(f)); self.assertNotIn('1:26', t)
+                import tomllib; vid = {**tomllib.loads(t)['video'], 'alt': tomllib.loads(t)['video']['alt']}
+                post = q.Post(f, {**tomllib.loads(t), 'platforms': ['youtube']})
+                with mock.patch.object(q, 'release_episode', return_value=ep): self.assertEqual(len(q.stale_video_text(post, vid)), 0 if moves else 2)
+                self.assertEqual(q.can_still_send(post), when > '2026')
+                two = {**ep, 'video': {**ep['video'], 'chapters': ep['video']['chapters'][:2]}}
+                if moves: self.assertNotIn('Chapters', M.retime(t, two, False)); tomllib.loads(M.retime(t, two, False))
+
+    def test_the_reading_moves_with_the_chapter_times_only(self):
+        sys.path.insert(0, os.path.join(HERE, '..', 'media')); sys.path.insert(0, os.path.join(HERE, '..', 'reader_sim'))
+        import make_media as M, short_items as si
+        P = lambda lead, t: f'[[parts]]\ntext = """{lead}\n\nChapters\n0:00 Introduction\n{t} About"""\n'
+        S = lambda t: si.sha(si.post_text(__import__('tomllib').loads(t)['parts'][0]['text'])); long = 'This is a lead that newcomers read and could say back.'
+        with tempfile.TemporaryDirectory() as root, mock.patch.object(M, 'ROOT', root):
+            os.makedirs(os.path.join(root, 'content')); f = os.path.join(root, 'content', 'comprehension.json')
+            json.dump({S(P(long, '1:00')): {'passed': True}}, open(f, 'w'))
+            M.keep_reading(P(long, '1:00'), P(long, '2:00')); M.keep_reading(P(long, '1:00'), P('Another ' + long, '1:00')); r = json.load(open(f))
+        self.assertEqual(set(r), {S(P(long, '1:00')), S(P(long, '2:00'))})
 
 
 class JustInTimeReviewTests(unittest.TestCase):

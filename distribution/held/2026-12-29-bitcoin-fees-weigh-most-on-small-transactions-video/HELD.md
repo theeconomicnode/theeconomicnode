@@ -1,7 +1,3 @@
-# Held Dec 29 2026: open major findings (steady-stream decision)
+# Held Dec 29 2026: major findings not yet fixed
 
-Founder chose a steady stream of clean content only (Dec 29); the coordinator asked that no video go out with open majors, even if a slot stays empty. Held, not deleted. Fix, re-run the reader test and outside review, then git mv back to distribution/queue and rename post.toml.held to post.toml.
-
-Open majors at hold time:
-- Bluesky and X, part 1: The finding appears without a sentence on what the study does not show.
-- Bluesky, X and YouTube, part 1: “Bitcoin transactions” and “fees” are not explained for a newcomer.
+Reviewer majors: no sentence on what the study does not show (Bluesky and X part 1), and "Bitcoin transactions" and "fees" unexplained (part 1 and YouTube). Two rewordings of the YouTube description read 2 and 3 of 6 with misreads (the reviewer's explanation of fees makes readers misread), so the post waits for a new wording. The narrated video of the same study carries the reworded text that did pass (see its post.toml). Held, not deleted. To release: new wording passes the read and review, git mv back to distribution/queue, rename post.toml.held to post.toml.
