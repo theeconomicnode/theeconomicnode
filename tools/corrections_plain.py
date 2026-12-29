@@ -17,6 +17,15 @@ import re
 
 NOCHG = 'No number or finding changed.'
 
+# Corrections where the one-sentence finding itself was wrong or said more than the study measured (founder, Dec 29, 2026:
+# surfaced on /corrections/). (slug, changelog index). The changelog entries themselves are not edited.
+FINDING_CORRECTED = {
+ ('would-new-bitcoin-signatures-cost-more-than-small-coins-hold', 1),
+ ('which-currencies-do-bitcoin-amounts-round-to', 9),
+ ('small-bitcoin-coins-are-spent-more-often', 20),
+ ('does-anyone-price-in-bitcoin', 21),
+}
+
 HAND = {
  ('would-new-bitcoin-signatures-cost-more-than-small-coins-hold', 1): (
   'The finding sentence said nearly half of Bitcoin\'s coins would cost more than they hold, without saying that this depends on the fee price. '
@@ -219,10 +228,45 @@ def leaks(text):
     return sorted({m.group(0).lower() for m in LEAKS.finditer(text or '')})
 
 
+# Shorter page wording (founder, Dec 29, 2026: minimum info, true but shorter); the signed changelog keeps the full text.
+SHORT = {
+ ('would-new-bitcoin-signatures-cost-more-than-small-coins-hold', 1): "The finding sentence said nearly half of Bitcoin's coins would cost more than they hold, without saying this depends on the fee price. It holds at the main fee price tested; at the lowest, very few coins would. The sentence, chart title and summaries now say the result is for one fee price. A chart note and a few small details were also corrected.",
+ ('bitcoin-do-small-coins-pay-more-than-their-share-of-fees', 1): "The page said two later additions to our test plan were on record on Bitcoin before the run started. We sent them before it started, but the block that confirms them came minutes after it started, still before any result was scored. The page also gave the wrong day for the main plan's record.",
+ ('bitcoin-do-bigger-coins-more-often-show-multisig-locks', 1): "Wording said mid-sized coins showed locks naming several keys over four times as often as tiny coins, without saying this holds for coins spent alone; counting every spend, the gap is smaller. Titles and captions now say \"spent alone\". A definition, a what-if label, a claim about which sizes showed such locks most often, and two small figures were also corrected.",
+ ('which-currencies-do-bitcoin-amounts-round-to', 6): "A note said the yuan result \"can't be told apart from chance\"; it now explains why we do not read it as a pattern. A statement that the program that read the blockchain was not published was corrected: it is public. The article was rewritten in shorter sentences with a new finding sentence.",
+ ('which-currencies-do-bitcoin-amounts-round-to', 7): "Short summary shortened. The opening and short answer lead with the finding, chart titles and captions are shorter, and the year-by-year chart moved to the methods section.",
+ ('which-currencies-do-bitcoin-amounts-round-to', 8): "The opening and \"What this means for you\" now say amounts are recorded in bitcoin and that round dollar amounts are a clue, not an identification. Two figures are described more exactly, chart notes no longer say \"showed none\", and two findings are marked descriptive only.",
+ ('which-currencies-do-bitcoin-amounts-round-to', 9): "Several sentences described how common round figures are, but the study measures the extra at round figures over nearby amounts. The finding sentence said round euro, yen, pound and yuan figures were \"far less common\"; it now says they drew far less extra. A comparison of two extras, a caption about the yen and pound, and chart text were corrected to match.",
+ ('bitcoins-six-confirmation-bunching-shrank-to-a-seventh', 1): "New headline and a plainer one-sentence finding. The article was rewritten in shorter sentences and a new order, with a new main chart of yearly bars.",
+ ('bitcoins-six-confirmation-bunching-shrank-to-a-seventh', 2): "Labels did not match what the study measures. A chart called one month the \"biggest single step down\" though other months fell more; a chart title said the pattern \"faded\" though our test of that failed; summary figures were percentage points, not coins per hundred, and now say so. A methods note, a sentence implying the habit caused the pattern, and one rounded figure were corrected.",
+ ('no-sign-of-miners-gaming-bitcoins-difficulty-clock', 9): "Article rewritten in shorter sentences, answer first, with a finding sentence saying the test covered half of the two-week periods. A new point notes one era was not tested on its own. Chart titles say only what each picture shows.",
+ ('no-sign-of-miners-gaming-bitcoins-difficulty-clock', 12): "Wording and scope made more exact: the finding, answer and chart text now say they describe the network-wide average in the tested half and cannot say what any miner or group did or intended. The page says more about the first run, the recorded order, and which comparisons only describe. A range, a block-explorer check and the scope of the tested periods were corrected.",
+ ('no-sign-of-miners-gaming-bitcoins-difficulty-clock', 13): "Wording corrected. A summary compared the last day with \"the middle days\" when it is measured against the trend of the days before it; a chart said blocks \"ran seconds behind\" where they were dated later than expected; blocks were called batches of payments, not transactions; and the article now says the last day was the slowest of those tested, but only just. Several ranges and chart notes were also corrected.",
+ ('when-bitcoin-blocks-come-slower-fees-rise', 6): "Two fee charts now match the article: the scatter puts slower blocks on the right, and the three-bar chart shows how much higher fees were when blocks came slower. The estimates are the same, written another way.",
+ ('when-bitcoin-blocks-come-slower-fees-rise', 11): "The article now says what \"10% slower\" means, that the test was fixed shortly before it was run after the same years had been explored, and offers one untested reason for the result at the cheap end. It was rewritten in shorter sentences, the three-bar chart became the main chart, and chart axes are in words.",
+ ('when-bitcoin-blocks-come-slower-fees-rise', 12): "Wording made more careful. The scatter chart is labeled as raw counts added after the test, claims of stability, strong response and bidding were narrowed, and the 2027 check and 2025–26 fee floor are described as planned or uncertain.",
+ ('when-bitcoin-blocks-come-slower-fees-rise', 13): "Some sentences said the lowest fees \"rose the most\"; the study compares percentage changes, and they now say so. Two charts say what they show and for which years, chart notes no longer say we are \"95% sure\", and a limit and the note on 2025–26 were corrected to match the study.",
+ ('big-bitcoin-coins-move-faster-but-the-gap-has-narrowed', 13): "The article said the 2020–22 gap between the biggest and smallest coins \"fell to 38\". That holds only for a line fitted through all eight coin sizes; comparing the biggest with the smallest directly, the gap was at its widest in those years. The article now says it depends on how you count and shows both. A statement about the order of one test was also corrected, and the article, chart titles and notes were revised.",
+ ('big-bitcoin-coins-move-faster-but-the-gap-has-narrowed', 15): "Two rounded table cells were wrong (each rounded twice) and are corrected. The main chart says its two bars are estimates from all eight sizes, the 2026 chart names its cutoff date, and the page no longer says transaction construction explains part of the gap, because only age at spending was tested.",
+ ('big-bitcoin-coins-move-faster-but-the-gap-has-narrowed', 17): "Several lines said more than the figures show. A chart title said big coins were spent \"as often as lately\" in 2026, though the study only tested that the rate was at most half its 2020–22 level. Two figures are estimates and now say so, a chart title left out a rise in between, and two other wordings were corrected.",
+ ('small-bitcoin-coins-are-spent-more-often', 4): "Our counting program never removed coins spent in 2009, so every published count of existing coins from 2010 on included bitcoin already spent. We kept the original output, published a corrected set beside it, and fixed the 2026 figures and charts. The page now says the third test passed narrowly.",
+ ('small-bitcoin-coins-are-spent-more-often', 7): "Headline shortened from \"On Bitcoin, small coins are spent more often, while spending from existing bitcoin has slowed\" to \"Small coins move more, while bitcoin as a whole moves less\", to fit our headline length limit.",
+ ('small-bitcoin-coins-are-spent-more-often', 18): "Article rewritten in shorter sentences with a new opening. It says \"the bitcoin that already existed\" wherever the result covers only coins existing at the start of each period, and the finding sentence names the periods. Chart colors made consistent.",
+ ('small-bitcoin-coins-are-spent-more-often', 20): "Sentences claimed more than the study measured. The finding sentence said less bitcoin was spent \"overall\"; the study follows only bitcoin that already existed at the start of each period, and the sentence now says so. Several lines said small coins were spent more often than before without \"of the same age\"; without that condition the statement is false. A chart description, a caption and a chart note were corrected, and one published share now also shows its corrected-data value.",
+ ('does-anyone-price-in-bitcoin', 17): "One general sentence removed (\"says nothing about bitcoin as an investment\"). Chart titles now match the chart images, method detail was added, a wrong date in a citation was fixed, and Finding 6 now says \"the lasting dollar lead starts in 2025\", because dollars were also narrowly ahead in 2021–22.",
+ ('does-anyone-price-in-bitcoin', 18): "An answer said a weekly check compares these numbers with newer blocks. No such check runs on this study yet. It now says we plan to, and that any change would be published as a new, dated version with the original kept.",
+ ('does-anyone-price-in-bitcoin', 19): "Wording and chart titles. The finding sentence now gives the years and the dollar limit, the short summary was shortened, bitcoin amounts are written out instead of \"sats\", and four chart titles state a figure.",
+ ('does-anyone-price-in-bitcoin', 20): "Wording, labels and three rounded figures corrected. The finding sentence no longer says why bitcoin rounding fell. The page says rounding cannot show what anything is priced in, calls tied years inconclusive, marks possible explanations as guesses, adds limits, and names each chart's scope.",
+ ('does-anyone-price-in-bitcoin', 21): "The finding sentence said small amounts were \"just as often\" round in bitcoin as in dollars; in 2025 dollars led at the coarse bitcoin step and trailed at the fine one, and the sentence now says so. Chart wording said \"payments\" where the study counts outputs, and a note on the token check described outputs above the cap wrongly.",
+}
+
+
 def plain_entry(slug, k, entry):
     """(text, affects, matched) for changelog entry k of a study. A hand wording is keyed by (slug, k), or by (slug, 'last')
     for the study's 'article rewritten in shorter sentences' entry."""
     t = entry['text']
+    if (slug, k) in SHORT:
+        return SHORT[(slug, k)], '', True
     key = (slug, k) if (slug, k) in HAND else ((slug, 'last') if (slug, 'last') in HAND and t.startswith(('The article was rewritten in shorter', 'The article text is unchanged')) else None)
     if key:
         text, aff = HAND[key]; return text, aff, True
