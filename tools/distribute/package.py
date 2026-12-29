@@ -62,6 +62,16 @@ VIDEO_LABELS = {'finding': 'The finding', 'video': 'In charts', 'narrated': 'Ful
                 'narrated-top': 'Summary, read aloud'}
 
 
+def fit_alt(text, limit=1000):
+    """Alt text limit (X and Bluesky take 1000 characters): cut at the last whole sentence, never mid-word. The old
+    `[:1000]` cut the #13 chart video's description at "after the price d" (Dec 29, 2026)."""
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    i = max(cut.rfind('. '), cut.rfind('.\u201d '), cut.rfind('? '))
+    return cut[:i + 1] if i > limit // 2 else cut.rsplit(' ', 1)[0].rstrip(',;:') + '.'
+
+
 def video_title(fmt, title, label=None):
     """'<label>: <study title>', cut to YouTube's 100 characters by shortening the study title, never the label."""
     label = label or VIDEO_LABELS[fmt]
@@ -511,7 +521,8 @@ def narrated_video_text(M, ep, st, entry, url):
            'summary and what it means) over a title card, one card per section and the study\'s key chart, with subtitles of '
            'every sentence.' if top else
            f'Narrated video, {dur} long. An AI-generated voice reads the study "{entry["title"]}" over '
-           'a title card, one card per section heading and the study\'s charts, with subtitles of every sentence.')[:1000]
+           'a title card, one card per section heading and the study\'s charts, with subtitles of every sentence.')
+    alt = fit_alt(alt)
     return desc, title, alt
 
 
@@ -888,7 +899,8 @@ def main(argv):
         title = video_title('video', entry['title'])
         alt = ('Narrated captioned video: an AI-generated voice reads the words on screen. Title card "' + entry['title'] +
                '" with the finding "' + summary + '", then ' + str(len(slides)) +
-               ' charts from the study, each with its published caption: ' + ' '.join(c['alt'] for c in charts))[:1000]
+               ' charts from the study, each with its published caption: ' + ' '.join(c['alt'] for c in charts))
+        alt = fit_alt(alt)
         # Same shape as the narrated descriptions (Dec 22, 2026): under the question title, a repeated question line was
         # read as the answer ("bigger coins have more keys to protect them", 1 of 12 in the feed test).
         desc = f'{narrated_lead(st)}\n\n{full_study(url)}\n\n{AI_VOICE}\n\n' + q.SIGNOFF
@@ -972,7 +984,8 @@ def main(argv):
             title = video_title('finding', entry['title']) if angle == 'finding' else video_title(None, entry['title'], head)
             alt = (f'Vertical narrated Short, {meta["duration_s"]:.0f} seconds. An AI-generated voice reads published sentences from the '
                    f'study "{entry["title"]}" ({head.lower()}), shown as subtitles' + (' over the study\'s key chart' if sc['chart'] else '')
-                   + ', then an end card with the link.')[:1000]
+                   + ', then an end card with the link.')
+            alt = fit_alt(alt)
             body = (narrated_lead(st) if angle == 'finding'
                     else '\n\n'.join([LIMITS_HEAD] + list(meta['lines'])[:LIMITS_LINES]))
             desc = f'{body}\n\n{full_study(url)}\n\n{AI_VOICE}\n\n' + q.SIGNOFF

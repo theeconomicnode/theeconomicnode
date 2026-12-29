@@ -469,6 +469,9 @@ def main(argv):
         E += comprehension_block(post) if unsent and post.id in released else []
         W += comprehension_warn(post) if unsent and post.id not in released else []
         mm = media_mismatch(post) if isinstance(post.scheduled, dt.datetime) and post.scheduled >= VOICE_BLOCK_FROM else ''
+        _alt = (post.data.get('video') or {}).get('alt', '')
+        if unsent and _alt and not _alt.rstrip().endswith(('.', '!', '?', '"', '\u201d', ')')):
+            E.append('video alt text is cut off mid-sentence (ends "' + _alt[-25:] + '"); shorten it, do not slice it')
         if mm and post.id in released:
             E.append('released for sending, but its video no longer matches the live page: ' + mm)
         elif mm:
