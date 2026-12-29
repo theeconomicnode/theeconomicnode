@@ -1719,8 +1719,8 @@ def corrections_body():
         lede = f'Every change we have made to a published study is listed here. {n_aff} of them altered a finding.'
     else:
         lede = ('Every change to a published study is listed here, newest first, with its date, what changed and why. '
-                'Most are wording, headline, layout and chart changes. Corrections are marked: they fix something we wrote that was wrong or said more than the study measured. '
-                'No correction changed the outcome of a test or a study\'s published verdict.')
+                'Changes include corrections to errors or claims that went beyond what a study measured, as well as revisions and editorial improvements to wording, headlines, charts and presentation. '
+                'Corrections are marked. No correction changed a test\'s outcome or reversed a study\'s published conclusion.')
     body = ('<h1>Corrections and revisions</h1>'
             f'<p class="lede">{e(lede)}</p>'
             '<p>Earlier versions stay online at their own addresses, and a correction never silently replaces a published number. '
