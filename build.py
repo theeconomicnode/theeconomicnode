@@ -1844,7 +1844,7 @@ def add_build_css(dest):
                      lambda m: m.group(1) + f'<a class="nav-sub" href="{S["base_url"]}/subscribe/">Subscribe</a>' + m.group(2),
                      doc, count=1, flags=re.S)
     if 'id="build-parts"' not in doc and '</head>' in doc:
-        doc = doc.replace('</head>', BUILD_CSS + '</head>', 1)
+        doc = doc.replace('</head>', BUILD_CSS.replace('</style>', EXPLORER.card_css(ROOT) + '</style>') + '</head>', 1)
     open(f, 'w', encoding='utf-8').write(doc)
 
 def add_layer3_extra(entry, dest):
@@ -1868,10 +1868,12 @@ def where_next(paths, slug):
     have = set(paths) | {f'/research/{s["slug"]}/' for s in REG['studies'] if s.get('published')}
     items = [e for e in (S.get('where_next') or {}).get('entries', [])
              if e['href'] in have and e['href'] != f'/research/{slug}/' and not (e.get('until') and e['until'] in have)]
+    map_entry = next((e for e in items if e['href'] == EXPLORER.PATH), None)   # shown as a card with the map's picture, under the list
+    items = [e for e in items if e is not map_entry]
     if not items:
         return ''
     lis = [('<!--en-only-->' if e.get('en_only') else '') + f'<li><b>{html.escape(e["lead"])}</b> <a href="{e["href"]}">{html.escape(e["text"])}</a></li>'
-           + ('<!--/en-only-->' if e.get('en_only') else '') + (EXPLORER.NEXT_MARK if e['href'] == EXPLORER.PATH else '') for e in items]
+           + ('<!--/en-only-->' if e.get('en_only') else '') for e in items]
     other = path_neighbour(slug)
     if other:
         # A specific study to read, not only general pages (UX audit, founder decision Dec 19, 2026), after "Explore the
@@ -1885,7 +1887,8 @@ def where_next(paths, slug):
         # question list (December 24, 2026: every answer page had one inbound link). One link per study, the question
         # in its approved wording, English-only like the line above.
         lis.insert(1, f'<!--en-only--><li><b>The short answer.</b> <a href="/questions/{html.escape(QUESTIONS.slug_of(ans["id"]))}/">{html.escape(ans["ask"])}</a></li><!--/en-only-->')
-    return f'<nav class="where-next" aria-label="Where to go next"><h2>Where to go next</h2><ul>{"".join(lis)}</ul></nav>'
+    map_card = EXPLORER.next_card(ROOT, S, relations_graph(), slug, map_entry) if map_entry else ''
+    return f'<nav class="where-next" aria-label="Where to go next"><h2>Where to go next</h2><ul>{"".join(lis)}</ul>{map_card}</nav>'
 
 def path_neighbour(slug):
     """(study, path): the published study listed after this one in its first reading path under its own big question
@@ -2115,7 +2118,7 @@ def register_body():
            'the <a href="/glossary/">glossary</a>. Earlier research by others on these questions, with full credit and plain notes: the '
            '<a href="/research-index/">Bitcoin economics research index</a>.</p><!--/en-only-->',
            # the shared explore card appears with the explorer page, on the founder's go (EXPLORER.live; December 28, 2026)
-           EXPLORER.card(len(pub)),
+           EXPLORER.card(ROOT, S, relations_graph(), len(pub)) if pub else '',
            '<h2 id="findings">Studies</h2>']
     if pub:
         # the list changes with every publication: its translations show it item by item (tools/translate/translation.py KEEP)
@@ -3928,7 +3931,7 @@ def build():
                    'seo_title': f'Start here: Bitcoin as an economy | {S["name"]}',
                    'description': 'New here? Start with a plain question about money, like is bitcoin spent or saved, and see what our studies found and what they can\'t show.'},
                   QUESTIONS.start_link(RPATHS.body(S, ROOT, REG, CHARTBOOK.releases(ROOT),
-                              EXPLORER.card(sum(1 for x in REG['studies'] if x.get('published'))),
+                              EXPLORER.card(ROOT, S, relations_graph(), sum(1 for x in REG['studies'] if x.get('published'))),
                               home_signup('/reading-paths/', 'sub-email-start', '')))))
     pages.append(({'title': 'Glossary of Bitcoin and money terms', 'path': '/glossary/', 'nav': 'research',
                    'ld_list': GLOSSARY.ld(S, ROOT, REG['studies']),
