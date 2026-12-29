@@ -1,41 +1,51 @@
 {
  "post": "2026-12-29-bitcoin-fees-weigh-most-on-small-transactions-discovery",
- "post_sha256": "272583049423aa9c8dbec772a446f0c77a5a4db40596d14b4ac47a4b7a664227",
+ "post_sha256": "5aeb9603deed5942c8ca94f7a271cf24b178898c7970b69111fd64610e49fc25",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-29",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "2e506ee7ab4c4f3c1c8c251502139881e83c165381ab41ff23d2361fcf3a3861",
  "source_sent": true,
- "reviewed_with": 1,
- "cost_usd": 0.058,
+ "reviewed_with": 2,
+ "cost_usd": 0.0353,
  "usage": {
-  "prompt_tokens": 47467,
-  "completion_tokens": 2101,
-  "total_tokens": 49568,
+  "prompt_tokens": 47952,
+  "completion_tokens": 4543,
+  "total_tokens": 52495,
   "prompt_tokens_details": {
    "cached_tokens": 9583,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1891,
+   "reasoning_tokens": 3971,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The finding and its qualification are supported. The opening and the unexplained fee need attention for a newcomer.",
+ "verdict": "The figure and its qualification are supported. Explain transactions for newcomers and give the opening an everyday comparison.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 8,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The opening “Three in four” has no subject until the next sentence, and “fees” are not explained.",
-   "fix": "Replace “Three in four” with: “Think of a stamp. A Bitcoin fee pays for the room a transaction takes on Bitcoin's public record.”"
+   "where": "bluesky, nostr and x part 1 and discovery card",
+   "problem": "“Bitcoin transactions under $100” does not explain what a transaction is. The card also uses “fees” without explaining what they pay for.",
+   "fix": "Add “A Bitcoin transaction moves bitcoin.” On the card, also add “Its fee pays for room on Bitcoin's public record.”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "bluesky, nostr and x part 1",
+   "problem": "“A Bitcoin fee pays for room on Bitcoin's public record” opens with an explanation rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open: “A stamp's cost does not depend on the money in a letter. Bitcoin transactions move bitcoin; fees pay for room on its public record.” Shorten the limit to “This cannot say whether fees drove anyone away.”"
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "The card artwork itself was not supplied, so its visible text and source line cannot be checked against the alt text."
+ ],
  "responses": {}
 }

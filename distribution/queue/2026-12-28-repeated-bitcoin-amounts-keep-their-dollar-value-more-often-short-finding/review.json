@@ -1,51 +1,51 @@
 {
  "post": "2026-12-28-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-short-finding",
- "post_sha256": "0ee3a48b29df5497cd302ddf1b6791014fdac5597ccdd401da7413bf42441983",
+ "post_sha256": "7998cad8f5062a08e23bbd92bbdcf005b4bfbaccfd08695d945ef52e54e5c255",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "af86f543174b76a5d7c8e483153fc8218c84a280d7020ecbd749f3fa08435140",
+ "source_sha256": "2d8d35a9d65a99cabfb83f790dcbbbebf7d8bf4b1a679fa7c9aeebb156d752b6",
  "source_sent": true,
- "reviewed_with": 8,
- "cost_usd": 0.0048,
+ "reviewed_with": 2,
+ "cost_usd": 0.0221,
  "usage": {
-  "prompt_tokens": 33536,
-  "completion_tokens": 8649,
-  "total_tokens": 42185,
+  "prompt_tokens": 28394,
+  "completion_tokens": 3146,
+  "total_tokens": 31540,
   "prompt_tokens_details": {
    "cached_tokens": 9583,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6089,
+   "reasoning_tokens": 2630,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The description is supported, but its comparison and the title need more context for a newcomer.",
+ "verdict": "The title needs a clearer subject, and the description should close the study period before the scheduled 2027 publication.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 8,
    "where": "YouTube part 1",
-   "problem": "“An address gets bitcoin twice” leaves address unexplained, and “in recent years than early on” does not name the comparison periods.",
-   "fix": "Say “Bitcoin is sent twice to the same code, with a big price swing in between. Both amounts were worth about the same in dollars more often in 2024–26 than in 2011–15.”"
+   "problem": "“Since 2024” can suggest that the finding covers the 2027 publication date, but the study’s latest period ends in 2026.",
+   "fix": "Replace “Since 2024” with “In 2024–26”."
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 8,
-   "where": "Video title",
-   "problem": "“An address gets bitcoin twice” relies on the reader knowing what an address is.",
-   "fix": "Say “Two amounts sent to the same Bitcoin code: do their dollar values match?”"
+   "where": "YouTube video title",
+   "problem": "“Two amounts sent to one Bitcoin code” does not explain what the code is or make clear that the amounts are bitcoin.",
+   "fix": "When bitcoin’s price swings, do repeated bitcoin amounts keep their dollar value?"
   }
  ],
  "could_not_verify": [
-  "The narration, subtitles and visible chart source line were not supplied."
+  "The video was not supplied, so the narration, subtitles and chart presentation cannot be checked, including whether the chart retains its source, units, date range and caption."
  ],
  "responses": {}
 }
