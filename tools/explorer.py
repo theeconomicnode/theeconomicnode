@@ -195,7 +195,7 @@ def body(root, S, graph):
     return f'''<div class="rx">
 <p class="kicker-top muted small"><a href="/research/">Research</a> / Bitcoin research map</p>
 <h1>Bitcoin research map: how our studies connect</h1>
-<p class="lede">This is our Bitcoin research map. Every dot is one of our studies. Tap a dot to see what it found. Solid lines join studies where one explains how it connects to the other. Dotted lines are questions we have not tested.</p>
+<p class="lede">This is our Bitcoin research map. Every dot is one of our studies. Tap a dot to see what it found. Solid lines join studies where one explains how it connects to the other. Each dotted line marks an untested question about the two studies it joins.</p>
 <div class="bar" hidden><ul class="key">{dots}</ul>
  <div class="find"><input type="search" id="q" placeholder="Find a study" aria-label="Find a study" autocomplete="off"><ul id="hits" hidden></ul></div>
 </div>
