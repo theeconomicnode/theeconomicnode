@@ -61,6 +61,17 @@ EXTRA_LABELS = {'answers_question': 'Takes up its question', 'uses_measure': 'Us
 e = html.escape
 
 
+# Links whose reviewed wording waits for the Monday window (English edits to translated pages merge on Mondays). The
+# older wording did not pass the map's outside review, so these stay off the map until then. Empty this with that merge.
+WAITING = {
+    ('small-bitcoin-coins-are-spent-more-often', 'provides_context', 'big-bitcoin-coins-move-faster-but-the-gap-has-narrowed'),
+    ('small-bitcoin-coins-are-spent-more-often', 'possible_connection', 'big-bitcoin-coins-move-faster-but-the-gap-has-narrowed'),
+    ('no-sign-of-miners-gaming-bitcoins-difficulty-clock', 'possible_connection', 'when-bitcoin-blocks-come-slower-fees-rise'),
+    ('which-currencies-do-bitcoin-amounts-round-to', 'builds_on', 'does-anyone-price-in-bitcoin'),
+    ('which-currencies-do-bitcoin-amounts-round-to', 'uses_finding', 'does-anyone-price-in-bitcoin'),
+}
+
+
 def _study(root, slug):
     with open(os.path.join(root, 'studies', slug, 'study.json'), encoding='utf-8') as f:
         return json.load(f)
@@ -111,6 +122,8 @@ def data(root, S, graph):
         if x['type'] in NEVER or x['status'] == 'pending' or not (x.get('explanation') or '').strip():
             continue
         if x['source'] not in pub or x['target'] not in pub or x['source'] == x['target']:
+            continue
+        if (x['source'], x['type'], x['target']) in WAITING:
             continue
         kind = 'open' if x['status'] == 'untested' else 'stated'
         key = (kind, x['type'], *sorted((x['source'], x['target'])))
