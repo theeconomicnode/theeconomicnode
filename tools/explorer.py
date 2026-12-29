@@ -68,7 +68,7 @@ UI = {'one': '1 study', 'many': '{n} studies', 'all': 'All {n} studies', 'themes
       'most': 'The map shows the {n} with the most links.',
       'intro': 'Tap a study to see what it found and what it connects to.', 'nomatch': 'No match'}
 FIXED = {'stop': '. ', 'en': ''}   # not translated as text: tools/translate/translation.py sets them per language
-CARD_MARK, NEXT_MARK = '<!--map:card-->', '<!--map:next-->'   # where a translated page shows its own card or line
+CARD_MARK, NEXT_MARK = '<!--map:card-->', re.compile(r'<!--map:next:([a-z0-9-]+)-->')   # where a translated page shows its own card
 
 
 # Links whose reviewed wording waits for the Monday window (English edits to translated pages merge on Mondays). The
@@ -98,26 +98,42 @@ CARD_TITLE = 'Our Bitcoin research map'
 CARD_TEXT = ('See which of our published studies link to each other, why, and which questions between them we have '
              'not tested yet.')
 CARD_GO = 'Open the map'
+RING = 'The ringed dot is this study.'
 
 
-def card(n_published):
+def card(root, S, graph, n_published):
     """The one shared "Our Bitcoin research map" card for /reading-paths/ and the /research/ register
     (founder, December 17, 2026): an alternative way in, not a destination of its own, so it is in neither header nor
     nav. Empty until the page exists (same gate as the page, live()), so no link ever points at a missing page. The English card is English-only;
     CARD_MARK is where a translated page gets its own (localize)."""
     if not live(n_published):
         return ''
-    return f'<!--en-only-->{_card(e)}<!--/en-only-->{CARD_MARK}'
+    return f'<!--en-only-->{_card(data(root, S, graph), e)}<!--/en-only-->{CARD_MARK}'
 
 
-def _card(w):
-    """The card's HTML; w gives a string in the page's language, escaped."""
-    return (f'<aside class="xcard" aria-labelledby="xcard-h"><h2 id="xcard-h">{w(CARD_TITLE)}</h2><p>{w(CARD_TEXT)}</p>'
-            f'<p style="margin-bottom:0"><a class="xgo" href="{PATH}">{w(CARD_GO)}</a></p></aside>')
+def _card(d, w, tag='h2', words=(CARD_TITLE, CARD_TEXT), me=None):
+    """The one map card: the small picture beside the words, all of it the link (founder, December 29, 2026: "the links to
+    research map should have visual example like the homepage"). w gives a string in the page's language, escaped; me is
+    the study whose page it stands on."""
+    head, *text = words
+    return (f'<a class="card linked mapcard rx" href="{PATH}">{_thumb(d, me)}'
+            f'<div><{tag}>{w(head)}</{tag}><p>{" ".join(w(t) for t in text)}</p><p class="go">{w(CARD_GO)} <span aria-hidden="true">→</span></p>'
+            '</div></a>')
 
 
-def _thumb(d):
-    """The small picture of the map on the home page: the same dots, colours and lines as the map (explorer.js), drawn at
+def next_card(root, S, graph, slug, entry):
+    """The card under "Where to go next" on a study's page: the same picture with this study ringed and its lines dark."""
+    return (f'<!--en-only-->{_next_card(data(root, S, graph), e, slug, entry["lead"], entry["text"])}<!--/en-only-->'
+            f'<!--map:next:{slug}-->')
+
+
+def _next_card(d, w, slug, lead, text):
+    on_map = any(s['id'] == slug for s in d['studies'])
+    return _card(d, w, 'h3', (lead, text) + ((RING,) if on_map else ()), slug)
+
+
+def _thumb(d, me=None):
+    """The small picture of the map on its cards (with one study ringed on that study's own page, me): the same dots, colours and lines as the map (explorer.js), drawn at
     build time from the same data, so it follows every new study. Decorative: the card's words carry the link."""
     q = {t: i for i, t in enumerate(d['themes'])}
     groups = {}
@@ -138,12 +154,15 @@ def _thumb(d):
     out = ''
     for x in pairs.values():
         (ax, ay), (bx, by) = pos[x['a']], pos[x['b']]
-        cls = ' class="o"' if x['kind'] == 'open' else ''
+        cls = ' '.join((['o'] if x['kind'] == 'open' else []) + (['on' if me in (x['a'], x['b']) else 'off'] if me else []))
+        cls = f' class="{cls}"' if cls else ''
         out += (f'<path{cls} d="M{ax:.0f},{ay:.0f} '
                 f'Q{(ax + bx) / 4 + W / 4:.0f},{(ay + by) / 4 + H / 4:.0f} {bx:.0f},{by:.0f}"/>')
     r = max(1.5, min(7, .42 * 2 * ry * .94 / max(1, right_n - 1)))  # dots shrink before they touch
     for s in L:
         x, y = pos[s['id']]
+        if s['id'] == me:
+            out += f'<circle class="me" cx="{x:.0f}" cy="{y:.0f}" r="{r + 4.5:.3g}"/>'
         out += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.3g}" style="fill:var(--c{q[s["theme"]]})"/>'
     return f'<svg viewBox="0 0 {W} {H}" aria-hidden="true" focusable="false">{out}</svg>'
 
@@ -153,13 +172,7 @@ def home_card(root, S, graph, n_published):
     words and same gate as card(). The landing page of each language gets its own (localize_home)."""
     if not live(n_published):
         return ''
-    return f'<!--en-only-->{_home_card(data(root, S, graph), e)}<!--/en-only-->'
-
-
-def _home_card(d, w):
-    return (f'<a class="card linked mapcard rx" href="{PATH}">{_thumb(d)}'
-            f'<div><h3>{w(CARD_TITLE)}</h3><p>{w(CARD_TEXT)}</p><p class="go">{w(CARD_GO)} <span aria-hidden="true">→</span></p>'
-            '</div></a>')
+    return f'<!--en-only-->{_card(data(root, S, graph), e, "h3")}<!--/en-only-->'
 
 
 def data(root, S, graph):
@@ -197,7 +210,7 @@ def data(root, S, graph):
                       'label': 'Possible connection' if kind == 'open' else labels.get(x['type'], 'Stated link'),
                       'text': x['explanation']})
     nxt = next((x for x in (S.get('where_next') or {}).get('entries', []) if x['href'] == PATH), None)
-    words = [CARD_TITLE, CARD_TEXT, CARD_GO] + ([nxt['lead'], nxt['text']] if nxt else [])
+    words = [CARD_TITLE, CARD_TEXT, CARD_GO] + ([nxt['lead'], nxt['text'], RING] if nxt else [])
     return {'themes': themes, 'studies': studies, 'links': links, 't': dict(UI, **FIXED), 'words': words}
 
 
@@ -349,16 +362,16 @@ def fill(page, d, tr, live, tr_url, fixed):
 
 
 def localize(page, d, tr):
-    """A translated page with its own map card and "Where to go next" line (marks left by card() and build.py where_next);
+    """A translated page with its own map card and "Where to go next" card (marks left by card() and build.py where_next);
     tr is None while the map is not live in that language, and the marks then go."""
     w = lambda x: html.escape(tr.get(x, x))
-    nxt = f'<li><b>{w(d["words"][3])}</b> <a href="{PATH}">{w(d["words"][4])}</a></li>' if tr and len(d['words']) > 4 else ''
-    return page.replace(CARD_MARK, _card(w) if tr else '').replace(NEXT_MARK, nxt)
+    page = page.replace(CARD_MARK, _card(d, w) if tr else '')
+    return NEXT_MARK.sub(lambda m: _next_card(d, w, m.group(1), *d['words'][3:5]) if tr and len(d['words']) > 4 else '', page)
 
 
 def localize_home(page, d, tr):
     """A language's landing page with the map card, after its list of studies."""
-    card = '\n' + _home_card(d, lambda x: html.escape(tr.get(x, x))) + '\n'
+    card = '\n' + _card(d, lambda x: html.escape(tr.get(x, x)), 'h3') + '\n'
     m = re.search(r'<section class="tr-group" data-group="research">.*?</section>', page, re.S)
     at = m.end() if m else page.rindex('</main>')
     return page[:at] + card + page[at:]

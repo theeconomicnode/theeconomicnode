@@ -30,7 +30,7 @@ class Explorer(unittest.TestCase):
     def test_reaching_the_count_launches_nothing_without_the_founders_go(self):
         os.environ.pop('TEN_EXPLORER_PREVIEW', None)
         with mock.patch.object(X, 'LAUNCH_APPROVED', False):
-            self.assertFalse(X.live(20)); self.assertFalse(X.live(500)); self.assertEqual(X.card(X.LAUNCH_AT), '')
+            self.assertFalse(X.live(20)); self.assertFalse(X.live(500)); self.assertEqual(X.card(self.d, S, {'nodes': NODES, 'edges': []}, X.LAUNCH_AT), '')
 
     def test_only_stated_and_untested_links_between_published_studies(self):
         edges = [{'source': 'a1', 'target': 'b2', 'type': 'provides_context', 'status': 'substantiated', 'explanation': 'Same bands.'},
@@ -72,11 +72,11 @@ class Explorer(unittest.TestCase):
     @mock.patch.object(X, 'LAUNCH_APPROVED', True)
     def test_shared_card_follows_the_launch_gate(self):
         os.environ.pop('TEN_EXPLORER_PREVIEW', None)
-        self.assertEqual(X.card(X.LAUNCH_AT - 1), '')
-        c = X.card(X.LAUNCH_AT)
+        self.assertEqual(X.card(self.d, S, {'nodes': NODES, 'edges': []}, X.LAUNCH_AT - 1), '')
+        c = X.card(self.d, S, {'nodes': NODES, 'edges': []}, X.LAUNCH_AT)
         self.assertIn('Our Bitcoin research map', c); self.assertIn('href="/research/explore/"', c)
         os.environ['TEN_EXPLORER_PREVIEW'] = '1'
-        try: self.assertEqual(X.card(3), c)
+        try: self.assertEqual(X.card(self.d, S, {'nodes': NODES, 'edges': []}, 3), c)
         finally: os.environ.pop('TEN_EXPLORER_PREVIEW')
 
     @mock.patch.object(X, 'LAUNCH_APPROVED', True)
@@ -120,10 +120,11 @@ class Explorer(unittest.TestCase):
     def test_translated_pages_get_their_own_card_and_next_line_only_while_the_map_is_live(self):
         s = dict(S, where_next={'entries': [{'lead': 'See how.', 'text': 'Open it.', 'href': X.PATH}]})
         d = X.data(self.d, s, {'nodes': NODES, 'edges': []})
-        page = X.CARD_MARK + '<ul>' + X.NEXT_MARK + '</ul>'
+        page = X.CARD_MARK + '<ul></ul>' + '<!--map:next:a1-->'
         self.assertEqual(X.localize(page, d, None), '<ul></ul>')
         out = X.localize(page, d, {X.CARD_TITLE: 'Mapa', 'See how.': 'Vea.'})
-        self.assertIn('Mapa</h2>', out); self.assertIn('<li><b>Vea.</b> <a href="/research/explore/">Open it.</a></li>', out)
+        self.assertIn('Mapa</h2>', out); self.assertIn('<h3>Vea.</h3><p>Open it. The ringed dot is this study.</p>', out)
+        self.assertEqual(out.count('class="me"'), 1)   # only the study page's card rings a study
         home = X.localize_home('<main><section class="tr-group" data-group="research">x</section><h2>y</h2></main>', d, {X.CARD_TITLE: 'Mapa'})
         self.assertLess(home.index('</section>'), home.index('mapcard')); self.assertLess(home.index('mapcard'), home.index('<h2>y'))
 
