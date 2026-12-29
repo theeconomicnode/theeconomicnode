@@ -40,7 +40,8 @@ Colours come from the one shared palette, `tools/chart_palette.py` (chart design
 
 | Shape | Size | Use |
 |---|---|---|
-| `wide` (default) | 1200x675 | link previews, desktop |
+| `wide` (default) | 1200x675 | desktop post images |
+| `link` | 1200x630 | a study's discovery card as the link preview (X, Facebook, LinkedIn, Bluesky show 1.91:1 and crop taller images); standing rule, founder Dec 28, 2026: new discovery cards use it, type 40/30/26 px, existing cards stay as they are |
 | `phone` | 1080x1350 | pictures shared into feeds read on a phone; no lettering under 32px (about 11px in a feed) |
 
 ```
@@ -101,3 +102,5 @@ Each row has `label`, `value`, `big` (the figure in words, such as "about 22") a
 and `limit` (the one thing the figures cannot show). Post cards are listed in `distribution/postcards.toml` and built with
 `python3 tools/distribute/postcards.py build NAME`. Test a new card in the simulated feed before it replaces a card: a
 picture that readers do not understand is worse than a plain sentence.
+
+`link` with a `takeaway` in the spec draws variant D (founder Dec 28, 2026): the study's question as the big line, the takeaway line (different from the post text), a dark "Read the full study →" button and the full address. The caveat stays in the alt text and the post, not on the picture. Without a takeaway the `link` shape draws the standard discovery layout. In study.json the optional fields `card_question` (the big hook line, spec key `hook`) and `card_takeaway` (about 30 words) feed it; both must exist, otherwise the standard card is drawn. Card text only: published titles and findings are never touched.

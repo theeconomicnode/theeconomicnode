@@ -104,7 +104,7 @@ def subs(text):
 
 SECTIONS = {'research': ('Research', '/research/'), 'methods': ('Methods', '/methods/'), 'about': ('About', '/about/'),
             'contact': ('Contact', '/contact/')}
-PAGE_TYPES = {'/about/': 'AboutPage', '/contact/': 'ContactPage', '/research/': 'CollectionPage', '/podcast/': 'CollectionPage'}
+PAGE_TYPES = {'/about/': 'AboutPage', '/contact/': 'ContactPage', '/research/': 'CollectionPage', '/research/explore/': 'CollectionPage', '/podcast/': 'CollectionPage'}
 LICENCE_URL = 'https://creativecommons.org/licenses/by/4.0/'
 
 def social_urls():
@@ -175,6 +175,9 @@ def page_ld(meta, url, title):
                       'isPartOf': {'@id': url + '#page'}})
     graph.insert(2, pg)
     graph += meta.get('ld_list') or []    # e.g. /data/'s list of datasets
+    if meta.get('ld_question'):           # an answer page: the question and the finding shown on the page (tools/questions.py)
+        q = dict(meta['ld_question'], **{'@id': url + '#question'})
+        graph.append(q); pg['@type'] = 'FAQPage'; pg['mainEntity'] = [{'@id': q['@id']}]
     for n in meta.get('ld_extra') or []:  # e.g. a chart page's ImageObject (chart_pages)
         graph.append(n); pg['primaryImageOfPage'] = {'@id': n['@id']}
     return {'@context': 'https://schema.org', '@graph': graph}
@@ -372,7 +375,15 @@ def study_trust(x):
     reviews listed in its study.json. Nothing here is typed by hand, so the public statements cannot drift from the record."""
     sj = study_json(x['slug']); p = sj.get('protocol') or {}; rows = freeze_rows()
     shas = [p.get('sha256'), (p.get('amendment') or {}).get('sha256'), p.get('manifest_sha256')]
-    hits = [rows[h] for h in shas if h and h in rows]
+    # An amendment frozen for the same run counts too (a manifest with its own proof in the protocol folder), so one
+    # stamped late is never left out of the statement. A separate later run (a sensitivity check) does not count.
+    main = next((rows[h] for h in shas if h and h in rows), None)
+    pdir = os.path.join(ROOT, 'studies', x['slug'], 'protocol')
+    for f in sorted(os.listdir(pdir)) if main and os.path.isdir(pdir) else []:
+        if f.endswith('.ots') and os.path.isfile(os.path.join(pdir, f[:-4])):
+            h = hashlib.sha256(open(os.path.join(pdir, f[:-4]), 'rb').read()).hexdigest()
+            if h in rows and rows[h]['first_run_utc'] and rows[h]['first_run_utc'] == main['first_run_utc']: shas.append(h)
+    hits = [rows[h] for h in dict.fromkeys(shas) if h and h in rows]
     status = 'unrecorded'
     if hits:
         kinds = {r['stamp_vs_run'] for r in hits}
@@ -1835,7 +1846,8 @@ def where_next(paths, slug):
              if e['href'] in have and e['href'] != f'/research/{slug}/' and not (e.get('until') and e['until'] in have)]
     if not items:
         return ''
-    lis = [f'<li><b>{html.escape(e["lead"])}</b> <a href="{e["href"]}">{html.escape(e["text"])}</a></li>' for e in items]
+    lis = [('<!--en-only-->' if e.get('en_only') else '') + f'<li><b>{html.escape(e["lead"])}</b> <a href="{e["href"]}">{html.escape(e["text"])}</a></li>'
+           + ('<!--/en-only-->' if e.get('en_only') else '') for e in items]
     other = path_neighbour(slug)
     if other:
         # A specific study to read, not only general pages (UX audit, founder decision Dec 19, 2026), after "Explore the
@@ -1853,20 +1865,22 @@ def where_next(paths, slug):
 
 def path_neighbour(slug):
     """(study, path): the published study listed after this one in its first reading path under its own big question
-    (any other path after those; wrapping round to the start),
-    leaving out studies the page already links under "Related research". None when the study is in no path."""
+    (any other path after those; wrapping round to the start), counting the studies a path gains by itself
+    (reading_paths.auto_steps). A study the page already links under "Related research" is offered only when the paths
+    hold no other. None when the study is in no path, or alone in it."""
     pub = {x['slug']: x for x in REG['studies'] if x.get('published')}
     related = {t['slug'] for t, *_ in relations(study_json(slug)) + inverse_relations(slug)}
-    paths = RPATHS.load(ROOT).get('paths', [])
-    q = topic_of(slug)
+    paths = RPATHS.auto_steps(ROOT, RPATHS.load(ROOT).get('paths', []), pub)
+    q, linked = topic_of(slug), None
     for p in sorted(paths, key=lambda p: p.get('group') != q):  # paths under the study's own big question first
         order = [x['study'] for x in p.get('steps', [])]
         if slug not in order: continue
         i = order.index(slug)
         for o in order[i + 1:] + order[:i]:
-            if o in pub and o != slug and o not in related:
-                return pub[o], p
-    return None
+            if o not in pub or o == slug: continue
+            if o not in related: return pub[o], p
+            linked = linked or (pub[o], p)
+    return linked
 
 def _title(slug):
     return next((x['title'] for x in REG['studies'] if x['slug'] == slug), slug)
@@ -2076,7 +2090,7 @@ def register_body():
            '<!--en-only--><p>Start with a question in our <a href="/reading-paths/">reading paths</a>, or look up a term in '
            'the <a href="/glossary/">glossary</a>. Earlier research by others on these questions, with full credit and plain notes: the '
            '<a href="/research-index/">Bitcoin economics research index</a>.</p><!--/en-only-->',
-           # the shared explore card appears by itself at EXPLORER.LAUNCH_AT published studies (founder, December 17, 2026)
+           # the shared explore card appears with the explorer page, on the founder's go (EXPLORER.live; December 28, 2026)
            EXPLORER.card(len(pub)),
            '<h2 id="findings">Studies</h2>']
     if pub:
@@ -2508,6 +2522,22 @@ def data_page():
         slug = st['slug']; sj = json.load(open(os.path.join(ROOT, 'studies', slug, 'study.json'), encoding='utf-8'))
         csvs = sorted(f for f in os.listdir(os.path.join(ROOT, 'studies', slug, 'data')) if f.endswith('.csv'))
         if not csvs:
+            # A study whose data are packed or in JSON, with no plain CSV in data/: its files and the table behind each
+            # chart, without the mirrors and one-line loaders, which carry plain CSV only (December 28, 2026: two such
+            # studies were missing here while the page says every study's numbers are on it).
+            src = os.path.join(ROOT, 'studies', slug)
+            packed = [f'data/{f}' for f in sorted(os.listdir(os.path.join(src, 'data'))) if f.endswith(('.csv.gz', '.json')) and f != 'RUN.json']
+            tables = [f'outputs/{f}' for f in sorted(os.listdir(os.path.join(src, 'outputs'))) if f.endswith('.csv')] if os.path.isdir(os.path.join(src, 'outputs')) else []
+            if not packed + tables:
+                continue
+            secs.append(
+                f'<section class="data-set" id="{slug}"><h2><a href="/research/{slug}/">{e(st["title"])}</a></h2>'
+                f'<p><strong>The question.</strong> {e(sj.get("reader_question") or "")}</p>'
+                + (f'<p><strong>What is measured.</strong> {e(sj["unit"])}</p>' if sj.get('unit') else '')
+                + (f'<p><strong>Period.</strong> {e(USD.rewrite(sj["period"]))}</p>' if sj.get('period') else '')
+                + '<ul>' + ''.join(f'<li><a href="/research/{slug}/{f}"><code>{e(f.split("/")[-1])}</code></a></li>' for f in packed + tables) + '</ul>'
+                + f'<p class="data-links">Column notes: <a href="/research/{slug}/data/README.md">data README</a>.</p></section>')
+            items.append((f'{b}/research/{slug}/#dataset', st['title']))
             continue
         csvs = REUSE.plain_first(ROOT, slug, csvs)   # the example code opens csvs[0] with a plain reader: a file with no '#' note lines
         files, known = [], {}
@@ -2826,7 +2856,7 @@ def study_head(entry, sj, files, head_doc=''):
            'about': entry.get('territory', ''), 'inLanguage': 'en-GB', 'isAccessibleForFree': True, 'license': LICENCE_URL,
            'author': {'@id': b + '/#org'}, 'publisher': {'@id': b + '/#org'},
            # The study's own big-number card (1200x675, also its og:image), so Google's article image matches the share image.
-           'image': {'@type': 'ImageObject', 'url': url + 'cards/discovery.png', 'width': 1200, 'height': 675} if 'cards/discovery.png' in files else b + S['og_image'],
+           'image': {'@type': 'ImageObject', 'url': url + 'cards/discovery.png', 'width': png_size(os.path.join(ROOT, 'studies', sj['slug'], 'cards', 'discovery.png'))[0], 'height': png_size(os.path.join(ROOT, 'studies', sj['slug'], 'cards', 'discovery.png'))[1]} if 'cards/discovery.png' in files else b + S['og_image'],
            'isBasedOn': {'@id': url + '#dataset'}, 'mainEntityOfPage': url, 'isPartOf': {'@id': b + '/#website'}}
     ids = []
     if doi:
@@ -2948,11 +2978,19 @@ def search_meta(dest, sj):
         img = f'{S["base_url"]}/research/{sj["slug"]}/cards/discovery.png'
         for probe in ('property="og:image"', 'name="twitter:image"'):
             head = re.sub(r'(<meta ' + probe + r' content=")[^"]*(")', lambda m: m.group(1) + img + m.group(2), head)
-        head = re.sub(r'(<meta property="og:image:width" content=")\d+', r'\g<1>1200', head)
-        head = re.sub(r'(<meta property="og:image:height" content=")\d+', r'\g<1>675', head)
+        cw, ch = png_size(card)   # the card's real size: new cards are 1200x630, earlier ones 1200x675
+        head = re.sub(r'(<meta property="og:image:width" content=")\d+', lambda m: m.group(1) + str(cw), head)
+        head = re.sub(r'(<meta property="og:image:height" content=")\d+', lambda m: m.group(1) + str(ch), head)
         alt = html.escape(f'{sj.get("title", "")}: ' + ((sj.get('discovery') or {}).get('sentence') or ''))[:300]
         head = re.sub(r'(<meta (?:property="og:image:alt"|name="twitter:image:alt") content=")[^"]*(")', lambda m: m.group(1) + alt + m.group(2), head)
     open(page_f, 'w', encoding='utf-8').write(head + sep + rest)
+
+def png_size(path):
+    """(width, height) of a PNG from its header; (1200, 675) if unreadable."""
+    try:
+        with open(path, 'rb') as f: head = f.read(24)
+        return int.from_bytes(head[16:20], 'big'), int.from_bytes(head[20:24], 'big')
+    except Exception: return 1200, 675
 
 def reused_abstract(sj):
     """The text that stands for a study away from its page (JSON-LD abstract, fallback meta description): the finding
@@ -3771,6 +3809,14 @@ def short_links():
     numeric links used before Dec 16, 2026 keep redirecting."""
     pages = [(short_path(s['slug']), s) for s in REG['studies'] if s.get('published')]
     pages += [(f'/s/{n}/', s) for n, slug in SHORT.LEGACY.items() for s in REG['studies'] if s['slug'] == slug and s.get('published')]
+    # Since Dec 28, 2026 (founder) the printed address has no "/s/": theeconomicnode.com/<code>. Both forms redirect, so every
+    # earlier link keeps working. A code that is also a real page or folder fails the build rather than print a dead link.
+    root = []
+    for path, s in list(pages):
+        if path.startswith('/s/') and not path[3:-1].isdigit():
+            if os.path.exists(os.path.join(DIST, path[3:].strip('/'))): sys.exit(f'short code "{path[3:-1]}" collides with a page or folder of the site; set "short" in studies.json')
+            root.append((path[2:], s))
+    pages += root
     for path, s in pages:
         to = f'{S["base_url"]}/research/{s["slug"]}/'; e = html.escape(to)
         dest = os.path.join(DIST, path.strip('/'), 'index.html')
@@ -3839,14 +3885,15 @@ def build():
                    'seo_title': f'Bitcoin economics research index | {S["name"]}',
                    'description': 'Papers and reports on Bitcoin economics with full credit to their authors, and plain notes on what each found and how solid its evidence is.'},
                   RINDEX.body(S, ROOT)))
-    # Explore the research: the drill-down map of how our studies connect (founder decision, December 17, 2026;
+    # Explore the research: the ring map of how our studies connect (founder decision, December 28, 2026;
     # tools/explorer.py). Only published studies, stated links and untested questions; never topic similarity.
-    # Launches at about 20 published studies (EXPLORER.LAUNCH_AT); until then it is built only for a local preview.
+    # Launched on the founder's go of December 28, 2026, right after study 22 (EXPLORER.live).
     if EXPLORER.live(sum(1 for x in REG['studies'] if x.get('published'))):
-        pages.append(({'title': 'Explore the research', 'path': '/research/explore/', 'nav': 'research', 'wide': True,
+        pages.append(({'title': 'Bitcoin research map', 'path': '/research/explore/', 'nav': 'research', 'wide': True,
                        'noindex': os.environ.get('TEN_EXPLORER_PREVIEW') == '1',
-                       'seo_title': f'Explore how our Bitcoin studies connect | {S["name"]}',
-                       'description': 'An interactive map of our Bitcoin studies by big question and theme, with the links each study states and the open questions it raises.'},
+                       'seo_title': 'Bitcoin Research Map: How Our Economic Studies Connect',
+                       'description': 'Explore our Bitcoin research map: how our economic studies connect, what each one found, and the open questions between them.',
+                       'ld_list': EXPLORER.ld(ROOT, S, relations_graph())},
                       EXPLORER.body(ROOT, S, relations_graph())))
     # Reading paths and TEN operational definitions (founder decision, December 17, 2026; tools/reading_paths.py,
     # tools/glossary.py). Booked releases come from the same source as /releases/, so a "Coming" step never shows a
@@ -4313,12 +4360,13 @@ def seo_check(files):
     Open Graph and Twitter tags, and the sitemap listing exactly the indexable pages."""
     bad = []; b = S['base_url']
     sitemap = set(re.findall(r'<loc>([^<]+)</loc>', open(os.path.join(DIST, 'sitemap.xml')).read()))
+    short_roots = {SHORT.code(s['slug']) + '/index.html' for s in REG['studies'] if s.get('published')}  # /<code>/ redirects (short_links())
     indexable = set()
     for f in files:
         if not f.endswith('.html'): continue
         rel = os.path.relpath(f, DIST)
         if rel.startswith('RePEc/'): continue  # plain file listings for RePEc's harvester (tools/repec.py), not pages
-        if rel.startswith('s/'): continue  # short-link redirects printed on chart images (short_links()), noindex
+        if rel.startswith('s/') or rel in short_roots: continue  # short-link redirects printed on chart images (short_links()), noindex
         if rel == 'chartbook/index.html' or rel in {k + '/index.html' for k in REMOVED_PAGES}: continue  # noindex redirects (chartbook_redirect(), removed_page_redirects())
         doc = open(f, encoding='utf-8').read()
         if '<!--landing-stub-->' in doc: continue  # forward to the English homepage for a language whose landing page is not live yet (translation.landing_stub)

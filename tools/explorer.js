@@ -1,137 +1,63 @@
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const nst=n=>n+(n==1?' study':' studies');
-const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
-let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-// ---------- the tree: big questions > themes > studies, all from published studies (tools/explorer.py)
-const T={};const add=n=>(T[n.id]=n,n);
-const root=add({id:'root',type:'root',name:'All research',kids:[]});
-DATA.themes.forEach((q,i)=>root.kids.push(add({id:'q'+i,type:'q',name:q,ci:i,parent:'root',kids:[],real:true}).id));
-DATA.studies.forEach(s=>{const qi=DATA.themes.indexOf(s.theme),tn=cap(s.idea);const tid='t-'+tn;
- if(!T[tid]){add({id:tid,type:'t',name:tn,ci:qi,parent:'q'+qi,kids:[],real:true});T['q'+qi].kids.push(tid)}
- add({id:s.id,type:'s',name:s.title,ci:qi,parent:tid,real:true,s});T[tid].kids.push(s.id)});
-root.kids=root.kids.filter(id=>T[id].kids.length);
-const anc=(id,type)=>{let n=T[id];while(n&&n.type!=type)n=T[n.parent];return n};
-// links: 'stated' = a relation a published study declares (solid); 'open' = a connection a study poses as an untested question (dotted)
-const L=DATA.links.map(l=>({a:l.a,b:l.b,kind:l.kind,label:l.label,text:l.text,real:true}));
-const count=id=>T[id].type=='s'?1:T[id].kids.reduce((a,k)=>a+count(k),0);
-// ---------- state
-let focus='root',sel=null,shown=20;
-const svg=document.getElementById('g');
-// map any study to its representative among the nodes on screen
-function rep(sid,vis){let n=T[sid];while(n){if(vis.has(n.id))return n.id;n=T[n.parent]}return null}
-function view(){
- const F=T[focus],vis=new Set(F.kids),E={},out={};
- L.forEach(l=>{const a=rep(l.a,vis),b=rep(l.b,vis);
-  if(a&&b){if(a==b)return;const k=a<b?a+'|'+b:b+'|'+a;(E[k]=E[k]||{a,b,w:0,open:0,stated:0,ls:[]}).w++;E[k][l.kind]++;E[k].ls.push(l)}
-  else if(a||b){const o=a?l.b:l.a;const tgt=F.type=='t'&&anc(o,'q').id==F.parent?anc(o,'t'):anc(o,'q');(out[tgt.id]=out[tgt.id]||{t:0,o:0,n:0});out[tgt.id][l.kind=='open'?'o':'t']++;out[tgt.id].n++}});
- return {nodes:F.kids.map(id=>T[id]),edges:Object.values(E),out};
-}
-// ---------- layout: circles with collision, pulled together by links
-function layout(V,W,H){
- const N=V.nodes,lv=T[focus].type,phone=W<560;
- N.forEach(n=>n.rr=lv=='t'?(n.real?11:8):Math.sqrt(count(n.id)));
- if(lv!='t'){const area=N.reduce((a,n)=>a+Math.PI*n.rr*n.rr,0),k=Math.sqrt((phone?.24:.24)*W*H/area),mn=phone?Math.max(32,46-Math.max(0,N.length-6)*2.5):Math.max(44,56-Math.max(0,N.length-8)*2);N.forEach(n=>n.rr=Math.max(mn,n.rr*k))}
- else if(phone)N.forEach(n=>n.rr*=.9);
- const cx=W/2,cy=H/2+16;seed=7+focus.length;
- N.forEach((n,i)=>{const a=i/N.length*Math.PI*2;n.x=cx+Math.cos(a)*W*.25+rnd();n.y=cy+Math.sin(a)*H*.25+rnd()});
- const idx=Object.fromEntries(N.map((n,i)=>[n.id,i])),pad=lv=='t'?(phone?26:34):(phone?40:56);
- for(let k=0;k<360;k++){const al=1-k/360;
-  V.edges.forEach(e=>{const a=N[idx[e.a]],b=N[idx[e.b]],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,f=.002*Math.min(e.w,6)*al*(d-(a.rr+b.rr+pad));a.x+=dx/d*f*d*.05;a.y+=dy/d*f*d*.05;b.x-=dx/d*f*d*.05;b.y-=dy/d*f*d*.05});
-  N.forEach(n=>{n.x+=(cx-n.x)*.02*al;n.y+=(cy-n.y)*.02*al*(W/H)});
-  if(lv=='t'){const k0=W*H/(N.length*(N.length>8?1.1:2.2));for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const a=N[i],b=N[j],dx=b.x-a.x,dy=b.y-a.y,d2=Math.max(dx*dx+dy*dy,100),f=k0/d2*al*.5,d=Math.sqrt(d2);a.x-=dx/d*f;a.y-=dy/d*f;b.x+=dx/d*f;b.y+=dy/d*f}}
-  for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const a=N[i],b=N[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.1,m=a.rr+b.rr+pad+(lv=='t'&&(a.real||b.real)?(phone?58:40):0);
-   if(d<m){const s=(m-d)/2/d;a.x-=dx*s;a.y-=dy*s;b.x+=dx*s;b.y+=dy*s}}
-  N.forEach(n=>{const mx=n.rr+(lv=='t'?6:4);n.x=Math.max(mx,Math.min(W-mx,n.x));n.y=Math.max(mx+60,Math.min(H-mx-(phone?(lv=='t'?150:104):(lv=='t'?60:24)),n.y))});}
-}
-function wrapT(t,max){const w=t.split(' '),R=[];let c='';w.forEach(x=>{if((c+' '+x).trim().length>max&&c){R.push(c);c=x}else c=(c+' '+x).trim()});R.push(c);return R}
-// ---------- draw
-let V=null,lastBox=null;
-function draw(anim){
- const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
- V=view();layout(V,W,H);const lv=T[focus].type,M=Object.fromEntries(V.nodes.map(n=>[n.id,n])),phone=W<560;
- const maxw=Math.max(...V.edges.map(e=>e.w),1);let h='';
- const keep=new Set([...V.edges].sort((x,y)=>y.w-x.w).slice(0,Math.max(10,V.nodes.length*2)));
- V.edges.forEach((e,i)=>{const a=M[e.a],b=M[e.b],sw=lv=='t'?2:1.5+7*Math.sqrt(e.w/maxw);
-  const cls=lv=='t'?(e.stated?'':' open'):(e.stated>=e.open?'':' open');
-  h+=`<path class="e${cls}${keep.has(e)?'':' faint'}" data-a="${e.a}" data-b="${e.b}" stroke-width="${sw}" d="M${a.x},${a.y} L${b.x},${b.y}"><title>${e.w} link${e.w>1?'s':''}</title></path>`});
- // labels: greedy, highest priority first, skip any that would collide
- const boxes=[];const free=(x0,y0,x1,y1)=>x0>2&&x1<W-2&&y0>2&&y1<H-26&&!boxes.some(b=>x0<b[2]&&x1>b[0]&&y0<b[3]&&y1>b[1])&&!V.nodes.some(n=>n.x+n.rr>x0&&n.x-n.rr<x1&&n.y+n.rr>y0&&n.y-n.rr<y1&&!(lv!='t'));
- const nb=new Set(sel?L.filter(l=>l.a==sel||l.b==sel).flatMap(l=>[l.a,l.b]):[]);
- const order=[...V.nodes].sort((a,b)=>(b.id==sel)-(a.id==sel)||nb.has(b.id)-nb.has(a.id)||(b.real?1:0)-(a.real?1:0)||b.rr-a.rr);
- const lab={};
- order.forEach(n=>{const max=lv=='t'?(phone?16:20):(phone?14:18),Ls=wrapT(n.name,max),lw=Math.max(...Ls.map(l=>l.length))*6.9,lh=Ls.length*15;
-  if(lv!='t'){lab[n.id]={inside:true,Ls:wrapT(n.name,phone?11:15)};return}
-  const rr=n.id==sel?n.rr*1.7+8:n.rr,y0=n.y+rr+4,y1=n.y-rr-4-lh;if(free(n.x-lw/2,y0,n.x+lw/2,y0+lh)||n.id==sel){boxes.push([n.x-lw/2,y0,n.x+lw/2,y0+lh]);lab[n.id]={Ls,y:y0+12}}else if(free(n.x-lw/2,y1,n.x+lw/2,y1+lh)){boxes.push([n.x-lw/2,y1,n.x+lw/2,y1+lh]);lab[n.id]={Ls,y:y1+12}}else{const xs=n.x+rr+6+lw/2,ym=n.y-lh/2;if(free(xs-lw/2,ym,xs+lw/2,ym+lh)){boxes.push([xs-lw/2,ym,xs+lw/2,ym+lh]);lab[n.id]={Ls,y:ym+12,x:xs}}else{const xl=n.x-rr-6-lw/2;if(free(xl-lw/2,ym,xl+lw/2,ym+lh)){boxes.push([xl-lw/2,ym,xl+lw/2,ym+lh]);lab[n.id]={Ls,y:ym+12,x:xl}}}}});
- V.nodes.forEach(n=>{const c=`var(--c${n.ci})`,lb=lab[n.id];
-  if(lv!='t'){h+=`<g class="n c" tabindex="0" role="button" data-n="${n.id}" aria-label="${esc(n.name)}, ${nst(count(n.id))}. Open"><circle class="base" cx="${n.x}" cy="${n.y}" r="${n.rr}"/><circle cx="${n.x}" cy="${n.y}" r="${n.rr}" fill="${c}" stroke="${c}"/>`;
-   if(lb&&lb.inside){const y0=n.y-(lb.Ls.length*15)/2+6;h+=lb.Ls.map((l,k)=>`<text class="ct" x="${n.x}" y="${y0+k*15}" text-anchor="middle">${esc(l)}</text>`).join('')+`<text class="cn" x="${n.x}" y="${y0+lb.Ls.length*15+2}" text-anchor="middle">${nst(count(n.id))}</text>`}
-   else if(lb)h+=lb.Ls.map((l,k)=>`<text class="ct" x="${n.x}" y="${lb.y+k*15}" text-anchor="middle">${esc(l)}${k==lb.Ls.length-1?` (${count(n.id)})`:''}</text>`).join('');
-   h+='</g>'}
-  else{h+=`<g class="n s${n.real?'':' smp'}${n.id==sel?' on':''}" tabindex="0" role="button" data-n="${n.id}" aria-label="${esc(n.name)}"><circle class="hit" cx="${n.x}" cy="${n.y}" r="22"/>${n.id==sel?`<circle class="halo" cx="${n.x}" cy="${n.y}" r="${n.rr*1.7+6}"/>`:''}<circle class="dotc" cx="${n.x}" cy="${n.y}" r="${n.id==sel?n.rr*1.7:n.rr}" fill="${c}"/>`+
-   (lb?lb.Ls.map((l,k)=>`<text x="${lb.x??n.x}" y="${lb.y+k*15}" text-anchor="middle">${esc(l)}</text>`).join(''):'')+`<title>${esc(n.name)}</title></g>`}});
- svg.innerHTML=`<g class="v${anim=='in'?' fade':''}">${h}</g>`;
- const g=svg.firstChild;
- if(anim=='in'&&lastBox){const {x,y,r}=lastBox,s=Math.max(.6,(r*2)/Math.min(W,H));g.style.transform=`translate(${x}px,${y}px) scale(${s}) translate(${-W/2}px,${-H/2}px)`;
-  g.getBoundingClientRect();requestAnimationFrame(()=>{g.classList.remove('fade');g.style.transform=''})}
- else if(anim=='in')requestAnimationFrame(()=>g.classList.remove('fade'));
- svg.querySelectorAll('.n').forEach(el=>{const go=()=>tap(el.dataset.n);el.addEventListener('click',go);el.addEventListener('keydown',ev=>{if(ev.key=='Enter'||ev.key==' '){ev.preventDefault();go()}})});
- paint();
-}
-function paint(){
- if(!sel||T[focus].type!='t')return;
- const near=new Set([sel]);L.forEach(l=>{if(l.a==sel)near.add(l.b);if(l.b==sel)near.add(l.a)});
- svg.querySelectorAll('.n').forEach(el=>{el.classList.toggle('dim',!near.has(el.dataset.n));el.classList.toggle('near',near.has(el.dataset.n)&&el.dataset.n!=sel)});
- svg.querySelectorAll('.e').forEach(el=>{const on=el.dataset.a==sel||el.dataset.b==sel;el.classList.toggle('hi',on);el.classList.toggle('dim',!on)});
-}
-// ---------- navigation
-function zoomTo(id,from){ // from: circle on screen to grow out of
- const g=svg.firstChild,W=svg.clientWidth,H=svg.clientHeight;
- const go=()=>{focus=id;shown=20;lastBox=from?{x:from.x,y:from.y,r:from.rr}:null;draw('in');side()};
- if(from&&g&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const s=Math.min(2.2,Math.min(W,H)/(from.rr*2)*.9);
-  g.style.transform=`translate(${W/2}px,${H/2}px) scale(${s}) translate(${-from.x}px,${-from.y}px)`;g.style.opacity='0';setTimeout(go,260)}
- else go();
-}
-function tap(id){const n=T[id];if(n.type=='s'){sel=sel==id?null:id;draw();side()}else{sel=null;zoomTo(id,V.nodes.find(x=>x.id==id))}}
-function jump(sid){const t=T[sid].parent;sel=sid;if(focus!=t){focus=t;shown=20;lastBox=null;draw('in')}else draw();side();
- if(matchMedia('(max-width:900px)').matches)document.querySelector('.stage').scrollIntoView({behavior:'smooth',block:'start'})}
-function up(id){sel=null;focus=id;shown=20;lastBox=null;draw('in');side()}
-// ---------- side: breadcrumb, details, links leaving the view, list
-function quick(){const q=document.getElementById('quick');if(!q)return;if(!sel||!matchMedia('(max-width:900px)').matches){q.hidden=true;return}const s=T[sel],lk=L.filter(l=>l.a==sel||l.b==sel),te=lk.filter(l=>l.kind!='open').length,op=lk.length-te;
- q.hidden=false;q.innerHTML=`<span class="dot d${s.ci}"></span><div><b>${esc(s.name)}</b><span class="muted small">${te} stated link${te==1?'':'s'} · ${op} possible</span></div><button class="qk" type="button">Details ↓</button>`;
- q.querySelector('.qk').onclick=()=>document.getElementById('panel').scrollIntoView({behavior:'smooth',block:'start'})}
-function side(){quick();
- const path=[];let n=T[focus];while(n){path.unshift(n);n=T[n.parent]}
- document.querySelector('.stage').classList.toggle('root',focus=='root');
- document.getElementById('bc').innerHTML=(path.length>1?`<button class="back" data-up="${path[path.length-2].id}" aria-label="Back to ${esc(path[path.length-2].name)}">←</button>`:'<button class="back" disabled aria-label="Back (you are at the top)">←</button>')+
-  (matchMedia('(max-width:600px)').matches&&path.length>2?[{...path[0],name:'…',short:1},...path.slice(-1)]:path).map((p,i,P)=>i==P.length-1?`<b>${esc(p.name)}</b>`:`<button data-up="${p.id}"${p.short?' aria-label="All research"':''}>${esc(p.name)}</button><span class="sep">›</span>`).join('')+`<span class="lvl">${({root:'Overview',q:'Big question',t:'Theme'})[T[focus].type]}</span>`;
- const F=T[focus],P=document.getElementById('panel');
- if(sel){const s=T[sel],lk=L.filter(l=>l.a==sel||l.b==sel);
-  P.innerHTML=`<div class="th"><span class="dot d${s.ci}"></span>${esc(T['q'+s.ci].name)} › ${esc(T[s.parent].name)}</div><h2><a href="${s.s.url}">${esc(s.name)}</a></h2>`+
-   `<p class="fs">${esc(s.s.finding)}</p>`+
-   (()=>{const row=l=>{const o=T[l.a==sel?l.b:l.a],away=o.parent!=s.parent;return `<li><button class="lk" data-j="${o.id}">${esc(o.name)}</button>${away?` <span class="muted small">in ${esc(T[o.parent].name)}</span>`:''}${l.kind=='open'?'':`<br><span class="muted small">${esc(l.label||'Stated link')}</span>`}</li>`};
-    const te=lk.filter(l=>l.kind!='open'),op=lk.filter(l=>l.kind=='open');
-    if(!lk.length)return '<h3>No stated links or possible connections yet</h3>';
-    return (te.length?`<h3 class="lt"><span class="ln"></span>Links stated in published studies (${te.length})</h3><ul class="lt-t">${te.map(row).join('')}</ul>`:'<h3 class="lt"><span class="ln"></span>No stated links yet</h3>')+
-     (op.length?`<h3 class="lt"><span class="ln dash"></span>Possible connections, untested (${op.length})</h3><p class="muted small">Questions for future studies, not findings.</p><ul class="lt-o">${op.map(row).join('')}</ul>`:'')})()}
- else P.innerHTML=F.type=='root'?`<h2>All research</h2><p class="muted">${nst(count('root'))} under ${F.kids.length} big questions. Bigger circles hold more studies; thicker lines mean more links between them.</p>`:
-  `<div class="th"><span class="dot d${F.ci}"></span>${F.type=='t'?esc(T[F.parent].name):'Big question'}</div><h2>${esc(F.name)}</h2><p class="muted">${nst(count(focus))}${F.type=='q'?` in ${F.kids.length} themes. Tap a theme to see its studies.`:'. Tap a circle or a name below to see how a study links.'}</p>`;
- const O=V?V.out:{},ks=Object.keys(O).sort((a,b)=>O[b].n-O[a].n);
- document.getElementById('out').innerHTML=ks.length?'<p>Links that lead out of here</p>'+ks.slice(0,6).map(k=>`<button class="ob" data-go="${k}"><span class="dot d${T[k].ci}"></span>${esc(T[k].name)} <span class="oc">${O[k].t?`<b>${O[k].t}</b> stated`:''}${O[k].t&&O[k].o?' · ':''}${O[k].o?`${O[k].o} possible`:''}</span></button>`).join(''):'';
- const kids=F.kids.map(id=>T[id]).sort((a,b)=>(b.real?1:0)-(a.real?1:0)||(F.type=='t'?0:count(b.id)-count(a.id)));
- document.getElementById('lh').textContent=F.type=='t'?`Studies in this theme (${kids.length})`:F.type=='q'?`Themes (${kids.length})`:`Big questions (${kids.length})`;
- document.getElementById('items').innerHTML=kids.slice(0,shown).map(k=>`<li><button data-i="${k.id}"${k.id==sel?' aria-current="true"':''}><span class="dot d${k.ci}"></span><span>${esc(k.name)}</span><span class="cnt">${k.type=='s'?(()=>{const m=L.filter(l=>l.a==k.id||l.b==k.id),t=m.filter(l=>l.kind!='open').length,o=m.length-t;return `${t} stated · ${o} possible`})():nst(count(k.id))}</span></button></li>`).join('');
- const mb=document.getElementById('moreb');mb.hidden=kids.length<=shown;mb.textContent=`Show ${Math.min(20,kids.length-shown)} more`;
-}
-document.getElementById('moreb').addEventListener('click',()=>{shown+=20;side()});
-document.getElementById('bc').addEventListener('click',e=>{const b=e.target.closest('[data-up]');if(b)up(b.dataset.up)});
-document.getElementById('side').addEventListener('click',e=>{const j=e.target.closest('[data-j]');if(j)return jump(j.dataset.j);
- const i=e.target.closest('[data-i]');if(i)return tap(i.dataset.i);const g=e.target.closest('[data-go]');if(g)return up(g.dataset.go)});
-// ---------- search across all studies, themes and questions
-const q=document.getElementById('q'),hits=document.getElementById('hits');
-q.addEventListener('input',()=>{const s=q.value.trim().toLowerCase();if(!s){hits.hidden=true;return}
- const r=Object.values(T).filter(n=>n.type!='root'&&n.name.toLowerCase().includes(s)).sort((a,b)=>(b.real?1:0)-(a.real?1:0)).slice(0,8);
- hits.innerHTML=r.length?r.map(n=>`<li><button data-h="${n.id}">${esc(n.name)}<small>${n.type=='s'?esc(T[n.parent].name):n.type=='t'?'Theme · '+esc(T[n.parent].name):'Big question'}</small></button></li>`).join(''):'<li><button disabled>No match</button></li>';hits.hidden=false});
-hits.addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const n=T[b.dataset.h];hits.hidden=true;q.value='';n.type=='s'?jump(n.id):up(n.id)});
+// The research map: every study is a dot on one ring, grouped by theme (founder, December 28, 2026: layout "A, the ring
+// that opens"). While the names fit (FIT studies) they stand beside the dots; above that the ring shows dots and theme
+// names, and a theme opens into a named view. DATA comes from tools/explorer.py.
+const FIT=26,$=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const nst=n=>n+(n==1?' study':' studies'),phone=()=>matchMedia('(max-width:900px)').matches;
+const S=DATA.studies.map(s=>({...s,q:DATA.themes.indexOf(s.theme),l:[]})),by=Object.fromEntries(S.map(s=>[s.id,s]));
+DATA.links.forEach(l=>{by[l.a].l.push(l);by[l.b].l.push(l)});
+const TH=[];S.forEach(s=>{let t=TH.find(t=>t.n==s.idea);if(!t)TH.push(t={n:s.idea,q:s.q,s:[]});t.s.push(s)});
+TH.sort((a,b)=>a.q-b.q||b.s.length-a.s.length||a.n.localeCompare(b.n));
+const tb=Object.fromEntries(TH.map(t=>[t.n,t])),ALL=TH.flatMap(t=>t.s),small=S.length<=FIT;
+// one line per linked pair; solid if any of its links is stated
+const U=Object.values(DATA.links.reduce((m,l)=>{const k=[l.a,l.b].sort().join('|');if(!m[k]||l.kind=='stated')m[k]=l;return m},{}));
+const oth=(l,id)=>l.a==id?l.b:l.a,nb=s=>[...new Set(s.l.map(l=>oth(l,s.id)))].map(i=>by[i]),col=q=>`var(--c${q})`;
+const svg=$('g'),P=$('panel'),C=$('bc'),tip=$('tip'),hits=$('hits');
+let th=null,sel=null;
+function wrap(t,m,max){const R=[];let c='';t.split(' ').forEach(w=>{if(c&&(c+' '+w).length>m){R.push(c);c=w}else c=(c+' '+w).trim()});R.push(c);if(max&&R.length>max){R.length=max;R[max-1]=R[max-1].replace(/\W+$/,'')+'…'}return R}
+const txt=(L,x,y,anc,cls)=>L.map((w,i)=>`<text class="${cls||''}" x="${x.toFixed(1)}" y="${(y+15*i).toFixed(1)}" text-anchor="${anc}">${E(w)}</text>`).join('');
+const dot=(s,x,y,r,hit,extra,cls)=>`<g class="n ${cls||''}" data-id="${E(s.id)}" tabindex="0" role="button" aria-label="${E(s.title)}"${s.id==sel?' aria-pressed="true"':''}><circle cx="${x}" cy="${y}" r="${hit}" fill="transparent"/><circle class="d" cx="${x}" cy="${y}" r="${r}" style="fill:${col(s.q)}"/>${extra||''}</g>`;
+const curve=(a,b,cx,cy,k,cls,st)=>`<path class="l ${cls}" style="${st||''}" d="M${a.x},${a.y} Q${(a.x+b.x)/2*(1-k)+cx*k},${(a.y+b.y)/2*(1-k)+cy*k} ${b.x},${b.y}"/>`;
+const near=()=>sel?new Set([sel,...nb(by[sel]).map(s=>s.id)]):null;
+// two evenly spaced columns that follow an oval, clockwise from the top, so names never overlap
+function oval(L,W,H){const n=L.length,ph=phone(),cx=W/2,rx=ph?W*.37:Math.min(W/2-158,205),ry=H/2-(ph?30:44),R=Math.ceil(n/2),pos={};
+ L.forEach((s,i)=>{const right=i<R,m=right?R:n-R,k=right?i:n-1-i,v=(m==1?0:-1+2*k/(m-1))*.94;pos[s.id]={x:cx+(right?1:-1)*rx*Math.sqrt(1-v*v*.86),y:H/2+v*ry,right,gap:m>1?2*ry*.94/(m-1):200}});return pos}
+function named(L,pos,W,H,dim){const hot=near(),ph=phone();let h='';
+ U.forEach(l=>{const a=pos[l.a],b=pos[l.b];if(a&&b)h+=curve(a,b,W/2,H/2,.5,(l.kind=='open'?'open ':'')+(sel?(l.a==sel||l.b==sel?'on':'dim'):dim&&(dim(l.a)&&dim(l.b))?'dim':'big'))});
+ L.forEach(s=>{const p=pos[s.id],T=ph?[]:wrap(s.title,21,Math.max(1,Math.min(4,Math.floor(p.gap/15.5)))),off=hot?!hot.has(s.id):dim&&dim(s.id);
+  h+=dot(s,p.x,p.y,ph?8:9,ph?18:20,txt(T,p.x+(p.right?17:-17),p.y+4-7.5*(T.length-1),p.right?'start':'end'),s.id==sel?'on':off?'dim':'')});return h}
+// a theme's studies in link order, so linked ones sit together
+function chain(L){const o=[],left=new Set(L);let c=L.slice().sort((a,b)=>nb(b).length-nb(a).length)[0];while(left.size){o.push(c);left.delete(c);c=nb(c).find(s=>left.has(s))||[...left][0]}return o}
+// a theme too big for readable names: the map keeps its most linked studies (and the chosen one), the panel lists them all
+const shown=L=>L.length<=FIT?L:L.slice().sort((a,b)=>(b.id==sel)-(a.id==sel)||nb(b).length-nb(a).length).slice(0,FIT);
+function ringNamed(W,H){const pos=oval(ALL,W,H);let h='';
+ TH.forEach(t=>{const p=t.s.map(s=>pos[s.id]);h+=`<path class="band${th&&th!=t.n?' dim':''}" data-t="${E(t.n)}" style="stroke:${col(t.q)}" d="M${p.map(a=>a.x+','+a.y).join(' L')}${p.length==1?` l.01,0`:''}"/>`});
+ return h+named(ALL,pos,W,H,th&&(id=>by[id].idea!=th))}
+function ringDots(W,H){const ph=phone(),cx=W/2,cy=H/2,r=ph?Math.min(W,H)/2-34:Math.min(W/2-140,H/2-62),gap=Math.min(.045,1.5/TH.length),tot=2*Math.PI-gap*TH.length,pos={},hot=near();let a=-Math.PI/2,h='',arcs='';
+ TH.forEach(t=>{const w=tot*t.s.length/S.length,a0=a+gap/2,a1=a0+w,pt=q=>`${cx+(r+14)*Math.cos(q)},${cy+(r+14)*Math.sin(q)}`,m=(a0+a1)/2,c=Math.cos(m),L=wrap(t.n,15),k=r+27,anc=Math.abs(c)<.18?'middle':c>0?'start':'end',y=cy+k*Math.sin(m)+11-15*(L.length+1)*(1-Math.sin(m))/2;
+  t.s.forEach((s,i)=>{const q=a0+w*(i+.5)/t.s.length;pos[s.id]={x:cx+r*Math.cos(q),y:cy+r*Math.sin(q)}});
+  arcs+=`<g class="arc" data-t="${E(t.n)}" tabindex="0" role="button" aria-label="${E(t.n)}, ${nst(t.s.length)}"><path d="M${pt(a0)} A${r+14},${r+14} 0 ${w>Math.PI?1:0} 1 ${pt(a1)}" fill="none" style="stroke:${col(t.q)}" stroke-width="${ph?14:9}"/>${ph?'':txt(L,cx+k*c,y,anc,'t')+txt([nst(t.s.length)],cx+k*c,y+15*L.length,anc,'c')}</g>`;a=a1+gap/2});
+ [...U].sort((x,y)=>(x.a==sel||x.b==sel)-(y.a==sel||y.b==sel)).forEach(l=>{const on=l.a==sel||l.b==sel;h+=curve(pos[l.a],pos[l.b],cx,cy,.72,(l.kind=='open'?'open ':'')+(on?'on':sel?'dim':''),on||sel?'':`stroke:${col(by[l.a].q)};opacity:.32`)});
+ return h+arcs+ALL.map(s=>dot(s,pos[s.id].x,pos[s.id].y,s.id==sel?6:ph?2.6:3.6,ph?5:6,'',s.id==sel?'on':hot&&!hot.has(s.id)?'dim':'')).join('')}
+function draw(){const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ if(small)svg.innerHTML=ringNamed(W,H);else if(th){const L=chain(shown(tb[th].s));svg.innerHTML=named(L,oval(L,W,H),W,H)}else svg.innerHTML=ringDots(W,H)}
+const item=(at,q,name,n)=>`<li><button ${at}><i class="dot d${q}"></i><span>${E(name)}</span>${n?`<b>${n}</b>`:''}</button></li>`;
+const list=L=>`<ul class="all">${L.map(s=>item(`data-id="${E(s.id)}"`,s.q,s.title)).join('')}</ul>`;
+const themes=()=>`<h3>Themes</h3><ul class="all">${TH.map(t=>item(`data-t="${E(t.n)}"`,t.q,t.n,nst(t.s.length))).join('')}</ul>`;
+function study(s){const sec=(k,h)=>{const x=s.l.filter(l=>l.kind==k);return x.length?`<h3><span class="ln${k=='open'?' dash':''}"></span>${h}</h3>`+x.map(l=>{const o=by[oth(l,s.id)];return `<div class="why"><button class="lk" data-id="${E(o.id)}">${E(o.title)}</button><p>${k=='stated'&&l.b==s.id?'<b>From that study:</b> ':''}${E(l.text)}</p></div>`}).join(''):''};
+ return `<p class="th"><i class="dot d${s.q}"></i><button class="lk" data-t="${E(s.idea)}">${E(s.idea)}</button></p><h2>${E(s.title)}</h2><p class="fs">${E(s.finding)}</p><p><a href="${E(s.url)}">Read the study${s.page_title!=s.title?`: ${E(s.page_title)}`:''}</a></p>${sec('stated','Links the studies explain')}${sec('open','Questions we have not tested')}${s.l.length?'':'<p class="muted">No link to another study yet.</p>'}`}
+function show(){draw();const s=sel&&by[sel];
+ P.innerHTML=s?study(s):th?`<h2>${E(th)}</h2><p class="muted">${nst(tb[th].s.length)}. ${!small&&tb[th].s.length>FIT?`The map shows the ${FIT} with the most links. `:''}Tap one to see its links.</p>${list(tb[th].s)}`:`<h2>${nst(S.length)}</h2><p class="muted">Tap a study to see what it found and what it connects to.</p>${themes()}`;
+ P.scrollTop=0;C.innerHTML=th||sel?`<button class="lk" data-home>All ${nst(S.length)}</button><span>›</span>${th&&sel?`<button class="lk" data-t="${E(th)}">${E(th)}</button>`:`<b>${E(th||by[sel].idea)}</b>`}`+(phone()&&sel?`<b class="pick">${E(by[sel].title)}</b>`:''):`<b>All ${nst(S.length)}</b>`}
+function go(id,list){if(sel==id&&!list)sel=null;else{sel=id;if(th)th=by[id].idea}show();
+ if(phone()&&list)document.querySelector('.rx .stage').scrollIntoView({block:'start'})}
+document.querySelector('.rx').addEventListener('click',e=>{const b=e.target.closest('[data-id],[data-t],[data-home]');
+ if(!b){if(e.target==svg&&(sel||small&&th)){if(!sel)th=null;sel=null;show()}return}
+ hits.hidden=true;if('home' in b.dataset){sel=th=null;show()}else if(b.dataset.t){th=b.dataset.t;sel=null;show()}else if(!small&&!th&&phone()&&svg.contains(b)){th=by[b.dataset.id].idea;show()}   // dots too close for a finger: open the theme
+ else go(b.dataset.id,!svg.contains(b))});
+svg.addEventListener('keydown',e=>{const b=e.target.closest('[data-id],[data-t]');if(b&&(e.key=='Enter'||e.key==' ')){e.preventDefault();const {id,t}=b.dataset;b.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+ const f=[...svg.querySelectorAll('[tabindex]')];(f.find(x=>id&&x.dataset.id==id||t&&x.dataset.t==t)||f[0])?.focus()}});
+svg.addEventListener('pointermove',e=>{const b=e.pointerType!='touch'&&e.target.closest('[data-id]');if(!b||(small||th)&&!phone()){tip.hidden=true;return}const r=svg.parentNode.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;tip.hidden=false;tip.textContent=by[b.dataset.id].title;tip.style.left=Math.min(x+14,r.width-240)+'px';tip.style.top=y+16+'px'});
+svg.addEventListener('pointerleave',()=>tip.hidden=true);
+$('q').addEventListener('input',e=>{const v=e.target.value.trim().toLowerCase(),H=v?S.filter(s=>(s.title+' '+s.page_title+' '+s.idea).toLowerCase().includes(v)).slice(0,8):[];hits.hidden=!v;hits.innerHTML=H.map(s=>`<li><button data-id="${E(s.id)}">${E(s.title)}<small>${E(s.idea)}</small></button></li>`).join('')||'<li><button disabled>No match</button></li>'});
 document.addEventListener('click',e=>{if(!e.target.closest('.find'))hits.hidden=true});
-side();
-const ro=new ResizeObserver(()=>{draw();side()});ro.observe(svg);
+let rw=0;new ResizeObserver(()=>{if(svg.clientWidth!=rw){rw=svg.clientWidth;show()}}).observe(svg);show();

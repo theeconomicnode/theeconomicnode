@@ -16,6 +16,7 @@ Founder decision, December 10, 2026 (data-reuse batch, items 1, 2, 4 and 6).
                                          no gallery page (founder rejected chart showcases)
 """
 import csv, json, os, re
+import corpus as CORPUS
 
 CC0 = 'https://creativecommons.org/publicdomain/zero/1.0/'
 CCBY = 'https://creativecommons.org/licenses/by/4.0/'
@@ -421,6 +422,7 @@ def facts(root, site, entry, record):
          'doesNotShow': sj.get('does_not_show') or (sj.get('limitations') or [None])[0], 'limitations': sj.get('limitations'),
          'findings': [{'id': f['id'], 'text': f['text'], 'kind': f.get('kind'), 'status': f['status'],
                        'evidence': (f.get('basis') or {}).get('evidence'), 'test': (f.get('basis') or {}).get('test'),
+                       'evidenceStatus': CORPUS.evidence_status(sj, f),
                        'url': f'{record.get("url")}#finding-{f["id"]}', 'statusFrom': [b['slug'] for b in f['by']] or None,
                        'cite': finding_citation(entry, sj, f['id'], record.get('url')), 'doi': f.get('doi')}
                       for f in finding_statuses(root, _reg(root), entry['slug'])] or None,

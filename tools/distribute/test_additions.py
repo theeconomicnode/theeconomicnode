@@ -244,6 +244,24 @@ class DiscoveryTests(unittest.TestCase):
         self.assertIn('21.5% → 6.7%', doc)
         self.assertIn("What it doesn't show: C.", alt)
 
+    def test_link_shape_is_1200x630(self):
+        """Founder Dec 28, 2026: link-preview cards are 1.91:1 so X, Facebook, LinkedIn and Bluesky crop nothing."""
+        sys.path.insert(0, os.path.join(HERE, '..', 'cards'))
+        import card
+        doc, size, _ = card.discovery_card({'number': 'Repeated bitcoin amounts', 'sentence': 'S.', 'caveat': 'C.', 'title': 'T',
+                                            'url': 'https://theeconomicnode.com/research/s/', 'shape': 'link'})
+        self.assertEqual(size, (1200, 630))
+
+    def test_link_cue_card(self):
+        sys.path.insert(0, os.path.join(HERE, '..', 'cards'))
+        import card
+        doc, size, alt = card.discovery_card({'number': 'N', 'sentence': 'S.', 'caveat': 'C.', 'title': 'Why?', 'takeaway': 'A short takeaway.',
+                                              'url': 'https://theeconomicnode.com/research/s/', 'shape': 'link'})
+        self.assertEqual(size, (1200, 630))
+        self.assertIn('Full study here', doc)
+        self.assertIn('A short takeaway.', alt)
+        self.assertIn("What it doesn't show: C.", alt)
+
     def test_card_never_cuts_text(self):
         """Chart design audit, Dec 20, 2026 (items 16, 17): a card shrinks text to a floor and then refuses; the phone
         share shape is 1080x1350 with no lettering under 32px; one optional boundary line sits under the title."""
