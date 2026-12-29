@@ -12,6 +12,8 @@ Sources (all public counts; no personal data is stored, only totals):
   Mastodon  /api/v1/statuses/<id> on MASTODON_INSTANCE (no login)
   Nostr     reactions (kind 7), reposts (kind 6) and replies (kind 1) that tag our events, counted across relays
   X         /2/tweets public_metrics (needs the X secrets and X_ENABLED; X charges about $0.005 per post read)
+  YouTube   views, seconds watched and audience retention per video, and where views came from (yt_stats.py; needs the
+            read-only YOUTUBE_ANALYTICS_REFRESH_TOKEN; without it the report says so)
 Visits to the site from each post are on the public GoatCounter dashboard (campaign = post id), not here.
 
 Reach scorecard (founder "All three", Dec 18, 2026): the founder adopted a new posting standard on Dec 18 with
@@ -26,6 +28,7 @@ import argparse, asyncio, datetime as dt, json, os, statistics, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import platforms as P
+import yt_stats
 
 WINDOW_DAYS = 90
 FIELDS = ('likes', 'reposts', 'replies', 'quotes', 'impressions')
@@ -211,8 +214,10 @@ def social_visits(env=os.environ, today=None):
     return out
 
 
-def report(recs, today, visits=None):
+def report(recs, today, visits=None, yt=None):
+    """yt: None when YouTube was not read (not connected), else yt_stats.collect()'s answer."""
     got = [r for r in recs if 'counts' in r]
+    tube = yt_stats.section([r for r in recs if r['platform'] == 'youtube'], yt, connected=yt is not None)
     L = [f'# Distribution metrics, {today}', '',
          f'Public counts for posts sent in the last {WINDOW_DAYS} days, summed over each thread\'s parts. '
          'Interactions = likes + reposts + replies + quotes. Visits to the site from each post: the public GoatCounter '
@@ -220,8 +225,9 @@ def report(recs, today, visits=None):
          'Use: presentation and timing only (PLAYBOOK.md section 13). With fewer than 8 posts in a group, differences '
          'are noise.', '']
     if not got:
-        return '\n'.join(L + ['No sent posts with counts yet.']) + '\n'
+        return '\n'.join(L + ['No sent posts with counts yet.', ''] + tube) + '\n'
     L += scorecard(recs, visits)
+    L += tube
     L += ['## By post', '', '| Post | Platform | Sent (UTC) | Likes | Reposts | Replies | Quotes | Impressions (X) | Labels |',
           '|---|---|---|---|---|---|---|---|---|']
     for r in sorted(got, key=lambda r: (r['scheduled'], r['platform'])):
@@ -262,6 +268,20 @@ def main(argv):
         except Exception as e:
             log(f'{platform}: FAILED {type(e).__name__}: {e}')
             ok = False
+    yt = None
+    tube = [r for r in recs if r['platform'] == 'youtube']
+    if not yt_stats.configured():
+        log('youtube: YOUTUBE_ANALYTICS_REFRESH_TOKEN (or the client id and secret) missing; skipped')
+    elif tube:
+        try:
+            yt = yt_stats.collect(tube)
+            log(f'youtube: numbers for {sum(1 for r in tube if r.get("yt"))} of {len(tube)} video(s)')
+        except Exception as e:
+            log(f'youtube: FAILED {type(e).__name__}: {e}')
+            yt = {'sources': [], 'notes': [f'YouTube could not be read this week ({type(e).__name__}).']}
+            ok = False
+    else:
+        yt = {'sources': [], 'notes': []}
     today = dt.date.today().isoformat()
     out = os.path.join(a.state, 'metrics')
     os.makedirs(out, exist_ok=True)
@@ -274,7 +294,7 @@ def main(argv):
     except Exception as e:
         log(f'goatcounter: FAILED {type(e).__name__}: {e}')
         visits = None
-    text = report(recs, today, visits)
+    text = report(recs, today, visits, yt)
     with open(os.path.join(out, 'REPORT.md'), 'w') as f:
         f.write(text)
     if os.environ.get('GITHUB_STEP_SUMMARY'):
