@@ -3052,7 +3052,8 @@ def add_byline(doc):
 
 def shared_line(slug):
     """'Watch' line: a link to the study's narrated video on YouTube, read from the publishing Action's sent records
-    (SHARED_FILE, written on the deploy by tools/distribute/shared_links.py). Shown only once the video went out.
+    (SHARED_FILE, written on the deploy by tools/distribute/shared_links.py). Shown only once the video went out,
+    is public on YouTube, and is no older than the study's latest correction.
     No "Discuss it on Bluesky, X, Nostr" links on study pages (founder, December 14, 2026)."""
     p = os.environ.get('SHARED_FILE')
     if not p or not os.path.isfile(p):
@@ -3062,8 +3063,18 @@ def shared_line(slug):
     except (OSError, ValueError):
         return ''
     def find(suffix):
-        hits = sorted(k for k in recs if k.endswith(f'-{slug}-{suffix}'))
+        # A re-made video carries a version tail on its id ("-narrated-v2"); the newest one with a link wins.
+        pat = re.compile(r'-' + re.escape(slug) + r'-' + re.escape(suffix) + r'(-v\d+)?$')
+        hits = sorted(k for k in recs if pat.search(k) and recs[k].get('youtube')
+                      and str(recs[k].get('youtube_at') or '') >= corrected)
         return recs[hits[-1]] if hits else {}
+    # A video made before the study's latest correction reads the old wording aloud, so it gets no link: the page
+    # never sends a reader to a superseded text (founder, Dec 29, 2026; corrections program of Dec 28, 2026).
+    try:
+        log = json.load(open(os.path.join(ROOT, 'studies', slug, 'study.json'), encoding='utf-8')).get('changelog') or []
+    except (OSError, ValueError):
+        log = []
+    corrected = max([str(c.get('date') or '') for c in log if c.get('type') == 'correction'] or [''])
     e = html.escape
     parts = []
     if S.get('podcast', {}).get('youtube_public') and (v := find('narrated').get('youtube')):

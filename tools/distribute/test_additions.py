@@ -671,3 +671,34 @@ class KaggleCreateFallback(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+def test_shared_links_keeps_only_public_youtube():
+    """A study page links a narrated video only when YouTube says it is public (founder, Dec 29, 2026)."""
+    import shared_links as sl
+    res = {'a-narrated': {'youtube': 'https://youtube.com/watch?v=pub', 'x': 'https://x.com/1'},
+           'b-narrated': {'youtube': 'https://youtube.com/watch?v=priv'}}
+    kept, dropped = sl.keep_public(res, is_public=lambda u: u.endswith('pub'))
+    assert kept == {'a-narrated': {'youtube': 'https://youtube.com/watch?v=pub', 'x': 'https://x.com/1'}}
+    assert dropped == 1
+
+
+def test_shared_links_drop_takes_the_date_too():
+    import shared_links as sl
+    res = {'b-narrated': {'youtube': 'https://youtube.com/watch?v=priv', 'youtube_at': '2026-12-20', 'x': 'https://x.com/2'}}
+    kept, dropped = sl.keep_public(res, is_public=lambda u: False)
+    assert kept == {'b-narrated': {'x': 'https://x.com/2'}} and dropped == 1
+
+
+def test_watch_line_skips_a_video_older_than_the_latest_correction():
+    """build.shared_line links a narrated video only if it went out on or after the study's latest correction."""
+    sys.path.insert(0, os.path.join(HERE, '..', '..'))
+    import build
+    slug = 'which-currencies-do-bitcoin-amounts-round-to'   # corrected December 28, 2026
+    with tempfile.TemporaryDirectory() as d:
+        p = os.path.join(d, 'shared.json')
+        for day, want in (('2026-12-23', False), ('2026-12-30', True)):
+            json.dump({f'2026-12-19-{slug}-narrated-v2': {'youtube': 'https://www.youtube.com/watch?v=x', 'youtube_at': day}},
+                      open(p, 'w'))
+            with mock.patch.dict(os.environ, {'SHARED_FILE': p}):
+                assert ('youtube.com/watch?v=x' in build.shared_line(slug)) is want
