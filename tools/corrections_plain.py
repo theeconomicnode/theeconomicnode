@@ -109,6 +109,10 @@ HAND = {
   'One sentence in the strongest counterargument said bitcoin\'s price "about tripled after each surge". It now says that a year after each surge the price was about triple its level just before the surge (2.7 and 3.2 times). '
   'The old wording did not say what the price was compared with.',
   'One sentence. No number, label or finding changed.'),
+ ('bitcoin-fees-weigh-most-on-small-transactions', 3): (
+  'The page said Kraken, an exchange, offers the same daily prices through its free data service. When we tried it, the service returned only about two years, so it cannot replace the price file we used. The page now says so. '
+  'The page also gave an out-of-date version number for itself, and a note said a rerun script needs only Python. It also needs numpy, a free add-on.',
+  'Three notes. No number, label or finding changed.'),
  ('does-anyone-price-in-bitcoin', 18): (
   'The answer to "Will these numbers change?" said a weekly check compares them with newer blocks. No such check runs on this study yet. '
   'The answer now says we plan to compare them with newer blocks, and that any change would be published as a new, dated version with the original kept.',
