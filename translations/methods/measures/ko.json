@@ -1430,7 +1430,7 @@
   {
    "kind": "text",
    "en": "Dollar-kept and bitcoin-kept excess of repeated amounts through price swings",
-   "tr": "가격 변동을 거치며 반복 금액이 달러 가치를 유지한 초과분과 비트코인 수량을 유지한 초과분"
+   "tr": "가격 변동기에 반복해서 나타난 금액 중 달러 가치가 유지된 비율과 비트코인 양이 유지된 비율에서 각각 우연만으로 예상되는 비율을 뺀 값"
   },
   {
    "kind": "text",
@@ -1440,12 +1440,12 @@
   {
    "kind": "text",
    "en": "For recurring receiving-script series (4 to 500 counted outputs above 1,000 sats, at least seven days apart by a rolling rule, whose sats amounts barely move when the price is calm: median absolute log change at most 0.02 over at least two pairs with a price change under 5%), take consecutive pairs of counted outputs whose daily-close BTC/USD price rose by 20% or more or fell by 16.67% or more between them (|Δlog p| ≥ log 1.2). Bitcoin side: the share of such pairs whose sats amount stayed within 0.5%; dollar side: of the rest, the share whose USD value stayed within 2%. Each share minus the mean of the same share when the price changes are shuffled among pairs in the same stratum of calendar year, series age, gap and move bucket (all moves of this size share one bucket; the chance level; 100 permutations), in percentage points of move pairs.",
-   "tr": "같은 수신 스크립트가 되풀이해 받은 계열(1,000 sats를 넘는 집계된 출력 4~500개가 이동 규칙에 따라 적어도 이레씩 떨어져 있고, 가격이 잔잔할 때 sats 금액이 거의 움직이지 않는 계열: 가격 변화가 5% 미만인 쌍 둘 이상에서 절대 로그 변화의 중앙값이 0.02 이하)에서, 연이은 두 집계 출력 사이에 일별 종가 기준 BTC/USD 가격이 20% 이상 오르거나 16.67% 이상 내린 쌍을 고릅니다(|Δlog p| ≥ log 1.2). 비트코인 쪽은 이런 쌍 가운데 sats 금액이 0.5% 이내로 유지된 비율이고, 달러 쪽은 나머지 쌍 가운데 달러 가치가 2% 이내로 유지된 비율입니다. 각 비율에서, 달력 연도·계열 나이·간격·변동 구간이 같은 층의 쌍끼리 가격 변화를 무작위로 섞었을 때 나오는 같은 비율의 평균을 뺍니다(이 크기의 변동은 모두 한 구간에 들어갑니다. 이것이 우연 수준이며 순열은 100회입니다). 변동 쌍에 대한 퍼센트포인트로 나타냅니다."
+   "tr": "같은 수신 스크립트에 해당하는 출력이 반복해서 나타나는 계열(1,000 sats를 넘는 출력 4~500개를 집계하되, 직전에 집계한 출력으로부터 최소 이레 간격을 둡니다. 가격 변동이 작을 때 sats 금액이 거의 변하지 않는 계열로, 가격 변화가 5% 미만인 쌍 둘 이상에서 sats 금액의 로그 변화 절댓값의 중앙값이 0.02 이하입니다)에서, 연이은 두 집계 출력 사이에 일별 종가 기준 BTC/USD 가격이 20% 이상 오르거나 16.67% 이상 내린 쌍을 고릅니다(|Δlog p| ≥ log 1.2). 비트코인 쪽은 이런 쌍 가운데 sats 금액이 0.5% 이내로 유지된 비율이고, 달러 쪽은 나머지 쌍 가운데 달러 가치가 2% 이내로 유지된 비율입니다. 달력 연도·계열의 경과 기간·출력 간격·가격 변동폭 구간이 같은 쌍끼리 가격 변화를 섞습니다. 이 크기의 가격 변동은 모두 하나의 구간에 넣습니다. 100회 섞어서 얻은 같은 비율의 평균을 우연만으로 예상되는 비율로 삼아, 각각 원래 비율에서 뺍니다. 결과는 가격 변동 조건을 충족한 출력 쌍에 대한 퍼센트포인트로 나타냅니다."
   },
   {
    "kind": "text",
    "en": "<b>Formula:</b> share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δlog price| ≥ log 1.2 (sats band checked first)",
-   "tr": "<b>공식:</b> 비율(|ΔUSD| ≤ 2%) − 순열 평균 비율(|ΔUSD| ≤ 2%); 비율(|Δsats| ≤ 0.5%) − 순열 평균 비율(|Δsats| ≤ 0.5%), |Δlog 가격| ≥ log 1.2인 쌍 대상(sats 범위를 먼저 확인)"
+   "tr": "<b>공식:</b> share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δlog price| ≥ log 1.2 (sats band checked first)"
   },
   {
    "kind": "text",
@@ -1460,7 +1460,7 @@
   {
    "kind": "text",
    "en": "<b>Limitations:</b> Receiving scripts are not people: a script can belong to an exchange, a service or an automatic system. Keeping a dollar value does not show dollar thinking, and the bitcoin side includes amounts nothing changed.",
-   "tr": "<b>한계:</b> 수신 스크립트는 사람이 아닙니다. 스크립트는 거래소, 서비스 또는 자동 시스템의 것일 수 있습니다. 달러 가치가 유지되었다고 해서 달러로 생각한다는 뜻은 아니며, 비트코인 쪽에는 아무것도 바꾸지 않은 금액이 포함됩니다."
+   "tr": "<b>한계:</b> 수신 스크립트는 사람이 아닙니다. 스크립트는 거래소, 서비스 또는 자동 시스템의 것일 수 있습니다. 달러 가치가 유지되었다고 해서 달러로 생각한다는 뜻은 아니며, 비트코인 쪽에는 sats 금액이 전혀 변하지 않은 경우도 포함됩니다."
   },
   {
    "kind": "text",
