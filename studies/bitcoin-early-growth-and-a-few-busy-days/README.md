@@ -1,4 +1,4 @@
-# Was Bitcoin's early growth just a few very busy days? (v1.0)
+# Did Bitcoin's 2010 transactions come on just a few days? (v1.0)
 
 A study by The Economic Node. The page for readers, with the DOI of every version: https://theeconomicnode.com/research/bitcoin-early-growth-and-a-few-busy-days/
 
