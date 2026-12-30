@@ -12,7 +12,7 @@
  "does_not_show": "The count can't say who made these transactions, why, or whether anyone bought anything.",
  "feed_summary": "From late May to December 2010, most transactions that moved bitcoin fell on 25 unusually busy days. But ordinary days also got much busier than before. We don't know who made them, or why.",
  "why_it_matters": "A yearly total can hide whether something grew day after day or jumped on a few days.",
- "for_you": "When someone shows you a rising total, ask whether it grew on many days or only on a few. Bitcoin's rise in 2010 shows why. From late May to December, most transactions that moved bitcoin fell on 25 days. Take those days away, and the count still climbs.",
+ "for_you": "A rising total can come from many good days or from a few wild ones, so ask which. For the number of Bitcoin transactions in 2010, the answer was both. A few very busy days held most of them. The other days also got busier.",
  "card_question": "Was Bitcoin's early growth just a few very busy days?",
  "card_takeaway": "From late May to December 2010, most transactions that moved bitcoin fell on 25 unusually busy days, but the other days also grew much busier than in the months before.",
  "discovery": {
@@ -59,7 +59,7 @@
  },
  "limitations": [
   "This describes a period whose monthly and daily counts we had already seen. The bars and labels were chosen after seeing them. It is not a test or a confirmation (evidence class D).",
-  "A transaction is not a person, a payment or a purchase. One sender can make many, and moving bitcoin between one's own addresses counts like any other.",
+  "A transaction is not a person, and it does not show that anyone bought anything. One sender can make many, and moving bitcoin between one's own addresses counts like any other.",
   "Days are cut by the block's own header time (UTC), which says when a block was dated, not when a transaction was sent.",
   "The count leaves out the entries that create new bitcoin, one per block. With them, the share on the same 25 dates between May 22 and December 31, 2010 would be 50.2% instead of 63.8%. That row was added after the method was fixed and is exploratory.",
   "Days are called burst days because their counts are high, so a high share on them is partly built in. The rule splits the days; it does not show a separate kind of activity.",
@@ -439,6 +439,7 @@
   }
  ],
  "rerun_plan_note": "the plan, fixed before the locked run. The counts themselves had been seen before.",
+ "rebuild_redraws": "every chart, and the table behind each one,",
  "rerun_first_step": "It does not repeat the first step, which read the height, time and number of transactions of each block from our own Bitcoin node. Any Bitcoin node gives the same three numbers; `data/README.md` says how. `code/study_f72.py` is the program that turns them into the tables in `data/`.",
  "search_card": {
   "queries": [

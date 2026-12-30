@@ -3630,7 +3630,9 @@ def add_rerun_links(doc, entry):
     if not os.path.isfile(os.path.join(ROOT, 'studies', slug, 'code', 'rebuild.py')): return doc
     b = f'/research/{slug}'
     nb = os.path.isfile(os.path.join(ROOT, 'notebooks', f'{slug}.ipynb'))
-    line = (f'<p><b>Rerun it.</b> The <a href="{b}/code/rebuild.py">rebuild script</a> redraws every chart and table in this study from the published data'
+    with open(os.path.join(ROOT, 'studies', slug, 'study.json'), encoding='utf-8') as f:
+        what = json.load(f).get('rebuild_redraws') or 'every chart and table in this study'   # a study whose script redraws less says so
+    line = (f'<p><b>Rerun it.</b> The <a href="{b}/code/rebuild.py">rebuild script</a> redraws {what} from the published data'
             + (f'. The <a href="https://github.com/{REPO_SLUG}/blob/main/notebooks/{slug}.ipynb">notebook</a> walks through it step by step.' if nb else '.') + '</p>')
     return CITE_MARK.sub(lambda m: '<!--en-only-->' + line + '<!--/en-only-->' + m.group(0), doc, count=1)
 
