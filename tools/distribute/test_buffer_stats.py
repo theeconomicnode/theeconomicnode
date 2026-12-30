@@ -1,5 +1,5 @@
 """Buffer numbers for TikTok/Instagram/Threads/Facebook and the weekly recommendations (founder, Dec 29, 2026)."""
-import datetime as dt, os, sys, unittest
+import datetime as dt, os, sys, unittest, unittest.mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import buffer_stats, improve, metrics
@@ -9,7 +9,7 @@ def rec(pl, i, days=0, labels=None, kind='study', hour=14, **counts):
     when = dt.datetime(2026, 12, 1, hour, tzinfo=dt.timezone.utc) + dt.timedelta(days=days)
     r = {'post': f'p{i}', 'platform': pl, 'ids': [f'id{i}'], 'urls': [], 'labels': labels or {}, 'kind': kind, 'scheduled': when}
     if counts:
-        r['counts'] = counts
+        r['counts'] = r['week1'] = counts
     return r
 
 
@@ -159,6 +159,77 @@ class XOnce(unittest.TestCase):
             self.assertEqual(len(calls), 1)
             self.assertEqual(again['counts']['likes'], 3)
             self.assertTrue(os.path.exists(os.path.join(d, 'metrics', 'x-final.json')))
+
+
+class FairComparison(unittest.TestCase):
+    """Outside loops audit SL-01 (founder, Dec 30, 2026)."""
+    def state(self, d, snaps):
+        import json
+        os.makedirs(os.path.join(d, 'metrics'))
+        for day, rows in snaps.items():
+            json.dump([{'platform': pl, 'ids': [i], 'counts': c} for pl, i, c in rows], open(os.path.join(d, 'metrics', day + '.json'), 'w'))
+
+    def test_missing_is_not_zero_and_age_is_matched(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            self.state(d, {'2026-12-09': [('bluesky', 'id1', {'likes': 2})], '2026-12-16': [('bluesky', 'id1', {'likes': 50})]})
+            old, empty, gone, late, young = (rec('bluesky', i, days=x, likes=90) for i, x in ((1, 0), (2, 0), (3, 0), (4, 0), (5, 28)))
+            empty['counts'], gone['removed'] = {}, True
+            for r in (old, empty, gone, late, young):
+                r['sent'] = r['scheduled']
+            metrics.prepare([old, empty, gone, late, young], d, dt.date(2026, 12, 30))
+            self.assertEqual(old['week1'], {'likes': 2})            # the first report at 7 to 14 days, not the latest total
+            self.assertNotIn('counts', empty)
+            self.assertNotIn('counts', gone)
+            for r in (empty, gone, late, young):
+                self.assertNotIn('week1', r)
+            text = '\n'.join(metrics.scorecard([old, empty, gone, late, young]))
+            self.assertIn('| bluesky | 5 | 1 | 1 | 1 |', text)
+            self.assertIn('| bluesky | before | 1 (too few) | 2 |', text)
+
+    def test_arms_stay_inside_their_experiment(self):
+        g = improve.group_labels
+        self.assertNotEqual(g({'experiment': 'one', 'arm': 'A'}), g({'experiment': 'two', 'arm': 'A'}))
+        self.assertEqual(g({'arm': 'A', 'hook': 'number'}), [('hook', 'number')])
+
+    def test_an_empty_x_answer_is_not_kept_as_a_reading(self):
+        import tempfile
+        now = dt.datetime(2026, 12, 29, tzinfo=dt.timezone.utc)
+        calls = []
+        with tempfile.TemporaryDirectory() as d:
+            metrics.P.STATE_DIR = d
+            for _ in range(2):
+                metrics.x([rec('x', 1)], now=now, fetch=lambda ids: calls.append(ids) or {})
+        self.assertEqual(len(calls), 2)
+
+    def test_a_silent_nostr_relay_is_not_zero(self):
+        async def silent(url, ids):
+            return None
+
+        async def quiet(url, ids):
+            return {}
+        with unittest.mock.patch.object(metrics.P, 'nostr_relays', lambda: ['a', 'b']):
+            for answer, want in ((silent, None), (quiet, {'likes': 0, 'reposts': 0, 'replies': 0})):
+                r = {**rec('nostr', 1), 'ids': ['a' * 64]}
+                with unittest.mock.patch.object(metrics, '_nostr_query', answer):
+                    metrics.nostr([r])
+                self.assertEqual(r.get('counts'), want)
+
+    def test_a_late_x_post_waits_until_it_is_a_week_old(self):
+        import tempfile
+        r = rec('x', 1)
+        r['sent'] = r['scheduled'] + dt.timedelta(days=4)
+        with tempfile.TemporaryDirectory() as d:
+            metrics.P.STATE_DIR = d
+            metrics.x([r], now=r['scheduled'] + dt.timedelta(days=8), fetch=lambda ids: self.fail('read too early'))
+
+    def test_deleted_post_is_never_offered_again(self):
+        import reshare
+        snap = [{'post': 'p', 'platform': 'nostr', 'scheduled': '2026-12-01T14:00:00+00:00', 'counts': {'likes': 9}}]
+        with unittest.mock.patch.object(reshare, 'origin', lambda p, b: ('s', 'announcement')):
+            day = dt.date(2027, 2, 10)
+            self.assertEqual(len(reshare.candidates(snap, [], day)), 1)
+            self.assertEqual(reshare.candidates(snap, [], day, gone={'p'}), [])
 
 
 class CrossPlatform(unittest.TestCase):

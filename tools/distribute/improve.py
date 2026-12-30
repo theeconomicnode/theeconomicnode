@@ -10,7 +10,8 @@ presentation and timing, never topics, studies, findings or claim wording).
 
 Noise rule: a group needs at least MIN_GROUP posts on the platform to be compared, and the gap between two groups must be at
 least RATIO times, or it is called noise. With fewer, the report says so instead of guessing. Recommendations are rules,
-not opinions: every line names the numbers it rests on.
+not opinions: every line names the numbers it rests on. Posts are compared by r['week1'] (metrics.prepare: the numbers at 7 to
+14 days old); a post without them is left out, never counted as zero.
 """
 import math, statistics
 
@@ -35,6 +36,14 @@ def interactions(c):
     return sum(c.get(k, 0) for k in ('likes', 'reposts', 'replies', 'quotes'))
 
 
+def group_labels(labels):
+    """[(label, value)]. An arm means something only inside its own experiment, so the two are one group."""
+    out = [(k, v) for k, v in labels.items() if k not in ('experiment', 'arm')]
+    if labels.get('experiment') and labels.get('arm'):
+        out.append((f'experiment {labels["experiment"]}', labels['arm']))
+    return out
+
+
 def daypart(when):
     h = when.hour
     return 'night 00-06' if h < 6 else 'morning 06-12' if h < 12 else 'afternoon 12-18' if h < 18 else 'evening 18-24'
@@ -52,7 +61,7 @@ def _groups(rows, dim):
         else:
             v = r['labels'].get(dim)
         if v:
-            g.setdefault(str(v), []).append(interactions(r['counts']))
+            g.setdefault(str(v), []).append(interactions(r['week1']))
     return g
 
 
@@ -140,7 +149,7 @@ def video_lines(recs):
 
 def recommendations(recs, visits=None, today=None):
     """Markdown lines for the section. recs: metrics.py records (counts, labels, scheduled, kind, optional yt/buf)."""
-    got = [r for r in recs if 'counts' in r]
+    got = [r for r in recs if r.get('week1')]
     L = ['## Recommendations: where each platform is working or struggling', '',
          'Written from this week\'s numbers by fixed rules, for the founder to decide. Nothing here changes a post, a rule or '
          f'the schedule on its own. A comparison needs at least {MIN_GROUP} posts in each group and a gap of '
@@ -149,9 +158,9 @@ def recommendations(recs, visits=None, today=None):
     lines, status, hits = [], [], {}
     for pl in sorted({r['platform'] for r in got}):
         rows = [r for r in got if r['platform'] == pl]
-        inter = [interactions(r['counts']) for r in rows]
+        inter = [interactions(r['week1']) for r in rows]
         quiet = sum(1 for x in inter if x == 0)
-        status.append(f'- **{pl}:** {len(rows)} post(s), median {statistics.median(inter):g} interactions, '
+        status.append(f'- **{pl}:** {len(rows)} post(s) with one-week numbers, median {statistics.median(inter):g} interactions, '
                       f'{quiet} with none.' + ('' if len(rows) >= MIN_GROUP else f' Fewer than {MIN_GROUP} posts: noise.'))
         if len(rows) >= MIN_GROUP and quiet / len(rows) >= 0.75:
             lines.append(f'**{pl}, struggling:** {quiet} of {len(rows)} posts got no interactions. Suggestion: look at '
@@ -166,7 +175,7 @@ def recommendations(recs, visits=None, today=None):
             if sent >= MIN_GROUP and visits['this'].get(ch, 0) + visits['prev'].get(ch, 0) == 0:
                 lines.append(f'**{ch}, visits:** {sent} posts in 90 days and no visits to the site in the last 14 days. '
                              'Suggestion: check that the link sits where readers see it (link position).')
-    L += ['### What to look at', ''] + (status or ['- No posts with numbers yet.']) + ['']
+    L += ['### What to look at', ''] + (status or ['- No posts with one-week numbers yet.']) + ['']
     L += ['### Recommendations', ''] + ([f'{i}. {t}' for i, t in enumerate(lines, 1)] or
           ['None this week: no comparison cleared the noise rule. Keep posting as planned and let the groups fill.']) + ['']
     return L
