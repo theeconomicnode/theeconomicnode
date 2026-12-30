@@ -15,6 +15,8 @@ Checks, in order. Any FAIL blocks publication; WARN needs a written reason in th
   8. Licence: LICENSE.md present and names CC BY 4.0, MIT and CC0 (template in LICENSING.md).
   9. Ledger: the protocol's sha256 (or protocol.manifest_sha256 for a batch) is on protocol-ledger/ledger.csv (WARN if not).
  10. Deposit metadata: zenodo.json and CITATION.cff exist and match study.json (tools/zenodo_meta.py; the Zenodo standard).
+     Rerun files, for packages revised on or after December 30, 2026: README.md and codecheck.yml exist and match the
+     package (tools/rerun_meta.py), so a stranger can rerun the tables and charts without asking us anything.
  11. Key chart: study.json key_chart names a published chart in outputs/ (not a latest-data chart) with a caption and alt text;
      it is the research register's thumbnail.
  12. Freshness: with a "freshness" block, data/latest/status.json (tools/freshness/check.py --apply) is within tolerance
@@ -146,6 +148,7 @@ import datetime as dt, glob, hashlib, html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rebuild_check import rebuild
 import zenodo_meta
+import rerun_meta
 import sign
 
 REQ_FILES = ['index.html', 'study.json', 'data/README.md', 'code/rebuild.py', 'protocol/protocol.md',
@@ -1055,6 +1058,9 @@ def main(d):
     out('PASS' if on else 'WARN', 'protocol ledger' + (': listed' if on else ': protocol hash not on protocol-ledger/ledger.csv (verified proof not yet added)'))
     zb = zenodo_meta.check(d)
     out('FAIL' if zb else 'PASS', 'deposit metadata' + (': ' + '; '.join(zb) if zb else ': zenodo.json and CITATION.cff match study.json'))
+    if rerun_meta.applies(meta):
+        rb = rerun_meta.check(d)
+        out('FAIL' if rb else 'PASS', 'rerun files' + (': ' + '; '.join(rb) if rb else ': README.md and codecheck.yml match the package'))
     kc = meta.get('key_chart') or {}
     kf = str(kc.get('file') or '')
     kerr = [m for ok, m in [(kf, 'no key_chart.file'), (not kf or os.path.isfile(os.path.join(d, 'outputs', kf)), f'outputs/{kf} missing'),
