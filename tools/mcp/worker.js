@@ -274,12 +274,14 @@ const handlers = {
     if (!p.dataApi) throw new ToolError(`"${p.name}" has no data files.`);
     const idx = await fetchPublic(env, p.dataApi);
     const pkg = idx.datapackage ? await fetchPublic(env, idx.datapackage) : { resources: [] };
-    const cols = Object.fromEntries((pkg.resources || []).map((r) => [r.name, (r.schema && r.schema.fields) || []]));
+    const cols = Object.fromEntries((pkg.resources || []).map((r) => [r.path, r]));
+    // matched by the file's address: a table in a subfolder has a slash in its name here and a dash in datapackage.json
+    const about = (f) => cols[f.csv] || {};
     return {
       study: p.name, studyUrl: p.url, version: idx.version, license: 'CC0 1.0 (public domain dedication)', citation: idx.citation || pkg['x-citation'],
       coverage: pkg['x-coverage'], updatePolicy: idx.updatePolicy, download: idx.download, datapackage: idx.datapackage, readme: idx.readme,
       measure: idx.measure, doesNotShow: idx.doesNotShow,
-      files: (idx.files || []).map((f) => ({ name: f.name, rows: f.rows, csv: f.csv, json: f.json, columns: cols[f.name] || [] })),
+      files: (idx.files || []).map((f) => ({ name: f.name, rows: f.rows, csv: f.csv, json: f.json, about: about(f).description, columns: (about(f).schema && about(f).schema.fields) || [] })),
       examples: idx.examples,
     };
   },
@@ -289,7 +291,8 @@ const handlers = {
     if (!p.dataApi) throw new ToolError(`"${p.name}" has no data files.`);
     const idx = await fetchPublic(env, p.dataApi);
     const files = idx.files || [];
-    const f = a.file ? files.find((x) => x.name === String(a.file).replace(/\.csv$/, '')) : files[0];
+    const want = String(a.file || '').replace(/\.csv$/, '');
+    const f = a.file ? files.find((x) => x.name === want) || files.find((x) => x.name.split('/').pop() === want) : files[0];
     if (!f) throw new ToolError(`No data file "${a.file}". Files: ${files.map((x) => x.name).join(', ')}.`);
     const limit = clamp(a.limit, 1, 200, 50);
     const cursor = a.cursor === undefined || a.cursor === null || a.cursor === '' ? 0 : Number(a.cursor);

@@ -160,6 +160,16 @@ test('get_dataset, read_data and get_citation', async () => {
   assert.equal(txt.citation, s.citation);
 });
 
+test('get_dataset gives the columns of every table, also one kept in a subfolder', async () => {
+  const s = studies.find((x) => x.url.includes('bitcoin-fees-weigh-most-on-small-transactions'));
+  const d = (await call('get_dataset', { study: s.url })).structuredContent;
+  assert.equal(d.files[0].name, 'p008/econ_fees');
+  for (const f of d.files) assert.ok(f.columns.length > 0, f.name);
+  assert.ok(d.files[0].columns.every((c) => c.description), 'econ_fees columns are explained');
+  const rows = (await call('read_data', { study: s.url, file: 'econ_fees.csv', limit: 1 })).structuredContent;
+  assert.equal(rows.file, 'p008/econ_fees');
+});
+
 // Every row of a file, read straight from the build, for comparison.
 function fileRows(slug) {
   const dir = path.join(DIST, 'data', slug);
