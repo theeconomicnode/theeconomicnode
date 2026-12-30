@@ -1,0 +1,51 @@
+{
+ "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-short-limits",
+ "post_sha256": "cc07d67b60a33fccc34c47e446cebed9ed1be0ffb691e1bb7a1373c16135bb74",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-28",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "16ed299f8e6ff39f3c5f5011623b653de8e00c00f95b088ba76c55f263175f61",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0203,
+ "usage": {
+  "prompt_tokens": 31534,
+  "completion_tokens": 1828,
+  "total_tokens": 33362,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 9583,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1461,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The post gives an example and limits but omits the study’s finding. The video description also does not say what the chart shows.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "YouTube part 1 and video narration",
+   "problem": "“What it doesn't show” points to a finding that the post never states. The preceding sentences give only a hypothetical example.",
+   "fix": "Before the limit, add: “Bitcoin amounts under $10,000, 2020 to November 2026, landed on round dollar figures more than on amounts beside them.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 5,
+   "where": "YouTube video alt",
+   "problem": "“the study's key chart” does not tell a reader what the chart shows, its population or its period.",
+   "fix": "Add: “From 2023 to November 2026, among Bitcoin amounts under $10,000, the dollar's extra round amounts were about 13 times the euro's; no extra was found for the yen or the pound, though a small one could be missed.”"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the actual video narration matches the supplied text, and whether the chart's source, units, date range and caption remain visible behind the subtitles."
+ ],
+ "responses": {}
+}

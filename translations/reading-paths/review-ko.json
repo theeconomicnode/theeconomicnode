@@ -1,8 +1,8 @@
 {
  "page": "/reading-paths/",
  "lang": "ko",
- "translation_sha256": "985a9d12701d08f5ff9539a93f3079ac07e8eee8724372647a7a81659ec98c8f",
- "source_sha256": "ecd778aa5df15a2541c538e78fe3d61c8a4feb7d61fe2f0f2d405c57d6f27a36",
+ "translation_sha256": "0be1d5c6c77e7a204f498354d870aefd0e35b1064a5e2de7ac1a4c31cd42ec58",
+ "source_sha256": "5e5f36065a07dc8ef2375654fe5b650662a9ab9006ce376b0a76e02d87decb60",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -354,6 +354,38 @@
    "problem": "“좌우하는가” asks whether rewards and rules determine what happens, which is stronger than asking whether they shape it. This is the same English question as in segment 15.",
    "fix": "보상과 규칙은 비트코인에서 일어나는 일에 영향을 미칠까요?",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F43",
+   "severity": "critical",
+   "segment": 37,
+   "problem": "“더 많았고 … 더 적었습니다” can be read as comparing absolute counts across the two periods. The English compares how often each kind of value was maintained. “반복 금액” also leaves it unclear what recurred.",
+   "fix": "같은 비트코인 주소로 여러 번 들어온 금액을 비교한 결과, 가격 변동을 거치고도 달러 가치가 유지된 경우는 2011–15년보다 2024–26년에 더 잦았고, 비트코인 양이 유지된 경우는 덜 잦았습니다.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F44",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“반복되는 비트코인 금액” can imply that the same amount in bitcoin already recurred. Whether the bitcoin amount stayed the same is one of the things the study tests. “비트코인 수량” also departs from the glossary term “비트코인 양”.",
+   "fix": "<b>이 경로에 있는 이유:</b> 다음 질문을 검증합니다. 비트코인 가격이 오르내릴 때, 여러 번 들어온 금액은 달러 가치를 유지할까요, 아니면 비트코인 양을 유지할까요?",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F45",
+   "severity": "major",
+   "segment": 39,
+   "problem": "“달러로 생각한다” is a literal rendering that does not clearly convey thinking about value in dollar terms.",
+   "fix": "<b>보여 주지 않는 것:</b> 달러 가치가 유지되었다는 사실만으로는 누군가가 가치를 달러 기준으로 생각한다는 점을 알 수 없습니다.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F46",
+   "severity": "major",
+   "segment": 64,
+   "problem": "Read on its own, “0.01비트코인 미만의 코인” can sound like a reference to other cryptocurrencies worth less than 0.01 bitcoin. The threshold applies to the amount of bitcoin contained in each coin.",
+   "fix": "Replace “0.01비트코인 미만의 코인” with “하나에 담긴 비트코인 양이 0.01비트코인 미만인 코인”.",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -402,7 +434,11 @@
   "F39": "fixed: 도착하고 changed to 기록에 들어온 지 in the question, so arrival is in the Bitcoin record and not a delivery to someone",
   "F40": "fixed: now says the finding cannot show that anyone waited an hour or that people now wait less, as the English says, instead of saying it cannot tell whether either is true",
   "F41": "fixed: both \"새 서명을 쓴다면/쓸 경우\" removed, so the caveat is not limited to assuming people use the new signature",
-  "F42": "fixed: 좌우하는가 changed to 영향을 미칠까요, matching \"shape\" and the other occurrence of the same English question"
+  "F42": "fixed: 좌우하는가 changed to 영향을 미칠까요, matching \"shape\" and the other occurrence of the same English question",
+  "F43": "fixed: wording changed on this page and wherever the same line appears",
+  "F44": "fixed: wording changed on this page and wherever the same line appears",
+  "F45": "fixed: wording changed on this page and wherever the same line appears",
+  "F46": "fixed: wording changed on this page and wherever the same line appears"
  },
  "carried_over": [
   {
@@ -535,7 +571,35 @@
     60
    ],
    "reason": "fixes for findings of the Dec 28, 2026 review of changed lines collected on PR 1413 (one review round)",
-   "numbers_kept": true
+   "numbers_kept": true,
+   "delta_reviewed": "2026-12-29"
+  },
+  {
+   "from_translation_sha256": "985a9d12701d08f5ff9539a93f3079ac07e8eee8724372647a7a81659ec98c8f",
+   "date": "2026-12-29",
+   "segments": 5,
+   "delta": [
+    36,
+    37,
+    38,
+    39,
+    64
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "09703b460628ff0e08459437fd93c64fdbe51b808ccdfcae50104f026c41089c",
+   "date": "2026-12-30",
+   "segments": 4,
+   "delta": [
+    37,
+    38,
+    39,
+    64
+   ],
+   "reason": "review findings on the release 13 lines answered"
   }
  ],
  "read_segments": [
@@ -574,6 +638,10 @@
   "a56e1c048216",
   "dd0a8ba35c2b",
   "624f9b87db95",
+  "3e4142187a0b",
+  "e11f93283397",
+  "e5af7e226415",
+  "90c5d9f1ee3a",
   "255dcbc97b05",
   "917145d57be9",
   "5da500b8d63c",
@@ -725,6 +793,27 @@
     "F40",
     "F41",
     "F42"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    36,
+    37,
+    38,
+    39,
+    64
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13063,
+   "tokens_out": 3104,
+   "cost_usd": 0.0286,
+   "verdict": "Only after the fixes below. The comparison in segment 37 must describe how often the amounts kept their value, not how many cases there were. The other fixes clarify what recurred, what it means to think in dollars, and what the coin-size threshold measures.",
+   "findings": [
+    "F43",
+    "F44",
+    "F45",
+    "F46"
    ]
   }
  ]

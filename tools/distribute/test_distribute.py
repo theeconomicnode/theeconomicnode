@@ -260,6 +260,44 @@ class PublishTests(unittest.TestCase):
         self.run_publish({'BLUESKY_HANDLE': 'h', 'BLUESKY_APP_PASSWORD': 'p'}, approved=False)
         self.assertEqual(self.sent, [])
 
+    def test_holds_do_not_fail_the_run_but_faults_do(self):
+        # outside audit phase 5 (founder, Dec 30, 2026): a held post is recorded, not reported as a broken publisher
+        env = {'BLUESKY_HANDLE': 'h', 'BLUESKY_APP_PASSWORD': 'p'}
+        review = lambda held: mock.patch.object(q, 'check_review', lambda post: (['outside review F1 (major)'], []) if post.id in held else ([], []))
+        holds = lambda: json.load(open(os.path.join(self.state, 'holds.json')))
+        future = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(days=2)).strftime('%Y-%m-%dT%H:%M:%SZ')
+        write_post(self.queue, 'later', f'id = "later"\nkind = "announcement"\nscheduled = {future}\nplatforms = ["bluesky"]\n[[parts]]\ntext = "A later plain post."\n')
+        with review({'due', 'later'}):
+            self.assertEqual(self.run_publish(env), 0)
+            self.assertEqual(self.sent, [])
+            first = holds()
+            self.assertEqual(set(first), {'due', 'later'})
+            self.assertIn('outside review F1', first['due']['reason'])
+            self.assertEqual(self.run_publish(env), 0)
+            self.assertEqual(holds(), first)                              # "since" is kept, nothing rewritten
+        with review({'later'}):
+            self.assertEqual(self.run_publish(env, fail='bluesky'), 1)    # a hold never hides a real failure
+            self.assertEqual(set(holds()), {'later'})
+            self.assertEqual(self.run_publish(env), 0)
+        with review({'due'}):
+            self.assertEqual(self.run_publish(env), 0)
+            self.assertEqual(holds(), {})                                 # already sent: nothing left to hold
+        with review({'later'}), mock.patch.object(q, 'check_post', lambda post, pub=None: (['too long'], [])):
+            self.assertEqual(self.run_publish(env), 1)                    # a post that is broken, not held, still fails
+
+    def test_a_mirror_still_waiting_is_held_and_a_bad_slot_does_not_stop_the_others(self):
+        env = {'BLUESKY_HANDLE': 'h', 'BLUESKY_APP_PASSWORD': 'p', 'THREADS_ENABLED': 'true', 'BUFFER_API_KEY': 'k', 'BUFFER_CHANNEL_THREADS': 'c'}
+        with mock.patch.object(q, 'mirror_platforms', lambda post: ['threads'] if post.id == 'due' else []):
+            self.publish.State(self.state).put('due', 'bluesky', {'status': 'posted', 'ids': ['i'], 'urls': ['u']})
+            with mock.patch.object(self.P, 'configured', lambda p: p in ('bluesky', 'threads')), \
+                 mock.patch.object(q, 'check_review', lambda post: (['outside review F1 (major)'], []) if post.id == 'due' else ([], [])):
+                self.assertEqual(self.run_publish(env), 0)
+        self.assertEqual(json.load(open(os.path.join(self.state, 'holds.json')))['due']['platforms'], ['threads'])
+        write_post(self.queue, 'bad', 'id = "bad"\nkind = "study"\nscheduled = 2027-01-14T15:00:00\nplatforms = ["bluesky"]\n[[parts]]\ntext = "x"\n')
+        with mock.patch.object(self.publish, 'voice_released', lambda: set()):
+            self.assertEqual(self.run_publish({'BLUESKY_HANDLE': 'h', 'BLUESKY_APP_PASSWORD': 'p'}), 1)
+        self.assertTrue(os.path.exists(os.path.join(self.state, 'holds.json')))
+
     def test_x_needs_switch(self):
         x = {'X_CLIENT_ID': 'a', 'X_CLIENT_SECRET': 'b', 'X_REFRESH_TOKEN': 'c', 'X_TOKEN_KEY': 'd'}
         with mock.patch.dict(os.environ, x, clear=True):
@@ -438,6 +476,26 @@ class VideoTitleTests(unittest.TestCase):
         self.assertLessEqual(len(long), 100); self.assertTrue(long.startswith('Full study, read aloud: '))
 
 
+class NoTextOnlyTests(unittest.TestCase):
+    # Founder, Dec 28, 2026: "no text only". Every post carries a graphic in its first part on every platform.
+    def post(self, parts, when, kind='study', video=None, platforms=('bluesky', 'x')):
+        return type('P', (), {'id': 'p', 'kind': kind, 'data': {'video': video} if video else {}, 'platforms': list(platforms),
+                              'scheduled': when, 'parts': lambda self, pl: parts.get(pl, parts.get('*', []))})()
+
+    def test_a_scheduled_post_needs_a_graphic_on_every_platform(self):
+        import check
+        new = check.NO_TEXT_ONLY_FROM + dt.timedelta(days=1); old = check.NO_TEXT_ONLY_FROM - dt.timedelta(days=3)
+        pic, bare, link = {'text': 'a', 'images': [{'file': 'c.png'}]}, {'text': 'a'}, {'text': 'link'}
+        self.assertEqual(check.text_only(self.post({'*': [pic, link]}, new)), [])            # link-only second part is fine
+        e = check.text_only(self.post({'bluesky': [pic], 'x': [bare]}, new))
+        self.assertTrue(e and 'x' in e[0] and 'bluesky' not in e[0].split(':')[0])            # the platform without it is named
+        self.assertTrue(check.text_only(self.post({'*': [bare, pic]}, new)))                  # the picture belongs in the first part
+        self.assertEqual(check.text_only(self.post({'*': [bare]}, old)), [])                  # sent before the rule: left alone
+        self.assertEqual(check.text_only(self.post({'*': [bare]}, new, video={'file': 'v.mp4'})), [])   # a video is its graphic
+        self.assertEqual(check.text_only(self.post({'*': [bare]}, new, kind='test')), [])
+        self.assertEqual(check.text_only(self.post({'*': [bare]}, dt.datetime(2027, 1, 5))), [])   # no time zone: reported elsewhere
+
+
 class VideoEmailCheckTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -588,7 +646,7 @@ class ReviewRoundTests(unittest.TestCase):
             def version(text, rnd, critical):
                 open(path, 'w').write(text)
                 rec = {'post_sha256': 'old', 'round': rnd,
-                       'findings': [{'id': 'F1', 'severity': 'critical' if critical else 'major'}], 'responses': {}}
+                       'findings': [{'id': 'F1', 'severity': 'critical' if critical else 'minor'}], 'responses': {}}
                 json.dump(rec, open(os.path.join(d, 'review.json'), 'w'))
             version('a', 1, True)
             self.assertEqual(q.review_round(post), 2)

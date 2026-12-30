@@ -221,11 +221,13 @@ def main():
             word = {'ready': 'PASS', 'unreviewed': 'WAIT', 'blocked': 'WAIT'}.get(st, 'FAIL')
             if st == 'incomplete' and is_held(path, lang):
                 word = 'WAIT'; details = [held_note(path, lang)] + list(details)
+            elif st == 'incomplete' and T.map_only_words_missing(path, doc, lang):
+                word = 'WAIT'; details = ['the map stays live; its new strings show in English until the next translation pass'] + list(details)
             elif st == 'incomplete' and (path, lang) in stale:
                 word = 'WAIT'; details = ['English changed on this branch: the translation goes offline until the next translation pass'] + list(details)
             elif st == 'incomplete' and T.tr_path(path, lang) in behind and touched is not None and os.path.relpath(T.tfile(path, lang), T.ROOT) not in touched:
                 word = 'WAIT'; details = ['already out of date on the base branch, and this branch does not edit the translation: the next translation pass refreshes it'] + list(details)
-            if st in ('unreviewed', 'blocked') and lang in T.interim_langs(path): details = ['published as an INTERIM page (machine-translated, reviewed once; English is the official version; translations/interim.json)'] + list(details)
+            if st in ('unreviewed', 'blocked') and lang in T.interim_langs(path): details = [f'published as an INTERIM page (machine-translated, {"reviewed once" if T.text_reviewed(path, lang, st) else "present text not reviewed yet"}; English is the official version; translations/interim.json)'] + list(details)
             print(f'{word} {T.tr_path(path, lang)}: {st}')
             for d in details[:8]: print('     ' + d)
             if len(details) > 8: print(f'     ... and {len(details) - 8} more')
@@ -319,7 +321,8 @@ def english_changes(base, behind=None):
                 if None in before: continue            # already out of date at base: not this branch's doing
                 carried = []
                 after, _ = T.match(T.extract(new), t, carried)
-                if None in after:
+                if None in after and T.map_only_words_missing(path, new, lang): kept += 1   # a new study on the map: the page stays live
+                elif None in after:
                     langs.append(lang)
                     rec = T.load(T.rfile(path, lang)) or {}
                     whole = (rec.get('cost_usd') or 0.05) * ROUNDS_FACTOR

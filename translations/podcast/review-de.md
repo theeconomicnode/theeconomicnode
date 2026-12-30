@@ -36,3 +36,12 @@ Only after the fix below. The title in segment 12 needs to make clear that “ti
 
 - **F8** (major, segment 12): “winzige Coins” leaves a standalone reader to guess what is tiny. “Bitcoin” modifies “Signaturen,” but the title does not explain that the coins are separate pieces of bitcoin containing very small amounts.  
   Proposed fix: Replace the linked title with “Würden neue Bitcoin-Signaturen mehr kosten, als in Coins (einzelnen Stücken Bitcoin) mit sehr kleinem Betrag steckt?”
+
+## Minimal-diff review, 2026-12-29
+
+Segments [12] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. The German title is faithful, but it needs to be part of the study link.
+
+- **F9** (major, segment 12): The German title, “[Eine Adresse erhält zweimal Bitcoin: Stimmen die Dollarwerte überein?]”, sits outside the study link. Readers cannot click the German title, and the link text on its own is English-only.  
+  Proposed fix: <a class="pt" href="/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/">An address gets bitcoin twice: do the dollar values match? [Eine Adresse erhält zweimal Bitcoin: Stimmen die Dollarwerte überein?]</a>

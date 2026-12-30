@@ -1,8 +1,8 @@
 {
  "page": "/media-kit/",
  "lang": "hi",
- "translation_sha256": "0f68845d475975a87ec31436bf67155e9ece9901be45f261e34275fdca147a12",
- "source_sha256": "f84029b468caa7b77e0262dfac6b4ff0cbab7c5ee434e7993bc3da7ad6a436c2",
+ "translation_sha256": "82d51e736b9686d3dd95e92701341ab65e31255259d7be075b3429fddd545bd7",
+ "source_sha256": "c0079794160cf16b19259bc162490610cf24b3f5f5aa602a86d7a1c1c5c2fe91",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -1225,6 +1225,94 @@
    "problem": "“समग्र डेटा” can mean the full or comprehensive data, whereas the disclosure says the published data are aggregated.",
    "fix": "हम समेकित डेटा और कोड प्रकाशित करते हैं, जिनकी मदद से हर नतीजे की दोबारा गणना की जा सकती है।",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F160",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“दोहराई गई बिटकॉइन राशियाँ” reads as identical amounts being repeated. The study asks whether amounts received on separate occasions match; it does not assume that they do.",
+   "fix": "एक ही पते पर अलग-अलग बार मिली बिटकॉइन राशियाँ",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F161",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“9 जोड़ों ने अपना डॉलर मूल्य बनाए रखा” makes the pair sound as though it has a single dollar value that stays unchanged. The comparison is between the two amounts within each pair.",
+   "fix": "2024–26 में लगभग 9 जोड़ों में दोनों राशियों का डॉलर मूल्य समान था; केवल संयोग से लगभग 3 जोड़ों में ऐसा होता। 2011–15 में 1 से भी कम जोड़ों में ऐसा हुआ।",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F162",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“दोहराई गई राशियों ने … अपना डॉलर मूल्य … बनाए रखा, और अपनी बिटकॉइन मात्रा कम बार” suggests that the amounts were identical to begin with and obscures what matched less often.",
+   "fix": "<b>निष्कर्ष।</b> एक ही बिटकॉइन पते पर अलग-अलग बार मिली राशियों के जोड़ों में, कीमत के उतार-चढ़ाव के बावजूद, 2011–15 की तुलना में 2024–26 में डॉलर मूल्य ज़्यादा बार समान था और बिटकॉइन की मात्रा कम बार समान थी।",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F163",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“दोहराई गई राशियों ने … अपना डॉलर मूल्य … बनाए रखा” sounds like identical amounts were selected and then tracked for changes in value. The chart compares the dollar values of the two receipts within each pair.",
+   "fix": "एक ही बिटकॉइन पते पर अलग-अलग बार मिली राशियों के जोड़ों में, कीमत के बड़े उतार-चढ़ाव के बावजूद, समय के साथ दोनों राशियों का डॉलर मूल्य ज़्यादा बार समान पाया गया। हर 100 जोड़ों पर, डॉलर मूल्य समान होने वाले जोड़ों की संख्या संयोग से अपेक्षित संख्या से 2011–15 में लगभग 0.2, 2016–20 में 1.8, 2021–23 में 2.9 और 2024–26 में 5.8 ज़्यादा थी।",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F164",
+   "severity": "critical",
+   "segment": 19,
+   "problem": "“सबसे छोटा आकार” makes the line at 1 sound like a threshold for the size of a bitcoin amount. It marks the smallest excess above chance judged in advance to matter: one extra matching pair per 100 pairs.",
+   "fix": "1 पर बनी टूटी रेखा दिखाती है कि हर 100 जोड़ों में संयोग से अपेक्षित संख्या से 1 जोड़ा ज़्यादा होने को पहले से मायने रखने वाला सबसे छोटा अंतर माना गया था।",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F165",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“कीमत के बड़े उतार-चढ़ाव वाले, दोहराई गई बिटकॉइन राशियों” does not say that the price swing occurred between the two receipts and makes the amounts sound identical by definition.",
+   "fix": "2024–26 में, अलग-अलग बार मिली बिटकॉइन राशियों के जिन जोड़ों में दोनों राशियों के मिलने के बीच कीमत में बड़ा उतार-चढ़ाव आया था, उनमें हर 100 जोड़ों पर दोनों राशियों का डॉलर मूल्य समान होने वाले जोड़े संयोग से अपेक्षित संख्या से लगभग 6 ज़्यादा थे।",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F166",
+   "severity": "major",
+   "segment": 22,
+   "problem": "“दोहराई गई राशियाँ … बिटकॉइन में समय के साथ कम बार एक जैसी रहीं” can read as amounts already identical in bitcoin becoming less stable over time. The result is that the two amounts in a pair matched in bitcoin less often in later periods.",
+   "fix": "एक ही बिटकॉइन पते पर अलग-अलग बार मिली राशियों के जोड़ों में, कीमत के बड़े उतार-चढ़ाव के बावजूद, समय के साथ दोनों राशियाँ बिटकॉइन में कम बार बराबर पाई गईं। हर 100 जोड़ों पर, बिटकॉइन में दोनों राशियाँ बराबर होने वाले जोड़ों की संख्या संयोग से अपेक्षित संख्या से 2011–15 में लगभग 43, 2016–20 में 29, 2021–23 में 22 और 2024–26 में 18 ज़्यादा थी।",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F167",
+   "severity": "major",
+   "segment": 23,
+   "problem": "“दोहराई गई बिटकॉइन राशियों” suggests exact repeats, while “बिटकॉइन में एक जैसे रहने वाले जोड़े” makes the comparison sound as though it is between pairs rather than between the two amounts in each pair.",
+   "fix": "अलग-अलग बार मिली बिटकॉइन राशियों के जिन जोड़ों में दोनों राशियों के मिलने के बीच कीमत में बड़ा उतार-चढ़ाव आया था, उनमें हर 100 जोड़ों पर बिटकॉइन में दोनों राशियाँ बराबर होने वाले जोड़े संयोग से अपेक्षित संख्या से 2011–15 में लगभग 43 ज़्यादा थे, और 2024–26 में 18 ज़्यादा।",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F168",
+   "severity": "major",
+   "segment": 25,
+   "problem": "“हर 100 दूसरी राशियों” can mean 100 other amounts rather than the later amount in each pair. “ये सीधे हिस्से हैं” does not clearly convey that the comparison uses the observed proportions without comparing them with chance.",
+   "fix": "2024–26 में, जिन जोड़ों की दो राशियाँ एक ही पते पर आईं और उनके बीच कीमत दोगुनी हुई, उनमें हर 100 बाद वाली राशियों पर लगभग 20 ज़्यादा राशियाँ पहली राशि से न बिटकॉइन में मेल खाईं, न डॉलर में, बनिस्बत उन जोड़ों के जिनकी राशियों के बीच कीमत 20–30% बढ़ी थी। कीमत आधी होने पर यह अंतर लगभग 24 था, और यह आँकड़ा केवल 62 जोड़ों पर आधारित था। यह तुलना सीधे देखे गए अनुपातों की है, संयोग से अपेक्षित अनुपातों की नहीं।",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F169",
+   "severity": "critical",
+   "segment": 107,
+   "problem": "“आस-पास के मूल्यों के मुकाबले” adds a specific baseline that the English does not name. “डॉलर की बढ़त” can also be read as a gain in the dollar's value; the 13-fold comparison is between excess counts of round amounts.",
+   "fix": "2023 से नवंबर 2026 तक, $10,000 से कम की बिटकॉइन राशियों में, डॉलर में गोल संख्या वाली जितनी राशियाँ अपेक्षा से ज़्यादा मिलीं, उनकी संख्या यूरो में मिली ऐसी अतिरिक्त राशियों की संख्या की लगभग 13 गुनी थी। येन या पाउंड में ऐसी कोई अधिकता नहीं मिली, हालाँकि थोड़ी-सी अधिकता का पता न चला हो, यह संभव है।",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F170",
+   "severity": "major",
+   "segment": 225,
+   "problem": "“गोल मूल्य” does not clearly convey numerically round amounts in Hindi. In this standalone text, “शांत दिनों” also leaves unclear that the days are grouped by how much prices moved.",
+   "fix": "2025 में, सभी दिनों को मिलाकर देखने पर और कम उतार-चढ़ाव वाले दिनों को अलग से देखने पर, छोटी राशियाँ बिटकॉइन की तुलना में डॉलर में ज़्यादा बार गोल संख्या में थीं। बिटकॉइन में गोल संख्याओं के बीच कम अंतर रखने पर, सभी दिनों को मिलाकर देखने पर बिटकॉइन में गोल संख्या वाली छोटी राशियाँ ज़्यादा थीं।",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -1392,7 +1480,18 @@
   "F156": "fixed: segment 199 now says round bitcoin amounts were far more common than round dollar amounts for big amounts, and the reversal holds only unless a smaller interval is used for round bitcoin values.",
   "F157": "fixed: segment 201 now ends \"बिटकॉइन में 0.0001 बिटकॉइन के गुणजों को गोल माना गया है\", stating the rule behind the comparison.",
   "F158": "fixed: segment 204 now ends with the same rule: multiples of 0.0001 bitcoin count as round bitcoin amounts.",
-  "F159": "fixed: segment 224 now says \"समेकित डेटा\" (aggregated) and that the data and code let every result be recalculated, in place of \"समग्र\", which can read as comprehensive."
+  "F159": "fixed: segment 224 now says \"समेकित डेटा\" (aggregated) and that the data and code let every result be recalculated, in place of \"समग्र\", which can read as comprehensive.",
+  "F160": "fixed: wording changed on this page and wherever the same line appears",
+  "F161": "fixed: wording changed on this page and wherever the same line appears",
+  "F162": "fixed: wording changed on this page and wherever the same line appears",
+  "F163": "fixed: wording changed on this page and wherever the same line appears",
+  "F164": "fixed: wording changed on this page and wherever the same line appears",
+  "F165": "fixed: wording changed on this page and wherever the same line appears",
+  "F166": "fixed: wording changed on this page and wherever the same line appears",
+  "F167": "fixed: wording changed on this page and wherever the same line appears",
+  "F168": "fixed: wording changed on this page and wherever the same line appears",
+  "F169": "fixed: wording changed on this page and wherever the same line appears",
+  "F170": "fixed: wording changed on this page and wherever the same line appears"
  },
  "carried_over": [
   {
@@ -1578,7 +1677,53 @@
     205
    ],
    "reason": "fixes for findings of the Dec 28, 2026 review of changed lines collected on PR 1413 (one review round)",
-   "numbers_kept": true
+   "numbers_kept": true,
+   "delta_reviewed": "2026-12-29"
+  },
+  {
+   "from_translation_sha256": "0f68845d475975a87ec31436bf67155e9ece9901be45f261e34275fdca147a12",
+   "date": "2026-12-29",
+   "segments": 17,
+   "delta": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    22,
+    23,
+    25,
+    26,
+    107,
+    180,
+    194,
+    196,
+    225
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "b52301f716478107c61ee8f47642bc2b2be5ddeccecee4a7874bf3861396bd64",
+   "date": "2026-12-30",
+   "segments": 10,
+   "delta": [
+    34,
+    35,
+    36,
+    39,
+    40,
+    42,
+    43,
+    45,
+    127,
+    245
+   ],
+   "reason": "review findings on the release 13 lines answered"
   }
  ],
  "read_segments": [
@@ -1593,6 +1738,26 @@
   "b88a3dbf3f14",
   "2d0d56563cbc",
   "0897a7635270",
+  "214d33bfd8d0",
+  "e6d2f081f953",
+  "8dddd5a9e782",
+  "231530264cfa",
+  "4d5a591ba211",
+  "953f853c5c8f",
+  "c480c73a92c8",
+  "12ebf3e82515",
+  "a53b8ea56009",
+  "70cbbb2ee1f7",
+  "b9d62bc39376",
+  "17b855b43856",
+  "70cbbb2ee1f7",
+  "805bfaccb7bc",
+  "6365d4eaaf6a",
+  "70cbbb2ee1f7",
+  "78cf8d1a0cc0",
+  "38ea3c931c35",
+  "69f430c5cd27",
+  "fb089f2dfd59",
   "72dddc5b57d7",
   "b7ed17cfff95",
   "a68d56908106",
@@ -2094,6 +2259,46 @@
     "F157",
     "F158",
     "F159"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    22,
+    23,
+    25,
+    26,
+    107,
+    180,
+    194,
+    196,
+    225
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14682,
+   "tokens_out": 5744,
+   "cost_usd": 0.0434,
+   "verdict": "Publish as a labelled translation only after the fixes below. The Hindi sometimes makes separate receipts sound like repeats of an identical amount, and it obscures what the chart threshold and the dollar–euro comparison measure.",
+   "findings": [
+    "F160",
+    "F161",
+    "F162",
+    "F163",
+    "F164",
+    "F165",
+    "F166",
+    "F167",
+    "F168",
+    "F169",
+    "F170"
    ]
   }
  ]

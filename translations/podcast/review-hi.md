@@ -47,3 +47,12 @@ Only after the fixes below. Segment 12 turns a hypothetical cost comparison into
   Proposed fix: Use this link text, keeping the tag and URL unchanged: Would new Bitcoin signatures cost more than tiny coins hold? [क्या बिटकॉइन के नए हस्ताक्षरों की लागत बहुत कम राशि वाले बिटकॉइन सिक्कों में मौजूद मूल्य से ज़्यादा होती?]
 - **F14** (major, segment 16): “Do Bitcoin amounts match round dollar figures, like $50?” appears only in English. Keep the English study title, but add the Hindi translation so the title stands on its own for Hindi readers.  
   Proposed fix: Use this link text, keeping the tag and URL unchanged: Do Bitcoin amounts match round dollar figures, like $50? [क्या डॉलर में देखने पर बिटकॉइन की राशियाँ $50 जैसी गोल रकमों से मेल खाती हैं?]
+
+## Minimal-diff review, 2026-12-29
+
+Segments [12] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. The Hindi episode title needs to be part of the link and make clear which two dollar values are being compared.
+
+- **F15** (major, segment 12): The Hindi title, “[एक पते को दो बार बिटकॉइन मिलता है: क्या डॉलर मूल्य मेल खाते हैं?]”, appears after `</a>`, so the clickable title is English-only. The phrase “क्या डॉलर मूल्य मेल खाते हैं?” also leaves implicit that the comparison is between the value in dollars on each of the two occasions.  
+  Proposed fix: <a class="pt" href="/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/">An address gets bitcoin twice: do the dollar values match? [एक ही पते पर दो बार बिटकॉइन आता है: क्या दोनों बार डॉलर में उसका मूल्य बराबर होता है?]</a>

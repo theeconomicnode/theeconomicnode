@@ -3,6 +3,7 @@ import copy, os, sys, unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bank as B  # noqa: E402
+sys.path.insert(0, os.path.join(B.HERE, '..', 'reader_sim'))
 
 REAL = os.path.join(B.BANK, 'does-anyone-price-in-bitcoin.toml')
 
@@ -37,8 +38,14 @@ class BankTests(unittest.TestCase):
             if p.get('use') != 'announcement':
                 p['status'] = 'initial'
         self.assertTrue(any('marked initial' in e for e in self.errs(b)))
-        b['post'] = b['post'][:4]
+        b['post'] = b['post'] + [dict(copy.deepcopy(b['post'][0]), id=f'extra-{i}') for i in range(8)]
         self.assertTrue(any('candidates' in e for e in self.errs(b)))
+
+    def test_no_minimum(self):
+        """Founder, Dec 30, 2026: an empty slot is better than a weak post."""
+        b = copy.deepcopy(self.b)
+        b['post'] = [dict(p, status='reserve') for p in b['post'] if p.get('use') != 'announcement'][:1]
+        self.assertFalse([e for e in self.errs(b) if 'candidates' in e or 'marked initial' in e])
 
     def test_repetition_refused(self):
         b = copy.deepcopy(self.b)
@@ -123,6 +130,52 @@ class BankTests(unittest.TestCase):
             self.assertEqual(open(f.name).read().count('standard ='), 1)
         finally:
             os.unlink(f.name)
+
+class ReaderFloorTests(unittest.TestCase):
+    """Founder, Dec 30, 2026: a supporting post needs 3 of 6 newcomers; below that it is dropped, and the better read goes first."""
+    def setUp(self):
+        import short_items as si
+        self.reads = {si.sha(si.post_text(t)): {'readers_ok': n} for t, n in (('Two said it back here.', 2), ('Three said it back here.', 3), ('Six said it back here.', 6))}
+        old = B._READS
+        B._READS = self.reads
+        self.addCleanup(setattr, B, '_READS', old)
+
+    def post(self, text, **kw):
+        return {'id': 'a', 'type': 'main-finding', 'priority': 'high', 'chart': 'k.svg', 'text': text, **kw}
+
+    def test_floor_and_order(self):
+        self.assertFalse(B.sendable(self.post('Two said it back here.')))
+        self.assertFalse(B.sendable(self.post('Six said it back here.', x_text='Two said it back here.')))
+        self.assertTrue(B.sendable(self.post('Three said it back here.')))
+        import short_items as si
+        self.reads[si.sha('One of six misread this one.')] = {'readers_ok': 5, 'would_misread': 1}
+        self.assertFalse(B.sendable(self.post('One of six misread this one.')))
+        self.assertTrue(B.sendable(self.post('Nobody has read this one yet.')))
+        self.assertLess(B.strength(self.post('Six said it back here.')), B.strength(self.post('Three said it back here.')))
+        self.assertLess(B.strength(self.post('Three said it back here.', priority='essential')), B.strength(self.post('Six said it back here.')))
+
+    def test_check_blocks_a_queued_bank_post_only(self):
+        import check
+        class P:
+            platforms = ['bluesky']
+            def __init__(self, id, slug='s'): self.id = id; self.data = {'source': f'https://theeconomicnode.com/research/{slug}/'}
+            def parts(self, pl): return [{'text': 'Two said it back here.'}]
+        slug = 'do-central-bank-days-move-bitcoin'
+        self.assertEqual(check.bank_floor_block(P(f'2027-02-01-{slug}-thread', slug)), [])
+        self.assertIn('drop it', check.bank_floor_block(P(f'2027-02-01-{slug}-bank-a', slug))[0])
+        self.assertIn('opt-in', check.limits_short_block(P('2027-01-01-no-such-study-short-limits'))[0])
+        self.assertEqual(check.limits_short_block(P('2027-01-01-no-such-study-short-finding')), [])
+        self.assertIn('drop it', check.bank_floor_block(P('2027-01-01-s-bank-a'))[0])
+        self.assertEqual(check.bank_floor_block(P('2027-01-01-s-discovery')), [])
+
+
+class NoTextOnlyBankTests(unittest.TestCase):
+    """Founder, December 28, 2026: no text-only posts. The bank queues only posts that name a chart or a card."""
+
+    def test_has_graphic(self):
+        self.assertTrue(B.has_graphic({'chart': 'x.svg'}))
+        self.assertTrue(B.has_graphic({'card': {'kind': 'bar'}}))
+        self.assertFalse(B.has_graphic({'text': 'words only'}))
 
 
 if __name__ == '__main__':

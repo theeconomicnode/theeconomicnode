@@ -1,0 +1,51 @@
+{
+ "post": "2026-12-29-bitcoin-fees-weigh-most-on-small-transactions-bank-price-moves-the-line",
+ "post_sha256": "a506c04a96498b12a4117fb479e6b365f67cc81cca52bc1b5625435ab0493980",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-27",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "531a2ac9267971c8beb5fe94a9950fa78f6d561f8349e8c4d0daefa46538b977",
+ "source_sent": true,
+ "reviewed_with": 2,
+ "cost_usd": 0.0309,
+ "usage": {
+  "prompt_tokens": 47633,
+  "completion_tokens": 2848,
+  "total_tokens": 50481,
+  "prompt_tokens_details": {
+   "cached_tokens": 9583,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2378,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The price explanation is supported, but the post leaves the study’s comparison unclear. The chart alt text also needs dates.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Our dollar count and our bitcoin count of small ones” and “their gap” do not say what the study found: the counts moved in opposite directions relative to large transactions after two fee surges.",
+   "fix": "A higher bitcoin price can lift an unchanged transaction out of the small dollar group. After two fee surges, small transactions lost ground to large ones in dollars but gained in bitcoin. We cannot say how much of the gap came from price."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky and Nostr, part 1 image alt text",
+   "problem": "“Each of two Bitcoin fee surges” does not identify when the surges occurred, and “a year later” leaves the comparison period unstated.",
+   "fix": "Bar chart comparing small Bitcoin transactions with large ones a year after the 2020 and 2023 fee surges, against just before. Small transactions lost ground in dollars but gained in bitcoin. Source: The Economic Node."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the chart shared on Bluesky and Nostr retains its source, units, dates and caption: only its alt text was supplied."
+ ],
+ "responses": {}
+}

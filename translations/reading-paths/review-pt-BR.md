@@ -97,3 +97,14 @@ Only after the fixes below. The translation needs to preserve the direction of t
   Proposed fix: Em um modelo com um único preço fixo para calcular as taxas, se fosse usada a nova assinatura que ocupa menos espaço, o custo em taxas para gastar a moeda superaria o valor nela contido para quase metade das moedas de bitcoin, todas de valor muito baixo.
 - **F35** (major, segment 73): “Ação isolada” can mean a one-off incident. “Acting alone” is about whether a miner or group acted independently, not how often it acted.  
   Proposed fix: <b>O que não mostra:</b> O estudo não permite descartar que um minerador ou um grupo de mineradores tenha agido por conta própria. Também não permite descartar efeitos menores do que a magnitude que definimos de antemão como relevante.
+
+## Minimal-diff review, 2026-12-29
+
+Segments [36, 37, 38, 39] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 37 shifts the finding from values holding through price swings to values holding after them, and segment 38 adds a condition that the swings be large.
+
+- **F36** (critical, segment 37): “Após oscilações de preço” means after the price swings. The English says the values held through the swings, not that they held afterward.  
+  Proposed fix: Em 2024–26, os valores repetidos enviados ao mesmo endereço de Bitcoin mantiveram o valor em dólares apesar das oscilações de preço com mais frequência do que em 2011–15. Já a quantidade de bitcoin se manteve com menos frequência em 2024–26 do que em 2011–15.
+- **F37** (critical, segment 38): “Oscila muito” limits the research question to large price swings. The English does not specify how large the swings must be.  
+  Proposed fix: <b>Por que está neste roteiro:</b> Testa esta pergunta: quando o preço do bitcoin oscila, os valores repetidos em bitcoin mantêm o mesmo valor em dólares ou a mesma quantidade de bitcoin?

@@ -35,3 +35,11 @@ Only after the fixes below. Both podcast entries need Spanish titles that faithf
   Proposed fix: <a class="pt" href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold?</a> [¿Costarían las nuevas firmas de Bitcoin más que el valor contenido en las monedas de bitcoin muy pequeñas?]
 - **F8** (critical, segment 16): The Spanish title, “¿Coinciden los importes de Bitcoin con cifras redondas en dólares?”, omits the example “like $50”. The number appears in the retained English title but not in its translation.  
   Proposed fix: [¿Coinciden los importes de Bitcoin con cifras redondas en dólares, como $50?]
+
+## Minimal-diff review, 2026-12-29
+
+Segments [12] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 12 is faithful enough to publish as a labelled translation.
+
+None.

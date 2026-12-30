@@ -48,7 +48,7 @@ class ArticleLink(unittest.TestCase):
     def test_a_study_page_gives_its_short_address(self):
         import shortlink
         link = C.article_link(f'https://theeconomicnode.com/research/{self.SLUG}/')
-        self.assertEqual(link, f'theeconomicnode.com/s/{shortlink.code(self.SLUG)}')
+        self.assertEqual(link, f'theeconomicnode.com/{shortlink.code(self.SLUG)}')
 
     def test_any_other_page_gives_its_own_address(self):
         self.assertEqual(C.article_link('https://theeconomicnode.com/statistics/'), 'theeconomicnode.com/statistics')

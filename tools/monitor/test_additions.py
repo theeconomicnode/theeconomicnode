@@ -235,7 +235,7 @@ class MilestoneTests(unittest.TestCase):
         milestones.run(19, env, call); self.assertNotIn('research-map', posts)
         milestones.run(20, env, call); self.assertIn('research-map', posts)
         m = next(x for x in milestones.MILESTONES if x['label'] == 'research-map')
-        self.assertIn('`related`', m['body']); self.assertIn('Never a "settled knowledge"', m['body']); self.assertIn('Hacker News', m['body'])
+        self.assertIn('Hacker News', m['body']); self.assertNotIn('LAUNCH_APPROVED', m['body'])  # the map launch left this checkpoint on December 28, 2026
 
     def test_annual_synthesis_has_evidence_sections(self):
         b = next(x for x in milestones.MILESTONES if x['label'] == 'annual-synthesis')['body']

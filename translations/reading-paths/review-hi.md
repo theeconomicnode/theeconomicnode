@@ -142,3 +142,20 @@ Publish as a labelled translation only after the fixes below. The Hindi titles o
   Proposed fix: [अगर बिटकॉइन में नए हस्ताक्षर इस्तेमाल होते, तो क्या बहुत कम राशि वाले किसी सिक्के को लेनदेन में जोड़ने का शुल्क उस सिक्के में मौजूद राशि से ज़्यादा होता?]
 - **F54** (major, segment 85): “हम पते कभी नहीं बेचते” can be read as a promise about postal addresses. The newsletter disclosure concerns subscribers’ email addresses.  
   Proposed fix: हम ईमेल पते कभी नहीं बेचते।
+
+## Minimal-diff review, 2026-12-29
+
+Segments [36, 37, 38, 39, 55, 60, 68] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The Hindi can make the repeated receipts sound as though they already matched in bitcoin, misstates what was counted in the one-hour finding, and leaves a per-coin fee comparison open to a collective reading.
+
+- **F55** (major, segment 37): “दोहराई गई राशियों” can imply that the same amounts were received again. The finding compares receipts to the same address on separate occasions; whether the amounts matched in dollars or in bitcoin is what was measured.  
+  Proposed fix: कीमत के उतार-चढ़ाव के बीच, एक ही बिटकॉइन पते पर अलग-अलग बार आई राशियों के डॉलर मूल्य 2011–15 की तुलना में 2024–26 में ज़्यादा बार आपस में मेल खाते थे, जबकि बिटकॉइन की मात्राएँ कम बार मेल खाती थीं।
+- **F56** (major, segment 38): “बड़ा उतार-चढ़ाव” restricts the question to large price swings. The English specifies no size threshold.  
+  Proposed fix: जब बिटकॉइन की कीमत में उतार-चढ़ाव आता है
+- **F57** (major, segment 38): “दोहराई गई बिटकॉइन राशियाँ” can make the question sound as though the amounts already matched in bitcoin, even though the question asks which unit they matched in.  
+  Proposed fix: तो अलग-अलग बार आई बिटकॉइन राशियों के डॉलर मूल्य आपस में मेल खाते हैं या बिटकॉइन की मात्राएँ?
+- **F58** (critical, segment 60): “बिटकॉइन पर खर्च हुए सिक्कों” can be read as coins spent to buy bitcoin. The finding counts coins moved on the Bitcoin network, not purchases of bitcoin.  
+  Proposed fix: 2015 से शुरू हुए चार वर्षों में, बिटकॉइन की चेन पर ऐसे सिक्कों की संख्या अपेक्षा से ज़्यादा थी जो आने के लगभग एक घंटे बाद खर्च हुए। 2025 तक इस बढ़त का केवल एक छोटा हिस्सा बचा था।
+- **F59** (major, segment 68): “आधे से थोड़े कम सिक्कों को लेनदेन में जोड़ने का शुल्क उनमें मौजूद मूल्य से ज़्यादा होता” can read as the fee for adding all those coins to one transaction. The model compares the fee for each affected coin with the amount in that coin.  
+  Proposed fix: एक ही स्थिर शुल्क दर वाले मॉडल में, अगर सबसे कम जगह लेने वाला नया हस्ताक्षर इस्तेमाल होता, तो बिटकॉइन के आधे से थोड़े कम सिक्कों में से हर एक को लेनदेन में जोड़ने का शुल्क उस सिक्के में मौजूद बिटकॉइन की मात्रा से ज़्यादा होता। ये सभी बहुत कम राशि वाले सिक्के हैं।

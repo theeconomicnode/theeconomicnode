@@ -45,3 +45,11 @@ Only after the fixes below. Segment 12 appends a finding from a different study,
   Proposed fix: Would new Bitcoin signatures cost more than tiny coins hold?
 - **F13** (major, segment 16): The linked title «Do Bitcoin amounts match round dollar figures, like $50?» correctly stays in English, but the Portuguese translation is missing. Insert it in square brackets immediately after the title link and before the audio element.  
   Proposed fix: [Quantias em bitcoin correspondem a valores redondos em dólares, como US$ 50?]
+
+## Minimal-diff review, 2026-12-29
+
+Segments [12] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Yes. Segment 12 is faithful enough to publish as a labelled translation. No critical or major fixes are needed.
+
+None.

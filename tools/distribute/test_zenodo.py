@@ -133,6 +133,40 @@ class ZenodoTests(unittest.TestCase):
             self.assertFalse(any(l.startswith('c: ') for l in lines))
 
 
+class CommunityTests(unittest.TestCase):
+    class Z:
+        def __init__(self, answer): self.calls, self.answer = [], answer
+        def call(self, method, url, body=None, raw=None):
+            self.calls.append((method, url, body)); return self.answer
+
+    def test_asks_for_the_current_record_with_review_and_an_escaped_note(self):
+        with tempfile.TemporaryDirectory() as root:
+            make_root(root, doi='10.5281/zenodo.42')
+            z = self.Z({'processed': [{'community_id': 'c1', 'request_id': 'r9'}]})
+            self.assertTrue(Z.request_community(root, z, 'a', 'some-group', 'A <b>note</b>', log=lambda *_: None))
+            (method, url, body), = z.calls
+            self.assertEqual((method, url), ('POST', '/api/records/42/communities'))
+            c, = body['communities']
+            self.assertEqual((c['id'], c['require_review']), ('some-group', True))
+            self.assertEqual(c['comment']['payload'], {'content': 'A &lt;b&gt;note&lt;/b&gt;', 'format': 'html'})
+
+    def test_refusal_is_reported_and_a_dry_run_sends_nothing(self):
+        with tempfile.TemporaryDirectory() as root:
+            make_root(root, doi='10.5281/zenodo.42')
+            z = self.Z({'errors': [{'community': 'some-group', 'message': 'no'}]})
+            self.assertFalse(Z.request_community(root, z, 'a', 'some-group', log=lambda *_: None))
+            self.assertNotIn('comment', z.calls[0][2]['communities'][0])
+            z2 = self.Z({})
+            self.assertTrue(Z.request_community(root, z2, 'a', 'some-group', dry=True, log=lambda *_: None))
+            self.assertEqual(z2.calls, [])
+
+    def test_needs_a_zenodo_doi_and_a_plain_community_id(self):
+        with tempfile.TemporaryDirectory() as root:
+            make_root(root)
+            with self.assertRaises(SystemExit): Z.request_community(root, self.Z({}), 'a', 'some-group')
+            with self.assertRaises(SystemExit): Z.request_community(root, self.Z({}), 'a', '../x')
+
+
 class SyncTests(unittest.TestCase):
     class Rec:
         def __init__(self, title, version='1.0'):

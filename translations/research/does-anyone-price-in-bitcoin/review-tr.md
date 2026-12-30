@@ -254,3 +254,11 @@ Only after the fixes below. The translation needs to distinguish the rounding cr
   Proposed fix: <b>Önce:</b> <a href="https://farside.co.uk/bitcoin-transaction-output-value-precision/">BitMEX Research</a> (2020), bitcoin tutarlarının giderek daha hassas yazıldığını gösterdi; bu, bitcoin'in bir hesap birimine dönüşmekte olduğu görüşünün aleyhine bir işaretti.
 - **F117** (major, segment 307): “Yuvarlamayı ölçmedi” and “yuvarlamayı … karşılaştıran” suggest measuring a rounding operation, rather than how often recorded amounts were round. “Bitcoin'in fiyatı bulunan tarihi boyunca” also obscures the scope as the period with price data.  
   Proposed fix: İki çalışma da tutarların dolar cinsinden ne sıklıkta yuvarlak olduğunu ölçmedi. Okuduğumuz çalışmaların hiçbiri, Bitcoin için fiyat verisi bulunan dönemin tamamında (Ağustos 2010 – Aralık 2026), aynı çıktılarda tutarların dolar ve bitcoin cinsinden ne sıklıkta yuvarlak olduğunu tutar büyüklüğüne göre karşılaştırmıyor.
+
+## Minimal-diff review, 2026-12-29
+
+Segments [67] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 67 is faithful enough to publish as a labelled translation.
+
+None.

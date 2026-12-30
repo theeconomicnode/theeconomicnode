@@ -18,12 +18,14 @@ Runs only when all of these hold:
   the study is published in studies.json and arrived on main (the workflow runs on main only)
 An upload happens once per change: state/datasets/<platform>.json keeps the sha256 of what was sent.
 """
-import argparse, hashlib, json, os, re, shutil, subprocess, sys, tempfile
+import argparse, gzip, hashlib, io, json, os, re, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 SITE = 'https://theeconomicnode.com'
 NAME = 'The Economic Node'
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import reuse as REUSE  # noqa: E402
 PROMISE = json.load(open(os.path.join(ROOT, 'site.json'), encoding='utf-8')).get('promise', '')
 
 
@@ -33,8 +35,17 @@ def published(root=ROOT):
 
 
 def study_files(root, slug):
-    d = os.path.join(root, 'studies', slug, 'data')
-    return sorted(f for f in os.listdir(d) if f.endswith('.csv')) if os.path.isdir(d) else []
+    """The study's published tables, as paths inside its data/ folder (reuse.download_files decides which studies have any)."""
+    return [f for f in REUSE.download_files(root, slug) if f.endswith(('.csv', '.csv.gz'))]
+
+
+def mirror_name(f):
+    """A mirror holds plain CSV files side by side: a packed table is unpacked and a subfolder dropped."""
+    return re.sub(r'\.gz$', '', os.path.basename(f))
+
+
+def open_table(path):
+    return gzip.open(path, 'rb') if path.endswith('.gz') else open(path, 'rb')
 
 
 def mirror_slug(slug):
@@ -47,10 +58,10 @@ def csv_lines(root, slug):
     out = []
     for f in study_files(root, slug):
         path = os.path.join(root, 'studies', slug, 'data', f)
-        with open(path, encoding='utf-8', errors='replace', newline='') as fh:
-            head = fh.readline().strip()
+        with io.TextIOWrapper(open_table(path), encoding='utf-8', errors='replace', newline='') as fh:
+            head = next((line for line in fh if not line.startswith('#')), '').strip()      # '#' lines above the header are notes
             rows = sum(1 for _ in fh)
-        out.append(f'- `{f}`: {rows:,} rows. Columns: {head.replace(",", ", ")}.')
+        out.append(f'- `{mirror_name(f)}`: {rows:,} rows. Columns: {head.replace(",", ", ")}.')
     return out
 
 
@@ -120,9 +131,13 @@ def folder(root, entry, out):
     """Writes the upload folder: the CSV files, README.md (Hugging Face card) and dataset-metadata.json (Kaggle)."""
     os.makedirs(out, exist_ok=True)
     slug = entry['slug']
-    files = study_files(root, slug)
-    for f in files:
-        shutil.copy(os.path.join(root, 'studies', slug, 'data', f), os.path.join(out, f))
+    paths = study_files(root, slug)
+    files = [mirror_name(f) for f in paths]
+    if len(set(files)) != len(files):
+        raise ValueError(f'{slug}: two tables would have the same name on the mirrors: {files}')
+    for f, name in zip(paths, files):
+        with open_table(os.path.join(root, 'studies', slug, 'data', f)) as src, open(os.path.join(out, name), 'wb') as dst:
+            shutil.copyfileobj(src, dst)
     text = card(root, entry)
     title = entry['title'] if len(entry['title']) <= 50 else entry['title'][:49].rstrip() + '…'
     configs = ''.join(f'- config_name: {json.dumps(os.path.splitext(f)[0])}\n  data_files: {json.dumps(f)}\n' for f in files)
@@ -207,12 +222,16 @@ def run(state, env=os.environ, root=ROOT, dry=False, uploaders=None):
                 if not any(n['slug'] == slug for n in notebook.published(root)):
                     continue
             with tempfile.TemporaryDirectory() as d:
-                if platform == 'kaggle-notebook':
-                    import repro_notebook as notebook
-                    h = hashlib.sha256(notebook.text(notebook.build(root, entry)).encode()).hexdigest()
-                else:
-                    folder(root, entry, d)
-                    h = digest(d)
+                try:
+                    if platform == 'kaggle-notebook':
+                        import repro_notebook as notebook
+                        h = hashlib.sha256(notebook.text(notebook.build(root, entry)).encode()).hexdigest()
+                    else:
+                        folder(root, entry, d)
+                        h = digest(d)
+                except Exception as e:                  # one study that can't be packed never stops the others
+                    out.append((platform, slug, f'failed: {type(e).__name__}: {e}'))
+                    continue
                 if sent.get(slug, {}).get('sha256') == h:
                     continue
                 if dry:

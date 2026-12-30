@@ -43,7 +43,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           d=$(date -u +%F)
-          python3 tools/monitor/daily_audit.py --dispatch --out state/monitor/audit/$d.md --json state/monitor/audit/latest.json
+          python3 tools/monitor/daily_audit.py --dispatch --state state --out state/monitor/audit/$d.md --json state/monitor/audit/latest.json
           cp state/monitor/audit/$d.md state/monitor/audit/latest.md
           cat state/monitor/audit/latest.md >> "$GITHUB_STEP_SUMMARY"
       - name: Save the report

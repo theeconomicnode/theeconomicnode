@@ -101,3 +101,11 @@ Only after the fixes below. The translation can be published as a labelled trans
   Proposed fix: <b>Von den großen Beträgen waren 10,9 % exakte Vielfache der groben Schrittweite in Bitcoin; 0,4 % waren in Dollar rund.</b>
 - **F39** (major, segment 307): “Mit immer feinerer Genauigkeit geschrieben” suggests improving accuracy. BitMEX’s finding was about finer numerical precision in the recorded amounts, not about whether the amounts were more accurate.  
   Proposed fix: zeigte, dass Bitcoin-Beträge in immer feineren Abstufungen angegeben wurden
+
+## Minimal-diff review, 2026-12-29
+
+Segments [67] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 67 is faithful enough to publish as a labelled translation.
+
+None.

@@ -344,3 +344,36 @@ Only after the fixes below. The Korean needs to distinguish coins moving from mo
   Proposed fix: 비트코인 금액이 딱 떨어지는지는 0.0001 비트코인 단위로 판단합니다.
 - **F154** (major, segment 204): “잔잔한 날” does not identify price volatility in standalone alt text, and “비트코인은 0.0001 단위로 셉니다” makes the step sound like a counting unit rather than a roundness criterion.  
   Proposed fix: 막대는 2025년과 2026년에 영보다 위였고, 가격 변동이 작았던 날만 보면 2020년부터 2022년까지도 그랬습니다. 비트코인 금액이 딱 떨어지는지는 0.0001 비트코인 단위로 판단합니다.
+
+## Minimal-diff review, 2026-12-29
+
+Segments [12, 13, 14, 15, 16, 17, 19, 20, 22, 23, 25, 26, 43, 112, 167, 177, 196] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The changed Korean segments need to distinguish rates from raw counts, expected results under chance from observed results, and on-chain movement from payment.
+
+- **F155** (major, segment 14): As a standalone label, “반복되는 비트코인 금액” suggests that the numerical amounts repeat. The comparison concerns amounts received on separate occasions, whether or not they match.  
+  Proposed fix: 같은 주소로 반복해서 들어온 비트코인 금액
+- **F156** (critical, segment 15): “우연만으로는 약 3쌍이 나옵니다” states the chance result as a fact. The English gives an expected count under chance alone, not an observed count.  
+  Proposed fix: 우연만으로라면 약 3쌍이 달러 가치를 유지할 것으로 예상됩니다.
+- **F157** (critical, segment 16): “경우는 … 더 많았고 … 더 적었습니다” reads as a comparison of counts, whereas the finding compares how often the values matched. “비트코인 수량” also departs from the glossary’s “비트코인 양” and can suggest a count.  
+  Proposed fix: <b>발견.</b> 같은 비트코인 주소로 반복해서 들어온 금액 쌍을 보면, 가격 변동에도 달러 가치가 같았던 비율은 2011–15년보다 2024–26년에 높았고, 비트코인 양이 같았던 비율은 더 낮았습니다.
+- **F158** (major, segment 17): “달러로 생각한다” is a literal rendering that leaves unclear what people are thinking about in dollar terms. The limitation concerns whether people use dollars as their reference when thinking about amounts.  
+  Proposed fix: <b>보여 주지 않는 것.</b> 달러 가치가 유지됐다는 사실만으로는 누군가가 금액을 달러 기준으로 생각하는지 알 수 없습니다.
+- **F159** (critical, segment 19): “경우는 시간이 갈수록 많아졌습니다” suggests rising counts rather than a rising share. “우연만으로 나올 수를 넘는 분” does not clearly identify the figures as excess matches above the count expected by chance, and “가장 작은 크기” leaves the dashed line’s unit unclear.  
+  Proposed fix: 같은 비트코인 주소에 두 차례 들어온 금액을 한 쌍으로 보면, 큰 가격 변동에도 두 금액의 달러 가치가 같았던 비율은 시간이 갈수록 높아졌습니다. 100쌍당 달러 가치가 같았던 쌍은 우연만으로 예상되는 수보다 2011–15년에 약 0.2쌍, 2016–20년에 1.8쌍, 2021–23년에 2.9쌍, 2024–26년에 5.8쌍 많았습니다. 점선은 100쌍당 예상보다 1쌍 더 많은 지점으로, 미리 정한 최소 기준을 나타냅니다.
+- **F160** (major, segment 20): “사이에 … 반복 비트코인 금액 100쌍” does not clearly place the price swing between the two receipts in each pair. “우연만으로 나올 수보다” obscures that the comparison is with an expected count, not the most that chance could produce.  
+  Proposed fix: 같은 주소로 반복해서 들어온 비트코인 금액 중 두 수령 시점 사이에 가격이 크게 변한 쌍을 보면, 2024–26년에는 100쌍당 달러 가치가 같았던 쌍이 우연만으로 예상되는 수보다 약 6쌍 많았습니다.
+- **F161** (critical, segment 22): “경우는 시간이 갈수록 적어졌습니다” suggests falling counts rather than a falling share. “비트코인으로 같게 유지된” obscures what matched, and “우연만으로 나올 수를 넘는 분” does not clearly say the figures count matches above the chance expectation.  
+  Proposed fix: 같은 비트코인 주소에 두 차례 들어온 금액을 한 쌍으로 보면, 큰 가격 변동에도 두 금액의 비트코인 양이 같았던 비율은 시간이 갈수록 낮아졌습니다. 100쌍당 비트코인 양이 같았던 쌍은 우연만으로 예상되는 수보다 2011–15년에 약 43쌍, 2016–20년에 29쌍, 2021–23년에 22쌍, 2024–26년에 18쌍 많았습니다.
+- **F162** (major, segment 23): “반복 비트코인 금액” can suggest that the amounts were already identical, and “비트코인으로 같게 유지된” does not clearly identify equality in bitcoin amount as the measured outcome. “우연만으로 나올 수보다” also obscures the expected-count comparison.  
+  Proposed fix: 같은 주소로 반복해서 들어온 비트코인 금액 중 두 수령 시점 사이에 가격이 크게 변한 쌍을 보면, 100쌍당 비트코인 양이 같았던 쌍은 우연만으로 예상되는 수보다 2011–15년에 약 43쌍, 2024–26년에 18쌍 많았습니다.
+- **F163** (critical, segment 25): “100건당” does not identify the denominator as second amounts, and “약 24건 많았지만, 62쌍에만 근거한” can read as 24 additional cases out of the 62 observed pairs. Both differences are per 100 second amounts.  
+  Proposed fix: 2024–26년에 한 주소로 들어온 두 금액 사이에 비트코인 가격이 두 배가 된 경우, 둘째 금액이 비트코인 양으로도 달러 가치로도 첫째 금액과 일치하지 않은 경우는 가격이 20–30% 오른 뒤보다 둘째 금액 100건당 약 20건 많았습니다. 가격이 절반으로 떨어진 뒤에는 둘째 금액 100건당 약 24건 많았지만, 이 수치는 62쌍에만 근거합니다. 이 비율은 관측값 그대로이며, 우연만으로 예상되는 비율과 비교한 값이 아닙니다.
+- **F164** (major, segment 26): “두 범위를 모두 벗어난 금액이 … 많았으며” can be read as a comparison of raw totals rather than of the observed shares described in segment 25. The standalone caption also leaves the two comparison ranges unnamed.  
+  Proposed fix: 2024–26년에는 가격이 두 배가 되거나 절반으로 떨어진 뒤, 둘째 금액이 첫째 금액과 비교해 비트코인 양과 달러 가치 양쪽의 일치 범위를 모두 벗어난 비율이 가격이 20–30% 변동한 뒤보다 높았습니다. 이는 가격 상승과 하락 모두에서 나타났지만, 가격이 절반으로 떨어진 경우는 62쌍뿐이었습니다.
+- **F165** (major, segment 43): “수수료율” replaces the model input called “수수료 가격” in segment 36 with an unexplained technical term. In a standalone caption, readers may mistake it for the fee as a percentage of the $11 amount, which is what the model compares across signature types.  
+  Proposed fix: 수수료 가격(트랜잭션이 차지하는 공간 단위당 수수료)을 한 값으로 고정한 모델에서, 표준 비트코인 트랜잭션의 수수료가 전형적인 소액인 약 11달러에서 차지하는 비율을 일곱 가지 서명 유형별로 보여 줍니다.
+- **F166** (major, segment 167): In standalone alt text, “코인 크기” does not explain that each column groups separate pieces of bitcoin by the amount they contain. “지출되었다” without a gloss also invites a reading about payments rather than movements.  
+  Proposed fix: 색의 진하기로 비트코인 지출 빈도를 보여 주는 차트입니다. 2014년부터 2025년까지 해마다 한 행, 2026년은 12월 8일까지 한 행으로 표시하며, 각 열은 코인(비트코인의 개별 조각)에 담긴 비트코인 양의 한 구간을 나타냅니다. 색이 짙을수록 같은 양의 비트코인을 기준으로 코인이 더 자주 지출되었다는 뜻입니다. 여기서 지출은 옮겨졌다는 뜻입니다. 가장 큰 코인(100 비트코인 이상)은 대부분의 해에 색이 가장 짙었고, 지출 빈도는 2022년에 106.8회로 가장 높았습니다.
+- **F167** (major, segment 196): Without a gloss, “네 해 이상 지출되지 않은 코인” can be read as bitcoin not used for purchases, rather than separate pieces of bitcoin not moved for four years or more. “이것은 사람이 아니라 코인입니다” also leaves unclear what the chart counts.  
+  Proposed fix: 2012년부터 2026년까지를 보여 주는 누적 띠 차트입니다. 네 해 이상 지출되지 않은(옮겨지지 않은) 코인(비트코인의 개별 조각)에 담긴 비트코인이 당시 존재하던 비트코인 전체에서 차지하는 비중은 2016년의 21%에서 2025년의 39%로 올랐습니다(2009년에 지출된 코인을 빼면 각각 19%와 37%). 이 차트는 사람이 아니라 코인을 기준으로 집계한 것입니다.

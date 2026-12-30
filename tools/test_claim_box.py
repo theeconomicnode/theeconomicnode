@@ -70,5 +70,33 @@ class Box(unittest.TestCase):
         m = C.load('no-sign-of-miners-gaming-bitcoins-difficulty-clock')['claims']
         self.assertTrue(all(c.get('plain') for c in m if c['cls'] == 'tested'))
 
+class Faults(unittest.TestCase):
+    """Dec 29, 2026 code review: three faults in the live box."""
+    def test_no_thanks_line_while_counts_are_off(self):
+        off = C.add(DOC, ON, SLUGS[0])
+        self.assertNotIn('We count the tap', off); self.assertNotIn('Did this help', off)
+        on = C.add(DOC, {'claim_box': {**ON['claim_box'], 'counts': True}}, SLUGS[0])
+        self.assertIn('We count the tap', on); self.assertIn('Did this help', on)
+
+    def test_a_dollar_sign_alone_is_not_a_price_question(self):
+        d = C.load('which-currencies-do-bitcoin-amounts-round-to')['claims']
+        self.assertFalse(C.refused('amounts are often round like $50'))
+        self.assertFalse(C.refused('are amounts round in $ more than in euros'))
+        self.assertIsNotNone(C.match('Bitcoin amounts land on round $ figures more often than on euro or yen', d))
+        for t in ('will it hit $100k', 'bitcoin to $1m', 'is it $100000 soon', 'is it worth $5'):
+            self.assertTrue(C.refused(t), t)
+
+    def test_keys_with_a_dot_or_hyphen_can_match(self):
+        claims = [{'id': 1, 'cls': 'tested', 'text': 't', 'keys': [['under 0.01'], ['low-fee', 'cheap']]}]
+        self.assertEqual(C.match('coins under 0.01 with a low-fee', claims)['id'], 1)
+        self.assertEqual(C.match('coins under 0.01 that are cheap', claims)['id'], 1)
+        self.assertEqual(C.norm('$50'), 'dollar 50')
+        for sl in SLUGS:
+            for c in C.load(sl)['claims']:
+                for g in c['keys']:
+                    for w in g: self.assertTrue(C.norm(w), (sl, w))
+        self.assertIn('function nm(', C.JS)   # the page script normalizes keys the same way as typed text
+
+
 
 if __name__ == '__main__': unittest.main()

@@ -106,7 +106,13 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -q -m "Reviewer eval result (run ${{ github.run_id }})"
             git push -q origin "HEAD:${{ inputs.ref }}"
-            if python3 tools/review_models.py check; then st=success; else st=failure; fi
+            # main's copy of the check, not the branch's (-I: nor any module beside it): the key to the private repository is loaded
+            # here. A branch that changes the check itself gets no status from this run; its next push runs its own.
+            if ! git diff --quiet origin/main...HEAD -- tools/review_models.py; then
+              echo "::notice::the branch changes tools/review_models.py: push a commit to run its routing check"; exit 0
+            fi
+            cp "$GITHUB_WORKSPACE/tools/review_models.py" tools/review_models.py
+            if python3 -I tools/review_models.py check; then st=success; else st=failure; fi
             GH_TOKEN=${{ github.token }} gh api "repos/${{ github.repository }}/statuses/$(git rev-parse HEAD)" \
               -f state=$st -f context='Review routing check (eval)' -f description="tools/review_models.py check after eval run ${{ github.run_id }}" >/dev/null
           fi

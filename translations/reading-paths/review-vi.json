@@ -1,8 +1,8 @@
 {
  "page": "/reading-paths/",
  "lang": "vi",
- "translation_sha256": "2e0b6fdc3fef5e0af0275c74e87bc2e7e1ed393bd171cc71540d3618803d2b7c",
- "source_sha256": "ecd778aa5df15a2541c538e78fe3d61c8a4feb7d61fe2f0f2d405c57d6f27a36",
+ "translation_sha256": "288b8e858c4af715a848f260ea217c1f300da7dd73de63f11609f0d7461bdf62",
+ "source_sha256": "5e5f36065a07dc8ef2375654fe5b650662a9ab9006ce376b0a76e02d87decb60",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -451,6 +451,30 @@
    "problem": "“Nếu Bitcoin áp dụng loại chữ ký mới” adds a specific network-adoption scenario and limits two of the listed unknowns to that scenario. The English does not impose that condition.",
    "fix": "<b>Điều nghiên cứu không cho thấy:</b> người ta sẽ làm gì, ai sở hữu các coin, hay phí sẽ thay đổi ra sao.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F56",
+   "severity": "major",
+   "segment": 37,
+   "problem": "“Các số tiền lặp lại tới cùng một địa chỉ Bitcoin giữ giá trị đô la” and “giữ lượng bitcoin ít thường xuyên hơn” obscure what was compared: whether amounts sent to the same address on different occasions matched in dollar value or in quantity of bitcoin. The latter phrase can be read as retaining bitcoin less often.",
+   "fix": "Qua các đợt biến động giá, số tiền của những lần chuyển bitcoin đến cùng một địa chỉ trùng nhau về giá trị quy ra đô la thường xuyên hơn trong giai đoạn 2024–26 so với giai đoạn 2011–15, nhưng ít trùng nhau về lượng bitcoin hơn.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F57",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“Biến động mạnh” restricts the question to large price swings, which the English does not specify. “Kiểm tra câu hỏi” and “các số tiền bitcoin lặp lại giữ nguyên” also make it unclear that the study tests whether amounts match across separate occasions.",
+   "fix": "<b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu này kiểm tra xem khi giá bitcoin biến động, số tiền chuyển bằng bitcoin ở những lần khác nhau trùng nhau về giá trị quy ra đô la hay về lượng bitcoin.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F58",
+   "severity": "major",
+   "segment": 39,
+   "problem": "“Suy nghĩ bằng đô la” is a literal calque that obscures the limitation: matching dollar values do not show whether anyone uses dollars as their mental unit of value.",
+   "fix": "<b>Điều nghiên cứu không cho thấy:</b> Việc giá trị quy ra đô la không đổi không cho thấy rằng có ai lấy đô la làm thước đo khi nghĩ về các khoản tiền.",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -511,7 +535,10 @@
   "F53": "fixed: segment 61, same change as F41: the share is of the amount of bitcoin held, not of the coin count.",
   "F54": "fixed: segment 63 link now keeps the English title and adds a Vietnamese bracket that starts with \"Nếu dùng chữ ký mới trên Bitcoin\", so it is a conditional about new signatures.",
   "F42": "fixed: segment 66 no longer says \"nếu Bitcoin áp dụng loại chữ ký mới\", which added a network-adoption condition; it now reads \"người ta sẽ làm gì, ai sở hữu các coin, hay phí sẽ thay đổi ra sao\".",
-  "F55": "fixed: segment 66, same change as F42."
+  "F55": "fixed: segment 66, same change as F42.",
+  "F56": "fixed: wording changed on this page and wherever the same line appears",
+  "F57": "fixed: wording changed on this page and wherever the same line appears",
+  "F58": "fixed: wording changed on this page and wherever the same line appears"
  },
  "carried_over": [
   {
@@ -642,7 +669,34 @@
     56
    ],
    "reason": "fixes for findings of the Dec 28, 2026 review of changed lines collected on PR 1413 (one review round)",
-   "numbers_kept": true
+   "numbers_kept": true,
+   "delta_reviewed": "2026-12-29"
+  },
+  {
+   "from_translation_sha256": "2e0b6fdc3fef5e0af0275c74e87bc2e7e1ed393bd171cc71540d3618803d2b7c",
+   "date": "2026-12-29",
+   "segments": 5,
+   "delta": [
+    36,
+    37,
+    38,
+    39,
+    60
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "39718ad2e7a27c2b25cbacf4f682f4b8fca4b979ee67f475b86e0854fdd67bd8",
+   "date": "2026-12-30",
+   "segments": 3,
+   "delta": [
+    37,
+    38,
+    39
+   ],
+   "reason": "review findings on the release 13 lines answered"
   }
  ],
  "read_segments": [
@@ -681,6 +735,10 @@
   "a56e1c048216",
   "dd0a8ba35c2b",
   "624f9b87db95",
+  "3e4142187a0b",
+  "e11f93283397",
+  "e5af7e226415",
+  "90c5d9f1ee3a",
   "255dcbc97b05",
   "917145d57be9",
   "5da500b8d63c",
@@ -869,6 +927,26 @@
     "F53",
     "F54",
     "F55"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    36,
+    37,
+    38,
+    39,
+    60
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13027,
+   "tokens_out": 2678,
+   "cost_usd": 0.0264,
+   "verdict": "Only after the fixes below. The Vietnamese needs to make clear which values matched across repeated transfers and preserve the distinction between those matches and how people think about money.",
+   "findings": [
+    "F56",
+    "F57",
+    "F58"
    ]
   }
  ]
