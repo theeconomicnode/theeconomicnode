@@ -227,7 +227,7 @@ def main():
                 word = 'WAIT'; details = ['English changed on this branch: the translation goes offline until the next translation pass'] + list(details)
             elif st == 'incomplete' and T.tr_path(path, lang) in behind and touched is not None and os.path.relpath(T.tfile(path, lang), T.ROOT) not in touched:
                 word = 'WAIT'; details = ['already out of date on the base branch, and this branch does not edit the translation: the next translation pass refreshes it'] + list(details)
-            if st in ('unreviewed', 'blocked') and lang in T.interim_langs(path): details = ['published as an INTERIM page (machine-translated, reviewed once; English is the official version; translations/interim.json)'] + list(details)
+            if st in ('unreviewed', 'blocked') and lang in T.interim_langs(path): details = [f'published as an INTERIM page (machine-translated, {"reviewed once" if st == "blocked" else "present text not reviewed yet"}; English is the official version; translations/interim.json)'] + list(details)
             print(f'{word} {T.tr_path(path, lang)}: {st}')
             for d in details[:8]: print('     ' + d)
             if len(details) > 8: print(f'     ... and {len(details) - 8} more')

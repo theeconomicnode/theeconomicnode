@@ -263,6 +263,26 @@ class ZenodoHold(unittest.TestCase):
         calls, live = self._publish('off')
         self.assertEqual(calls[0].args[0], 'PATCH'); self.assertEqual(live, ['x'])
 
+    def test_an_unreadable_github_stops_the_deploy(self):
+        """Dec 29, 2026: one cut-off answer took the podcast page and feed down for seven minutes."""
+        import http.client, io
+        ok = lambda: io.BytesIO(b'[]')
+        cut = mock.Mock(read=mock.Mock(side_effect=http.client.IncompleteRead(b'x', 5)))
+        cut.__enter__ = lambda s: cut; cut.__exit__ = lambda s, *a: False
+        boom = lambda code: M.urllib.error.HTTPError('u', code, 'm', {}, io.BytesIO(b'no'))
+        with mock.patch.dict(os.environ, {'GITHUB_TOKEN': 't'}), mock.patch.object(M.time, 'sleep') as nap:
+            for first in (cut, boom(502), M.urllib.error.URLError('down')):
+                with mock.patch.object(M.urllib.request, 'urlopen', side_effect=[first, ok()]):
+                    self.assertEqual(M.gh('GET', '/x'), [])
+            for method, err, calls in (('GET', boom(502), 4), ('GET', boom(403), 1), ('POST', boom(502), 1)):
+                with mock.patch.object(M.urllib.request, 'urlopen', side_effect=[err] * 4) as u, self.assertRaises(SystemExit):
+                    M.gh(method, '/x')
+                self.assertEqual(u.call_count, calls)
+            with mock.patch.object(M.urllib.request, 'urlopen', side_effect=boom(404)):
+                self.assertIsNone(M.gh('GET', '/x'))
+        with open(os.path.join(M.ROOT, '.github', 'workflows', 'pages.yml'), encoding='utf-8') as f:
+            self.assertNotIn("echo '[]'", f.read())
+
     def test_committed_switch_is_valid(self):
         self.assertIn(json.load(open(M.ZENODO_SWITCH))['repository_switch'], ('on', 'off'))
 

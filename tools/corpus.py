@@ -187,9 +187,16 @@ def data_api(root, site, reg, dist):
            'studies': []}
     for s in _published(reg):
         files = _files(root, s['slug'], 'data', '.csv')
-        if not files:
-            continue
         import reuse  # datapackage.json, README.md with examples, Parquet copies; reads past '#' note lines (tools/reuse.py)
+        if not files:      # packed tables or tables in a subfolder: no endpoints, but the same download as every study
+            packed = reuse.download_files(root, s['slug'])
+            if packed:
+                url = reuse.download_url(site, s, _sj(root, s['slug']))
+                rel = url[len(b) + 1:].rsplit('/', 1)[0]
+                os.makedirs(os.path.join(dist, rel), exist_ok=True)
+                reuse.download_zip(root, site, s, _sj(root, s['slug']), os.path.join(dist, rel), rel,
+                                   study_record(root, site, reg, s).get('citation'), packed)
+            continue
         files = reuse.plain_first(root, s['slug'], files)   # the first table is the default one: a file with no note lines
         sj = _sj(root, s['slug'])
         major = 'v' + (str(sj.get('version') or s.get('version') or '1').split('.')[0] or '1')

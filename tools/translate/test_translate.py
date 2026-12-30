@@ -827,6 +827,17 @@ class InterimLandingPages(unittest.TestCase):
         self.assertEqual(set(T.INTERIM), set(T.LANGS))
         self.assertEqual(T.interim_langs('/about/'), set(T.LANGS))   # '*' covers every page (founder, Dec 23)
 
+    def test_notice_claims_a_review_only_when_there_was_one(self):
+        self.assertEqual(set(T.INTERIM_UNREVIEWED), set(T.LANGS))
+        doc = '<!DOCTYPE html>\n<html lang="en"><head><title>T</title></head><body><main id="main"><h1>T</h1></main></body></html>'
+        segs = T.extract(doc)
+        page = lambda **k: T.assemble(doc, '/about/', 'es', [s['en'] for s in segs], segs, 'https://x', [], interim=True, **k)
+        self.assertIn(T.INTERIM['es'], page(reviewed=True))
+        self.assertIn(T.INTERIM_UNREVIEWED['es'], page())
+        self.assertNotIn('revisada', page())
+        for l in T.LANGS:      # same notice, only the review claim gone: the English page stays named as the official version
+            self.assertIn(T.INTERIM_UNREVIEWED[l][-12:], T.INTERIM[l])
+
     def test_stub_forwards_to_english_page(self):
         html_ = T.landing_stub('https://example.org', 'es', '/about/')
         self.assertIn('url=https://example.org/about/', html_)

@@ -824,9 +824,9 @@ def hreflang_block(base, en_path, langs):
     links.append(f'<link rel="alternate" hreflang="x-default" href="{base}{en_path}">')
     return '<!--tr-->' + ''.join(links) + '<!--/tr-->\n'
 
-def assemble(doc, path, lang, trs, segs, base, langs, interim=False, listed=None):
+def assemble(doc, path, lang, trs, segs, base, langs, interim=False, listed=None, reviewed=False):
     """The translated page: the English page with every segment replaced, then marked as a translation. listed: whether it is
-    in the language cluster (default: unless interim)."""
+    in the language cluster (default: unless interim). reviewed: an interim page's present text has had its review."""
     L = LANGS[lang]; doc = MARK.sub('', doc)
     en_path = '/' if path == HOME else path   # a landing page stands in for the English homepage
     en_url, url = base + en_path, base + tr_path(path, lang)
@@ -859,7 +859,7 @@ def assemble(doc, path, lang, trs, segs, base, langs, interim=False, listed=None
     # An interim page is not in the language cluster (the English and live pages do not list it), so it declares no
     # alternates: hreflang must be reciprocal, and a one-way list fails the link audit (Dec 28, 2026).
     if (not interim) if listed is None else listed: doc = doc.replace('</head>', hreflang_block(base, en_path, langs) + '</head>', 1)
-    label = (f'<!--tr--><aside class="tr-label" lang="{L["html_lang"]}" aria-label="{L["name"]}"><p>{INTERIM[lang] if interim else L["label"]}'
+    label = (f'<!--tr--><aside class="tr-label" lang="{L["html_lang"]}" aria-label="{L["name"]}"><p>{(INTERIM if reviewed else INTERIM_UNREVIEWED)[lang] if interim else L["label"]}'
              + (f' <a href="{en_path}" hreflang="en" lang="en">{L["read_en"]}</a>.' if path != HOME or interim else '') + '</p></aside><!--/tr-->\n')
     if interim: label = '<!--interim-->' + label
     m = re.search(r'</h1>\n?', doc)
@@ -887,6 +887,21 @@ INTERIM = {   # plain notice shown on an interim page, in the reader's language 
     'hi': 'मशीन अनुवाद, जिसे एक AI ने एक बार जाँचा है। अंग्रेज़ी पेज पहले लिखा गया था और वही आधिकारिक संस्करण है।',
     'id': 'Terjemahan mesin, ditinjau satu kali oleh AI. Halaman bahasa Inggris ditulis lebih dulu dan menjadi versi resmi.',
     'de': 'Maschinelle Übersetzung, einmal von einer KI geprüft. Die englische Seite wurde zuerst geschrieben und ist die maßgebliche Fassung.',
+}
+
+# The same notice without the review claim, for a page whose present text has had no review: never reviewed, or some of it
+# changed since (outside audit, phase 4; founder, Dec 30, 2026).
+INTERIM_UNREVIEWED = {
+    'es': 'Traducción automática. La página en inglés se escribió primero y es la versión oficial.',
+    'pt-BR': 'Tradução automática. A página em inglês foi escrita primeiro e é a versão oficial.',
+    'zh-Hans': '机器翻译。英文页面是原文，也是官方版本。',
+    'ja': '機械翻訳です。英語のページが原文であり、公式版です。',
+    'ko': '기계 번역입니다. 영어 페이지가 원문이자 공식 버전입니다.',
+    'tr': 'Makine çevirisi. İngilizce sayfa önce yazıldı ve resmî sürümdür.',
+    'vi': 'Bản dịch máy. Trang tiếng Anh được viết trước và là bản chính thức.',
+    'hi': 'मशीन अनुवाद। अंग्रेज़ी पेज पहले लिखा गया था और वही आधिकारिक संस्करण है।',
+    'id': 'Terjemahan mesin. Halaman bahasa Inggris ditulis lebih dulu dan menjadi versi resmi.',
+    'de': 'Maschinelle Übersetzung. Die englische Seite wurde zuerst geschrieben und ist die maßgebliche Fassung.',
 }
 
 def interim_langs(path):
@@ -927,9 +942,10 @@ def build_translations(dist, base, log=print):
         if not os.path.isfile(f):
             log(f'Translation skipped: {path} is not a published English page'); continue
         full = open(f, encoding='utf-8').read(); doc = source_doc(dist, path)
-        ready, interim = [], []
+        ready, interim, reviewed = [], [], set()
         for lang in LANGS:
             st, details = status(path, doc, lang)
+            if st == 'blocked': reviewed.add(lang)      # its present text was reviewed, with findings still open
             if st == 'ready': ready.append(lang)
             elif st in ('unreviewed', 'blocked') and lang in interim_langs(path):   # interim: mechanical checks pass, review pending or findings open
                 ready.append(lang); interim.append(lang)
@@ -952,7 +968,7 @@ def build_translations(dist, base, log=print):
                 trs = [s['en'] if tr is None else tr for s, tr in zip(segs, trs)]
             out = dist_file(dist, tr_path(path, lang))
             os.makedirs(os.path.dirname(out), exist_ok=True)
-            page = fill_keep(assemble(doc, path, lang, trs, segs, base, listed, lang in interim, lang in listed), full, lang, live[lang])
+            page = fill_keep(assemble(doc, path, lang, trs, segs, base, listed, lang in interim, lang in listed, lang in reviewed), full, lang, live[lang])
             if lang in map_words and path == MAP:
                 page = explorer().fill(page, map_data, map_words[lang], live[lang], lambda p, l=lang: tr_path(p, l),
                                        {'stop': '。' if lang in ('zh-Hans', 'ja') else '. ', 'en': LANGS[lang]['in_en']})
@@ -964,10 +980,11 @@ def build_translations(dist, base, log=print):
             live[lang][path] = (head.get('title', path), head.get('description', ''))
         open(f, 'w', encoding='utf-8').write(mark_english(full, path, base, listed))
     doc = home_doc(dist)
-    ready, interim = [], []
+    ready, interim, reviewed = [], [], set()
     if doc is not None:
         for lang in LANGS:
             st, details = status(HOME, doc, lang)
+            if st == 'blocked': reviewed.add(lang)
             if st == 'ready' and live[lang]: ready.append(lang)
             elif st in ('unreviewed', 'blocked') and lang in interim_langs(HOME) and live[lang]:   # blocked = a review came back with findings still open
                 ready.append(lang); interim.append(lang)
@@ -979,7 +996,7 @@ def build_translations(dist, base, log=print):
             trs, _ = match(segs, load(tfile(HOME, lang)))
             out = dist_file(dist, tr_path(HOME, lang))
             os.makedirs(os.path.dirname(out), exist_ok=True)
-            open(out, 'w', encoding='utf-8').write(fill_home(assemble(doc, HOME, lang, trs, segs, base, [l for l in ready if l not in interim], lang in interim), lang, live[lang]))
+            open(out, 'w', encoding='utf-8').write(fill_home(assemble(doc, HOME, lang, trs, segs, base, [l for l in ready if l not in interim], lang in interim, reviewed=lang in reviewed), lang, live[lang]))
             written[lang].append(out)
             urls[base + tr_path(HOME, lang)] = max((urls.get(base + tr_path(p, lang)) or '' for p in live[lang]), default='') or None
         if [l for l in ready if l not in interim]:

@@ -40,7 +40,7 @@ any other host without listeners resubscribing.
 Requires: ffmpeg, and for `make` the packages in tools/media/requirements.txt (Phonon, free and open-weight, on the
 CPU) and Chrome or Chromium for the video frames.
 """
-import argparse, datetime as dt, hashlib, html, json, os, re, shutil, subprocess, sys, tempfile, urllib.error, urllib.request
+import argparse, datetime as dt, hashlib, html, http.client, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -405,6 +405,9 @@ def repoint_narrated_posts(ep):
 
 # ---- GitHub releases ---------------------------------------------------------------------------------------------
 
+RETRY_WAITS = (5, 20, 60)      # seconds
+
+
 def gh(method, path, data=None, raw=None, ctype=None, host='api.github.com'):
     tok = os.environ.get('GITHUB_TOKEN') or os.environ.get('GH_TOKEN')
     if not tok:
@@ -415,13 +418,22 @@ def gh(method, path, data=None, raw=None, ctype=None, host='api.github.com'):
     req = urllib.request.Request(f'https://{host}{path}', data=body, method=method, headers={
         'Authorization': f'Bearer {tok}', 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28',
         **({'Content-Type': ctype or 'application/json'} if body is not None else {})})
-    try:
-        with urllib.request.urlopen(req, timeout=600) as r:
-            txt = r.read()
-            return json.loads(txt) if txt else {}
-    except urllib.error.HTTPError as e:
-        if e.code == 404: return None
-        raise SystemExit(f'GitHub API {method} {path}: {e.code} {e.read()[:300]!r}')
+    for wait in RETRY_WAITS + (None,):
+        again = wait is not None and method in ('GET', 'PATCH')      # safe to repeat; a repeated POST could upload twice
+        try:
+            with urllib.request.urlopen(req, timeout=600) as r:
+                txt = r.read()
+                return json.loads(txt) if txt else {}
+        except urllib.error.HTTPError as e:
+            if e.code == 404: return None
+            why = f'{e.code} {e.read()[:300]!r}'
+            again = again and (e.code >= 500 or e.code == 429)
+        except (OSError, http.client.HTTPException, json.JSONDecodeError) as e:      # a dropped or cut-off answer
+            why = f'{type(e).__name__}: {e}'
+        if not again:
+            raise SystemExit(f'GitHub API {method} {path}: {why}')
+        print(f'GitHub API {method} {path}: {why}; trying again in {wait} s', file=sys.stderr)
+        time.sleep(wait)
 
 
 def find_release(t):
@@ -474,7 +486,9 @@ def publish():
     """Run by the site deploy on main. For each merged episode: publish its draft release, check every asset's size
     and sha256 against episode.json, and list the episodes that passed in media/live.json, the only ones the feed
     and the pages use. An episode that fails is left out with a warning; it never blocks the site. While Zenodo may
-    still archive this repository's releases (zenodo_archives_releases), drafts stay drafts and their episodes wait."""
+    still archive this repository's releases (zenodo_archives_releases), drafts stay drafts and their episodes wait.
+    When GitHub itself can't be read this fails, and the deploy stops with the last good site still up: an unread release
+    is not a missing one (December 29, 2026: one dropped answer took the podcast page and feed down for seven minutes)."""
     live = []
     hold = zenodo_archives_releases()
     for ep in episodes():
@@ -490,9 +504,12 @@ def publish():
             print(f'WARNING {ep["id"]}: release {ep["release"]} stays a draft until Zenodo\'s GitHub switch is Off '
                   f'(distribution/zenodo-github.json); left out of the feed'); continue
         if r['draft']:
-            gh('PATCH', f'/repos/{repo()}/releases/{r["id"]}', {'draft': False, 'tag_name': ep['release'],
-                                                                'target_commitish': os.environ.get('GITHUB_SHA', 'main'),
-                                                                'make_latest': 'false'})
+            try:
+                gh('PATCH', f'/repos/{repo()}/releases/{r["id"]}', {'draft': False, 'tag_name': ep['release'],
+                                                                    'target_commitish': os.environ.get('GITHUB_SHA', 'main'),
+                                                                    'make_latest': 'false'})
+            except SystemExit as e:      # a new episode only: the ones already out are unaffected
+                print(f'WARNING {ep["id"]}: could not publish release {ep["release"]} ({e}); left out until the next deploy'); continue
             print(f'{ep["id"]}: published release {ep["release"]}')
         live.append(ep['id'])
     os.makedirs(MEDIA, exist_ok=True)

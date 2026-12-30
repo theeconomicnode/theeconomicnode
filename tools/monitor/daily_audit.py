@@ -228,24 +228,48 @@ def check_translations():
     except Exception as e:
         return [f'Translation check could not run ({type(e).__name__})']
     held = re.findall(r'^Translation not published: (\S+) is (.+?)\s*$', r.stdout + r.stderr, re.M)
-    return [f'Translation not on the site: {page} ({why}); fine for a day while reviews run, a problem if it lasts'
+    failed = []
+    if r.returncode:      # a check that broke is not a clean result
+        last = ((r.stderr or r.stdout).strip().splitlines() or ['no output'])[-1]
+        failed = [f'Translation check stopped with an error (exit {r.returncode}): {last[:200]}']
+    return failed + [f'Translation not on the site: {page} ({why}); fine for a day while reviews run, a problem if it lasts'
             for page, why in held]
 
 
+def check_delivery(state, now, days=8):
+    """Posts Buffer accepted but did not deliver, as the weekly metrics run recorded them (buffer_stats.py). Never a resend:
+    a post whose state is unknown may be live."""
+    out = []
+    root = os.path.join(state, 'posts')
+    for pid in sorted(os.listdir(root)) if os.path.isdir(root) else []:
+        for fn in sorted(os.listdir(os.path.join(root, pid))) if os.path.isdir(os.path.join(root, pid)) else []:
+            if not fn.endswith('.json'):
+                continue
+            with open(os.path.join(root, pid, fn), encoding='utf-8') as fh:
+                d = json.load(fh).get('delivery') or {}
+            if d.get('state') in ('failed', 'waiting') and d.get('since') and \
+                    now - dt.datetime.fromisoformat(d['since']) <= dt.timedelta(days=days):
+                why = f': {d["error"]}' if d.get('error') else ''
+                out.append(f'{pid} on {fn[:-5]}: Buffer accepted it but reports "{d.get("status")}"{why}. Look at it in Buffer before '
+                           'any new post: do not resend blindly')
+    return out
+
+
 SECTIONS = [('escalations', 'Workflows failing on main'), ('schedules', 'Scheduled workflows'),
-            ('posts', 'Posts and releases, next 7 days'), ('archives', 'Independent archive copies'),
+            ('posts', 'Posts and releases, next 7 days'), ('delivery', 'Posts accepted but not delivered'), ('archives', 'Independent archive copies'),
             ('freshness', 'Weekly freshness coverage'), ('dois', 'DOIs on published studies'),
             ('translations', 'Translations'),
             ('mentions', 'Notable mentions (weekly mention check)')]
 
 
-def run(now=None, dispatch=False):
+def run(now=None, dispatch=False, state=None):
     now = now or dt.datetime.now(dt.timezone.utc)
     token = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_TOKEN')
     res = {}
     for key, fn in (('escalations', lambda: check_escalations(token, now) if token else None),
                     ('schedules', lambda: check_schedules(token, now) if token else None),
                     ('posts', lambda: check_posts(now)),
+                    ('delivery', lambda: check_delivery(state, now) if state else None),
                     ('archives', lambda: check_archives(token, dispatch)),
                     ('freshness', check_freshness),
                     ('dois', check_dois),
@@ -253,7 +277,7 @@ def run(now=None, dispatch=False):
                     ('mentions', lambda: check_mentions(token, now) if token else None)):
         try:
             v = fn()
-            res[key] = {'status': 'skipped (no GitHub token)'} if v is None else {'status': 'problem' if v else 'ok', 'items': v}
+            res[key] = {'status': 'skipped (no log branch)' if key == 'delivery' else 'skipped (no GitHub token)'} if v is None else {'status': 'problem' if v else 'ok', 'items': v}
         except Exception as e:
             res[key] = {'status': 'error', 'items': [f'check failed: {type(e).__name__}: {e}']}
     problems = sum(len(v.get('items', [])) for v in res.values() if v['status'] in ('problem', 'error'))
@@ -272,9 +296,9 @@ def markdown(rep):
 
 def main(argv):
     ap = argparse.ArgumentParser()
-    ap.add_argument('--out'); ap.add_argument('--json'); ap.add_argument('--dispatch', action='store_true')
+    ap.add_argument('--out'); ap.add_argument('--state', help='checkout of the distribution-log branch'); ap.add_argument('--json'); ap.add_argument('--dispatch', action='store_true')
     a = ap.parse_args(argv)
-    rep = run(dispatch=a.dispatch)
+    rep = run(dispatch=a.dispatch, state=a.state)
     md = markdown(rep)
     print(md)
     if a.out:

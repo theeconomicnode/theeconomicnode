@@ -507,7 +507,7 @@ def download_zip(root, site, entry, sj, out_dir, rel, citation, files):
     with zipfile.ZipFile(os.path.join(out_dir, name), 'w', zipfile.ZIP_DEFLATED) as z:
         for f in files:
             z.write(os.path.join(root, 'studies', entry['slug'], 'data', f), f)
-        if os.path.isfile(readme):
+        if os.path.isfile(readme) and 'README.md' not in files:
             z.write(readme, 'README.md')
         if os.path.isfile(os.path.join(out_dir, 'datapackage.json')):
             z.write(os.path.join(out_dir, 'datapackage.json'), 'datapackage.json')
@@ -566,6 +566,20 @@ def data_feed(root, site, reg):
           'items': [{'id': it['id'], 'url': it['url'], 'title': it['title'], 'content_text': it['text'], 'date_published': it['date'] + 'T00:00:00Z',
                      'tags': [it['type']], '_economicnode': {'type': it['type'], 'study': it['study']}} for it in items]}
     return '\n'.join(atom) + '\n', js
+
+
+def download_files(root, slug):
+    """The files in a study's data download, as paths inside its data/ folder: the CSV files, or, when a study keeps its
+    tables packed (.csv.gz) or in a subfolder (#6, F17), everything in the folder as published. [] when it has no table,
+    and then it has no download. One rule for the ZIP, the links to it, the archive requests and the mirrors."""
+    d = os.path.join(root, 'studies', slug, 'data')
+    if not os.path.isdir(d):
+        return []
+    top = sorted(f for f in os.listdir(d) if f.endswith('.csv'))
+    if top:
+        return top
+    every = sorted(os.path.relpath(os.path.join(dp, f), d).replace(os.sep, '/') for dp, _, fs in os.walk(d) for f in fs if not f.startswith('.'))
+    return every if any(f.endswith(('.csv', '.csv.gz')) for f in every) else []
 
 
 def download_url(site, entry, sj):

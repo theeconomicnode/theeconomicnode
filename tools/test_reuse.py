@@ -158,6 +158,39 @@ class ReuseTests(unittest.TestCase):
             self.assertIn('<feed xmlns="http://www.w3.org/2005/Atom">', atom); self.assertIn('Fixed z.', atom)
 
 
+class PackedTables(unittest.TestCase):
+    """Studies that keep their tables packed or in a subfolder (#6, F17) get the same download and mirrors as the others."""
+    def test_one_rule_for_download_archive_and_mirrors(self):
+        import gzip, zipfile
+        sys.path.insert(0, os.path.join(HERE, 'distribute'))
+        import corpus, datasets
+        with tempfile.TemporaryDirectory() as root:
+            reg = study(root); e = reg['studies'][0]
+            d = os.path.join(root, 'studies', 's', 'data')
+            self.assertEqual(reuse.download_files(root, 's'), ['t.csv'])
+            os.remove(os.path.join(d, 't.csv')); os.makedirs(os.path.join(d, 'postrun'))
+            with open(os.path.join(d, 'result.json'), 'w') as f: f.write('{}')
+            top = [f for f in os.listdir(d) if f.endswith('.csv')]
+            for f in top: os.remove(os.path.join(d, f))
+            self.assertEqual(reuse.download_files(root, 's'), [])      # JSON only: no download, so nothing links to one
+            with open(os.path.join(d, 'postrun', 'm.csv'), 'w') as f: f.write('# count-columns: n\nmonth,n\n2015-01,4\n')
+            with gzip.open(os.path.join(d, 'x.csv.gz'), 'wt') as f: f.write('day,n\n2020-01-01,1\n2020-01-02,2\n')
+            files = reuse.download_files(root, 's')
+            self.assertEqual([f for f in files if 'csv' in f], ['postrun/m.csv', 'x.csv.gz'])
+            dist = os.path.join(root, 'dist'); top = corpus.data_api(root, SITE, reg, dist)
+            sj = json.load(open(os.path.join(root, 'studies/s/study.json')))
+            z = os.path.join(dist, reuse.download_url(SITE, e, sj)[len(SITE['base_url']) + 1:])
+            with zipfile.ZipFile(z) as f:
+                self.assertEqual(sorted(f.namelist()).count('README.md'), 1)
+                self.assertTrue(set(files) <= set(f.namelist()))
+            self.assertEqual(top['studies'], [])      # no endpoints promised that do not exist
+            out = os.path.join(root, 'm')
+            self.assertEqual(datasets.folder(root, e, out), ['m.csv', 'x.csv'])
+            with open(os.path.join(out, 'x.csv')) as f: self.assertEqual(f.readline(), 'day,n\n')
+            card = open(os.path.join(out, 'README.md')).read()
+            self.assertIn('`m.csv`: 1 rows. Columns: month, n.', card); self.assertIn('`x.csv`: 2 rows. Columns: day, n.', card)
+
+
 class NotebookTests(unittest.TestCase):
     def test_committed_notebooks_are_current(self):
         root = os.path.dirname(HERE)
