@@ -78,8 +78,8 @@ def save_delivery(recs, state, now):
         with open(path, encoding='utf-8') as f:
             rec = json.load(f)
         old = rec.get('delivery') or {}
-        if d['state'] == 'unknown' and old.get('state') in ('delivered', 'failed'):
-            continue      # Buffer dropped the post later: keep what it said
+        if d['state'] == 'unknown' and old.get('state'):
+            continue      # Buffer dropped the post, or answered in part: keep what it last said
         if d['state'] == 'waiting' and now - r['scheduled'] < dt.timedelta(days=1):
             continue      # still on its way
         new = {**d, 'since': old['since'] if old.get('state') == d['state'] and old.get('since') else now.isoformat(timespec='seconds')}

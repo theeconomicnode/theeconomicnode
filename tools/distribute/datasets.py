@@ -222,12 +222,16 @@ def run(state, env=os.environ, root=ROOT, dry=False, uploaders=None):
                 if not any(n['slug'] == slug for n in notebook.published(root)):
                     continue
             with tempfile.TemporaryDirectory() as d:
-                if platform == 'kaggle-notebook':
-                    import repro_notebook as notebook
-                    h = hashlib.sha256(notebook.text(notebook.build(root, entry)).encode()).hexdigest()
-                else:
-                    folder(root, entry, d)
-                    h = digest(d)
+                try:
+                    if platform == 'kaggle-notebook':
+                        import repro_notebook as notebook
+                        h = hashlib.sha256(notebook.text(notebook.build(root, entry)).encode()).hexdigest()
+                    else:
+                        folder(root, entry, d)
+                        h = digest(d)
+                except Exception as e:                  # one study that can't be packed never stops the others
+                    out.append((platform, slug, f'failed: {type(e).__name__}: {e}'))
+                    continue
                 if sent.get(slug, {}).get('sha256') == h:
                     continue
                 if dry:

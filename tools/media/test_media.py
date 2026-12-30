@@ -269,9 +269,9 @@ class ZenodoHold(unittest.TestCase):
         ok = lambda: io.BytesIO(b'[]')
         cut = mock.Mock(read=mock.Mock(side_effect=http.client.IncompleteRead(b'x', 5)))
         cut.__enter__ = lambda s: cut; cut.__exit__ = lambda s, *a: False
-        boom = lambda code: M.urllib.error.HTTPError('u', code, 'm', {}, io.BytesIO(b'no'))
+        boom = lambda code, says=b'no': M.urllib.error.HTTPError('u', code, 'm', {}, io.BytesIO(says))
         with mock.patch.dict(os.environ, {'GITHUB_TOKEN': 't'}), mock.patch.object(M.time, 'sleep') as nap:
-            for first in (cut, boom(502), M.urllib.error.URLError('down')):
+            for first in (cut, boom(502), boom(403, b'secondary rate limit'), M.urllib.error.URLError('down')):
                 with mock.patch.object(M.urllib.request, 'urlopen', side_effect=[first, ok()]):
                     self.assertEqual(M.gh('GET', '/x'), [])
             for method, err, calls in (('GET', boom(502), 4), ('GET', boom(403), 1), ('POST', boom(502), 1)):

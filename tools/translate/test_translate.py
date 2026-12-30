@@ -835,6 +835,11 @@ class InterimLandingPages(unittest.TestCase):
         self.assertIn(T.INTERIM['es'], page(reviewed=True))
         self.assertIn(T.INTERIM_UNREVIEWED['es'], page())
         self.assertNotIn('revisada', page())
+        from unittest import mock
+        with mock.patch.object(T, 'load', return_value={}):
+            for waiting, st, want in (([], 'blocked', True), ([{}], 'blocked', False), ([], 'unreviewed', False)):
+                with mock.patch.object(T, 'delta_pending', return_value=(waiting, 0)):
+                    self.assertEqual(T.text_reviewed('/about/', 'es', st), want)
         for l in T.LANGS:      # same notice, only the review claim gone: the English page stays named as the official version
             self.assertIn(T.INTERIM_UNREVIEWED[l][-12:], T.INTERIM[l])
 

@@ -73,6 +73,9 @@ class BufferNumbers(unittest.TestCase):
             buffer_stats.collect(recs[:1], gql=lambda q: {'data': {'p0': None}})      # Buffer dropped the post later
             buffer_stats.save_delivery(recs[:1], d, now + dt.timedelta(days=99))
             self.assertEqual(load(recs[0])['delivery']['state'], 'delivered')
+            buffer_stats.collect(recs[3:4], gql=lambda q: {'data': {'p0': None}})
+            buffer_stats.save_delivery(recs[3:4], d, now + dt.timedelta(days=99))
+            self.assertEqual(load(recs[3])['delivery']['state'], 'waiting')      # never quietly cleared
             sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'monitor'))
             import daily_audit
             items = daily_audit.check_delivery(d, now)

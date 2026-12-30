@@ -426,8 +426,10 @@ def gh(method, path, data=None, raw=None, ctype=None, host='api.github.com'):
                 return json.loads(txt) if txt else {}
         except urllib.error.HTTPError as e:
             if e.code == 404: return None
-            why = f'{e.code} {e.read()[:300]!r}'
-            again = again and (e.code >= 500 or e.code == 429)
+            body_ = e.read()[:300]
+            why = f'{e.code} {body_!r}'
+            limited = e.code == 403 and (e.headers.get('Retry-After') or e.headers.get('x-ratelimit-remaining') == '0' or b'rate limit' in body_.lower())
+            again = again and (e.code >= 500 or e.code == 429 or limited)      # GitHub also answers 403 to too many requests
         except (OSError, http.client.HTTPException, json.JSONDecodeError) as e:      # a dropped or cut-off answer
             why = f'{type(e).__name__}: {e}'
         if not again:

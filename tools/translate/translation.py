@@ -904,6 +904,11 @@ INTERIM_UNREVIEWED = {
     'de': 'Maschinelle Übersetzung. Die englische Seite wurde zuerst geschrieben und ist die maßgebliche Fassung.',
 }
 
+def text_reviewed(path, lang, st):
+    """True when a review has read every string the page shows now. `delta` moves the review's hash to edited text at once, so
+    'blocked' alone is not enough: no edited string may still be waiting."""
+    return st == 'blocked' and not delta_pending(load(rfile(path, lang)))[0]
+
 def interim_langs(path):
     """Languages whose page may be published before its review passes: translations/interim.json (founder exception,
     Dec 23, 2026, landing pages only). Such a page must pass every mechanical check; once its review passes it is an
@@ -945,7 +950,7 @@ def build_translations(dist, base, log=print):
         ready, interim, reviewed = [], [], set()
         for lang in LANGS:
             st, details = status(path, doc, lang)
-            if st == 'blocked': reviewed.add(lang)      # its present text was reviewed, with findings still open
+            if text_reviewed(path, lang, st): reviewed.add(lang)
             if st == 'ready': ready.append(lang)
             elif st in ('unreviewed', 'blocked') and lang in interim_langs(path):   # interim: mechanical checks pass, review pending or findings open
                 ready.append(lang); interim.append(lang)
@@ -984,7 +989,7 @@ def build_translations(dist, base, log=print):
     if doc is not None:
         for lang in LANGS:
             st, details = status(HOME, doc, lang)
-            if st == 'blocked': reviewed.add(lang)
+            if text_reviewed(HOME, lang, st): reviewed.add(lang)
             if st == 'ready' and live[lang]: ready.append(lang)
             elif st in ('unreviewed', 'blocked') and lang in interim_langs(HOME) and live[lang]:   # blocked = a review came back with findings still open
                 ready.append(lang); interim.append(lang)
