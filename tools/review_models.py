@@ -9,7 +9,8 @@ repository, evals/reviewers/) scores at least as well as the current setup. The 
 (tools/review_evals.py), which writes its verdict into tools/review_models.json under the job's "eval".
 
   python3 tools/review_models.py show     the routing and each job's prompt hash
-  python3 tools/review_models.py check    CI: fails if a job's model, effort or prompt differs from its last passing eval
+  python3 tools/review_models.py check    CI: fails if a job has no passing eval, or its model, effort,
+                                          prompt, eval set or scoring differs from that eval
 
 Prompt of a job (what the hash covers): posts = tools/distribute/brief-posts.md + distribution/VOICE.md + distribution/WRITING-STANDARD.md (the system
 prompt review_posts.py sends); translations = tools/translate/brief-translation.md + distribution/WRITING-STANDARD.md (both since Dec 19, 2026). The translation glossary is left
@@ -21,6 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILE = os.path.join(ROOT, 'tools', 'review_models.json')
 PROMPTS = {'posts': ['tools/distribute/brief-posts.md', 'distribution/VOICE.md', 'distribution/WRITING-STANDARD.md'],
            'translations': ['tools/translate/brief-translation.md', 'distribution/WRITING-STANDARD.md']}
+SCORING = 1   # version of the eval's requests and scoring (tools/review_evals.py)
 # Batch API USD per 1M tokens (input, output); synchronous calls cost about twice. Check openai.com/api/pricing
 # (developers.openai.com/api/docs/pricing, read Dec 17, 2026).
 PRICES = {'gpt-6.2-sol': (1.00, 5.00), 'gpt-6.1-terra': (0.50, 2.50), 'gpt-6-luna': (0.05, 0.25),
@@ -77,13 +79,17 @@ def problems():
                        f'({ack.get("date", "never")}): {", ".join(r[0] for r in RULES[job])}. Bring the brief '
                        f'({PROMPTS[job][0]}) and the eval set in line with the new rule, run the eval if the brief changed, '
                        f'then record it: python3 tools/review_models.py rules-ack {job}')
-    for job, r in load()['jobs'].items():
-        ev = r.get('eval')
-        if not ev:
-            continue   # not stamped yet (only before the first eval run)
+    jobs = load()['jobs']
+    for job in PROMPTS:
+        r = jobs.get(job) or {}
+        ev, es = r.get('eval'), r.get('eval_set') or {}
+        if not ev or not es.get('name') or not es.get('sha256'):
+            out.append(f'{job}: no {"eval_set" if ev else "recorded eval"} in tools/review_models.json. A job without test evidence never passes.')
+            continue
         if r['model'] not in PRICES:
             out.append(f'{job}: model {r["model"]} has no price in tools/review_models.py PRICES')
-        diff = [k for k, now in (('model', r['model']), ('effort', r.get('effort')), ('prompt_sha256', prompt_sha(job)))
+        diff = [k for k, now in (('model', r['model']), ('effort', r.get('effort')), ('prompt_sha256', prompt_sha(job)),
+                                ('set', es['name']), ('set_sha256', es['sha256']), ('scoring', SCORING))
                 if ev.get(k) != now]
         if diff:
             out.append(f'{job}: {", ".join(diff)} changed since its last passing eval ({ev.get("date")}, {ev.get("result")}). '
@@ -114,6 +120,9 @@ def main(argv):
         p = problems()
         for x in p:
             print('::error::' + x if os.environ.get('GITHUB_ACTIONS') else x)
+        for job, r in load()['jobs'].items():
+            if not (r.get('eval') or {}).get('catches'):
+                print(f'note: {job}: nobody has checked that each catch names the known fault (tools/review_catches.py)')
         print('Review routing: OK' if not p else f'Review routing: {len(p)} problem(s)')
         return 1 if p else 0
     print(__doc__)
