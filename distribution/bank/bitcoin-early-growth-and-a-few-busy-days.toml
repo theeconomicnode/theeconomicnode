@@ -1,0 +1,59 @@
+# Content bank for F72 (Bitcoin's early growth and a few very busy days), PLAYBOOK.md section 7d. Written Dec 30, 2026.
+# Wording rules: "transactions that moved bitcoin" (non-coinbase), never payments, people or users; a share of the
+# transactions, never of the growth; no cause and no sender. Descriptive study: never "test" or "confirmed".
+# Every wording was read by six simulated newcomers (5 or 6 of 6 said it back, no misread).
+slug = "bitcoin-early-growth-and-a-few-busy-days"
+standard = "7c74742a6cd2"   # writing rules this bank was last read against (bank.py stamp)
+
+[announcement]
+[[announcement.part]]
+chart = "share.svg"
+text = """You might expect a network to grow a little each day. From late May to December 2010, 25 very busy days held most transactions that moved bitcoin. Ordinary days still got much busier than before.
+
+https://theeconomicnode.com/research/bitcoin-early-growth-and-a-few-busy-days/"""
+x_text = """You might expect a network to grow a little each day. From late May to December 2010, 25 very busy days held most transactions that moved bitcoin. Ordinary days still got much busier than before."""
+[[announcement.claims]]
+claim = "From late May to December 2010, 25 unusually busy days held most of the transactions that moved bitcoin, and the other days also became much busier than before"
+support = "Page, 'The finding in one sentence': 'From late May to December 2010, most transactions that moved bitcoin fell on 25 unusually busy days, but the other days also grew much busier than in the months before.'"
+
+[[post]]
+id = "ordinary-days"
+type = "secondary-finding"
+priority = "essential"
+status = "initial"
+chart = "other-days.svg"
+text = """You might think a few wild days made all of Bitcoin's growth in 2010. Leave them out, and an ordinary day still went from about two transactions in January to about 372 in December. One person can make many.
+
+https://theeconomicnode.com/research/bitcoin-early-growth-and-a-few-busy-days/"""
+x_text = """You might think a few wild days made all of Bitcoin's growth in 2010. Leave them out, and an ordinary day still went from about two transactions in January to about 372 in December. One person can make many."""
+[[post.claims]]
+claim = "With the busy days left out, the average day went from about 2 transactions in January 2010 to about 372 in December 2010; a count of transactions, not people"
+support = "Page, 'The other days grew too': 'An average day had about 2 transactions in January 2010 and about 372 in December.' Page, 'The strongest counterargument': 'One person sending bitcoin a hundred times and a hundred people sending it once leave the same count.'"
+
+[[post]]
+id = "quieter-november"
+type = "unexpected"
+priority = "essential"
+status = "initial"
+chart = "other-days.svg"
+text = """November 2010 had more Bitcoin transactions than any other month that year. You would expect its ordinary days to be busy too. They were quieter than October's. Nine very busy days held nearly all of the month's count.
+
+https://theeconomicnode.com/research/bitcoin-early-growth-and-a-few-busy-days/"""
+x_text = """November 2010 had more Bitcoin transactions than any other month that year. You would expect its ordinary days to be busy too. They were quieter than October's. Nine very busy days held nearly all of the month's count."""
+[[post.claims]]
+claim = "November 2010 had the most transactions of 2010; outside its nine busy days it had fewer a day than October"
+support = "Page, 'The surprising part': 'November was the month with the most transactions in 2010, about 57,500. Outside its busy days, November 2010 recorded fewer Bitcoin transactions a day than October. Nearly all of November's transactions fell on just nine days.'"
+
+[[post]]
+id = "totals-hide"
+type = "implication"
+priority = "high"
+status = "initial"
+chart = "share.svg"
+text = """A rising yearly total can mean growth on many days, or a few wild ones. Bitcoin's 2010 had both. On 26 unusually busy days it recorded most transactions that moved bitcoin, and the other days grew too.
+
+https://theeconomicnode.com/research/bitcoin-early-growth-and-a-few-busy-days/"""
+x_text = """A rising yearly total can mean growth on many days, or a few wild ones. Bitcoin's 2010 had both. On 26 unusually busy days it recorded most transactions that moved bitcoin, and the other days grew too."""
+[[post.claims]]
+claim = "A yearly total can hide whether something grew day after day or on a few days; in 2010 26 busy days held most transactions and the other days grew too"
+support = "Page, 'The other days grew too': 'A yearly total can hide whether something grew day after day or jumped on a few days.' Page, opening: 'In 2010 it gained more than 117,000, and 26 very busy days held most of them.' and 'The other days grew too.'"
