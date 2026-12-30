@@ -190,7 +190,7 @@ class Evidence(Scoring):
 
     def test_missing_or_outdated_evidence_fails(self):
         self.assertEqual(self.problems(self.routing()), [])
-        for ev in ({'set': 'v1'}, {'set_sha256': 'x'}, {'scoring': 0}, {'verdict': 'FAIL'}):
+        for ev in ({'set': 'v1'}, {'set_sha256': 'x'}, {'scoring': None}, {'verdict': 'FAIL'}):
             self.assertEqual(len(self.problems(self.routing(**ev))), 1, ev)
         for drop in ('eval', 'eval_set'):
             d = self.routing()
@@ -261,7 +261,7 @@ class Evidence(Scoring):
         src = E.MULTI + str((E.TOL, E.SLACK)) + ''.join(inspect.getsource(f) for f in (E.requests_for, E.flagged_segments, E.score))
         self.assertEqual((RM.SCORING, hashlib.sha256(src.encode()).hexdigest()[:12]), (1, 'b5108166f534'),
                          'The requests or the scoring changed. If a score could move, raise SCORING in tools/review_models.py '
-                         '(both jobs then need a new eval). Then update the hash here.')
+                         '(older baselines then stop standing in). Then update the hash here.')
 
 
 class Catches(Scoring):
@@ -303,13 +303,24 @@ class Catches(Scoring):
             os.makedirs(os.path.join(d, 'tools'))
             res = self.result()
             a, m = self.arm(res, 'posts'), RM.load()
-            m['jobs']['posts']['eval'] = {**{k: a[k] for k in ('model', 'effort', 'prompt_sha256', 'set_sha256')}, 'result': 'x/r.json', 'verdict': 'PASS'}
+            m['jobs']['posts']['eval'] = {**{k: a[k] for k in ('arm', 'model', 'effort', 'prompt_sha256', 'set_sha256')}, 'result': 'x/r.json', 'verdict': 'PASS'}
             f, r = os.path.join(d, 'tools', 'review_models.json'), os.path.join(d, 'r.json')
             json.dump(m, open(f, 'w')); json.dump(res, open(r, 'w'))
             C.main(['show', r, '--sets', self.sets])
             C.main(['record', r, '--sets', self.sets, '--root', d, '--wrong', 'candidate:a|b2'])
             now = json.load(open(f))['jobs']
             self.assertEqual((now['posts']['eval']['verdict'], now['posts']['eval']['catches']['wrong']), ('FAIL', 1))
+            self.assertEqual(C.main(['record', r, '--sets', self.sets, '--root', d]), 0)      # a corrected record restores the pass
+            self.assertEqual((json.load(open(f))['jobs']['posts']['eval']['verdict'], self.arm(json.load(open(r)), 'posts')['verdict']), ('PASS', 'PASS'))
+            m['jobs']['posts']['eval']['arm'] = 'baseline'                                    # the reference is the recorded pass
+            json.dump(m, open(f, 'w'))
+            C.main(['record', r, '--sets', self.sets, '--root', d, '--wrong', 'candidate:a|b2'])
+            self.assertEqual(json.load(open(f))['jobs']['posts']['eval']['verdict'], 'PASS')
+            m['jobs']['posts']['eval']['result'] = 'x/other.json'
+            json.dump(m, open(f, 'w'))
+            before = open(r).read()
+            self.assertEqual(C.main(['record', r, '--sets', self.sets, '--root', d]), 1)
+            self.assertEqual(open(r).read(), before)
             self.assertEqual(now['translations'], RM.load()['jobs']['translations'])
 
 

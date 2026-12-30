@@ -11,7 +11,7 @@ instructions reads the stored answers next to the known faults. No model call, n
         --wrong lists the catches that name neither the known fault nor another real one ("arm|case" for a post,
         "arm|case|segment" for a translation; the ids show prints). They stop counting: a candidate whose recall falls
         below the baseline's becomes FAIL, in the result file and in the branch's tools/review_models.json, so its routing
-        check fails. A baseline reused from earlier runs keeps its unchecked recall, which is the stricter comparison.
+        check fails. Run it again with the right ids to correct a mistake. Commit both files. A baseline reused from earlier runs keeps its unchecked recall, which is the stricter comparison.
 """
 import argparse, datetime as dt, json, os, sys
 
@@ -63,9 +63,13 @@ def record(d, sets, wrong):
     for a in sent:
         base = next(b for b in d['arms'] if b['job'] == a['job'] and b['arm'] == 'baseline')
         floor = (base.get('catches') or {}).get('recall', round(base['recall'], 3))
+        if 'run_verdict' not in a:   # what the run itself said, so a corrected record starts from it again
+            a['run_verdict'], a['run_why'] = a.get('verdict'), a.get('why') or []
+        if a['run_verdict']:
+            a['verdict'], a['why'] = a['run_verdict'], list(a['run_why'])
         if a is not base and a.get('verdict') == 'PASS' and a['catches']['recall'] < floor:
             a['verdict'] = 'FAIL'
-            a['why'] = (a.get('why') or []) + [f'recall {a["catches"]["recall"]:.2f} once wrong reasons are left out < baseline {floor:.2f}']
+            a['why'] += [f'recall {a["catches"]["recall"]:.2f} once wrong reasons are left out < baseline {floor:.2f}']
 
 
 def main(argv):
@@ -89,22 +93,27 @@ def main(argv):
     if not a.root:
         ap.error('record needs --root')
     record(d, a.sets, a.wrong)
-    with open(a.result, 'w', encoding='utf-8') as f:
-        json.dump(d, f, indent=1, ensure_ascii=False)
     p = os.path.join(a.root, 'tools', 'review_models.json')
     with open(p, encoding='utf-8') as f:
         m = json.load(f)
+    matched = 0
     for x in d['arms']:
         if not x.get('catches'):
             continue
         print(f'{x["job"]} {x["arm"]}: {x["catches"]["checked"]} catches checked, {len(x["catches"]["wrong"])} wrong, '
               f'recall {x["catches"]["recall"]:.2f}, {x.get("verdict", "reference")}')
         ev = m['jobs'][x['job']].get('eval') or {}
-        same = all(ev.get(k) == x.get(k) for k in ('model', 'effort', 'prompt_sha256', 'set_sha256'))
+        same = all(ev.get(k) == x.get(k) for k in ('arm', 'model', 'effort', 'prompt_sha256', 'set_sha256'))
         if same and os.path.basename(ev.get('result', '')) == os.path.basename(a.result):
             ev['catches'] = {k: (len(v) if k == 'wrong' else v) for k, v in x['catches'].items()}
-            if x.get('verdict') == 'FAIL':
-                ev['verdict'] = 'FAIL'
+            ev['verdict'] = 'FAIL' if x.get('verdict') == 'FAIL' else 'PASS'
+            matched += 1
+            print(f'  updated the recorded pass for {x["job"]}: {ev["verdict"]}')
+    if not matched:
+        print('No recorded pass from this result in --root (is the branch pulled after the eval run?). Nothing written.')
+        return 1
+    with open(a.result, 'w', encoding='utf-8') as f:
+        json.dump(d, f, indent=1, ensure_ascii=False)
     with open(p, 'w', encoding='utf-8') as f:
         f.write(json.dumps(m, ensure_ascii=False, indent=1) + '\n')
     return 0

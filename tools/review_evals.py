@@ -441,7 +441,7 @@ def stamp(per, cand_root, result_rel, date):
         j['model'], j['effort'] = r['model'], r['effort']
         j['eval_set'] = reg
         j['eval'] = {'model': r['model'], 'effort': r['effort'], 'prompt_sha256': r['prompt_sha256'], 'verdict': 'PASS',
-                     'date': date, 'result': result_rel, 'set': r['set'], 'set_sha256': r['set_sha256'], 'scoring': r['scoring'], 'recall': round(r['recall'], 3), 'false_rate': round(r['false_rate'], 4),
+                     'date': date, 'result': result_rel, 'arm': r['arm'], 'set': r['set'], 'set_sha256': r['set_sha256'], 'scoring': r['scoring'], 'recall': round(r['recall'], 3), 'false_rate': round(r['false_rate'], 4),
                      'baseline': {'model': base['model'], 'effort': base['effort'], 'recall': round(base['recall'], 3),
                                   'false_rate': round(base['false_rate'], 4)}}
         changed.append(f'{job} -> {r["model"]}/{r["effort"]}' + (' (reference)' if r is base else ''))
