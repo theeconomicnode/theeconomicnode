@@ -41,38 +41,58 @@ class WelcomeTest(unittest.TestCase):
         finally:
             w.explorer_live = orig
 
-    def test_first_run_is_baseline_only(self):
-        with tempfile.TemporaryDirectory() as d:
-            calls = []
-            subs = lambda since: [{'id': 'a'}, {'id': 'b'}]
-            w.run(d, False, dt.date(2026, 12, 17), subs, lambda i, e: calls.append(i), lambda s, b: {'id': 'E', 'status': 'imported'})
-            self.assertEqual(calls, [])
-            self.assertEqual(set(json.load(open(os.path.join(d, 'welcome', 'sent.json')))), {'a', 'b'})
-            subs2 = lambda since: [{'id': 'a'}, {'id': 'b'}, {'id': 'c'}]
-            w.run(d, False, dt.date(2026, 12, 18), subs2, lambda i, e: calls.append((i, e)), lambda s, b: {'id': 'E', 'status': 'imported'})
-            self.assertEqual(calls, [('c', 'E')])
-            w.run(d, False, dt.date(2026, 12, 18), subs2, lambda i, e: calls.append((i, e)), None)
-            self.assertEqual(len(calls), 1)
+    def go(self, d, ids, book, send=None, dry=False, save=None):
+        """One run against a pretend Buttondown whose notes live in `book`; returns the ids mailed."""
+        mailed = []
+        def keep(i, n):
+            book[i] = n
+            return n
+        w.run(d, dry, dt.date(2026, 12, 18), lambda since: [{'id': i} for i in ids], send or (lambda i, e: mailed.append(i)),
+              lambda s, b: {'id': 'E', 'status': 'imported'}, lambda i: book.get(i, ''), save or keep)
+        return mailed
 
-    def test_partial_failure_keeps_record(self):
+    def test_once_only_and_nothing_personal_saved(self):
+        with tempfile.TemporaryDirectory() as d:
+            book = {'sub_a': 'met at a talk'}
+            self.assertEqual(self.go(d, ['sub_a', 'sub_b'], book), ['sub_a', 'sub_b'])
+            self.assertEqual(self.go(d, ['sub_a', 'sub_b'], book), [])
+            self.assertTrue(book['sub_a'].startswith('met at a talk\n' + w.MARK))
+            self.assertEqual(os.listdir(os.path.join(d, 'welcome')), ['email.json'])
+            self.assertNotIn('sub_', open(os.path.join(d, 'welcome', 'email.json')).read())
+
+    def test_old_record_is_carried_over_then_deleted(self):
         with tempfile.TemporaryDirectory() as d:
             os.makedirs(os.path.join(d, 'welcome'))
-            json.dump({}, open(os.path.join(d, 'welcome', 'sent.json'), 'w'))
-            def send(i, e):
-                if i == 'y':
-                    raise RuntimeError('boom')
+            old = os.path.join(d, 'welcome', 'sent.json')
+            json.dump({'sub_a': {}}, open(old, 'w'))
+            book = {}
+            self.assertEqual(self.go(d, ['sub_a', 'sub_b'], book, dry=True), [])
+            self.assertTrue(os.path.isfile(old))
+            self.assertEqual(book, {})
+            self.assertEqual(self.go(d, ['sub_a', 'sub_b'], book), ['sub_b'])
+            self.assertFalse(os.path.isfile(old))
+            self.assertEqual(self.go(d, ['sub_a', 'sub_b'], book), [])
+
+    def test_mark_not_kept_sends_nothing(self):
+        with tempfile.TemporaryDirectory() as d:
+            sent = []
             with self.assertRaises(RuntimeError):
-                w.run(d, False, dt.date(2026, 12, 18), lambda since: [{'id': 'x'}, {'id': 'y'}], send,
-                      lambda s, b: {'id': 'E', 'status': 'imported'})
-            self.assertEqual(set(json.load(open(os.path.join(d, 'welcome', 'sent.json')))), {'x'})
+                self.go(d, ['sub_a'], {}, send=lambda i, e: sent.append(i), save=lambda i, n: '')
+            self.assertEqual(sent, [])
 
-    def test_dry_run_sends_nothing(self):
+    def test_failed_send_is_tried_again(self):
         with tempfile.TemporaryDirectory() as d:
-            os.makedirs(os.path.join(d, 'welcome'))
-            json.dump({}, open(os.path.join(d, 'welcome', 'sent.json'), 'w'))
-            calls = []
-            w.run(d, True, dt.date(2026, 12, 18), lambda since: [{'id': 'c'}], lambda i, e: calls.append(i))
-            self.assertEqual(calls, [])
+            book = {}
+            def boom(i, e):
+                raise RuntimeError('boom')
+            with self.assertRaises(RuntimeError):
+                self.go(d, ['sub_a'], book, send=boom)
+            self.assertEqual(self.go(d, ['sub_a'], book), ['sub_a'])
+
+    def test_errors_hide_ids_and_addresses(self):
+        t = w._private(f'{w.API}/subscribers/sub_123abc/emails/x: {{"detail":"jo.b@example.org (sub_9z) is blocked"}}')
+        for bad in ('sub_123abc', 'sub_9z', 'example.org', 'jo.b'):
+            self.assertNotIn(bad, t)
 
     def test_refuses_non_imported_status(self):
         with tempfile.TemporaryDirectory() as d:

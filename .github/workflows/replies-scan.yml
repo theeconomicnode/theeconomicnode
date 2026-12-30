@@ -3,6 +3,9 @@ name: "Replies: daily scan of replies, mentions and quotes"
 # posts sent to our Bluesky and Nostr accounts and saves them to the PRIVATE research repository (replies/inbox/). A
 # fresh scheduled session then drafts paste-ready replies into one spreadsheet for the founder. NOTHING IS POSTED, followed,
 # liked or marked as seen. Commenter handles are saved only in the private repository; this log prints counts only.
+# DO NOT switch on YouTube or X reading (YOUTUBE_API_KEY, X_REPLIES_ENABLED) until stored comments are cleaned up by a tool:
+# their rules ask for YouTube comments to be refreshed or deleted within 30 days, and for posts removed from X to be
+# deleted here within 24 hours. Both are off (legal audit L-04, December 30, 2026).
 # Started by the founder's PC dispatcher (GitHub's cron drops runs).
 on:
   schedule:
