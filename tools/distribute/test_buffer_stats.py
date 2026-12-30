@@ -49,6 +49,41 @@ class BufferNumbers(unittest.TestCase):
         self.assertTrue(recs[1]['buf']['unreported'])
         self.assertTrue(any('every number 0' in n for n in out['notes']))
 
+    def test_accepted_is_not_delivered(self):
+        import json, tempfile
+        recs = [rec('instagram', 1), rec('threads', 2), rec('tiktok', 3), rec('tiktok', 4), rec('threads', 5, days=30)]
+        gql = lambda q: {'data': {'p0': {'status': 'sent', 'externalLink': 'https://i/1'}, 'p1': {'status': 'error', 'error': {'message': 'token expired'}},
+                                  'p2': None, 'p3': {'status': 'sending'}, 'p4': {'status': 'sending'}}}
+        self.assertIn('status sentAt externalLink error { message }', buffer_stats.query_for(['a']))
+        now = dt.datetime(2026, 12, 31, 14, 30, tzinfo=dt.timezone.utc)
+        with tempfile.TemporaryDirectory() as d:
+            f = lambda r: os.path.join(d, 'posts', r['post'], r['platform'] + '.json')
+            for r in recs:
+                os.makedirs(os.path.dirname(f(r)))
+                with open(f(r), 'w') as fh: json.dump({'status': 'posted', 'ids': r['ids']}, fh)
+            load = lambda r: json.load(open(f(r)))
+            buffer_stats.collect(recs, gql=gql)
+            bad = buffer_stats.save_delivery(recs, d, now)
+            self.assertEqual([r['post'] for r in bad], ['p2', 'p4'])      # p5 went out minutes ago: still on its way
+            self.assertEqual([load(r).get('delivery', {}).get('state') for r in recs], ['delivered', 'failed', 'unknown', 'waiting', None])
+            self.assertTrue(all(load(r)['status'] == 'posted' for r in recs))      # nothing is ever queued again
+            first = load(recs[1])['delivery']['since']
+            buffer_stats.save_delivery(recs, d, now + dt.timedelta(days=7))
+            self.assertEqual(load(recs[1])['delivery']['since'], first)
+            buffer_stats.collect(recs[:1], gql=lambda q: {'data': {'p0': None}})      # Buffer dropped the post later
+            buffer_stats.save_delivery(recs[:1], d, now + dt.timedelta(days=99))
+            self.assertEqual(load(recs[0])['delivery']['state'], 'delivered')
+            buffer_stats.collect(recs[3:4], gql=lambda q: {'data': {'p0': None}})
+            buffer_stats.save_delivery(recs[3:4], d, now + dt.timedelta(days=99))
+            self.assertEqual(load(recs[3])['delivery']['state'], 'waiting')      # never quietly cleared
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'monitor'))
+            import daily_audit
+            items = daily_audit.check_delivery(d, now)
+            self.assertEqual(len(items), 3); self.assertIn("token expired", items[0])
+            self.assertEqual(daily_audit.check_delivery(d, now + dt.timedelta(days=9)), [i for i in items if 'p5' in i])
+        text = '\n'.join(buffer_stats.section(recs))
+        self.assertIn('NOT DELIVERED: p2 on threads (token expired)', text)
+
     def test_failure_is_a_note_not_a_crash(self):
         def boom(q):
             raise RuntimeError('401')

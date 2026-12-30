@@ -46,9 +46,51 @@ def _gql(query, env=os.environ):
 
 def query_for(ids):
     """One request for up to CHUNK posts, each under its own alias."""
-    parts = [f'p{i}: post(input: {{ id: {json.dumps(pid)} }}) {{ id metricsUpdatedAt metrics {{ type value unit }} }}'
+    parts = [f'p{i}: post(input: {{ id: {json.dumps(pid)} }}) {{ id status sentAt externalLink error {{ message }} metricsUpdatedAt metrics {{ type value unit }} }}'
              for i, pid in enumerate(ids)]
     return 'query { ' + ' '.join(parts) + ' }'
+
+
+# Buffer PostStatus (API reference, checked December 30, 2026): draft, error, needs_approval, scheduled, sending, sent.
+def delivery(p):
+    """What happened to a post Buffer accepted: delivered, failed, waiting, or unknown (Buffer no longer has it, or sent no
+    status). Accepting a post is not delivering it (outside audit, phase 4). Unknown is never treated as failed."""
+    s = str(p.get('status') or '')
+    out = {'state': {'sent': 'delivered', 'error': 'failed'}.get(s, 'waiting' if s else 'unknown'), 'status': s}
+    if p.get('externalLink'):
+        out['url'] = p['externalLink']
+    if (p.get('error') or {}).get('message'):
+        out['error'] = str(p['error']['message'])[:200]
+    return out
+
+
+def save_delivery(recs, state, now):
+    """Writes each answer into the post's own sent record (posts/<id>/<platform>.json) under "delivery", beside the publisher's
+    status, which is left alone: nothing here can cause a resend. "since" is when this state was first seen. Returns the
+    records that failed, or still wait a day after their slot."""
+    import datetime as dt
+    bad = []
+    for r in recs:
+        d = r.get('delivery')
+        if not d:
+            continue
+        path = os.path.join(state, 'posts', r['post'], r['platform'] + '.json')
+        with open(path, encoding='utf-8') as f:
+            rec = json.load(f)
+        old = rec.get('delivery') or {}
+        if d['state'] == 'unknown' and old.get('state'):
+            continue      # Buffer dropped the post, or answered in part: keep what it last said
+        if d['state'] == 'waiting' and now - r['scheduled'] < dt.timedelta(days=1):
+            continue      # still on its way
+        new = {**d, 'since': old['since'] if old.get('state') == d['state'] and old.get('since') else now.isoformat(timespec='seconds')}
+        if new != old:
+            rec['delivery'] = new
+            with open(path, 'w', encoding='utf-8') as f:
+                json.dump(rec, f, indent=2)
+                f.write('\n')
+        if d['state'] in ('failed', 'waiting'):
+            bad.append(r)
+    return bad
 
 
 def collect(recs, gql=None):
@@ -70,6 +112,7 @@ def collect(recs, gql=None):
             p = data.get(f'p{k}') or {}
             m = {x['type']: x['value'] for x in (p.get('metrics') or []) if x.get('type') and x.get('value') is not None}
             r['buf'] = {'metrics': m, 'updated': p.get('metricsUpdatedAt')}
+            r['delivery'] = delivery(p)
             if not m:
                 continue
             if not any(v for v in m.values()):
@@ -123,6 +166,13 @@ def section(recs, connected=True, extra=None):
             L.append(f'| [{r["post"]}]({r["urls"][0] if r["urls"] else ""}) | {r["platform"]} | {r["scheduled"]:%Y-%m-%d} | '
                      f'{first("views", "impressions")} | {g("reach")} | {first("reactions", "likes")} | {g("comments")} | '
                      f'{g("reposts")} | {g("saves")} | {g("shares")} | {g("averageTimeWatched")} |')
+    asked = [r for r in recs if r['platform'] in MIRRORS and r.get('delivery')]
+    if asked:
+        n = lambda s: sum(r['delivery']['state'] == s for r in asked)
+        L += ['', f'Delivery, as Buffer reports it for {len(asked)} post(s): {n("delivered")} delivered, {n("failed")} failed, '
+                  f'{n("waiting")} not sent yet, {n("unknown")} unknown.']
+        L += [f'- NOT DELIVERED: {r["post"]} on {r["platform"]} ({r["delivery"].get("error") or r["delivery"]["status"]})'
+              for r in asked if r['delivery']['state'] == 'failed']
     for n in (extra or {}).get('notes', []):
         L += ['', n]
     return L + ['']

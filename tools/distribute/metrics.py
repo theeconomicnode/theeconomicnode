@@ -317,6 +317,9 @@ def main(argv):
             if buf['asked'] and buf['failed'] == buf['asked']:
                 log('buffer: FAILED every request (key revoked or Buffer down?)')
                 ok = False
+            late = buffer_stats.save_delivery(mirrored, a.state, dt.datetime.now(dt.timezone.utc))
+            for r in late:
+                log(f'buffer: {r["post"]} on {r["platform"]} was accepted but not delivered ({r["delivery"]["status"]})')
             log(f'buffer: numbers for {sum(1 for r in mirrored if r.get("buf", {}).get("metrics"))} of {len(mirrored)} post(s)')
         except Exception as e:
             log(f'buffer: FAILED {type(e).__name__}: {e}')

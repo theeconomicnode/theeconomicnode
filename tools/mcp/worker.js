@@ -353,9 +353,11 @@ async function csvHeader(env, url) {
   const key = 'header:' + url, hit = memo.get(key);
   if (hit && Date.now() - hit.at < CACHE_SECONDS * 1000) return hit.value;
   const head = await readRange(env, url, 0, 16383);
-  const nl = head.indexOf(10);
+  // Lines starting with '#' above the header are notes (tools/reuse.py comment_lines): the header is the first line after them.
+  let from = 0, nl = head.indexOf(10);
+  while (nl >= 0 && head[from] === 35) { from = nl + 1; nl = head.indexOf(10, from); }
   if (nl < 0) throw new ToolError('The data file has no header line.');
-  const value = { columns: parseCsvLine(new TextDecoder().decode(head.subarray(0, nl)).replace(/\r$/, '')), end: nl + 1 };
+  const value = { columns: parseCsvLine(new TextDecoder().decode(head.subarray(from, nl)).replace(/\r$/, '')), end: nl + 1 };
   memo.set(key, { at: Date.now(), value });
   return value;
 }

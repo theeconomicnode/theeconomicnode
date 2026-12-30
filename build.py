@@ -1473,7 +1473,7 @@ def archive_links(entry):
     repo = 'https://github.com/' + S.get('repo', 'theeconomicnode/theeconomicnode')
     # /web/<url> opens the newest capture directly (the /web/*/ form is a capture calendar, which reads like a search page)
     return [('This page, on the Internet Archive', f'https://web.archive.org/web/{url}'),
-            ('The data download, on the Internet Archive', f'https://web.archive.org/web/{zip_url}'),
+            *([('The data download, on the Internet Archive', f'https://web.archive.org/web/{zip_url}')] if REUSE.download_files(ROOT, entry['slug']) else []),
             ('The code and data repository, on Software Heritage', f'https://archive.softwareheritage.org/browse/origin/?origin_url={repo}')]
 
 def literature_block(entry):
@@ -1981,7 +1981,7 @@ def _use_parts(entry):
     rec = CORPUS.study_record(ROOT, S, REG, entry)
     data = [d['contentUrl'] for d in rec.get('dataset', [])]
     dl = (f'<a href="{e(REUSE.download_url(S, entry, study_json(entry["slug"])))}" download>Download the data</a>'
-          + (f' <span class="muted">+{len(data) - 1} more in layer 3</span>' if len(data) > 1 else '')) if data else None
+          + (f' <span class="muted">+{len(data) - 1} more in layer 3</span>' if len(data) > 1 else '')) if REUSE.download_files(ROOT, entry['slug']) else None
     return url, rec, dl, f'<a href="{url}press.md">Reuse package</a>'
 
 def use_bar(entry, has_embeds):
@@ -2563,7 +2563,8 @@ def data_page():
                 + (f'<p><strong>What is measured.</strong> {e(sj["unit"])}</p>' if sj.get('unit') else '')
                 + (f'<p><strong>Period.</strong> {e(USD.rewrite(sj["period"]))}</p>' if sj.get('period') else '')
                 + '<ul>' + ''.join(f'<li><a href="/research/{slug}/{f}"><code>{e(f.split("/")[-1])}</code></a></li>' for f in packed + tables) + '</ul>'
-                + f'<p class="data-links">Column notes: <a href="/research/{slug}/data/README.md">data README</a>.</p></section>')
+                + '<p class="data-links">' + (f'<!--en-only-->All files: <a href="{REUSE.download_url(S, st, sj)}" download>download (ZIP)</a>. <!--/en-only-->' if REUSE.download_files(ROOT, slug) else '')
+                + f'Column notes: <a href="/research/{slug}/data/README.md">data README</a>.</p></section>')
             items.append((f'{b}/research/{slug}/#dataset', st['title']))
             continue
         csvs = REUSE.plain_first(ROOT, slug, csvs)   # the example code opens csvs[0] with a plain reader: a file with no '#' note lines
