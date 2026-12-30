@@ -994,8 +994,8 @@
   },
   {
    "kind": "text",
-   "en": "Download: <a href=\"/methods/timestamps/freezes.csv\" download>freezes.csv</a> (every freeze) · <a href=\"/methods/timestamps/ledger.csv\" download>ledger.csv</a> (attested proofs only). A study's materials page gives its protocol's SHA-256, so each row can be matched to the study it belongs to once that study is published. <a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we timestamp our tests</a>.",
-   "tr": "다운로드: <a href=\"/methods/timestamps/freezes.csv\" download>freezes.csv</a>(모든 동결) · <a href=\"/methods/timestamps/ledger.csv\" download>ledger.csv</a>(확인된 증명만). 연구의 자료 페이지에는 그 프로토콜의 SHA-256이 있으므로, 연구가 발행되면 각 행을 해당 연구와 맞춰 볼 수 있습니다. <a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we timestamp our tests</a> [우리가 테스트에 타임스탬프를 찍는 이유]."
+   "en": "Download: <a href=\"/methods/timestamps/freezes.csv\" download>freezes.csv</a> (every plan listed here) · <a href=\"/methods/timestamps/ledger.csv\" download>ledger.csv</a> (attested proofs only). A study's materials page gives its protocol's SHA-256, so each row can be matched to the study it belongs to once that study is published. <a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we timestamp our tests</a>.",
+   "tr": "다운로드: <a href=\"/methods/timestamps/freezes.csv\" download>freezes.csv</a>(여기에 나온 모든 계획) · <a href=\"/methods/timestamps/ledger.csv\" download>ledger.csv</a>(확인된 증명만). 연구의 자료 페이지에는 그 프로토콜의 SHA-256이 있으므로, 연구가 발행되면 각 행을 해당 연구와 맞춰 볼 수 있습니다. <a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we timestamp our tests</a> [우리가 테스트에 타임스탬프를 찍는 이유]."
   },
   {
    "kind": "text",
@@ -1029,8 +1029,18 @@
   },
   {
    "kind": "text",
-   "en": "When a study is published, its package carries the frozen protocol (<code>protocol/protocol.md</code>) and its proof, and <code>study.json</code> gives the same SHA-256. For a batch frozen as a manifest, the published manifest lists each file&#x27;s hash. Anyone can check the match:",
-   "tr": "연구가 발행되면 그 패키지에 동결된 프로토콜(<code>protocol/protocol.md</code>)과 그 증명이 들어 있고, <code>study.json</code>에 같은 SHA-256이 적혀 있습니다. 목록(manifest) 형태로 동결한 묶음은 발행된 목록에 각 파일의 해시가 나와 있습니다. 일치 여부는 누구나 확인할 수 있습니다. 확인 방법:"
+   "en": "When a study is published, its package carries the frozen protocol (<code>protocol/protocol.md</code>) and its proof, and <code>study.json</code> gives the same SHA-256. Most plans were frozen together with other files. Then the ledger&#x27;s hash and the proof belong to the manifest, a list of each file&#x27;s hash, and <code>study.json</code> names it (<code>protocol.manifest</code>). In that case <code>protocol.md.ots</code> is a copy of the manifest&#x27;s proof and does not match <code>protocol.md</code> by itself.",
+   "tr": "연구가 발행되면 그 패키지에 동결된 프로토콜(<code>protocol/protocol.md</code>)과 그 증명이 들어 있고, <code>study.json</code>에 같은 SHA-256이 적혀 있습니다. 대부분의 계획은 다른 파일들과 함께 동결되었습니다. 이 경우 기록에 있는 해시와 증명은 각 파일의 해시를 담은 목록(manifest)의 것이며, <code>study.json</code>에 그 이름이 적혀 있습니다(<code>protocol.manifest</code>). 이때 <code>protocol.md.ots</code>는 목록 증명의 사본이며, 그 자체로는 <code>protocol.md</code>와 일치하지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "A plan stamped on its own:",
+   "tr": "단독으로 타임스탬프를 찍은 계획:"
+  },
+  {
+   "kind": "text",
+   "en": "A plan stamped through a manifest (use the name the study&#x27;s materials page gives):",
+   "tr": "목록(manifest)을 통해 타임스탬프를 찍은 계획(연구의 자료 페이지에 나온 이름을 사용하세요):"
   },
   {
    "kind": "text",

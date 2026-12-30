@@ -371,9 +371,10 @@ def freeze_rows():
 
 def study_trust(x):
     """One study's trust record, read from the files that hold it (generated trust statements, founder decision Dec 13,
-    2026): its protocol's row in protocol-ledger/freezes.csv (stamp_vs_run, block), held_out from studies.json, and the
+    2026): its protocol's row in protocol-ledger/freezes.csv (stamp_vs_run, block), the plan and data of its main test in
+    scoreboard.json (the public track record; held_out in studies.json until the study has an entry there), and the
     reviews listed in its study.json. Nothing here is typed by hand, so the public statements cannot drift from the record."""
-    sj = study_json(x['slug']); p = sj.get('protocol') or {}; rows = freeze_rows()
+    sj = study_json(x['slug']); p = sj.get('protocol') or {}; rows = freeze_rows(); board = track_record(x['slug'], rows)
     shas = [p.get('sha256'), (p.get('amendment') or {}).get('sha256'), p.get('manifest_sha256')]
     # An amendment frozen for the same run counts too (a manifest with its own proof in the protocol folder), so one
     # stamped late is never left out of the statement. A separate later run (a sensitivity check) does not count.
@@ -386,14 +387,22 @@ def study_trust(x):
     hits = [rows[h] for h in dict.fromkeys(shas) if h and h in rows]
     status = 'unrecorded'
     if hits:
-        kinds = {r['stamp_vs_run'] for r in hits}
+        kinds = {r['stamp_vs_run'] for r in hits} | ({board['stamp']} if board.get('stamp') else set())
         status = 'before' if kinds == {'before'} else next(k for k in ('after', 'during', 'unknown', 'before') if k in kinds)
     revs = sj.get('reviews') or []
     fams = sorted({('Claude' if 'claude' in (r.get('model') or '').lower() else 'GPT' if 'gpt' in (r.get('model') or '').lower()
                     else (r.get('model') or 'unknown')) for r in revs if not r.get('human')})
     return {'title': x['title'], 'slug': x['slug'], 'stamp': status, 'pending': any(not r.get('bitcoin_block') for r in hits),
-            'held_out': x.get('held_out'), 'ai_reviews': sum(1 for r in revs if not r.get('human')),
+            'held_out': board.get('new_data', x.get('held_out')), 'ai_reviews': sum(1 for r in revs if not r.get('human')),
             'human_reviews': sum(1 for r in revs if r.get('human')), 'families': fams, 'doi': x.get('doi')}
+
+def track_record(slug, rows):
+    """A study's main test as the public track record has it (scoreboard.json studies): was its plan stamped before the run,
+    and were its data kept out of our exploring (fresh or holdout)? A second or later test of the study is not counted here."""
+    s = (json.load(open(os.path.join(ROOT, 'scoreboard.json'), encoding='utf-8')).get('studies') or {}).get(slug)
+    if not s: return {}
+    row = next((r for h, r in rows.items() if s.get('freeze') and h.startswith(s['freeze'])), {})
+    return {'stamp': row.get('stamp_vs_run'), 'new_data': s.get('data') in ('fresh', 'holdout')}
 
 def trust_summary():
     """Homepage, "How we work": how many studies were timestamped on Bitcoin before their run, and whether any test used
@@ -401,15 +410,15 @@ def trust_summary():
     t = [study_trust(x) for x in published_studies()]
     if not t: return ''
     n, k = len(t), sum(1 for r in t if r['stamp'] == 'before')
-    if k == n: a = 'Every study\'s rules were also timestamped on Bitcoin before its run'
-    elif k == 0: a = 'No study\'s rules have yet been timestamped on Bitcoin before its run'
-    elif n == 2 and k == 1: a = 'Only one of our two studies had its rules timestamped on Bitcoin before its run'
-    else: a = f'Only {_n(k)} of our {_n(n)} studies had their rules timestamped on Bitcoin before the run'
+    # each study is counted once, by its main test; later tests of the same study are on the track record
+    if k == n: a = 'In every study, the rules of the main test were also timestamped on Bitcoin before it ran'
+    elif k == 0: a = 'In no study yet were the rules of the main test timestamped on Bitcoin before it ran'
+    else: a = f'In {_n(k)} of our {_n(n)} studies, the rules of the main test were timestamped on Bitcoin before it ran'
     h = [r for r in t if r['held_out']]
     if any(r['held_out'] is None for r in t): b = ''
-    elif not h: b = ', and so far every study has tested its rules on data we had already explored'
-    else: b = f', and {_n(len(h))} of our {_n(n)} studies tested {"its" if len(h) == 1 else "their"} rules on held-out data'
-    return a + b + ' (<a href="/methods/timestamps/">the dated record</a>).'
+    elif not h: b = '. So far every main test used data we had already explored'
+    else: b = f'. In {_n(len(h))}, that test used data we had kept out of our exploring'
+    return a + b + ' (<a href="/track-record/">our track record</a>).'
 
 def not_yet_in_place():
     """About, "Where things stand": what is not yet in place, derived from the records where it can be (timestamps,
@@ -417,8 +426,8 @@ def not_yet_in_place():
     t = [study_trust(x) for x in published_studies()]; n = len(t); items = []
     k = sum(1 for r in t if r['stamp'] == 'before')
     if t and k < n:
-        items.append('a Bitcoin timestamp made before the run for every published study (' +
-                     (f'only {_n(k)} of our {_n(n)} studies {"has" if k == 1 else "have"} one' if k else 'none has one yet') +
+        items.append('a Bitcoin timestamp made before the main test of every published study (' +
+                     (f'we can show one for only {_n(k)} of our {_n(n)} studies' if k else 'none has one yet') +
                      '; from December 13, 2026 a run cannot start without one)')
     if t and not any(r['held_out'] for r in t) and all(r['held_out'] is not None for r in t):
         items.append('a test on held-out data')
@@ -1076,6 +1085,26 @@ MATERIAL_GROUPS = [('data', 'Data', 'Aggregate data (CC0 1.0). Column notes are 
                    ('exploratory', 'Exploratory checks', 'Checks run after the result, with their scripts and tables. None can change the research outcome.'),
                    ('', 'Citation and license', 'Citation files, deposit metadata and the license.')]
 
+def rebuild_scope():
+    """What each study's rebuild script does (site.json rebuild_scope): recalculate its tests from the published tables, or
+    only redraw the saved results (credibility audit, Dec 30, 2026). build.py --check wants a line for every study."""
+    r = S.get('rebuild_scope') or {}; kinds = r.get('kinds') or {}
+    return {slug: kinds.get(k, k) for slug, k in (r.get('studies') or {}).items()}
+
+def stamp_check(sj):
+    """How to check the main plan's Bitcoin timestamp: which file the proof covers. A plan frozen with others is stamped
+    through a list of fingerprints, so checking the proof against protocol.md itself fails."""
+    p = sj.get('protocol') or {}; e = html.escape
+    if not p.get('file'): return ''
+    if not p.get('manifest'):
+        return ('The plan and its Bitcoin proof. To check: <code>ots verify protocol.md.ots</code>. '
+                '<a href="/methods/notes/why-we-timestamp-protocols/">What the proof shows</a>.')
+    m = os.path.basename(p['manifest'])
+    return (f'The plan and its Bitcoin proof. The timestamp covers <code>{e(m)}</code>, a list of the fingerprints of the files we froze together. '
+            f'To check: run <code>ots verify {e(m)}.ots</code>, then <code>sha256sum protocol.md</code>, and look for that fingerprint in the list. '
+            'The file <code>protocol.md.ots</code> is a copy of the list\'s proof, so it does not match <code>protocol.md</code> on its own. '
+            '<a href="/methods/notes/why-we-timestamp-protocols/">What the proof shows</a>.')
+
 EXTRACTION = os.path.join(ROOT, 'extraction')
 
 def extraction_files():
@@ -1142,7 +1171,7 @@ def timestamps_body():
             '<div class="tblwrap" tabindex="0"><table><thead><tr><th>SHA-256</th><th>Frozen (internal, UTC)</th><th>First run (UTC)</th>'
             '<th>Bitcoin block</th><th>Block time (UTC)</th><th>Bitcoin timestamp</th><th>Proof</th><th>Note</th></tr></thead>'
             f'<tbody>{body}</tbody></table></div>'
-            '<p>Download: <a href="/methods/timestamps/freezes.csv" download>freezes.csv</a> (every freeze) · '
+            '<p>Download: <a href="/methods/timestamps/freezes.csv" download>freezes.csv</a> (every plan listed here) · '
             '<a href="/methods/timestamps/ledger.csv" download>ledger.csv</a> (attested proofs only). '
             'A study\'s materials page gives its protocol\'s SHA-256, so each row can be matched to the study it belongs to once that study is published. '
             '<a href="/methods/notes/why-we-timestamp-protocols/">Why we timestamp our tests</a>.</p>' + md_html(rules))
@@ -1183,6 +1212,8 @@ def materials_pages(entry):
                               f'<p class="muted"><a href="{base}{f}">Plain text</a></p>' + md_html(open(os.path.join(src, f), encoding='utf-8').read())))
                 extra = f' <a href="{rp}">Read</a> ·'
             lis.append(f'<li><code>{html.escape(f)}</code> ·{extra} <a href="{base}{f}" download>Download</a> <span class="muted">({human})</span></li>')
+        if key == 'protocol': note = stamp_check(sj_full) or note
+        if key == 'code' and slug in rebuild_scope(): note += ' ' + html.escape(rebuild_scope()[slug])
         groups.append(f'<h2 id="{key or "citation"}">{title}</h2><p>{note}</p><ul>' + ''.join(lis) + '</ul>')
     xh = study_scan_sha(slug); xf = extraction_files().get(xh) if xh else None
     if xf:
@@ -3408,10 +3439,11 @@ def check_claim_block(entry, sj=None):
         return e(long_date(d)) + (f', {e(t[:5])}' if t else '') + ' UTC'
     rows = []
     if pr.get('file'):
-        led = _ledger_row(pr.get('sha256')); stamp = pr.get('timestamped_utc') or (led or {}).get('block_time_utc')
+        led = _ledger_row(pr.get('sha256')) or _ledger_row(pr.get('manifest_sha256'))      # a plan frozen in a batch is stamped through the list that holds its fingerprint
+        stamp = pr.get('timestamped_utc') or (led or {}).get('block_time_utc')
         if stamp:
             rows.append(kv('Bitcoin timestamp of the plan', when(stamp)))
-            rel = {'before': 'Before the first test run', 'after': 'After the first test run'}.get((led or {}).get('stamp_vs_run'))
+            rel = {'before': 'Before the first test run', 'after': 'After the first test run'}.get(study_trust(entry)['stamp'])
             if rel: rows.append(f'<dt>Timestamp compared with the first test run</dt><dd>{rel}</dd>')
         elif pr.get('timestamp_note'):
             rows.append(kv('Bitcoin timestamp of the plan', e(pr['timestamp_note'].strip())))
@@ -4790,6 +4822,8 @@ def check():
             m = f'{os.path.basename(os.path.dirname(sd))}: outcome label: {msg}'
             if lvl == 'FAIL': bad.append(m)
             else: print('WARNING: ' + m)
+    for x in published_studies():
+        if x['slug'] not in rebuild_scope(): print(f'WARNING: {x["slug"]}: no rebuild_scope line in site.json (does its rebuild script recalculate the tests or redraw saved results?)')
     # Calendar words (founder, December 28, 2026; tools/calendar_words.py): "now", "lately", "last year" need a named period.
     import calendar_words
     for h in calendar_words.scan(ROOT):

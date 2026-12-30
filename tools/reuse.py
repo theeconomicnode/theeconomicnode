@@ -372,8 +372,7 @@ def finding_statuses(root, reg, slug):
 # Wording: founder, December 12, 2026. A prediction fixed in advance does not by itself mean the test was blind to
 # earlier exploration; each study states that separately.
 EVIDENCE = {'confirmatory': 'a pre-specified check: tested against a prediction and decision rules fixed before the run. Not a held-out '
-                            'confirmation unless the study says its data were held out; for every study published so far, the data '
-                            'had already been explored',
+                            'confirmation unless the study says its data were held out',
             'exploratory': 'noticed or investigated without that prior confirmation design',
             'interpretive': 'a reading of what the results mean; not itself a statistical test'}
 
@@ -400,6 +399,7 @@ def method_summary(sj, url):
     m = {'outcome': sj.get('outcome'), 'claimType': sj.get('claim_type'),
          'protocol': f'{url}protocol/protocol.md' if pr.get('file') and url else None,
          'protocolTimestamped': pr.get('timestamped_utc'), 'protocolSha256': pr.get('sha256'),
+         'protocolTimestampCovers': f'{url}{pr["manifest"]}' if pr.get('manifest') and url else None,      # a list that holds the plan's fingerprint
          'amendment': f'{url}{pr["amendment"]["file"]}' if (pr.get('amendment') or {}).get('file') and url else None,
          'blockRange': pv.get('block_range'), 'dataSource': 'Bitcoin Core full node (public ledger), aggregates only' if pv.get('core_version') else None,
          'evidenceKinds': EVIDENCE}

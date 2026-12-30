@@ -19,6 +19,14 @@ import base64, html, json, os, re
 
 
 
+def stamped_file(p, url):
+    """Which file the Bitcoin proof covers. A plan frozen with others is stamped through a list of fingerprints (its manifest),
+    and then a check of the proof against protocol.md itself fails (credibility audit, Dec 30, 2026)."""
+    f = p.get('manifest') or 'protocol/protocol.md'; name = f.rsplit('/', 1)[1]
+    how = f'ots verify {name}.ots' + ('' if f == 'protocol/protocol.md' else f'; then sha256sum protocol.md, and find that fingerprint in {name}')
+    return {'proof': f'{url}{f}.ots', 'proofCovers': url + f, 'proofCoversSha256': p.get('manifest_sha256') if p.get('manifest') else p.get('sha256'), 'howToCheck': how}
+
+
 def _published(reg):
     return [s for s in reg['studies'] if s.get('published') and s.get('date')]
 
@@ -59,7 +67,7 @@ def study_record(root, site, reg, s):
                         for c in sj.get('connections') or []] or None,
         'addresses': sj.get('addresses'),
         'protocol': ({'url': url + 'protocol/protocol.md', 'sha256': (sj.get('protocol') or {}).get('sha256'),
-                      'timestamped': (sj.get('protocol') or {}).get('timestamped_utc'), 'proof': url + 'protocol/protocol.md.ots'}
+                      'timestamped': (sj.get('protocol') or {}).get('timestamped_utc'), **stamped_file(sj['protocol'], url)}
                      if sj.get('protocol') else None),
         'dataset': [{'@type': 'Dataset', 'name': f, 'contentUrl': f'{url}data/{f}', 'encodingFormat': 'text/csv',
                      'license': 'https://creativecommons.org/publicdomain/zero/1.0/'} for f in _files(root, s['slug'], 'data', '.csv')],
