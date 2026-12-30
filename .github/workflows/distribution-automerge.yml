@@ -42,6 +42,7 @@ jobs:
       - name: Merge post-only pull requests that are ready
         env:
           BOT_GITHUB_TOKEN: ${{ secrets.BOT_GITHUB_TOKEN }}
+          REVIEW_STAMP_KEY: ${{ secrets.OPENAI_TRANSLATION_KEY }}   # only to check who wrote a review (review_stamp.py); no call is made
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           git config user.name "github-actions[bot]"

@@ -294,6 +294,7 @@ def submit_batch(TR, key, system, requests, bsha):
                                                       'completion_window': '24h'}).encode(), {'Content-Type': 'application/json'})
     state = {'batch': res['id'], 'submitted': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'),
              'brief_sha256': bsha, 'items': items}
+    STAMP.seal(state)
     with open(STATE, 'w', encoding='utf-8') as fh:
         fh.write(json.dumps(state, ensure_ascii=False, indent=1) + '\n')
     print(f'Submitted {sum(len(i["posts"]) for i in items)} post review(s) in {len(items)} request(s) as batch {res["id"]}.')
@@ -308,6 +309,10 @@ def collect(TR, key):
         print('No key; cannot collect.')
         return False
     st = json.load(open(STATE, encoding='utf-8'))
+    if not STAMP.sealed(st):     # edited on the branch, or from before December 30, 2026
+        os.remove(STATE)
+        print(f'Batch {st.get("batch")}: its note was not written by this job, so its results are not used; its posts are sent again.')
+        return True
     b = TR.api(key, 'GET', f'/batches/{st["batch"]}')
     if b['status'] in ('validating', 'in_progress', 'finalizing'):
         print(f'Batch {st["batch"]}: {b["status"]} (submitted {st["submitted"]}).')

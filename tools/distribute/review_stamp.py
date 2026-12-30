@@ -53,10 +53,33 @@ def genuine(rec, env=os.environ):
     """True when the review job wrote this record: its stamp matches, or it is on the closed list of older reviews."""
     if not isinstance(rec, dict):
         return False
-    if hashlib.sha256(core(rec)).hexdigest() in before():
-        return True
+    try:
+        text = core(rec)
+    except (UnicodeError, TypeError, ValueError):       # an unreadable record is not one of ours; it must not stop the run
+        return False
+    return hashlib.sha256(text).hexdigest() in before() or matches(rec.get('stamp'), text, env)
+
+
+def matches(stamp_, text, env=os.environ):
     k = key(env)
-    return bool(k) and hmac.compare_digest(str(rec.get('stamp') or ''), hmac.new(k, core(rec), hashlib.sha256).hexdigest())
+    return bool(k) and isinstance(stamp_, str) and hmac.compare_digest(
+        stamp_.encode('utf-8', 'replace'), hmac.new(k, text, hashlib.sha256).hexdigest().encode())
+
+
+def _state(st):
+    return b'batch\0' + json.dumps({k: v for k, v in st.items() if k != 'stamp'}, sort_keys=True).encode()
+
+
+def seal(st, env=os.environ):
+    """Stamps the note of a batch that is out (_review_batch.json): it says which text each answer belongs to."""
+    k = key(env)
+    if k:
+        st['stamp'] = hmac.new(k, _state(st), hashlib.sha256).hexdigest()
+    return st
+
+
+def sealed(st, env=os.environ):
+    return matches(st.get('stamp'), _state(st), env)
 
 
 if __name__ == '__main__':

@@ -17,7 +17,7 @@ A pull request is merged only when ALL of these hold:
   5. On the merge result: check.py passes (no critical outside-review finding open, no pending review batch, slots and
      releases valid) and bank.py check passes.
   6. Every changed post that is within the review window (postqueue.REVIEW_WINDOW_DAYS) has an outside review of its
-     exact current text. Posts further out may merge unreviewed: the nightly just-in-time review covers them on main,
+     exact current text, written by the review job (review_stamp.py). Posts further out may merge unreviewed: the nightly just-in-time review covers them on main,
      and publish.py never sends a post without a review of its current text.
 It merges with the head commit pinned (a push after the checks cancels the merge), as a squash, with BOT_GITHUB_TOKEN,
 so the merge is by an approver (publish.py) and the push to main starts the usual workflows. Majors and minors never
@@ -29,6 +29,9 @@ import argparse, importlib.util, json, os, re, subprocess, sys, tempfile, urllib
 POST_PATHS = ('distribution/queue/', 'distribution/bank/', 'distribution/reviews/', 'distribution/held/', 'distribution/media/')
 BAD_CONCLUSIONS = {'failure', 'cancelled', 'timed_out', 'action_required', 'startup_failure', 'stale'}
 HOLD_LABELS = {'hold', 'do-not-merge', 'wip'}
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import review_stamp  # noqa: E402  main's copy, with main's list of older reviews
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
@@ -108,8 +111,10 @@ def unreviewed_in_window(worktree, changed):
     out = []
     for p in posts:
         if os.path.normpath(p.dir) in {os.path.normpath(d) for d in dirs} and pq.needs_review(p) \
-                and pq.in_review_window(p) and pq.current_review(p)[1] is None:
-            out.append(p.id)
+                and pq.in_review_window(p):
+            rec = pq.current_review(p)[1]
+            if rec is None or (review_stamp.key() and not review_stamp.genuine(rec)):
+                out.append(p.id)
     return out
 
 
@@ -144,7 +149,8 @@ def local_checks(number, files, head):
     """(ok, reason) for rules 5 and 6, on the merge result of the pull request."""
     work = tempfile.mkdtemp(prefix=f'pr{number}-')
     try:
-        subprocess.run(['git', 'fetch', '-q', 'origin', f'+refs/pull/{number}/merge:refs/remotes/pr/{number}'],
+        subprocess.run(['git', 'fetch', '-q', 'origin', f'+refs/pull/{number}/merge:refs/remotes/pr/{number}',
+                        '+refs/heads/main:refs/remotes/origin/main'],
                        cwd=ROOT, check=True)
         why = merge_problem(f'refs/remotes/pr/{number}', head)
         if why:

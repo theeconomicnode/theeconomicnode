@@ -82,18 +82,12 @@ jobs:
               if [ -n "$ONLY" ] && [ "$br" != "$ONLY" ]; then continue; fi
               git fetch -q origin main "$br" "$base" && git checkout -q -f -B "$br" "origin/$br"
               if [ "$2" = pending ] && [ ! -f distribution/queue/_review_batch.json ]; then continue; fi
-              if git diff --quiet "origin/$base...HEAD" -- distribution/queue tools/distribute/brief-posts.md; then continue; fi
+              if git diff --quiet "origin/$base...HEAD" -- distribution/queue; then continue; fi
               echo "::group::$br"
               # Security audit SEC-01 (December 30, 2026): this step holds the OpenAI key, so a waiting branch is text to read,
-              # never code to run. The tools and the top folder's Python files come from main; from the branch, only the reviewer's brief and
-              # model table are used when the branch changes them. Never committed: only distribution/queue is added.
-              if git ls-tree -r HEAD | grep -q '^120000'; then
-                echo "::error::$br holds a file link, which could point at a file outside the repository: not reviewed"; fail=1; echo "::endgroup::"; continue
-              fi
-              git restore --source=origin/main --worktree -- tools ':(glob)*.py'
-              for f in tools/distribute/brief-posts.md tools/review_models.json; do
-                git diff --quiet "origin/$base...HEAD" -- "$f" || git checkout -q HEAD -- "$f" || true
-              done
+              # never code to run, and the reviewer's brief, guides and model come from main too (review-evals.yml is where a
+              # changed brief is tested). Never committed: only distribution/queue is added.
+              if ! git show origin/main:tools/trusted_tools.sh | bash; then fail=1; git reset -q --hard; echo "::endgroup::"; continue; fi
               # the rounds a post had on main count here too; never committed on this branch
               saved_reviews
               if python3 tools/distribute/review_posts.py --max 12 --window "${WINDOW_DAYS:-8}" --changed-since "origin/$base" $1; then :; else fail=1; fi
