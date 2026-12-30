@@ -18,6 +18,10 @@ name: Translation review
 #   night after the last edit. A manual submit sends at once (settle_hours 0) for urgent and release-day pages.
 # - Hourly: for every open pull request with a pending batch (any branch), collect the results and commit
 #   review-<lang>.json/.md to the branch. Collecting is free; batches are already paid for.
+# - Monthly budget guard (founder, Dec 30, 2026, from January 2027): the nightly run may spend only what is left of the translation
+#   budget (tools/translate/spend_guard.py: $100 ceiling in total minus a reserve for posts, PC bundles and evals) divided by the
+#   nights left in the month; study pages go first within a branch, the rest waits for a later night. If the guard cannot read
+#   the records it sends nothing that night. An urgent manual submit is not limited.
 # - Manual run (workflow_dispatch): collect only, unless the input submit is true.
 # Commits made here with GITHUB_TOKEN do not start new runs, so it cannot loop. The key is a separate OpenAI project
 # key with a hard monthly budget (secret OPENAI_TRANSLATION_KEY).
@@ -71,7 +75,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Test the translation tools (no network)
-        run: python3 -m unittest tools/translate/test_translate.py -v
+        run: python3 -m unittest tools/translate/test_translate.py tools/translate/test_spend_guard.py -v
       - name: Mechanical check (numbers, links, formatting, missing or stale text)
         run: python3 tools/translate/translate.py check --base "origin/${{ github.base_ref }}"
       - name: English-edit guard (which translations this branch would take offline, and the rough review cost)
@@ -110,6 +114,15 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           echo "Submit new batches in this run: $SUBMIT"
+          # monthly budget guard: only the scheduled nightly run is limited (an urgent manual submit is not); it starts with January 2027
+          ALLOW=""
+          if [ "${{ github.event_name }}" = schedule ] && [ "$SUBMIT" = true ]; then
+            git fetch -q origin main
+            python3 tools/translate/spend_guard.py status || true
+            # if the guard cannot read the records, send nothing tonight rather than send without a limit
+            ALLOW=$(python3 tools/translate/spend_guard.py allowance) || ALLOW=0.00
+            case "$ALLOW" in none) ALLOW="" ;; esac
+          fi
           for br in $(gh api "repos/${{ github.repository }}/pulls?state=open&per_page=100" \
                       --jq '.[] | select(.head.repo.full_name == "${{ github.repository }}") | .head.ref'); do
             git fetch -q origin "$br" && git checkout -q -f -B "$br" FETCH_HEAD
@@ -131,6 +144,11 @@ jobs:
                   fi
                   SPENT=$(awk -v s="${SPENT:-0}" '/^DIRECT_SPEND/{s+=$2} END{printf "%.2f", s}' /tmp/direct.log)
                   echo "Direct spend so far in this run: \$$SPENT of \$$MAX_USD"
+                elif [ -n "$ALLOW" ]; then
+                  # nightly budget guard (founder, Dec 30, 2026): about $ALLOW of reviews tonight in total, the rest waits for a later night
+                  python3 tools/translate/review.py submit --changed-since origin/main --settle-hours "$SETTLE" --budget-usd "$ALLOW" $EXTRA $WHOLE | tee /tmp/budget.log || true
+                  ALLOW=$(awk -v a="$ALLOW" '/^BUDGET_SPEND/{a-=$2} END{printf "%.2f", (a<0?0:a)}' /tmp/budget.log)
+                  echo "Budget left for tonight: \$$ALLOW"
                 else
                   python3 tools/translate/review.py submit --changed-since origin/main --settle-hours "$SETTLE" $EXTRA $WHOLE
                 fi
