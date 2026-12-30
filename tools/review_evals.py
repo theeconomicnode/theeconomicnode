@@ -6,9 +6,9 @@ different reasoning effort or a changed reviewer prompt may replace the current 
 The set lives in the private research repository, evals/reviewers/<version>/ (built once from real past cases by its
 tools/evals/build_reviewer_evals.py; README there). Runs in .github/workflows/review-evals.yml; by hand:
 
-  OPENAI_API_KEY=... python3 tools/review_evals.py --set <research>/evals/reviewers/v1 --job posts \\
+  OPENAI_API_KEY=... python3 tools/review_evals.py --sets <research>/evals/reviewers --job posts \\
       --candidate-root <checkout of the branch to test> [--models gpt-6-luna,gpt-6.1-terra] --out <research>/evals/reviewers/results
-  python3 tools/review_evals.py --set ... --job both --dry-run      cost estimate only, nothing sent
+  python3 tools/review_evals.py --sets ... --job both --dry-run     cost estimate only, nothing sent
 
 Arms: "baseline" = this checkout's routing (tools/review_models.json) and prompts, i.e. main; one candidate arm per
 --models entry (or, without --models, the candidate checkout's own routing), each with the candidate checkout's prompts.
@@ -20,7 +20,14 @@ Cost savers (founder, Dec 20, 2026: evals were $13.7 of the $105.7 billed Dec 10
   baseline reuse    when --out holds earlier results for the same job, model, effort, prompt hash and eval set, the
                     baseline arm is not sent again: its scores are the mean of those earlier baseline runs (the reference
                     is then steadier than one run, since one sol baseline scored recall 0.70 to 0.80 on the same cases).
-                    Pass --fresh-baseline to send it anyway (e.g. after the eval set or the scoring changes).
+                    Pass --fresh-baseline to send it anyway.
+
+Evidence identity (founder, Dec 30, 2026, outside assurance audit): each job names its current set and that set's hash in
+tools/review_models.json ("eval_set"). A run uses that set unless --set names another, stops when the files differ from the
+hash, and records set, hash and scoring version (SCORING) with every result. Only results with the same identity stand in
+for a baseline, may be resumed, or count as the job's recorded pass. A run on another set is for information: never recorded.
+To adopt a new set, change "eval_set" on the branch (the stopped run prints the hash), then run the eval.
+After a run, the agent checks each catch names the known fault: tools/review_catches.py.
 
 Scores (fixed Dec 17, 2026, before any run):
   posts         recall = share of "block" cases (posts that were really rewritten or held after a critical finding) that
@@ -47,6 +54,7 @@ MULTI = ('This request holds several posts that draw on the same published sourc
          '"findings": [...], "could_not_verify": [...]}, ...]}, one entry per post, each with the fields the brief asks for.')
 TOL = 2
 SLACK = {'posts': 0.10, 'translations': 0.02}
+SCORING = RM.SCORING   # raise it there when a change to the requests or to score() can move a score (a test pins both)
 
 
 def read_jsonl(p):
@@ -121,7 +129,7 @@ def est_tokens(s):
 
 
 def changed_jobs(cand_root):
-    """Jobs whose prompt files or routing (model, effort) differ between this checkout and cand_root."""
+    """Jobs whose prompt files or routing (model, effort) or current eval set differ between this checkout and cand_root."""
     out = []
     try:
         cr = json.load(open(os.path.join(cand_root, 'tools', 'review_models.json'), encoding='utf-8'))['jobs']
@@ -131,23 +139,46 @@ def changed_jobs(cand_root):
         base = RM.route(job)
         c = cr.get(job) or {}
         if (prompt_sha(job, ROOT) != prompt_sha(job, cand_root) or c.get('model') != base['model']
-                or (c.get('effort') or 'high') != (base.get('effort') or 'high')):
+                or (c.get('effort') or 'high') != (base.get('effort') or 'high')
+                or registered_set(job, cand_root) != registered_set(job, ROOT)):
             out.append(job)
     return out
 
 
-def set_sha(setdir):
-    """Hash of the eval set's case files, so an edited set under the same folder name never reuses old baseline scores."""
-    import hashlib
+def set_sha(job, setdir):
+    """Hash of everything a job reads from an eval set: its cases and, for posts, every source text."""
+    import glob, hashlib
     h = hashlib.sha256()
-    for rel in ('posts/cases.jsonl', 'translations/cases.jsonl'):
-        p = os.path.join(setdir, rel)
-        h.update(rel.encode() + b'\0' + (open(p, 'rb').read() if os.path.isfile(p) else b'') + b'\0')
+    files = [os.path.join(setdir, job, 'cases.jsonl')]
+    if job == 'posts':
+        files += sorted(glob.glob(os.path.join(setdir, 'posts', 'sources', '*.txt')))
+    for p in files:
+        with open(p, 'rb') as f:   # a missing file stops the run
+            h.update(os.path.relpath(p, setdir).replace(os.sep, '/').encode() + b'\0' + hashlib.sha256(f.read()).digest())
     return h.hexdigest()
 
 
-def cached_baseline(out_dir, job, arm, set_name, set_hash=None):
-    """Mean score of earlier baseline runs with the same job, model, effort, prompt hash and eval set, or None."""
+def registered_set(job, root):
+    """The job's current eval set, {'name', 'sha256'}, as the checkout at root registers it; else as this one does."""
+    for r in (root, ROOT):
+        try:
+            with open(os.path.join(r, 'tools', 'review_models.json'), encoding='utf-8') as f:
+                s = json.load(f)['jobs'][job].get('eval_set')
+        except (OSError, ValueError, KeyError):
+            s = None
+        if s:
+            return s
+    raise SystemExit(f'{job}: no eval_set in tools/review_models.json. Nothing sent.')
+
+
+def identity(r):
+    """What makes two scores comparable: the set, its contents and how it was scored."""
+    return (r.get('set'), r.get('set_sha256'), r.get('scoring'))
+
+
+def cached_baseline(out_dir, job, arm):
+    """Mean score of earlier baseline runs with the same job, model, effort, prompt hash and identity
+    (set, set hash, scoring), or None. Results from before Dec 31, 2026 carry no identity and never stand in."""
     import glob
     if not out_dir or not os.path.isdir(out_dir):
         return None
@@ -157,12 +188,10 @@ def cached_baseline(out_dir, job, arm, set_name, set_hash=None):
             d = json.load(open(f, encoding='utf-8'))
         except (OSError, ValueError):
             continue
-        m = d.get('meta') or {}
-        if m.get('set') != set_name or (set_hash and m.get('set_sha256') and m['set_sha256'] != set_hash):
-            continue   # runs before Dec 20, 2026 carry no set hash and count by folder name
         for r in d.get('arms') or []:
             if (r.get('arm') == 'baseline' and r.get('job') == job and r.get('model') == arm['model']
                     and r.get('effort') == arm['effort'] and r.get('prompt_sha256') == arm['prompt_sha256']
+                    and r.get('set_sha256') and identity(r) == identity(arm)
                     and 'recall' in r and not r.get('cached_baseline') and not r.get('unusable')):   # only clean runs stand in
                 runs.append(r)
     if not runs:
@@ -184,12 +213,21 @@ def plan(args):
         print('Jobs changed since main: ' + (', '.join(jobs) or 'none'))
     else:
         jobs = ['posts', 'translations'] if args.job == 'both' else [args.job]
-    set_name = os.path.basename(os.path.normpath(args.set))
     for job in jobs:
+        reg = registered_set(job, cand_root)
+        name = args.set or reg['name']
+        setdir = os.path.join(args.sets, name)
+        sha = set_sha(job, setdir)
+        if name == reg['name'] and sha != reg['sha256']:
+            raise SystemExit(f'{job}: eval set {name} does not match the hash in tools/review_models.json. Nothing sent. If the '
+                             f'set was edited, undo that; for a new set, put "eval_set": {{"name": "{name}", "sha256": "{sha}"}} '
+                             'on the branch.')
+        ident = {'set': name, 'set_sha256': sha, 'scoring': SCORING}
+        print(f'  {job}: eval set {name}' + ('' if name == reg['name'] else f' (not the current set, {reg["name"]}: for information, never recorded)'))
         base = RM.route(job)
         arm = {'job': job, 'arm': 'baseline', 'model': base['model'], 'effort': base.get('effort') or 'high', 'root': ROOT,
-               'prompt_sha256': prompt_sha(job, ROOT)}
-        cb = None if getattr(args, 'fresh_baseline', False) else cached_baseline(args.out, job, arm, set_name, set_sha(args.set))
+               'prompt_sha256': prompt_sha(job, ROOT), **ident}
+        cb = None if getattr(args, 'fresh_baseline', False) else cached_baseline(args.out, job, arm)
         if cb:
             arm['cached'] = cb
             print(f'  {job} baseline: reusing the mean of {cb["runs"]} earlier run(s) (recall {cb["recall"]:.2f}, '
@@ -201,7 +239,7 @@ def plan(args):
         for m in models:
             effort = args.effort or cr.get('effort') or 'high'
             arms.append({'job': job, 'arm': f'candidate:{m}:{effort}', 'model': m, 'effort': effort, 'root': cand_root,
-                         'prompt_sha256': prompt_sha(job, cand_root)})
+                         'prompt_sha256': prompt_sha(job, cand_root), **ident})
     return arms
 
 
@@ -211,7 +249,7 @@ def build(args, arms):
         if a.get('cached'):
             continue   # the baseline stands in from earlier runs
         system = system_prompt(a['job'], a['root'])
-        _, reqs = requests_for(a['job'], args.set)
+        _, reqs = requests_for(a['job'], os.path.join(args.sets, a['set']))
         pin, pout = RM.price(a['model'])
         for key, user, ids in reqs:
             cid = f'r{len(items)}'   # plain ids; the item keeps arm, job and cases
@@ -261,22 +299,24 @@ def parse(msg):
 
 
 def flagged_segments(out):
-    s = set()
+    """{segment: [problem, ...]} of the critical and major findings."""
+    s = {}
     for f in (out or {}).get('findings') or []:
         if str(f.get('severity', '')).lower() in ('critical', 'major'):
             try:
-                s.add(int(f.get('segment')))
+                s.setdefault(int(f.get('segment')), []).append(str(f.get('problem', ''))[:300])
             except (TypeError, ValueError):
                 pass
     return s
 
 
-def score(arms, items, results, setdir):
+def score(arms, items, results, sets):
     cases = {}
-    for job in {a['job'] for a in arms}:
-        cases.update({c['id']: c for c in requests_for(job, setdir)[0]})
+    for job, name in {(a['job'], a['set']) for a in arms}:
+        cases.update({c['id']: c for c in requests_for(job, os.path.join(sets, name))[0]})
     per = {a['arm'] + '|' + a['job']: {'job': a['job'], 'arm': a['arm'], 'model': a['model'], 'effort': a['effort'],
-                                      'prompt_sha256': a['prompt_sha256'], 'cases': {}, 'unusable': 0, 'cost_usd': 0.0}
+                                      'prompt_sha256': a['prompt_sha256'], 'set': a['set'], 'set_sha256': a['set_sha256'],
+                                      'scoring': a['scoring'], 'cases': {}, 'unusable': 0, 'cost_usd': 0.0}
            for a in arms}
     for a in arms:
         if a.get('cached'):
@@ -319,7 +359,8 @@ def score(arms, items, results, setdir):
             hit = [g for g in c['gold_segments'] if any(abs(g - s) <= TOL for s in fl)]
             fa = [s for s in fl if s in set(c['clean_segments']) and not any(abs(g - s) <= TOL for g in c['gold_segments'])]
             r['cases'][cid] = {'recall': len(hit) / len(c['gold_segments']), 'gold': len(c['gold_segments']), 'caught': len(hit),
-                               'false_alarms': len(fa), 'clean': len(c['clean_segments']), 'flagged': len(fl)}
+                               'false_alarms': len(fa), 'clean': len(c['clean_segments']), 'flagged': len(fl),
+                               'catches': {str(g): [p for s in sorted(fl) if abs(g - s) <= TOL for p in fl[s]] for g in hit}}
     for r in per.values():
         if r.get('cached_baseline'):
             continue
@@ -374,7 +415,7 @@ def report(per, meta):
 
 def stamp(per, cand_root, result_rel, date):
     """Records the eval in the candidate checkout's tools/review_models.json. Per job: the cheapest passing candidate
-    becomes the job's model (and effort), with its eval. If no candidate passes but the candidate checkout's routing and
+    becomes the job's model (and effort), with its eval. Only a run on the job's current set and hash is recorded. If no candidate passes but the candidate checkout's routing and
     prompt are the same as the baseline's (a reference run), the baseline is recorded as the reference. Returns the jobs
     recorded."""
     f = os.path.join(cand_root, 'tools', 'review_models.json')
@@ -383,6 +424,10 @@ def stamp(per, cand_root, result_rel, date):
     for job in sorted({r['job'] for r in per.values()}):
         base = per['baseline|' + job]
         j = data['jobs'][job]
+        reg = registered_set(job, cand_root)
+        if (base.get('set'), base.get('set_sha256')) != (reg['name'], reg['sha256']):
+            print(f'{job}: tested on {base.get("set")}, not the current eval set {reg["name"]}; not recorded')
+            continue
         if any(r.get('verdict') == 'INVALID' for r in per.values() if r['job'] == job):
             continue
         ok = sorted((r for r in per.values() if r['job'] == job and r.get('verdict') == 'PASS'),
@@ -394,8 +439,9 @@ def stamp(per, cand_root, result_rel, date):
         else:
             continue
         j['model'], j['effort'] = r['model'], r['effort']
+        j['eval_set'] = reg
         j['eval'] = {'model': r['model'], 'effort': r['effort'], 'prompt_sha256': r['prompt_sha256'], 'verdict': 'PASS',
-                     'date': date, 'result': result_rel, 'recall': round(r['recall'], 3), 'false_rate': round(r['false_rate'], 4),
+                     'date': date, 'result': result_rel, 'arm': r['arm'], 'set': r['set'], 'set_sha256': r['set_sha256'], 'scoring': r['scoring'], 'recall': round(r['recall'], 3), 'false_rate': round(r['false_rate'], 4),
                      'baseline': {'model': base['model'], 'effort': base['effort'], 'recall': round(base['recall'], 3),
                                   'false_rate': round(base['false_rate'], 4)}}
         changed.append(f'{job} -> {r["model"]}/{r["effort"]}' + (' (reference)' if r is base else ''))
@@ -407,7 +453,8 @@ def stamp(per, cand_root, result_rel, date):
 
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--set', required=True, help='evals/reviewers/<version> in a research checkout')
+    ap.add_argument('--sets', required=True, help='evals/reviewers in a research checkout')
+    ap.add_argument('--set', help='eval set version for every job, e.g. v5 (default: each job\'s current set in review_models.json)')
     ap.add_argument('--job', choices=['posts', 'translations', 'both', 'auto'], required=True)
     ap.add_argument('--candidate-root', help='checkout whose prompts (and routing, without --models) are tested; default this one')
     ap.add_argument('--ref', default='main', help='name of the candidate branch, for the record')
@@ -427,6 +474,12 @@ def main(argv):
         st = json.load(open(a.resume, encoding='utf-8'))
         arms, items, batches, est = st['arms'], st['items'], st['batches'], st['estimate_usd']
         a.job, a.ref = st['job'], st['ref']
+        for x in arms:   # the answers can only be scored against exactly what was sent
+            now = (x.get('set'), set_sha(x['job'], os.path.join(a.sets, x['set'])) if x.get('set') else None, SCORING)
+            if not x.get('set_sha256') or identity(x) != now:
+                print(f'{x["job"]}: the pending run was sent with set {x.get("set")} ({str(x.get("set_sha256"))[:12]}, scoring '
+                      f'{x.get("scoring")}); now {now[0]} ({str(now[1])[:12]}, scoring {now[2]}). Not scored, nothing recorded.')
+                return 1
     else:
         arms = plan(a)
         if not arms:
@@ -473,8 +526,9 @@ def main(argv):
                     n += 1
         print(f'Collected batch {bid}: {n} result(s).')   # read by the monthly API cost check
     batch = ','.join(batches)
-    per = score(arms, items, results, a.set)
-    meta = {'date': date, 'job': a.job, 'set': os.path.basename(os.path.normpath(a.set)), 'set_sha256': set_sha(a.set), 'batch': batch, 'ref': a.ref}
+    per = score(arms, items, results, a.sets)
+    meta = {'date': date, 'job': a.job, 'set': ', '.join(sorted({f'{x["job"]} {x["set"]}' for x in arms})),
+            'batch': batch, 'ref': a.ref}
     md = report(per, meta)
     print(md)
     for r in per.values():
@@ -484,7 +538,7 @@ def main(argv):
         json.dump({'meta': meta, 'arms': list(per.values())}, open(os.path.join(a.out, stem + '.json'), 'w', encoding='utf-8'),
                   indent=1, ensure_ascii=False)
         open(os.path.join(a.out, stem + '.md'), 'w', encoding='utf-8').write(md)
-        line = (f'- {date} {a.job} ref `{a.ref}` batch {batches[0][-8:]}: '
+        line = (f'- {date} {a.job} ref `{a.ref}` set {meta["set"]} batch {batches[0][-8:]}: '
                 + '; '.join(f'{r["job"]} {r["model"]}/{r["effort"]} recall {r["recall"]:.2f} false {r["false_rate"]:.3f} '
                             f'{r.get("verdict", "baseline")}' for r in per.values()) + '\n')
         log = os.path.join(a.out, 'LOG.md')
@@ -496,6 +550,7 @@ def main(argv):
     if any(r.get('verdict') == 'INVALID' for r in per.values()):
         print('INVALID run: the reference arm returned too few answers; nothing recorded. Fix the cause, then run again.')
         return 1
+    print('Next: check that each catch names the known fault or another real one (tools/review_catches.py).')
     if a.stamp:
         changed = stamp(per, a.candidate_root or ROOT, f'evals/reviewers/results/{stem}.json', date)
         print('Recorded in tools/review_models.json: ' + (', '.join(changed) or 'nothing (no passing candidate)'))
