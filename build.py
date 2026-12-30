@@ -2598,8 +2598,6 @@ def data_page():
             continue
         csvs = REUSE.plain_first(ROOT, slug, csvs)   # the example code opens csvs[0] with a plain reader: a file with no '#' note lines
         files, known = [], {}
-        readme = os.path.join(ROOT, 'studies', slug, 'data', 'README.md')
-        rtext = open(readme, encoding='utf-8').read() if os.path.isfile(readme) else ''
         for f in csvs:
             with open(os.path.join(ROOT, 'studies', slug, 'data', f), encoding='utf-8') as fh:
                 n = sum(1 for _ in fh) - 1 - REUSE.comment_lines(os.path.join(ROOT, 'studies', slug, 'data', f))   # data rows: not the header, not '#' notes
@@ -2609,17 +2607,20 @@ def data_page():
                 if c.get('description'): known.setdefault(c['name'], c['description'])
                 elif known.get(c['name']): c['description'] = known[c['name']]
             # The file's own README note (status, how it differs), so its status is visible before download (Dec 18, 2026).
-            sec = re.search(r'^##\s+' + re.escape(f) + r'\b.*?$(.*?)(?=^##\s|\Z)', rtext, re.M | re.S)
-            note = ' '.join(l.strip() for l in (sec.group(1) if sec else '').strip().split('\n\n')[0].splitlines()
-                            if l.strip() and not l.lstrip().startswith('|')) if sec else ''
+            sec = REUSE.readme_section(REUSE.file_readme(ROOT, slug, f), f)
+            note = ' '.join(l.strip() for l in sec.strip().split('\n\n')[0].splitlines() if l.strip() and not l.lstrip().startswith('|'))
             note = re.sub(r'`([^`]+)`', r'\1', note)
+            # a table whose columns are mostly explained by its note, in words (58 sums by position), gets the note alone
+            grouped = bool(note) and sum(not c.get('description') for c in cols) > 20
             table = ''.join(f'<tr><td><code>{e(c["name"])}</code></td><td>{e(c.get("description") or "See the data README.")}</td></tr>' for c in cols)
             files.append(f'<li><a href="/research/{slug}/data/{f}"><code>{e(f)}</code></a>, {n:,} rows, {len(cols)} columns'
                          + (f'<p class="data-note"><b>How this file differs:</b> {e(note)}</p>' if note and f != csvs[0] else '') +
-                         f'<details><summary>Columns</summary><table><thead><tr><th>Column</th><th>Meaning</th></tr></thead>'
-                         f'<tbody>{table}</tbody></table></details></li>')
+                         ('' if grouped else f'<details><summary>Columns</summary><table><thead><tr><th>Column</th><th>Meaning</th></tr></thead>'
+                         f'<tbody>{table}</tbody></table></details>') + '</li>')
         oq = [q['text'] for q in (sj.get('open_questions') or []) if q.get('text')][:2]
         ms = mirror_slug(slug); first = csvs[0]
+        notes = os.path.join(os.path.dirname(first), 'README.md')   # a table in a subfolder is described by that folder's README
+        notes = notes if os.path.isfile(os.path.join(ROOT, 'studies', slug, 'data', notes)) else 'README.md'
         api = str(sj.get('version') or st.get('version') or '1').split('.')[0] or '1'   # as tools/corpus.py
         secs.append(
             f'<section class="data-set" id="{slug}"><h2><a href="/research/{slug}/">{e(st["title"])}</a></h2>'
@@ -2631,7 +2632,7 @@ def data_page():
                 + ''.join(f'<li>{e(q)}</li>' for q in oq) + '</ul>') if oq else '')
             + f'<p class="data-links">Also on <a href="https://www.kaggle.com/datasets/theeconomicnode/{ms}">Kaggle</a> (with a notebook that '
               f'reproduces the study\'s charts) and <a href="https://huggingface.co/datasets/theeconomicnode/{ms}">Hugging Face</a>. '
-              f'Column notes: <a href="/research/{slug}/data/README.md">data README</a>. All files: '
+              f'Column notes: <a href="/research/{slug}/data/{notes}">data README</a>. All files: '
               f'<a href="/data/{slug}/v{api}/index.json">data API</a>.</p>'
             + f'<pre><code>pip install theeconomicnode\nimport theeconomicnode\ndf = theeconomicnode.load("{slug}")</code></pre>'
             + f'<pre><code>df &lt;- read.csv("{b}/research/{slug}/data/{first}")</code></pre></section>')
@@ -2862,23 +2863,22 @@ def iso_coverage(slug, csvs, period=''):
 def measured_variables(slug, csvs):
     """schema.org variableMeasured for each published CSV: one PropertyValue per column, described from the
     "| Column | Meaning |" table under that file's heading in data/README.md, else named from the CSV header."""
-    readme = os.path.join(ROOT, 'studies', slug, 'data', 'README.md')
-    text = open(readme, encoding='utf-8').read() if os.path.isfile(readme) else ''
     out, seen = [], set()
     for f in csvs:
         name = f.split('/')[-1]
-        sec = re.search(r'^##\s+' + re.escape(name) + r'\b.*?$(.*?)(?=^##\s|\Z)', text, re.M | re.S)
-        rows = re.findall(r'^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*$', sec.group(1) if sec else '', re.M)
+        sec = REUSE.readme_section(REUSE.file_readme(ROOT, slug, f.removeprefix('data/')), name)
+        rows = re.findall(r'^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*$', sec, re.M)
         desc = {}
         for cols, meaning in rows:
             if cols.lower() == 'column' or set(cols) <= set('-: '): continue
             for c in re.split(r'\s*,\s*', cols.replace('`', '')): desc[c] = meaning.replace('`', '')
         path = os.path.join(ROOT, 'studies', slug, f)
         header = _csv_header(path) if os.path.isfile(path) else []
+        ranges = REUSE.column_meanings(REUSE.file_readme(ROOT, slug, f.removeprefix('data/')), name, header)   # 'f0 … f4' covers f1 to f3
         for c in header or list(desc):
             if c in seen: continue
             seen.add(c)
-            d = desc.get(c) or next((v for k, v in desc.items() if '…' in k and c.startswith(k.split('…')[0].strip().rstrip('_').rsplit('_', 1)[0])), '')
+            d = desc.get(c) or next((v for k, v in desc.items() if '…' in k and c.startswith(k.split('…')[0].strip().rstrip('_').rsplit('_', 1)[0])), '') or ranges.get(c, '')
             out.append({k: v for k, v in {'@type': 'PropertyValue', 'name': c, 'description': d[:300]}.items() if v})
     return out
 
