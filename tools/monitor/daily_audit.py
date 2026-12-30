@@ -255,8 +255,22 @@ def check_delivery(state, now, days=8):
     return out
 
 
+def check_holds(state, now):
+    """Posts a content rule is still holding after their slot has passed (publish.py save_holds). The publishing run stays
+    green for these, so this list is where they are seen, every day until the post is fixed, moved or retired."""
+    path = os.path.join(state, 'holds.json')
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding='utf-8') as fh:
+        holds = json.load(fh)
+    return [f'{pid}: held since {h["since"][:10]}, its slot was {h["due"][:16].replace("T", " ")}: {h["reason"]}. Fix the post, '
+            'give it a new slot, or move it to distribution/held/' for pid, h in sorted(holds.items())
+            if dt.datetime.fromisoformat(h['due']) < now - dt.timedelta(hours=1)]
+
+
 SECTIONS = [('escalations', 'Workflows failing on main'), ('schedules', 'Scheduled workflows'),
-            ('posts', 'Posts and releases, next 7 days'), ('delivery', 'Posts accepted but not delivered'), ('archives', 'Independent archive copies'),
+            ('posts', 'Posts and releases, next 7 days'), ('holds', 'Posts held past their slot'),
+            ('delivery', 'Posts accepted but not delivered'), ('archives', 'Independent archive copies'),
             ('freshness', 'Weekly freshness coverage'), ('dois', 'DOIs on published studies'),
             ('translations', 'Translations'),
             ('mentions', 'Notable mentions (weekly mention check)')]
@@ -269,6 +283,7 @@ def run(now=None, dispatch=False, state=None):
     for key, fn in (('escalations', lambda: check_escalations(token, now) if token else None),
                     ('schedules', lambda: check_schedules(token, now) if token else None),
                     ('posts', lambda: check_posts(now)),
+                    ('holds', lambda: check_holds(state, now) if state else None),
                     ('delivery', lambda: check_delivery(state, now) if state else None),
                     ('archives', lambda: check_archives(token, dispatch)),
                     ('freshness', check_freshness),
@@ -277,7 +292,7 @@ def run(now=None, dispatch=False, state=None):
                     ('mentions', lambda: check_mentions(token, now) if token else None)):
         try:
             v = fn()
-            res[key] = {'status': 'skipped (no log branch)' if key == 'delivery' else 'skipped (no GitHub token)'} if v is None else {'status': 'problem' if v else 'ok', 'items': v}
+            res[key] = {'status': 'skipped (no log branch)' if key in ('holds', 'delivery') else 'skipped (no GitHub token)'} if v is None else {'status': 'problem' if v else 'ok', 'items': v}
         except Exception as e:
             res[key] = {'status': 'error', 'items': [f'check failed: {type(e).__name__}: {e}']}
     problems = sum(len(v.get('items', [])) for v in res.values() if v['status'] in ('problem', 'error'))

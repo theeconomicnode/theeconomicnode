@@ -176,14 +176,34 @@ def publish_profile(state, dry, enabled):
 def overdue_alert(post, now, why):
     """Dec 19, 2026 (founder: "important we learn the cause"): a post whose slot passed over an hour ago and has not been
     sent on any platform is a missed post. The #6 launch thread sat "held: not yet re-voiced" for 9 hours with only a log
-    line. Print a GitHub error annotation (shows on the run and in the workflow summary) so a due post that is blocked is
+    line. Print a GitHub annotation (shows on the run and in the workflow summary; a warning, it does not fail the run) so a due post that is blocked is
     never silent; the daily audit also lists these."""
     try:
         late = (now - post.scheduled).total_seconds() / 3600
     except Exception:
         return
     if late > 1:
-        print(f'::error title=Missed post::{post.id} was due {late:.1f} h ago and has not gone out: {why}')
+        print(f'::warning title=Held post missed its slot::{post.id} was due {late:.1f} h ago and has not gone out: {why}')
+
+
+def save_holds(root, holds, now):
+    """holds.json on the distribution-log branch: every unsent post a content rule is holding, with its slot and the reason
+    (outside audit phase 5, approved December 30, 2026). A hold is the rules working, so it never fails the run: red means
+    a real fault (a failed or partial send, a broken queue). The daily audit lists the ones whose slot has passed.
+    "since" survives from run to run, and the file is rewritten only when something changed."""
+    path = os.path.join(root, 'holds.json')
+    try:
+        with open(path, encoding='utf-8') as f:
+            old = json.load(f)
+    except (OSError, ValueError):
+        old = {}
+    new = {pid: {'since': (old.get(pid) or {}).get('since') or now.isoformat(timespec='seconds'), **h}
+           for pid, h in sorted(holds.items())}
+    if new != old or not os.path.exists(path):
+        os.makedirs(root, exist_ok=True)
+        with open(path, 'w', encoding='utf-8') as f:
+            json.dump(new, f, indent=2, ensure_ascii=False)
+            f.write('\n')
 
 
 def main(argv):
@@ -209,6 +229,14 @@ def main(argv):
     log('Platforms switched on: ' + (', '.join(p for p, c in configured.items() if c) or 'none'))
     ok &= publish_profile(state, dry, enabled)
 
+    holds = {}
+
+    def hold_post(post, why, late=None):
+        """Record a post that a content rule is holding, unless it has gone to every platform that is switched on."""
+        if any(configured[p] and needs_send(state.get(post.id, p), p) for p in post.platforms):
+            holds[post.id] = {'due': post.scheduled.isoformat(), 'reason': why[:300]}
+            overdue_alert(post, now, late or why)
+
     last_mirror = mirror_last_sent(state)
     # Deleted posts (distribution/retract.toml) are never sent again, not even to a mirror that was switched on later
     # (founder, Dec 16, 2026: delete and redo; the old text must never go out).
@@ -224,9 +252,13 @@ def main(argv):
             # founder, Dec 17, 2026 22:51Z: nothing goes out in the old voice. A post not yet sent waits until it has been
             # rewritten to distribution/VOICE.md and its id is listed in distribution/voice-released.txt.
             log(f'[{post.id}] held: not yet re-voiced (add its id to distribution/voice-released.txt once rewritten)')
-            overdue_alert(post, now, 'held: not in voice-released.txt')
+            hold_post(post, 'not yet re-voiced: not in voice-released.txt')
             continue
         E, _ = q.check_post(post, published)
+        if E and E == q.check_review(post)[0]:      # nothing wrong but open review findings: held, not broken
+            log(f'[{post.id}] held: {E[0]}')
+            hold_post(post, E[0])
+            continue
         if E:
             log(f'[{post.id}] skipped: fails check.py ({E[0]})')
             overdue_alert(post, now, f'fails check.py ({E[0]})')
@@ -273,19 +305,19 @@ def main(argv):
                 if _check.voice_trips(post, always=True) else '')
         if hold:
             log(f'[{post.id}] held for {", ".join(pending)}: {hold}; rewrite or rebuild it before release')
-            if not post.expired(now):
-                overdue_alert(post, now, 'held: ' + hold[:60])
+            hold_post(post, hold, hold[:60])
             continue
         if q.needs_review(post) and q.current_review(post)[1] is None:
             # never sent unreviewed (founder, Dec 17, 2026: reviews run nightly once a post is within a week of its slot)
             log(f'[{post.id}] due, but its current text has no outside review yet: waiting for the nightly review '
                 '(or dispatch distribution-review.yml)')
-            ok = False
+            hold_post(post, 'no outside review of its current text yet (dispatch distribution-review.yml)')
             continue
         if not dry:
             approved, why = approval(post.dir)
             if not approved:
                 log(f'[{post.id}] not sent: not approved ({why})')
+                hold_post(post, f'not approved ({why})')
                 continue
             log(f'[{post.id}] approved: {why}')
         for p in pending:
@@ -353,6 +385,10 @@ def main(argv):
                 state.put(post.id, p, {'status': 'failed', 'attempts': n, 'error': f'{type(e).__name__}: {e}'})
                 log(f'[{post.id}] {p}: FAILED (attempt {n} of {MAX_ATTEMPTS}): {type(e).__name__}: {e}')
                 ok = False
+    if not dry:
+        save_holds(a.state, holds, now)
+    log(f'Result: {"no faults" if ok else "FAULTS above need fixing"}; {len(holds)} post(s) held by a content rule'
+        + (': ' + ', '.join(sorted(holds)) if holds else ''))
     return 0 if ok else 1
 
 
