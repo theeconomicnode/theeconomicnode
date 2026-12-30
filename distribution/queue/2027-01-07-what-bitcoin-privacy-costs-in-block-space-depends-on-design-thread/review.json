@@ -1,0 +1,54 @@
+{
+ "post": "2027-01-07-what-bitcoin-privacy-costs-in-block-space-depends-on-design-thread",
+ "post_sha256": "05e2b0c4aabfcb428858556c5f1220c0da0dabe6c1e8817cff06e0b61c6a18ea",
+ "round": 1,
+ "reviewed_at": "2026-12-30T14:52:53Z",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-30",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "a8c26032cda196a6769471138e8797452df14c0ba2532da95b9fb96e475e8780",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0303,
+ "usage": {
+  "prompt_tokens": 30556,
+  "completion_tokens": 6003,
+  "total_tokens": 36559,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 9583,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5601,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The finding is supported, but its key term and the room being measured need more context for a newcomer. The X version also includes a link against house rules.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Each equal coin” and “per equal coin” do not say that the coins have the same amount. “Room” also lacks the context that it is room in Bitcoin’s record.",
+   "fix": "Use: “Fees depend on size, like parcels. In 2022–26, one privacy-style design made several coins of one amount. Each used about 7 simple transactions’ room in Bitcoin’s record. We did not measure privacy.” Retain the study link on Bluesky and Nostr."
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "X, part 1",
+   "problem": "The X version includes a study link, although X posts carry no link by house rule.",
+   "fix": "Remove the link from X."
+  }
+ ],
+ "could_not_verify": [
+  "The chart images themselves were not supplied, so their visible source, units, date range and caption cannot be checked."
+ ],
+ "responses": {},
+ "stamp": "1cea7f8186f7ff2b52964578e61b461ccd07464986092296ab95996d9d6e6283"
+}
