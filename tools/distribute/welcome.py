@@ -143,6 +143,10 @@ def _h():
     return {'Authorization': f'Token {os.environ["BUTTONDOWN_API_KEY"].strip()}', 'X-API-Version': '2026-04-01'}
 
 
+class Refused(RuntimeError):
+    """Buttondown answered no (HTTP 4xx): the request certainly did nothing."""
+
+
 def _private(text):
     """The run logs are public: no subscriber id or email address in an error message."""
     text = re.sub(r'(/subscribers/)[^/\s"]+', r'\1<id>', text)
@@ -152,9 +156,12 @@ def _private(text):
 
 def _req(method, url, **kw):
     import requests
-    r = requests.request(method, url, headers=_h(), timeout=30, **kw)
+    try:
+        r = requests.request(method, url, headers=_h(), timeout=30, **kw)
+    except requests.RequestException as e:      # its message holds the address asked for; `from None` keeps it out of the log
+        raise RuntimeError(f'no answer to {method}: {_private(str(e))}') from None
     if r.status_code >= 400:
-        raise RuntimeError(f'HTTP {r.status_code} from {method} {_private(url.split("?")[0])}: {_private(r.text[:400])}')
+        raise (Refused if r.status_code < 500 else RuntimeError)(f'HTTP {r.status_code} from {method} {_private(url.split("?")[0])}: {_private(r.text[:400])}')
     return r.json() if r.text.strip() else {}
 
 
@@ -245,9 +252,11 @@ def run(state, dry, today=None, list_subs=None, send=None, make=None, notes=None
         mark(sub_id, had, today, save)      # first, so a failure partway never mails the same person twice
         try:
             send(sub_id, email_id)
-        except Exception:
-            save(sub_id, had)               # not sent: the next run tries again
+        except Refused:
+            save(sub_id, had)               # certainly not sent: the next run tries again
             raise
+        except Exception as e:              # no clear answer: it may have gone out, so the mark stays (one missed email, never two)
+            raise RuntimeError(f'A welcome email may not have gone out; it will not be sent again. {e}') from None
     print(f'Welcomed {len(new)} new subscriber(s).')
     return 0
 

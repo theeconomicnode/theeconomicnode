@@ -83,11 +83,25 @@ class WelcomeTest(unittest.TestCase):
     def test_failed_send_is_tried_again(self):
         with tempfile.TemporaryDirectory() as d:
             book = {}
-            def boom(i, e):
-                raise RuntimeError('boom')
-            with self.assertRaises(RuntimeError):
-                self.go(d, ['sub_a'], book, send=boom)
+            def fail(kind):
+                def send(i, e):
+                    raise kind('boom')
+                return send
+            with self.assertRaises(w.Refused):
+                self.go(d, ['sub_a'], book, send=fail(w.Refused))
             self.assertEqual(self.go(d, ['sub_a'], book), ['sub_a'])
+            with self.assertRaises(RuntimeError):       # a timeout: it may have gone out, so never again
+                self.go(d, ['sub_b'], book, send=fail(TimeoutError))
+            self.assertEqual(self.go(d, ['sub_b'], book), [])
+
+    def test_no_id_when_buttondown_is_unreachable(self):
+        import requests
+        with mock.patch.dict(os.environ, {'BUTTONDOWN_API_KEY': 'k'}), mock.patch.object(
+                requests, 'request', side_effect=requests.ConnectionError('Max retries exceeded with url: /v1/subscribers/sub_abc')):
+            with self.assertRaises(RuntimeError) as c:
+                w.get_notes('sub_abc')
+        self.assertNotIn('sub_abc', str(c.exception))
+        self.assertTrue(c.exception.__suppress_context__)
 
     def test_errors_hide_ids_and_addresses(self):
         t = w._private(f'{w.API}/subscribers/sub_123abc/emails/x: {{"detail":"jo.b@example.org (sub_9z) is blocked"}}')
