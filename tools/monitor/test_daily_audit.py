@@ -30,6 +30,17 @@ class DailyAuditTests(unittest.TestCase):
         with mock.patch.object(D.subprocess, 'run', return_value=done(0, 'all fine')):
             self.assertEqual(D.check_translations(), [])
 
+    def test_a_hold_is_listed_once_its_slot_has_passed(self):
+        import json, tempfile
+        now = dt.datetime(2026, 12, 30, 12, 0, tzinfo=UTC)
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(D.check_holds(d, now), [])
+            h = lambda due: {'since': '2026-12-29T09:00:00+00:00', 'due': due, 'reason': 'outside review F1 (major)'}
+            json.dump({'late': h('2026-12-30T09:00:00+00:00'), 'soon': h('2026-12-31T09:00:00+00:00')}, open(f'{d}/holds.json', 'w'))
+            out = D.check_holds(d, now)
+        self.assertEqual(len(out), 1)
+        self.assertIn('late: held since 2026-12-29', out[0])
+
     def test_report_shape(self):
         rep = {'date': '2026-12-12', 'time': 't', 'problems': 0, 'checks': {'posts': {'status': 'ok', 'items': []}}}
         self.assertIn('all clear', D.markdown(rep))

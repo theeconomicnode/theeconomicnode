@@ -260,6 +260,44 @@ class PublishTests(unittest.TestCase):
         self.run_publish({'BLUESKY_HANDLE': 'h', 'BLUESKY_APP_PASSWORD': 'p'}, approved=False)
         self.assertEqual(self.sent, [])
 
+    def test_holds_do_not_fail_the_run_but_faults_do(self):
+        # outside audit phase 5 (founder, Dec 30, 2026): a held post is recorded, not reported as a broken publisher
+        env = {'BLUESKY_HANDLE': 'h', 'BLUESKY_APP_PASSWORD': 'p'}
+        review = lambda held: mock.patch.object(q, 'check_review', lambda post: (['outside review F1 (major)'], []) if post.id in held else ([], []))
+        holds = lambda: json.load(open(os.path.join(self.state, 'holds.json')))
+        future = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(days=2)).strftime('%Y-%m-%dT%H:%M:%SZ')
+        write_post(self.queue, 'later', f'id = "later"\nkind = "announcement"\nscheduled = {future}\nplatforms = ["bluesky"]\n[[parts]]\ntext = "A later plain post."\n')
+        with review({'due', 'later'}):
+            self.assertEqual(self.run_publish(env), 0)
+            self.assertEqual(self.sent, [])
+            first = holds()
+            self.assertEqual(set(first), {'due', 'later'})
+            self.assertIn('outside review F1', first['due']['reason'])
+            self.assertEqual(self.run_publish(env), 0)
+            self.assertEqual(holds(), first)                              # "since" is kept, nothing rewritten
+        with review({'later'}):
+            self.assertEqual(self.run_publish(env, fail='bluesky'), 1)    # a hold never hides a real failure
+            self.assertEqual(set(holds()), {'later'})
+            self.assertEqual(self.run_publish(env), 0)
+        with review({'due'}):
+            self.assertEqual(self.run_publish(env), 0)
+            self.assertEqual(holds(), {})                                 # already sent: nothing left to hold
+        with review({'later'}), mock.patch.object(q, 'check_post', lambda post, pub=None: (['too long'], [])):
+            self.assertEqual(self.run_publish(env), 1)                    # a post that is broken, not held, still fails
+
+    def test_a_mirror_still_waiting_is_held_and_a_bad_slot_does_not_stop_the_others(self):
+        env = {'BLUESKY_HANDLE': 'h', 'BLUESKY_APP_PASSWORD': 'p', 'THREADS_ENABLED': 'true', 'BUFFER_API_KEY': 'k', 'BUFFER_CHANNEL_THREADS': 'c'}
+        with mock.patch.object(q, 'mirror_platforms', lambda post: ['threads'] if post.id == 'due' else []):
+            self.publish.State(self.state).put('due', 'bluesky', {'status': 'posted', 'ids': ['i'], 'urls': ['u']})
+            with mock.patch.object(self.P, 'configured', lambda p: p in ('bluesky', 'threads')), \
+                 mock.patch.object(q, 'check_review', lambda post: (['outside review F1 (major)'], []) if post.id == 'due' else ([], [])):
+                self.assertEqual(self.run_publish(env), 0)
+        self.assertEqual(json.load(open(os.path.join(self.state, 'holds.json')))['due']['platforms'], ['threads'])
+        write_post(self.queue, 'bad', 'id = "bad"\nkind = "study"\nscheduled = 2027-01-14T15:00:00\nplatforms = ["bluesky"]\n[[parts]]\ntext = "x"\n')
+        with mock.patch.object(self.publish, 'voice_released', lambda: set()):
+            self.assertEqual(self.run_publish({'BLUESKY_HANDLE': 'h', 'BLUESKY_APP_PASSWORD': 'p'}), 1)
+        self.assertTrue(os.path.exists(os.path.join(self.state, 'holds.json')))
+
     def test_x_needs_switch(self):
         x = {'X_CLIENT_ID': 'a', 'X_CLIENT_SECRET': 'b', 'X_REFRESH_TOKEN': 'c', 'X_TOKEN_KEY': 'd'}
         with mock.patch.dict(os.environ, x, clear=True):
