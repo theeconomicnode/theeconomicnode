@@ -18,7 +18,7 @@ What is replayed and what is not:
   * the frozen median_rate() is replaced by a pass-through, because the daily table already holds each day's
     frozen median fee rate (computed by the frozen median_rate() in the export query);
   * the price and CPI files are checked against the SHA-256 recorded in data/RUN.json before anything runs.
-Numerical environment of the published replay: Python 3 standard library only (the frozen code imports nothing else)."""
+Numerical environment of the published replay: needs Python 3 and numpy (the frozen code imports numpy)."""
 import argparse, collections, csv, datetime as dt, hashlib, importlib.util, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__)); PKG = os.path.join(HERE, '..', '..')
