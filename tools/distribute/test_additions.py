@@ -704,7 +704,7 @@ class ReachScorecard(unittest.TestCase):
     def rec(self, day, **counts):
         import datetime as dt
         return {'post': f'p{day}', 'platform': 'x', 'scheduled': dt.datetime(2026, 12, day, 14, tzinfo=dt.timezone.utc),
-                'counts': counts, 'labels': {}}
+                'counts': counts, 'week1': counts, 'labels': {}}
 
     def test_splits_at_the_standard_and_rates_engagement(self):
         import metrics

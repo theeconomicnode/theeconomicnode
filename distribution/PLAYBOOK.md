@@ -476,6 +476,8 @@ slot = "launch"           # takes a weekly publication day (section 10): launch 
 
 The report also groups by hour and weekday automatically.
 
+**Fair comparisons** (founder, December 30, 2026). Posts are compared by their numbers at 7 to 14 days old, never by totals that grow with age. A post we withdrew, or one a platform gave no numbers for, is left out and never counts as zero. An arm is compared only inside its own experiment.
+
 **Experiments.** Within one approved batch, two presentations of the same published material can be compared, for example a question opener against a number opener on two chart cards from the same study.
 - Both arms are drafted, checked and approved together. They make the same claims, at the same strength, from the same source. Only presentation differs: opener, order, chart or no chart, link position, time.
 - Never test claim strength, emotional framing or anything the playbook forbids. A version that is less accurate never "wins".

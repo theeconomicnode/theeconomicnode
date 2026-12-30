@@ -681,7 +681,7 @@ class MetricsTests(unittest.TestCase):
             for i, (pid, hook) in enumerate((('a', 'question'), ('b', 'number'), ('old', 'x'))):
                 d = os.path.join(st, 'posts', pid)
                 os.makedirs(d)
-                when = now - dt.timedelta(days=200 if pid == 'old' else i + 1)
+                when = now - dt.timedelta(days=200 if pid == 'old' else i + 8)
                 json.dump({'status': 'posted', 'urls': [f'https://bsky.app/{pid}'], 'ids': [f'at://{pid}'],
                            'labels': {'hook': hook}, 'kind': 'study', 'scheduled': when.isoformat(),
                            'recorded_at': when.isoformat()}, open(os.path.join(d, 'bluesky.json'), 'w'))
