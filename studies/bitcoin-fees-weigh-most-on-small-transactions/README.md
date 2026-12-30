@@ -1,4 +1,4 @@
-# How big a bite do Bitcoin fees take from small amounts? (v1.2)
+# How big a bite do Bitcoin fees take from small amounts? (v1.3)
 
 A study by The Economic Node. The page for readers, with the DOI of every version: https://theeconomicnode.com/research/bitcoin-fees-weigh-most-on-small-transactions/
 
