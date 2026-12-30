@@ -23,9 +23,10 @@ It writes, under distribution/queue/:
                          VIDEO_ENABLED is true)
   <date>-<slug>-narrated the long-form YouTube video: the whole study read by the disclosed AI voice over its section
                          and chart cards, with burned-in subtitles and chapters (sent only when VIDEO_ENABLED is true)
-  <date>-<slug>-short-finding, <date>-<slug>-short-limits
-                         two narrated vertical YouTube Shorts (tools/media/shorts.py), one complete idea each: the finding,
-                         and what the study does not establish. YouTube only, so they don't count against the social caps
+  <date>-<slug>-short-finding
+                         a narrated vertical YouTube Short (tools/media/shorts.py) with the finding. A second one,
+                         <date>-<slug>-short-limits (what the study does not establish), is made only when
+                         distribution/media/<slug>.toml says limits_short = true (founder, Dec 30, 2026). YouTube only, so they don't count against the social caps
 
 The study's one narration (podcast, Listen line, long video) is made only by CI (media.yml, after the release merges;
 founder, Dec 19, 2026). Once it is on the branch, this script queues the narrated video post; before that, the manifest
@@ -600,7 +601,7 @@ def preflight(study_dir):
     try:
         import shorts as SH
         sj, ptext = SH.load(study_dir)
-        run('Shorts', SH.scripts, sj, ptext)
+        run('Shorts', SH.scripts, sj, ptext, SH.angles_of(sj['slug']))
     except ImportError as e:
         errs.append(f'Shorts: could not load tools/media/shorts.py ({e})')
     return errs
@@ -657,7 +658,7 @@ def main(argv):
     ap.add_argument('--queue', default=q.QUEUE)
     ap.add_argument('--no-video', action='store_true')
     ap.add_argument('--no-media', action='store_true', help='skip the narration (podcast episode, long video) and the Shorts')
-    ap.add_argument('--no-shorts', action='store_true', help='skip the two narrated YouTube Shorts')
+    ap.add_argument('--no-shorts', action='store_true', help='skip the narrated YouTube Shorts')
     ap.add_argument('--move-media', action='store_true', help='move study.json video/shorts into distribution/media/<slug>.toml, '
                     'then re-sign the study (founder, Dec 19, 2026)')
     ap.add_argument('--no-upload', action='store_true', help='ignored since Dec 19, 2026: CI makes the narration')
@@ -807,7 +808,7 @@ def main(argv):
     assets['discovery'] = ('completed', pid + ('' if card else ' (text only: the card did not render)'))
 
     # 2. Supporting posts. The standard (PLAYBOOK.md section 7d): the study's content bank, distribution/bank/<slug>.toml,
-    #    written by the agent before this run: six or seven candidates, the strongest three or four queued now on free
+    #    written by the agent before this run: up to seven candidates, the strongest (at most four) queued now on free
     #    days, the rest kept in reserve. One reserve post from an older study's bank joins the rolling queue with each
     #    launch. Without a bank (older studies, tests) the fixed follow-up formats below are used instead.
     bank_file = os.path.join(q.ROOT, 'distribution', 'bank', f'{slug}.toml')
@@ -955,17 +956,21 @@ def main(argv):
         else:
             assets.setdefault('narrated', ('missing', 'the narration has no long video yet (media workflow)'))
 
-    # 5. Two narrated YouTube Shorts, one complete idea each, on days 4 and 9 (YouTube only: outside the social caps).
+    # 5. The finding as a narrated YouTube Short on day 4 (YouTube only: outside the social caps), and on day 9 the limits
+    #    Short when the study asks for it (founder, Dec 30, 2026: opt-in, one left out on purpose is never made again).
     if a.no_media or a.no_shorts:
         assets['short-finding'] = assets['short-limits'] = ('skipped', a.reason)
     if not a.no_media and not a.no_shorts:
         sys.path.insert(0, os.path.join(q.ROOT, 'tools', 'media'))
         import shorts as SH
         for angle, d_off in (('finding', 4), ('limits', 9)):
+            if angle == 'limits' and not q.limits_short(slug):
+                assets['short-limits'] = ('skipped', f'opt-in: distribution/media/{slug}.toml has no limits_short = true')
+                continue
             pid = f'{day}-{slug}-short-{angle}'
             d = os.path.join(a.queue, pid); os.makedirs(d, exist_ok=True)
             sj, page = SH.load(a.study_dir)
-            sc = SH.scripts(sj, page)[angle]   # a script that is not published text, or too long, stops the run
+            sc = SH.scripts(sj, page, (angle,))[angle]   # a script that is not published text, or too long, stops the run
             had = os.path.isfile(os.path.join(d, 'post.toml'))
             try:
                 meta = SH.render_short(sj, a.study_dir, angle, sc, os.path.join(d, 'short.new.mp4'))

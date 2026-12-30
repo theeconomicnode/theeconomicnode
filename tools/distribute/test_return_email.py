@@ -40,7 +40,33 @@ class ReturnEmailTest(unittest.TestCase):
         _, body = d.compose([dict(ITEM, got_wrong='We counted one coin twice.')], TODAY, email=True)
         self.assertIn('**What we got wrong along the way.** We counted one coin twice.', body)
 
+    def test_generic_labels_are_not_a_correction_notice_but_the_record_stays_linked(self):
+        for why in ('Error corrected.', 'Error corrected, with disclosure.', 'Accuracy and editorial clarity.', 'Wording brought in line with the evidence.',
+                    'Wording and rounding brought in line with the evidence.'):
+            sj = {'changelog': [{'type': 'correction', 'date': '2026-12-28', 'why': why}]}
+            self.assertIsNone(d.got_wrong(sj), why); self.assertTrue(d.corrected(sj, '2026-12-21'))
+        self.assertFalse(d.corrected({'changelog': [{'type': 'revision', 'date': '2026-12-28', 'why': 'Editorial clarity.'}]}, '2026-12-21'))
+        before = {'type': 'correction', 'date': '2026-12-21', 'why': 'Pre-publication correction.'}
+        first = {'type': 'revision', 'date': '2026-12-21', 'text': 'First published.'}
+        self.assertFalse(d.corrected({'changelog': [before, first]}, '2026-12-21'))   # fixed before anyone read it
+        self.assertTrue(d.corrected({'changelog': [first, before]}, '2026-12-21'))
+        _, body = d.compose([dict(ITEM, corrected=True)], TODAY, email=True)
+        self.assertNotIn('got wrong', body); self.assertIn('https://theeconomicnode.com/corrections/#x', body)
+        _, body = d.compose([ITEM], TODAY, email=True)
+        self.assertNotIn('/corrections/', body)
 
+    def test_only_whole_standalone_thoughts(self):
+        for t in ('If you move bitcoin on its main network, two things set the fee. One is size.',
+                  'When you see Bitcoin activity described by coin size, remember two things. Big coins moving is not big holders.'):
+            self.assertIsNone(d.for_you_line({'for_you': t}))
+        self.assertEqual(d.for_you_line({'for_you': "This study can't tell you what anything is priced in. More."}), "This study can't tell you what anything is priced in.")
+        self.assertTrue(d.for_you_line({'for_you': 'If fees matter to you, there are two ways to pay less: wait, or send fewer coins.'}))
+        _, body = d.compose([dict(ITEM, why='Mostly no: sales come before the one-year mark.', for_you='A tax rule is a price on patience.')], TODAY, email=True)
+        self.assertIn('**What this means for you.** A tax rule', body); self.assertNotIn('Why it matters', body)
+        self.assertEqual(d.limit_line('who owns the small coins.'), "**This study doesn't show** who owns the small coins.")
+        self.assertEqual(d.limit_line('These are amounts.'), "**What it doesn't show.** These are amounts.")
+        _, body = d.compose([dict(ITEM, why='Waiting has a price.', for_you='This is a longer sentence about you.')], TODAY, email=True)
+        self.assertIn('**Why it matters.** Waiting has a price.', body); self.assertNotIn('What this means for you', body)
 
 
 if __name__ == '__main__':

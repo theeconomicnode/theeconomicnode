@@ -406,9 +406,9 @@ class DigestFrameTests(unittest.TestCase):
                 subject, body = digest.compose(digest.publications(root), dt.date(2027, 1, 15))
                 self.assertEqual(subject, 'Do fees rise when blocks slow?')
                 self.assertLess(body.index('1. Do fees rise when blocks slow?'), body.index('2. Do big coins move more?'))
-                self.assertIn('**What this means for you.** When you read this, check the size.', body)
-                self.assertNotIn('Second sentence', body); self.assertNotIn('**Why it matters.** W.', body)
-                self.assertIn('**Why it matters.** It matters.', body)          # no for_you: the old field still shows
+                self.assertIn('**Why it matters.** W.', body)                   # written to stand alone, so it comes first (Dec 30, 2026)
+                self.assertNotIn('Second sentence', body); self.assertNotIn('**What this means for you.**', body)
+                self.assertIn('**Why it matters.** It matters.', body)
                 self.assertNotIn('Faster blocks, cheaper fees', body)           # a caption that is only a chart title
                 self.assertIn(digest.EMAIL_PROMISE, body); self.assertIn('/reading-paths/', body); self.assertIn('/glossary/', body)
                 os.makedirs(os.path.join(root, 'distribution'))
@@ -479,6 +479,23 @@ class DigestPlainTests(unittest.TestCase):
         self.assertEqual(digest.study_email_errors({'reader_question': 'Q?', 'finding_sentence': 'F.'}), [])
         self.assertTrue(digest.study_email_errors({'reader_question': 'Does turnover rise?', 'finding_sentence': 'F.'}))
         self.assertTrue(digest.study_email_errors({'finding_sentence': 'F.'}))
+
+
+class LimitsShortOptInTests(unittest.TestCase):
+    """Founder, Dec 30, 2026: the second Short is made only when the study's media file asks for it."""
+    def test_only_the_flag_asks_for_it(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(q, 'MEDIA_DIR', d):
+            self.assertFalse(q.limits_short('s'))
+            p = os.path.join(d, 's.toml')
+            open(p, 'w').write('[[shorts]]\nangle = "limits"\nlines = ["One."]\n')
+            self.assertFalse(q.limits_short('s'))
+            open(p, 'w').write('limits_short = true\n')
+            self.assertTrue(q.limits_short('s'))
+
+    def test_the_finding_does_not_need_a_limits_script(self):
+        import shorts
+        sj = {'slug': 's', 'title': 'T', 'question': 'Does X rise?', 'short_answer': 'No.', 'finding_type': 'null'}
+        self.assertEqual(set(shorts.scripts(sj, '', ('finding',))), {'finding'})
 
 
 class ShortsScriptTests(unittest.TestCase):
