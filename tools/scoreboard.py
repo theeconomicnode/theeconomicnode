@@ -60,7 +60,7 @@ def resolve(e, d, fz):
         if when == 'before':
             backing = s.get('stamped_what', 'Stamped') + ' on Bitcoin (block {:,}, {}) before the run.'.format(block, bt)
         elif when == 'unknown':
-            backing = 'Our own record. There is a Bitcoin stamp (block {:,}, {}), but we did not record when the run started, so its order is not established.'.format(block, bt)
+            backing = 'Our own record. The Bitcoin stamp (block {:,}, {}) came before the test was scored but after data collection had begun, so we do not count it as stamped before the run.'.format(block, bt)
         else:
             backing = 'Our own record. The Bitcoin stamp (block {:,}, {}) came after the run.'.format(block, bt)
     else:
@@ -141,7 +141,7 @@ def build():
              ('explored', 'Stamped before the run, but on data we had already explored (a second scan of the same data)'),
              ('mixed', 'Protocol stamped before the run, chosen after exploring a 1% sample and scored on the full history, that sample included'),
              ('late', 'Frozen in our own record, with the Bitcoin stamp after the run'),
-             ('unknown', 'Frozen in our own record, with a Bitcoin stamp whose order we cannot establish, because the start of the run was not recorded')]
+             ('unknown', 'Frozen in our own record, with a Bitcoin stamp made before the scoring but after data collection had begun')]
     p.append('<ul>')
     for k, label in KINDS:
         c = collections_count([r for r in rs if kind(r) == k])
