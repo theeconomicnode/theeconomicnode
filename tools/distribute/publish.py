@@ -28,6 +28,7 @@ import argparse, datetime as dt, hashlib, json, os, subprocess, sys, tomllib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import postqueue as q
+import review_stamp
 import platforms as P
 
 MAX_ATTEMPTS = 3
@@ -318,6 +319,12 @@ def main(argv):
             log(f'[{post.id}] due, but its current text has no outside review yet: waiting for the nightly review '
                 '(or dispatch distribution-review.yml)')
             ok &= hold_post(post, 'no outside review of its current text yet (dispatch distribution-review.yml)')
+            continue
+        if q.needs_review(post) and not review_stamp.genuine(q.current_review(post)[1]):
+            # security audit SEC-03, Dec 30, 2026: a review counts only if the review job wrote it
+            log(f'[{post.id}] held: its review record has no valid stamp from the review job; dispatch distribution-review.yml '
+                'for this post (it reviews an unstamped post again)')
+            ok &= hold_post(post, 'its review was not written by the review job (dispatch distribution-review.yml)')
             continue
         if not dry:
             approved, why = approval(post.dir)
