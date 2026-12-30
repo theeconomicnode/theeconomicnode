@@ -90,14 +90,21 @@ def _cite_records(root, site, entry):
     return '\n'.join(bib[:next((i for i, l in enumerate(bib) if l == ''), len(bib))]), bib, ris
 
 
+def readme_section(readme_text, filename):
+    """The text under a file's heading ('## name.csv' or deeper), up to the next heading of the same or a higher level."""
+    m = re.search(r'^(##+)\s+' + re.escape(os.path.basename(filename)) + r'(?![\w.]).*?$', readme_text, re.M)
+    if not m:
+        return ''
+    rest = readme_text[m.end():]
+    end = re.search(r'^#{2,%d}\s' % len(m.group(1)), rest, re.M)
+    return rest[:end.start()] if end else rest
+
+
 def column_meanings(readme_text, filename, columns):
     """{column: meaning} from the '## <filename>' section's | Column | Meaning | table of a data/README.md. A row naming
     a range ('a_1 … a_9') applies to every column sharing that prefix."""
-    m = re.search(r'^##\s+' + re.escape(filename) + r'\s*$(.*?)(?=^##\s|\Z)', readme_text, re.M | re.S)
     out = {}
-    if not m:
-        return out
-    for line in m.group(1).splitlines():
+    for line in readme_section(readme_text, filename).splitlines():
         cells = [c.strip() for c in line.strip().strip('|').split('|')] if line.strip().startswith('|') else []
         if len(cells) < 2 or cells[0].lower() in ('column', '') or set(cells[0]) <= set('-: '):
             continue
@@ -112,6 +119,25 @@ def column_meanings(readme_text, filename, columns):
             for n in re.split(r'\s*,\s*', name):
                 out[n.strip('` ')] = meaning
     return out
+
+
+def file_readme(root, slug, f):
+    """The README that describes a data file: the one in its own folder, else the data folder's."""
+    d = os.path.join(root, 'studies', slug, 'data')
+    for p in (os.path.join(d, os.path.dirname(f), 'README.md'), os.path.join(d, 'README.md')):
+        if os.path.isfile(p):
+            return open(p, encoding='utf-8').read()
+    return ''
+
+
+def file_note(readme_text, filename):
+    """What a data README says about a file in words: the bullet that starts with its name, or the text under its heading
+    (without tables). '' when it says nothing."""
+    name = os.path.basename(filename)
+    m = re.search(r'^- `' + re.escape(name) + r'`(.*?)(?=^- |^\s*$|^#|\Z)', readme_text, re.M | re.S)
+    if m:
+        return re.sub(r'^(?:\s*,\s*`[^`]+`)+', '', ' '.join(m.group(1).split())).lstrip(':,; ')   # a bullet may name several files
+    return ' '.join(l.strip() for l in readme_section(readme_text, name).splitlines() if l.strip() and not l.lstrip().startswith(('|', '#')))
 
 
 def _type(values):
@@ -181,19 +207,19 @@ def data_package(root, site, entry, sj, rel, out, files, citation):
     """Writes datapackage.json, README.md and Parquet copies for one study's data folder. Returns {stem: parquet url}."""
     b = site['base_url']
     url = f'{b}/research/{entry["slug"]}/'
-    readme_p = os.path.join(root, 'studies', entry['slug'], 'data', 'README.md')
-    readme = open(readme_p, encoding='utf-8').read() if os.path.isfile(readme_p) else ''
     resources, parquet, words = [], {}, []
     for f in files:
         src = os.path.join(root, 'studies', entry['slug'], 'data', f)
         rows = csv_rows(src)
         cols = rows[0] if rows else []
         sample = rows[1:5001]
-        meanings = column_meanings(readme, f, cols)
+        readme = file_readme(root, entry['slug'], f)
+        meanings, note = column_meanings(readme, os.path.basename(f), cols), file_note(readme, f)
         fields = [{'name': c, 'type': _type([r[i] for r in sample if i < len(r)]), **({'description': meanings[c]} if c in meanings else {})}
                   for i, c in enumerate(cols)]
         stem = os.path.splitext(f)[0]
-        res = {'name': re.sub(r'[^a-z0-9._-]', '-', stem.lower()), 'path': f'{b}/{rel}/{f}', 'format': 'csv', 'mediatype': 'text/csv',
+        os.makedirs(os.path.dirname(os.path.join(out, stem)), exist_ok=True)
+        res = {'name': re.sub(r'[^a-z0-9._-]', '-', stem.lower()), 'path': f'{b}/{rel}/{f}', **({'description': note} if note else {}), 'format': 'csv', 'mediatype': 'text/csv',
                'encoding': 'utf-8', 'schema': {'fields': fields}}
         if comment_lines(src):
             res['dialect'] = {'commentChar': '#'}   # Frictionless CSV dialect: lines that start with '#' are notes, not rows
@@ -201,9 +227,11 @@ def data_package(root, site, entry, sj, rel, out, files, citation):
             parquet[stem] = f'{b}/{rel}/{stem}.parquet'
             res['x-parquet'] = parquet[stem]
         resources.append(res)
-        words += [f'## {f}', '', f'{len(rows) - 1 if rows else 0} rows. CSV: {b}/{rel}/{f}' + (f'  \nParquet: {parquet[stem]}' if stem in parquet else ''), '',
-                  '| Column | Type | Meaning |', '|---|---|---|'] + \
-                 [f'| {x["name"]} | {x["type"]} | {x.get("description", "see the study page")} |' for x in fields] + ['']
+        words += [f'## {f}', '', f'{len(rows) - 1 if rows else 0} rows. CSV: {b}/{rel}/{f}' + (f'  \nParquet: {parquet[stem]}' if stem in parquet else ''), ''] + \
+                 ([f'About this file: {note}', ''] if note else []) + \
+                 ([f'The first {"line starts" if comment_lines(src) == 1 else f"{comment_lines(src)} lines start"} with # and is a note, not the header: skip it when you load the file (pandas: comment="#").', ''] if comment_lines(src) else []) + \
+                 ['| Column | Type | Meaning |', '|---|---|---|'] + \
+                 [f'| {x["name"]} | {x["type"]} | {x.get("description", "see the note above" if note else "see the study page")} |' for x in fields] + ['']
     pkg = {'profile': 'tabular-data-package', 'name': f'economic-node-{entry["slug"]}'[:100], 'title': f'Data for "{entry["title"]}"',
            'description': (sj.get('short_answer') or entry.get('summary') or '') + (f' What this does not show: {sj["does_not_show"]}' if sj.get('does_not_show') else ''),
            'homepage': url, 'version': str(sj.get('version') or entry.get('version') or ''), 'created': sj.get('date') or entry.get('date'),
@@ -568,6 +596,20 @@ def data_feed(root, site, reg):
     return '\n'.join(atom) + '\n', js
 
 
+# Studies whose main tables sit in subfolders of data/ while only an outside input table is at the top: the tables to offer, the main one
+# first (outsider test, Dec 30, 2026: the fees study's download held nothing but the US price index).
+MAIN_TABLES = {'bitcoin-fees-weigh-most-on-small-transactions': ('p008/econ_fees.csv', 'p008/p008b_daily.csv', 'cpi_u_monthly.csv')}
+
+
+def data_tables(root, slug):
+    """The CSV tables a study offers (data API, download, data page, AI connection), as paths inside its data/ folder."""
+    d = os.path.join(root, 'studies', slug, 'data')
+    if not os.path.isdir(d):
+        return []
+    main = [f for f in MAIN_TABLES.get(slug, ()) if os.path.isfile(os.path.join(d, f))]
+    return main or sorted(f for f in os.listdir(d) if f.endswith('.csv'))
+
+
 def download_files(root, slug):
     """The files in a study's data download, as paths inside its data/ folder: the CSV files, or, when a study keeps its
     tables packed (.csv.gz) or in a subfolder (#6, F17), everything in the folder as published. [] when it has no table,
@@ -575,7 +617,7 @@ def download_files(root, slug):
     d = os.path.join(root, 'studies', slug, 'data')
     if not os.path.isdir(d):
         return []
-    top = sorted(f for f in os.listdir(d) if f.endswith('.csv'))
+    top = data_tables(root, slug)
     if top:
         return top
     every = sorted(os.path.relpath(os.path.join(dp, f), d).replace(os.sep, '/') for dp, _, fs in os.walk(d) for f in fs if not f.startswith('.'))

@@ -23,7 +23,7 @@
 BASE=https://theeconomicnode.com/research/does-anyone-price-in-bitcoin
 OUTPUTS="calm.csv calm.svg gap.csv gap.svg sensitivity.csv size.csv size.svg tests.json tests.md trend.csv trend.svg yearly.csv"
 mkdir -p study01/code study01/data study01/published &amp;&amp; cd study01
-for f in rebuild.py study01_tests.py study01_a2.py; do curl -sSf -o code/$f $BASE/code/$f; done
+for f in rebuild.py standalone.py study01_tests.py study01_a2.py; do curl -sSf -o code/$f $BASE/code/$f; done
 for f in econ_shape.csv calm_day_results.json; do curl -sSf -o data/$f $BASE/data/$f; done
 for f in $OUTPUTS; do curl -sSf -o published/$f $BASE/outputs/$f; done
 sha256sum data/econ_shape.csv
