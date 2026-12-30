@@ -202,6 +202,27 @@ class FairComparison(unittest.TestCase):
                 metrics.x([rec('x', 1)], now=now, fetch=lambda ids: calls.append(ids) or {})
         self.assertEqual(len(calls), 2)
 
+    def test_a_silent_nostr_relay_is_not_zero(self):
+        async def silent(url, ids):
+            return None
+
+        async def quiet(url, ids):
+            return {}
+        with unittest.mock.patch.object(metrics.P, 'nostr_relays', lambda: ['a', 'b']):
+            for answer, want in ((silent, None), (quiet, {'likes': 0, 'reposts': 0, 'replies': 0})):
+                r = {**rec('nostr', 1), 'ids': ['a' * 64]}
+                with unittest.mock.patch.object(metrics, '_nostr_query', answer):
+                    metrics.nostr([r])
+                self.assertEqual(r.get('counts'), want)
+
+    def test_a_late_x_post_waits_until_it_is_a_week_old(self):
+        import tempfile
+        r = rec('x', 1)
+        r['sent'] = r['scheduled'] + dt.timedelta(days=4)
+        with tempfile.TemporaryDirectory() as d:
+            metrics.P.STATE_DIR = d
+            metrics.x([r], now=r['scheduled'] + dt.timedelta(days=8), fetch=lambda ids: self.fail('read too early'))
+
     def test_deleted_post_is_never_offered_again(self):
         import reshare
         snap = [{'post': 'p', 'platform': 'nostr', 'scheduled': '2026-12-01T14:00:00+00:00', 'counts': {'likes': 9}}]

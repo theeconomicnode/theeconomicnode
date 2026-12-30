@@ -25,7 +25,7 @@ and readers reaching the research, not likes. scorecard() compares posts sent be
 (STANDARD_FROM), and, with GOATCOUNTER_API_TOKEN, site visitors arriving from each social platform in the last 7 days
 and the 7 before. Profile visits are not in any free public API, so the report says so instead of guessing.
 
-Fair comparisons (founder, Dec 30, 2026, outside loops audit SL-01): a missing number is never a zero; a post we deleted is
+Fair comparisons (founder, Dec 30, 2026, outside loops audit SL-01): a missing number is never a zero; a post we withdrew is
 left out; and posts are compared by their numbers at about one week old (prepare(), 'week1'), not by totals that grow with age.
 
 What the numbers may be used for is in PLAYBOOK.md section 13: presentation and timing, never topics or findings.
@@ -69,15 +69,14 @@ def load_records(state):
             sent = max(when, dt.datetime.fromisoformat(rec.get('recorded_at') or when.isoformat()))   # late posts are younger
             r = {'post': pid, 'platform': fn[:-5], 'ids': rec['ids'], 'urls': rec.get('urls', []),
                  'labels': rec.get('labels', {}), 'kind': rec.get('kind'), 'scheduled': when, 'sent': sent}
-            gone = os.path.join(state, 'retracted', pid, fn)
-            if os.path.isfile(gone) and json.load(open(gone)).get('status') == 'deleted':
+            if os.path.isfile(os.path.join(state, 'retracted', pid, fn)):     # deleted by us, or marked for deletion by hand
                 r['removed'] = True
             out.append(r)
     return out
 
 
 def prepare(recs, state, today):
-    """Makes posts comparable. Drops the counts of deleted posts and of posts a platform gave no numbers for (missing is not
+    """Makes posts comparable. Drops the counts of withdrawn posts and of posts a platform gave no numbers for (missing is not
     zero), and adds r['week1']: the counts in the first report taken when the post was WEEK_FROM to WEEK_TO days old, from
     this run or an earlier saved one. A post with no report in that window has no week1 and is not compared."""
     readings = []
@@ -135,8 +134,9 @@ def mastodon(recs):
 
 
 async def _nostr_query(url, ids):
+    """Events by id, or None when the relay did not answer (no answer is not zero)."""
     import websockets
-    events = {}
+    events, answered = {}, False
     try:
         async with websockets.connect(url, open_timeout=15, close_timeout=5) as ws:
             await ws.send(json.dumps(['REQ', 'm', {'kinds': [1, 6, 7], '#e': ids, 'limit': 5000}]))
@@ -146,10 +146,11 @@ async def _nostr_query(url, ids):
                 if msg[0] == 'EVENT':
                     events[msg[2]['id']] = msg[2]
                 elif msg[0] in ('EOSE', 'CLOSED'):
+                    answered = msg[0] == 'EOSE'
                     break
     except Exception as e:
         log(f'  nostr relay {url}: {type(e).__name__}: {e}')
-    return events
+    return events if answered or events else None
 
 
 def nostr(recs):
@@ -157,14 +158,19 @@ def nostr(recs):
 
     async def run(ids):
         found = await asyncio.gather(*[_nostr_query(u, ids) for u in P.nostr_relays()])
+        if all(f is None for f in found):
+            return None
         merged = {}
         for f in found:
-            merged.update(f)
+            merged.update(f or {})
         return merged
 
     for r in recs:
         ids = [i for i in r['ids'] if len(i) == 64]      # skip long-form article addresses (naddr)
-        evs = [e for e in asyncio.run(run(ids)).values() if e['id'] not in ours] if ids else []
+        got = asyncio.run(run(ids)) if ids else None
+        if got is None:
+            continue
+        evs = [e for e in got.values() if e['id'] not in ours]
         r['counts'] = {'likes': sum(e['kind'] == 7 for e in evs), 'reposts': sum(e['kind'] == 6 for e in evs),
                        'replies': sum(e['kind'] == 1 for e in evs)}
 
@@ -188,7 +194,7 @@ def x(recs, now=None, fetch=None):
         key = f'{r["post"]}:{r["ids"][0]}'
         if cache.get(key):                              # an empty answer was never a reading, so it is asked again
             r['counts'] = cache[key]
-        elif now - r['scheduled'] >= dt.timedelta(days=X_READ_AFTER_DAYS):
+        elif now - r.get('sent', r['scheduled']) >= dt.timedelta(days=X_READ_AFTER_DAYS):
             due.append((key, r))
     if due and fetch is None:
         import requests
@@ -231,9 +237,9 @@ def scorecard(recs, visits=None):
          'Founder Dec 18: 1 post a day is provisional, to be reviewed against reach (impressions, engagement rate, '
          'profile visits, link clicks, readers reaching the research), not likes. Medians per post. Engagement rate = '
          'interactions / impressions (X, TikTok, Instagram, Threads and Facebook report them, through Buffer for the last four; '
-         'Bluesky, Nostr and Mastodon publish none). Every post is compared by its numbers at 7 to 14 days old. Deleted posts, '
+         'Bluesky, Nostr and Mastodon publish none). Every post is compared by its numbers at 7 to 14 days old. Withdrawn posts, '
          'posts still too young and posts with no numbers are left out, never counted as zero.', '',
-         '| Platform | Sent | Deleted | No numbers | Compared at one week |', '|---|---|---|---|---|']
+         '| Platform | Sent | Withdrawn | No numbers | Compared at one week |', '|---|---|---|---|---|']
     for pl in sorted({r['platform'] for r in recs}):
         mine = [r for r in recs if r['platform'] == pl]
         gone = sum(1 for r in mine if r.get('removed'))
