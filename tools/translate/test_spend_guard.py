@@ -16,9 +16,14 @@ class SpendGuard(unittest.TestCase):
     def test_choose_puts_study_pages_first_then_the_cheapest_and_holds_the_rest(self):
         items = [{'page': '/glossary/', 'lang': 'es', 'bytes': 60000}, {'page': '/research/x/', 'lang': 'es', 'bytes': 90000},
                  {'page': '/about/', 'lang': 'es', 'bytes': 30000}]
-        send, wait, used = G.choose(items, G.estimate(90000) * 1.2)
-        self.assertEqual([i['page'] for i in send], ['/research/x/', '/about/'])   # the second crosses the allowance and still goes
+        send, wait, used = G.choose(items, G.estimate(90000) + G.estimate(30000) + 0.0001)
+        self.assertEqual([i['page'] for i in send], ['/research/x/', '/about/'])
         self.assertEqual([i['page'] for i in wait], ['/glossary/'])
+
+    def test_an_item_that_does_not_fit_waits_unless_it_is_the_first_and_half_covered(self):
+        big = [{'page': '/glossary/', 'bytes': 200000}]
+        self.assertEqual(G.choose(big, G.estimate(200000) * 0.4)[0], [])
+        self.assertEqual(len(G.choose(big, G.estimate(200000) * 0.6)[0]), 1)
 
     def test_no_allowance_sends_nothing(self):
         send, wait, _ = G.choose([{'page': '/a/', 'bytes': 1000}], 0)
