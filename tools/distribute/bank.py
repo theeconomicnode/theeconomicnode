@@ -9,7 +9,7 @@ bank.py: each study's content bank of supporting posts (founder standard "Study-
   python3 tools/distribute/bank.py fill [--days 14]                           one reserve post on every free day ahead
   python3 tools/distribute/bank.py plan                                        show every bank: queued, sent, reserve
 
-A study's announcement is its launch thread (package.py). The bank holds six or seven distinct supporting posts, each
+A study's announcement is its launch thread (package.py). The bank holds up to seven distinct supporting posts, each
 one finding, comparison, change, method point, limit or implication that stands on its own, written for curious
 general readers in natural language (not copied sentences), with a graphic where it helps. Three or four are marked
 "initial" and go out on free publication days after the launch; the rest are "reserve" and are released later, a few at
@@ -52,7 +52,8 @@ TYPES = {   # founder's content types -> post angle label
 NOT_STANDALONE = ('method', 'limitation')
 RESHARE_FROM = ('announcement', 'discovery')   # besides bank post ids, what reshare_of may name
 PRIORITIES = ('essential', 'high', 'optional')
-MIN_POSTS, MAX_POSTS, MIN_INITIAL, MAX_INITIAL = 6, 7, 3, 4
+MAX_POSTS, MAX_INITIAL = 7, 4   # ceilings only (founder, Dec 30, 2026): an empty slot is better than a weak post
+READER_FLOOR = 3      # a supporting post goes out only when at least 3 of its 6 newcomers said it back (Dec 30, 2026)
 GAP_DAYS = 2          # suggested spacing between a study's supporting posts
 SIMILAR = 0.5         # word-overlap (Jaccard) above which two posts count as the same post rewritten
 POST_TIME = q.DAILY_POST_TIME        # New York time (4 PM daily post, founder Dec 18, 2026)
@@ -313,12 +314,12 @@ def check(b, page=None, ann=None):
     page = page if page is not None else page_text(slug)
     ann = ann if ann is not None else announcement(slug)
     allposts = b.get('post', [])
-    posts = [p for p in allposts if not p.get('reshare_of')]   # reshares (reshare.py) sit outside the 6-7 standard
-    if not MIN_POSTS <= len(posts) <= MAX_POSTS:
-        E.append(f'{slug}: {len(posts)} candidates; the standard is {MIN_POSTS} or {MAX_POSTS}')
+    posts = [p for p in allposts if not p.get('reshare_of')]   # reshares (reshare.py) sit outside the limit
+    if len(posts) > MAX_POSTS:
+        E.append(f'{slug}: {len(posts)} candidates; at most {MAX_POSTS}')
     initial = [p for p in posts if p.get('status') == 'initial' and p.get('use') != 'announcement']
-    if not MIN_INITIAL <= len(initial) <= MAX_INITIAL:
-        E.append(f'{slug}: {len(initial)} marked initial; the standard is {MIN_INITIAL} or {MAX_INITIAL}')
+    if len(initial) > MAX_INITIAL:
+        E.append(f'{slug}: {len(initial)} marked initial; at most {MAX_INITIAL}')
     ids = [p.get('id') for p in allposts]
     seen_of = set()
     for p in allposts:
@@ -449,6 +450,50 @@ LINK_LINE = ("This post comes from a study by The Economic Node. You can read al
              "can't show, here:")
 
 
+_READS = None
+
+
+def readers_ok(text):
+    """How many of the 6 simulated newcomers said this text back (content/comprehension.json), 0 when anyone misread it,
+    or None when it is unread."""
+    global _READS
+    sys.path.insert(0, os.path.join(HERE, '..', 'reader_sim'))
+    import short_items as si
+    if _READS is None:
+        try:
+            with open(os.path.join(q.ROOT, 'content', 'comprehension.json'), encoding='utf-8') as f:
+                _READS = json.load(f)
+        except (OSError, ValueError):
+            _READS = {}
+    t = si.post_text(text)
+    r = _READS.get(si.sha(t)) if t else None
+    return None if not r else 0 if r.get('would_misread') else r.get('readers_ok')
+
+
+def reads(p):
+    """The weakest newcomer read of a bank post's wordings, or None when none is read yet."""
+    n = [x for x in (readers_ok(p.get('text')), readers_ok(p.get('x_text'))) if x is not None]
+    return min(n) if n else None
+
+
+def is_bank_post(post):
+    """True for a queued post made from a content bank (write_post), whatever the study's slug holds."""
+    slug = str(post.data.get('source') or '').rstrip('/').rsplit('/', 1)[-1]
+    return bool(slug) and post.id[10:].startswith(f'-{slug}-bank-')
+
+
+def sendable(p):
+    """Can be queued: a standalone type with a graphic, not read below READER_FLOOR (such a post is dropped, not rewritten)."""
+    n = reads(p)
+    return p.get('type') not in NOT_STANDALONE and has_graphic(p) and (n is None or n >= READER_FLOOR)
+
+
+def strength(p):
+    """Sort key: founder's priority first, then the better-understood post; an unread one sorts with the floor."""
+    n = reads(p)
+    return PRIORITIES.index(p['priority']), -(READER_FLOOR if n is None else n)
+
+
 def has_graphic(p):
     """No text-only posts (founder, December 28, 2026): a bank post is queued only when it names a chart or a card.
     One without waits in the bank (bank.py check warns) until it gets one."""
@@ -499,9 +544,9 @@ def queue_initial(b, after=None, extra_taken=()):
     slug = b['slug']
     launch = launch_day(slug)
     done = set(queued_ids(slug)) | held_ids(slug)
-    todo = [p for p in b['post'] if p.get('status') == 'initial' and p.get('use') not in CARRIED and p['id'] not in done
-            and p.get('type') not in NOT_STANDALONE and has_graphic(p)]
-    todo.sort(key=lambda p: PRIORITIES.index(p['priority']))
+    todo = [p for p in b.get('post', []) if p.get('status') == 'initial' and p.get('use') not in CARRIED and p['id'] not in done
+            and sendable(p)]
+    todo.sort(key=strength)
     posts, _ = q.load_all()
     promised = list(extra_taken)
     nxt = after or dt.date.fromisoformat(launch) + dt.timedelta(days=3)
@@ -525,8 +570,8 @@ def release(count=1, after=None, state=None, exclude=()):
         done = set(queued_ids(b['slug'])) | sent_ids(b['slug'], state)
         for p in b.get('post', []):
             if (p.get('status') == 'reserve' and p.get('use') not in CARRIED and p['id'] not in done
-                    and p.get('type') not in NOT_STANDALONE and has_graphic(p)):
-                cands.append((not p.get('reshare_of'), launch_day(b['slug']), PRIORITIES.index(p['priority']), b, p))
+                    and sendable(p)):
+                cands.append((not p.get('reshare_of'), launch_day(b['slug']), strength(p), b, p))
     cands.sort(key=lambda c: c[:3])   # reshares first: an agent wrote them on purpose (reshare.py)
     posts, _ = q.load_all()
     nxt = after or (dt.date.today() + dt.timedelta(days=1))

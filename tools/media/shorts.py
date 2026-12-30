@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
-shorts.py: two narrated vertical YouTube Shorts per published study, each one complete idea, from the canonical package.
+shorts.py: narrated vertical YouTube Shorts of a published study, each one complete idea, from the canonical package.
 
-  python3 tools/media/shorts.py plan studies/<slug>             print both scripts and their estimated length
-  python3 tools/media/shorts.py make studies/<slug> OUT_DIR     render OUT_DIR/short-<angle>.mp4 (+ .json) for both
+  python3 tools/media/shorts.py plan studies/<slug>             print the study's script or scripts and their estimated length
+  python3 tools/media/shorts.py make studies/<slug> OUT_DIR     render OUT_DIR/short-<angle>.mp4 (+ .json) for each Short the study has
 
-The two angles (founder decision, December 10, 2026):
+The two angles (founder decision, December 10, 2026). package.py queues the finding; the limits Short is opt-in since
+December 30, 2026 (limits_short = true in distribution/media/<slug>.toml):
   finding   the study's plain line (studies.json `plain`) in large words, the finding sentence and what it doesn't show,
             over the study's key chart (Dec 20, 2026; before a study has a plain line: question, short answer, result type)
   limits    "The limits": the study's own limitations, in its own words, and its strongest
@@ -92,8 +93,15 @@ def pacing_warnings(sc):
             for lbl, s in static_spans([x for x, _ in sc['lines']], sc.get('outro', OUTRO)) if s > MAX_STATIC_S]
 
 
-def scripts(sj, page_text):
-    """{angle: {'heading', 'lines': [(text, support)], 'chart'}} for both angles. Raises SystemExit with the reason
+def angles_of(slug):
+    """The Shorts this study has: the finding, and the limits only when its media file asks (postqueue.limits_short)."""
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'distribute'))
+    import postqueue as Q
+    return ('finding', 'limits') if Q.limits_short(slug) else ('finding',)
+
+
+def scripts(sj, page_text, angles=tuple(ANGLES)):
+    """{angle: {'heading', 'lines': [(text, support)], 'chart'}} for the angles asked for (both by default). Raises SystemExit with the reason
     when a line is not published text or a script runs too long."""
     out = {}
     custom = {c.get('angle'): c for c in sj.get('shorts') or []}
@@ -104,7 +112,7 @@ def scripts(sj, page_text):
     hook = (sj.get('hook') or '').strip()
     v2 = bool(hook and page_text and hook in page_text)   # video/audio audit Dec 20, 2026 (rules 1 to 4); other studies keep the older Shorts
     outro, target = (OUTRO_HOOK, TARGET_S_HOOK) if v2 else (OUTRO, TARGET_S)
-    for angle in ANGLES:
+    for angle in angles:
         if angle in custom:
             lines = []
             for i, l in enumerate(custom[angle].get('lines') or []):
@@ -353,12 +361,12 @@ def render_short(sj, study_dir, angle, sc, out):
 
 
 def make(study_dir, out_dir):
-    """Renders both Shorts. Returns {angle: (mp4 path, meta)}."""
+    """Renders the finding Short, and the limits Short when the study asks for it (limits_short). Returns {angle: (mp4 path, meta)}."""
     sys.path.insert(0, os.path.join(ROOT, 'tools', 'cards'))
     sj, page = load(study_dir)
     os.makedirs(out_dir, exist_ok=True)
     return {a: (os.path.join(out_dir, f'short-{a}.mp4'), render_short(sj, study_dir, a, sc, os.path.join(out_dir, f'short-{a}.mp4')))
-            for a, sc in scripts(sj, page).items()}
+            for a, sc in scripts(sj, page, angles_of(sj['slug'])).items()}
 
 
 def main(argv):
@@ -367,7 +375,7 @@ def main(argv):
     sj, page = load(argv[1])
     sys.path.insert(0, os.path.join(ROOT, 'tools', 'cards'))
     if argv[0] == 'plan':
-        for a, sc in scripts(sj, page).items():
+        for a, sc in scripts(sj, page, angles_of(sj['slug'])).items():
             print(f'## {sc["heading"]} (about {sc["estimate_s"]:.0f} s)')
             for x, s in sc['lines']:
                 print(f'- {x}\n    support: {s}')

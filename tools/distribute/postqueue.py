@@ -48,6 +48,13 @@ def with_media(st):
     out.update({k: m[k] for k in MEDIA_KEYS if k in m})
     return out
 
+def limits_short(slug):
+    """True when the study's media file asks for the second, limits Short (limits_short = true at the top of the file).
+    A [[shorts]] block with angle "limits" only holds its lines; it does not ask for the Short (founder, Dec 30, 2026)."""
+    f = media_file(slug)
+    if not os.path.isfile(f): return False
+    with open(f, 'rb') as fh: return tomllib.load(fh).get('limits_short') is True
+
 def _toml_val(v):
     if isinstance(v, bool): return 'true' if v else 'false'
     if isinstance(v, (int, float)): return str(v)
