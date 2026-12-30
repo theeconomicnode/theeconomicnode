@@ -76,6 +76,9 @@ class ReuseTests(unittest.TestCase):
         self.assertIn('two', reuse.readme_section(t, 'a.csv')); self.assertNotIn('four', reuse.readme_section(t, 'a.csv'))
         self.assertEqual(reuse.readme_section(t, 'x/b.csv').strip(), 'three'); self.assertEqual(reuse.readme_section(t, 'zz.csv'), '')
 
+    def test_a_note_shared_by_several_files(self):
+        self.assertEqual(reuse.file_note('- `a.csv`, `a.json`: recorded amounts, by day\n- `b.csv`: other\n', 'a.csv'), 'recorded amounts, by day')
+
     def test_rerun_guide_downloads_every_code_file_it_needs(self):
         """The guide's script stopped on a missing standalone.py (Dec 30, 2026): each code file it runs may import only files it downloads."""
         import re

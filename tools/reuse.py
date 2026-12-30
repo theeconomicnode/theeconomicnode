@@ -136,7 +136,7 @@ def file_note(readme_text, filename):
     name = os.path.basename(filename)
     m = re.search(r'^- `' + re.escape(name) + r'`(.*?)(?=^- |^\s*$|^#|\Z)', readme_text, re.M | re.S)
     if m:
-        return ' '.join(m.group(1).split()).lstrip(':,; ')
+        return re.sub(r'^(?:\s*,\s*`[^`]+`)+', '', ' '.join(m.group(1).split())).lstrip(':,; ')   # a bullet may name several files
     return ' '.join(l.strip() for l in readme_section(readme_text, name).splitlines() if l.strip() and not l.lstrip().startswith(('|', '#')))
 
 
