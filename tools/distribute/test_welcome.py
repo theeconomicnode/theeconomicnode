@@ -95,9 +95,13 @@ class WelcomeTest(unittest.TestCase):
             self.assertEqual(self.go(d, ['sub_b'], book), [])
 
     def test_no_id_when_buttondown_is_unreachable(self):
-        import requests
-        with mock.patch.dict(os.environ, {'BUTTONDOWN_API_KEY': 'k'}), mock.patch.object(
-                requests, 'request', side_effect=requests.ConnectionError('Max retries exceeded with url: /v1/subscribers/sub_abc')):
+        import types
+        class Down(OSError):
+            pass
+        def down(*a, **kw):
+            raise Down('Max retries exceeded with url: /v1/subscribers/sub_abc')
+        fake = types.SimpleNamespace(request=down, RequestException=Down)
+        with mock.patch.dict(os.environ, {'BUTTONDOWN_API_KEY': 'k'}), mock.patch.dict(sys.modules, {'requests': fake}):
             with self.assertRaises(RuntimeError) as c:
                 w.get_notes('sub_abc')
         self.assertNotIn('sub_abc', str(c.exception))
