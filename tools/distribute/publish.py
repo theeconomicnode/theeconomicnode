@@ -232,10 +232,16 @@ def main(argv):
     holds = {}
 
     def hold_post(post, why, late=None):
-        """Record a post that a content rule is holding, unless it has gone to every platform that is switched on."""
-        if any(configured[p] and needs_send(state.get(post.id, p), p) for p in post.platforms):
-            holds[post.id] = {'due': post.scheduled.isoformat(), 'reason': why[:300]}
+        """Record a post that a content rule is holding, unless it has gone to every platform and mirror that is switched
+        on. Returns False for a post with no usable slot: that is a broken post, not a held one."""
+        if not isinstance(post.scheduled, dt.datetime) or post.scheduled.tzinfo is None:
+            log(f'ERROR [{post.id}] "scheduled" must be a date and time with a time zone')
+            return False
+        left = [p for p in post.platforms + q.mirror_platforms(post) if configured.get(p) and needs_send(state.get(post.id, p), p)]
+        if left and not (post.expired(now) and all(p in q.MIRRORS for p in left)):    # old posts' mirrors are no longer awaited
+            holds[post.id] = {'due': post.scheduled.isoformat(), 'reason': why[:300], 'platforms': left}
             overdue_alert(post, now, late or why)
+        return True
 
     last_mirror = mirror_last_sent(state)
     # Deleted posts (distribution/retract.toml) are never sent again, not even to a mirror that was switched on later
@@ -252,12 +258,12 @@ def main(argv):
             # founder, Dec 17, 2026 22:51Z: nothing goes out in the old voice. A post not yet sent waits until it has been
             # rewritten to distribution/VOICE.md and its id is listed in distribution/voice-released.txt.
             log(f'[{post.id}] held: not yet re-voiced (add its id to distribution/voice-released.txt once rewritten)')
-            hold_post(post, 'not yet re-voiced: not in voice-released.txt')
+            ok &= hold_post(post, 'not yet re-voiced: not in voice-released.txt')
             continue
         E, _ = q.check_post(post, published)
         if E and E == q.check_review(post)[0]:      # nothing wrong but open review findings: held, not broken
             log(f'[{post.id}] held: {E[0]}')
-            hold_post(post, E[0])
+            ok &= hold_post(post, E[0])
             continue
         if E:
             log(f'[{post.id}] skipped: fails check.py ({E[0]})')
@@ -305,19 +311,19 @@ def main(argv):
                 if _check.voice_trips(post, always=True) else '')
         if hold:
             log(f'[{post.id}] held for {", ".join(pending)}: {hold}; rewrite or rebuild it before release')
-            hold_post(post, hold, hold[:60])
+            ok &= hold_post(post, hold, hold[:60])
             continue
         if q.needs_review(post) and q.current_review(post)[1] is None:
             # never sent unreviewed (founder, Dec 17, 2026: reviews run nightly once a post is within a week of its slot)
             log(f'[{post.id}] due, but its current text has no outside review yet: waiting for the nightly review '
                 '(or dispatch distribution-review.yml)')
-            hold_post(post, 'no outside review of its current text yet (dispatch distribution-review.yml)')
+            ok &= hold_post(post, 'no outside review of its current text yet (dispatch distribution-review.yml)')
             continue
         if not dry:
             approved, why = approval(post.dir)
             if not approved:
                 log(f'[{post.id}] not sent: not approved ({why})')
-                hold_post(post, f'not approved ({why})')
+                ok &= hold_post(post, f'not approved ({why})')
                 continue
             log(f'[{post.id}] approved: {why}')
         for p in pending:
