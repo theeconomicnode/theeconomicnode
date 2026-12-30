@@ -387,15 +387,15 @@ def _unread(post):
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'reader_sim')); sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
     import short_items as si, comprehension_gate as cg
     recs, out, seen = cg.load_records(), [], set()
-    texts = [pt.get('text') for pl in post.platforms for pt in post.parts(pl)]
+    texts = [('post', pt.get('text')) for pl in post.platforms for pt in post.parts(pl)]
     vj = os.path.join(q.QUEUE, post.id, 'video.json')
     if os.path.isfile(vj):
-        d = json.load(open(vj, encoding='utf-8')); texts += [d.get('title')] + [s.get('caption') for s in d.get('slides') or []]
-    for t in texts:
+        d = json.load(open(vj, encoding='utf-8')); texts += [('media_text', t) for t in [d.get('title')] + [s.get('caption') for s in d.get('slides') or []]]
+    for kind, t in texts:
         c = si.post_text(t)
-        if len(c) < 3 or si.sha(c) in seen: continue
-        seen.add(si.sha(c))
-        if not cg.record_ok(recs.get(si.sha(c)) or {'passed': False}): out.append(c[:70])
+        if len(c) < 3 or (kind, si.sha(c)) in seen: continue
+        seen.add((kind, si.sha(c)))
+        if not cg.record_ok(recs.get(si.sha(c)), kind): out.append(c[:70])
     return out
 
 

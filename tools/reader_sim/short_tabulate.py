@@ -6,16 +6,21 @@
 
 <folder> holds what short_items.py briefs wrote (batch_NNN.txt, batch_NNN_items.json) and, from the readers, out_batch_NNN.json.
 Code never judges a say-back. `grader` writes grade_batch_NNN.txt, a brief for a second fresh AI session that grades each
-say-back correct, partly or wrong against the item's intended meaning and writes grade_out_batch_NNN.json. `tabulate` then
-computes per item: a reader is OK when their say-back was graded "correct" (a named stop_phrase is a flag for the writer, not a fail); the item PASSES
-when at least 5 of 6 readers are OK (and at least 6 read it). It merges the result into content/comprehension.json, keyed by
+say-back correct, partly, guess or wrong against the item's intended meaning, says separately whether it shows a false belief
+(misread), and writes grade_out_batch_NNN.json. `tabulate` then computes per item: a reader is OK when their say-back was graded
+"correct" and is not a misread (a named stop_phrase is a flag for the writer, not a fail); the item PASSES when at least 5 of 6 readers
+are OK (and at least 6 read it). The grader's misread decides (founder, Dec 30, 2026); the reader's own would_misread is kept as
+reader_flags, a hint for the writer. A run with a missing, doubled or malformed answer gives NO record for the texts it touches:
+run that brief again. It is never a pass and never a reason to rewrite. Folders made before Dec 30, 2026 (no run.json) keep the old
+rule, where the reader's own flag counted. It merges the result into content/comprehension.json, keyed by
 the sha256 of the item's exact text: {sha256: {id, passed, readers_ok, n, date, stop_phrases}}. A later edit of the text
 changes the hash, so the record no longer applies and tools/comprehension_gate.py asks for a new reading.
 """
-import argparse, collections, datetime as dt, glob, json, os, re, sys
+import argparse, collections, datetime as dt, glob, hashlib, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, os.path.dirname(HERE))
 PASS_MIN, N_MIN = 5, 6
 # Founder, Dec 21 18:36Z: chart titles and other short titles pass with 5 of 6 correct and at most 1 of 6 misreading ("that's ok
 # because the study clarifies"); everything else (posts, findings, bullets, captions, alts...) stays strict: none misreads.
@@ -33,12 +38,12 @@ ANSWER_ASK = 'answer_ask'
 DEFENDABLE_KINDS = {'chart_caption', 'chart_alt', 'post', 'answer_part'}   # answer_part = the /questions/ list card, added Dec 25, 2026 (founder)
 
 
-LEVEL_RANK = {'pass': 0, 'floor': 1, 'defendable': 2, 'borderline': 3, 'fail': 4}
+LEVEL_RANK = {'pass': 0, 'floor': 1, 'defendable': 2, 'borderline': 3, 'cap': 3, 'fail': 4}
 
 
 def rank(r):
     """Order of a record, best first; a legacy record without a level ranks by passed."""
-    return LEVEL_RANK[r.get('level') or ('pass' if r.get('passed') else 'fail')]
+    return LEVEL_RANK.get(r.get('level') or ('pass' if r.get('passed') else 'fail'), LEVEL_RANK['fail'])   # an unknown level counts as a fail
 
 
 def level(kind, n, ok, mis):
@@ -70,22 +75,80 @@ def batches(folder):
     return sorted(re.fullmatch(r'(batch_\d+)_items\.json', os.path.basename(f)).group(1) for f in glob.glob(os.path.join(folder, 'batch_*_items.json')))
 
 
+GRADES = {'correct', 'partly', 'guess', 'wrong'}
+
+
+def _run(folder):
+    """run.json, written by short_items.briefs from Dec 30, 2026; {} for an older folder."""
+    p = os.path.join(folder, 'run.json')
+    return json.load(open(p, encoding='utf-8')) if os.path.isfile(p) else {}
+
+
+def _sha_file(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
+
+
+def _rows(path, items, readers, check):
+    """-> ({q: {reader: row}}, {q: [what is wrong]}, [what is wrong with the whole file]). Exactly one valid row per text and reader."""
+    try: data = json.load(open(path, encoding='utf-8'))
+    except (OSError, ValueError) as e: return {}, {}, [f'{os.path.basename(path)} cannot be read ({e.__class__.__name__})']
+    if not isinstance(data, list) or not all(isinstance(r, dict) for r in data): return {}, {}, [f'{os.path.basename(path)} is not a list of answers']
+    qs = {it['q'] for it in items}; got, bad, whole = collections.defaultdict(dict), collections.defaultdict(list), []
+    for r in data:
+        q, rid = r.get('item'), r.get('reader')
+        if not isinstance(q, str) or not isinstance(rid, str) or q not in qs or rid not in readers: whole.append(f'an answer for {q!r}, {rid!r}, which this brief did not ask for'); continue
+        if rid in got[q]: bad[q].append(f'{rid} answered twice')
+        got[q][rid] = r
+        why = check(r)
+        if why: bad[q].append(f'{rid}: {why}')
+    for q in qs:
+        gone = [x for x in readers if x not in got[q]]
+        if gone: bad[q].append('no answer from ' + ', '.join(gone))
+    return got, bad, whole
+
+
+def _bad_read(r):
+    if not isinstance(r.get('say_back'), str) or not r['say_back'].strip(): return 'no say_back'
+    if r.get('stop_phrase') is not None and not isinstance(r['stop_phrase'], str): return 'stop_phrase is not text'
+    for k in ('guessed', 'would_misread'):
+        if not isinstance(r.get(k), bool): return f'{k} is not true or false'
+
+
+def _bad_grade(g):
+    if g.get('grade') not in GRADES: return f'unknown grade {g.get("grade")!r}'
+    if not isinstance(g.get('misread'), bool): return 'misread is not true or false'
+    if g['misread'] and is_empty(g.get('misread_words')): return 'misread without the words that show it'
+
+
+def _items_ok(items):
+    """The items file still holds the texts the readers saw: one Q number each, and every text matches its hash."""
+    return len({it.get('q') for it in items}) == len(items) and all(hashlib.sha256(it['text'].encode('utf-8')).hexdigest() == it['sha256'] for it in items)
+
+
 def write_graders(folder):
+    run = _run(folder)
     tpl = open(os.path.join(HERE, 'brief_grade.txt'), encoding='utf-8').read()
     done = []
+    if run: run['graded_reads'] = {}
     for b in batches(folder):
         op = os.path.join(folder, f'out_{b}.json')
         if not os.path.isfile(op): continue
         items, reads = json.load(open(os.path.join(folder, b + '_items.json'), encoding='utf-8')), json.load(open(op, encoding='utf-8'))
+        if run:
+            _got, bad, whole = _rows(op, items, run['readers'], _bad_read)
+            if bad or whole or not _items_ok(items):
+                print(f'RUN AGAIN {b}: ' + '; '.join(whole[:2] + [f'{q} {w}' for q, ws in sorted(bad.items()) for w in ws][:3]) + ('' if _items_ok(items) else ' the items file was changed'))
+                continue   # a broken run is read again before any grading
+            run['graded_reads'][b] = _sha_file(op)
         by = collections.defaultdict(list)
         for r in reads: by[r.get('item')].append(r)
         blocks = []
         for it in items:
-            sb = '\n'.join(f'  {r["reader"]}: {str(r.get("say_back", "")).strip()}' for r in sorted(by[it['q']], key=lambda r: str(r.get('reader'))))
+            sb = '\n'.join(f'  {r["reader"]}{" (guess)" if r.get("guessed") is True else ""}: {str(r.get("say_back", "")).strip()}' for r in sorted(by[it['q']], key=lambda r: str(r.get('reader'))))
             blocks.append(f'{it["q"]}  TEXT: {it["text"]}\n    INTENDED MEANING: {it["intended_meaning"]}\n  SAY-BACKS:\n{sb or "  (none)"}')
         out = os.path.join(folder, f'grade_out_{b}.json')
         open(os.path.join(folder, f'grade_{b}.txt'), 'w', encoding='utf-8').write(tpl.replace('{GRADEBLOCK}', '\n\n'.join(blocks)).replace('{OUT}', out))
         done.append(b)
+    if run: _dump(run, os.path.join(folder, 'run.json'))
     return done
 
 
@@ -94,7 +157,8 @@ def is_empty(s): return str(s or '').strip().strip('.\'"').lower() in EMPTY
 
 def tabulate(folder, date=None):
     """-> (records {sha: {...}}, problems [str])."""
-    rec, problems = {}, []
+    rec, problems, run = {}, [], _run(folder)
+    if run: return _tabulate_strict(folder, run, date)
     for b in batches(folder):
         op, gp = os.path.join(folder, f'out_{b}.json'), os.path.join(folder, f'grade_out_{b}.json')
         if not os.path.isfile(op): problems.append(f'{b}: no readers\' output yet'); continue
@@ -118,6 +182,46 @@ def tabulate(folder, date=None):
             rec[it['sha256']] = {'id': it['id'], 'passed': bool(passes(it.get('kind'), n, ok, mis) and not ungraded), 'kind': it.get('kind'), 'level': ('fail' if ungraded else level(it.get('kind'), n, ok, mis)), 'readers_ok': ok, 'n': n,
                                  'would_misread': mis, 'date': date or dt.date.today().isoformat(), 'stop_phrases': sorted(set(stops))}
     return rec, problems
+
+
+def _tabulate_strict(folder, run, date):
+    """The Dec 30, 2026 rule: the grader decides what is a misread, and a text with any missing or malformed answer gets no record."""
+    rec, problems, readers = {}, [], run['readers']
+    for b in batches(folder):
+        op, gp = os.path.join(folder, f'out_{b}.json'), os.path.join(folder, f'grade_out_{b}.json')
+        if not os.path.isfile(op): problems.append(f'{b}: no readers\' output yet'); continue
+        if not os.path.isfile(gp): problems.append(f'{b}: not graded yet (run grader, one fresh session per grade_{b}.txt)'); continue
+        items = json.load(open(os.path.join(folder, b + '_items.json'), encoding='utf-8'))
+        if not _items_ok(items): problems.append(f'{b}: the items file no longer matches the texts that were read; run it again'); continue
+        if run.get('graded_reads', {}).get(b) != _sha_file(op): problems.append(f'{b}: the answers changed after the grading brief was written; run grader and grade again'); continue
+        reads, bad_r, whole_r = _rows(op, items, readers, _bad_read); grades, bad_g, whole_g = _rows(gp, items, readers, _bad_grade)
+        if whole_r: problems.append(f'{b}: {whole_r[0]}; run the readers again'); continue
+        if whole_g: problems.append(f'{b}: {whole_g[0]}; run the grading again'); continue
+        for it in items:
+            q = it['q']
+            if bad_r.get(q): problems.append(f'{it["id"]}: {"; ".join(bad_r[q][:3])}; run the readers again (not a fail, no rewrite)'); continue
+            if bad_g.get(q): problems.append(f'{it["id"]}: {"; ".join(bad_g[q][:3])}; run the grading again (not a fail, no rewrite)'); continue
+            rs, gs = reads[q], grades[q]; n = len(readers)
+            ok = sum(g['grade'] == 'correct' and not g['misread'] for g in gs.values()); mis = sum(g['misread'] for g in gs.values())
+            lv = level(it.get('kind'), n, ok, mis)
+            rec[it['sha256']] = {'id': it['id'], 'passed': lv == 'pass', 'kind': it.get('kind'), 'profile': it.get('profile'), 'level': lv, 'readers_ok': ok, 'n': n,
+                                 'would_misread': mis, 'reader_flags': sum(r['would_misread'] for r in rs.values()), 'rule': run['rule'],
+                                 'date': date or dt.date.today().isoformat(),
+                                 'stop_phrases': sorted({str(r['stop_phrase']).strip() for r in rs.values() if not is_empty(r.get('stop_phrase'))})}
+            if mis: rec[it['sha256']]['misread_words'] = [str(gs[x]['misread_words']).strip() for x in readers if gs[x]['misread']]
+    return rec, problems
+
+
+def keep_old(o, r):
+    """Whether an earlier record of the same words stays when a new reading arrives: a re-read never replaces a passing record with a
+    failing or thinner one. Both are judged under the rule of the kind just read, because one text can be used as two kinds."""
+    import comprehension_gate as cg
+    if not o: return False
+    same = not r.get('kind') or not o.get('kind') or o['kind'] == r['kind']
+    if not same and not cg.audience_ok(o, r['kind']): return r['level'] == 'fail'   # the old reading does not cover this use; a new one replaces it only when it passes
+    lo = cg.level_for(o, None if same else r['kind'])
+    if LEVEL_RANK.get(lo, 4) < LEVEL_RANK['fail']: return LEVEL_RANK[r['level']] > LEVEL_RANK[lo] or r['n'] < o['n']
+    return not same and r['level'] == 'fail'   # still good where it was first read, and the new use fails either way
 
 
 def log_first_pass(records_path, rec, old, folder, date, dry):
@@ -166,12 +270,11 @@ def main():
         _dump(dict(sorted(allr.items())), a.records); print(f'{n} record(s) changed under the current rule')
         return 0
     rec, problems = tabulate(a.folder, a.date)
-    for p in problems: print('PROBLEM ' + p)
+    for p in problems: print('RUN AGAIN ' + p)
     allr = json.load(open(a.records, encoding='utf-8')) if os.path.isfile(a.records) else {}
     if not problems: log_first_pass(a.records, rec, allr, a.folder, a.date, a.dry_run)
     for h, r in rec.items():   # a re-read never replaces a passing record with a failing or thinner one
-        o = allr.get(h)
-        if not (o and rank(o) < LEVEL_RANK['fail'] and (rank(r) > rank(o) or r['n'] < o['n'])): allr[h] = r
+        if not keep_old(allr.get(h), r): allr[h] = r
     if not a.dry_run and rec:
         os.makedirs(os.path.dirname(a.records) or '.', exist_ok=True)
         _dump(dict(sorted(allr.items())), a.records)

@@ -19,9 +19,20 @@ LIMITS = {'chart_title': 14, 'chart_subtitle': 22, 'chart_caption': 40, 'chart_a
 FIG = re.compile(r'\d[\d,.]*\s?(?:%|x|times|sats|BTC|bitcoin)?|\$\s?\d[\d,.]*')
 
 
+LITTLE_KINDS = {'answer_page'}   # read by people who know a little Bitcoin (short_items.profile)
+
+
+def jargon(t): return [f'jargon "{m}"' for m in sorted({x.group(0).lower() for x in JARGON_RE.finditer(t)})]
+
+
+def advice(text, kind=''):
+    """Words to look at again in a text for readers who know a little Bitcoin. Never a reason to drop a draft."""
+    return jargon(re.sub(r'\s+', ' ', text or '')) if kind in LITTLE_KINDS else []
+
+
 def problems(text, kind=''):
     t, out = re.sub(r'\s+', ' ', text or '').strip(), []
-    out += [f'jargon "{m}"' for m in sorted({x.group(0).lower() for x in JARGON_RE.finditer(t)})]
+    if kind not in LITTLE_KINDS: out += jargon(t)   # their readers know the everyday Bitcoin words: advice() names them, they never drop a draft
     n = len(t.split())
     if kind in LIMITS and n > LIMITS[kind]: out.append(f'{n} words (aim for {LIMITS[kind]} or fewer)')
     if kind in ('chart_subtitle', 'chart_title') and re.search(r'[;:(]|\band\b.*\band\b', t): out.append('more than one clause (one clause, no brackets)')
@@ -70,6 +81,7 @@ def main():
             p = problems(it['text'], it['kind'])
             if p: bad += 1; print(f'{it["id"]}: ' + '; '.join(p))
         print(f'{bad} text(s) fail the pre-check'); return 1 if bad else 0
+    for x in advice(a[0], kind): print(f'advice: {x} (is it a word a casual Bitcoin user knows?)')
     p = problems(a[0], kind); print('\n'.join(p) or 'ok'); return 1 if p else 0
 
 
