@@ -24,7 +24,7 @@ so the merge is by an approver (publish.py) and the push to main starts the usua
 hold a merge (founder, Dec 10, 2026); they stay visible in review.md on the post.
 Exit code: 0 always unless the API itself fails, so a pull request that is not ready yet is not an error.
 """
-import argparse, importlib.util, json, os, subprocess, sys, tempfile, urllib.error, urllib.request
+import argparse, importlib.util, json, os, re, subprocess, sys, tempfile, urllib.error, urllib.request
 
 POST_PATHS = ('distribution/queue/', 'distribution/bank/', 'distribution/reviews/', 'distribution/held/', 'distribution/media/')
 BAD_CONCLUSIONS = {'failure', 'cancelled', 'timed_out', 'action_required', 'startup_failure', 'stale'}
@@ -113,17 +113,42 @@ def unreviewed_in_window(worktree, changed):
     return out
 
 
+def child_env():
+    """The checks run without our tokens (security audit SEC-01, December 30, 2026)."""
+    return {k: v for k, v in os.environ.items() if not re.search(r'TOKEN|SECRET|PASSWORD|_KEY$', k)}
+
+
+def merge_problem(ref, head, git=None):
+    """Why the fetched merge result is not exactly `head` merged into main with post files only, or ''. GitHub's merge ref
+    can move between our questions about the pull request and the fetch, so what is checked is read from the commit itself."""
+    git = git or (lambda *a: subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
+    parents = git('rev-list', '--parents', '-n', '1', ref).split()[1:]
+    if len(parents) != 2 or parents[1] != head:
+        return 'the branch changed while it was being checked; next run'
+    if subprocess.run(['git', 'merge-base', '--is-ancestor', parents[0], 'origin/main'], cwd=ROOT).returncode:
+        return 'its merge result is not built on main; next run'
+    rows = [r.split(None, 5) for r in git('diff', '--raw', '--no-renames', '--no-abbrev', parents[0], ref).splitlines()]
+    if any(not r[5].startswith(POST_PATHS) for r in rows):
+        return 'not post-only'
+    if any(r[1] in ('120000', '160000') for r in rows):
+        return 'holds a file link'
+    return ''
+
+
 def run(cmd, cwd):
-    r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, env=child_env())
     return r.returncode, (r.stdout + r.stderr)
 
 
-def local_checks(number, files):
+def local_checks(number, files, head):
     """(ok, reason) for rules 5 and 6, on the merge result of the pull request."""
     work = tempfile.mkdtemp(prefix=f'pr{number}-')
     try:
         subprocess.run(['git', 'fetch', '-q', 'origin', f'+refs/pull/{number}/merge:refs/remotes/pr/{number}'],
                        cwd=ROOT, check=True)
+        why = merge_problem(f'refs/remotes/pr/{number}', head)
+        if why:
+            return False, why
         subprocess.run(['git', 'worktree', 'add', '-q', '--detach', work, f'refs/remotes/pr/{number}'], cwd=ROOT, check=True)
         code, out = run([sys.executable, 'tools/distribute/check.py'], work)
         if code:
@@ -170,7 +195,7 @@ def main(argv=None):
             elif full.get('mergeable') is None:
                 ok, why = False, 'GitHub is still computing mergeability; next run'
         if ok:
-            ok, why = local_checks(n, files)
+            ok, why = local_checks(n, files, pr['head']['sha'])
         if not ok:
             print(f'#{n} {pr["title"][:70]!r}: skip ({why})')
             continue

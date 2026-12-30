@@ -114,7 +114,9 @@ jobs:
                       --jq '.[] | select(.head.repo.full_name == "${{ github.repository }}") | .head.ref'); do
             git fetch -q origin "$br" && git checkout -q -f -B "$br" FETCH_HEAD
             # always run the review tools from main, not from the branch (an old branch lacks fixes and the direct mode); worktree only, never committed
-            git restore --source=origin/main --worktree -- tools build.py
+            # (and no file links: security audit SEC-01, December 30, 2026)
+            if git ls-tree -r HEAD | grep -q '^120000'; then echo "::error::$br holds a file link: not reviewed"; continue; fi
+            git restore --source=origin/main --worktree -- tools ':(glob)*.py'
             case "$br" in claude/translations-*) tr=1 ;; *) tr=0 ;; esac
             if [ ! -f translations/_batch.json ] && { [ "$tr" = 0 ] || [ "$SUBMIT" != true ]; }; then continue; fi
             echo "::group::$br"

@@ -106,7 +106,9 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -q -m "Reviewer eval result (run ${{ github.run_id }})"
             git push -q origin "HEAD:${{ inputs.ref }}"
-            if python3 tools/review_models.py check; then st=success; else st=failure; fi
+            # main's copy of the check, not the branch's (-I: nor any module beside it); the key to the private repository is loaded here
+            cp "$GITHUB_WORKSPACE/tools/review_models.py" tools/review_models.py
+            if python3 -I tools/review_models.py check; then st=success; else st=failure; fi
             GH_TOKEN=${{ github.token }} gh api "repos/${{ github.repository }}/statuses/$(git rev-parse HEAD)" \
               -f state=$st -f context='Review routing check (eval)' -f description="tools/review_models.py check after eval run ${{ github.run_id }}" >/dev/null
           fi
