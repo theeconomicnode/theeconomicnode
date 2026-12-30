@@ -1,10 +1,11 @@
 # Daily audit, 2026-12-30
 
-**Result: 21 problem(s)** (run 2026-12-30T10:54Z)
+**Result: 23 problem(s)** (run 2026-12-30T18:07Z)
 
 ## Workflows failing on main: problem
-- Open escalation for 0 day(s): "Merge Zenodo DOIs from branch zenodo/doi-52591296760" (issue 1506, https://github.com/theeconomicnode/theeconomicnode/issues/1506)
-- Open escalation for 0 day(s): "Merge Zenodo DOIs from branch zenodo/doi-52524038705" (issue 1496, https://github.com/theeconomicnode/theeconomicnode/issues/1496)
+- Open escalation for 0 day(s): "Merge Zenodo DOIs from branch zenodo/doi-52741402116" (issue 1539, https://github.com/theeconomicnode/theeconomicnode/issues/1539)
+- Open escalation for 0 day(s): "Merge Zenodo DOIs from branch zenodo/doi-52740919507" (issue 1538, https://github.com/theeconomicnode/theeconomicnode/issues/1538)
+- Open escalation for 0 day(s): "Merge Zenodo DOIs from branch zenodo/doi-52737103131" (issue 1533, https://github.com/theeconomicnode/theeconomicnode/issues/1533)
 
 ## Scheduled workflows: ok
 
@@ -17,10 +18,11 @@
 ## Posts accepted but not delivered: ok
 
 ## Independent archive copies: problem
-- No Internet Archive copy yet: https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/
+- No Internet Archive copy yet: https://theeconomicnode.com/data/small-bitcoin-coins-are-spent-more-often/v2/small-bitcoin-coins-are-spent-more-often-v2.5.zip
+- No Internet Archive copy yet: https://theeconomicnode.com/data/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/v1/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-v1.4.zip
 - No Internet Archive copy yet: https://theeconomicnode.com/data/which-currencies-do-bitcoin-amounts-round-to/v1/which-currencies-do-bitcoin-amounts-round-to-v1.2.zip
-- No Internet Archive copy yet: https://theeconomicnode.com/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/
-- No Internet Archive copy yet: https://theeconomicnode.com/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/
+- No Internet Archive copy yet: https://theeconomicnode.com/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/
+- No Internet Archive copy yet: https://theeconomicnode.com/data/bitcoin-fees-weigh-most-on-small-transactions/v1/bitcoin-fees-weigh-most-on-small-transactions-v1.3.zip
 - Re-requested the "Archive published studies" workflow
 
 ## Weekly freshness coverage: problem
