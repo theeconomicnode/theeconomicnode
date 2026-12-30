@@ -12,7 +12,7 @@ PLAYBOOK.md section 0).
 
 It writes, under distribution/queue/:
   <date>-<slug>-thread   the launch thread in "the finding" format (observation, evidence with the key chart,
-                         interpretation, caveat, source) for Bluesky, Nostr and X (X without the link), and the Nostr
+                         interpretation, caveat, source) for Bluesky, Nostr and X (X carries the link in the last part of the launch thread only), and the Nostr
                          long-form summary. Subscribers get the study in the weekly digest email (digest.py)
   <date>-<slug>-<angle>  follow-ups in the other editorial formats (PLAYBOOK.md section 7a): surprise (when study.json
                          has one), method, limits, next-question (when study.json has one). One standalone post each on
@@ -60,6 +60,16 @@ RESULT = {'confirmed': 'Confirmed', 'confirmed-narrower': 'Confirmed, narrower t
 # A narrated video that reads only the top of the page (every one so far) must not say "full study".
 VIDEO_LABELS = {'finding': 'The finding', 'video': 'In charts', 'narrated': 'Full study, read aloud',
                 'narrated-top': 'Summary, read aloud'}
+
+
+def fit_alt(text, limit=1000):
+    """Alt text limit (X and Bluesky take 1000 characters): cut at the last whole sentence, never mid-word. The old
+    `[:1000]` cut the #13 chart video's description at "after the price d" (Dec 29, 2026)."""
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    i = max(cut.rfind('. '), cut.rfind('.\u201d '), cut.rfind('? '))
+    return cut[:i + 1] if i > limit // 2 else cut.rsplit(' ', 1)[0].rstrip(',;:') + '.'
 
 
 def video_title(fmt, title, label=None):
@@ -349,7 +359,9 @@ def discovery_card(st, entry, url, ed, d, out_dir):
     sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'cards'))
     import card as C
     spec = {'number': d['number'], 'sentence': d['sentence'], 'caveat': caveat(st, ed), 'title': entry['title'],
-            'version': st.get('version'), 'url': url}
+            'version': st.get('version'), 'url': url, 'shape': 'link'}
+    if st.get('card_question') and st.get('card_takeaway'):   # variant D (founder Dec 28, 2026); either missing = the standard 1200x630 card
+        spec['hook'], spec['takeaway'] = st['card_question'], st['card_takeaway']
     doc, size, alt = C.discovery_card(spec)
     os.makedirs(out_dir, exist_ok=True)
     C.render(doc, size, os.path.join(out_dir, 'discovery.png'))
@@ -365,7 +377,7 @@ def short_url(study_dir):
     import shortlink
     code = shortlink.code(os.path.basename(os.path.normpath(study_dir)))
     if not code: sys.exit(f'{study_dir}: no short address yet (the study is not in studies.json); a card would print /s/None. Register it first.')
-    return SITE_HOST + f'/s/{code}'
+    return SITE_HOST + f'/{code}'   # no "/s/" since Dec 28, 2026
 
 
 def link_strip(study_dir):
@@ -509,7 +521,8 @@ def narrated_video_text(M, ep, st, entry, url):
            'summary and what it means) over a title card, one card per section and the study\'s key chart, with subtitles of '
            'every sentence.' if top else
            f'Narrated video, {dur} long. An AI-generated voice reads the study "{entry["title"]}" over '
-           'a title card, one card per section heading and the study\'s charts, with subtitles of every sentence.')[:1000]
+           'a title card, one card per section heading and the study\'s charts, with subtitles of every sentence.')
+    alt = fit_alt(alt)
     return desc, title, alt
 
 
@@ -744,6 +757,10 @@ def main(argv):
                 img = img_lines(t[1])
             rows.append((b_, x_, img))
         L += claim_lines(claims(st, entry, ed, kc))
+    # Founder, Dec 28, 2026: the launch thread (and only it) carries the article link on X, in its last part (about $0.20
+    # a post with a link against $0.015 without; four a week is about $3.50 a month).
+    if rows and url not in rows[-1][1]:
+        rows[-1] = (rows[-1][0], fit(rows[-1][1].rstrip() + '\n\n' + url, 'x'), rows[-1][2])
     for b_, _, img in rows:
         L += ['', '[[parts]]', f'text = {toml_str(b_)}'] + (img or [])
     for _, x_, img in rows:
@@ -774,13 +791,15 @@ def main(argv):
     try:
         card = discovery_card(st, entry, url, ed, disc, os.path.join(a.study_dir, 'cards'))   # published with the study
     except (SystemExit, ImportError, OSError) as e:
-        print(f'discovery card not rendered ({e}); the post goes out as text')
+        print(f'discovery card not rendered ({e}); check.py will refuse the post until it has a picture (no text-only posts)')
     for i, x in enumerate(dparts):
         L += ['', '[[parts]]', f'text = {toml_str(x)}']
         if i == 0 and card:
             L += ['[[parts.images]]', 'file = "discovery.png"', f'alt = {toml_str(card)}', f'url = "{url}cards/discovery.png"']
-    for x in xd:
+    for i, x in enumerate(xd):
         L += ['', '[[variants.x.parts]]', f'text = {toml_str(x)}']
+        if i == 0 and card:   # no text-only posts (founder, December 28, 2026): X carries the card too
+            L += ['[[variants.x.parts.images]]', 'file = "discovery.png"', f'alt = {toml_str(card)}', f'url = "{url}cards/discovery.png"']
     made.append(write(a.queue, pid, L))
     if card:
         shutil.copy(os.path.join(a.study_dir, 'cards', 'discovery.png'), os.path.join(made[-1], 'discovery.png'))
@@ -880,7 +899,8 @@ def main(argv):
         title = video_title('video', entry['title'])
         alt = ('Narrated captioned video: an AI-generated voice reads the words on screen. Title card "' + entry['title'] +
                '" with the finding "' + summary + '", then ' + str(len(slides)) +
-               ' charts from the study, each with its published caption: ' + ' '.join(c['alt'] for c in charts))[:1000]
+               ' charts from the study, each with its published caption: ' + ' '.join(c['alt'] for c in charts))
+        alt = fit_alt(alt)
         # Same shape as the narrated descriptions (Dec 22, 2026): under the question title, a repeated question line was
         # read as the answer ("bigger coins have more keys to protect them", 1 of 12 in the feed test).
         desc = f'{narrated_lead(st)}\n\n{full_study(url)}\n\n{AI_VOICE}\n\n' + q.SIGNOFF
@@ -964,7 +984,8 @@ def main(argv):
             title = video_title('finding', entry['title']) if angle == 'finding' else video_title(None, entry['title'], head)
             alt = (f'Vertical narrated Short, {meta["duration_s"]:.0f} seconds. An AI-generated voice reads published sentences from the '
                    f'study "{entry["title"]}" ({head.lower()}), shown as subtitles' + (' over the study\'s key chart' if sc['chart'] else '')
-                   + ', then an end card with the link.')[:1000]
+                   + ', then an end card with the link.')
+            alt = fit_alt(alt)
             body = (narrated_lead(st) if angle == 'finding'
                     else '\n\n'.join([LIMITS_HEAD] + list(meta['lines'])[:LIMITS_LINES]))
             desc = f'{body}\n\n{full_study(url)}\n\n{AI_VOICE}\n\n' + q.SIGNOFF

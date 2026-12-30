@@ -57,12 +57,11 @@ type = "unexpected"
 priority = "essential"
 status = "initial"
 chart = "moves.svg"
-text = """Say a Bitcoin address (like an account number) gets $100, then about $100 again. In 2024–26, such dollar matches were more common after 20–30% price swings than after the price doubled or halved.
-
-https://theeconomicnode.com/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/"""
-x_text = """Say a Bitcoin address, which works like an account number, gets $100 of bitcoin and later about $100 again. In 2024–26, dollar matches like that were more common when the price had moved 20–30% in between than when it had doubled or halved. You might expect the reverse."""
+link_part = true
+text = """Say a Bitcoin address, which works like an account number, gets $100 of bitcoin and later about $100 again. In 2024–26, dollar matches like that were more common when the price had moved less in between than when it had doubled or halved. You might expect the reverse."""
+x_text = """Say a Bitcoin address, which works like an account number, gets $100 of bitcoin and later about $100 again. In 2024–26, dollar matches like that were more common when the price had moved less in between than when it had doubled or halved. You might expect the reverse."""
 [[post.claims]]
-claim = "In 2024-26 dollar-keeping was more common after 20-30% swings than after the price doubled or halved; plain shares, not a test"
+claim = "In 2024-26 dollar-keeping was more common after smaller swings (rises of 20-30%, falls of about 17-23%) than after the price doubled or halved; plain shares, not a test"
 support = "Page, 'The surprising part': 'You might expect amounts to follow the dollar mostly after a dramatic move, when someone notices and adjusts. The plain shares went the other way. In 2024–26, dollar-keeping was more common after 20–30% swings than after the price doubled or halved.' and 'These are plain shares, not a test'"
 
 [[post]]
@@ -70,6 +69,7 @@ id = "two-jobs"
 type = "implication"
 priority = "high"
 status = "initial"
+chart = "dollar.svg"
 text = """We pay with money, and we also use it to say what things cost. Those can be two different currencies. Bitcoin's record of amounts gives a small hint about which one does which job. It is only a hint.
 
 https://theeconomicnode.com/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/"""

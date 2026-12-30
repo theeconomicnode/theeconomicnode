@@ -78,7 +78,7 @@ jobs:
           python3 tools/media/make_media.py check
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add media/ distribution/queue/
+          git add media/ distribution/queue/ content/comprehension.json
           git diff --cached --quiet && exit 0
           git commit -m "Narration: transcript, subtitles and episode data (audio and video in draft releases)"
           # Other workflows (Translation review) also commit to this branch; rebase onto theirs and retry.
@@ -136,7 +136,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 tools/media/make_media.py check
-          git add media/ distribution/queue/
+          git add media/ distribution/queue/ content/comprehension.json
           if git diff --cached --quiet; then echo "No narration change."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

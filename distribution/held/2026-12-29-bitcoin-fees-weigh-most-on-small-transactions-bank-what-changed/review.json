@@ -1,0 +1,49 @@
+{
+ "post": "2026-12-29-bitcoin-fees-weigh-most-on-small-transactions-bank-what-changed",
+ "post_sha256": "3ff8d1d39d44b5103e6e4ab6d802b7a59dfd5998a86d31df0d6112dbe6994653",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-27",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "531a2ac9267971c8beb5fe94a9950fa78f6d561f8349e8c4d0daefa46538b977",
+ "source_sent": true,
+ "reviewed_with": 6,
+ "cost_usd": 0.014,
+ "usage": {
+  "prompt_tokens": 49711,
+  "completion_tokens": 6905,
+  "total_tokens": 56616,
+  "prompt_tokens_details": {
+   "cached_tokens": 9583,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4978,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The uncertainty is supported, but the post does not give the finding that makes it informative.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Our study can't settle what, if anything, fee surges change” gives a limit without saying what the study found or which surges it examined.",
+   "fix": "Use: “A year after two Bitcoin fee surges, our counts disagreed. Small transactions had lost ground to large ones if sized in dollars, but gained if sized in bitcoin. The study cannot say what, if anything, the surges changed.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Some may have moved” refers to the recorded Bitcoin transactions. The source instead presents a possible move in small activity, which it could not observe.",
+   "fix": "If retaining the possibility, use: “Some small activity may have moved where the main record does not show it, such as transfers inside exchanges.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

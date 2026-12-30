@@ -11,7 +11,12 @@ Sources (all public counts; no personal data is stored, only totals):
   Bluesky   public AppView, app.bsky.feed.getPosts (no login)
   Mastodon  /api/v1/statuses/<id> on MASTODON_INSTANCE (no login)
   Nostr     reactions (kind 7), reposts (kind 6) and replies (kind 1) that tag our events, counted across relays
-  X         /2/tweets public_metrics (needs the X secrets and X_ENABLED; X charges about $0.005 per post read)
+  X         /2/tweets public_metrics (needs the X secrets and X_ENABLED; X charges about $0.005 per post read, so each post
+            is read once at 7 days old and kept in metrics/x-final.json; younger posts show no X numbers yet)
+  Buffer    TikTok, Instagram, Threads, Facebook: the network's own numbers for each post through Buffer's Post Metrics
+            (buffer_stats.py; the same BUFFER_API_KEY that posts; free; no new sign-in)
+  YouTube   views, seconds watched and audience retention per video, and where views came from (yt_stats.py; needs the
+            read-only YOUTUBE_ANALYTICS_REFRESH_TOKEN; without it the report says so)
 Visits to the site from each post are on the public GoatCounter dashboard (campaign = post id), not here.
 
 Reach scorecard (founder "All three", Dec 18, 2026): the founder adopted a new posting standard on Dec 18 with
@@ -26,11 +31,14 @@ import argparse, asyncio, datetime as dt, json, os, statistics, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import platforms as P
+import yt_stats
+import buffer_stats
+import improve
 
 WINDOW_DAYS = 90
 FIELDS = ('likes', 'reposts', 'replies', 'quotes', 'impressions')
 STANDARD_FROM = dt.datetime(2026, 12, 19, tzinfo=dt.timezone.utc)   # first slot under the Dec 18 posting standard
-SOCIAL = ('Bluesky', 'X', 'Nostr', 'YouTube', 'Mastodon and the fediverse')
+SOCIAL = ('Bluesky', 'X', 'Nostr', 'YouTube', 'Mastodon and the fediverse', 'TikTok', 'Instagram', 'Threads', 'Facebook')
 
 
 def log(msg):
@@ -129,16 +137,46 @@ def nostr(recs):
                        'replies': sum(e['kind'] == 1 for e in evs)}
 
 
-def x(recs):
-    import requests
-    h = {'Authorization': f'Bearer {P.x_access_token()}'}
+X_READ_AFTER_DAYS = 7      # an X post is read once, when it is this old, and its numbers are kept (founder, Dec 29, 2026)
+
+
+def _x_cache_path():
+    return os.path.join(P.STATE_DIR, 'metrics', 'x-final.json')
+
+
+def x(recs, now=None, fetch=None):
+    """X charges per post read ($0.005 on the pay-per-use plan, December 29, 2026), so each post is read ONCE, when it is at
+    least X_READ_AFTER_DAYS old, and the counts are kept in <state>/metrics/x-final.json. Younger posts get no counts yet;
+    kept ones cost nothing. Reading 90 days of posts every week would cost about 13 times more."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    path = _x_cache_path()
+    cache = json.load(open(path)) if os.path.exists(path) else {}
+    due = []
     for r in recs:
-        res = P._check(requests.get('https://api.x.com/2/tweets', headers=h, timeout=30,
-                                    params={'ids': ','.join(r['ids'][:100]), 'tweet.fields': 'public_metrics'})).json()
+        key = f'{r["post"]}:{r["ids"][0]}'
+        if key in cache:
+            r['counts'] = cache[key]
+        elif now - r['scheduled'] >= dt.timedelta(days=X_READ_AFTER_DAYS):
+            due.append((key, r))
+    if due and fetch is None:
+        import requests
+        h = {'Authorization': f'Bearer {P.x_access_token()}'}
+
+        def fetch(ids):
+            return P._check(requests.get('https://api.x.com/2/tweets', headers=h, timeout=30,
+                                         params={'ids': ','.join(ids[:100]), 'tweet.fields': 'public_metrics'})).json()
+    for key, r in due:
+        res = fetch(r['ids'])
         r['counts'] = _sum({'likes': m.get('like_count'), 'reposts': m.get('retweet_count'),
                             'replies': m.get('reply_count'), 'quotes': m.get('quote_count'),
                             'impressions': m.get('impression_count')}
                            for m in (t.get('public_metrics', {}) for t in res.get('data', [])))
+        cache[key] = r['counts']
+    if due:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, 'w') as f:
+            json.dump(cache, f, indent=1, sort_keys=True)
+            f.write('\n')
 
 
 COLLECT = {'bluesky': bluesky, 'mastodon': mastodon, 'nostr': nostr, 'x': x}
@@ -159,8 +197,9 @@ def scorecard(recs, visits=None):
     L = ['## Reach scorecard: posts before and after the Dec 18 posting standard', '',
          'Founder Dec 18: 1 post a day is provisional, to be reviewed against reach (impressions, engagement rate, '
          'profile visits, link clicks, readers reaching the research), not likes. Medians per post. Engagement rate = '
-         'interactions / impressions (X only: the other platforms publish no impressions).', '',
-         '| Platform | Period | Posts | Median interactions | Median impressions (X) | Engagement rate (X) |',
+         'interactions / impressions (X, TikTok, Instagram, Threads and Facebook report them, through Buffer for the last four; '
+         'Bluesky, Nostr and Mastodon publish none).', '',
+         '| Platform | Period | Posts | Median interactions | Median impressions or views | Engagement rate |',
          '|---|---|---|---|---|---|']
     for pl in sorted({r['platform'] for r in got}):
         for name, rows in (('before', [r for r in got if r['platform'] == pl and r['scheduled'] < STANDARD_FROM]),
@@ -211,8 +250,13 @@ def social_visits(env=os.environ, today=None):
     return out
 
 
-def report(recs, today, visits=None):
+def report(recs, today, visits=None, yt=None, buf=None):
+    """yt: None when YouTube was not read (not connected), else yt_stats.collect()'s answer. buf: None when Buffer was not
+    read, else buffer_stats.collect()'s answer."""
     got = [r for r in recs if 'counts' in r]
+    tube = yt_stats.section([r for r in recs if r['platform'] == 'youtube'], yt, connected=yt is not None)
+    tube += buffer_stats.section(recs, connected=buf is not None, extra=buf)
+    tube += improve.recommendations(recs, visits)
     L = [f'# Distribution metrics, {today}', '',
          f'Public counts for posts sent in the last {WINDOW_DAYS} days, summed over each thread\'s parts. '
          'Interactions = likes + reposts + replies + quotes. Visits to the site from each post: the public GoatCounter '
@@ -220,9 +264,10 @@ def report(recs, today, visits=None):
          'Use: presentation and timing only (PLAYBOOK.md section 13). With fewer than 8 posts in a group, differences '
          'are noise.', '']
     if not got:
-        return '\n'.join(L + ['No sent posts with counts yet.']) + '\n'
+        return '\n'.join(L + ['No sent posts with counts yet.', ''] + tube) + '\n'
     L += scorecard(recs, visits)
-    L += ['## By post', '', '| Post | Platform | Sent (UTC) | Likes | Reposts | Replies | Quotes | Impressions (X) | Labels |',
+    L += tube
+    L += ['## By post', '', '| Post | Platform | Sent (UTC) | Likes | Reposts | Replies | Quotes | Impressions or views | Labels |',
           '|---|---|---|---|---|---|---|---|---|']
     for r in sorted(got, key=lambda r: (r['scheduled'], r['platform'])):
         c = r['counts']
@@ -262,6 +307,38 @@ def main(argv):
         except Exception as e:
             log(f'{platform}: FAILED {type(e).__name__}: {e}')
             ok = False
+    buf = None
+    if not buffer_stats.configured():
+        log('buffer: BUFFER_API_KEY missing; TikTok, Instagram, Threads and Facebook numbers skipped')
+    else:
+        mirrored = [r for r in recs if r['platform'] in buffer_stats.MIRRORS]
+        try:
+            buf = buffer_stats.collect(mirrored)
+            if buf['asked'] and buf['failed'] == buf['asked']:
+                log('buffer: FAILED every request (key revoked or Buffer down?)')
+                ok = False
+            late = buffer_stats.save_delivery(mirrored, a.state, dt.datetime.now(dt.timezone.utc))
+            for r in late:
+                log(f'buffer: {r["post"]} on {r["platform"]} was accepted but not delivered ({r["delivery"]["status"]})')
+            log(f'buffer: numbers for {sum(1 for r in mirrored if r.get("buf", {}).get("metrics"))} of {len(mirrored)} post(s)')
+        except Exception as e:
+            log(f'buffer: FAILED {type(e).__name__}: {e}')
+            buf = {'notes': [f'Buffer could not be read this week ({type(e).__name__}).']}
+            ok = False
+    yt = None
+    tube = [r for r in recs if r['platform'] == 'youtube']
+    if not yt_stats.configured():
+        log('youtube: YOUTUBE_ANALYTICS_REFRESH_TOKEN (or the client id and secret) missing; skipped')
+    elif tube:
+        try:
+            yt = yt_stats.collect(tube)
+            log(f'youtube: numbers for {sum(1 for r in tube if r.get("yt"))} of {len(tube)} video(s)')
+        except Exception as e:
+            log(f'youtube: FAILED {type(e).__name__}: {e}')
+            yt = {'sources': [], 'notes': [f'YouTube could not be read this week ({type(e).__name__}).']}
+            ok = False
+    else:
+        yt = {'sources': [], 'notes': []}
     today = dt.date.today().isoformat()
     out = os.path.join(a.state, 'metrics')
     os.makedirs(out, exist_ok=True)
@@ -274,7 +351,7 @@ def main(argv):
     except Exception as e:
         log(f'goatcounter: FAILED {type(e).__name__}: {e}')
         visits = None
-    text = report(recs, today, visits)
+    text = report(recs, today, visits, yt, buf)
     with open(os.path.join(out, 'REPORT.md'), 'w') as f:
         f.write(text)
     if os.environ.get('GITHUB_STEP_SUMMARY'):

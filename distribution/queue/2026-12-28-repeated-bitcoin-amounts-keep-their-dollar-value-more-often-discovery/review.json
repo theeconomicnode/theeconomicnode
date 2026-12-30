@@ -1,57 +1,51 @@
 {
  "post": "2026-12-28-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-discovery",
- "post_sha256": "62489d3ec7c1128de6c98cbceedb71acc741612233788af6fc68f1983129c111",
+ "post_sha256": "45b590c7890bdfd60111b1526c72b8ba3995ba829b91f1803d285bc61f1aeed5",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "af86f543174b76a5d7c8e483153fc8218c84a280d7020ecbd749f3fa08435140",
+ "source_sha256": "2d8d35a9d65a99cabfb83f790dcbbbebf7d8bf4b1a679fa7c9aeebb156d752b6",
  "source_sent": true,
- "reviewed_with": 5,
- "cost_usd": 0.0062,
+ "reviewed_with": 2,
+ "cost_usd": 0.0272,
  "usage": {
-  "prompt_tokens": 30950,
-  "completion_tokens": 6275,
-  "total_tokens": 37225,
+  "prompt_tokens": 29271,
+  "completion_tokens": 5036,
+  "total_tokens": 34307,
   "prompt_tokens_details": {
    "cached_tokens": 9583,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4608,
+   "reasoning_tokens": 4423,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The figures are supported, but the first parts need an address explanation and a limit; the second parts also need to stand alone.",
+ "verdict": "Publishable with a warning about the comparison period and a minor voice adjustment.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 8,
-   "where": "Bluesky, Nostr and X, part 1; Bluesky and Nostr image alt",
-   "problem": "“One Bitcoin address” is not explained for a newcomer.",
-   "fix": "Replace “one Bitcoin address that is used again and again” with “one Bitcoin address, the code that bitcoin is sent to”."
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Before 2016” leaves the beginning of the comparison period unnamed; the study compares 2024–26 with 2011–15.",
+   "fix": "Replace “Since 2024” with “In 2024–26” and “before 2016” with “in 2011–15.”"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The first part gives the finding without the limit that dollar matches do not show how anyone thinks; that limit sits in part 2 and, where present, the card.",
-   "fix": "Shorten part 1 and add: “Keeping a dollar value does not show that anyone thinks in dollars.”"
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“What it doesn't show” points outside the part, and the limit does not name Bitcoin.",
-   "fix": "Replace the limit with: “Matching bitcoin amounts in dollars does not show that anyone thinks in dollars.”"
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Say bitcoin is sent twice” opens with a Bitcoin scenario rather than an everyday comparison or an expectation and its turn.",
+   "fix": "A bill set in another currency can stay the same as exchange rates move. Through big price swings, repeated amounts sent to one Bitcoin address (a code that receives bitcoin) kept their dollar value more often in 2024–26 than in 2011–15. That doesn't show anyone thinks in dollars."
   }
  ],
  "could_not_verify": [],
- "responses": {}
+ "responses": {
+  "F1": "rejected: 'Since 2024' and 'before 2016' name both periods (2024-26 and 2011-15; the data starts in 2011), and the exact '2024–26 … 2011–15' wording cannot be written within the two-figure cap for posts. Reads of the exact-period wordings: 2 to 3 of 6 newcomers; this wording 5 of 6 with no misread (NEWCOMER-WRITING.md, plain wording the page backs beats exact wording that fails the read; two fix rounds used). The page and the card carry the exact periods."
+ }
 }

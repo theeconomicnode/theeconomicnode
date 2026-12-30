@@ -1,14 +1,12 @@
 # Outside review of 2026-12-28-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-discovery
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-28, about $0.01 (one call shared by 5 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-29, about $0.03 (one call shared by 2 posts on the same source).
 
-The figures are supported, but the first parts need an address explanation and a limit; the second parts also need to stand alone.
+Publishable with a warning about the comparison period and a minor voice adjustment.
 
 ## Findings
 
-- **F1** (major, rule 8, Bluesky, Nostr and X, part 1; Bluesky and Nostr image alt): “One Bitcoin address” is not explained for a newcomer.  
-  Fix: Replace “one Bitcoin address that is used again and again” with “one Bitcoin address, the code that bitcoin is sent to”.
-- **F2** (major, rule 2, Bluesky, Nostr and X, part 1): The first part gives the finding without the limit that dollar matches do not show how anyone thinks; that limit sits in part 2 and, where present, the card.  
-  Fix: Shorten part 1 and add: “Keeping a dollar value does not show that anyone thinks in dollars.”
-- **F3** (major, rule 8, Bluesky, Nostr and X, part 2): “What it doesn't show” points outside the part, and the limit does not name Bitcoin.  
-  Fix: Replace the limit with: “Matching bitcoin amounts in dollars does not show that anyone thinks in dollars.”
+- **F1** (major, rule 8, Bluesky, Nostr and X part 1): “Before 2016” leaves the beginning of the comparison period unnamed; the study compares 2024–26 with 2011–15.  
+  Fix: Replace “Since 2024” with “In 2024–26” and “before 2016” with “in 2011–15.”
+- **F2** (minor, rule 0, Bluesky, Nostr and X part 1): “Say bitcoin is sent twice” opens with a Bitcoin scenario rather than an everyday comparison or an expectation and its turn.  
+  Fix: A bill set in another currency can stay the same as exchange rates move. Through big price swings, repeated amounts sent to one Bitcoin address (a code that receives bitcoin) kept their dollar value more often in 2024–26 than in 2011–15. That doesn't show anyone thinks in dollars.

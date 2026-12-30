@@ -33,7 +33,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Publish and verify merged narrations; the feed lists only verified ones
-        run: python3 tools/media/make_media.py publish || (mkdir -p media && echo '[]' > media/live.json)
+        run: python3 tools/media/make_media.py publish   # no fallback: if GitHub can't be read, stop and keep the site that is up
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/upload-artifact@v4

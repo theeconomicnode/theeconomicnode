@@ -23,7 +23,7 @@ was made from; a changed text makes a new one) and <state>/welcome/sent.json (su
 Switch: site.json newsletter.welcome_email = true (a file, since agents cannot set GitHub variables; founder yes,
 December 17, 2026; DISTRIBUTION_ENABLED and BUTTONDOWN_API_KEY are needed too); otherwise a dry run.
 Explorer link (founder, December 17, 2026): once the research explorer is live (tools/explorer.py live(), the same gate
-as the page, 20 published studies), load() adds EXPLORE_LINE under the reading-paths button. The text changes, so a new
+as the page: the founder's go, at 20 published studies or later), load() adds EXPLORE_LINE under the reading-paths button. The text changes, so a new
 welcome email is made by itself.
 
 Checks: the main link goes to Start here (/reading-paths/); no link to the research explorer until it launches; the

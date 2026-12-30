@@ -420,12 +420,12 @@
   {
    "study": "does-anyone-price-in-bitcoin",
    "relation": "provides_context",
-   "note": "Round-bitcoin single amounts faded; this study follows repeated amounts through price swings."
+   "note": "The first study looked at single amounts, and compared how often they were round in dollars and round in bitcoin in 2025. This study asks a different question: it follows repeated amounts to one address, to see whether they keep their dollar value or their bitcoin amount when the price swings."
   },
   {
    "study": "which-currencies-do-bitcoin-amounts-round-to",
    "relation": "provides_context",
-   "note": "National-currency rounding of single amounts; complementary, not an independent estimate of the same finding."
+   "note": "That study finds that single amounts under $10,000 landed on round dollar figures more than on the amounts beside them. This study tests what a single amount cannot show: whether a repeated amount to one address keeps its dollar value after a price swing. Neither result confirms the other."
   }
  ],
  "connections": [],
@@ -478,5 +478,14 @@
    "Outcome: confirmed"
   ],
   "main_threat": "Series, not people: wallet defaults, exchange withdrawal rules and a changing mix of services can produce dollar-keeping amounts without anyone pricing in dollars. The analysis script is not published, so the result can be checked against the run output but not rerun"
- }
+ },
+ "doi": "10.5281/zenodo.25718237",
+ "concept_doi": "10.5281/zenodo.25718236",
+ "addresses": [
+  {
+   "study": "1",
+   "question": "recurring-payments-unit",
+   "note": "The first study left open whether recurring payments stay fixed in dollars or in bitcoin when the price moves. This study takes that up indirectly, by testing repeated amounts to the same address. It does not establish that they were payments."
+  }
+ ]
 }

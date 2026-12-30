@@ -147,7 +147,7 @@ Work the founder deferred until the archive is big enough is raised automaticall
 | `glossary` (founder decision, December 9, 2026) | 8 published studies | One `/glossary/` page of the terms our published work uses, economic meaning first, built only from published definitions, linked from study pages. |
 | `measures-glossary` (founder decision, December 12, 2026) | 8 published studies, and only if enough mature measures exist | A citable, versioned `/measures/` page of TEN operational definitions built from `measures.json` (id, definition, calculation rules, data needs, limitations, originating study, version history), with its own version number, citation block and Zenodo DOI. Labelled as TEN's operational definitions, not universal ones. |
 | `people-list` (founder decision, December 9, 2026) | 8 published studies | The private people-and-communities list in the research repository (`outreach/people/`), used only by automated channels (follow candidates, podcast show matching). No outreach emails or relationship tracking. |
-| `research-map` (founder decisions, December 10, 2026) | 20 published studies | The visual research map at `/map/`, drawn only from declared `related`/`supersedes` links in the catalogue, never a settled-knowledge framing; plus one paste-ready Hacker News submission for the founder to post by hand |
+| `research-map` (founder decisions, December 10, 2026) | 20 published studies | One paste-ready Hacker News submission for the founder to post by hand |
 | `syndication-outreach` (founder decision, December 16, 2026) | 25 published studies (moved from 8) | Refresh the private syndication shortlist (`outreach/syndication/` in the research repository) and draft one batch of pitches offering republication of our CC BY text and charts with credit and a link. Organisations and public outlets only, no one selling a Bitcoin product; sent as The Economic Node only, after the founder approves the batch. |
 | `mempool-data-request` (founder decision, December 11, 2026) | 25 published studies (again at 50, `mempool-data-request-50`, if still needed) | Draft, for the founder's approval, a request to mempool.space for its historical mempool and fee-queue data, free in return for attribution and promotion in a study. No own mempool collector; nothing is sent without his approval. |
 
@@ -167,6 +167,8 @@ Founder decisions, December 11, 2026. Records and identifiers now; the outside n
 ## RePEc
 
 RePEc (IDEAS, EconPapers) is the index economists search (CHANNELS.md, row 3). `tools/repec.py` builds our archive into the site at `/RePEc/<code>/` on every deploy: an archive template, one series (studies), one template per published study, and a plain file listing in each folder (GitHub Pages has no directory browsing). Methods notes are left out. The author is "The Economic Node", never a person. A new publication is indexed on its own at RePEc's next harvest; nothing is sent per study.
+
+**Status (December 29, 2026):** RePEc assigned the code `hzw` (handle RePEc:hzw) and `site.json` `repec.archive_code` is set. Directory: https://theeconomicnode.com/RePEc/hzw/ (archive template, series template, `wpaper/` with one template per published study, an index.html in every folder). Remaining: the founder sends the one-line reply with that URL; then step 4.
 
 **Switching it on (once):**
 1. The founder sends the email below from research@theeconomicnode.com. RePEc archives are for institutions, and they assign the three-letter code.

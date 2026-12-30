@@ -1,0 +1,51 @@
+{
+ "post": "2026-12-22-bitcoin-do-bigger-coins-more-often-show-multisig-locks-short-limits",
+ "post_sha256": "0aa2286c0090c370cfdd162ca5fa6e6280a1c441730d0f5cb3c5bf8943211594",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-28",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "8cc7f066ff8397a09ff84af43c3727220e19c3bd1205515e0750a8921c6acd0c",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0221,
+ "usage": {
+  "prompt_tokens": 28254,
+  "completion_tokens": 3202,
+  "total_tokens": 31456,
+  "prompt_tokens_details": {
+   "cached_tokens": 9583,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2846,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The limitations are supported, but the description and video alt text need more context to stand alone.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "YouTube part 1",
+   "problem": "“What this study can't tell us” does not identify the study, and “the true share may be higher” does not say what share is being discussed. The description does not name Bitcoin or state the finding.",
+   "fix": "Replace the opening with: “Many businesses ask for two signatures on a large check but only one on a small check. On Bitcoin, mid-sized coins spent alone showed a lock naming several keys over four times as often as tiny ones in 2017–25; some may be hidden.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "Video alt text",
+   "problem": "“the study's key chart” does not say what the chart shows or describe its finding for someone who cannot see it.",
+   "fix": "Add: “Among Bitcoin coins spent alone, tiny ones rarely showed a lock naming several keys. Mid-sized ones did over four times as often, from 2017 to 2025. A newer format may hide some locks.”"
+  }
+ ],
+ "could_not_verify": [
+  "The video itself was not supplied, so the narration, changing chart, frame-by-frame links and retention of the chart's source, units, dates and caption cannot be checked."
+ ],
+ "responses": {}
+}
