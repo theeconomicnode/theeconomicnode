@@ -25,9 +25,12 @@ and readers reaching the research, not likes. scorecard() compares posts sent be
 (STANDARD_FROM), and, with GOATCOUNTER_API_TOKEN, site visitors arriving from each social platform in the last 7 days
 and the 7 before. Profile visits are not in any free public API, so the report says so instead of guessing.
 
+Fair comparisons (founder, Dec 30, 2026, outside loops audit SL-01): a missing number is never a zero; a post we deleted is
+left out; and posts are compared by their numbers at about one week old (prepare(), 'week1'), not by totals that grow with age.
+
 What the numbers may be used for is in PLAYBOOK.md section 13: presentation and timing, never topics or findings.
 """
-import argparse, asyncio, datetime as dt, json, os, statistics, sys, time
+import argparse, asyncio, datetime as dt, glob, json, os, statistics, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import platforms as P
@@ -36,6 +39,7 @@ import buffer_stats
 import improve
 
 WINDOW_DAYS = 90
+WEEK_FROM, WEEK_TO = 7, 14     # a one-week reading: the first report taken when the post was 7 to 14 days old
 FIELDS = ('likes', 'reposts', 'replies', 'quotes', 'impressions')
 STANDARD_FROM = dt.datetime(2026, 12, 19, tzinfo=dt.timezone.utc)   # first slot under the Dec 18 posting standard
 SOCIAL = ('Bluesky', 'X', 'Nostr', 'YouTube', 'Mastodon and the fediverse', 'TikTok', 'Instagram', 'Threads', 'Facebook')
@@ -62,9 +66,37 @@ def load_records(state):
             when = dt.datetime.fromisoformat(rec.get('scheduled') or rec['recorded_at'])
             if when < cutoff:
                 continue
-            out.append({'post': pid, 'platform': fn[:-5], 'ids': rec['ids'], 'urls': rec.get('urls', []),
-                        'labels': rec.get('labels', {}), 'kind': rec.get('kind'), 'scheduled': when})
+            sent = max(when, dt.datetime.fromisoformat(rec.get('recorded_at') or when.isoformat()))   # late posts are younger
+            r = {'post': pid, 'platform': fn[:-5], 'ids': rec['ids'], 'urls': rec.get('urls', []),
+                 'labels': rec.get('labels', {}), 'kind': rec.get('kind'), 'scheduled': when, 'sent': sent}
+            gone = os.path.join(state, 'retracted', pid, fn)
+            if os.path.isfile(gone) and json.load(open(gone)).get('status') == 'deleted':
+                r['removed'] = True
+            out.append(r)
     return out
+
+
+def prepare(recs, state, today):
+    """Makes posts comparable. Drops the counts of deleted posts and of posts a platform gave no numbers for (missing is not
+    zero), and adds r['week1']: the counts in the first report taken when the post was WEEK_FROM to WEEK_TO days old, from
+    this run or an earlier saved one. A post with no report in that window has no week1 and is not compared."""
+    readings = []
+    for p in sorted(glob.glob(os.path.join(state, 'metrics', '20*.json'))):
+        day = dt.date.fromisoformat(os.path.basename(p)[:10])
+        if day < today:
+            readings.append((day, {(o['platform'], o['ids'][0]): o.get('counts') for o in json.load(open(p))}))
+    for r in recs:
+        if r.get('removed') or not r.get('counts'):
+            r.pop('counts', None)
+        r.pop('week1', None)
+        if r.get('removed'):
+            continue
+        key = (r['platform'], r['ids'][0])
+        for day, counts in readings + [(today, {key: r.get('counts')})]:
+            if WEEK_FROM <= (day - r['sent'].date()).days <= WEEK_TO and counts.get(key):
+                r['week1'] = counts[key]
+                break
+    return recs
 
 
 def _sum(rows):
@@ -154,7 +186,7 @@ def x(recs, now=None, fetch=None):
     due = []
     for r in recs:
         key = f'{r["post"]}:{r["ids"][0]}'
-        if key in cache:
+        if cache.get(key):                              # an empty answer was never a reading, so it is asked again
             r['counts'] = cache[key]
         elif now - r['scheduled'] >= dt.timedelta(days=X_READ_AFTER_DAYS):
             due.append((key, r))
@@ -171,7 +203,8 @@ def x(recs, now=None, fetch=None):
                             'replies': m.get('reply_count'), 'quotes': m.get('quote_count'),
                             'impressions': m.get('impression_count')}
                            for m in (t.get('public_metrics', {}) for t in res.get('data', [])))
-        cache[key] = r['counts']
+        if r['counts']:
+            cache[key] = r['counts']
     if due:
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, 'w') as f:
@@ -193,22 +226,29 @@ def _med(vals):
 def scorecard(recs, visits=None):
     """Markdown lines: before vs after the Dec 18 posting standard, per platform, plus posting cadence and site visits
     from social platforms. visits = {'this': {channel: n}, 'prev': {channel: n}} or None (token not set)."""
-    got = [r for r in recs if 'counts' in r]
+    got = [r for r in recs if r.get('week1')]
     L = ['## Reach scorecard: posts before and after the Dec 18 posting standard', '',
          'Founder Dec 18: 1 post a day is provisional, to be reviewed against reach (impressions, engagement rate, '
          'profile visits, link clicks, readers reaching the research), not likes. Medians per post. Engagement rate = '
          'interactions / impressions (X, TikTok, Instagram, Threads and Facebook report them, through Buffer for the last four; '
-         'Bluesky, Nostr and Mastodon publish none).', '',
-         '| Platform | Period | Posts | Median interactions | Median impressions or views | Engagement rate |',
+         'Bluesky, Nostr and Mastodon publish none). Every post is compared by its numbers at 7 to 14 days old. Deleted posts, '
+         'posts still too young and posts with no numbers are left out, never counted as zero.', '',
+         '| Platform | Sent | Deleted | No numbers | Compared at one week |', '|---|---|---|---|---|']
+    for pl in sorted({r['platform'] for r in recs}):
+        mine = [r for r in recs if r['platform'] == pl]
+        gone = sum(1 for r in mine if r.get('removed'))
+        none = sum(1 for r in mine if not r.get('removed') and not r.get('counts') and not r.get('yt'))
+        L.append(f'| {pl} | {len(mine)} | {gone} | {none} | ' + ('see YouTube below' if pl == 'youtube' else str(sum(1 for r in mine if r.get('week1')))) + ' |')
+    L += ['', '| Platform | Period | Posts | Median interactions | Median impressions or views | Engagement rate |',
          '|---|---|---|---|---|---|']
     for pl in sorted({r['platform'] for r in got}):
         for name, rows in (('before', [r for r in got if r['platform'] == pl and r['scheduled'] < STANDARD_FROM]),
                            ('after', [r for r in got if r['platform'] == pl and r['scheduled'] >= STANDARD_FROM])):
             if not rows:
                 continue
-            imp = [r['counts'].get('impressions') for r in rows if r['counts'].get('impressions') is not None]
-            inter = [interactions(r['counts']) for r in rows]
-            rate = (f'{100 * sum(interactions(r["counts"]) for r in rows if r["counts"].get("impressions")) / sum(imp):.1f}%'
+            imp = [r['week1'].get('impressions') for r in rows if r['week1'].get('impressions') is not None]
+            inter = [interactions(r['week1']) for r in rows]
+            rate = (f'{100 * sum(interactions(r["week1"]) for r in rows if r["week1"].get("impressions")) / sum(imp):.1f}%'
                     if imp and sum(imp) else '')
             flag = '' if len(rows) >= 8 else ' (too few)'
             L.append(f'| {pl} | {name} | {len(rows)}{flag} | {_med(inter)} | {_med(imp)} | {rate} |')
@@ -253,7 +293,7 @@ def social_visits(env=os.environ, today=None):
 def report(recs, today, visits=None, yt=None, buf=None):
     """yt: None when YouTube was not read (not connected), else yt_stats.collect()'s answer. buf: None when Buffer was not
     read, else buffer_stats.collect()'s answer."""
-    got = [r for r in recs if 'counts' in r]
+    got = [r for r in recs if r.get('counts')]
     tube = yt_stats.section([r for r in recs if r['platform'] == 'youtube'], yt, connected=yt is not None)
     tube += buffer_stats.section(recs, connected=buf is not None, extra=buf)
     tube += improve.recommendations(recs, visits)
@@ -267,19 +307,19 @@ def report(recs, today, visits=None, yt=None, buf=None):
         return '\n'.join(L + ['No sent posts with counts yet.', ''] + tube) + '\n'
     L += scorecard(recs, visits)
     L += tube
-    L += ['## By post', '', '| Post | Platform | Sent (UTC) | Likes | Reposts | Replies | Quotes | Impressions or views | Labels |',
+    L += ['## By post', '', 'Totals so far, whatever the age of the post: not for comparing posts.', '', '| Post | Platform | Sent (UTC) | Likes | Reposts | Replies | Quotes | Impressions or views | Labels |',
           '|---|---|---|---|---|---|---|---|---|']
     for r in sorted(got, key=lambda r: (r['scheduled'], r['platform'])):
         c = r['counts']
         lab = ', '.join(f'{k}={v}' for k, v in sorted(r['labels'].items()))
         L.append(f'| [{r["post"]}]({r["urls"][0] if r["urls"] else ""}) | {r["platform"]} | '
                  f'{r["scheduled"]:%a %Y-%m-%d %H:%M} | ' + ' | '.join(str(c.get(k, '')) for k in FIELDS) + f' | {lab} |')
-    L += ['', '## By label (interactions per post, within each platform)', '',
+    L += ['', '## By label (interactions per post at one week old, within each platform)', '',
           '| Platform | Label | Value | Posts | Median | Mean |', '|---|---|---|---|---|---|']
     groups = {}
-    for r in got:
-        for k, v in list(r['labels'].items()) + [('hour_utc', f'{r["scheduled"]:%H}:00'), ('weekday', f'{r["scheduled"]:%a}')]:
-            groups.setdefault((r['platform'], k, v), []).append(interactions(r['counts']))
+    for r in (r for r in got if r.get('week1')):
+        for k, v in improve.group_labels(r['labels']) + [('hour_utc', f'{r["scheduled"]:%H}:00'), ('weekday', f'{r["scheduled"]:%a}')]:
+            groups.setdefault((r['platform'], k, v), []).append(interactions(r['week1']))
     for (pl, k, v), vals in sorted(groups.items()):
         flag = '' if len(vals) >= 8 else ' (too few)'
         L.append(f'| {pl} | {k} | {v} | {len(vals)}{flag} | {statistics.median(vals):g} | {statistics.mean(vals):.1f} |')
@@ -295,7 +335,7 @@ def main(argv):
     log(f'{len(recs)} sent record(s) in the last {WINDOW_DAYS} days')
     ok = True
     for platform, fn in COLLECT.items():
-        mine = [r for r in recs if r['platform'] == platform]
+        mine = [r for r in recs if r['platform'] == platform and not r.get('removed')]
         if not mine:
             continue
         if platform == 'x' and not P.configured('x'):
@@ -340,9 +380,10 @@ def main(argv):
     else:
         yt = {'sources': [], 'notes': []}
     today = dt.date.today().isoformat()
+    prepare(recs, a.state, dt.date.today())
     out = os.path.join(a.state, 'metrics')
     os.makedirs(out, exist_ok=True)
-    snap = [{**{k: v for k, v in r.items() if k != 'scheduled'}, 'scheduled': r['scheduled'].isoformat()} for r in recs]
+    snap = [{**{k: v for k, v in r.items() if k not in ('scheduled', 'sent')}, 'scheduled': r['scheduled'].isoformat(), 'sent': r['sent'].isoformat()} for r in recs]
     with open(os.path.join(out, f'{today}.json'), 'w') as f:
         json.dump(snap, f, indent=2)
         f.write('\n')
