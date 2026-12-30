@@ -8,15 +8,12 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'dry (show who would be welcomed), send, or probe (send once to one subscribed address)'
+        description: 'dry (show who would be welcomed), send, or probe (send once to our own research@ address)'
         type: choice
         options: [dry, send, probe]
         default: dry
-      to:
-        description: 'probe only: the subscribed address to send the test to'
-        default: ''
 permissions:
-  contents: write        # the sent record on the distribution-log branch
+  contents: write        # the email's id (never a subscriber's) on the distribution-log branch
 concurrency:
   group: distribution-welcome
   cancel-in-progress: false
@@ -42,10 +39,9 @@ jobs:
           DISTRIBUTION_ENABLED: ${{ vars.DISTRIBUTION_ENABLED }}
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
           MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'send' }}
-          TO: ${{ inputs.to }}
         run: |
           case "$MODE" in
-            probe) python3 tools/distribute/welcome.py probe --state state --to "$TO" ;;
+            probe) python3 tools/distribute/welcome.py probe --state state ;;
             dry)   python3 tools/distribute/welcome.py send --state state --dry-run ;;
             *)     python3 tools/distribute/welcome.py send --state state ;;
           esac
