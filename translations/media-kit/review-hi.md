@@ -354,3 +354,32 @@ Only after the fixes below. Several chart descriptions and findings need to dist
   Proposed fix: बिटकॉइन में 0.0001 बिटकॉइन के गुणजों को गोल माना गया है।
 - **F159** (major, segment 224): “समग्र डेटा” can mean the full or comprehensive data, whereas the disclosure says the published data are aggregated.  
   Proposed fix: हम समेकित डेटा और कोड प्रकाशित करते हैं, जिनकी मदद से हर नतीजे की दोबारा गणना की जा सकती है।
+
+## Minimal-diff review, 2026-12-29
+
+Segments [12, 13, 14, 15, 16, 17, 19, 20, 22, 23, 25, 26, 107, 180, 194, 196, 225] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Publish as a labelled translation only after the fixes below. The Hindi sometimes makes separate receipts sound like repeats of an identical amount, and it obscures what the chart threshold and the dollar–euro comparison measure.
+
+- **F160** (major, segment 14): “दोहराई गई बिटकॉइन राशियाँ” reads as identical amounts being repeated. The study asks whether amounts received on separate occasions match; it does not assume that they do.  
+  Proposed fix: एक ही पते पर अलग-अलग बार मिली बिटकॉइन राशियाँ
+- **F161** (major, segment 15): “9 जोड़ों ने अपना डॉलर मूल्य बनाए रखा” makes the pair sound as though it has a single dollar value that stays unchanged. The comparison is between the two amounts within each pair.  
+  Proposed fix: 2024–26 में लगभग 9 जोड़ों में दोनों राशियों का डॉलर मूल्य समान था; केवल संयोग से लगभग 3 जोड़ों में ऐसा होता। 2011–15 में 1 से भी कम जोड़ों में ऐसा हुआ।
+- **F162** (major, segment 16): “दोहराई गई राशियों ने … अपना डॉलर मूल्य … बनाए रखा, और अपनी बिटकॉइन मात्रा कम बार” suggests that the amounts were identical to begin with and obscures what matched less often.  
+  Proposed fix: <b>निष्कर्ष।</b> एक ही बिटकॉइन पते पर अलग-अलग बार मिली राशियों के जोड़ों में, कीमत के उतार-चढ़ाव के बावजूद, 2011–15 की तुलना में 2024–26 में डॉलर मूल्य ज़्यादा बार समान था और बिटकॉइन की मात्रा कम बार समान थी।
+- **F163** (major, segment 19): “दोहराई गई राशियों ने … अपना डॉलर मूल्य … बनाए रखा” sounds like identical amounts were selected and then tracked for changes in value. The chart compares the dollar values of the two receipts within each pair.  
+  Proposed fix: एक ही बिटकॉइन पते पर अलग-अलग बार मिली राशियों के जोड़ों में, कीमत के बड़े उतार-चढ़ाव के बावजूद, समय के साथ दोनों राशियों का डॉलर मूल्य ज़्यादा बार समान पाया गया। हर 100 जोड़ों पर, डॉलर मूल्य समान होने वाले जोड़ों की संख्या संयोग से अपेक्षित संख्या से 2011–15 में लगभग 0.2, 2016–20 में 1.8, 2021–23 में 2.9 और 2024–26 में 5.8 ज़्यादा थी।
+- **F164** (critical, segment 19): “सबसे छोटा आकार” makes the line at 1 sound like a threshold for the size of a bitcoin amount. It marks the smallest excess above chance judged in advance to matter: one extra matching pair per 100 pairs.  
+  Proposed fix: 1 पर बनी टूटी रेखा दिखाती है कि हर 100 जोड़ों में संयोग से अपेक्षित संख्या से 1 जोड़ा ज़्यादा होने को पहले से मायने रखने वाला सबसे छोटा अंतर माना गया था।
+- **F165** (major, segment 20): “कीमत के बड़े उतार-चढ़ाव वाले, दोहराई गई बिटकॉइन राशियों” does not say that the price swing occurred between the two receipts and makes the amounts sound identical by definition.  
+  Proposed fix: 2024–26 में, अलग-अलग बार मिली बिटकॉइन राशियों के जिन जोड़ों में दोनों राशियों के मिलने के बीच कीमत में बड़ा उतार-चढ़ाव आया था, उनमें हर 100 जोड़ों पर दोनों राशियों का डॉलर मूल्य समान होने वाले जोड़े संयोग से अपेक्षित संख्या से लगभग 6 ज़्यादा थे।
+- **F166** (major, segment 22): “दोहराई गई राशियाँ … बिटकॉइन में समय के साथ कम बार एक जैसी रहीं” can read as amounts already identical in bitcoin becoming less stable over time. The result is that the two amounts in a pair matched in bitcoin less often in later periods.  
+  Proposed fix: एक ही बिटकॉइन पते पर अलग-अलग बार मिली राशियों के जोड़ों में, कीमत के बड़े उतार-चढ़ाव के बावजूद, समय के साथ दोनों राशियाँ बिटकॉइन में कम बार बराबर पाई गईं। हर 100 जोड़ों पर, बिटकॉइन में दोनों राशियाँ बराबर होने वाले जोड़ों की संख्या संयोग से अपेक्षित संख्या से 2011–15 में लगभग 43, 2016–20 में 29, 2021–23 में 22 और 2024–26 में 18 ज़्यादा थी।
+- **F167** (major, segment 23): “दोहराई गई बिटकॉइन राशियों” suggests exact repeats, while “बिटकॉइन में एक जैसे रहने वाले जोड़े” makes the comparison sound as though it is between pairs rather than between the two amounts in each pair.  
+  Proposed fix: अलग-अलग बार मिली बिटकॉइन राशियों के जिन जोड़ों में दोनों राशियों के मिलने के बीच कीमत में बड़ा उतार-चढ़ाव आया था, उनमें हर 100 जोड़ों पर बिटकॉइन में दोनों राशियाँ बराबर होने वाले जोड़े संयोग से अपेक्षित संख्या से 2011–15 में लगभग 43 ज़्यादा थे, और 2024–26 में 18 ज़्यादा।
+- **F168** (major, segment 25): “हर 100 दूसरी राशियों” can mean 100 other amounts rather than the later amount in each pair. “ये सीधे हिस्से हैं” does not clearly convey that the comparison uses the observed proportions without comparing them with chance.  
+  Proposed fix: 2024–26 में, जिन जोड़ों की दो राशियाँ एक ही पते पर आईं और उनके बीच कीमत दोगुनी हुई, उनमें हर 100 बाद वाली राशियों पर लगभग 20 ज़्यादा राशियाँ पहली राशि से न बिटकॉइन में मेल खाईं, न डॉलर में, बनिस्बत उन जोड़ों के जिनकी राशियों के बीच कीमत 20–30% बढ़ी थी। कीमत आधी होने पर यह अंतर लगभग 24 था, और यह आँकड़ा केवल 62 जोड़ों पर आधारित था। यह तुलना सीधे देखे गए अनुपातों की है, संयोग से अपेक्षित अनुपातों की नहीं।
+- **F169** (critical, segment 107): “आस-पास के मूल्यों के मुकाबले” adds a specific baseline that the English does not name. “डॉलर की बढ़त” can also be read as a gain in the dollar's value; the 13-fold comparison is between excess counts of round amounts.  
+  Proposed fix: 2023 से नवंबर 2026 तक, $10,000 से कम की बिटकॉइन राशियों में, डॉलर में गोल संख्या वाली जितनी राशियाँ अपेक्षा से ज़्यादा मिलीं, उनकी संख्या यूरो में मिली ऐसी अतिरिक्त राशियों की संख्या की लगभग 13 गुनी थी। येन या पाउंड में ऐसी कोई अधिकता नहीं मिली, हालाँकि थोड़ी-सी अधिकता का पता न चला हो, यह संभव है।
+- **F170** (major, segment 225): “गोल मूल्य” does not clearly convey numerically round amounts in Hindi. In this standalone text, “शांत दिनों” also leaves unclear that the days are grouped by how much prices moved.  
+  Proposed fix: 2025 में, सभी दिनों को मिलाकर देखने पर और कम उतार-चढ़ाव वाले दिनों को अलग से देखने पर, छोटी राशियाँ बिटकॉइन की तुलना में डॉलर में ज़्यादा बार गोल संख्या में थीं। बिटकॉइन में गोल संख्याओं के बीच कम अंतर रखने पर, सभी दिनों को मिलाकर देखने पर बिटकॉइन में गोल संख्या वाली छोटी राशियाँ ज़्यादा थीं।

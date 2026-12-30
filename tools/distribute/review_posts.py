@@ -138,6 +138,9 @@ def todo(posts):
         _, rec = q.current_review(p)   # in the post's folder or in distribution/reviews
         if rec is not None and rec.get('brief_sha256') in (None, brief_sha()):
             continue
+        if rec is None and q.review_round(p) > q.MAX_REVIEW_ROUNDS:
+            print(f'Not reviewed: {p.id} has had {q.MAX_REVIEW_ROUNDS} rounds that ended with a finding still open; hold it or ask the coordinator.')
+            continue
         out.append(p)
     return out
 
@@ -156,6 +159,17 @@ def source_sha(post):
     if key not in _SOURCE_SHA:
         _SOURCE_SHA[key] = hashlib.sha256(source_text(post).encode()).hexdigest()
     return _SOURCE_SHA[key]
+
+
+def claims_sha(post):
+    """Hash of the source without its DOIs, which are written into a study after publication and change no claim."""
+    page, sep, sj = source_text(post).partition('===== study.json =====\n')
+    if sj:
+        try:
+            sj = json.dumps({k: v for k, v in json.loads(sj).items() if 'doi' not in k.lower()}, sort_keys=True)
+        except ValueError:
+            pass
+    return hashlib.sha256(re.sub(r'10\.\d{4,}/[^\s"<]+', '', page + sep + sj).encode()).hexdigest()
 
 
 def reuse_review(p, brief_sha):
@@ -178,6 +192,8 @@ def reuse_review(p, brief_sha):
             continue
         if not isinstance(rec, dict) or (rec.get('post_sha256'), rec.get('brief_sha256'), rec.get('source_sha256')) != want:
             continue
+        rec['round'] = q.review_round(p)      # this post's own count, not the other branch's
+        rec['reviewed_at'] = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
         rec['reused_from'] = c[:12]   # same record otherwise, so the monthly cost check counts its cost once
         json.dump(rec, open(os.path.join(rdir(p), 'review.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
         write_md(p, rec, rec.get('cost_usd') or 0, rec.get('reviewed_with') or 1)
@@ -190,7 +206,8 @@ def write(p, out, brief_sha, source_sent, cost, shared, usage=None):
     findings = [{'id': f'F{i}', 'severity': str(f.get('severity', 'major')).lower(), 'rule': f.get('rule'),
                  'where': f.get('where', ''), 'problem': f.get('problem', ''), 'fix': f.get('fix', '')}
                 for i, f in enumerate(out.get('findings') or [], 1)]
-    rec = {'post': p.id, 'post_sha256': post_sha(p), 'reviewer': 'openai', 'model': TR_MODEL[0], 'date': dt.date.today().isoformat(),
+    rec = {'post': p.id, 'post_sha256': post_sha(p), 'round': q.review_round(p),   # read before this record replaces the last one
+           'reviewed_at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'reviewer': 'openai', 'model': TR_MODEL[0], 'date': dt.date.today().isoformat(),
            'brief_sha256': brief_sha, 'source_sha256': source_sha(p), 'source_sent': source_sent, 'reviewed_with': shared,
            'cost_usd': round(cost, 4),
            'usage': usage or {},   # raw usage of the shared call, for the monthly API cost check
@@ -258,7 +275,7 @@ def submit_batch(TR, key, system, requests, bsha):
     for n, (batch, user, src_sent) in enumerate(requests):
         cid = f'p{n}'
         lines.append(TR.request_line(cid, system, user, effort=ROUTE.get('effort'), model=ROUTE['model']))
-        items.append({'id': cid, 'source_sent': src_sent, 'posts': [{'post': p.id, 'post_sha256': post_sha(p)} for p, _ in batch]})
+        items.append({'id': cid, 'source_sent': src_sent, 'posts': [{'post': p.id, 'post_sha256': post_sha(p), 'claims_sha256': claims_sha(p)} for p, _ in batch]})
     b = uuid.uuid4().hex
     body = (f'--{b}\r\nContent-Disposition: form-data; name="purpose"\r\n\r\nbatch\r\n'
             f'--{b}\r\nContent-Disposition: form-data; name="file"; filename="posts.jsonl"\r\nContent-Type: application/jsonl\r\n\r\n'
@@ -311,6 +328,9 @@ def collect(TR, key):
             p = posts.get(x['post'])
             if p is None or post_sha(p) != x['post_sha256']:
                 print(f'Post changed or removed since it was sent: {x["post"]}; its new text is reviewed next.')
+                continue
+            if x.get('claims_sha256') not in (None, claims_sha(p)):   # a review of the old page says nothing about the new one
+                print(f'The study page changed since it was sent: {x["post"]}; it is reviewed again against the new page.')
                 continue
             batch.append(p)
         if batch:

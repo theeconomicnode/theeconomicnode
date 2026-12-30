@@ -33,7 +33,7 @@ def targets(site, reg):
         sj = json.load(open(os.path.join(src, 'study.json'), encoding='utf-8'))
         since = (sj.get('updated') or sj.get('date') or s.get('date', '')).replace('-', '')
         url = f'{b}/research/{s["slug"]}/'
-        urls = [url, url + 'materials/', REUSE.download_url(site, s, sj)]
+        urls = [url, url + 'materials/'] + ([REUSE.download_url(site, s, sj)] if REUSE.download_files(ROOT, s['slug']) else [])
         code = os.path.join(src, 'code')
         if os.path.isdir(code):
             urls += [f'{url}code/{f}' for f in sorted(os.listdir(code)) if os.path.isfile(os.path.join(code, f))]

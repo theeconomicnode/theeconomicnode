@@ -1,8 +1,8 @@
 {
  "page": "/media-kit/",
  "lang": "tr",
- "translation_sha256": "f23f16c34ce70794cdddaeb274ccd0c67b5e1aa6bcde6295ae08859ac198bdd9",
- "source_sha256": "f84029b468caa7b77e0262dfac6b4ff0cbab7c5ee434e7993bc3da7ad6a436c2",
+ "translation_sha256": "9bce1deb1d35fa00142389f7424f2377184e070bfb72df2751e3e4e4ea7b9047",
+ "source_sha256": "c0079794160cf16b19259bc162490610cf24b3f5f5aa602a86d7a1c1c5c2fe91",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -1088,6 +1088,54 @@
    "problem": "“Çalışmamızı nasıl kullandığınızı onayladığımızı” limits the disclaimer to endorsement of the manner of use. The English asks readers not to imply endorsement of their use at all.",
    "fix": "Lütfen çalışmamızı kullanmanızın tarafımızca onaylandığını ima etmeyin.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F142",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Aralarında büyük bir fiyat dalgalanması vardır” can read as a difference between the two amounts rather than a change in bitcoin’s price between their arrivals. “Yalnızca şans yaklaşık 3 verirdi” also leaves the unit of the chance comparison unclear.",
+   "fix": "100 çift düşünün. Her çift, tekrar tekrar kullanılan bir Bitcoin adresine gelen iki tutardan oluşur. Bu iki tutarın adrese ulaştığı zamanlar arasında bitcoin fiyatı büyük ölçüde değişmiştir. 2024–26'da yaklaşık 9 çiftte dolar değeri aynı kaldı; sonuç yalnızca şansa bağlı olsaydı bu sayı yaklaşık 3 olurdu. 2011–15'te ise 1'in altındaydı.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F143",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“Fiyat dalgalanmaları boyunca” can imply that the values stayed constant throughout the intervening price movements. The finding compares the two amounts on either side of those movements.",
+   "fix": "<b>Bulgu.</b> Aradaki fiyat değişimlerine rağmen, aynı Bitcoin adresine gelen tekrarlanan tutarların dolar değeri 2024–26'da 2011–15'e göre daha sık, bitcoin miktarı ise daha seyrek aynı kaldı.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F144",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“Fiyat dalgalanmaları boyunca” suggests continuous stability. The fragment “Her 100 çiftte, yalnızca şansın vereceğinden fazlası” also leaves a standalone reader to infer that the figures count extra pairs whose dollar values matched, not all matching pairs.",
+   "fix": "Aynı Bitcoin adresine gelen tekrarlanan tutarların dolar değeri, arada büyük fiyat değişimleri olmasına rağmen zamanla daha sık aynı kaldı. Her 100 çiftte dolar değeri aynı kalan çiftlerin sayısı, yalnızca şansa bağlı olarak beklenen sayıdan 2011–15'te yaklaşık 0,2, 2016–20'de 1,8, 2021–23'te 2,9 ve 2024–26'da 5,8 daha fazlaydı. 1 değerindeki kesikli çizgi, bu fark için önceden dikkate değer sayılan en küçük değeri gösterir.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F145",
+   "severity": "major",
+   "segment": 22,
+   "problem": "“Fiyat dalgalanmaları boyunca” suggests continuous stability rather than a match between two amounts. “Her 100 çiftte, yalnızca şansın vereceğinden fazlası” does not clearly label the figures as extra matches in bitcoin terms above the count expected by chance alone.",
+   "fix": "Aynı Bitcoin adresine gelen tekrarlanan tutarların bitcoin miktarı, aradaki büyük fiyat değişimlerine rağmen zamanla daha seyrek aynı kaldı. Her 100 çiftte bitcoin miktarı aynı kalan çiftlerin sayısı, yalnızca şansa bağlı olarak beklenen sayıdan 2011–15'te yaklaşık 43, 2016–20'de 29, 2021–23'te 22 ve 2024–26'da 18 daha fazlaydı.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F146",
+   "severity": "major",
+   "segment": 25,
+   "problem": "“Düz paylar” does not convey that the comparison uses the shares observed directly in the data. It can sound like a type of uniform share rather than a distinction between observed shares and a chance benchmark.",
+   "fix": "Bu karşılaştırma doğrudan gözlenen oranlara dayanır; bu oranlar şansa bağlı olarak beklenen oranlarla karşılaştırılmamıştır.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F147",
+   "severity": "major",
+   "segment": 26,
+   "problem": "“Fiyatın yönü fark etmedi” can be read as saying that price direction had no effect on the result. The English says only that the comparison held in both directions.",
+   "fix": "2024–26'da, fiyat iki katına çıktıktan ya da yarıya indikten sonra her iki aralığın da dışında kalan tutarlar, %20–30'luk fiyat değişimlerinden sonrakinden daha fazlaydı. Bu karşılaştırma hem fiyat artışları hem de fiyat düşüşleri için geçerliydi. Fiyatın yarıya indiği grupta yalnızca 62 çift vardı.",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -1235,7 +1283,13 @@
   "F138": "fixed: segment 196 now compares how often amounts were round (\"yuvarlak tutarlar ... daha yaygındı\") for the larger and smaller bitcoin unit, using the established word \"yuvarlak\" instead of \"düzgün\"",
   "F139": "fixed: segment 199 now says the exception depends on counting multiples of the smaller bitcoin unit as round (\"daha küçük birimin katları yuvarlak sayıldığında\"), not on how bitcoin itself was counted",
   "F140": "fixed: segment 204 now ends \"Bitcoin tutarlarında 0,0001 bitcoin'in katları yuvarlak sayıldı\", the rule that classifies bitcoin amounts as round, rather than a counting increment for bitcoin",
-  "F141": "fixed: segment 217 now says \"çalışmamızı kullanmanızı onayladığımızı ima etmeyin\", so the request not to imply endorsement covers any use of the work, not only the manner of use"
+  "F141": "fixed: segment 217 now says \"çalışmamızı kullanmanızı onayladığımızı ima etmeyin\", so the request not to imply endorsement covers any use of the work, not only the manner of use",
+  "F142": "fixed: wording changed on this page and wherever the same line appears",
+  "F143": "fixed: wording changed on this page and wherever the same line appears",
+  "F144": "fixed: wording changed on this page and wherever the same line appears",
+  "F145": "fixed: wording changed on this page and wherever the same line appears",
+  "F146": "fixed: wording changed on this page and wherever the same line appears",
+  "F147": "fixed: wording changed on this page and wherever the same line appears"
  },
  "carried_over": [
   {
@@ -1403,6 +1457,42 @@
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-28",
    "english": true
+  },
+  {
+   "from_translation_sha256": "f23f16c34ce70794cdddaeb274ccd0c67b5e1aa6bcde6295ae08859ac198bdd9",
+   "date": "2026-12-29",
+   "segments": 12,
+   "delta": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    22,
+    23,
+    25,
+    26
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "035229a525a34abd848607c0ffe1a74a7ef6f99132f2d26e8de7731727349626",
+   "date": "2026-12-30",
+   "segments": 6,
+   "delta": [
+    35,
+    36,
+    39,
+    42,
+    45,
+    46
+   ],
+   "reason": "review findings on the release 13 lines answered"
   }
  ],
  "read_segments": [
@@ -1417,6 +1507,26 @@
   "b88a3dbf3f14",
   "2d0d56563cbc",
   "0897a7635270",
+  "214d33bfd8d0",
+  "e6d2f081f953",
+  "8dddd5a9e782",
+  "231530264cfa",
+  "4d5a591ba211",
+  "953f853c5c8f",
+  "c480c73a92c8",
+  "12ebf3e82515",
+  "a53b8ea56009",
+  "70cbbb2ee1f7",
+  "b9d62bc39376",
+  "17b855b43856",
+  "70cbbb2ee1f7",
+  "805bfaccb7bc",
+  "6365d4eaaf6a",
+  "70cbbb2ee1f7",
+  "78cf8d1a0cc0",
+  "38ea3c931c35",
+  "69f430c5cd27",
+  "fb089f2dfd59",
   "72dddc5b57d7",
   "b7ed17cfff95",
   "a68d56908106",
@@ -1896,6 +2006,36 @@
     "F139",
     "F140",
     "F141"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    22,
+    23,
+    25,
+    26
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13841,
+   "tokens_out": 4737,
+   "cost_usd": 0.0375,
+   "verdict": "Only after the fixes below. The Turkish needs to make clear that the study compares values at two points in time, that the chart figures are differences from what chance alone would predict, and that the price-direction statement applies only to the reported comparison.",
+   "findings": [
+    "F142",
+    "F143",
+    "F144",
+    "F145",
+    "F146",
+    "F147"
    ]
   }
  ]

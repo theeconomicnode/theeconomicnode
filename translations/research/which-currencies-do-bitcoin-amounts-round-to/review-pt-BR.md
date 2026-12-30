@@ -44,3 +44,11 @@ Only after the fixes below. The description drops the comparison with four curre
   Proposed fix: Quanto a proporção de valores redondos em dólares ficou acima do esperado
 - **F11** (major, segment 368): “O registro não permite saber qual” can point back to the currency rather than to the two possible sources of the choice. The limitation here is that the record cannot distinguish between the sender and the software.  
   Proposed fix: O registro não permite distinguir entre essas duas possibilidades: a escolha por quem enviou ou pelo software.
+
+## Minimal-diff review, 2026-12-29
+
+Segments [103] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 103 is faithful enough to publish as a labelled translation.
+
+None.

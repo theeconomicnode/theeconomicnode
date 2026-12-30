@@ -214,3 +214,12 @@ Only after the fixes below. Several findings and chart labels obscure what was c
   Proposed fix: इन दोनों में से किसी ने भी डॉलर में गोलाई नहीं मापी।
 - **F96** (major, segment 307): “उन्हीं आउटपुट” can refer back to outputs in the cited works, rather than saying that each comparison would use the same outputs for both measures. “Bitcoin के कीमत वाले इतिहास” obscures that the scope is the period with available bitcoin prices.  
   Proposed fix: हमने जो अध्ययन पढ़े, उनमें किसी ने भी आउटपुट के एक ही समूह पर, राशि के आकार के अनुसार, डॉलर और बिटकॉइन में गोलाई की तुलना नहीं की है, और वह भी उस पूरी अवधि के लिए जिसके बिटकॉइन के मूल्य-आँकड़े उपलब्ध हैं (अगस्त 2010 से दिसंबर 2026)।
+
+## Minimal-diff review, 2026-12-29
+
+Segments [67] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Only after the fix below. The cross-reference label needs to make clear that the current study provides context for the linked study.
+
+- **F97** (major, segment 67): “इसे संदर्भ देता है” leaves both the subject and the referent of “इसे” unclear. The English label introduces the linked study as the one that receives context from the current study.  
+  Proposed fix: <b>यह अध्ययन इस शोध के लिए संदर्भ देता है:</b>

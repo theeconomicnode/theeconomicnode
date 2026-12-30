@@ -6,7 +6,7 @@
 import hashlib, json, os, shutil, sys, tempfile, textwrap, unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import ledger_check, rebuild_check, zenodo_meta
+import ledger_check, rebuild_check, zenodo_meta, rerun_meta
 
 REBUILD = textwrap.dedent('''
     import csv, os, sys
@@ -543,6 +543,48 @@ class SearchDescriptionTests(unittest.TestCase):
         method = 'Are small bitcoin amounts round in dollars? Every block since 2010, tested with predictions frozen before the data was opened.'
         self.assertTrue(rc.search_description_errors({'search_description': method}))
 
+
+
+class RerunFiles(unittest.TestCase):
+    def _pkg(self, d, date):
+        os.makedirs(os.path.join(d, 'outputs', 'sub'))
+        for f in ('b.svg', 'a.csv', os.path.join('sub', 'c.svg')):
+            open(os.path.join(d, 'outputs', f), 'w').close()
+        sj = {'slug': 'a-study', 'title': 'A "quoted" title: with a colon', 'version': '1.0', 'date': date, 'doi': '10.5281/zenodo.1',
+              'charts': [{'file': 'b.svg', 'caption': 'What b shows.'}]}
+        json.dump(sj, open(os.path.join(d, 'study.json'), 'w'))
+        return sj
+
+    def test_files_list_every_output_and_check_catches_drift(self):
+        with tempfile.TemporaryDirectory() as d:
+            sj = self._pkg(d, rerun_meta.RERUN_FILES_FROM)
+            self.assertTrue(rerun_meta.applies(sj))
+            self.assertEqual(len(rerun_meta.check(d)), 2)                      # both missing
+            self.assertEqual(rerun_meta.main([d]), 0)
+            self.assertEqual(rerun_meta.check(d), [])
+            y = open(os.path.join(d, 'codecheck.yml')).read()
+            self.assertTrue(y.startswith('---\nversion: https://codecheck.org.uk/spec/config/1.0/\nmanifest:\n'))
+            self.assertLess(y.index('outputs/a.csv'), y.index('outputs/b.svg'))
+            self.assertIn('outputs/sub/c.svg', y)
+            self.assertIn('comment: "Chart: What b shows."', y)
+            self.assertIn('title: "A \\"quoted\\" title: with a colon"', y)
+            self.assertNotIn('zenodo', y)                                      # a DOI written later must not make the files stale
+            r = open(os.path.join(d, 'README.md')).read()
+            self.assertIn('writes 3 files', r)
+            self.assertNotIn('zenodo.1', r)
+            open(os.path.join(d, 'outputs', 'new.csv'), 'w').close()
+            self.assertEqual(len(rerun_meta.check(d)), 2)                      # a new output makes both out of date
+
+    def test_older_packages_are_left_as_signed(self):
+        with tempfile.TemporaryDirectory() as d:
+            sj = self._pkg(d, '2026-12-24')
+            self.assertFalse(rerun_meta.applies(sj))
+            self.assertEqual(rerun_meta.main(['--if-applies', d]), 0)
+            self.assertFalse(os.path.exists(os.path.join(d, 'README.md')))
+            sj['changelog'] = [{'date': '2027-01-02', 'version': '1.1'}]
+            json.dump(sj, open(os.path.join(d, 'study.json'), 'w'))
+            self.assertEqual(rerun_meta.main(['--if-applies', d]), 0)
+            self.assertTrue(os.path.exists(os.path.join(d, 'codecheck.yml')))
 
 if __name__ == '__main__':
     unittest.main()

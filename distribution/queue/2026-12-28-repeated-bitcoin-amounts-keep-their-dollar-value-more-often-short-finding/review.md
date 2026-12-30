@@ -1,12 +1,10 @@
 # Outside review of 2026-12-28-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-short-finding
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-28, about $0.00 (one call shared by 8 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-29, about $0.02 (one call shared by 2 posts on the same source).
 
-The description is supported, but its comparison and the title need more context for a newcomer.
+The finding is supported, but the description’s time reference should be adjusted for its 2027 publication date. The video itself was not supplied.
 
 ## Findings
 
-- **F1** (major, rule 8, YouTube part 1): “An address gets bitcoin twice” leaves address unexplained, and “in recent years than early on” does not name the comparison periods.  
-  Fix: Say “Bitcoin is sent twice to the same code, with a big price swing in between. Both amounts were worth about the same in dollars more often in 2024–26 than in 2011–15.”
-- **F2** (major, rule 8, Video title): “An address gets bitcoin twice” relies on the reader knowing what an address is.  
-  Fix: Say “Two amounts sent to the same Bitcoin code: do their dollar values match?”
+- **F1** (major, rule 8, YouTube part 1): On publication in 2027, “Since 2024” can read as extending to that date, but the study’s data end in 2026.  
+  Fix: In recent years, repeated amounts to one Bitcoin address kept their dollar value through price swings more often than in the early years.

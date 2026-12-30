@@ -1,8 +1,8 @@
 {
  "page": "/reading-paths/",
  "lang": "tr",
- "translation_sha256": "5e812ab23127f9509519677a69dfcd74f16bdda12e4fbe8d71e1c8563f89c562",
- "source_sha256": "ecd778aa5df15a2541c538e78fe3d61c8a4feb7d61fe2f0f2d405c57d6f27a36",
+ "translation_sha256": "040a4f8bf2459475503d5b495fee4671cd85055f5502dadee6f970882a2978b7",
+ "source_sha256": "5e5f36065a07dc8ef2375654fe5b650662a9ab9006ce376b0a76e02d87decb60",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -382,6 +382,14 @@
    "problem": "“Kimin ne yapacağını” suggests that the study cannot identify who would take which action. The English limitation is that the model cannot show what anyone would do under the hypothetical at all.",
    "fix": "<b>Neyi göstermediği:</b> Yeni imzalar kullanılsaydı herhangi birinin ne yapacağını, coin'lerin kime ait olduğunu ya da ücretlerin bu durumda nasıl değişeceğini.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F47",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“Sert dalgalandığında” adds “sharply,” implying that the study tests only sharp price swings. The English does not specify how large the swings must be.",
+   "fix": "Replace “Bitcoin fiyatı sert dalgalandığında” with “Bitcoin fiyatı dalgalandığında”.",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -434,7 +442,8 @@
   "F41": "fixed: segment 42 now says \"hemen altındaki ve üstündeki tutarlara göre\" for the nearby amounts and that the excess is in how often round figures occurred (\"yuvarlak rakamlara denk gelme sıklığındaki fazlalık\"); 10.000 $, 2020 and November 2026 are unchanged",
   "F42": "fixed in part: segment 50 now says fee rates per unit of block space (\"blok alanı birimi başına ücret oranları\") and explains \"ucuz uç\" as the lowest fee rates (\"en düşük ücret oranlarında\"); I kept \"daha yavaş\" for slower blocks, since the English says \"more slowly\" and the suggested \"seyrek\" is not what was measured",
   "F45": "fixed: segment 63 now keeps the English page title in the link and adds a bracketed Turkish title in the conditional (\"kullanılsa ... aşar mıydı\") naming bitcoin coins and what they contain, as the glossary requires for our own pages",
-  "F46": "fixed: segment 66 now carries the hypothetical (\"yeni imzalar kullanılsaydı herhangi birinin ne yapacağını\"), so it says what the model cannot show about anyone's actions; I kept the heading \"Göstermedikleri:\", the label the lint rules prescribe for this section"
+  "F46": "fixed: segment 66 now carries the hypothetical (\"yeni imzalar kullanılsaydı herhangi birinin ne yapacağını\"), so it says what the model cannot show about anyone's actions; I kept the heading \"Göstermedikleri:\", the label the lint rules prescribe for this section",
+  "F47": "fixed: wording changed on this page and wherever the same line appears"
  },
  "carried_over": [
   {
@@ -566,6 +575,30 @@
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-28",
    "english": true
+  },
+  {
+   "from_translation_sha256": "5e812ab23127f9509519677a69dfcd74f16bdda12e4fbe8d71e1c8563f89c562",
+   "date": "2026-12-29",
+   "segments": 4,
+   "delta": [
+    36,
+    37,
+    38,
+    39
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "8858e0bbfcf2b1d981c712fd2142790a35b2ad6925ead84f0224f9ed0b54c056",
+   "date": "2026-12-30",
+   "segments": 2,
+   "delta": [
+    37,
+    38
+   ],
+   "reason": "review findings on the release 13 lines answered"
   }
  ],
  "read_segments": [
@@ -604,6 +637,10 @@
   "a56e1c048216",
   "dd0a8ba35c2b",
   "624f9b87db95",
+  "3e4142187a0b",
+  "e11f93283397",
+  "e5af7e226415",
+  "90c5d9f1ee3a",
   "255dcbc97b05",
   "917145d57be9",
   "5da500b8d63c",
@@ -786,6 +823,23 @@
     "F44",
     "F45",
     "F46"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    36,
+    37,
+    38,
+    39
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12604,
+   "tokens_out": 733,
+   "cost_usd": 0.0163,
+   "verdict": "Only after the fix below. Segment 38 narrows the study question to sharp price swings, a condition the English does not state.",
+   "findings": [
+    "F47"
    ]
   }
  ]

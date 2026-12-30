@@ -1473,7 +1473,7 @@ def archive_links(entry):
     repo = 'https://github.com/' + S.get('repo', 'theeconomicnode/theeconomicnode')
     # /web/<url> opens the newest capture directly (the /web/*/ form is a capture calendar, which reads like a search page)
     return [('This page, on the Internet Archive', f'https://web.archive.org/web/{url}'),
-            ('The data download, on the Internet Archive', f'https://web.archive.org/web/{zip_url}'),
+            *([('The data download, on the Internet Archive', f'https://web.archive.org/web/{zip_url}')] if REUSE.download_files(ROOT, entry['slug']) else []),
             ('The code and data repository, on Software Heritage', f'https://archive.softwareheritage.org/browse/origin/?origin_url={repo}')]
 
 def literature_block(entry):
@@ -1981,7 +1981,7 @@ def _use_parts(entry):
     rec = CORPUS.study_record(ROOT, S, REG, entry)
     data = [d['contentUrl'] for d in rec.get('dataset', [])]
     dl = (f'<a href="{e(REUSE.download_url(S, entry, study_json(entry["slug"])))}" download>Download the data</a>'
-          + (f' <span class="muted">+{len(data) - 1} more in layer 3</span>' if len(data) > 1 else '')) if data else None
+          + (f' <span class="muted">+{len(data) - 1} more in layer 3</span>' if len(data) > 1 else '')) if REUSE.download_files(ROOT, entry['slug']) else None
     return url, rec, dl, f'<a href="{url}press.md">Reuse package</a>'
 
 def use_bar(entry, has_embeds):
@@ -2563,7 +2563,8 @@ def data_page():
                 + (f'<p><strong>What is measured.</strong> {e(sj["unit"])}</p>' if sj.get('unit') else '')
                 + (f'<p><strong>Period.</strong> {e(USD.rewrite(sj["period"]))}</p>' if sj.get('period') else '')
                 + '<ul>' + ''.join(f'<li><a href="/research/{slug}/{f}"><code>{e(f.split("/")[-1])}</code></a></li>' for f in packed + tables) + '</ul>'
-                + f'<p class="data-links">Column notes: <a href="/research/{slug}/data/README.md">data README</a>.</p></section>')
+                + '<p class="data-links">' + (f'<!--en-only-->All files: <a href="{REUSE.download_url(S, st, sj)}" download>download (ZIP)</a>. <!--/en-only-->' if REUSE.download_files(ROOT, slug) else '')
+                + f'Column notes: <a href="/research/{slug}/data/README.md">data README</a>.</p></section>')
             items.append((f'{b}/research/{slug}/#dataset', st['title']))
             continue
         csvs = REUSE.plain_first(ROOT, slug, csvs)   # the example code opens csvs[0] with a plain reader: a file with no '#' note lines
@@ -3052,7 +3053,8 @@ def add_byline(doc):
 
 def shared_line(slug):
     """'Watch' line: a link to the study's narrated video on YouTube, read from the publishing Action's sent records
-    (SHARED_FILE, written on the deploy by tools/distribute/shared_links.py). Shown only once the video went out.
+    (SHARED_FILE, written on the deploy by tools/distribute/shared_links.py). Shown only once the video went out,
+    is public on YouTube, and is no older than the study's latest correction.
     No "Discuss it on Bluesky, X, Nostr" links on study pages (founder, December 14, 2026)."""
     p = os.environ.get('SHARED_FILE')
     if not p or not os.path.isfile(p):
@@ -3062,8 +3064,19 @@ def shared_line(slug):
     except (OSError, ValueError):
         return ''
     def find(suffix):
-        hits = sorted(k for k in recs if k.endswith(f'-{slug}-{suffix}'))
+        # A re-made video carries a version tail on its id ("-narrated-v2"); the newest one with a link wins.
+        pat = re.compile(r'-' + re.escape(slug) + r'-' + re.escape(suffix) + r'(-v\d+)?$')
+        hits = sorted(k for k in recs if pat.search(k) and recs[k].get('youtube')
+                      and str(recs[k].get('youtube_at') or '') > corrected)
         return recs[hits[-1]] if hits else {}
+    # A video made before the study's latest correction (or on the same day: the dates carry no hour) reads the old
+    # wording aloud, so it gets no link: the page
+    # never sends a reader to a superseded text (founder, Dec 29, 2026; corrections program of Dec 28, 2026).
+    try:
+        log = json.load(open(os.path.join(ROOT, 'studies', slug, 'study.json'), encoding='utf-8')).get('changelog') or []
+    except (OSError, ValueError):
+        log = []
+    corrected = max([str(c.get('date') or '') for c in log if c.get('type') == 'correction'] or [''])
     e = html.escape
     parts = []
     if S.get('podcast', {}).get('youtube_public') and (v := find('narrated').get('youtube')):

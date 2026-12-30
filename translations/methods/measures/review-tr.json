@@ -1,8 +1,8 @@
 {
  "page": "/methods/measures/",
  "lang": "tr",
- "translation_sha256": "1bf28fcf7377495ba8dbfb0e4dbcac2f0af378c0acc9b6cb792be46112f18f8c",
- "source_sha256": "2409f32c06ea18a897fd67aa4f1ee3f3aa03cfac42cd80b70dc5a4ff6b4dc930",
+ "translation_sha256": "3b343379580cf89e5f349f594f84ede270f1a22af18fb254d2ef43051a6e55f5",
+ "source_sha256": "680c0055a37d3154e4cbc7631354fcecb3d21dcda6d03ea159c02b065a4cca41",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -1089,6 +1089,86 @@
    "problem": "“Fazlaya mı mal olur?” leaves the hypothetical condition unstated. “Değerinden” does not identify the bitcoin contained in the coins as the amount being compared with the cost.",
    "fix": "[Yeni Bitcoin imzaları kullanılsaydı, maliyetleri çok küçük tutarlı coin'lerde bulunan bitcoin miktarını aşar mıydı?]",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F148",
+   "severity": "critical",
+   "segment": 280,
+   "problem": "«Dolar değerini ve bitcoin miktarını koruyan … fazlalık» ifadesi, iki koşulu birden karşılayan tutarlar için tek bir fazlalık hesaplandığını düşündürüyor. İngilizce, dolar değeri ve bitcoin miktarı için ayrı sonuçları adlandırıyor.",
+   "fix": "Fiyat dalgalanmalarında tekrarlanan tutarlar: Dolar değeri korunan çiftlerin payı ile bitcoin miktarı korunan çiftlerin payı için beklenene göre ayrı ayrı hesaplanan fark",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F149",
+   "severity": "critical",
+   "segment": 281,
+   "problem": "«Dalgalanma çiftlerinin yüzde puanı» ifadesi, iki fiyat dalgalanmasının eşleştirildiğini düşündürüyor. Eşleştirilenler çıktılardır; yüzde puan, aralarında ölçüte uyan bir fiyat hareketi bulunan çıktı çiftlerinin payındaki farkı ifade eder.",
+   "fix": "<code>recurring-amount-dollar-excess</code> · sürüm 1, 28 Aralık 2026 · fiyat hareketi ölçütünü karşılayan çıktı çiftlerinin payındaki fark, yüzde puan cinsinden (her 100 fiyat hareketi başına)",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F150",
+   "severity": "major",
+   "segment": 282,
+   "problem": "«Aynı alıcı betiğe yinelenen seriler» neyin tekrarlandığını belirsiz bırakıyor ve sözlükte değiştirilmeden bırakılması gereken «script» terimini «betik» olarak veriyor. «Neredeyse hiç değişmeyenler» de fiyatın sakin olduğu döneme ilişkin koşulu seriler yerine tek tek çıktılara bağlıyor gibi okunabiliyor.",
+   "fix": "Aynı alıcı script'e ait yinelenen çıktı serileri (her birinin tutarı 1.000 sats'ın üzerinde olan, sayıma alınmış 4 ila 500 çıktı; kaydırmalı bir kurala göre ardışık çıktılar arasında en az yedi gün; fiyatın sakin olduğu zamanlarda sats cinsinden tutarlar neredeyse hiç değişmez: fiyat değişiminin %5'in altında kaldığı en az iki çıktı çiftinde tutardaki mutlak logaritmik değişimin medyanı en fazla 0,02) için",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F151",
+   "severity": "critical",
+   "segment": 282,
+   "problem": "«Sats tutarı %0,5 içinde» ve «USD değeri %2 içinde» ifadeleri, yüzdelerin tutar ve değerdeki değişime uygulanan üst sınırlar olduğunu açıkça söylemiyor.",
+   "fix": "Bitcoin tarafı: Bu çiftler arasında, sats cinsinden tutarın en fazla %0,5 değiştiği çiftlerin payı. Dolar tarafı: Geri kalan çiftler arasında, ABD doları cinsinden değerin en fazla %2 değiştiği çiftlerin payı.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F152",
+   "severity": "major",
+   "segment": 282,
+   "problem": "«Aynı takvim yılı, seri yaşı, aralık ve dalgalanma grubundaki tabakanın çiftleri» ifadesi, fiyat değişimlerinin yalnızca dört ölçüte göre aynı tabakaya giren çiftler arasında karıştırıldığını belirsiz bırakıyor.",
+   "fix": "Fiyat değişimleri, takvim yılı, seri yaşı, iki çıktı arasındaki süre ve fiyat hareketi grubu bakımından aynı tabakaya giren çiftler arasında rastgele yeniden dağıtılır. Bu büyüklükteki tüm fiyat hareketleri aynı gruptadır. Her paydan, 100 permütasyonda hesaplanan karşılık gelen payın ortalaması çıkarılır; bu ortalama rastlantı düzeyidir.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F153",
+   "severity": "critical",
+   "segment": 282,
+   "problem": "«Dalgalanma çiftlerinin yüzde puanı» sonuç birimini iki dalgalanmanın eşleştirilmesine bağlıyor gibi okunuyor. Yüzde puan farkı, fiyat hareketi ölçütünü karşılayan çıktı çiftlerinin payı üzerinden ifade ediliyor.",
+   "fix": "Sonuç, fiyat hareketi ölçütünü karşılayan çıktı çiftlerinin payındaki fark olarak, yüzde puan cinsinden verilir.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F154",
+   "severity": "critical",
+   "segment": 284,
+   "problem": "«Yinelenen serilerde, günlük kapanış fiyatının … yükseldiği ya da … düştüğü» ifadesi, fiyat değişiminin serinin genelinde değil, her bir çiftteki iki çıktı arasında ölçüldüğünü açıkça belirtmiyor. «Dalgalanma çiftleri» de eşleştirilenlerin çıktılar olduğunu belirsizleştiriyor.",
+   "fix": "<b>Payda:</b> Yinelenen serilerde sayıma alınan ardışık çıktı çiftlerinden, günlük kapanış fiyatının iki çıktı arasında %20 veya daha fazla yükseldiği ya da %16,67 veya daha fazla düştüğü çiftler",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F155",
+   "severity": "major",
+   "segment": 285,
+   "problem": "«Alıcı betiklerin … (betiğin …)» ifadesi, örneklemi tanımlayan ve sözlükte değiştirilmeden bırakılması gereken «script» terimini değiştiriyor.",
+   "fix": "Alıcı script'lerin ayrı tutulan yarısı (script'in SHA-256 hash'inin ilk baytı tek sayı olanlar)",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F156",
+   "severity": "major",
+   "segment": 286,
+   "problem": "«Alıcı betikler … bir betik» ifadesi, sözlükte değiştirilmeden bırakılması gereken «script» terimini değiştiriyor.",
+   "fix": "Alıcı script'ler kişi değildir: Bir script bir borsaya, bir hizmete ya da otomatik bir sisteme ait olabilir.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F157",
+   "severity": "critical",
+   "segment": 286,
+   "problem": "«Hiçbir şeyin değiştirmediği tutarlar» ifadesi, değişikliğe yol açan bir etken bulunmadığına ilişkin nedensel bir iddia gibi okunuyor. Sınırlılık, tutarın hiç değişmediği çiftlerin de bitcoin tarafına dahil edilmesidir.",
+   "fix": "Dolar değerinin korunması, dolar cinsinden düşünüldüğünü göstermez; bitcoin tarafına, tutarın hiç değişmediği çiftler de dahildir.",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -1242,7 +1322,17 @@
   "F144": "fixed: segment 239 now reads \"çoklu imzayla harcanan coin'leri gizleyebilir (çoğu 2023–25'te)\", keeping \"most\" as in the English and not as a comparison between periods, and not describing spends as purchases; the English is ambiguous about which most, so the translation stays as ambiguous",
   "F145": "fixed: segment 272 now says the input sizes were used as they were in the calculation (\"hesaplamada olduğu gibi kullanıldı\"), not that the sizes were counted",
   "F146": "fixed: segment 278 bracket now uses the conditional (\"kullanılsa ... aşar mıydı\") and compares the cost with the bitcoin the coins contain, same bracket as on the data and media kit pages",
-  "F147": "fixed: segment 279 bracket changed like segment 278 (conditional, bitcoin the coins contain)"
+  "F147": "fixed: segment 279 bracket changed like segment 278 (conditional, bitcoin the coins contain)",
+  "F148": "fixed: wording changed on this page and wherever the same line appears",
+  "F149": "fixed: wording changed on this page and wherever the same line appears",
+  "F150": "fixed: wording changed on this page and wherever the same line appears",
+  "F151": "fixed: wording changed on this page and wherever the same line appears",
+  "F152": "fixed: wording changed on this page and wherever the same line appears",
+  "F153": "fixed: wording changed on this page and wherever the same line appears",
+  "F154": "fixed: wording changed on this page and wherever the same line appears",
+  "F155": "fixed: wording changed on this page and wherever the same line appears",
+  "F156": "fixed: wording changed on this page and wherever the same line appears",
+  "F157": "fixed: wording changed on this page and wherever the same line appears"
  },
  "carried_over": [
   {
@@ -1312,6 +1402,40 @@
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-28",
    "english": true
+  },
+  {
+   "from_translation_sha256": "1bf28fcf7377495ba8dbfb0e4dbcac2f0af378c0acc9b6cb792be46112f18f8c",
+   "date": "2026-12-29",
+   "segments": 9,
+   "delta": [
+    280,
+    281,
+    282,
+    283,
+    284,
+    285,
+    286,
+    287,
+    288
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "db267dc0ad710ffa24a19f62e0a88433ef4effd66159b5f1537905e4ea53032e",
+   "date": "2026-12-30",
+   "segments": 7,
+   "delta": [
+    286,
+    287,
+    288,
+    289,
+    290,
+    291,
+    292
+   ],
+   "reason": "review findings on the release 13 lines answered"
   }
  ],
  "read_segments": [
@@ -1593,7 +1717,16 @@
   "f13ac567fee0",
   "21a1347c691b",
   "aff466719b77",
-  "ad3c12c64817"
+  "ad3c12c64817",
+  "45e34f265746",
+  "275df4ef606e",
+  "b2ee0947b933",
+  "5bd786617bcf",
+  "1b2bf34ed701",
+  "6683e3586523",
+  "c999b9c593c6",
+  "5499f1db7404",
+  "fcce51b88425"
  ],
  "delta_reviews": [
   {
@@ -1685,6 +1818,37 @@
     "F145",
     "F146",
     "F147"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    280,
+    281,
+    282,
+    283,
+    284,
+    285,
+    286,
+    287,
+    288
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13968,
+   "tokens_out": 4442,
+   "cost_usd": 0.0362,
+   "verdict": "Yalnızca aşağıdaki düzeltmelerden sonra yayımlanabilir. Başlık iki ayrı ölçüyü tek ölçü gibi gösteriyor; yöntem metninde ise fiyat hareketinin hangi iki çıktı arasında ölçüldüğü, yüzde sınırlarının neye uygulandığı ve yüzde puanın hangi çiftlere dayandığı netleştirilmeli.",
+   "findings": [
+    "F148",
+    "F149",
+    "F150",
+    "F151",
+    "F152",
+    "F153",
+    "F154",
+    "F155",
+    "F156",
+    "F157"
    ]
   }
  ]

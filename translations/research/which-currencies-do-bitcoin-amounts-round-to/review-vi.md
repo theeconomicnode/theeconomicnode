@@ -70,3 +70,11 @@ Only after the fixes below. The Vietnamese needs to distinguish the number of ro
   Proposed fix: Để kiểm tra, mỗi đồng tiền được thử lại với 16 tỷ giá giả lập. Mức vượt của euro, 0,19 khoản trên mỗi 100 khoản, cao hơn kết quả thu được với từng tỷ giá trong số 16 tỷ giá giả lập của euro. Kết quả của nhân dân tệ và yên không vượt được toàn bộ các kết quả giả lập tương ứng, còn kết quả của bảng Anh thấp hơn các kết quả giả lập tương ứng.
 - **F24** (major, segment 368): “Những đơn vị quốc gia” can mean national organizations or administrative units. Here “national units” means national currencies that may have been used to set the amounts.  
   Proposed fix: Bản ghi công khai của Bitcoin cho phép chúng tôi tìm manh mối về những đồng tiền quốc gia có thể đã được dùng để ấn định một số khoản, mà không cần biết danh tính của ai.
+
+## Minimal-diff review, 2026-12-29
+
+Segments [103] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 103 is faithful enough to publish as a labelled translation.
+
+None.

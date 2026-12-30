@@ -1,8 +1,8 @@
 {
  "page": "/podcast/",
  "lang": "vi",
- "translation_sha256": "5ceeb75aafc58cd7d818c72e50d418c0e6eeb007dd2eea632c3d9165052ca2a9",
- "source_sha256": "088b74fb2d772d384c429ca9284ef01650f44432269fe11a7d96980d07351368",
+ "translation_sha256": "31d113c2c08a04720372ea9616de576cd3abf75b40fc26e9c311170a36c89733",
+ "source_sha256": "53f5b21c55e0266177c52c1479970c266446e7a592c7ea0bdd15cd5b29d6fa10",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -143,6 +143,14 @@
    "problem": "“Do Bitcoin amounts match round dollar figures, like $50?” is left entirely in English. Keep the original study title, but add its Vietnamese translation so readers can understand the question without following the link.",
    "fix": "Replace the study link text with: Do Bitcoin amounts match round dollar figures, like $50? [Khi quy đổi sang đô la Mỹ, các số tiền bằng bitcoin có khớp với những số tròn như $50 không?]",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 12,
+   "problem": "The Vietnamese title, “[Một địa chỉ nhận bitcoin hai lần: giá trị theo đô la có khớp nhau không?]”, sits outside the link. Readers navigating by links hear or see only the English title.",
+   "fix": "<a class=\"pt\" href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match? [Một địa chỉ nhận bitcoin hai lần: giá trị theo đô la có khớp nhau không?]</a>",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -164,7 +172,8 @@
   "F13": "rejected: same as F6; titles stay in English link text.",
   "F14": "rejected: same as F6; titles stay in English link text.",
   "F15": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
-  "F16": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)"
+  "F16": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F17": "rejected: site convention keeps only the English title inside the link and puts the translated gloss after it"
  },
  "carried_over": [
   {
@@ -172,8 +181,8 @@
    "date": "2026-12-26",
    "segments": 3,
    "delta": [
-    13,
-    14
+    14,
+    15
    ],
    "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated"
   },
@@ -194,10 +203,21 @@
    "date": "2026-12-28",
    "segments": 1,
    "delta": [
-    12
+    13
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
    "numbers_kept": true
+  },
+  {
+   "from_translation_sha256": "5ceeb75aafc58cd7d818c72e50d418c0e6eeb007dd2eea632c3d9165052ca2a9",
+   "date": "2026-12-29",
+   "segments": 1,
+   "delta": [
+    12
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
   }
  ],
  "read_segments": [
@@ -212,6 +232,7 @@
   "f624310ba4c5",
   "fff63b9dfab5",
   "4abadb74e68d",
+  "fb6de70e4471",
   "c7f8d7d0ccee",
   "683bfa03a5d3",
   "1a6bf22d6871",
@@ -239,6 +260,20 @@
    "findings": [
     "F15",
     "F16"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    12
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12900,
+   "tokens_out": 850,
+   "cost_usd": 0.0171,
+   "verdict": "Only after the fix below. The Vietnamese title needs to be part of the study link so that it remains available when the link is read on its own.",
+   "findings": [
+    "F17"
    ]
   }
  ]

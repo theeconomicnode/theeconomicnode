@@ -228,6 +228,31 @@ test('only the public site is ever read', async () => {
   assert.ok(seen.length && seen.every((u) => u.startsWith('https://theeconomicnode.com/')));
 });
 
+test('note lines above a CSV header are skipped', async () => {
+  const { scanCsv } = await import('./worker.js');
+  const url = 'https://theeconomicnode.com/data/n/v1/n.csv';
+  const file = (csv) => ({ ...env, fetch: async (u, i) => { const b = new TextEncoder().encode(csv);
+    const m = /bytes=(\d+)-(\d+)/.exec(i.headers.Range); return new Response(b.subarray(+m[1], +m[2] + 1), { status: 206 }); } });
+  const table = 'year,n\n2009,1\n2010,2\n#3,3\n';
+  const want = [{ year: '2009', n: '1' }, { year: '2010', n: '2' }, { year: '#3', n: '3' }];
+  for (const notes of ['', '# count-columns: n\n', '# count-columns: n,m\r\n# "é, a quote\n']) {
+    clearCache();
+    const e = file(notes + table);
+    assert.deepEqual((await scanCsv(e, url, [], 0, 10)).rows, want);
+    assert.deepEqual((await scanCsv(e, url, [['year', '2010']], 0, 10)).rows, [want[1]]);
+    const first = await scanCsv(e, url, [], 0, 1);
+    assert.deepEqual((await scanCsv(e, url, [], first.next, 10)).rows, want.slice(1));
+  }
+  clearCache();
+  await assert.rejects(scanCsv(file('# only a note\n'), url, [], 0, 10), /no header line/);
+  for (const [slug, name, col] of [['repeated-bitcoin-amounts-keep-their-dollar-value-more-often', 'boot', 'variant'],
+    ['would-new-bitcoin-signatures-cost-more-than-small-coins-hold', 'fee_rate_bands', 'year']]) {
+    const sc = (await call('read_data', { study: slug, file: name, limit: 1 })).structuredContent;
+    assert.equal(sc.columns[0], col);
+    assert.ok(sc.rows[0][col] && sc.rows[0][col] !== col);
+  }
+});
+
 test('csv parser handles quotes', () => {
   assert.deepEqual(parseCsvLine('a,"b,c","d ""e"""'), ['a', 'b,c', 'd "e"']);
 });

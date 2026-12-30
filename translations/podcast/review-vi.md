@@ -51,3 +51,12 @@ Only after the fixes below. Segment 12 needs to preserve the hypothetical compar
   Proposed fix: Replace the study link text with: Would new Bitcoin signatures cost more than tiny coins hold? [Nếu Bitcoin dùng chữ ký mới, liệu chi phí sẽ vượt quá lượng bitcoin trong một coin có giá trị rất nhỏ (mỗi coin là một phần bitcoin riêng biệt) hay không?]
 - **F16** (major, segment 16): “Do Bitcoin amounts match round dollar figures, like $50?” is left entirely in English. Keep the original study title, but add its Vietnamese translation so readers can understand the question without following the link.  
   Proposed fix: Replace the study link text with: Do Bitcoin amounts match round dollar figures, like $50? [Khi quy đổi sang đô la Mỹ, các số tiền bằng bitcoin có khớp với những số tròn như $50 không?]
+
+## Minimal-diff review, 2026-12-29
+
+Segments [12] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. The Vietnamese title needs to be part of the study link so that it remains available when the link is read on its own.
+
+- **F17** (major, segment 12): The Vietnamese title, “[Một địa chỉ nhận bitcoin hai lần: giá trị theo đô la có khớp nhau không?]”, sits outside the link. Readers navigating by links hear or see only the English title.  
+  Proposed fix: <a class="pt" href="/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/">An address gets bitcoin twice: do the dollar values match? [Một địa chỉ nhận bitcoin hai lần: giá trị theo đô la có khớp nhau không?]</a>

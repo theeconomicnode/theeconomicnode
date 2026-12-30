@@ -230,3 +230,12 @@ Only after the fixes below. The revised segments do not always distinguish the m
   Proposed fix: $10,000 से कम की बिटकॉइन राशियों का बिंदु चार्ट, 2023 से नवंबर 2026। जाँच के लिए हर मुद्रा का हिसाब 16 काल्पनिक विनिमय दरों पर दोबारा लगाया गया। यूरो के लिए हर 100 राशियों में 0.19 अतिरिक्त राउंड राशियाँ मिलीं। यह नतीजा यूरो की सभी 16 काल्पनिक दरों से मिले नतीजों से अधिक था। युआन और येन में ऐसा नहीं हुआ। पाउंड का नतीजा उसकी अपनी काल्पनिक दरों से मिले नतीजों से नीचे रहा।
 - **F105** (critical, segment 368): “इसके अनुरूप है कि कुछ राशियाँ डॉलर में तय हुईं” can read as treating dollar-setting as a fact. The English says the observed pattern fits that possibility; it does not establish how the amounts were set.  
   Proposed fix: यह पैटर्न इस संभावना के अनुरूप है कि कुछ राशियाँ डॉलर में तय की गई हों, चाहे भेजने वाले ने तय की हों या सॉफ़्टवेयर ने। रिकॉर्ड से यह नहीं पता चलता कि इन दोनों में से किसने तय किया।
+
+## Minimal-diff review, 2026-12-29
+
+Segments [103] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Only after the fix below. The link label should make clear that the current study provides context for the linked study.
+
+- **F106** (major, segment 103): “इसे संदर्भ देता है” can read as a reference to the linked study rather than a statement that the current study provides background for understanding it.  
+  Proposed fix: <b>जिस अध्ययन को समझने के लिए यह पृष्ठभूमि देता है:</b>

@@ -1430,7 +1430,7 @@
   {
    "kind": "text",
    "en": "Dollar-kept and bitcoin-kept excess of repeated amounts through price swings",
-   "tr": "価格変動をまたいで、繰り返しの金額がドルの価値を保つ超過分とビットコインの量を保つ超過分"
+   "tr": "ビットコインの価格変動を挟んで繰り返し現れる金額：米ドル換算額とビットコインの量のそれぞれについて、ほぼ同じだった割合と偶然に期待される割合との差"
   },
   {
    "kind": "text",
@@ -1440,12 +1440,12 @@
   {
    "kind": "text",
    "en": "For recurring receiving-script series (4 to 500 counted outputs above 1,000 sats, at least seven days apart by a rolling rule, whose sats amounts barely move when the price is calm: median absolute log change at most 0.02 over at least two pairs with a price change under 5%), take consecutive pairs of counted outputs whose daily-close BTC/USD price rose by 20% or more or fell by 16.67% or more between them (|Δlog p| ≥ log 1.2). Bitcoin side: the share of such pairs whose sats amount stayed within 0.5%; dollar side: of the rest, the share whose USD value stayed within 2%. Each share minus the mean of the same share when the price changes are shuffled among pairs in the same stratum of calendar year, series age, gap and move bucket (all moves of this size share one bucket; the chance level; 100 permutations), in percentage points of move pairs.",
-   "tr": "同じ受取スクリプトが繰り返し受け取る系列（1,000 satsを超えるカウント対象の出力が4から500個で、移動規則により少なくとも七日ずつ離れ、価格が落ち着いているときにsatsの金額がほとんど動かないもの。具体的には、価格変化が5%未満のペア二つ以上で、絶対対数変化の中央値が0.02以下）について、連続するカウント対象の出力のうち、その間に日次終値のBTC/USD価格が20%以上上がったか16.67%以上下がったペアを取り出します（|Δlog p| ≥ log 1.2）。ビットコイン側は、これらのペアのうちsatsの金額が0.5%以内に収まった割合です。ドル側は、残りのペアのうち米ドルでの価値が2%以内に収まった割合です。それぞれの割合から、暦年、系列の年齢、間隔、変動の区分が同じ層のペアの間で価格変化を入れ替えたときの同じ割合の平均を引きます（この大きさの変動はすべて一つの区分に入ります。これが偶然の水準で、並べ替えは100回です）。変動ペアに占める割合のパーセントポイントで表します。"
+   "tr": "同じ受取スクリプトが繰り返し受け取る系列（1,000 satsを超える出力を、間隔を測る起点を順次更新するルールに従って少なくとも七日間隔で数えると4から500個あり、価格が落ち着いているときにsatsの金額がほとんど動かないもの。具体的には、価格変化が5%未満のペアが少なくとも二つあり、そうしたペアにおけるsats建ての金額の対数変化の絶対値の中央値が0.02以下）について、連続するカウント対象の出力のうち、その間に日次終値のBTC/USD価格が20%以上上がったか16.67%以上下がったペアを取り出します（|Δlog p| ≥ log 1.2）。ビットコイン側は、これらのペアのうち、二つの出力の間でsats建ての金額の変化が0.5%以内だったペアの割合です。ドル側は、残りのペアのうち、二つの出力の間で米ドル換算額の変化が2%以内だったペアの割合です。それぞれの割合から、暦年、系列の年齢、間隔、変動の区分が同じ層のペアの間で価格変化を入れ替えたときの同じ割合の平均を引きます（この大きさの変動はすべて一つの区分に入ります。これが偶然の水準で、並べ替えは100回です）。上記の価格変動条件を満たすペアを対象に、こうして求めた差をパーセントポイントで表します。"
   },
   {
    "kind": "text",
    "en": "<b>Formula:</b> share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δlog price| ≥ log 1.2 (sats band checked first)",
-   "tr": "<b>計算式：</b>割合(|ΔUSD| ≤ 2%) − 並べ替え平均 割合(|ΔUSD| ≤ 2%)、割合(|Δsats| ≤ 0.5%) − 並べ替え平均 割合(|Δsats| ≤ 0.5%)。対象は |Δlog 価格| ≥ log 1.2 のペア（satsの範囲を先に確認）"
+   "tr": "<b>計算式：</b>share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δlog price| ≥ log 1.2 (sats band checked first)"
   },
   {
    "kind": "text",
@@ -1460,7 +1460,7 @@
   {
    "kind": "text",
    "en": "<b>Limitations:</b> Receiving scripts are not people: a script can belong to an exchange, a service or an automatic system. Keeping a dollar value does not show dollar thinking, and the bitcoin side includes amounts nothing changed.",
-   "tr": "<b>限界：</b>受取スクリプトは人ではありません。スクリプトは取引所やサービス、自動システムのものであることもあります。ドルでの価値が保たれていても、ドルで考えていることを示すものではなく、ビットコイン側には、何の変更も加えられなかった金額が含まれます。"
+   "tr": "<b>限界：</b>受取スクリプトは人ではありません。スクリプトは取引所やサービス、自動システムのものであることもあります。ドルでの価値が保たれていても、ドルで考えていることを示すものではなく、ビットコイン側には、sats建ての金額がまったく変わらなかったケースも含まれます。"
   },
   {
    "kind": "text",

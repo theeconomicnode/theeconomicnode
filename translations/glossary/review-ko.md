@@ -246,3 +246,28 @@ Only after the fixes below. The Korean translations of the cited titles omit a s
   Proposed fix: Replace only the bracketed title with [비트코인 채굴자들이 함께 블록 생성 속도를 늦출 수도 있었습니다. 실제로 그랬을까요?]
 - **F110** (critical, segment 550): The Korean title omits “In 2014–25” and leaves “더 많이” open to a reading about the total amount spent.  
   Proposed fix: Replace only the bracketed title with [2014–25년에 비트코인 금액이 큰 코인이 작은 코인보다 더 높은 비율로 지출되었지만, 최근에는 그 차이가 줄었습니다].
+
+## Minimal-diff review, 2026-12-29
+
+Segments [11, 180, 181, 182, 183, 185, 187, 189, 191, 193, 207, 208, 331, 442] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The heading and its link label obscure what the excess measures, and several passages need corrections to the sampling rule, the chance comparison, the size-band boundaries, or the distinction between coin movements and spending decisions. The formula must also be restored verbatim.
+
+- **F111** (major, segment 180): In the standalone heading, “달러 가치를 유지한 초과분과 비트코인 수량을 유지한 초과분” can read as surplus dollar or bitcoin amounts. The excess is a difference between proportions, not an amount of money.  
+  Proposed fix: 가격 변동기에 반복해서 나타난 금액 중 달러 가치가 유지된 비율과 비트코인 양이 유지된 비율에서 각각 우연만으로 예상되는 비율을 뺀 값<a class="perm" href="#recurring-amount-dollar-excess" aria-label="Link to Dollar-kept and bitcoin-kept excess of repeated amounts through price swings">#</a>
+- **F112** (major, segment 181): “달러 가치를 유지한 초과분과 비트코인 수량을 유지한 초과분” carries the same ambiguity into the standalone link label: it can sound like surplus amounts rather than differences between proportions.  
+  Proposed fix: 링크: 가격 변동기에 반복해서 나타난 금액 중 달러 가치가 유지된 비율과 비트코인 양이 유지된 비율에서 각각 우연만으로 예상되는 비율을 뺀 값
+- **F113** (major, segment 183): “같은 수신 스크립트가 되풀이해 받은 계열” makes the series itself sound like what the script received. “이동 규칙” can also sound like a rule for moving bitcoin rather than a spacing rule that uses the last counted output as its reference.  
+  Proposed fix: 같은 수신 스크립트에 해당하는 출력이 반복해서 나타나는 계열(1,000 sats를 넘는 출력 4~500개를 집계하되, 직전에 집계한 출력으로부터 최소 이레 간격을 둡니다. 가격 변동이 작을 때 sats 금액이 거의 변하지 않는 계열로, 가격 변화가 5% 미만인 쌍 둘 이상에서 sats 금액의 로그 변화 절댓값의 중앙값이 0.02 이하입니다)에서, 연이은 두 집계 출력 사이에 일별 종가 기준 BTC/USD 가격이 20% 이상 오르거나 16.67% 이상 내린 쌍을 고릅니다(|Δlog p| ≥ log 1.2).
+- **F114** (major, segment 185): The repeated definition again says “같은 수신 스크립트가 되풀이해 받은 계열” and “이동 규칙,” obscuring what forms the series and how the minimum spacing is applied.  
+  Proposed fix: Replace the opening sentence with the corrected sentence in segment 183.
+- **F115** (critical, segment 185): In “이 크기의 변동은 모두 한 구간에 들어갑니다. 이것이 우연 수준이며,” the immediate referent of “이것” is the single bucket. The chance level is the mean proportion from the 100 permutations, not the bucket.  
+  Proposed fix: 달력 연도·계열의 경과 기간·출력 간격·가격 변동폭 구간이 같은 쌍끼리 가격 변화를 섞습니다. 이 크기의 가격 변동은 모두 하나의 구간에 넣습니다. 100회 섞어서 얻은 같은 비율의 평균을 우연만으로 예상되는 비율로 삼아, 각각 원래 비율에서 뺍니다. 결과는 가격 변동 조건을 충족한 출력 쌍에 대한 퍼센트포인트로 나타냅니다.
+- **F116** (major, segment 187): The inline formula was translated, including “share” and “Δlog price.” Inline code must be kept verbatim.  
+  Proposed fix: <code class="f">share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δlog price| ≥ log 1.2 (sats band checked first)</code>
+- **F117** (critical, segment 189): “아무것도 바꾸지 않은 금액” uses an active verb: it can suggest either that the amounts changed nothing or that someone chose not to change them. The limitation is simply that the bitcoin side includes cases where the amount did not change.  
+  Proposed fix: 비트코인 쪽에는 sats 금액이 전혀 변하지 않은 경우도 포함됩니다.
+- **F118** (critical, segment 331): “0.01 이상 0.1 미만, 0.1 이상 1 미만, 1 이상 10 미만” assigns exact internal boundary values to the higher band. The English “to” ranges do not specify which band gets those values.  
+  Proposed fix: 구간은 코인에 들어 있는 비트코인 양을 기준으로 0.01 미만, 0.01~0.1, 0.1~1, 1~10, 10~100, 100 이상입니다.
+- **F119** (major, segment 442): “지출을 센 것이며” can be read as counting expenditures. The English distinguishes recorded coin movements from decisions; those movements need not be payments.  
+  Proposed fix: 코인이 지출된 건(옮겨진 건으로, 반드시 지불을 뜻하지는 않습니다)을 센 것이지, 사람의 결정을 센 것이 아닙니다.
