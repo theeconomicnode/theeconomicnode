@@ -20,19 +20,21 @@ FIG = re.compile(r'\d[\d,.]*\s?(?:%|x|times|sats|BTC|bitcoin)?|\$\s?\d[\d,.]*')
 
 
 LITTLE_KINDS = {'answer_page'}   # read by people who know a little Bitcoin (short_items.profile)
+EVERYDAY_BITCOIN = re.compile(r'sats?|fee rates?|confirmations?', re.I)   # jargon to a newcomer, not to them; statistics words stay jargon for everyone
 
 
-def jargon(t): return [f'jargon "{m}"' for m in sorted({x.group(0).lower() for x in JARGON_RE.finditer(t)})]
+def jargon(t, kind=''):
+    return [f'jargon "{m}"' for m in sorted({x.group(0).lower() for x in JARGON_RE.finditer(t)}) if not (kind in LITTLE_KINDS and EVERYDAY_BITCOIN.fullmatch(m))]
 
 
 def advice(text, kind=''):
-    """Words to look at again in a text for readers who know a little Bitcoin. Never a reason to drop a draft."""
-    return jargon(re.sub(r'\s+', ' ', text or '')) if kind in LITTLE_KINDS else []
+    """Everyday Bitcoin words to look at again in a text for readers who know a little Bitcoin. Never a reason to drop a draft."""
+    t = re.sub(r'\s+', ' ', text or ''); return [x for x in jargon(t) if x not in jargon(t, kind)]
 
 
 def problems(text, kind=''):
     t, out = re.sub(r'\s+', ' ', text or '').strip(), []
-    if kind not in LITTLE_KINDS: out += jargon(t)   # their readers know the everyday Bitcoin words: advice() names them, they never drop a draft
+    out += jargon(t, kind)
     n = len(t.split())
     if kind in LIMITS and n > LIMITS[kind]: out.append(f'{n} words (aim for {LIMITS[kind]} or fewer)')
     if kind in ('chart_subtitle', 'chart_title') and re.search(r'[;:(]|\band\b.*\band\b', t): out.append('more than one clause (one clause, no brackets)')

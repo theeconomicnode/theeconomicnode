@@ -467,6 +467,7 @@ def readers_ok(text):
             _READS = {}
     t = si.post_text(text)
     r = _READS.get(si.sha(t)) if t else None
+    r = ((r or {}).get('also') or {}).get('post') or r   # the reading made for posts, when the same words were also read as another kind
     return None if not r else 0 if r.get('would_misread') else r.get('readers_ok')
 
 

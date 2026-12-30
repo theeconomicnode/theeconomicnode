@@ -54,7 +54,7 @@ The read is noisy: near-identical wordings score 2 of 6 and 6 of 6, so a pile of
    variant it rejects is dropped, so no read is wasted) and writes one set of briefs. Send ALL variants in one batch: one reader
    session per `batch_NNN.txt`, then the grader, then `short_tabulate.py tabulate <folder>`.
 3. `variants.py choose variants.json <folder> --records <records>` keeps, per text, the best level. At the same level it takes the
-   simpler, then the shorter wording: one reader more or less is noise. It names any text whose best variant is only floor, borderline
+   one with fewer misreads, then the simpler, then the shorter: one reader more or less is noise. It names any text whose best variant is only floor, borderline
    or fail. Draft a second round only when the readers point at a real problem (the same stop phrase, the same false belief), and fix that.
 4. **Levels** (`short_tabulate.level`): **pass** = 5 of 6 say it back and nobody misreads (titles, subtitles and other short titles
    may have one misread). **floor** (posts) = 4 of 6, no misread: it may go out once its feed test passes and the outside review has

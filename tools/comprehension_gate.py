@@ -33,8 +33,14 @@ def load_records(path=None):
 OK_LEVELS = {'pass', 'floor', 'defendable', 'borderline', 'cap'}   # 'cap' = the round-cap rule, written by hand with a note (Dec 22, 2026)
 
 
+def for_kind(r, kind=None):
+    """The reading of these words made for this kind, when there is one beside the first (short_tabulate.merge); else the record itself."""
+    return ((r or {}).get('also') or {}).get(kind) or r
+
+
 def audience_ok(r, kind):
     """A text read by people who know a little Bitcoin has not been read by a newcomer; the other way round is the harder test."""
+    r = for_kind(r, kind)
     prof = r.get('profile') or short_items.profile(r.get('kind'))
     return kind is None or prof != short_items.LITTLE or short_items.profile(kind) == short_items.LITTLE
 
@@ -43,6 +49,7 @@ def level_for(r, kind=None):
     """A record's level where the text is used. The same words can be a caption in one place and a title in another, and each kind
     has its own rule, so a reading made for another kind is judged again under the rule of the kind asked for (Dec 30, 2026). That can
     only be stricter: a text that failed where it was read does not pass somewhere else."""
+    r = for_kind(r, kind)
     if not r: return 'fail'
     if kind and r.get('kind') and r['kind'] != kind:
         if level_for(r) == 'fail' or not audience_ok(r, kind) or not all(isinstance(r.get(k), int) for k in ('n', 'readers_ok', 'would_misread')): return 'fail'
@@ -100,7 +107,7 @@ def blocking(items, records, grandfathered=None):
 def report(items, records, limit=8):
     """-> (problems [str], n_ok). One line per kind of problem, with examples."""
     missing, failed, ok = status(items, records)
-    out = []
+    records = dict(records, **{i['sha256']: for_kind(records[i['sha256']], i['kind']) for i in failed}); out = []
     if failed:
         out.append(f'{len(failed)} text(s) read and not understood: ' + '; '.join(
             f'{i["id"]} ({records[i["sha256"]]["readers_ok"]}/{records[i["sha256"]]["n"]} readers ok'

@@ -128,17 +128,19 @@ def write_graders(folder):
     run = _run(folder)
     tpl = open(os.path.join(HERE, 'brief_grade.txt'), encoding='utf-8').read()
     done = []
-    if run: run['graded_reads'] = {}
     for b in batches(folder):
         op = os.path.join(folder, f'out_{b}.json')
         if not os.path.isfile(op): continue
-        items, reads = json.load(open(os.path.join(folder, b + '_items.json'), encoding='utf-8')), json.load(open(op, encoding='utf-8'))
+        items = json.load(open(os.path.join(folder, b + '_items.json'), encoding='utf-8'))
         if run:
             _got, bad, whole = _rows(op, items, run['readers'], _bad_read)
             if bad or whole or not _items_ok(items):
                 print(f'RUN AGAIN {b}: ' + '; '.join(whole[:2] + [f'{q} {w}' for q, ws in sorted(bad.items()) for w in ws][:3]) + ('' if _items_ok(items) else ' the items file was changed'))
                 continue   # a broken run is read again before any grading
-            run['graded_reads'][b] = _sha_file(op)
+            now, old_grades = _sha_file(op), os.path.join(folder, f'grade_out_{b}.json')
+            if os.path.isfile(old_grades) and run['graded_reads'].get(b) != now: os.replace(old_grades, old_grades + '.stale')   # grades of other answers never count for these
+            run['graded_reads'][b] = now; _dump(run, os.path.join(folder, 'run.json'))
+        reads = json.load(open(op, encoding='utf-8'))
         by = collections.defaultdict(list)
         for r in reads: by[r.get('item')].append(r)
         blocks = []
@@ -148,7 +150,6 @@ def write_graders(folder):
         out = os.path.join(folder, f'grade_out_{b}.json')
         open(os.path.join(folder, f'grade_{b}.txt'), 'w', encoding='utf-8').write(tpl.replace('{GRADEBLOCK}', '\n\n'.join(blocks)).replace('{OUT}', out))
         done.append(b)
-    if run: _dump(run, os.path.join(folder, 'run.json'))
     return done
 
 
@@ -204,24 +205,33 @@ def _tabulate_strict(folder, run, date):
             rs, gs = reads[q], grades[q]; n = len(readers)
             ok = sum(g['grade'] == 'correct' and not g['misread'] for g in gs.values()); mis = sum(g['misread'] for g in gs.values())
             lv = level(it.get('kind'), n, ok, mis)
-            rec[it['sha256']] = {'id': it['id'], 'passed': lv == 'pass', 'kind': it.get('kind'), 'profile': it.get('profile'), 'level': lv, 'readers_ok': ok, 'n': n,
+            one = {'id': it['id'], 'passed': lv == 'pass', 'kind': it.get('kind'), 'profile': it.get('profile'), 'level': lv, 'readers_ok': ok, 'n': n,
                                  'would_misread': mis, 'reader_flags': sum(r['would_misread'] for r in rs.values()), 'rule': run['rule'],
                                  'date': date or dt.date.today().isoformat(),
                                  'stop_phrases': sorted({str(r['stop_phrase']).strip() for r in rs.values() if not is_empty(r.get('stop_phrase'))})}
-            if mis: rec[it['sha256']]['misread_words'] = [str(gs[x]['misread_words']).strip() for x in readers if gs[x]['misread']]
+            if mis: one['misread_words'] = [str(gs[x]['misread_words']).strip() for x in readers if gs[x]['misread']]
+            rec[it['sha256']] = merge(rec.get(it['sha256']), one)
     return rec, problems
 
 
-def keep_old(o, r):
-    """Whether an earlier record of the same words stays when a new reading arrives: a re-read never replaces a passing record with a
-    failing or thinner one. Both are judged under the rule of the kind just read, because one text can be used as two kinds."""
+def readings(r):
+    """A record and the readings of the same words as another kind, one by one."""
+    return [{k: v for k, v in r.items() if k != 'also'}] + list((r.get('also') or {}).values())
+
+
+def merge(o, r):
+    """The record to keep when a new reading r arrives for words that already have a record o. A re-read never replaces a passing
+    record with a failing or thinner one. The same words can be used as two kinds, each with its own rule and readers: a reading for
+    another kind is kept beside the first one, under also[kind], so neither ever costs the other its result."""
     import comprehension_gate as cg
-    if not o: return False
-    same = not r.get('kind') or not o.get('kind') or o['kind'] == r['kind']
-    if not same and not cg.audience_ok(o, r['kind']): return r['level'] == 'fail'   # the old reading does not cover this use; a new one replaces it only when it passes
-    lo = cg.level_for(o, None if same else r['kind'])
-    if LEVEL_RANK.get(lo, 4) < LEVEL_RANK['fail']: return LEVEL_RANK[r['level']] > LEVEL_RANK[lo] or r['n'] < o['n']
-    return not same and r['level'] == 'fail'   # still good where it was first read, and the new use fails either way
+    if not o: return r
+    also, kind = o.get('also') or {}, r.get('kind')
+    better = lambda old: not (rank(old) < LEVEL_RANK['fail'] and (rank(r) > rank(old) or r['n'] < old['n']))
+    if not kind or not o.get('kind') or o['kind'] == kind: return dict(r, **({'also': also} if also else {})) if better(o) else o
+    if kind in also: return dict(o, also=dict(also, **{kind: r})) if better(also[kind]) else o
+    lv = cg.level_for(o, kind)
+    if LEVEL_RANK.get(lv, 4) < LEVEL_RANK['fail'] and LEVEL_RANK[lv] <= rank(r): return o   # the first reading already covers this use as well
+    return dict(o, also=dict(also, **{kind: r}))
 
 
 def log_first_pass(records_path, rec, old, folder, date, dry):
@@ -265,7 +275,11 @@ def main():
         for fo in a.folders:
             rec, _ = tabulate(fo)
             for h, r in rec.items():
-                if h in allr and (rank(allr[h]) != rank(r) or 'level' not in allr[h]) and not rank(r) > rank(allr[h]) and not (allr[h]['passed'] and not r['passed']): allr[h] = r; n += 1
+                if h in allr and (r.get('rule') or allr[h].get('also')):   # new-rule readings, one or several kinds
+                    was = allr[h]
+                    for x in readings(r): allr[h] = merge(allr[h], x)
+                    n += allr[h] != was
+                elif h in allr and (rank(allr[h]) != rank(r) or 'level' not in allr[h]) and not rank(r) > rank(allr[h]) and not (allr[h]['passed'] and not r['passed']): allr[h] = r; n += 1
                 elif h not in allr: allr[h] = r; n += 1
         _dump(dict(sorted(allr.items())), a.records); print(f'{n} record(s) changed under the current rule')
         return 0
@@ -274,13 +288,13 @@ def main():
     allr = json.load(open(a.records, encoding='utf-8')) if os.path.isfile(a.records) else {}
     if not problems: log_first_pass(a.records, rec, allr, a.folder, a.date, a.dry_run)
     for h, r in rec.items():   # a re-read never replaces a passing record with a failing or thinner one
-        if not keep_old(allr.get(h), r): allr[h] = r
+        for x in readings(r): allr[h] = merge(allr.get(h), x)
     if not a.dry_run and rec:
         os.makedirs(os.path.dirname(a.records) or '.', exist_ok=True)
         _dump(dict(sorted(allr.items())), a.records)
     ps = [r for r in rec.values() if r['level'] != 'fail']
     print(f'{len(rec)} items: {len(ps)} do not block ({sum(r["passed"] for r in rec.values())} full pass), {len(rec) - len(ps)} block' + ('' if a.dry_run else f' -> {a.records}'))
-    for h, r in sorted(rec.items(), key=lambda kv: kv[1]['id']):
+    for r in sorted((x for r in rec.values() for x in readings(r)), key=lambda x: x['id']):
         if not r['passed']: print(f'  {r["level"].upper()} {r["id"]}: {r["readers_ok"]}/{r["n"]} ok; stopped at: {"; ".join(r["stop_phrases"][:4]) or "-"}')
     return 0 if not problems else 2
 

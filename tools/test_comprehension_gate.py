@@ -245,12 +245,29 @@ class NewRule(unittest.TestCase):
         self.assertFalse(cg.record_ok({'level': 'great', 'passed': True})); self.assertTrue(cg.record_ok({'level': 'cap', 'passed': False, 'kind': 'post'}, 'post'))
         self.assertFalse(cg.record_ok(None, 'post'))
 
-    def test_a_new_reading_never_costs_an_earlier_pass(self):
-        cap = {'kind': 'chart_caption', 'level': 'defendable', 'passed': False, 'readers_ok': 3, 'n': 6, 'would_misread': 0}
-        new = lambda lv, ok, kind='study_title': {'kind': kind, 'level': lv, 'passed': lv == 'pass', 'readers_ok': ok, 'n': 6, 'would_misread': 0}
-        self.assertTrue(st.keep_old(cap, new('fail', 4))); self.assertFalse(st.keep_old(cap, new('pass', 6)))
-        self.assertFalse(st.keep_old(None, new('fail', 0))); self.assertTrue(st.keep_old(new('pass', 6), new('fail', 2)))
-        page = dict(new('pass', 6, 'answer_page')); self.assertTrue(st.keep_old(page, new('fail', 1))); self.assertFalse(st.keep_old(page, new('pass', 5)))
+    def test_two_kinds_of_the_same_words_keep_both_readings(self):
+        new = lambda kind, lv, ok, mis=0: {'id': kind, 'kind': kind, 'level': lv, 'passed': lv == 'pass', 'readers_ok': ok, 'n': 6, 'would_misread': mis}
+        self.assertEqual(st.merge(None, new('post', 'fail', 0))['level'], 'fail'); self.assertEqual(st.merge(new('post', 'pass', 6), new('post', 'fail', 2))['readers_ok'], 6)
+        r = st.merge(new('post', 'pass', 6), new('study_reader_question', 'pass', 5, 1)); self.assertTrue(cg.record_ok(r, 'post')); self.assertTrue(cg.record_ok(r, 'study_reader_question'))
+        for a, b in ((new('answer_page', 'pass', 6), new('post', 'pass', 5)), (new('post', 'fail', 4, 1), new('answer_page', 'pass', 6))):
+            r = st.merge(a, b); self.assertEqual((cg.level_for(r, a['kind']), cg.level_for(r, b['kind'])), (a['level'], b['level']))
+        r = st.merge(new('study_finding', 'pass', 6), dict(new('email_text', 'fail', 3)))          # a noisy second read
+        self.assertTrue(cg.record_ok(r, 'study_finding')); self.assertTrue(cg.record_ok(r, 'email_text'))
+        r = st.merge(new('chart_caption', 'defendable', 3), new('study_title', 'pass', 6))
+        self.assertEqual((cg.level_for(r, 'chart_caption'), cg.level_for(r, 'study_title')), ('defendable', 'pass'))
+
+    def test_old_grades_never_count_for_new_answers(self):
+        self.run_one(regrade=False)
+        with contextlib.redirect_stdout(io.StringIO()): self.assertEqual(st.write_graders(self.t), ['batch_001'])
+        rec, pr = st.tabulate(self.t); self.assertEqual(rec, {}); self.assertIn('not graded yet', pr[0])
+
+    def test_one_cut_off_file_does_not_stop_the_other_batches(self):
+        si.briefs([one('answer_page', 'A page.', 'p'), one('post', 'A post.', 'q')], self.t)
+        good = [{'reader': f'R{i}', 'item': 'Q1', 'say_back': 's', 'guessed': False, 'stop_phrase': '', 'would_misread': False} for i in range(1, 7)]
+        with open(os.path.join(self.t, 'out_batch_001.json'), 'w') as f: f.write('[{"reader"')
+        self.write('out_batch_002.json', good)
+        with contextlib.redirect_stdout(io.StringIO()) as o: self.assertEqual(st.write_graders(self.t), ['batch_002'])
+        self.assertIn('RUN AGAIN batch_001', o.getvalue())
 
     def test_variants_prefer_the_simpler_wording_at_the_same_level(self):
         import variants as va
@@ -258,12 +275,16 @@ class NewRule(unittest.TestCase):
         rec = lambda ok: {'kind': 'post', 'level': 'pass', 'passed': True, 'readers_ok': ok, 'n': 6, 'would_misread': 0}
         spec = [{'id': 'x', 'kind': 'post', 'variants': [b, a]}]
         self.assertEqual(va.choose(spec, {si.sha(a): rec(5), si.sha(b): rec(6)})[0]['chosen'], a)
+        bad = dict(rec(5), level='borderline', would_misread=1); fine = dict(rec(4), level='borderline')
+        self.assertEqual(va.choose(spec, {si.sha(a): bad, si.sha(b): fine})[0]['chosen'], b)          # nobody misread it
+        self.assertEqual(va.choose(spec, {si.sha(a): dict(rec(0), level='fail'), si.sha(b): dict(rec(4), level='cap')})[0]['level'], 'cap')
         with self.assertRaises(ValueError): va.build([dict(spec[0], variants=[a] * 5)], self.t)
 
     def test_bitcoin_words_are_advice_for_readers_who_know_a_little(self):
         import newcomer_precheck as n
         t = 'A payment with six confirmations is hard to undo.'
         self.assertTrue(any('jargon' in p for p in n.problems(t, 'post'))); self.assertEqual(n.problems(t, 'answer_page'), []); self.assertTrue(n.advice(t, 'answer_page'))
+        self.assertTrue(n.problems('The placebo gave a null result.', 'answer_page')); self.assertEqual(n.advice('The placebo gave a null result.', 'answer_page'), [])
 
 
 if __name__ == '__main__':
