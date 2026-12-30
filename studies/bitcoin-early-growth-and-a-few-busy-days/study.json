@@ -359,7 +359,7 @@
    "id": "F2",
    "kind": "observation",
    "status": "supported",
-   "text": "On all other days, transactions a day averaged 9.2 from October 5, 2009 to May 21, 2010 and 204.3 from May 22 to December 31, 2010, 22.3 times as many.",
+   "text": "On days that were not burst days, non-coinbase transactions averaged 9.2 a day from October 5, 2009 to May 21, 2010 and 204.3 a day from May 22 to December 31, 2010, 22.3 times as many a day.",
    "basis": {
     "evidence": "exploratory",
     "test": "PF72 R (class D, descriptive)"
@@ -441,14 +441,14 @@
   ]
  },
  "search_title": "Did Bitcoin's 2010 transactions come on just a few days?",
- "search_description": "From late May to December 2010, 25 busy days held most transactions that moved bitcoin. Ordinary days grew busier too. A day-by-day count of the record.",
+ "search_description": "From late May to December 2010, 25 busy days held most transactions that moved bitcoin. The other days averaged about 204, against about 9 from October to May.",
  "at_a_glance": {
   "question": "How were Bitcoin's transactions of 2009 and 2010 spread over days, and how much of the count fell on burst days?",
   "data": "Height, header time and transaction count of every block from 1 to 100,409 (January 3, 2009 to December 31, 2010, UTC), from our own node",
   "sample": "117,604 non-coinbase transactions on 728 days; a full count, not a sample",
   "measure": "C = transactions on burst days ÷ all transactions, May 22 to December 31, 2010; R = average transactions a day on other days in that stretch ÷ the same from October 5, 2009 to May 21, 2010",
   "result": "C = 63.8% (71,593 of 112,249, on 25 of 224 days); R = 22.3 (204.3 against 9.2 a day). No interval: everything is counted, nothing is sampled",
-  "set_in_advance": "Only the rule for a burst day, written after the monthly counts and before the daily ones. The bars and labels came after the daily counts. Method and program were timestamped before the locked run, on data already seen",
+  "set_in_advance": "Only the rule for a burst day, written after the monthly counts and the days of April 2010, and before the other daily counts. The bars and labels came after the daily counts. Method and program were timestamped before the locked run, on data already seen",
   "verdicts": [
    "More than half of transactions on burst days: yes",
    "Other days at least doubled: yes",

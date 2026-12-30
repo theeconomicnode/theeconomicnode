@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="From late May to December 2010, 25 busy days held most transactions that moved bitcoin. Ordinary days grew busier too. A day-by-day count of the record.">
+<meta name="description" content="From late May to December 2010, 25 busy days held most transactions that moved bitcoin. The other days averaged about 204, against about 9 from October to May.">
 <title>Did Bitcoin's 2010 transactions come on just a few days?</title>
 <style>
 @font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/source-serif-4-latin-wght-normal.woff2) format("woff2")}
@@ -178,7 +178,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p><b>From late May to December 2010, most transactions that moved bitcoin fell on 25 busy days, but other days were far busier than the seven and a half months before.</b></p>
 </section>
 
-<p class="muted">This looks back at numbers we had already seen. It is not a test. We set the rule for a busy day after seeing the monthly counts but before the daily ones. We chose what to compare after seeing both. "The months before" means October 5, 2009 to May 21, 2010.</p>
+<p class="muted">This looks back at numbers we had already seen. It is not a test. We set the rule for a busy day after seeing the monthly counts and the days of April 2010, but before the other daily counts. We chose what to compare after seeing both. "The months before" means October 5, 2009 to May 21, 2010.</p>
 
 <section class="keys" aria-label="Key findings">
 <h2>In 30 seconds</h2>
@@ -482,7 +482,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p>Block heights 1 to 100,409, read from our own Bitcoin node: the height, header time and number of transactions of each block. Any node that keeps the full history of Bitcoin's main chain gives the same three numbers (<code>getblockstats</code>, fields <code>time</code> and <code>txs</code>), so the daily counts can be redone from the public record. The range is fixed by height. A block dated after the end of 2010 would be counted on December 31; there are none. No later block is dated 2010 either: we checked the blocks up to height 102,000, and Bitcoin's rule for block times rules it out after that. Block 0 is left out; it holds only its coinbase transaction. A check anyone can make: 117,604 transactions plus the 100,410 coinbase transactions of blocks 0 to 100,409 make 218,014, the total <a href="https://bitview.space/api/series/tx_count_cumulative/height/table?start=100409&limit=1">Bitview</a> gives at block 100,409. The month table also uses one full read of the same blocks (outputs, scripts and later spends) made on December 27, 2026. Counts of 1 to 9 are left blank in what we publish, so that nobody reads meaning into a handful of transactions; a true zero is shown.</p>
 <p>The two dates that split the calendar are reference points. October 5, 2009 is the first row of an <a href="https://www.bullionstar.com/blogs/ronan-manly/dawn-of-bitcoin-price-discovery-2009-2011-the-very-early-bitcoin-exchanges/">early published exchange-rate table</a> (its rate came from an electricity cost, not from a market). May 22, 2010 is the date of <a href="https://bitcointalk.org/index.php?topic=137.msg1195">a forum post reporting a pizza bought with bitcoin</a>. Nothing is claimed about either having an effect, or being the first of its kind.</p>
 <h3 id="set-when">What was fixed before the run, and when</h3>
-<p>The order matters here, because it limits what the result can mean. The monthly counts came first. The burst rule was written after them and before the daily counts. The two bars, the wording of the outcomes, the two-sided and no-rule checks and the month table were chosen after the daily counts had been seen. The method and the program were then fixed and timestamped on December 30, 2026, and run once more in that locked form. The locked run gave the same numbers as the trial run before it, as it should: the inputs were the same. Earlier that day, the fixed program had also been run twice outside our run log, once while the draft was checked for errors and once to test the rerun command. Both gave the same files, and nothing was changed because of them. <a href="/methods/notes/why-we-timestamp-protocols/">The timestamp</a> shows that nothing changed afterwards. It does not show that the method was chosen blind.</p>
+<p>The order matters here, because it limits what the result can mean. The monthly counts came first. The burst rule was written after them, and after we had looked at the days of April 2010, where April 18 stood out. It was written before the daily counts of the other months. The two bars, the wording of the outcomes, the two-sided and no-rule checks and the month table were chosen after the daily counts had been seen. The method and the program were then fixed and timestamped on December 30, 2026, and run once more in that locked form. The locked run gave the same numbers as the trial run before it, as it should: the inputs were the same. Earlier that day, the fixed program had also been run twice outside our run log, once while the draft was checked for errors and once to test the rerun command. Both gave the same files, and nothing was changed because of them. <a href="/methods/notes/why-we-timestamp-protocols/">The timestamp</a> shows that nothing changed afterwards. It does not show that the method was chosen blind.</p>
 <h3 id="full-results">Full results</h3>
 <p>There are no intervals in these tables because every transaction of the period is counted; nothing is sampled. No significance tests were run, so there is nothing to correct for multiple tests.</p>
 <p><b>Table 1. The three stretches.</b></p>
@@ -527,7 +527,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <!-- how-to-cite -->
 <h3 id="set-in-advance">What was set in advance</h3>
 <ul class="notes">
-<li><b>Before the daily counts:</b> only the rule for a burst day. The bars, the outcome wording and the month table came after them.</li>
+<li><b>Before most of the daily counts:</b> only the rule for a burst day. We had already seen the days of April 2010. The bars, the outcome wording and the month table came after them.</li>
 <li><b>Before the locked run:</b> the <a href="/research/bitcoin-early-growth-and-a-few-busy-days/materials/#protocol">protocol, the program and its inputs</a>, listed in a manifest timestamped on Bitcoin on December 30, 2026.</li>
 </ul>
 <h3 id="how-checked">How this was checked</h3>
