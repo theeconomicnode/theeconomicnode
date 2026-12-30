@@ -1,8 +1,8 @@
 {
  "page": "/glossary/",
  "lang": "ja",
- "translation_sha256": "fd4563b4d847be544973e062008d3803e9dd4326f5b4ac5234fd2bc5e7f7f663",
- "source_sha256": "443f740c2ce88122dbe2c4b154c557ed13e11165f30bc0458457764c1ebdadec",
+ "translation_sha256": "97734c3df7c624d53dfe722b51f4cf04d8b4a25bc768f7df31431e06a75b12a7",
+ "source_sha256": "5cd46704caecf6b4117688ff9d5247257f2c9b0744b91f9c79686018698addf4",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -1071,6 +1071,86 @@
    "problem": "The Japanese title beginning 「金額の大きい」 omits the finding's 2014–25 period.",
    "fix": "Replace the bracketed translation with [2014–25 年、ビットコインでは金額の大きいコインのほうが使用率が高かったものの、最近はその差が縮まりました].",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F139",
+   "severity": "major",
+   "segment": 180,
+   "problem": "「ドルの価値を保つ」 can mean preserving the value of the dollar itself, rather than an amount staying nearly the same in US dollars. 「超過分」 also leaves a standalone reader unable to tell what is being compared.",
+   "fix": "ビットコインの価格変動を挟んで繰り返し現れる金額：米ドル換算額とビットコインの量のそれぞれについて、ほぼ同じだった割合と偶然に期待される割合との差<a class=\"perm\" href=\"#recurring-amount-dollar-excess\" aria-label=\"Link to Dollar-kept and bitcoin-kept excess of repeated amounts through price swings\">#</a>",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F140",
+   "severity": "major",
+   "segment": 181,
+   "problem": "「ドルの価値を保つ超過分とビットコインの量を保つ超過分」 repeats the misleading reference to the dollar's own value and does not identify the comparison. The accessible link label should match the corrected heading.",
+   "fix": "「ビットコインの価格変動を挟んで繰り返し現れる金額：米ドル換算額とビットコインの量のそれぞれについて、ほぼ同じだった割合と偶然に期待される割合との差」へのリンク",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F141",
+   "severity": "major",
+   "segment": 183,
+   "problem": "「移動規則」 reads as a rule about moving bitcoin, not a rolling rule for which outputs count toward the seven-day spacing requirement.",
+   "fix": "Replace 「1,000 satsを超えるカウント対象の出力が4から500個で、移動規則により少なくとも七日ずつ離れ」 with 「1,000 satsを超える出力を、間隔を測る起点を順次更新するルールに従って少なくとも七日間隔で数えると4～500個あり」.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F142",
+   "severity": "critical",
+   "segment": 183,
+   "problem": "In 「価格変化が5%未満のペア二つ以上で、絶対対数変化の中央値が0.02以下」, the quantity whose log change is measured is left unstated. The 0.02 cutoff applies to changes in amounts in sats, not to changes in price.",
+   "fix": "具体的には、価格変化が5%未満のペアが少なくとも二つあり、そうしたペアにおけるsats建ての金額の対数変化の絶対値の中央値が0.02以下",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F143",
+   "severity": "major",
+   "segment": 185,
+   "problem": "「移動規則」 again makes the rolling spacing rule sound like a rule about moving bitcoin.",
+   "fix": "Replace 「1,000 satsを超えるカウント対象の出力が4から500個で、移動規則により少なくとも七日ずつ離れ」 with 「1,000 satsを超える出力を、間隔を測る起点を順次更新するルールに従って少なくとも七日間隔で数えると4～500個あり」.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F144",
+   "severity": "critical",
+   "segment": 185,
+   "problem": "「価格変化が5%未満のペア二つ以上で、絶対対数変化の中央値が0.02以下」 again leaves it unclear that the 0.02 cutoff is for changes in amounts in sats, not for price changes.",
+   "fix": "具体的には、価格変化が5%未満のペアが少なくとも二つあり、そうしたペアにおけるsats建ての金額の対数変化の絶対値の中央値が0.02以下",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F145",
+   "severity": "critical",
+   "segment": 185,
+   "problem": "「satsの金額が0.5%以内に収まった」 and 「米ドルでの価値が2%以内に収まった」 apply the percentage limits to the amounts or values themselves, without saying that the limits are on how much they changed between the two outputs.",
+   "fix": "ビットコイン側は、これらのペアのうち、二つの出力の間でsats建ての金額の変化が0.5%以内だったペアの割合です。ドル側は、残りのペアのうち、二つの出力の間で米ドル換算額の変化が2%以内だったペアの割合です。",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F146",
+   "severity": "major",
+   "segment": 185,
+   "problem": "「変動ペアに占める割合のパーセントポイント」 does not clearly distinguish the difference between shares from a share itself, and 「変動ペア」 can be read as pairs whose amounts changed rather than pairs that met the price-move threshold.",
+   "fix": "上記の価格変動条件を満たすペアを対象に、こうして求めた差をパーセントポイントで表します。",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F147",
+   "severity": "major",
+   "segment": 187,
+   "problem": "The inline formula was translated, including identifiers such as 「割合」, 「並べ替え平均」 and 「Δlog 価格」. The inline code must remain verbatim.",
+   "fix": "<code class=\"f\">share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δlog price| ≥ log 1.2 (sats band checked first)</code>",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F148",
+   "severity": "critical",
+   "segment": 189,
+   "problem": "「何の変更も加えられなかった金額」 implies that no one made an adjustment. The limitation is observational: the bitcoin side includes amounts that did not change in sats.",
+   "fix": "ビットコイン側には、sats建ての金額がまったく変わらなかったケースも含まれます。",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -1214,7 +1294,17 @@
   "F135": "fixed: segment 474, 大きさ replaced by the amount of bitcoin in a coin, removing the physical-size reading.",
   "F136": "fixed: segment 517, 使用 (the glossary term for coin movement) replaced by 人々の…お金の使い方 since here spending is a human behavior.",
   "F137": "fixed: segment 517, 中央の権威なしに changed to 中央で統制する機関がなくても, meaning no central body directs the system.",
-  "F138": "rejected: segment 550 keeps the English link text with 2014–25; adding the years to the bracket duplicates digits and fails the number check, and the English title already shows the period."
+  "F138": "rejected: segment 550 keeps the English link text with 2014–25; adding the years to the bracket duplicates digits and fails the number check, and the English title already shows the period.",
+  "F139": "fixed: wording changed on this page and wherever the same line appears",
+  "F140": "fixed: wording changed on this page and wherever the same line appears",
+  "F141": "fixed: wording changed on this page and wherever the same line appears",
+  "F142": "fixed: wording changed on this page and wherever the same line appears",
+  "F143": "fixed: wording changed on this page and wherever the same line appears",
+  "F144": "fixed: wording changed on this page and wherever the same line appears",
+  "F145": "fixed: wording changed on this page and wherever the same line appears",
+  "F146": "fixed: wording changed on this page and wherever the same line appears",
+  "F147": "fixed: wording changed on this page and wherever the same line appears",
+  "F148": "fixed: wording changed on this page and wherever the same line appears"
  },
  "carried_over": [
   {
@@ -1398,6 +1488,40 @@
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-28",
    "english": true
+  },
+  {
+   "from_translation_sha256": "fd4563b4d847be544973e062008d3803e9dd4326f5b4ac5234fd2bc5e7f7f663",
+   "date": "2026-12-29",
+   "segments": 10,
+   "delta": [
+    11,
+    180,
+    181,
+    182,
+    183,
+    185,
+    187,
+    189,
+    191,
+    193
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "4b91ed34561955253ea10a5edb1dea55aee34ff6c4a6c696cca01d408d59f416",
+   "date": "2026-12-30",
+   "segments": 6,
+   "delta": [
+    180,
+    181,
+    183,
+    185,
+    187,
+    189
+   ],
+   "reason": "review findings on the release 13 lines answered"
   }
  ],
  "read_segments": [
@@ -1411,7 +1535,7 @@
   "cbeae5d2c6a6",
   "7304f159fa73",
   "596f815f4d0f",
-  "e6e7ac64b276",
+  "205bb69a84b1",
   "e2344b9f846a",
   "c6a30f39f5a5",
   "1a7bc6b3addd",
@@ -1580,6 +1704,20 @@
   "58924cd37500",
   "7c98a9b5f0e3",
   "612f801fb678",
+  "78dbe6dd5016",
+  "c9536221082f",
+  "5c93c8305aa5",
+  "ff6d9495b901",
+  "a29a14ad7ef1",
+  "b2ee0947b933",
+  "c6908c8f525e",
+  "05b56bbf6f54",
+  "ddf7f22a04ea",
+  "1da0aa0f9dd2",
+  "8de865df05e0",
+  "214d33bfd8d0",
+  "7c98a9b5f0e3",
+  "4b6c4ec9d820",
   "ed62ea28414a",
   "b2d79cd4c3cb",
   "71a5bae649d8",
@@ -2211,6 +2349,38 @@
     "F136",
     "F137",
     "F138"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    11,
+    180,
+    181,
+    182,
+    183,
+    185,
+    187,
+    189,
+    191,
+    193
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14582,
+   "tokens_out": 4557,
+   "cost_usd": 0.0374,
+   "verdict": "Only after the fixes below. The Japanese headings obscure what the measure compares, two numerical criteria need clearer referents, the inline formula must be restored verbatim, and the limitation must describe unchanged amounts without implying anything about whether someone adjusted them.",
+   "findings": [
+    "F139",
+    "F140",
+    "F141",
+    "F142",
+    "F143",
+    "F144",
+    "F145",
+    "F146",
+    "F147",
+    "F148"
    ]
   }
  ]

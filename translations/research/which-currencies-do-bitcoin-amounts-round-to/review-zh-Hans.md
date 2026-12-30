@@ -79,3 +79,11 @@ Only after the fixes below. The translation overstates what is known about who c
   Proposed fix: 人民币和日元的结果都未能超过各自的全部对照结果；英镑的结果则低于用其虚构汇率得出的结果。
 - **F29** (major, segment 368): “用哪种货币来表示金额” can mean which currency an amount is displayed in after conversion. “Which money people count in” asks which monetary unit people use to work out amounts, as the earlier discussion of the unit of account does.  
   Proposed fix: 人们用哪种货币单位来计算金额，是货币经济学的核心问题之一，也就是记账单位问题。
+
+## Minimal-diff review, 2026-12-29
+
+Segments [103] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 103 is faithful enough to publish as a labelled translation.
+
+None.

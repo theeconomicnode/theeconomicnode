@@ -468,3 +468,26 @@ Only after the fixes below. Several translated citations lose the study period, 
   Proposed fix: Replace the bracketed translation with [比特币网络过去有时生成新区块较慢。那些时候，手续费上涨了吗？]
 - **F160** (critical, segment 550): “这些年间” omits the 2014–25 study period. “大额的币” also fails to name Bitcoin in the Chinese title.  
   Proposed fix: Replace the bracketed translation with [2014–25 年，比特币中金额较大的币更常被花费（即在链上转移），但近来差距缩小了]
+
+## Minimal-diff review, 2026-12-29
+
+Segments [11, 146, 180, 181, 182, 183, 185, 187, 189, 191, 193, 308] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The translation obscures what the glossary measure compares, describes recurring outputs as receipts of payment, and turns an observation about unchanged amounts into a claim about what caused them to stay unchanged.
+
+- **F161** (major, segment 180): “价格波动后” puts the measurement only after the price swing, rather than comparing amounts across it. “超出部分” can be read as an excess amount of money; the measure is the difference between each observed share and its chance baseline.  
+  Proposed fix: 比特币价格波动前后，重复出现的金额保持美元价值或比特币数额的比例与各自随机基准的差值<a class="perm" href="#recurring-amount-dollar-excess" aria-label="Link to Dollar-kept and bitcoin-kept excess of repeated amounts through price swings">#</a>
+- **F162** (major, segment 181): The standalone link label repeats “价格波动后” and “超出部分”, obscuring both the before-and-after comparison and the fact that the excess is a difference in shares.  
+  Proposed fix: 链接到“比特币价格波动前后，重复出现的金额保持美元价值或比特币数额的比例与各自随机基准的差值”
+- **F163** (major, segment 183): “同一接收脚本反复收款” describes repeated receipts of payment. The source groups outputs by a recurring receiving script without classifying the outputs as payments.  
+  Proposed fix: Replace “对于同一接收脚本反复收款的序列” with “对于按同一接收脚本归组的输出序列”.
+- **F164** (major, segment 185): “同一接收脚本反复收款” again treats outputs grouped by script as receipts of payment.  
+  Proposed fix: Replace “对于同一接收脚本反复收款的序列” with “对于按同一接收脚本归组的输出序列”.
+- **F165** (major, segment 185): “这一幅度的所有波动” can mean moves of one exact size rather than all moves meeting the stated thresholds. “以占波动对的百分点计” does not clearly identify the pairs as output pairs spanning those price moves or say that percentage points are the unit of the difference.  
+  Proposed fix: Replace the final sentence with “按日历年份、序列存续时间、两个输出的时间间隔和价格变动幅度档对输出对分层；达到上述涨跌幅门槛的价格变动都归入同一档。在每一层内的输出对之间随机打乱价格变动，共置换 100 次。用各自的观测比例减去同一比例在置换中的均值（即随机基准）。对于经历上述幅度价格变动的输出对，所得比例差以百分点表示。”
+- **F166** (major, segment 187): The translation rewrites the inline formula, including the notation “share”, “mean_perm” and “price”. Inline code must remain unchanged.  
+  Proposed fix: <code class="f">share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δlog price| ≥ log 1.2 (sats band checked first)</code>
+- **F167** (critical, segment 189): “没有任何因素改变过的金额” claims that no factor acted to change the amounts. The limitation is observational: the Bitcoin side includes pairs whose amount in sats simply did not change.  
+  Proposed fix: Replace “而比特币一侧也包含没有任何因素改变过的金额” with “而比特币一侧也包括以 sats 计的金额没有变化的输出对”.
+- **F168** (major, segment 308): “汇总结果” could include averages or other summary statistics. The English specifically says the studies report totals.  
+  Proposed fix: 我们的研究报告总计值，不识别单个矿工。

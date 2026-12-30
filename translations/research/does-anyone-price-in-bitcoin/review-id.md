@@ -223,3 +223,12 @@ Only after the fixes below. The main comparisons are present, but several passag
   Proposed fix: <b>Dari jumlah besar, 10,9% merupakan kelipatan satuan bitcoin yang lebih besar dan 0,4% bulat dalam dolar</b>
 - **F102** (major, segment 307): “Di sepanjang sejarah Bitcoin yang memiliki harga” does not clearly identify the scope as the period covered by historical price data.  
   Proposed fix: Di antara studi yang kami baca, tidak ada yang membandingkan pembulatan dalam dolar dan dalam bitcoin pada output yang sama, menurut besarnya jumlah, sepanjang riwayat Bitcoin yang tercakup oleh data harga (Agustus 2010 hingga Desember 2026).
+
+## Minimal-diff review, 2026-12-29
+
+Segments [67] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. The translated title should make clear that the comparison is between the dollar values of the two amounts of bitcoin received.
+
+- **F103** (major, segment 67): “Apakah nilai dolar AS-nya cocok?” can be read as asking about the value of the US dollar itself, rather than comparing what the bitcoin received on each occasion was worth in dollars. It also renders “dollar” as “dolar AS,” whereas the adjacent title uses “dolar.”  
+  Proposed fix: <b>Memberi konteks bagi:</b> <a href="/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/">An address gets bitcoin twice: do the dollar values match?</a> [Satu alamat menerima bitcoin dua kali: apakah nilai dalam dolar sama untuk kedua penerimaan itu?].

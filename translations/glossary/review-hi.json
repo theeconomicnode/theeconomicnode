@@ -1,8 +1,8 @@
 {
  "page": "/glossary/",
  "lang": "hi",
- "translation_sha256": "7f574cbb3243bc49377b876389e38bdcf3e16f2fb9d0cf7f57b096544f3b78fc",
- "source_sha256": "443f740c2ce88122dbe2c4b154c557ed13e11165f30bc0458457764c1ebdadec",
+ "translation_sha256": "9e3a4946737952f199e4ab547516b8243b95208584f078935d0ee646490e5156",
+ "source_sha256": "5cd46704caecf6b4117688ff9d5247257f2c9b0744b91f9c79686018698addf4",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -1072,6 +1072,86 @@
    "problem": "The Hindi title omits “In 2014–25” and leaves the higher spending rate and the later narrowing of the gap unclear.",
    "fix": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 में बड़े बिटकॉइन सिक्कों के खर्च होने की दर ज़्यादा थी, लेकिन हाल के वर्षों में यह अंतर कम था]",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F140",
+   "severity": "major",
+   "segment": 180,
+   "problem": "“डॉलर मूल्य और बिटकॉइन मात्रा बनाए रखने वाली दोहराई गई राशियों की अधिकता” can be read as one excess of amounts that maintain both values. The heading names two separate measures of excess over chance.",
+   "fix": "कीमत के उतार-चढ़ाव के बीच दोहराई गई राशियाँ: डॉलर मूल्य लगभग समान रहने वाले जोड़ों और बिटकॉइन की मात्रा लगभग समान रहने वाले जोड़ों के हिस्से, संयोग से अपेक्षित हिस्से घटाने के बाद<a class=\"perm\" href=\"#recurring-amount-dollar-excess\" aria-label=\"Link to Dollar-kept and bitcoin-kept excess of repeated amounts through price swings\">#</a>",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F141",
+   "severity": "major",
+   "segment": 181,
+   "problem": "The standalone link label repeats “डॉलर मूल्य और बिटकॉइन मात्रा बनाए रखने वाली ... राशियों की अधिकता,” which can make the two separate measures sound like one measure requiring both values to remain stable.",
+   "fix": "कीमत के उतार-चढ़ाव के बीच दोहराई गई राशियाँ: डॉलर मूल्य लगभग समान रहने वाले जोड़ों और बिटकॉइन की मात्रा लगभग समान रहने वाले जोड़ों के हिस्से, संयोग से अपेक्षित हिस्से घटाने के बाद — इस परिभाषा का लिंक",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F142",
+   "severity": "critical",
+   "segment": 183,
+   "problem": "“चलते नियम” can mean a rule currently in force rather than a rolling spacing rule, and “लगातार गिने गए आउटपुट” can mean outputs counted continuously rather than adjacent outputs in the counted sequence. The wording also leaves it unclear whether “निरपेक्ष लॉग बदलाव” refers to the sats amount or the price.",
+   "fix": "बिटकॉइन प्राप्त करने वाली script पर आधारित हर आवर्ती शृंखला में (1,000 sats से ऊपर के 4 से 500 गिने गए आउटपुट; कम से कम सात दिन के अंतर का नियम शृंखला में आगे बढ़ते हुए हर बार लागू किया जाता है; कीमत में कम बदलाव होने पर sats में मापी गई राशियाँ लगभग नहीं बदलतीं: कीमत में 5% से कम बदलाव वाले कम से कम दो जोड़ों पर sats राशि के निरपेक्ष लॉग बदलाव की माध्यिका अधिकतम 0.02 है), गिने गए आउटपुट के क्रम में एक-दूसरे के ठीक बाद आने वाले आउटपुट के वे जोड़े लें जिनके बीच दिन के अंत की BTC/USD कीमत 20% या उससे ज़्यादा बढ़ी या 16.67% या उससे ज़्यादा गिरी (|Δlog p| ≥ log 1.2)।",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F143",
+   "severity": "critical",
+   "segment": 185,
+   "problem": "The repeated eligibility sentence again uses “चलते नियम” and “लगातार गिने गए आउटपुट,” obscuring the rolling spacing rule and the requirement that the outputs be adjacent in the counted sequence. It also leaves the variable for “निरपेक्ष लॉग बदलाव” unclear.",
+   "fix": "Replace the first sentence with: बिटकॉइन प्राप्त करने वाली script पर आधारित हर आवर्ती शृंखला में (1,000 sats से ऊपर के 4 से 500 गिने गए आउटपुट; कम से कम सात दिन के अंतर का नियम शृंखला में आगे बढ़ते हुए हर बार लागू किया जाता है; कीमत में कम बदलाव होने पर sats में मापी गई राशियाँ लगभग नहीं बदलतीं: कीमत में 5% से कम बदलाव वाले कम से कम दो जोड़ों पर sats राशि के निरपेक्ष लॉग बदलाव की माध्यिका अधिकतम 0.02 है), गिने गए आउटपुट के क्रम में एक-दूसरे के ठीक बाद आने वाले आउटपुट के वे जोड़े लें जिनके बीच दिन के अंत की BTC/USD कीमत 20% या उससे ज़्यादा बढ़ी या 16.67% या उससे ज़्यादा गिरी (|Δlog p| ≥ log 1.2)।",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F144",
+   "severity": "critical",
+   "segment": 185,
+   "problem": "“sats राशि 0.5% के भीतर रही” and “USD मूल्य 2% के भीतर रहा” leave the percentage reference unclear. The limits apply to the size of the change between the two outputs in each pair, in either direction.",
+   "fix": "बिटकॉइन पक्ष: ऐसे जोड़ों का वह हिस्सा जिनमें sats में मापी गई राशि न 0.5% से ज़्यादा बढ़ी, न 0.5% से ज़्यादा घटी। डॉलर पक्ष: बाकी जोड़ों में से वह हिस्सा जिनमें USD मूल्य न 2% से ज़्यादा बढ़ा, न 2% से ज़्यादा घटा।",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F145",
+   "severity": "critical",
+   "segment": 185,
+   "problem": "“कैलेंडर वर्ष, शृंखला की उम्र, अंतराल और उतार-चढ़ाव वर्ग के एक ही स्तर” does not clearly say that shuffling is restricted to pairs in the same group jointly defined by all four characteristics. “जोड़ों के प्रतिशत अंकों” also obscures that percentage points measure the difference between shares, not the pairs themselves.",
+   "fix": "हर हिस्से में से उसी हिस्से का संयोग से अपेक्षित औसत घटाएँ। यह औसत कीमत के बदलावों को 100 बार यादृच्छिक रूप से अदल-बदलकर निकालें। हर अदला-बदली सिर्फ़ उन जोड़ों के बीच करें जो कैलेंडर वर्ष, शृंखला की उम्र, अंतराल और कीमत में बदलाव के वर्ग के आधार पर एक ही समूह में हों। इस सीमा में आने वाले कीमत के सभी बदलाव एक ही वर्ग में रखें। जिन जोड़ों के बीच कीमत में इतना बदलाव हुआ, उनके हिस्सों का अंतर प्रतिशत अंकों में व्यक्त करें।",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F146",
+   "severity": "major",
+   "segment": 187,
+   "problem": "The translation changes the protected inline formula, including “share” to “हिस्सा,” “mean_perm” to “क्रमचय_औसत,” and “price” to “कीमत.” The entire code span must stay verbatim.",
+   "fix": "<code class=\"f\">share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δlog price| ≥ log 1.2 (sats band checked first)</code>",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F147",
+   "severity": "major",
+   "segment": 189,
+   "problem": "“जिन्हें किसी चीज़ ने नहीं बदला” reads as a claim that nothing acted on the amounts. The limitation is about what was measured: the bitcoin side also includes amounts that did not change at all in sats.",
+   "fix": "डॉलर मूल्य बना रहने से यह नहीं पता चलता कि कोई डॉलर में सोचता है, और बिटकॉइन पक्ष में वे राशियाँ भी शामिल हैं जिनमें sats के हिसाब से कोई बदलाव नहीं हुआ।",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F148",
+   "severity": "major",
+   "segment": 345,
+   "problem": "“मूल्य-वर्गों” can be read as bins of the converted currency value, whereas the English specifies size bins. “गोल राशि” and “गोल गुणज” also obscure the round-number criterion; the reviewed text already uses “राउंड राशियाँ.”",
+   "fix": "किसी मुद्रा और राशि के आकार के दिए गए वर्गों के लिए: उस दिन के भाव पर उन सिक्कों की गिनती करें जिनका मूल्य किसी राउंड राशि (1, 2, 2.5 या 5 × 10ⁿ इकाइयाँ) के 1% के भीतर है। इस गिनती में से संयोग से अपेक्षित गिनती घटाएँ और नतीजे को सभी पात्र सिक्कों की गिनती के अनुपात में व्यक्त करें। डॉलर के अलावा दूसरी मुद्राओं के लिए, पहले उन सिक्कों को अलग रखें जिनका डॉलर मूल्य किसी राउंड राशि के करीब है या जिनकी बिटकॉइन की मात्रा 0.001 बिटकॉइन के किसी राउंड गुणज के करीब है।",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F149",
+   "severity": "major",
+   "segment": 349,
+   "problem": "“संयोग से अधिक का शुद्ध अंतर” does not clearly identify the benchmark being subtracted: the level expected by chance. “गोल राशि” also obscures the same round-amount criterion called “राउंड राशि” elsewhere on the page.",
+   "fix": "सिक्के, भुगतान नहीं। यह संयोग से अपेक्षित स्तर से शुद्ध बढ़त है, उन सिक्कों की गिनती नहीं जिन्हें हमने पहचाना है। जिन सिक्कों का डॉलर मूल्य किसी राउंड राशि के करीब है, उन्हें अलग रखने से हर मुद्रा में गिनती के लिए इस्तेमाल होने वाले दायरे का एक हिस्सा हट जाता है। संयोग से अपेक्षित गिनती के अनुमान में इस कटौती को ध्यान में रखा जाता है।",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -1216,7 +1296,17 @@
   "F135": "fixed: segment 471 now says \"पहले से मौजूद सिक्के\" so it is not read as coins currently in existence. Bitcoin is not added to the heading: it mirrors the English \"Spending rate by count (existing coins)\".",
   "F136": "fixed: segment 472 aria-label mirrors segment 471 (पहले से मौजूद सिक्के).",
   "F137": "fixed: segment 485 now says \"पहले से मौजूद सिक्के\", sibling of F135; \"मूल्य के अनुसार\" is kept as the English says \"by value\", and the entry body defines the measure.",
-  "F138": "fixed: segment 486 aria-label mirrors segment 485 (पहले से मौजूद सिक्के)."
+  "F138": "fixed: segment 486 aria-label mirrors segment 485 (पहले से मौजूद सिक्के).",
+  "F140": "fixed: wording changed on this page and wherever the same line appears",
+  "F141": "fixed: wording changed on this page and wherever the same line appears",
+  "F142": "fixed: wording changed on this page and wherever the same line appears",
+  "F143": "fixed: wording changed on this page and wherever the same line appears",
+  "F144": "fixed: wording changed on this page and wherever the same line appears",
+  "F145": "fixed: wording changed on this page and wherever the same line appears",
+  "F146": "fixed: wording changed on this page and wherever the same line appears",
+  "F147": "fixed: wording changed on this page and wherever the same line appears",
+  "F148": "fixed: wording changed on this page and wherever the same line appears",
+  "F149": "fixed: wording changed on this page and wherever the same line appears"
  },
  "carried_over": [
   {
@@ -1433,7 +1523,48 @@
     424
    ],
    "reason": "fixes for findings of the Dec 28, 2026 review of changed lines collected on PR 1413 (one review round)",
-   "numbers_kept": true
+   "numbers_kept": true,
+   "delta_reviewed": "2026-12-29"
+  },
+  {
+   "from_translation_sha256": "7f574cbb3243bc49377b876389e38bdcf3e16f2fb9d0cf7f57b096544f3b78fc",
+   "date": "2026-12-29",
+   "segments": 14,
+   "delta": [
+    11,
+    180,
+    181,
+    182,
+    183,
+    185,
+    187,
+    189,
+    191,
+    193,
+    218,
+    345,
+    349,
+    438
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "9d28b46a5a6f7e43161c6d995dfad0f333ad938681a4ad2886c5b39582eafe59",
+   "date": "2026-12-30",
+   "segments": 8,
+   "delta": [
+    180,
+    181,
+    183,
+    185,
+    187,
+    189,
+    374,
+    378
+   ],
+   "reason": "review findings on the release 13 lines answered"
   }
  ],
  "read_segments": [
@@ -1447,7 +1578,7 @@
   "cbeae5d2c6a6",
   "7304f159fa73",
   "596f815f4d0f",
-  "e6e7ac64b276",
+  "205bb69a84b1",
   "e2344b9f846a",
   "c6a30f39f5a5",
   "1a7bc6b3addd",
@@ -1616,6 +1747,20 @@
   "58924cd37500",
   "7c98a9b5f0e3",
   "612f801fb678",
+  "78dbe6dd5016",
+  "c9536221082f",
+  "5c93c8305aa5",
+  "ff6d9495b901",
+  "a29a14ad7ef1",
+  "b2ee0947b933",
+  "c6908c8f525e",
+  "05b56bbf6f54",
+  "ddf7f22a04ea",
+  "1da0aa0f9dd2",
+  "8de865df05e0",
+  "214d33bfd8d0",
+  "7c98a9b5f0e3",
+  "4b6c4ec9d820",
   "ed62ea28414a",
   "b2d79cd4c3cb",
   "71a5bae649d8",
@@ -2262,6 +2407,42 @@
     "F137",
     "F138",
     "F139"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    11,
+    180,
+    181,
+    182,
+    183,
+    185,
+    187,
+    189,
+    191,
+    193,
+    218,
+    345,
+    349,
+    438
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 15212,
+   "tokens_out": 7048,
+   "cost_usd": 0.0505,
+   "verdict": "Only after the fixes below. The Hindi needs to distinguish the two measures in the glossary heading, make the pair-selection and comparison rules unambiguous, and preserve the inline formula verbatim.",
+   "findings": [
+    "F140",
+    "F141",
+    "F142",
+    "F143",
+    "F144",
+    "F145",
+    "F146",
+    "F147",
+    "F148",
+    "F149"
    ]
   }
  ]

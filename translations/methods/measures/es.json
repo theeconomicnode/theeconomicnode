@@ -1430,7 +1430,7 @@
   {
    "kind": "text",
    "en": "Dollar-kept and bitcoin-kept excess of repeated amounts through price swings",
-   "tr": "Exceso de importes repetidos que conservan su valor en dólares o su cantidad en bitcoin tras cambios de precio"
+   "tr": "Importes repetidos durante oscilaciones del precio de bitcoin: exceso sobre lo esperado por azar para los que conservan su valor en dólares y para los que conservan su cantidad de bitcoin"
   },
   {
    "kind": "text",
@@ -1440,12 +1440,12 @@
   {
    "kind": "text",
    "en": "For recurring receiving-script series (4 to 500 counted outputs above 1,000 sats, at least seven days apart by a rolling rule, whose sats amounts barely move when the price is calm: median absolute log change at most 0.02 over at least two pairs with a price change under 5%), take consecutive pairs of counted outputs whose daily-close BTC/USD price rose by 20% or more or fell by 16.67% or more between them (|Δlog p| ≥ log 1.2). Bitcoin side: the share of such pairs whose sats amount stayed within 0.5%; dollar side: of the rest, the share whose USD value stayed within 2%. Each share minus the mean of the same share when the price changes are shuffled among pairs in the same stratum of calendar year, series age, gap and move bucket (all moves of this size share one bucket; the chance level; 100 permutations), in percentage points of move pairs.",
-   "tr": "Para las series recurrentes a un mismo script receptor (de 4 a 500 salidas contadas de más de 1000 sats, separadas por al menos siete días según una regla móvil, cuyos importes en sats apenas cambian cuando el precio está tranquilo: cambio logarítmico absoluto mediano de 0.02 como máximo en al menos dos pares con un cambio de precio inferior al 5 %), se toman los pares de salidas contadas consecutivas entre las que el precio de cierre diario BTC/USD subió un 20 % o más o bajó un 16.67 % o más (|Δlog p| ≥ log 1.2). Lado del bitcoin: la proporción de esos pares cuyo importe en sats se mantuvo dentro del 0.5 %; lado del dólar: del resto, la proporción cuyo valor en USD se mantuvo dentro del 2 %. A cada proporción se le resta la media de esa misma proporción cuando los cambios de precio se barajan entre pares del mismo estrato de año natural, antigüedad de la serie, separación y grupo de tamaño del cambio (todos los cambios de este tamaño comparten un solo grupo; es el nivel del azar; 100 permutaciones), en puntos porcentuales de los pares de cambio."
+   "tr": "Para las series de salidas enviadas repetidamente a un mismo script receptor (de 4 a 500 salidas contadas de más de 1000 sats, separadas por al menos siete días según una regla móvil, cuyos importes en sats apenas cambian cuando el precio está tranquilo: cambio logarítmico absoluto mediano de 0.02 como máximo en al menos dos pares con un cambio de precio inferior al 5 %), se toman los pares de salidas contadas consecutivas entre las que el precio de cierre diario BTC/USD subió un 20 % o más o bajó un 16.67 % o más (|Δlog p| ≥ log 1.2). Lado del bitcoin: la proporción de esos pares en los que el importe en sats varió como máximo un 0.5 % entre ambas salidas. Lado del dólar: entre los pares restantes, la proporción en la que el valor en USD varió como máximo un 2 % entre ambas salidas. A cada proporción se le resta la media de esa misma proporción en 100 permutaciones, en las que los cambios de precio se barajan entre pares del mismo estrato de año natural, antigüedad de la serie, separación y grupo por magnitud de la variación del precio (todas las variaciones de esta magnitud se incluyen en un solo grupo). Esa media es el nivel esperado por azar. Las diferencias se expresan en puntos porcentuales para los pares seleccionados por esas variaciones del precio."
   },
   {
    "kind": "text",
    "en": "<b>Formula:</b> share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δlog price| ≥ log 1.2 (sats band checked first)",
-   "tr": "<b>Fórmula:</b> proporción(|ΔUSD| ≤ 2 %) − media_perm proporción(|ΔUSD| ≤ 2 %); proporción(|Δsats| ≤ 0.5 %) − media_perm proporción(|Δsats| ≤ 0.5 %), sobre los pares con |Δlog precio| ≥ log 1.2 (primero se comprueba el margen en sats)"
+   "tr": "<b>Fórmula:</b> share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δlog price| ≥ log 1.2 (sats band checked first)"
   },
   {
    "kind": "text",
@@ -1460,7 +1460,7 @@
   {
    "kind": "text",
    "en": "<b>Limitations:</b> Receiving scripts are not people: a script can belong to an exchange, a service or an automatic system. Keeping a dollar value does not show dollar thinking, and the bitcoin side includes amounts nothing changed.",
-   "tr": "<b>Limitaciones:</b> Los scripts receptores no son personas: un script puede pertenecer a un exchange, a un servicio o a un sistema automático. Conservar un valor en dólares no muestra que se piense en dólares, y el lado del bitcoin incluye importes que nada cambió."
+   "tr": "<b>Limitaciones:</b> Los scripts receptores no son personas: un script puede pertenecer a un exchange, a un servicio o a un sistema automático. Conservar un valor en dólares no muestra que se piense en dólares, y el lado del bitcoin incluye importes en sats que no variaron."
   },
   {
    "kind": "text",

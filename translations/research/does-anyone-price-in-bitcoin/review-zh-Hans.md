@@ -130,3 +130,11 @@ Only after the fixes below. Several passages obscure what was counted or compare
   Proposed fix: <b>大额金额中，10.9% 恰为所用较大比特币单位的整数倍，0.4% 按美元计为整额</b>
 - **F53** (major, segment 307): “按规模” does not identify what is grouped by size. The comparison is by the monetary size of the outputs, not by transaction or study scale.  
   Proposed fix: Replace “在同一批输出上、按规模、跨越比特币有价格的历史（2010年8月至2026年12月）” with “在比特币有价格数据的整个时期（2010年8月至2026年12月），对同一批输出按金额大小分组”。
+
+## Minimal-diff review, 2026-12-29
+
+Segments [67] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 67 is faithful enough to publish as a labelled translation.
+
+None.

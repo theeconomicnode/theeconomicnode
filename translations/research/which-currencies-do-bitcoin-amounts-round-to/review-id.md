@@ -255,3 +255,12 @@ Only after the fixes below. The description omits a limitation, several passages
   Proposed fix: “Pertanyaan tentang mata uang yang dipakai orang untuk menyatakan nilai adalah pertanyaan tentang satuan hitung yang menjadi inti ilmu ekonomi moneter.”
 - **F117** (critical, segment 368): “Sejalan dengan sebagian jumlah yang ditetapkan dalam dolar” can take dollar denomination as a fact. The English says the pattern fits that explanation, and the record cannot distinguish whether the sender or the software set the unit.  
   Proposed fix: “Pola itu sejalan dengan kemungkinan bahwa sebagian jumlah ditetapkan dalam dolar, baik oleh pengirim maupun oleh perangkat lunak. Catatan publik Bitcoin tidak dapat menunjukkan mana di antara keduanya yang menetapkan satuan itu.”
+
+## Minimal-diff review, 2026-12-29
+
+Segments [103] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Only after the fix below. The translated title should make clear that it compares the dollar values of the two bitcoin receipts.
+
+- **F118** (major, segment 103): “Apakah nilai dolar AS-nya cocok?” can read as a question about the value of the US dollar itself rather than whether the two amounts of bitcoin received had the same value in dollars. It also changes “dolar” to “dolar AS” where the English uses the same term as in segment 102.  
+  Proposed fix: [Satu alamat menerima bitcoin dua kali: apakah kedua jumlah bitcoin yang diterima itu bernilai sama dalam dolar?]

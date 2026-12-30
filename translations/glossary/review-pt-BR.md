@@ -265,3 +265,32 @@ Only after the fixes below. Five translated study citations omit the period of t
   Proposed fix: [No período de 2014–25, as moedas de bitcoin de maior valor foram gastas com mais frequência, mas a diferença diminuiu mais recentemente]
 - **F119** (major, segment 559): “Criam e usam” drops “use up.” The limitation is that the record shows the coins transactions create and consume, not every way coins might be used.  
   Proposed fix: Vemos apenas as moedas que as transações criam e consomem por inteiro, e os valores dessas moedas.
+
+## Minimal-diff review, 2026-12-29
+
+Segments [11, 180, 181, 182, 183, 185, 187, 189, 191, 193, 207, 208, 335] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The revised segments need to preserve when the repeated amounts were compared, what the percentages measure, and the distinction between bitcoin held and bitcoin overall.
+
+- **F120** (critical, segment 180): “Após oscilações de preço” places the comparison after the swings rather than across them. “Excesso de valores repetidos” also leaves unclear that the excess is measured against what would be expected by chance.  
+  Proposed fix: Excesso em relação ao esperado ao acaso nas proporções de valores repetidos que pouco variam em dólares ou em bitcoin durante oscilações de preço
+- **F121** (critical, segment 181): The standalone link label repeats “após oscilações de preço,” changing the timing of the comparison, and does not identify what the excess is measured against.  
+  Proposed fix: Link para «Excesso em relação ao esperado ao acaso nas proporções de valores repetidos que pouco variam em dólares ou em bitcoin durante oscilações de preço»
+- **F122** (major, segment 183): “Séries recorrentes de um mesmo script de recebimento” can imply that all the series share one script. The outputs share a receiving script within each series.  
+  Proposed fix: Para cada série recorrente de saídas de um mesmo script de recebimento
+- **F123** (major, segment 185): “Séries recorrentes de um mesmo script de recebimento” can imply that all the series share one script rather than that the outputs within each series share a script.  
+  Proposed fix: Para cada série recorrente de saídas de um mesmo script de recebimento
+- **F124** (critical, segment 185): “Ficou dentro de 0,5%” and “ficou dentro de 2%” do not make clear that these are limits on the change between the two outputs, not limits on the amounts themselves.  
+  Proposed fix: Lado do bitcoin: a proporção desses pares em que o valor em sats variou no máximo 0,5%; lado do dólar: entre os pares restantes, a proporção em que o valor em USD variou no máximo 2%.
+- **F125** (major, segment 185): After “todas as oscilações desse tamanho ficam em uma única faixa,” the phrase “é o nível do acaso” can refer to the grouping instead of the shuffled mean. “Pontos percentuais dos pares de oscilação” does not clearly identify the pairs to which the differences refer.  
+  Proposed fix: De cada proporção subtrai-se a média obtida em 100 permutações, nas quais as variações de preço são embaralhadas entre pares do mesmo estrato de ano-calendário, idade da série, intervalo e faixa de oscilação. Todas as oscilações desse tamanho ficam em uma única faixa. A média das permutações é o nível esperado ao acaso. As diferenças são expressas em pontos percentuais e se referem aos pares com as oscilações de preço definidas acima.
+- **F126** (major, segment 187): The inline code was translated, including “share,” “mean_perm,” and “price.” The contents of the code element must remain unchanged.  
+  Proposed fix: <code class="f">share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δlog price| ≥ log 1.2 (sats band checked first)</code>
+- **F127** (major, segment 189): “Valores que nada alterou” is an opaque calque. The limitation is that the bitcoin-side measure also counts amounts in sats that did not change.  
+  Proposed fix: O fato de o valor em dólares permanecer estável não mostra que alguém pense em dólares, e o lado do bitcoin inclui valores em sats que não mudaram.
+- **F128** (major, segment 207): “Total de bitcoin mantido em moedas” can make bitcoin kept in coins sound like a separate category. The comparison is between each size band's share of fees and its share of all bitcoin held.  
+  Proposed fix: Razão entre a parcela das taxas e a parcela do total de bitcoin detido, por faixa de valor das moedas de bitcoin
+- **F129** (major, segment 208): “Parcela do total de bitcoin” omits “held” from the denominator and does not match the corrected heading.  
+  Proposed fix: Link para «Razão entre a parcela das taxas e a parcela do total de bitcoin detido, por faixa de valor das moedas de bitcoin»
+- **F130** (critical, segment 335): “Sobretudo de 2023 a 2025” indicates concentration in that period but does not preserve “most,” which says a majority.  
+  Proposed fix: O Taproot pode ocultar gastos com múltiplas assinaturas (multisig), a maioria deles de 2023 a 2025.

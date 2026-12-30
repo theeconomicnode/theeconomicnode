@@ -1,8 +1,8 @@
 {
  "page": "/media-kit/",
  "lang": "es",
- "translation_sha256": "ffcd01ece5a406fc58c43394d2c9485594d4fd19bc69898175298022817371bf",
- "source_sha256": "f84029b468caa7b77e0262dfac6b4ff0cbab7c5ee434e7993bc3da7ad6a436c2",
+ "translation_sha256": "7797c36c4ba68d0daa545b24155eb02e25961a135f86a4dec227c3ee277e4ebf",
+ "source_sha256": "c0079794160cf16b19259bc162490610cf24b3f5f5aa602a86d7a1c1c5c2fe91",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -1100,6 +1100,94 @@
    "problem": "«Bitcoin se cuenta en pasos de 0.0001» does not distinguish classifying recorded amounts as round from rounding or counting the amounts in increments.",
    "fix": "En bitcoin se consideraron redondos los importes que eran múltiplos de 0.0001 bitcoin.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F143",
+   "severity": "major",
+   "segment": 14,
+   "problem": "«Importes repetidos en bitcoin» puede leerse como importes que coincidieron en cantidad de bitcoin. Lo que se repite es la recepción en una misma dirección; la coincidencia de los importes es lo que se mide.",
+   "fix": "Importes de bitcoin recibidos en distintas ocasiones en una misma dirección",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F144",
+   "severity": "major",
+   "segment": 16,
+   "problem": "«Los importes repetidos a la misma dirección» es un calco que no deja claro que se comparan importes de distintas recepciones, no importes ya clasificados como iguales.",
+   "fix": "<b>El hallazgo.</b> En 2024–26, los pares de importes recibidos en una misma dirección de Bitcoin coincidieron en su valor en dólares pese a las oscilaciones del precio con más frecuencia que en 2011–15, pero coincidieron con menos frecuencia en la cantidad de bitcoin.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F145",
+   "severity": "major",
+   "segment": 19,
+   "problem": "«Los importes repetidos a una misma dirección» puede sugerir que los importes ya eran iguales. Además, «el tamaño mínimo» puede confundirse con el tamaño de los importes o de la muestra: la línea marca la diferencia mínima respecto de lo esperado por azar.",
+   "fix": "Con el tiempo, los pares de importes recibidos en una misma dirección de Bitcoin coincidieron en su valor en dólares cada vez con más frecuencia pese a grandes oscilaciones del precio. Por cada 100 pares, hubo más coincidencias de las que daría el azar por sí solo: unas 0.2 más en 2011–15, 1.8 en 2016–20, 2.9 en 2021–23 y 5.8 en 2024–26. Una línea discontinua en 1 marca la diferencia mínima respecto del azar que se consideró relevante de antemano.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F146",
+   "severity": "major",
+   "segment": 20,
+   "problem": "En este pie independiente, «importes repetidos en bitcoin» puede dar a entender que los pares se seleccionaron porque ya coincidían en cantidad de bitcoin.",
+   "fix": "En 2024–26, por cada 100 pares de importes recibidos en una misma dirección de Bitcoin con una gran oscilación del precio entre ambas recepciones, unos 6 pares más de los que daría el azar por sí solo coincidieron en su valor en dólares.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F147",
+   "severity": "major",
+   "segment": 22,
+   "problem": "«Los importes repetidos a una misma dirección se mantuvieron iguales en bitcoin» puede leerse como una comparación entre importes ya iguales. La coincidencia en cantidad de bitcoin es el resultado medido, no un criterio para incluir el par.",
+   "fix": "Con el tiempo, los pares de importes recibidos en una misma dirección de Bitcoin coincidieron en la cantidad de bitcoin cada vez con menos frecuencia pese a grandes oscilaciones del precio. Por cada 100 pares, hubo más coincidencias de las que daría el azar por sí solo: unas 43 más en 2011–15, 29 en 2016–20, 22 en 2021–23 y 18 en 2024–26.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F148",
+   "severity": "major",
+   "segment": 23,
+   "problem": "«Pares de importes repetidos en bitcoin» puede hacer que la coincidencia en bitcoin parezca una condición de partida, cuando es lo que se cuenta y se compara con el azar.",
+   "fix": "Por cada 100 pares de importes recibidos en una misma dirección de Bitcoin con una gran oscilación del precio entre ambas recepciones, coincidieron en la cantidad de bitcoin unos 43 pares más de los que daría el azar por sí solo en 2011–15, y 18 más en 2024–26.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F149",
+   "severity": "major",
+   "segment": 25,
+   "problem": "En «unos 20 segundos importes más de cada 100 no coincidieron con el primero ni en bitcoin ni en dólares que tras una subida», el comparativo queda desligado de «más» y no se lee con claridad qué se cuenta por cada 100 ni qué dos grupos se comparan.",
+   "fix": "En 2024–26, cuando el precio se duplicó entre dos importes recibidos en una misma dirección, hubo, por cada 100 pares, unos 20 casos más en que el segundo importe no coincidió con el primero ni en bitcoin ni en dólares que cuando el precio subió un 20–30 %. Cuando el precio se redujo a la mitad, hubo unos 24 casos más por cada 100 pares, a partir de solo 62 pares observados. Son proporciones observadas, sin compararlas con lo que daría el azar.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F150",
+   "severity": "major",
+   "segment": 26,
+   "problem": "«Ambos márgenes» puede entenderse como dos márgenes de error o como límites de la oscilación del precio. Se trata de los intervalos de coincidencia en bitcoin y en dólares.",
+   "fix": "En 2024–26, tras duplicarse o reducirse a la mitad el precio, más importes quedaron fuera de los dos intervalos de coincidencia —el de bitcoin y el de dólares— que tras oscilaciones del 20–30 %, tanto si el precio subió como si bajó; solo hubo 62 pares en los que el precio se redujo a la mitad entre ambos importes.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F151",
+   "severity": "major",
+   "segment": 39,
+   "problem": "«Tasa de comisión fija» cambia el nombre del supuesto que el resto del estudio llama «precio de comisión fijo». Además, «de las monedas costaría en comisiones» no explicita que el costo de mover cada moneda se compara con el bitcoin que esa misma moneda contiene.",
+   "fix": "Barras para seis tipos nuevos de firma en un modelo con un precio de comisión fijo: para entre el 46 % y el 67 % de las monedas de bitcoin (porciones separadas de bitcoin), mover cada moneda costaría en comisiones al menos tanto como el bitcoin que contiene. Esas monedas contienen muy poco bitcoin.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F152",
+   "severity": "major",
+   "segment": 90,
+   "problem": "Leído por separado, «en Bitcoin se gastaron muchas más monedas» puede entenderse como un aumento de compras. Las barras cuentan porciones de bitcoin que se movieron, no necesariamente pagos.",
+   "fix": "Una barra por año, de 2015 a 2025. Las barras altas indican que se gastaron (es decir, se movieron, no necesariamente como pago) muchas más monedas de bitcoin (porciones separadas de bitcoin) una hora después de recibirse que justo antes o justo después de ese momento. Las cuatro primeras barras son altas. Las tres últimas son muy bajas, así que esa diferencia había desaparecido en su mayor parte.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F153",
+   "severity": "major",
+   "segment": 190,
+   "problem": "«Las monedas pequeñas de bitcoin se gastaron» puede sugerir compras con monedas de baja denominación. «Pequeñas» se refiere a la cantidad de bitcoin que contiene cada moneda, y «se gastaron» significa que se movieron, no necesariamente que se usaron para pagar.",
+   "fix": "<b>El hallazgo.</b> En 2023–25, las monedas de bitcoin que contenían poco bitcoin se gastaron (es decir, se movieron, no necesariamente como pago) con más frecuencia que las monedas de la misma antigüedad en 2013–16, mientras que se gastó menos del bitcoin que ya existía. No está zanjado por qué ocurrió.",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -1249,7 +1337,18 @@
   "F139": "fixed: segment 197: \"pasos gruesos / pasos finos\" replaced by \"redondos en bitcoin como múltiplos de 0.0001 bitcoin ... como múltiplos de 0.00001 bitcoin\", so it says how an amount qualifies as round. All percentages and dollar bands unchanged.",
   "F140": "fixed: segment 198: \"salvo que bitcoin se contara con su paso más fino\" (could lift the limit to small amounts) now \"y no cuando los importes redondos en bitcoin se identificaban con la unidad más fina\", so dollars stop leading even for small amounts with the finer unit. 2025 unchanged.",
   "F141": "fixed: segment 200: \"Bitcoin se cuenta en pasos de 0.0001\" now \"En bitcoin se consideran redondos los múltiplos de 0.0001\", so it is the rule that classifies recorded amounts and not a rounding of them. 0.0001 unchanged.",
-  "F142": "fixed: segment 203: same change as F141 (\"En bitcoin se consideran redondos los múltiplos de 0.0001\"). 0.0001 and the years unchanged."
+  "F142": "fixed: segment 203: same change as F141 (\"En bitcoin se consideran redondos los múltiplos de 0.0001\"). 0.0001 and the years unchanged.",
+  "F143": "fixed: wording changed on this page and wherever the same line appears",
+  "F144": "fixed: wording changed on this page and wherever the same line appears",
+  "F145": "fixed: wording changed on this page and wherever the same line appears",
+  "F146": "fixed: wording changed on this page and wherever the same line appears",
+  "F147": "fixed: wording changed on this page and wherever the same line appears",
+  "F148": "fixed: wording changed on this page and wherever the same line appears",
+  "F149": "fixed: wording changed on this page and wherever the same line appears",
+  "F150": "fixed: wording changed on this page and wherever the same line appears",
+  "F151": "fixed: wording changed on this page and wherever the same line appears",
+  "F152": "fixed: wording changed on this page and wherever the same line appears",
+  "F153": "fixed: wording changed on this page and wherever the same line appears"
  },
  "carried_over": [
   {
@@ -1414,7 +1513,52 @@
     170
    ],
    "reason": "fixes for findings of the Dec 28, 2026 review of changed lines collected on PR 1413 (one review round)",
-   "numbers_kept": true
+   "numbers_kept": true,
+   "delta_reviewed": "2026-12-29"
+  },
+  {
+   "from_translation_sha256": "ffcd01ece5a406fc58c43394d2c9485594d4fd19bc69898175298022817371bf",
+   "date": "2026-12-29",
+   "segments": 15,
+   "delta": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    22,
+    23,
+    25,
+    26,
+    39,
+    90,
+    190
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "062d407ec9058f89f63faf18b629ac991635d04bf62d8832fe87924d85ddaba3",
+   "date": "2026-12-30",
+   "segments": 11,
+   "delta": [
+    34,
+    36,
+    39,
+    40,
+    42,
+    43,
+    45,
+    46,
+    59,
+    110,
+    210
+   ],
+   "reason": "review findings on the release 13 lines answered"
   }
  ],
  "read_segments": [
@@ -1429,6 +1573,26 @@
   "b88a3dbf3f14",
   "2d0d56563cbc",
   "0897a7635270",
+  "214d33bfd8d0",
+  "e6d2f081f953",
+  "8dddd5a9e782",
+  "231530264cfa",
+  "4d5a591ba211",
+  "953f853c5c8f",
+  "c480c73a92c8",
+  "12ebf3e82515",
+  "a53b8ea56009",
+  "70cbbb2ee1f7",
+  "b9d62bc39376",
+  "17b855b43856",
+  "70cbbb2ee1f7",
+  "805bfaccb7bc",
+  "6365d4eaaf6a",
+  "70cbbb2ee1f7",
+  "78cf8d1a0cc0",
+  "38ea3c931c35",
+  "69f430c5cd27",
+  "fb089f2dfd59",
   "72dddc5b57d7",
   "b7ed17cfff95",
   "a68d56908106",
@@ -1908,6 +2072,44 @@
     "F140",
     "F141",
     "F142"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    22,
+    23,
+    25,
+    26,
+    39,
+    90,
+    190
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14068,
+   "tokens_out": 6201,
+   "cost_usd": 0.0451,
+   "verdict": "Solo después de las correcciones indicadas. La traducción conserva las cifras, pero varios textos que se reutilizan por separado pueden confundir la repetición de recepciones con la repetición de un importe, o interpretar como pagos movimientos que el estudio solo observa en la cadena.",
+   "findings": [
+    "F143",
+    "F144",
+    "F145",
+    "F146",
+    "F147",
+    "F148",
+    "F149",
+    "F150",
+    "F151",
+    "F152",
+    "F153"
    ]
   }
  ]
