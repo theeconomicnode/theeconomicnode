@@ -994,8 +994,8 @@
   },
   {
    "kind": "text",
-   "en": "Download: <a href=\"/methods/timestamps/freezes.csv\" download>freezes.csv</a> (every freeze) · <a href=\"/methods/timestamps/ledger.csv\" download>ledger.csv</a> (attested proofs only). A study's materials page gives its protocol's SHA-256, so each row can be matched to the study it belongs to once that study is published. <a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we timestamp our tests</a>.",
-   "tr": "Descarga: <a href=\"/methods/timestamps/freezes.csv\" download>freezes.csv</a> (todas las congelaciones) · <a href=\"/methods/timestamps/ledger.csv\" download>ledger.csv</a> (solo pruebas atestiguadas). La página de materiales de un estudio da el SHA-256 de su protocolo, de modo que cada fila puede asociarse con el estudio al que pertenece una vez publicado ese estudio. <a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we timestamp our tests</a>."
+   "en": "Download: <a href=\"/methods/timestamps/freezes.csv\" download>freezes.csv</a> (every plan listed here) · <a href=\"/methods/timestamps/ledger.csv\" download>ledger.csv</a> (attested proofs only). A study's materials page gives its protocol's SHA-256, so each row can be matched to the study it belongs to once that study is published. <a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we timestamp our tests</a>.",
+   "tr": "Descarga: <a href=\"/methods/timestamps/freezes.csv\" download>freezes.csv</a> (todos los planes enumerados aquí) · <a href=\"/methods/timestamps/ledger.csv\" download>ledger.csv</a> (solo pruebas atestiguadas). La página de materiales de un estudio da el SHA-256 de su protocolo, de modo que cada fila puede asociarse con el estudio al que pertenece una vez publicado ese estudio. <a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we timestamp our tests</a>."
   },
   {
    "kind": "text",
@@ -1029,8 +1029,18 @@
   },
   {
    "kind": "text",
-   "en": "When a study is published, its package carries the frozen protocol (<code>protocol/protocol.md</code>) and its proof, and <code>study.json</code> gives the same SHA-256. For a batch frozen as a manifest, the published manifest lists each file&#x27;s hash. Anyone can check the match:",
-   "tr": "Cuando se publica un estudio, su paquete lleva el protocolo congelado (<code>protocol/protocol.md</code>) y su prueba, y <code>study.json</code> da el mismo SHA-256. Para un lote congelado como manifiesto, el manifiesto publicado enumera el hash de cada archivo. Cualquiera puede comprobar la coincidencia:"
+   "en": "When a study is published, its package carries the frozen protocol (<code>protocol/protocol.md</code>) and its proof, and <code>study.json</code> gives the same SHA-256. Most plans were frozen together with other files. Then the ledger&#x27;s hash and the proof belong to the manifest, a list of each file&#x27;s hash, and <code>study.json</code> names it (<code>protocol.manifest</code>). In that case <code>protocol.md.ots</code> is a copy of the manifest&#x27;s proof and does not match <code>protocol.md</code> by itself.",
+   "tr": "Cuando se publica un estudio, su paquete lleva el protocolo congelado (<code>protocol/protocol.md</code>) y su prueba, y <code>study.json</code> da el mismo SHA-256. La mayoría de los planes se congelaron junto con otros archivos. En ese caso, el hash del registro y la prueba corresponden al manifiesto, una lista con el hash de cada archivo, y <code>study.json</code> lo nombra (<code>protocol.manifest</code>). Entonces <code>protocol.md.ots</code> es una copia de la prueba del manifiesto y no coincide por sí sola con <code>protocol.md</code>."
+  },
+  {
+   "kind": "text",
+   "en": "A plan stamped on its own:",
+   "tr": "Un plan sellado por sí solo:"
+  },
+  {
+   "kind": "text",
+   "en": "A plan stamped through a manifest (use the name the study&#x27;s materials page gives):",
+   "tr": "Un plan sellado mediante un manifiesto (use el nombre que da la página de materiales del estudio):"
   },
   {
    "kind": "text",

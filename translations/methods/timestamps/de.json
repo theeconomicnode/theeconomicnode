@@ -994,8 +994,8 @@
   },
   {
    "kind": "text",
-   "en": "Download: <a href=\"/methods/timestamps/freezes.csv\" download>freezes.csv</a> (every freeze) · <a href=\"/methods/timestamps/ledger.csv\" download>ledger.csv</a> (attested proofs only). A study's materials page gives its protocol's SHA-256, so each row can be matched to the study it belongs to once that study is published. <a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we timestamp our tests</a>.",
-   "tr": "Herunterladen: <a href=\"/methods/timestamps/freezes.csv\" download>freezes.csv</a> (jede Einfrierung) · <a href=\"/methods/timestamps/ledger.csv\" download>ledger.csv</a> (nur bestätigte Nachweise). Die Materialseite einer Studie nennt das SHA-256 ihres Protokolls, sodass jede Zeile der zugehörigen Studie zugeordnet werden kann, sobald diese veröffentlicht ist. <a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we timestamp our tests</a> [Warum wir unsere Tests mit Zeitstempeln versehen]."
+   "en": "Download: <a href=\"/methods/timestamps/freezes.csv\" download>freezes.csv</a> (every plan listed here) · <a href=\"/methods/timestamps/ledger.csv\" download>ledger.csv</a> (attested proofs only). A study's materials page gives its protocol's SHA-256, so each row can be matched to the study it belongs to once that study is published. <a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we timestamp our tests</a>.",
+   "tr": "Herunterladen: <a href=\"/methods/timestamps/freezes.csv\" download>freezes.csv</a> (jeder hier aufgeführte Plan) · <a href=\"/methods/timestamps/ledger.csv\" download>ledger.csv</a> (nur bestätigte Nachweise). Die Materialseite einer Studie nennt das SHA-256 ihres Protokolls, sodass jede Zeile der zugehörigen Studie zugeordnet werden kann, sobald diese veröffentlicht ist. <a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we timestamp our tests</a> [Warum wir unsere Tests mit Zeitstempeln versehen]."
   },
   {
    "kind": "text",
@@ -1029,8 +1029,18 @@
   },
   {
    "kind": "text",
-   "en": "When a study is published, its package carries the frozen protocol (<code>protocol/protocol.md</code>) and its proof, and <code>study.json</code> gives the same SHA-256. For a batch frozen as a manifest, the published manifest lists each file&#x27;s hash. Anyone can check the match:",
-   "tr": "Wenn eine Studie veröffentlicht wird, enthält ihr Paket das eingefrorene Protokoll (<code>protocol/protocol.md</code>) und seinen Nachweis, und <code>study.json</code> nennt dasselbe SHA-256. Bei einer als Manifest eingefrorenen Gruppe führt das veröffentlichte Manifest den Hash jeder Datei auf. Jeder kann die Übereinstimmung prüfen:"
+   "en": "When a study is published, its package carries the frozen protocol (<code>protocol/protocol.md</code>) and its proof, and <code>study.json</code> gives the same SHA-256. Most plans were frozen together with other files. Then the ledger&#x27;s hash and the proof belong to the manifest, a list of each file&#x27;s hash, and <code>study.json</code> names it (<code>protocol.manifest</code>). In that case <code>protocol.md.ots</code> is a copy of the manifest&#x27;s proof and does not match <code>protocol.md</code> by itself.",
+   "tr": "Wenn eine Studie veröffentlicht wird, enthält ihr Paket das eingefrorene Protokoll (<code>protocol/protocol.md</code>) und seinen Nachweis, und <code>study.json</code> nennt dasselbe SHA-256. Die meisten Pläne wurden zusammen mit anderen Dateien eingefroren. Dann gehören der Hash im Verzeichnis und der Nachweis zum Manifest, einer Liste mit dem Hash jeder Datei, und <code>study.json</code> nennt es (<code>protocol.manifest</code>). In diesem Fall ist <code>protocol.md.ots</code> eine Kopie des Nachweises des Manifests und passt für sich allein nicht zu <code>protocol.md</code>."
+  },
+  {
+   "kind": "text",
+   "en": "A plan stamped on its own:",
+   "tr": "Ein einzeln mit Zeitstempel versehener Plan:"
+  },
+  {
+   "kind": "text",
+   "en": "A plan stamped through a manifest (use the name the study&#x27;s materials page gives):",
+   "tr": "Ein über ein Manifest mit Zeitstempel versehener Plan (verwenden Sie den Namen, den die Materialseite der Studie nennt):"
   },
   {
    "kind": "text",

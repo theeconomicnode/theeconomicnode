@@ -27,11 +27,21 @@ From December 13, new protocols are stamped automatically when they are committe
 
 ## Matching an entry to a study
 
-When a study is published, its package carries the frozen protocol (`protocol/protocol.md`) and its proof, and `study.json` gives the same SHA-256. For a batch frozen as a manifest, the published manifest lists each file's hash. Anyone can check the match:
+When a study is published, its package carries the frozen protocol (`protocol/protocol.md`) and its proof, and `study.json` gives the same SHA-256. Most plans were frozen together with other files. Then the ledger's hash and the proof belong to the manifest, a list of each file's hash, and `study.json` names it (`protocol.manifest`). In that case `protocol.md.ots` is a copy of the manifest's proof and does not match `protocol.md` by itself.
+
+A plan stamped on its own:
 
 ```
 sha256sum protocol.md             # equals the ledger's sha256
 ots verify protocol.md.ots        # against your own Bitcoin node
+```
+
+A plan stamped through a manifest (use the name the study's materials page gives):
+
+```
+sha256sum MANIFEST-<name>.txt     # equals the ledger's sha256
+ots verify MANIFEST-<name>.txt.ots
+sha256sum protocol.md             # this hash is one of the lines in the manifest
 ```
 
 Adding an entry (agents): `python3 tools/ledger_check.py add <upgraded proof.ots> --submitted <YYYY-MM-DDTHH:MMZ>`, then `python3 tools/ledger_check.py --online` (or let CI print the block time) and open a pull request.

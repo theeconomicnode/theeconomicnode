@@ -18,7 +18,7 @@ studies/<slug>/
                            from it. Place <!-- data-through --> in index.html where that box should go
   protocol/
     protocol.md            the frozen confirmation protocol
-    protocol.md.ots        its OpenTimestamps proof
+    protocol.md.ots        its OpenTimestamps proof (a copy of the manifest's proof when frozen in a batch; then study.json names the manifest)
     definitions-as-implemented.md   optional, written after publication: how the frozen code defines each measure (no new claims; lists any place the protocol text and the code differ). Studies frozen from Dec 23, 2026 define every measure in protocol.md instead (research repo, process/measure-definitions-and-second-code-check.md)
   reviews/
     <reviewer>-<date>.md   each review, unedited (methods review: tools/review/brief-results.md, required; send it study.json
