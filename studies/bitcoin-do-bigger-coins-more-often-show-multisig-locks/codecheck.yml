@@ -1,0 +1,22 @@
+---
+version: https://codecheck.org.uk/spec/config/1.0/
+manifest:
+  - file: "outputs/bands.csv"
+    comment: "Published table"
+  - file: "outputs/bands.svg"
+    comment: "Chart: One line for each of four periods between 2013 and 2025: the share of Bitcoin coins showing a lock naming several keys, by coin size. Coins spent together with others are left out."
+  - file: "outputs/dollars.csv"
+    comment: "Published table"
+  - file: "outputs/dollars.svg"
+    comment: "Chart: Bitcoin coins spent alone from 2020 to 2025 showed a lock naming several keys most often when worth tens of thousands of dollars. By mistake, our code used the closing price two days before each coin was spent."
+  - file: "outputs/gap.svg"
+    comment: "Chart: Among Bitcoin coins spent alone, tiny ones rarely showed a lock naming several keys. Mid-sized ones did over four times as often, from 2017 to 2025. A newer format may hide some locks."
+  - file: "outputs/taproot.csv"
+    comment: "Published table"
+  - file: "outputs/taproot.svg"
+    comment: "Chart: A newer Bitcoin format can hide a lock naming several keys. One line shows the share of coins where we saw such a lock, 2023 to 2025. The other is a what-if. It shows the share if every coin that looked like it had one key in that format really named several."
+paper:
+  title: "Do bigger Bitcoin coins have locks with more keys?"
+  authors:
+    - name: "The Economic Node"
+  reference: "https://theeconomicnode.com/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/"
