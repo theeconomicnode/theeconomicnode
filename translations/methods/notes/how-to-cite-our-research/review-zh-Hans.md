@@ -52,3 +52,12 @@ Publish only after the fixes below. The wording in segments 25 and 35 can make r
   Proposed fix: Replace “金额按比特币计为整额的情况减少” with “以比特币计量时，金额落在整档上的情况减少”.
 - **F16** (critical, segment 35): “按美元计为整额” suggests a whole-dollar test. The English compares how often amounts are round in dollar terms with how often they fall on each of two specified sat grids; it does not specify a whole-dollar test.  
   Proposed fix: 该研究发现，小额输出的金额以美元计落在整档上的比例，高于金额为 10,000 sats（一个 sat 是一亿分之一比特币）整数倍的比例，但并不高于金额为 1,000 sats 整数倍的比例。
+
+## Minimal-diff review, 2026-12-30
+
+Segments [19] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Only after the fix below. The translation needs to distinguish the study number from the version identifier.
+
+- **F17** (critical, segment 19): “1 和 v16 表示 1.6 版” makes both “1” and “v16” sound like version identifiers. In the English, “1” is the study number, and only “v16” denotes version 1.6.  
+  Proposed fix: 该引用键包含研究编号和版本标识（研究编号为 1，v16 表示 1.6 版）

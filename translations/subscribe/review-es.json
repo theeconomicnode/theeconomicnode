@@ -1,8 +1,8 @@
 {
  "page": "/subscribe/",
  "lang": "es",
- "translation_sha256": "196ef0d20652418601cbe182f52803b0ff645403f7fd8de538de79b2caf5ada7",
- "source_sha256": "9bdd56f62cfaa1aa61bdc90f9e48343a72489c2de9ac96cc8343bcd7277af9ed",
+ "translation_sha256": "6bcd6aeb04d6b8ec315dfed434d9647d2a773b33d7a36089b10ac6209b6882e0",
+ "source_sha256": "2c297a6344beb235a2cc377616933704f728f98c788a19eeb5b1e31a4cf0128c",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -37,6 +37,30 @@
    "problem": "«La nueva investigación sobre Bitcoin de esa semana» se lee como un solo estudio por semana. El original no limita el contenido del correo a un estudio, y el resto de la página traduce «new research» como «nuevas investigaciones».",
    "fix": "Un correo breve cada lunes con las nuevas investigaciones sobre Bitcoin de esa semana.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "«Sin opiniones de precio» omits «or trading signals» and no longer states the full commitment about what the newsletter never sends.",
+   "fix": "Nunca enviamos opiniones sobre el precio ni señales de compraventa.",
+   "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, «cómo se gasta bitcoin» can be read as referring only to purchases or payments. It lacks the required first-use gloss.",
+   "fix": "sobre cómo se gasta el bitcoin (es decir, cómo se mueve, no necesariamente como pago) y cuánto cuestan las comisiones",
+   "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 4,
+   "problem": "At the first use in the page body, «si se gasta bitcoin menos que antes» can be read as a question about whether people use bitcoin less often to pay, rather than whether bitcoin is moved less than before.",
+   "fix": "por ejemplo, si el bitcoin se gasta menos que antes (aquí, «gastar» significa moverlo, no necesariamente pagar a alguien)",
+   "delta_review": "2026-12-30"
   }
  ],
  "could_not_verify": [],
@@ -75,13 +99,25 @@
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
    "numbers_kept": true
+  },
+  {
+   "from_translation_sha256": "196ef0d20652418601cbe182f52803b0ff645403f7fd8de538de79b2caf5ada7",
+   "date": "2026-12-30",
+   "segments": 2,
+   "delta": [
+    2,
+    4
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-30",
+   "english": true
   }
  ],
  "read_segments": [
   "91b8f82c6601",
-  "2c32176905e2",
+  "d8015d0a4ac5",
   "cea162f76947",
-  "1304970af072",
+  "0fd15a694efa",
   "bfc1e9f926c2",
   "d4ef87dd09f8",
   "c09bb044d72d",
@@ -117,6 +153,23 @@
    "verdict": "Puede publicarse como traducción identificada solo después de corregir el segmento 7.",
    "findings": [
     "F1"
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "segments": [
+    2,
+    4
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11683,
+   "tokens_out": 1221,
+   "cost_usd": 0.0178,
+   "verdict": "Only after the fixes below. The description drops the commitment never to send trading signals, and both the standalone description and the page body need to clarify that spending bitcoin does not necessarily mean making a payment.",
+   "findings": [
+    "F2",
+    "F3",
+    "F4"
    ]
   }
  ]

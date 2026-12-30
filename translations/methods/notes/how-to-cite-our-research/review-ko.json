@@ -1,8 +1,8 @@
 {
  "page": "/methods/notes/how-to-cite-our-research/",
  "lang": "ko",
- "translation_sha256": "48b0507350a7407773b04c6cc47e6e2ca6aef1fef9d2719548d306a2a6e72646",
- "source_sha256": "c5bc46c01d4f29c0ff1311fed8a9b9fc1136487ca5e2ca460bf2a1816efd4bc0",
+ "translation_sha256": "cce18bdcebca85c7d8f7a42a80fcb366db0a45a7dca90324de4912f3b8391f17",
+ "source_sha256": "4264604f2b3fa030c307b8fde0f9618b8cc663ec174cc25f0bf95c0dc14e7422",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -93,6 +93,22 @@
    "problem": "“예전 인용이 조용히 새 숫자를 가리키는” is a literal rendering that obscures the point. After the sentence lists the numbers in the citation key, “새 숫자” can be read as new digits in that key rather than updated figures in the study. “조용히” means that the change would go unnoticed, not that it would be quiet.",
    "fix": "이후 버전에는 다른 키가 부여되므로, 이전 버전을 가리키던 인용이 아무 표시 없이 새 버전의 수치를 가리키는 일은 없습니다.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 19,
+   "problem": "“1과 v16은 버전 1.6을 뜻합니다” says that both parts of the key denote version 1.6. In the English, 1 is the study number; only v16 denotes the version.",
+   "fix": "키에는 연구 번호와 버전이 들어 있습니다. 1은 연구 번호이고, v16은 버전 1.6을 뜻합니다.",
+   "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“옛 참조가 조용히 새 수치를 가리키는” reads like a generic cross-reference acting quietly. The point is that an existing citation will not start pointing to new figures without any indication.",
+   "fix": "따라서 이후 버전에는 다른 키가 부여되며, 기존 참고문헌 표기가 아무런 표시 없이 새 수치를 가리키는 일은 없습니다.",
+   "delta_review": "2026-12-30"
   }
  ],
  "could_not_verify": [
@@ -129,7 +145,19 @@
     19
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
-   "numbers_kept": true
+   "numbers_kept": true,
+   "delta_reviewed": "2026-12-30"
+  },
+  {
+   "from_translation_sha256": "48b0507350a7407773b04c6cc47e6e2ca6aef1fef9d2719548d306a2a6e72646",
+   "date": "2026-12-30",
+   "segments": 1,
+   "delta": [
+    19
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-30",
+   "english": true
   }
  ],
  "read_segments": [
@@ -151,7 +179,7 @@
   "9b9c84b01e8c",
   "c96af0901174",
   "c9fb0dc19043",
-  "a0c23898d28b",
+  "acf7a7915868",
   "945b74bca577",
   "d161a6de96e4",
   "e9cbbb64abbc",
@@ -204,6 +232,21 @@
    "verdict": "Only after the fix below. Segment 19 should make clear that a citation to an older version will not silently point to the newer version’s data.",
    "findings": [
     "F9"
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "segments": [
+    19
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12980,
+   "tokens_out": 843,
+   "cost_usd": 0.0172,
+   "verdict": "Only after the fixes below. Segment 19 misidentifies what the study number refers to and obscures why version-specific citation keys matter.",
+   "findings": [
+    "F10",
+    "F11"
    ]
   }
  ]

@@ -53,3 +53,11 @@ Only after the fixes below. The translation needs to distinguish the study ident
   Proposed fix: Các thước đo của chúng tôi đếm đầu ra của giao dịch, kể cả đầu ra trả lại tiền thừa và đầu ra tương ứng với các khoản chuyển được thực hiện chung trong một giao dịch.
 - **F17** (major, segment 39): “Các đính chính … được sửa” says that the corrections themselves are fixed. The English says that errors in how the project can be cited are corrected like other errors.  
   Proposed fix: Nếu một tệp trích dẫn có lỗi hoặc thiếu thông tin, <a href="/contact/">hãy cho chúng tôi biết</a>: lỗi về cách trích dẫn chúng tôi được sửa như bất kỳ lỗi nào khác.
+
+## Minimal-diff review, 2026-12-30
+
+Segments [19] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 19 is faithful enough to publish as a labelled translation. No critical or major fixes are needed.
+
+None.

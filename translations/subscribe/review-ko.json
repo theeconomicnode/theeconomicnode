@@ -1,8 +1,8 @@
 {
  "page": "/subscribe/",
  "lang": "ko",
- "translation_sha256": "77557be91bc0c9f45480eb78cf7c86718860c8988487668a3cae9627eadc2d62",
- "source_sha256": "9bdd56f62cfaa1aa61bdc90f9e48343a72489c2de9ac96cc8343bcd7277af9ed",
+ "translation_sha256": "ca15f7e74808403e8d0b22d07f65fa21282e3cf0720887c1f49e0c7321940c65",
+ "source_sha256": "2c297a6344beb235a2cc377616933704f728f98c788a19eeb5b1e31a4cf0128c",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -45,6 +45,38 @@
    "problem": "“공개된 본문을 바탕으로” says the audio is based on the public text, which could mean an adaptation. The English says the published study text itself is read aloud.",
    "fix": "발행된 각 연구의 본문을 AI가 생성한 음성으로 낭독합니다. <a href=\"/podcast/\">팟캐스트 소개</a>.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“짧은 이메일로” gives the format but omits the explicit promise of one email each Monday.",
+   "fix": "Replace “짧은 이메일로” with “짧은 이메일 한 통으로”.",
+   "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“가격 전망” means price forecasts, which are narrower than “price views.” “보내지 않습니다” also leaves the categorical “never” implicit.",
+   "fix": "가격에 대한 견해나 매매 신호는 일절 보내지 않습니다.",
+   "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“비트코인이 어떻게 쓰이고” can read as what bitcoin is used for. The standalone description needs the glossary term and a plain explanation that spending here means moving bitcoin.",
+   "fix": "Replace “비트코인이 어떻게 쓰이고 수수료가 얼마나 드는지” with “비트코인이 어떻게 지출되는지(즉, 어떻게 옮겨지는지), 수수료가 얼마나 드는지”.",
+   "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“덜 쓰이는지” can mean whether bitcoin is used less in general, not whether it is moved less. “쉬운 질문 하나를 검증합니다” also makes the question sound easy to answer and treats the question itself as what is verified.",
+   "fix": "각 연구는 비트코인 경제에 관한 간단한 질문 하나에 답하기 위해 검증을 진행합니다. 예를 들어, 비트코인이 예전보다 덜 지출되는지(즉, 덜 옮겨지는지)를 살펴봅니다.",
+   "delta_review": "2026-12-30"
   }
  ],
  "could_not_verify": [],
@@ -85,13 +117,25 @@
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
    "numbers_kept": true
+  },
+  {
+   "from_translation_sha256": "77557be91bc0c9f45480eb78cf7c86718860c8988487668a3cae9627eadc2d62",
+   "date": "2026-12-30",
+   "segments": 2,
+   "delta": [
+    2,
+    4
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-30",
+   "english": true
   }
  ],
  "read_segments": [
   "91b8f82c6601",
-  "2c32176905e2",
+  "d8015d0a4ac5",
   "cea162f76947",
-  "1304970af072",
+  "0fd15a694efa",
   "bfc1e9f926c2",
   "d4ef87dd09f8",
   "c09bb044d72d",
@@ -128,6 +172,24 @@
    "findings": [
     "F1",
     "F2"
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "segments": [
+    2,
+    4
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11734,
+   "tokens_out": 1648,
+   "cost_usd": 0.02,
+   "verdict": "Only after the fixes below. The description does not explicitly promise one email each Monday and narrows the promise about price commentary. Both segments also need to distinguish bitcoin being moved from bitcoin being used in general.",
+   "findings": [
+    "F3",
+    "F4",
+    "F5",
+    "F6"
    ]
   }
  ]

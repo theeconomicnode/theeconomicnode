@@ -25,3 +25,16 @@ Only after the fix below. The podcast description should make clear that the AI-
 
 - **F3** (major, segment 17): In “suara buatan AI dari teks yang diterbitkan,” the phrase “dari teks yang diterbitkan” can read as describing how the voice was generated. The English instead identifies what is read aloud: each study’s own published text.  
   Proposed fix: Teks yang diterbitkan untuk setiap studi dibacakan dengan suara yang dihasilkan AI. <a href="/podcast/">Tentang podcast</a>.
+
+## Minimal-diff review, 2026-12-30
+
+Segments [2, 4] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The description drops the explicit commitment never to send trading signals, and the wording about bitcoin spending can mislead readers about what the newsletter covers.
+
+- **F4** (critical, segment 2): “Tanpa pandangan harga” omits trading signals and does not clearly state the commitment never to send either price opinions or trading signals.  
+  Proposed fix: Kami tidak pernah mengirimkan opini tentang harga atau sinyal perdagangan.
+- **F5** (major, segment 2): In the standalone description, “bitcoin dibelanjakan” reads as bitcoin used for purchases. The required first-use gloss is missing: “spent” means moved, not necessarily used for payment.  
+  Proposed fix: cara bitcoin dibelanjakan (artinya dipindahkan, tidak selalu untuk pembayaran)
+- **F6** (major, segment 4): “Dibelanjakan lebih jarang dari dulu” makes the example specifically about frequency, which the English “spent less” does not specify. The first use in the page body also lacks the gloss that distinguishes moving bitcoin from paying with it.  
+  Proposed fix: misalnya apakah aktivitas membelanjakan bitcoin (artinya memindahkannya, tidak selalu untuk pembayaran) kini berkurang dibandingkan dahulu.

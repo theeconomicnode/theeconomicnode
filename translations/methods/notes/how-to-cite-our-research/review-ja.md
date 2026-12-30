@@ -44,3 +44,12 @@ Only after the fix below. Segment 25 specifies a measure that the English does n
 
 - **F12** (critical, segment 25): 「ビットコインで切りのよい金額の割合の低下」 says that the proportion of round amounts declined. The English says only “the decline in bitcoin rounding”; it does not specify a proportion.  
   Proposed fix: Replace 「ビットコインで切りのよい金額の割合の低下」 with 「ビットコイン建てで切りのよい金額が見られる傾向が弱まったこと」.
+
+## Minimal-diff review, 2026-12-30
+
+Segments [19] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. Segment 19 misidentifies what the two parts of the citation key refer to.
+
+- **F13** (critical, segment 19): 「1とv16がバージョン1.6を表します」 says both parts denote version 1.6. In the English, 1 is the study number and only v16 denotes version 1.6.  
+  Proposed fix: Replace 「（1とv16がバージョン1.6を表します）」 with 「（1は研究番号を、v16はバージョン1.6を表します）」.

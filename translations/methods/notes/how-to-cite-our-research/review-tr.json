@@ -1,8 +1,8 @@
 {
  "page": "/methods/notes/how-to-cite-our-research/",
  "lang": "tr",
- "translation_sha256": "ad9ad137fbe4ff63a6370eda80275e5e12506c44792baf53302b95d1e1c08366",
- "source_sha256": "c5bc46c01d4f29c0ff1311fed8a9b9fc1136487ca5e2ca460bf2a1816efd4bc0",
+ "translation_sha256": "4bc4ec04b2d091976965761dc1fda16657a855b25408d4f8a68562133333cdc9",
+ "source_sha256": "4264604f2b3fa030c307b8fde0f9618b8cc663ec174cc25f0bf95c0dc14e7422",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -157,6 +157,14 @@
    "problem": "In “kullandığınız tabloyu tam olarak bulabilmesinin,” “tam olarak” modifies the act of finding. The English specifies which table readers can find: the very one used in the analysis.",
    "fix": "Yine de atıf yapmanızı istiyoruz; çünkü okurlarınızın sizinle aynı tabloya ulaşabilmesinin tek yolu budur.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 19,
+   "problem": "“1 ve v16, 1.6 sürümü demektir” says that both “1” and “v16” denote version 1.6. In the English, “1” is the study number and only “v16” denotes version 1.6.",
+   "fix": "Replace the parenthetical with “(1 çalışma numarasını, v16 ise 1.6 sürümünü gösterir)”.",
+   "delta_review": "2026-12-30"
   }
  ],
  "could_not_verify": [
@@ -209,11 +217,21 @@
    "date": "2026-12-28",
    "segments": 2,
    "delta": [
-    19,
     23
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
    "numbers_kept": true
+  },
+  {
+   "from_translation_sha256": "ad9ad137fbe4ff63a6370eda80275e5e12506c44792baf53302b95d1e1c08366",
+   "date": "2026-12-30",
+   "segments": 1,
+   "delta": [
+    19
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-30",
+   "english": true
   }
  ],
  "read_segments": [
@@ -235,7 +253,7 @@
   "9b9c84b01e8c",
   "c96af0901174",
   "c9fb0dc19043",
-  "a0c23898d28b",
+  "acf7a7915868",
   "945b74bca577",
   "d161a6de96e4",
   "e9cbbb64abbc",
@@ -288,6 +306,20 @@
    "findings": [
     "F17",
     "F18"
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "segments": [
+    19
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12824,
+   "tokens_out": 785,
+   "cost_usd": 0.0167,
+   "verdict": "Only after the fix below. The parenthetical must distinguish the study number from the version code.",
+   "findings": [
+    "F19"
    ]
   }
  ]

@@ -1,9 +1,9 @@
 {
  "page": "/subscribe/",
  "lang": "ja",
- "translation_sha256": "9b336d5ad3b96c95b154131d501b316e631e3123eedd9f067d23e0f28c6f9c49",
- "source_sha256": "9bdd56f62cfaa1aa61bdc90f9e48343a72489c2de9ac96cc8343bcd7277af9ed",
- "round": 2,
+ "translation_sha256": "b2e91ed2694474ab5e7bfd977d645352fed29c15bc442283a53f6caa98eff9ef",
+ "source_sha256": "2c297a6344beb235a2cc377616933704f728f98c788a19eeb5b1e31a4cf0128c",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
@@ -45,6 +45,46 @@
    "problem": "「公開されたテキストをもとに」 can suggest that the narration is based on an adapted script. The English says the published study text itself is read aloud.",
    "fix": "各研究の公開本文を、AIで生成した音声で読み上げます。<a href=\"/podcast/\">ポッドキャストについて</a>。",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "「毎週月曜日に…短いメールでお届けします」 keeps the Monday schedule but omits the explicit count in “one short email every Monday.”",
+   "fix": "毎週月曜日に、ビットコインがどう使われ、手数料がいくらかかるかを、短いメール一通でお届けします。",
+   "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 2,
+   "problem": "「ビットコインがどう使われ」 lacks the first-use gloss for “spent.” On its own, the description does not tell readers that this means movement recorded on the blockchain, not necessarily payment.",
+   "fix": "After the sentence about the Monday email, add: 「ここで「使われる」とは、ビットコインの移動が取引記録に残ることで、支払いをしたとは限りません。」",
+   "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 2,
+   "problem": "「価格の見通し」 means price forecasts or outlooks, narrowing “price views,” which also includes opinions about the current price.",
+   "fix": "価格についての見解や売買シグナルは送りません。",
+   "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 4,
+   "problem": "「一度にひとつの発見で」 is a dangling literal rendering that obscures the idea of building understanding one finding at a time. It also uses 「発見」 instead of the fixed term 「知見」.",
+   "fix": "研究で得られた知見を一つずつ積み重ねながら、ビットコインを通じてお金を理解していきます。",
+   "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 4,
+   "problem": "「ビットコインは以前より使われなくなったのか」 is the first body-text use of “spent” but does not explain that the study question is about recorded movement, not necessarily payment.",
+   "fix": "After the sentence giving the example research question, add: 「ここで「使われる」とは、ビットコインの移動が取引記録に残ることで、支払いをしたとは限りません。」",
+   "delta_review": "2026-12-30"
   }
  ],
  "could_not_verify": [],
@@ -88,13 +128,25 @@
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
    "numbers_kept": true
+  },
+  {
+   "from_translation_sha256": "9b336d5ad3b96c95b154131d501b316e631e3123eedd9f067d23e0f28c6f9c49",
+   "date": "2026-12-30",
+   "segments": 2,
+   "delta": [
+    2,
+    4
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-30",
+   "english": true
   }
  ],
  "read_segments": [
   "91b8f82c6601",
-  "2c32176905e2",
+  "d8015d0a4ac5",
   "cea162f76947",
-  "1304970af072",
+  "0fd15a694efa",
   "bfc1e9f926c2",
   "d4ef87dd09f8",
   "c09bb044d72d",
@@ -131,6 +183,25 @@
    "findings": [
     "F1",
     "F2"
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "segments": [
+    2,
+    4
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11779,
+   "tokens_out": 2039,
+   "cost_usd": 0.022,
+   "verdict": "Only after the fixes below. The description omits the one-email count and narrows the promise not to send price views. Both segments need to distinguish bitcoin movement from payment, and the opening line in segment 4 needs a natural rendering of “one finding at a time” using the fixed glossary term.",
+   "findings": [
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7"
    ]
   }
  ]
