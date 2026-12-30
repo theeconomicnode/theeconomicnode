@@ -1,0 +1,459 @@
+{
+ "id": "F72",
+ "slug": "bitcoin-early-growth-and-a-few-busy-days",
+ "kind": "study",
+ "title": "Was Bitcoin's early growth just a few very busy days?",
+ "version": "1.0",
+ "date": "2026-12-30",
+ "reader_question": "Was Bitcoin's early growth just a few very busy days?",
+ "question": "How did Bitcoin's recorded transactions develop between January 2009 and December 2010, and how much of them fell on burst days?",
+ "short_answer": "From late May to December 2010, most transactions that moved bitcoin fell on 25 unusually busy days. But ordinary days also got much busier than before. We don't know who made them, or why.",
+ "finding_sentence": "From late May to December 2010, most transactions that moved bitcoin fell on 25 unusually busy days, but the other days also grew much busier than in the months before.",
+ "does_not_show": "The count can't say who made these transactions, why, or whether anyone bought anything.",
+ "feed_summary": "From late May to December 2010, most transactions that moved bitcoin fell on 25 unusually busy days. But ordinary days also got much busier than before. We don't know who made them, or why.",
+ "why_it_matters": "A yearly total can hide whether something grew day after day or jumped on a few days.",
+ "for_you": "When someone shows you a rising total, ask whether it grew on many days or only on a few. Bitcoin's rise in 2010 shows why. From late May to December, most transactions that moved bitcoin fell on 25 days. Take those days away, and the count still climbs.",
+ "card_question": "Was Bitcoin's early growth just a few very busy days?",
+ "card_takeaway": "From late May to December 2010, most transactions that moved bitcoin fell on 25 unusually busy days, but the other days also grew much busier than in the months before.",
+ "discovery": {
+  "number": "25 days",
+  "sentence": "From late May to December 2010, most transactions that moved bitcoin fell on 25 unusually busy days, but the other days also grew much busier than in the months before."
+ },
+ "quote_line": {
+  "finding": "From late May to December 2010, most transactions that moved bitcoin fell on 25 unusually busy days, but the other days also grew much busier than in the months before.",
+  "limit": "The count can't say who made these transactions, why, or whether anyone bought anything."
+ },
+ "surprise": {
+  "text": "Outside its busy days, November 2010 recorded fewer Bitcoin transactions a day than October.",
+  "chart": "other-days.svg"
+ },
+ "counterargument": "The other days could be the work of a few senders too.",
+ "finding_type": "descriptive",
+ "outcome": "Descriptive: most transactions on burst days, and other days at least doubled",
+ "unit": "Calendar days (UTC) and the non-coinbase transactions recorded on them",
+ "population": "Every non-coinbase transaction in blocks 1 to 100,409 (117,604 transactions on 728 days); a full count, not a sample",
+ "period": "2009-01-03 to 2010-12-31",
+ "claim_type": "descriptive",
+ "territory": "Human economic behavior",
+ "provenance": {
+  "block_range": [
+   1,
+   100409
+  ],
+  "block_range_note": "a fixed range of heights; the last block is the last one dated 2010 (UTC)",
+  "test_code_sha256": "847b64cab614764d5514bffd72ab8f35bc25e5ec443df1379e96e66a28431fd1",
+  "results_sha256": "771bfd07c8e5cbbcbb09d772b98d2b6d2d4b665387c59d51b70a077a0008cc06",
+  "run_utc": "2026-12-30T18:46:59Z",
+  "node_data_note": "height, header time and transaction count of each block from our own Bitcoin node; the month table uses one full read of the same blocks (December 27, 2026). Aggregates only."
+ },
+ "protocol": {
+  "file": "protocol/protocol.md",
+  "sha256": "49c31c97ad076b18859ec2d0c0b9814ac9d678aab3806395116bd0ec85b568b5",
+  "manifest": "protocol/MANIFEST-PF72.txt",
+  "manifest_sha256": "1dd2ae8b18fdf6a41f1d613fd6bce50a730e397efb09b25cf54d09f513047a6e",
+  "timestamped_utc": "2026-12-30T16:38:35Z"
+ },
+ "freshness_pending": {
+  "reason": "The period is closed: January 2009 to December 2010. An error in our own work would still be corrected.",
+  "needs": "Nothing; a study of later years would be a separate one."
+ },
+ "limitations": [
+  "This describes a period whose monthly and daily counts we had already seen. The bars and labels were chosen after seeing them. It is not a test or a confirmation (evidence class D).",
+  "A transaction is not a person, a payment or a purchase. One sender can make many, and moving bitcoin between one's own addresses counts like any other.",
+  "Days are cut by the block's own header time (UTC), which says when a block was dated, not when a transaction was sent.",
+  "The count leaves out the entries that create new bitcoin, one per block. With them, the share on the same 25 dates between May 22 and December 31, 2010 would be 50.2% instead of 63.8%. That row was added after the method was fixed and is exploratory.",
+  "Days are called burst days because their counts are high, so a high share on them is partly built in. The rule splits the days; it does not show a separate kind of activity.",
+  "The number of transactions also depends on how wallets and services built them, for example by splitting or combining transfers. We did not test this. When miners produced and dated blocks can also shift counts between days.",
+  "The earlier stretch had very few transactions, so R depends heavily on that small starting number.",
+  "The rule for a burst day is ours. It needs at least 100 transactions, so small bursts in 2009 cannot be flagged, and in a long run of high days it stops flagging once the run has raised the usual level.",
+  "The two dates that split the calendar are reference points taken from old web pages. Nothing is claimed about their effect.",
+  "R compares two averages. It does not show steady growth, and months inside each stretch differ widely.",
+  "The shares in Table 4 cover whole months. They cannot be given without burst days for July, September and November 2010.",
+  "The locked run used data already seen in the trial run, so it shows that the method was fixed, not that the result was predicted.",
+  "We read six earlier works closely. A search is not proof that nothing else compares."
+ ],
+ "references": [
+  {
+   "citation": "Óskarsdóttir and Mallett (2021), Strangely mined bitcoins: Empirical analysis of anomalies in the bitcoin blockchain transaction network, PLoS ONE 16(10)",
+   "url": "https://doi.org/10.1371/journal.pone.0258001"
+  },
+  {
+   "citation": "Coin Metrics, Analyzing The Early Uses of Bitcoin, State of the Network",
+   "url": "https://coinmetrics.substack.com/p/coin-metrics-state-of-the-network-25c"
+  },
+  {
+   "citation": "Ron and Shamir (2013), Quantitative Analysis of the Full Bitcoin Transaction Graph, Financial Cryptography and Data Security",
+   "url": "https://doi.org/10.1007/978-3-642-39884-1_2"
+  },
+  {
+   "citation": "Kondor, Pósfai, Csabai and Vattay (2014), Do the Rich Get Richer? An Empirical Analysis of the Bitcoin Transaction Network, PLoS ONE 9(2)",
+   "url": "https://doi.org/10.1371/journal.pone.0086197"
+  },
+  {
+   "citation": "Vallarano, Squartini and Tessone (2024), Exploring the Mesoscopic Structure of Bitcoin During its First Decade of Life, Ledger 9, arXiv 2307.14409",
+   "url": "https://arxiv.org/abs/2307.14409"
+  },
+  {
+   "citation": "Kinkeldey, Fekete, Blascheck and Isenberg (2019), BitConduite: Visualizing and Analyzing Entity Activity on the Bitcoin Network, arXiv 1912.08101",
+   "url": "https://arxiv.org/abs/1912.08101"
+  }
+ ],
+ "keywords": [
+  "early Bitcoin",
+  "transaction count",
+  "burst days",
+  "2010",
+  "network activity"
+ ],
+ "charts": [
+  {
+   "file": "share.svg",
+   "figure": "chart-share",
+   "caption": "From late May to December 2010, a few very busy days, 25 in all, held most of the transactions that moved bitcoin. The other days held the rest.",
+   "alt": "Two bars for May 22 to December 31, 2010. The first shows that few days were unusually busy. The second shows that most transactions that moved bitcoin fell on those few days."
+  },
+  {
+   "file": "months.svg",
+   "figure": "chart-months",
+   "caption": "July and November 2010 stand out for Bitcoin transactions. In both months, most of them fell on unusually busy days.",
+   "alt": "Twelve columns show Bitcoin transactions in each month of 2010. November is by far the tallest and July is second. In both, most of the transactions were on unusually busy days.",
+   "page_only": true
+  },
+  {
+   "file": "other-days.svg",
+   "figure": "chart-other-days",
+   "caption": "Leave out the unusually busy days, and Bitcoin still recorded far more transactions a day in December 2010 than in January. The number dropped in November.",
+   "alt": "One line shows Bitcoin transactions on an average day in 2010, busy days left out. It climbs through October, drops in November and ends the year at its highest."
+  }
+ ],
+ "key_chart": {
+  "file": "share.svg",
+  "figure": "chart-share",
+  "caption": "From late May to December 2010, a few very busy days, 25 in all, held most of the transactions that moved bitcoin. The other days held the rest.",
+  "alt": "Two bars for May 22 to December 31, 2010. The first shows that few days were unusually busy. The second shows that most transactions that moved bitcoin fell on those few days."
+ },
+ "measures": [
+  "share-of-transactions-on-burst-days"
+ ],
+ "open_questions": [
+  {
+   "id": "same-bitcoin-on-busy-days",
+   "text": "How many of the transactions on Bitcoin's busy days of 2010 moved the same bitcoin again and again?",
+   "origin": {
+    "type": "measurement_limit",
+    "note": "The study counts transactions and does not follow the bitcoin inside them."
+   }
+  },
+  {
+   "id": "burst-days-later-years",
+   "text": "In later years, did unusually busy days, found with the same rule, hold as much of Bitcoin's transaction count as in 2010?",
+   "origin": {
+    "type": "measurement_limit",
+    "note": "The rule was applied to 2009 and 2010 only."
+   }
+  }
+ ],
+ "what_it_adds": "Earlier work already described bursts of transactions in 2010; this study measures what share fell on burst days and what the other days recorded, under one stated rule.",
+ "changelog": [
+  {
+   "date": "2026-12-30",
+   "version": "1.0",
+   "type": "revision",
+   "text": "First published.",
+   "why": "First release.",
+   "affects_conclusion": false,
+   "affects": "Nothing earlier: first version."
+  }
+ ],
+ "reviews": [
+  {
+   "reviewer": "outside design review (OpenAI)",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-30",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/outside-design-openai-2026-12-30.md"
+  },
+  {
+   "reviewer": "outside methods review (OpenAI)",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-30",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/outside-methods-openai-2026-12-30.md"
+  },
+  {
+   "reviewer": "outside methods review, second round on the changes (OpenAI)",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-30",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/outside-methods-openai-2026-12-30-round-2.md",
+   "finding_sha256": "58ae343758a1721b3bf0e7865eea06e1292f86055c7dbddad19d4df05ebb1a8a"
+  }
+ ],
+ "prior_work": [
+  {
+   "citation": "Óskarsdóttir and Mallett (2021), Strangely mined bitcoins: Empirical analysis of anomalies in the bitcoin blockchain transaction network, PLoS ONE 16(10)",
+   "status": "read",
+   "how": "full text, read December 30, 2026",
+   "url": "https://doi.org/10.1371/journal.pone.0258001",
+   "relation": "extends",
+   "data": "average transactions per block and mining nonces",
+   "period": "2009 to 2011",
+   "finding": "The early record shows isolated instances of very large numbers of transactions rather than a gradual increase, including April, July and November 2010.",
+   "comparison": "Describes the bursts per block and links them to unusual mining patterns; we split every day under one rule and measure the other days, and we do not test their explanation."
+  },
+  {
+   "citation": "Coin Metrics, Analyzing The Early Uses of Bitcoin, State of the Network",
+   "status": "read",
+   "how": "full text, read December 30, 2026",
+   "url": "https://coinmetrics.substack.com/p/coin-metrics-state-of-the-network-25c",
+   "relation": "extends",
+   "data": "transaction counts and amounts",
+   "period": "2009 to 2010",
+   "finding": "Two weeks of July 2010 held more transactions than all the time before them.",
+   "comparison": "Describes the July jump and suggests reasons for it; we do not adopt the reasons, and add the other days and the rest of 2010."
+  },
+  {
+   "citation": "Ron and Shamir (2013), Quantitative Analysis of the Full Bitcoin Transaction Graph, Financial Cryptography and Data Security",
+   "status": "read",
+   "how": "full text of the conference copy, read December 30, 2026",
+   "url": "https://doi.org/10.1007/978-3-642-39884-1_2",
+   "relation": "context",
+   "data": "full transaction graph",
+   "period": "2009 to May 13, 2012",
+   "finding": "Nearly all of the largest transactions descend from one very large transfer in November 2010.",
+   "comparison": "Follows large amounts, not the number of transactions a day."
+  },
+  {
+   "citation": "Kondor, Pósfai, Csabai and Vattay (2014), Do the Rich Get Richer? An Empirical Analysis of the Bitcoin Transaction Network, PLoS ONE 9(2)",
+   "status": "read",
+   "how": "passages on the early period, read December 28, 2026",
+   "url": "https://doi.org/10.1371/journal.pone.0086197",
+   "relation": "context",
+   "data": "address network",
+   "period": "2009 to May 2013",
+   "finding": "An early phase to fall 2010 had low activity and large fluctuations.",
+   "comparison": "Measures the shape of the network, not transactions a day."
+  },
+  {
+   "citation": "Vallarano, Squartini and Tessone (2024), Exploring the Mesoscopic Structure of Bitcoin During its First Decade of Life, Ledger 9, arXiv 2307.14409",
+   "status": "read",
+   "how": "full text, read December 30, 2026",
+   "url": "https://arxiv.org/abs/2307.14409",
+   "relation": "context",
+   "data": "weekly user networks",
+   "period": "2009 to 2018",
+   "finding": "Until fall 2010 the network was many small unconnected groups.",
+   "comparison": "Weekly network structure; no daily counts."
+  },
+  {
+   "citation": "Kinkeldey, Fekete, Blascheck and Isenberg (2019), BitConduite: Visualizing and Analyzing Entity Activity on the Bitcoin Network, arXiv 1912.08101",
+   "status": "read",
+   "how": "passages on 2009 to 2011, read December 28, 2026",
+   "url": "https://arxiv.org/abs/1912.08101",
+   "relation": "context",
+   "data": "transactions a month by entity",
+   "period": "2009 to 2011",
+   "finding": "Most early entities appear only once: 95 of every 100 in 2009 and 87 in 2010.",
+   "comparison": "Monthly and by entity; bursts are not separated."
+  }
+ ],
+ "literature_search": {
+  "date": "2026-12-30",
+  "where": [
+   "prior research check when the study opened (December 27, 2026)",
+   "reading of papers on the early network (December 28, 2026)",
+   "closing search and reading before the locked run (December 30, 2026)"
+  ],
+  "terms": [
+   "bitcoin transactions per day 2009 2010",
+   "early bitcoin transaction bursts",
+   "bitcoin July 2010 transaction increase",
+   "bitcoin November 2010 transaction flood",
+   "bitcoin transaction network first years"
+  ],
+  "not_included": [
+   {
+    "citation": "Lischke and Fabian (2016), Analyzing the Bitcoin Network: The First Four Years",
+    "authors": "Lischke, Fabian",
+    "reason": "seen in search results only, not read"
+   }
+  ]
+ },
+ "robustness": [
+  {
+   "finding": "F1",
+   "alternative": "2 times the usual day instead of 3",
+   "result": "holds",
+   "note": "66.8% on 33 burst days; other days 21.2 times as many a day."
+  },
+  {
+   "finding": "F1",
+   "alternative": "5 times the usual day instead of 3",
+   "result": "holds",
+   "note": "61.5% on 19 burst days; other days 23.0 times as many a day."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Usual day worked out without earlier burst days",
+   "result": "holds",
+   "note": "65.4% on 31 burst days; other days 21.9 times as many a day."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Usual day from the four weeks before and after",
+   "result": "holds",
+   "note": "62.4% on 20 burst days; other days 22.5 times as many a day."
+  },
+  {
+   "finding": "F1",
+   "alternative": "No rule: the fewest days that hold half of the transactions",
+   "result": "holds",
+   "note": "8 of 224 days."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Counting the entries that create new bitcoin too (exploratory, added after the protocol)",
+   "result": "weakens",
+   "note": "Burst days would hold 50.2% instead of 63.8%."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Earlier stretch starts on October 12, 2009",
+   "result": "holds",
+   "note": "63.8% on 25 burst days; other days 21.6 times as many a day."
+  },
+  {
+   "finding": "F2",
+   "alternative": "No rule: the median of all days",
+   "result": "holds",
+   "note": "From 2 to 195 transactions a day."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Counting senders instead of transactions",
+   "result": "not tested",
+   "note": "If a few senders made most transactions on other days, the rise in activity would be narrower than the count suggests."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Leaving out transactions that send bitcoin back to the same owner",
+   "result": "not tested",
+   "note": "Owners cannot be told apart reliably, so we cannot say how the count would change."
+  },
+  {
+   "finding": "F2",
+   "alternative": "A change in how wallets or services build transactions (splitting or batching)",
+   "result": "not tested",
+   "note": "It could change the number of transactions without any change in how many people used Bitcoin."
+  },
+  {
+   "finding": "F3",
+   "alternative": "2 or 5 times the usual day instead of 3",
+   "result": "not tested",
+   "note": "The monthly split is given for the main rule only."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "kind": "observation",
+   "status": "supported",
+   "text": "From May 22 to December 31, 2010, 25 of 224 days were burst days and held 63.8% of the 112,249 non-coinbase transactions recorded.",
+   "basis": {
+    "evidence": "exploratory",
+    "test": "PF72 C (class D, descriptive)"
+   }
+  },
+  {
+   "id": "F2",
+   "kind": "observation",
+   "status": "supported",
+   "text": "On all other days, transactions a day averaged 9.2 from October 5, 2009 to May 21, 2010 and 204.3 from May 22 to December 31, 2010, 22.3 times as many.",
+   "basis": {
+    "evidence": "exploratory",
+    "test": "PF72 R (class D, descriptive)"
+   }
+  },
+  {
+   "id": "F3",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Burst days held 76.6% of the transactions of April 2010, 89.4% of July and 93.0% of November; outside burst days, November averaged fewer transactions a day than October (190.6 against 273.9).",
+   "basis": {
+    "evidence": "exploratory",
+    "test": "PF72 Table 2 (class D, descriptive)"
+   }
+  }
+ ],
+ "themes": {
+  "question": "How Bitcoin functions as money",
+  "mechanism": [
+   "network activity"
+  ],
+  "measurement": [
+   "transactions on burst days"
+  ]
+ },
+ "related": [],
+ "connections": [],
+ "link_review": "None of our own published studies counts transactions by day in 2009 and 2010, so none is linked as related.",
+ "depends_on": [],
+ "mentions": [
+  {
+   "name": "Óskarsdóttir and Mallett (2021)",
+   "text": [
+    "Óskarsdóttir and Mallett (2021)"
+   ],
+   "url": "https://doi.org/10.1371/journal.pone.0258001"
+  },
+  {
+   "name": "Coin Metrics",
+   "text": [
+    "Coin Metrics"
+   ],
+   "url": "https://coinmetrics.substack.com/p/coin-metrics-state-of-the-network-25c"
+  },
+  {
+   "name": "Ron and Shamir (2013)",
+   "text": [
+    "Ron and Shamir (2013)"
+   ],
+   "url": "https://doi.org/10.1007/978-3-642-39884-1_2"
+  },
+  {
+   "name": "Kondor and co-authors (2014)",
+   "text": [
+    "Kondor and co-authors (2014)"
+   ],
+   "url": "https://doi.org/10.1371/journal.pone.0086197"
+  },
+  {
+   "name": "Bitview",
+   "text": [
+    "Bitview"
+   ],
+   "url": "https://bitview.space/api/series/tx_count_cumulative/height/table?start=100409&limit=1"
+  }
+ ],
+ "rerun_plan_note": "the plan, fixed before the locked run. The counts themselves had been seen before.",
+ "rerun_first_step": "It does not repeat the first step, which read the height, time and number of transactions of each block from our own Bitcoin node. Any Bitcoin node gives the same three numbers; `data/README.md` says how. `code/study_f72.py` is the program that turns them into the tables in `data/`.",
+ "search_title": "Was Bitcoin's early growth just a few very busy days?",
+ "search_description": "From late May to December 2010, 25 busy days held most transactions that moved bitcoin. Ordinary days grew busier too. A day-by-day count of the record.",
+ "at_a_glance": {
+  "question": "How were Bitcoin's transactions of 2009 and 2010 spread over days, and how much of the count fell on burst days?",
+  "data": "Height, header time and transaction count of every block from 1 to 100,409 (January 3, 2009 to December 31, 2010, UTC), from our own node",
+  "sample": "117,604 non-coinbase transactions on 728 days; a full count, not a sample",
+  "measure": "C = transactions on burst days ÷ all transactions, May 22 to December 31, 2010; R = average transactions a day on other days in that stretch ÷ the same from October 5, 2009 to May 21, 2010",
+  "result": "C = 63.8% (71,593 of 112,249, on 25 of 224 days); R = 22.3 (204.3 against 9.2 a day). No interval: everything is counted, nothing is sampled",
+  "set_in_advance": "Only the rule for a burst day, written after the monthly counts and before the daily ones. The bars and labels came after the daily counts. Method and program were timestamped before the locked run, on data already seen",
+  "verdicts": [
+   "More than half of transactions on burst days: yes",
+   "Other days at least doubled: yes",
+   "Outcome: descriptive; not a test and not a confirmation"
+  ],
+  "main_threat": "Transactions are not people: a few senders could account for burst days, other days or both"
+ }
+}

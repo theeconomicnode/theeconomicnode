@@ -87,7 +87,7 @@ def readme(sj, d):
           'To compare the two folders: `diff -r outputs /tmp/rerun`. No output means every file matches.', '',
           '## What a rerun checks, and what it does not', '',
           'It checks that the published tables and charts follow from the data files in this package.',
-          'It does not repeat the first step, which read Bitcoin\'s full record on our own node to produce those data files. '
+          sj.get('rerun_first_step') or 'It does not repeat the first step, which read Bitcoin\'s full record on our own node to produce those data files. '
           'The code for that step is published with the study and the plan it followed is in `protocol/`; repeating it needs a Bitcoin full node.',
           'It does not check whether the method is the right one. The reviews in `reviews/` and our answers to them cover that.', '',
           '## What is in this folder', '',
@@ -95,7 +95,7 @@ def readme(sj, d):
           '- `data/`: the data behind every published number, with column notes in `data/README.md`.',
           '- `code/`: the code. `rebuild.py` is the one to run.',
           '- `outputs/`: the published tables and charts.',
-          '- `protocol/`: the plan, fixed before the results were seen.',
+          '- `protocol/`: ' + (sj.get('rerun_plan_note') or 'the plan, fixed before the results were seen.'),
           '- `reviews/`: the reviews and our answers.',
           '- `codecheck.yml`: the list of files a rerun must recreate, for an outside reproducibility check.',
           '- `SHA256SUMS` and `SHA256SUMS.sig`: fingerprints of every file, and our signature on them.',

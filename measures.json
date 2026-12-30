@@ -624,6 +624,25 @@
    "introduced_by": "bitcoin-fees-weigh-most-on-small-transactions",
    "coverage": "Weekly, January 2015 to December 2026, every non-coinbase transaction outside the 1-in-100 discovery sample.",
    "limitations": "The $1,000-or-more count is a moving reference, not an unaffected group; a ratio change is not a change in small counts alone; dollar bands shift with the price."
+  },
+  {
+   "id": "share-of-transactions-on-burst-days",
+   "name": "Share of transactions on burst days",
+   "unit": "percent of transactions",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-30",
+     "definition": "Share of the non-coinbase transactions of a stretch of days that were recorded on burst days. A burst day has at least 100 non-coinbase transactions and at least 3 times the median of the 28 calendar days before it. Days are UTC dates of block header times; a date with no block counts as a day with no transactions.",
+     "sha256": "12d08c8b10137f653ff2a15d67411c1521a793dc72f0143f779a387b0739734c",
+     "formula": "100 × (non-coinbase transactions on burst days) / (all non-coinbase transactions of the stretch)",
+     "denominator": "All non-coinbase transactions in the blocks dated in the stretch",
+     "spec_sha256": "bafe7c646eb800af31851eff2b699a87bc181da20ac18a5586ae7c38859184ed"
+    }
+   ],
+   "introduced_by": "bitcoin-early-growth-and-a-few-busy-days",
+   "coverage": "Every block from 1 to 100,409 (January 3, 2009 to December 31, 2010, UTC).",
+   "limitations": "Counts transactions, not people or purchases. The rule cannot flag a day with fewer than 100 transactions and stops flagging a long run of high days once they raise the median. Counting coinbase transactions too would lower the share."
   }
  ]
 }

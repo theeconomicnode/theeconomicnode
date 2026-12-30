@@ -3794,6 +3794,8 @@ def regroup_layers(doc, entry=None):
             for fid, title, blurb in LAYER_FOLDS['evidence']:
                 bl = folds.get(fid)
                 if not bl: continue
+                if fid == 'tests' and str((entry or {}).get('finding_type', '')).startswith('descriptive (class D'):
+                    title, blurb = 'Results in full', 'Every table, and what was fixed before the run. This study describes; it ran no tests.'   # F72: nothing was a preset test
                 inner = ''.join(bl)
                 if fid == 'prior' and lit: inner += lit.group(0)
                 f = _fold('f-' + fid, title, blurb, inner)

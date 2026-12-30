@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="From late May to December 2010, 25 busy days held most transactions that moved bitcoin. Ordinary days grew busier too. A day-by-day count of the record.">
+<title>Was Bitcoin's early growth just a few very busy days?</title>
+<style>
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/source-serif-4-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--soft:light-dark(#f6f5f2,#202020);--line:light-dark(#e3e1dc,#333);--ink:light-dark(#191919,#efefef);--ink2:light-dark(#5f5f5f,#a8a8a8);--ink3:light-dark(#707070,#8d8d8d);--acc:light-dark(#1f5fae,#7fb2f0);--usd:light-dark(#257de0,#338ced);--btc:light-dark(#f47230,#e76624);
+--serif:"Source Serif 4","Iowan Old Style",Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+/* type scale (desktop; mobile overrides below) */
+--t-h1:44px;--t-lede:21px;--t-h2:24px;--t-h3:17px;--t-body:17px;--t-small:15px;--t-label:12.5px}
+@media (max-width:600px){:root{--t-h1:32px;--t-lede:19px;--t-h2:21px;--t-body:16.5px}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--t-body)/1.65 var(--sans);overflow-x:clip;display:flex;flex-direction:column;min-height:100vh;-webkit-text-size-adjust:100%;font-feature-settings:"cv11"}
+.serif,h1,h2,.lede{font-family:var(--serif)}
+code,kbd,samp,.mono{font-family:var(--mono);font-size:.9em}
+a{color:var(--acc);text-underline-offset:.15em}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--bg);color:var(--acc);padding:8px 14px;border:1px solid var(--line);border-radius:6px;z-index:10}
+.skip:focus{top:12px}
+.site{border-top:3px solid #f7931a;border-bottom:1px solid var(--line)}
+.site .in{max-width:880px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px}
+.brand{font:650 19px/1.2 var(--serif);color:light-dark(#4d4d4d,#c9c9c9);text-decoration:none;letter-spacing:-.005em}
+.brand span{color:#f7931a}
+.site nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.site nav a{color:var(--ink2);text-decoration:none;padding:2px 0}
+.site nav a:hover,.site nav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px}
+@media (max-width:600px){.site nav{margin-left:0;width:100%;justify-content:space-between;gap:12px}}
+main{flex:1 0 auto;width:100%;max-width:720px;margin:0 auto;padding:40px 20px 72px}
+h1{font-size:var(--t-h1);font-weight:600;line-height:1.12;letter-spacing:-.012em;margin:4px 0 16px;text-wrap:balance}
+h2{font-size:var(--t-h2);font-weight:600;line-height:1.25;margin:44px 0 10px;text-wrap:balance}
+h3{font-size:var(--t-h3);font-weight:600;line-height:1.35;margin:22px 0 4px}
+.lede{font-size:var(--t-lede);line-height:1.5;color:var(--ink);margin:0 0 22px}
+p,ul,ol,dl{margin:0 0 14px}
+.note{background:var(--soft);border-radius:10px;padding:14px 18px;margin:20px 0;font-size:var(--t-small)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px}
+.btn{display:inline-block;font-size:15px;font-weight:550;padding:9px 18px;border-radius:8px;background:var(--acc);color:light-dark(#fff,#141414);text-decoration:none;border:1px solid var(--acc)}
+.btn.alt{background:none;color:var(--acc)}
+.btn:hover{text-decoration:underline}
+.status{border-left:3px solid var(--acc);background:var(--soft);padding:14px 20px;margin:0 0 8px;border-radius:0 10px 10px 0;font-size:var(--t-small)}
+.status p{margin:0}
+.status .head{font-weight:600;font-size:16px;margin:2px 0 4px}
+.label{font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:0;font-size:var(--t-small);color:var(--ink2);line-height:1.5}
+ol.steps{padding-left:22px}ol.steps li{margin:7px 0}
+ul.includes li{margin:5px 0}
+ol.pillars{list-style:none;counter-reset:p;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0 18px}
+ol.pillars li{counter-increment:p;border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:8px;padding:12px 14px;font-size:var(--t-small);line-height:1.5}
+ol.pillars li::before{content:counter(p,decimal-leading-zero);display:block;font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;color:var(--ink3);margin-bottom:2px}
+ol.pillars b{display:block;margin-bottom:2px}ol.pillars span{color:var(--ink2)}
+ul.notes{padding-left:20px}ul.notes li{margin:8px 0}
+pre{font:14px/1.5 var(--mono);background:var(--soft);border-radius:8px;padding:12px 14px;overflow-x:auto}
+.email{font-size:20px;font-weight:550;margin:0 0 8px}
+dl.topics dt{font-weight:600;margin-top:16px}dl.topics dd{margin:2px 0 0}
+table{border-collapse:collapse;width:100%;font-size:var(--t-small)}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--ink2);font-weight:600}
+footer{border-top:1px solid var(--line);color:var(--ink3);font-size:14px;line-height:1.55;background:light-dark(#fbfaf8,#181818)}
+footer .in{max-width:880px;margin:0 auto;padding:36px 20px 40px;display:grid;grid-template-columns:1.3fr 2fr;gap:28px 40px}
+footer a{color:var(--ink2);text-decoration:none}footer a:hover{color:var(--ink);text-decoration:underline}
+footer p{margin:0}
+.fid .brand{font-size:17px}.fid p{margin-top:6px;max-width:30ch}
+.fcols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.fcols .fh{font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
+.fcols ul{list-style:none;margin:0;padding:0}.fcols li{margin:4px 0}
+.fcols .social{margin-top:10px}
+.flegal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+footer .flegal a{color:var(--ink3);text-decoration:underline}
+@media (max-width:720px){footer .in{grid-template-columns:1fr}}
+@media (max-width:440px){.fcols{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.muted{color:var(--ink3)}
+form.subscribe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+form.subscribe label{width:100%;font-size:15px;color:var(--ink2)}
+form.subscribe input{flex:1 1 240px;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+form.subscribe button{font:inherit;padding:9px 18px;border:0;border-radius:8px;background:var(--acc);color:light-dark(#fff,#141414);cursor:pointer}
+/* Publication types (build.py CATS): one badge style each, used on the register, notes and pages. Restrained: no orange. */
+.badge{display:inline-block;font:600 11.5px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;padding:4px 7px 3px;border-radius:4px;vertical-align:.1em;white-space:nowrap}
+.b-study{background:var(--ink);color:var(--bg)}
+.b-research-note{border:1px solid var(--ink);color:var(--ink);padding:3px 6px 2px}
+.b-methods-note{background:var(--soft);color:var(--ink2);border:1px solid var(--line);padding:3px 6px 2px}
+.kicker{margin:0 0 10px;font-size:var(--t-small)}.kicker .muted{margin:0 6px}
+dl.cats{display:grid;gap:8px;margin:0 0 8px;font-size:var(--t-small)}dl.cats div{display:grid;grid-template-columns:128px 1fr;gap:12px;align-items:baseline}
+dl.cats dt,dl.cats dd{margin:0}dl.cats dd{color:var(--ink2)}
+@media (max-width:440px){dl.cats div{grid-template-columns:1fr;gap:2px}}
+ul.pubs{list-style:none;padding:0}ul.pubs li{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}ul.pubs li:first-child{border-top:1px solid var(--line)}
+ul.pubs .muted{font-size:14px;margin-left:6px}a.pt{font:600 18px/1.35 var(--serif);text-decoration:none}a.pt:hover{text-decoration:underline}
+ul.pubs small,td small{color:var(--ink2);display:inline-block;line-height:1.5;margin-top:3px}
+/* Methods-note template (build.py note_page): type label under the lede, "About this note" block at the end. */
+.kind-note{border:1px solid var(--line);border-left:3px solid var(--ink3);background:var(--soft);border-radius:0 8px 8px 0;padding:10px 16px;margin:0 0 26px;font-size:var(--t-small)}
+.kind-note p{margin:0}
+.pubmeta{margin-top:48px;border-top:1px solid var(--line);padding-top:6px}
+.pubmeta h2{font-size:var(--t-h3);margin:18px 0 10px}
+.pubmeta dl{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;font-size:var(--t-small);margin:0}
+.pubmeta dt{color:var(--ink3);font-weight:600}.pubmeta dd{margin:0}
+@media (max-width:440px){.pubmeta dl{grid-template-columns:1fr}.pubmeta dd{margin-bottom:6px}}
+/* Homepage territories: five cards, three on the first row and two centred beneath (desktop); two per row with the
+   last centred (tablet); one per row (phone). */
+.grid.territories{grid-template-columns:repeat(6,1fr)}
+.territories .card{grid-column:span 2}
+.territories .card:nth-child(4){grid-column:2/span 2}
+@media (max-width:720px){.grid.territories{grid-template-columns:repeat(4,1fr)}
+  .territories .card:nth-child(4){grid-column:span 2}.territories .card:nth-child(5){grid-column:2/span 2}}
+@media (max-width:480px){.grid.territories{grid-template-columns:1fr}
+  .territories .card,.territories .card:nth-child(4),.territories .card:nth-child(5){grid-column:auto}}
+
+.layers{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 30px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:var(--t-small)}
+.layers span{color:var(--ink3)}
+.layers a{text-decoration:none;font-weight:550}
+.layer-h{margin-top:64px;padding-top:14px;border-top:2px solid var(--ink)}
+.layer-h .label{display:block;margin-bottom:4px}
+.layer-h h2{margin-top:0}
+details.tech{margin:18px 0 6px;border:1px solid var(--line);border-radius:6px;padding:0 16px}
+details.tech>summary{cursor:pointer;padding:12px 0;font-family:var(--sans);font-weight:600;font-size:var(--t-small)}
+details.tech>summary span{font-weight:400;color:var(--ink3);margin-left:6px}
+details.layer{margin-top:56px}
+details.layer>summary.layer-h{display:block;list-style:none;cursor:pointer;margin-top:0;font-family:var(--sans)}
+details.layer>summary::-webkit-details-marker{display:none}
+details.layer>summary .lt{display:block;font-size:1.35rem;font-weight:650;color:var(--ink);margin:2px 0 4px}
+details.layer>summary .lt::after{content:" +";color:var(--ink3);font-weight:400}
+details.layer[open]>summary .lt::after{content:" \2212"}
+details.layer>summary .ld{display:block;font-size:var(--t-small);color:var(--ink2);max-width:62ch;padding-bottom:10px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.outcome{font-family:var(--sans);font-size:var(--t-small);margin:14px 0 6px}
+.outcome .label{display:inline-block;margin-right:8px}
+.where-next{margin:48px 0 0;padding:18px 20px;background:var(--soft);border-radius:6px;font-family:var(--sans)}
+.where-next h2{font-size:1.1rem;margin:0 0 8px}
+.where-next ul{margin:0;padding-left:1.1em}
+.where-next li{margin:4px 0;font-size:var(--t-small)}
+.keys{background:var(--soft);border-radius:10px;padding:16px 20px;margin:22px 0}
+.keys h2{margin:0 0 8px;font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.keys ul{margin:0;padding-left:20px}.keys li{margin:6px 0}
+figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12px;margin:28px 0}
+.ctitle{font:600 19px/1.3 var(--serif);margin:0 0 4px}
+.csub{font-size:var(--t-small);color:var(--ink2);margin:0 0 10px}
+.plot{position:relative;height:320px}.plot>svg{position:absolute;inset:0;width:100%;height:100%}
+@media (max-width:560px){figure.fig{padding:14px 12px 10px;margin:22px -8px}.plot{height:380px}.bline{font-size:13px}.bline span{white-space:normal}}
+.read{font-size:var(--t-small);background:var(--soft);border-radius:8px;padding:10px 12px;margin:10px 0 4px}
+.src{font-size:13px;color:var(--ink3);margin:6px 0 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cbtn{font:inherit;font-size:14px;min-height:38px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer}
+.tbl{display:none;margin-top:10px}.tbl.on{display:block}
+.tbl td,.tbl th{text-align:right;font-variant-numeric:tabular-nums}.tbl td:first-child,.tbl th:first-child{text-align:left}
+.bars{display:grid;gap:14px;margin:6px 0}
+.brow b{display:block;font-size:var(--t-small);margin-bottom:4px}
+.bline{display:flex;align-items:center;gap:8px;font-size:14px;margin:3px 0}
+.bline i{display:block;height:14px;border-radius:0 4px 4px 0}
+.bline span{white-space:nowrap;color:var(--ink2)}
+.qa{border-bottom:1px solid var(--line);padding:12px 0}.qa h3{margin:0}.qa p{margin:6px 0 0}
+.cite pre{white-space:pre-wrap}
+
+.b-research-note{border:1px solid var(--ink);color:var(--ink);padding:3px 6px 2px}
+.chart svg{display:block;width:100%;height:auto;font-family:var(--sans)}
+.chart .narrow{display:none}
+@media (max-width:520px){.chart .wide{display:none}.chart .narrow{display:block}}
+details.tbl-d{margin-top:10px}details.tbl-d summary{cursor:pointer;font-size:14px;display:inline-block;border:1px solid var(--line);padding:6px 12px;border-radius:8px}
+details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="in"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><nav aria-label="Main"><a href="https://theeconomicnode.com/research/" aria-current="page">Research</a><a href="https://theeconomicnode.com/methods/">Methods</a><a href="https://theeconomicnode.com/about/">About</a><a href="https://theeconomicnode.com/contact/">Contact</a></nav></div></header>
+<main id="main">
+<p class="kicker"><span class="badge b-study">Study</span> <span class="muted">Version 1.0 · Published December 30, 2026</span></p>
+<h1>Was Bitcoin's early growth just a few very busy days?</h1>
+<p class="muted">How Bitcoin's recorded transactions were spread over days, from January 2009 to December 2010.</p>
+
+<div id="article">
+<p class="lede">A shop can have a record year because every week was good, or because of a few wild days. Bitcoin's first years raise the same question. A <dfn>transaction</dfn> here is one entry that moves bitcoin. It does not tell us that anyone bought anything. We leave out the entries that only create new bitcoin.</p>
+<p>In 2009, Bitcoin's public record gained fewer than one such transaction a day. In 2010 it gained more than 117,000, and 26 very busy days held most of them. So we counted, day by day. Was that all there was to it? No. The other days grew too.</p>
+
+<section class="keys" aria-label="Summary">
+<h2>The finding in one sentence</h2>
+<p><b>From late May to December 2010, most transactions that moved bitcoin fell on 25 unusually busy days, but the other days also grew much busier than in the months before.</b></p>
+</section>
+
+<p class="muted">This looks back at numbers we had already seen. It is not a test. We set the rule for a busy day after seeing the monthly counts but before the daily ones. We chose what to compare after seeing both.</p>
+
+<section class="keys" aria-label="Key findings">
+<h2>In 30 seconds</h2>
+<ul>
+<li>Just 25 days held nearly two thirds of the transactions that moved bitcoin from late May to December 2010.</li>
+<li>Bitcoin's other days got busier too: from about 9 transactions a day in the months before to about 204.</li>
+<li>We called a day busy when Bitcoin recorded at least 100 transactions and at least three times as many as on a usual day.</li>
+<li><b>What it doesn't show:</b> The count can't say who made these transactions, why, or whether anyone bought anything.</li>
+</ul>
+<p>Below: the month with the most transactions but quieter ordinary days, and what a count of transactions can hide.</p>
+</section>
+
+<nav class="layers" aria-label="Layers of this study"><span>This study of Bitcoin's first two years has three parts:</span> <a href="#article">1 · The article</a> <a href="#evidence">2 · Methods and full results</a> <a href="#materials">3 · Research materials, code and data</a></nav>
+
+<h2>What this means for you</h2>
+<p>When someone shows you a rising total, ask whether it grew on many days or only on a few. Bitcoin's rise in 2010 shows why. From late May to December, most transactions that moved bitcoin fell on 25 days. Take those days away, and the count still climbs.</p>
+
+<figure class="fig" id="chart-share">
+<p class="ctitle">From late May to December 2010, most Bitcoin transactions fell on 25 days</p>
+<p class="csub">How many of the days were busy, and how many of the Bitcoin transactions fell on them</p>
+<div class="chart" style="--c0:light-dark(#c2571a,#e76624)"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 176" width="600" height="176" role="img">
+<text x="16.0" y="18.0" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">Days: 25 of 224</text>
+<rect x="16" y="26" width="568" height="34" fill="currentColor" fill-opacity="0.38"/>
+<rect x="16" y="26" width="63.4" height="34" fill="var(--c0, #c2571a)"/>
+<text x="87.4" y="48.0" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">11 of every 100</text>
+<text x="16.0" y="94.0" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">Transactions: 71,593 of 112,249</text>
+<rect x="16" y="102" width="568" height="34" fill="currentColor" fill-opacity="0.38"/>
+<rect x="16" y="102" width="362.3" height="34" fill="var(--c0, #c2571a)"/>
+<text x="386.3" y="124.0" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">64 of every 100</text>
+<rect x="16" y="150" width="11" height="11" fill="var(--c0, #c2571a)"/>
+<text x="32.0" y="160.0" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">On the 25 busy days</text>
+<rect x="166" y="150" width="11" height="11" fill="currentColor" fill-opacity="0.38"/>
+<text x="182.0" y="160.0" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">All other days</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 176" width="400" height="176" role="img">
+<text x="16.0" y="18.0" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">Days: 25 of 224</text>
+<rect x="16" y="26" width="368" height="34" fill="currentColor" fill-opacity="0.38"/>
+<rect x="16" y="26" width="41.1" height="34" fill="var(--c0, #c2571a)"/>
+<text x="65.1" y="48.0" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">11 of every 100</text>
+<text x="16.0" y="94.0" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">Transactions: 71,593 of 112,249</text>
+<rect x="16" y="102" width="368" height="34" fill="currentColor" fill-opacity="0.38"/>
+<rect x="16" y="102" width="234.7" height="34" fill="var(--c0, #c2571a)"/>
+<text x="258.7" y="124.0" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="currentColor">64 of every 100</text>
+<rect x="16" y="150" width="11" height="11" fill="var(--c0, #c2571a)"/>
+<text x="32.0" y="160.0" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">On the 25 busy days</text>
+<rect x="166" y="150" width="11" height="11" fill="currentColor" fill-opacity="0.38"/>
+<text x="182.0" y="160.0" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">All other days</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> the orange part is the busy days. They are a short piece of the first bar (days) and well over half of the second (transactions).</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th></th><th>On the 25 busy days</th><th>All 224 days</th><th>Share</th></tr></thead><tbody><tr><td>Days</td><td>25</td><td>224</td><td>11.2%</td></tr><tr><td>Transactions</td><td>71,593</td><td>112,249</td><td>63.8%</td></tr></tbody></table></div></details>
+<p class="src">Source: <a href="/research/bitcoin-early-growth-and-a-few-busy-days/outputs/share.csv">The Economic Node, days and transactions on busy days</a>. It leaves out entries that create new bitcoin. This counts transactions, not people or purchases.</p>
+</figure>
+
+<h2>The surprising part: the biggest month had quieter ordinary days</h2>
+<p>November was the month with the most transactions in 2010, about 57,500. Outside its busy days, November 2010 recorded fewer Bitcoin transactions a day than October. Nearly all of November's transactions fell on just nine days.</p>
+<p>July looks similar: 14 busy days held most of its transactions. A chart of monthly totals would show two peaks. It would not show how much of each fell on busy days.</p>
+
+<figure class="fig" id="chart-months">
+<p class="ctitle">In July and November 2010, most Bitcoin transactions fell on unusually busy days</p>
+<p class="csub">Transactions in each month of 2010, split into busy days and all other days</p>
+<div class="chart" style="--c0:light-dark(#c2571a,#e76624)"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 292" width="600" height="292" role="img">
+<rect x="16" y="4" width="11" height="11" fill="var(--c0, #c2571a)"/>
+<text x="32.0" y="14.0" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">Busy days</text>
+<rect x="116" y="4" width="11" height="11" fill="currentColor" fill-opacity="0.38"/>
+<text x="132.0" y="14.0" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">All other days</text>
+<line x1="58" x2="588" y1="248.0" y2="248.0" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
+<text x="52.0" y="252.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="currentColor">0</text>
+<line x1="58" x2="588" y1="181.3" y2="181.3" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<text x="52.0" y="185.3" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="currentColor">20,000</text>
+<line x1="58" x2="588" y1="114.7" y2="114.7" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<text x="52.0" y="118.7" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="currentColor">40,000</text>
+<line x1="58" x2="588" y1="48.0" y2="48.0" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<text x="52.0" y="52.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="currentColor">60,000</text>
+<rect x="65.1" y="247.8" width="30.0" height="0.2" fill="currentColor" fill-opacity="0.38"/>
+<text x="80.1" y="268.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Jan</text>
+<rect x="109.2" y="247.5" width="30.0" height="0.5" fill="currentColor" fill-opacity="0.38"/>
+<text x="124.2" y="268.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Feb</text>
+<rect x="153.4" y="247.3" width="30.0" height="0.7" fill="currentColor" fill-opacity="0.38"/>
+<text x="168.4" y="268.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Mar</text>
+<rect x="197.6" y="244.8" width="30.0" height="3.2" fill="currentColor" fill-opacity="0.38"/>
+<rect x="197.6" y="234.5" width="30.0" height="10.4" fill="var(--c0, #c2571a)"/>
+<text x="212.6" y="268.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Apr</text>
+<rect x="241.7" y="243.8" width="30.0" height="4.2" fill="currentColor" fill-opacity="0.38"/>
+<text x="256.8" y="268.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">May</text>
+<rect x="285.9" y="241.6" width="30.0" height="6.4" fill="currentColor" fill-opacity="0.38"/>
+<text x="300.9" y="268.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Jun</text>
+<rect x="330.1" y="241.4" width="30.0" height="6.6" fill="currentColor" fill-opacity="0.38"/>
+<rect x="330.1" y="186.0" width="30.0" height="55.5" fill="var(--c0, #c2571a)"/>
+<text x="345.1" y="268.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Jul</text>
+<text x="345.1" y="180.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">18,613</text>
+<rect x="374.2" y="228.2" width="30.0" height="19.8" fill="currentColor" fill-opacity="0.38"/>
+<text x="389.2" y="268.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Aug</text>
+<rect x="418.4" y="227.4" width="30.0" height="20.6" fill="currentColor" fill-opacity="0.38"/>
+<rect x="418.4" y="222.5" width="30.0" height="4.8" fill="var(--c0, #c2571a)"/>
+<text x="433.4" y="268.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Sep</text>
+<rect x="462.6" y="219.7" width="30.0" height="28.3" fill="currentColor" fill-opacity="0.38"/>
+<text x="477.6" y="268.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Oct</text>
+<rect x="506.7" y="234.7" width="30.0" height="13.3" fill="currentColor" fill-opacity="0.38"/>
+<rect x="506.7" y="56.3" width="30.0" height="178.3" fill="var(--c0, #c2571a)"/>
+<text x="521.8" y="268.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Nov</text>
+<text x="521.8" y="50.3" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">57,501</text>
+<rect x="550.9" y="209.6" width="30.0" height="38.4" fill="currentColor" fill-opacity="0.38"/>
+<text x="565.9" y="268.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Dec</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 292" width="400" height="292" role="img">
+<rect x="16" y="4" width="11" height="11" fill="var(--c0, #c2571a)"/>
+<text x="32.0" y="14.0" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">Busy days</text>
+<rect x="116" y="4" width="11" height="11" fill="currentColor" fill-opacity="0.38"/>
+<text x="132.0" y="14.0" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">All other days</text>
+<line x1="58" x2="388" y1="248.0" y2="248.0" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
+<text x="52.0" y="252.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="currentColor">0</text>
+<line x1="58" x2="388" y1="181.3" y2="181.3" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<text x="52.0" y="185.3" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="currentColor">20,000</text>
+<line x1="58" x2="388" y1="114.7" y2="114.7" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<text x="52.0" y="118.7" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="currentColor">40,000</text>
+<line x1="58" x2="388" y1="48.0" y2="48.0" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<text x="52.0" y="52.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="currentColor">60,000</text>
+<rect x="62.4" y="247.8" width="18.7" height="0.2" fill="currentColor" fill-opacity="0.38"/>
+<text x="71.8" y="268.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Jan</text>
+<rect x="89.9" y="247.5" width="18.7" height="0.5" fill="currentColor" fill-opacity="0.38"/>
+<rect x="117.4" y="247.3" width="18.7" height="0.7" fill="currentColor" fill-opacity="0.38"/>
+<text x="126.8" y="268.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Mar</text>
+<rect x="144.9" y="244.8" width="18.7" height="3.2" fill="currentColor" fill-opacity="0.38"/>
+<rect x="144.9" y="234.5" width="18.7" height="10.4" fill="var(--c0, #c2571a)"/>
+<rect x="172.4" y="243.8" width="18.7" height="4.2" fill="currentColor" fill-opacity="0.38"/>
+<text x="181.8" y="268.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">May</text>
+<rect x="199.9" y="241.6" width="18.7" height="6.4" fill="currentColor" fill-opacity="0.38"/>
+<rect x="227.4" y="241.4" width="18.7" height="6.6" fill="currentColor" fill-opacity="0.38"/>
+<rect x="227.4" y="186.0" width="18.7" height="55.5" fill="var(--c0, #c2571a)"/>
+<text x="236.8" y="268.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Jul</text>
+<text x="236.8" y="180.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">18,613</text>
+<rect x="254.9" y="228.2" width="18.7" height="19.8" fill="currentColor" fill-opacity="0.38"/>
+<rect x="282.4" y="227.4" width="18.7" height="20.6" fill="currentColor" fill-opacity="0.38"/>
+<rect x="282.4" y="222.5" width="18.7" height="4.8" fill="var(--c0, #c2571a)"/>
+<text x="291.8" y="268.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Sep</text>
+<rect x="309.9" y="219.7" width="18.7" height="28.3" fill="currentColor" fill-opacity="0.38"/>
+<rect x="337.4" y="234.7" width="18.7" height="13.3" fill="currentColor" fill-opacity="0.38"/>
+<rect x="337.4" y="56.3" width="18.7" height="178.3" fill="var(--c0, #c2571a)"/>
+<text x="346.8" y="268.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Nov</text>
+<text x="346.8" y="50.3" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">57,501</text>
+<rect x="364.9" y="209.6" width="18.7" height="38.4" fill="currentColor" fill-opacity="0.38"/>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> each column is a month. Orange is what fell on busy days. Without the orange, November would be lower than October.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Month of 2010</th><th>All transactions</th><th>Busy days</th><th>On busy days</th><th>On other days</th></tr></thead><tbody><tr><td>January</td><td>52</td><td>0</td><td>0</td><td>52</td></tr><tr><td>February</td><td>148</td><td>0</td><td>0</td><td>148</td></tr><tr><td>March</td><td>197</td><td>0</td><td>0</td><td>197</td></tr><tr><td>April</td><td>4,053</td><td>1</td><td>3,106</td><td>947</td></tr><tr><td>May</td><td>1,272</td><td>0</td><td>0</td><td>1,272</td></tr><tr><td>June</td><td>1,932</td><td>0</td><td>0</td><td>1,932</td></tr><tr><td>July</td><td>18,613</td><td>14</td><td>16,646</td><td>1,967</td></tr><tr><td>August</td><td>5,952</td><td>0</td><td>0</td><td>5,952</td></tr><tr><td>September</td><td>7,640</td><td>2</td><td>1,449</td><td>6,191</td></tr><tr><td>October</td><td>8,491</td><td>0</td><td>0</td><td>8,491</td></tr><tr><td>November</td><td>57,501</td><td>9</td><td>53,498</td><td>4,003</td></tr><tr><td>December</td><td>11,534</td><td>0</td><td>0</td><td>11,534</td></tr></tbody></table></div></details>
+<p class="src">Source: <a href="/research/bitcoin-early-growth-and-a-few-busy-days/outputs/months.csv">The Economic Node, transactions by month</a>. It leaves out entries that create new bitcoin. This counts transactions, not people or purchases.</p>
+</figure>
+
+<h2>The other days grew too</h2>
+<p>Leave the busy days out and the count still climbs. An average day had about 2 transactions in January 2010 and about 372 in December. The climb was not smooth. In November, an average day had about 191, down from 274 in October.</p>
+<p>So neither simple story fits. A few days did not make the whole rise. A yearly total can hide whether something grew day after day or jumped on a few days.</p>
+
+<figure class="fig" id="chart-other-days">
+<p class="ctitle">Ordinary days on Bitcoin got busier during 2010 too</p>
+<p class="csub">Average number of transactions a day in each month of 2010, busy days left out</p>
+<div class="chart" style="--c0:light-dark(#c2571a,#e76624)"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 262" width="600" height="262" role="img">
+<line x1="44" x2="578" y1="224.0" y2="224.0" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
+<text x="38.0" y="228.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="currentColor">0</text>
+<line x1="44" x2="578" y1="174.0" y2="174.0" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<text x="38.0" y="178.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="currentColor">100</text>
+<line x1="44" x2="578" y1="124.0" y2="124.0" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<text x="38.0" y="128.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="currentColor">200</text>
+<line x1="44" x2="578" y1="74.0" y2="74.0" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<text x="38.0" y="78.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="currentColor">300</text>
+<line x1="44" x2="578" y1="24.0" y2="24.0" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<text x="38.0" y="28.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="currentColor">400</text>
+<polyline fill="none" stroke="var(--c0, #c2571a)" stroke-width="2.5" stroke-linejoin="round" points="58.0,223.2 104.0,221.4 150.0,220.8 196.0,207.7 242.0,203.5 288.0,191.8 334.0,166.1 380.0,128.0 426.0,113.4 472.0,87.0 518.0,128.7 564.0,38.0"/>
+<circle cx="58.0" cy="223.2" r="3.5" fill="var(--c0, #c2571a)"/>
+<text x="58.0" y="244.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Jan</text>
+<text x="58.0" y="213.2" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">2</text>
+<circle cx="104.0" cy="221.4" r="3.5" fill="var(--c0, #c2571a)"/>
+<text x="104.0" y="244.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Feb</text>
+<circle cx="150.0" cy="220.8" r="3.5" fill="var(--c0, #c2571a)"/>
+<text x="150.0" y="244.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Mar</text>
+<circle cx="196.0" cy="207.7" r="3.5" fill="var(--c0, #c2571a)"/>
+<text x="196.0" y="244.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Apr</text>
+<circle cx="242.0" cy="203.5" r="3.5" fill="var(--c0, #c2571a)"/>
+<text x="242.0" y="244.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">May</text>
+<circle cx="288.0" cy="191.8" r="3.5" fill="var(--c0, #c2571a)"/>
+<text x="288.0" y="244.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Jun</text>
+<text x="288.0" y="181.8" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">64</text>
+<circle cx="334.0" cy="166.1" r="3.5" fill="var(--c0, #c2571a)"/>
+<text x="334.0" y="244.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Jul</text>
+<circle cx="380.0" cy="128.0" r="3.5" fill="var(--c0, #c2571a)"/>
+<text x="380.0" y="244.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Aug</text>
+<circle cx="426.0" cy="113.4" r="3.5" fill="var(--c0, #c2571a)"/>
+<text x="426.0" y="244.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Sep</text>
+<circle cx="472.0" cy="87.0" r="3.5" fill="var(--c0, #c2571a)"/>
+<text x="472.0" y="244.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Oct</text>
+<text x="472.0" y="77.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">274</text>
+<circle cx="518.0" cy="128.7" r="3.5" fill="var(--c0, #c2571a)"/>
+<text x="518.0" y="244.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Nov</text>
+<text x="518.0" y="148.7" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">191</text>
+<circle cx="564.0" cy="38.0" r="3.5" fill="var(--c0, #c2571a)"/>
+<text x="564.0" y="244.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Dec</text>
+<text x="564.0" y="28.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">372</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 262" width="400" height="262" role="img">
+<line x1="44" x2="378" y1="224.0" y2="224.0" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
+<text x="38.0" y="228.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="currentColor">0</text>
+<line x1="44" x2="378" y1="174.0" y2="174.0" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<text x="38.0" y="178.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="currentColor">100</text>
+<line x1="44" x2="378" y1="124.0" y2="124.0" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<text x="38.0" y="128.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="currentColor">200</text>
+<line x1="44" x2="378" y1="74.0" y2="74.0" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<text x="38.0" y="78.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="currentColor">300</text>
+<line x1="44" x2="378" y1="24.0" y2="24.0" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+<text x="38.0" y="28.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="end" fill="currentColor">400</text>
+<polyline fill="none" stroke="var(--c0, #c2571a)" stroke-width="2.5" stroke-linejoin="round" points="58.0,223.2 85.8,221.4 113.6,220.8 141.5,207.7 169.3,203.5 197.1,191.8 224.9,166.1 252.7,128.0 280.5,113.4 308.4,87.0 336.2,128.7 364.0,38.0"/>
+<circle cx="58.0" cy="223.2" r="3.5" fill="var(--c0, #c2571a)"/>
+<text x="58.0" y="244.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Jan</text>
+<text x="58.0" y="213.2" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">2</text>
+<circle cx="85.8" cy="221.4" r="3.5" fill="var(--c0, #c2571a)"/>
+<text x="85.8" y="244.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Feb</text>
+<circle cx="113.6" cy="220.8" r="3.5" fill="var(--c0, #c2571a)"/>
+<circle cx="141.5" cy="207.7" r="3.5" fill="var(--c0, #c2571a)"/>
+<text x="141.5" y="244.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Apr</text>
+<circle cx="169.3" cy="203.5" r="3.5" fill="var(--c0, #c2571a)"/>
+<circle cx="197.1" cy="191.8" r="3.5" fill="var(--c0, #c2571a)"/>
+<text x="197.1" y="244.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Jun</text>
+<text x="197.1" y="181.8" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">64</text>
+<circle cx="224.9" cy="166.1" r="3.5" fill="var(--c0, #c2571a)"/>
+<circle cx="252.7" cy="128.0" r="3.5" fill="var(--c0, #c2571a)"/>
+<text x="252.7" y="244.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Aug</text>
+<circle cx="280.5" cy="113.4" r="3.5" fill="var(--c0, #c2571a)"/>
+<circle cx="308.4" cy="87.0" r="3.5" fill="var(--c0, #c2571a)"/>
+<text x="308.4" y="244.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Oct</text>
+<text x="308.4" y="77.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">274</text>
+<circle cx="336.2" cy="128.7" r="3.5" fill="var(--c0, #c2571a)"/>
+<text x="336.2" y="148.7" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">191</text>
+<circle cx="364.0" cy="38.0" r="3.5" fill="var(--c0, #c2571a)"/>
+<text x="364.0" y="244.0" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="currentColor">Dec</text>
+<text x="364.0" y="28.0" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="currentColor">372</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> the line shows an average day in each month, with the busy days left out. It climbs through the year, falls back in November, then reaches its highest point in December.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Month of 2010</th><th>Transactions on other days</th><th>Other days</th><th>A day</th></tr></thead><tbody><tr><td>January</td><td>52</td><td>31</td><td>1.7</td></tr><tr><td>February</td><td>148</td><td>28</td><td>5.3</td></tr><tr><td>March</td><td>197</td><td>31</td><td>6.4</td></tr><tr><td>April</td><td>947</td><td>29</td><td>32.7</td></tr><tr><td>May</td><td>1,272</td><td>31</td><td>41.0</td></tr><tr><td>June</td><td>1,932</td><td>30</td><td>64.4</td></tr><tr><td>July</td><td>1,967</td><td>17</td><td>115.7</td></tr><tr><td>August</td><td>5,952</td><td>31</td><td>192.0</td></tr><tr><td>September</td><td>6,191</td><td>28</td><td>221.1</td></tr><tr><td>October</td><td>8,491</td><td>31</td><td>273.9</td></tr><tr><td>November</td><td>4,003</td><td>21</td><td>190.6</td></tr><tr><td>December</td><td>11,534</td><td>31</td><td>372.1</td></tr></tbody></table></div></details>
+<p class="src">Source: <a href="/research/bitcoin-early-growth-and-a-few-busy-days/outputs/other_days.csv">The Economic Node, transactions a day outside the busy days</a>. It leaves out entries that create new bitcoin. This counts transactions, not people or purchases.</p>
+</figure>
+
+<h2>The strongest counterargument</h2>
+<p>The other days could be the work of a few senders too. One person sending bitcoin a hundred times and a hundred people sending it once leave the same count. On November 19, 2010, one of the busy days, <a href="https://satoshi.nakamotoinstitute.org/posts/bitcointalk/threads/245/">a post on a Bitcoin forum</a> said someone was flooding the network with tiny amounts. We did not check that claim. We can't say how many people were behind any day, busy or not.</p>
+<p>The count could also change with how transactions were made, not how many people made them. Software could split one transfer into many. We did not test that. The line between busy and other days is also ours. We moved it in several ways, and most transactions stayed on the busy days each time. That still leaves a question open: how much of early Bitcoin was many hands, and how much was a few?</p>
+
+<h2>How we measured, in short</h2>
+<p>Take April 18, 2010. Bitcoin recorded 3,106 transactions that day. The midpoint of the four weeks before, our "usual day", was 12.5. That is far more than three times the usual day, and more than 100, so we call it busy.</p>
+<p>We count only transactions that move existing bitcoin. Specialists call these <dfn>non-coinbase transactions</dfn>, meaning every transaction except the one in each block that creates new bitcoin. We did this for every day of 2009 and 2010. Then we compared the days from May 22 to the end of 2010 with the seven and a half months before them. The full method is in <a href="#definitions">Methods and full results</a>.</p>
+
+<h2>What we can't tell</h2>
+<ul>
+<li><b>Who, or why.</b> Transactions are not people or purchases. Someone moving bitcoin between their own addresses counts the same as someone paying a stranger.</li>
+<li><b>What caused any day.</b> The dates that split our two stretches come from an early price list and a well-known pizza purchase. We don't say that either changed anything.</li>
+<li><b>Whether growth was steady.</b> We compare averages. The months in between rose and fell.</li>
+</ul>
+<p>One choice matters for the word "most". We leave out the entries that create new bitcoin. Counted with them, the 25 days would hold just over half. The full list of limits is in <a href="#limits">Methods and full results</a>.</p>
+
+<h2>What comes next</h2>
+<p>We counted entries, not what was inside them. The next step is to look at the busy days themselves, and at later years.</p>
+<div class="next-q"><p><b>Next questions</b> (these feed <a href="/research/">our list of future studies</a>):</p>
+<!-- next-questions -->
+<ul><li>How many of the transactions on Bitcoin's busy days of 2010 moved the same bitcoin again and again?</li><li>In later years, did unusually busy days, found with the same rule, hold as much of Bitcoin's transaction count as in 2010?</li></ul>
+<!-- /next-questions --></div>
+
+<h2>Questions</h2>
+<div class="qa"><h3>Did people start using Bitcoin in 2010?</h3><p>The count can't say. Bitcoin recorded far more transactions in 2010 than in 2009, also on the days that were not unusually busy. A transaction is not a person, and one person can make many.</p></div>
+<div class="qa"><h3>What happened on Bitcoin's busy days in 2010?</h3><p>We only counted them. Posts and later studies describe some of these days, and we link them in <a href="#what-this-adds-to-earlier-work">What this adds to earlier work</a>. We did not test their explanations.</p></div>
+<div class="qa"><h3>Will these numbers for 2009 and 2010 change?</h3><p>Bitcoin's record of those years is fixed, so the counts should not. If we find an error in our work, we publish a correction. Other ways to define a busy day give other figures. We show four: they call 19 to 33 days busy, and those days hold 61.5% to 66.8% of the transactions.</p></div>
+</div>
+
+<!-- where-next -->
+
+<details class="layer" id="evidence">
+<summary class="layer-h"><span class="label">Layer 2</span><span class="lt">Methods and full results</span><span class="ld">What the research outcome means, definitions, the full tables, and what we checked. For specialists; the article above stands on its own.</span></summary>
+<section aria-label="Methods and full results">
+<h2 class="vh">Methods and full results</h2>
+<h3 id="technical-summary">Technical summary</h3>
+<p>Descriptive historical research on a period already read in full; no hypothesis test, no held-out sample, no interval. Data: every block from height 1 to 100,409 (January 3, 2009 to December 31, 2010, by block header time, UTC) and its 117,604 non-coinbase transactions, from our own node. A burst day (the article's "busy day") has at least 100 transactions and at least 3 times the median of the 28 calendar days before it. In W3 (May 22 to December 31, 2010), 25 of 224 days are burst days and hold C = 71,593 ÷ 112,249 = 63.8% of transactions. On all other days, transactions a day went from 2,093 ÷ 228 = 9.2 in W2 (October 5, 2009 to May 21, 2010) to 40,656 ÷ 199 = 204.3 in W3, a ratio of R = 22.3. Five other versions of the rule or the dates give C from 61.5% to 66.8% and R from 21.2 to 23.0. With no rule at all, the median day rises from 2 to 195 transactions, and 8 days hold half of W3's transactions.</p>
+<h3 id="outcome">What the research outcome means</h3>
+<p class="outcome"><span class="label">Research outcome</span> <b>Descriptive: most transactions on burst days, and other days at least doubled.</b></p>
+<p>The protocol names four possible descriptions from two yes-or-no statements (more than half on burst days or not; other days at least doubled or not) and a fifth for too few transactions. The result is the first. The two bars, one half and a doubling, are reporting conventions. They are not a significance test or a smallest meaningful effect. They were written after the daily counts had been seen, when the likely answer was known, so meeting them is not evidence in itself. This is <b>evidence class D</b>: a retrospective description, never a confirmation.</p>
+<h3 id="findings-lead">Findings</h3>
+<p><b>Most transactions of the later stretch fell on a few days.</b> 25 days of 224 (11.2%) hold 63.8% of its transactions. This is a share of the transactions in that stretch, not of the rise from one stretch to the next.</p>
+<p><b>Other days had many more transactions than before.</b> The average on other days went from 9.2 to 204.3 a day. This compares two averages. It does not show steady growth: the monthly average on other days fell from 273.9 in October to 190.6 in November 2010, then reached 372.1 in December.</p>
+<p><b>Monthly totals mix the two.</b> Burst days hold 76.6% of the transactions of April 2010 (one day), 89.4% of July (14 days), 19.0% of September (2 days) and 93.0% of November (9 days). No other month of 2010 has a burst day.</p>
+<h3 id="definitions">Definitions</h3>
+<ul>
+<li><b>Transaction</b> ("transactions that moved bitcoin" in the article): any transaction except the first one in its block, which creates new bitcoin (a non-coinbase transaction). Blocks here report their number of transactions; we subtract one.</li>
+<li><b>Output:</b> one amount that a transaction assigns to one locking script. One transaction can have many outputs, so shares of transactions and shares of outputs are different measures.</li>
+<li><b>Day:</b> the UTC date in the block's own header time. It says when a miner's clock dated the block, not when a transaction was sent. A date with no block counts as a day with no transactions.</li>
+<li><b>Burst day</b> ("busy day" in the article): p(D) ≥ 3 × M(D) and p(D) ≥ 100, where p(D) is the day's transactions and M(D) is the median of the 28 calendar days before it.</li>
+<li><b>Coinbase transaction:</b> the first transaction in each block. It creates new bitcoin and collects the block's fees. All of them are left out. This is a counting rule, not an economic grouping.</li>
+<li><b>First days:</b> until 28 days have passed, the median uses the days so far, from January 3, 2009. That first day has no day before it, so its median is set to zero. A day is never part of its own median, and with 28 days the median is the average of the two middle counts. No day of that first month comes near 100 transactions.</li>
+<li><b>New receiving script:</b> a locking script that no earlier output since block 0 had used, outputs that create new bitcoin included. It does not show a new person or a new recipient.</li>
+<li><b>Other day:</b> any day that is not a burst day.</li>
+<li><b>C</b> = transactions on burst days of W3 ÷ all transactions of W3.</li>
+<li><b>R</b> = (transactions on other days of W3 ÷ number of other days of W3) ÷ (the same for W2).</li>
+<li><b>Narrow day:</b> a burst day on which the three clock hours with the most transactions, not always in a row, hold at least half of its transactions.</li>
+</ul>
+<h3 id="how-we-measured">Data source and extraction</h3>
+<p>Block heights 1 to 100,409, read from our own Bitcoin node: the height, header time and number of transactions of each block. Any node that keeps the full history of Bitcoin's main chain gives the same three numbers (<code>getblockstats</code>, fields <code>time</code> and <code>txs</code>), so the daily counts can be redone from the public record. The range is fixed by height. A block dated after the end of 2010 would be counted on December 31; there are none. No later block is dated 2010 either: we checked the blocks up to height 102,000, and Bitcoin's rule for block times rules it out after that. Block 0 is left out; it holds only its coinbase transaction. A check anyone can make: 117,604 transactions plus the 100,410 coinbase transactions of blocks 0 to 100,409 make 218,014, the total <a href="https://bitview.space/api/series/tx_count_cumulative/height/table?start=100409&limit=1">Bitview</a> gives at block 100,409. The month table also uses one full read of the same blocks (outputs, scripts and later spends) made on December 27, 2026. Counts of 1 to 9 are left blank in what we publish, so that nobody reads meaning into a handful of transactions; a true zero is shown.</p>
+<p>The two dates that split the calendar are reference points. October 5, 2009 is the first row of an <a href="https://www.bullionstar.com/blogs/ronan-manly/dawn-of-bitcoin-price-discovery-2009-2011-the-very-early-bitcoin-exchanges/">early published exchange-rate table</a> (its rate came from an electricity cost, not from a market). May 22, 2010 is the date of <a href="https://bitcointalk.org/index.php?topic=137.msg1195">a forum post reporting a pizza bought with bitcoin</a>. Nothing is claimed about either having an effect, or being the first of its kind.</p>
+<h3 id="set-when">What was fixed before the run, and when</h3>
+<p>The order matters here, because it limits what the result can mean. The monthly counts came first. The burst rule was written after them and before the daily counts. The two bars, the wording of the outcomes, the two-sided and no-rule checks and the month table were chosen after the daily counts had been seen. The method and the program were then fixed and timestamped on December 30, 2026, and run once more in that locked form. The locked run gave the same numbers as the trial run before it, as it should: the inputs were the same. The timestamp shows that nothing changed afterwards. It does not show that the method was chosen blind.</p>
+<h3 id="full-results">Full results</h3>
+<p>There are no intervals in these tables because every transaction of the period is counted; nothing is sampled. No significance tests were run, so there is nothing to correct for multiple tests.</p>
+<p><b>Table 1. The three stretches.</b></p>
+<div class="tbl on"><table><thead><tr><th>Stretch</th><th>Days</th><th>Blocks</th><th>Transactions</th><th>Burst days</th><th>On burst days</th><th>On other days</th></tr></thead><tbody><tr><td>January 3 to October 4, 2009</td><td>275</td><td>24,363</td><td>156</td><td>0</td><td>0</td><td>156</td></tr><tr><td>October 5, 2009 to May 21, 2010</td><td>229</td><td>32,535</td><td>5,199</td><td>1</td><td>3,106</td><td>2,093</td></tr><tr><td>May 22 to December 31, 2010</td><td>224</td><td>43,511</td><td>112,249</td><td>25</td><td>71,593</td><td>40,656</td></tr></tbody></table></div>
+<p>The whole of 2010 has 117,385 transactions, 74,699 of them (63.6%) on its 26 burst days. All of 2009 has 219 and no burst day. 245 blocks of the second stretch and 6,672 of the third fall on burst days.</p>
+<p><b>Table 2. Every month.</b> Blank: 1 to 9. Blocks on burst days: April 245, July 4,724, September 336, November 1,612.</p>
+<div class="tbl on"><table><thead><tr><th>Month</th><th>Days</th><th>Blocks</th><th>Transactions</th><th>Burst days</th><th>On burst days</th><th>On other days</th></tr></thead><tbody><tr><td>January 2009</td><td>29</td><td>2,543</td><td>32</td><td>0</td><td>0</td><td>32</td></tr><tr><td>February 2009</td><td>28</td><td>3,380</td><td>37</td><td>0</td><td>0</td><td>37</td></tr><tr><td>March 2009</td><td>31</td><td>3,466</td><td>21</td><td>0</td><td>0</td><td>21</td></tr><tr><td>April 2009</td><td>30</td><td>3,442</td><td>17</td><td>0</td><td>0</td><td>17</td></tr><tr><td>May 2009</td><td>31</td><td>3,383</td><td>18</td><td>0</td><td>0</td><td>18</td></tr><tr><td>June 2009</td><td>30</td><td>2,236</td><td></td><td>0</td><td>0</td><td></td></tr><tr><td>July 2009</td><td>31</td><td>1,925</td><td></td><td>0</td><td>0</td><td></td></tr><tr><td>August 2009</td><td>31</td><td>1,564</td><td></td><td>0</td><td>0</td><td></td></tr><tr><td>September 2009</td><td>30</td><td>2,159</td><td>11</td><td>0</td><td>0</td><td>11</td></tr><tr><td>October 2009</td><td>31</td><td>2,126</td><td>13</td><td>0</td><td>0</td><td>13</td></tr><tr><td>November 2009</td><td>30</td><td>2,217</td><td>15</td><td>0</td><td>0</td><td>15</td></tr><tr><td>December 2009</td><td>31</td><td>4,048</td><td>36</td><td>0</td><td>0</td><td>36</td></tr><tr><td>January 2010</td><td>31</td><td>5,004</td><td>52</td><td>0</td><td>0</td><td>52</td></tr><tr><td>February 2010</td><td>28</td><td>5,603</td><td>148</td><td>0</td><td>0</td><td>148</td></tr><tr><td>March 2010</td><td>31</td><td>5,201</td><td>197</td><td>0</td><td>0</td><td>197</td></tr><tr><td>April 2010</td><td>30</td><td>5,578</td><td>4,053</td><td>1</td><td>3,106</td><td>947</td></tr><tr><td>May 2010</td><td>31</td><td>4,940</td><td>1,272</td><td>0</td><td>0</td><td>1,272</td></tr><tr><td>June 2010</td><td>30</td><td>4,746</td><td>1,932</td><td>0</td><td>0</td><td>1,932</td></tr><tr><td>July 2010</td><td>31</td><td>7,875</td><td>18,613</td><td>14</td><td>16,646</td><td>1,967</td></tr><tr><td>August 2010</td><td>31</td><td>6,016</td><td>5,952</td><td>0</td><td>0</td><td>5,952</td></tr><tr><td>September 2010</td><td>30</td><td>5,545</td><td>7,640</td><td>2</td><td>1,449</td><td>6,191</td></tr><tr><td>October 2010</td><td>31</td><td>5,895</td><td>8,491</td><td>0</td><td>0</td><td>8,491</td></tr><tr><td>November 2010</td><td>30</td><td>5,909</td><td>57,501</td><td>9</td><td>53,498</td><td>4,003</td></tr><tr><td>December 2010</td><td>31</td><td>5,608</td><td>11,534</td><td>0</td><td>0</td><td>11,534</td></tr></tbody></table></div>
+<p><b>Table 3. Every burst day.</b> This list has no other-days version: it is the burst days. They form 9 runs of days in a row: one in April and 8 from May 22 on.</p>
+<div class="tbl on"><table><thead><tr><th>Date</th><th>Transactions</th><th>Median of the 28 days before</th><th>Share in the top three hours</th><th>Narrow</th></tr></thead><tbody><tr><td>April 18, 2010</td><td>3,106</td><td>12.5</td><td>97.9%</td><td>yes</td></tr><tr><td>July 12, 2010</td><td>1,641</td><td>70.5</td><td>22.4%</td><td>no</td></tr><tr><td>July 13, 2010</td><td>787</td><td>70.5</td><td>22.1%</td><td>no</td></tr><tr><td>July 14, 2010</td><td>5,554</td><td>70.5</td><td>67.8%</td><td>yes</td></tr><tr><td>July 15, 2010</td><td>706</td><td>71.0</td><td>25.8%</td><td>no</td></tr><tr><td>July 16, 2010</td><td>676</td><td>71.5</td><td>25.0%</td><td>no</td></tr><tr><td>July 17, 2010</td><td>235</td><td>72.5</td><td>34.9%</td><td>no</td></tr><tr><td>July 18, 2010</td><td>248</td><td>73.0</td><td>30.6%</td><td>no</td></tr><tr><td>July 19, 2010</td><td>354</td><td>73.5</td><td>21.8%</td><td>no</td></tr><tr><td>July 20, 2010</td><td>413</td><td>73.5</td><td>48.2%</td><td>no</td></tr><tr><td>July 21, 2010</td><td>256</td><td>74.0</td><td>24.6%</td><td>no</td></tr><tr><td>July 24, 2010</td><td>705</td><td>93.0</td><td>79.6%</td><td>yes</td></tr><tr><td>July 25, 2010</td><td>1,592</td><td>134.5</td><td>91.3%</td><td>yes</td></tr><tr><td>July 28, 2010</td><td>1,792</td><td>222.5</td><td>91.5%</td><td>yes</td></tr><tr><td>July 29, 2010</td><td>1,687</td><td>229.5</td><td>91.2%</td><td>yes</td></tr><tr><td>September 21, 2010</td><td>638</td><td>164.5</td><td>31.5%</td><td>no</td></tr><tr><td>September 29, 2010</td><td>811</td><td>198.5</td><td>29.1%</td><td>no</td></tr><tr><td>November 15, 2010</td><td>4,671</td><td>208.5</td><td>60.0%</td><td>yes</td></tr><tr><td>November 16, 2010</td><td>8,908</td><td>208.5</td><td>30.4%</td><td>no</td></tr><tr><td>November 18, 2010</td><td>1,237</td><td>200.5</td><td>89.7%</td><td>yes</td></tr><tr><td>November 19, 2010</td><td>9,482</td><td>200.5</td><td>35.9%</td><td>no</td></tr><tr><td>November 20, 2010</td><td>9,615</td><td>200.5</td><td>42.8%</td><td>no</td></tr><tr><td>November 21, 2010</td><td>9,904</td><td>200.5</td><td>46.7%</td><td>no</td></tr><tr><td>November 24, 2010</td><td>3,759</td><td>193.0</td><td>69.4%</td><td>yes</td></tr><tr><td>November 25, 2010</td><td>4,802</td><td>193.0</td><td>32.9%</td><td>no</td></tr><tr><td>November 26, 2010</td><td>1,120</td><td>193.0</td><td>40.2%</td><td>no</td></tr></tbody></table></div>
+<div class="tbl on"><table><thead><tr><th>Run starts</th><th>Run ends</th><th>Days</th><th>Transactions</th></tr></thead><tbody><tr><td>April 18, 2010</td><td>April 18, 2010</td><td>1</td><td>3,106</td></tr><tr><td>July 12, 2010</td><td>July 21, 2010</td><td>10</td><td>10,870</td></tr><tr><td>July 24, 2010</td><td>July 25, 2010</td><td>2</td><td>2,297</td></tr><tr><td>July 28, 2010</td><td>July 29, 2010</td><td>2</td><td>3,479</td></tr><tr><td>September 21, 2010</td><td>September 21, 2010</td><td>1</td><td>638</td></tr><tr><td>September 29, 2010</td><td>September 29, 2010</td><td>1</td><td>811</td></tr><tr><td>November 15, 2010</td><td>November 16, 2010</td><td>2</td><td>13,579</td></tr><tr><td>November 18, 2010</td><td>November 21, 2010</td><td>4</td><td>30,238</td></tr><tr><td>November 24, 2010</td><td>November 26, 2010</td><td>3</td><td>9,681</td></tr></tbody></table></div>
+<p><b>Table 4. What each month's transactions looked like.</b> This table covers all days of each month. The first two shares are of transactions, the others of outputs. Three different bases are used, and each has its own column: the month's transactions, the outputs of those transactions, and the outputs that could be watched for a full day before the end of 2010.</p>
+<div class="tbl on"><table><thead><tr><th>Month</th><th>Transactions</th><th>Of transactions: on burst days</th><th>Of transactions: with a new receiving script</th><th>Outputs</th><th>Of outputs: 0.01 to under 0.1 BTC</th><th>Of outputs: 50 BTC or more</th><th>Outputs that could be watched for a day</th><th>Of watched outputs: spent within a day</th><th>Without burst days</th></tr></thead><tbody><tr><td>January 2010</td><td>52</td><td>0.0%</td><td>50.0%</td><td>69</td><td></td><td>49.3%</td><td>69</td><td>37.7%</td><td>Same figures: no burst day</td></tr><tr><td>February 2010</td><td>148</td><td>0.0%</td><td>39.2%</td><td>180</td><td></td><td>68.3%</td><td>180</td><td>25.0%</td><td>Same figures: no burst day</td></tr><tr><td>March 2010</td><td>197</td><td>0.0%</td><td>35.0%</td><td>224</td><td></td><td>80.4%</td><td>224</td><td>12.5%</td><td>Same figures: no burst day</td></tr><tr><td>April 2010</td><td>4,053</td><td>76.6%</td><td>86.5%</td><td>7,383</td><td>42.4%</td><td>11.0%</td><td>7,383</td><td>49.3%</td><td>In the next row</td></tr><tr><td>April 2010, without April 18</td><td>947</td><td>0.0%</td><td>45.5%</td><td>1,218</td><td>4.2%</td><td>63.9%</td><td>1,218</td><td>35.9%</td><td>This row</td></tr><tr><td>May 2010</td><td>1,272</td><td>0.0%</td><td>43.9%</td><td>1,431</td><td>2.7%</td><td>79.0%</td><td>1,431</td><td>27.7%</td><td>Same figures: no burst day</td></tr><tr><td>June 2010</td><td>1,932</td><td>0.0%</td><td>61.7%</td><td>2,366</td><td>3.0%</td><td>68.9%</td><td>2,366</td><td>32.7%</td><td>Same figures: no burst day</td></tr><tr><td>July 2010</td><td>18,613</td><td>89.4%</td><td>72.4%</td><td>30,728</td><td>42.2%</td><td>15.6%</td><td>30,728</td><td>64.5%</td><td><b>Not available</b></td></tr><tr><td>August 2010</td><td>5,952</td><td>0.0%</td><td>72.1%</td><td>9,238</td><td>22.5%</td><td>35.7%</td><td>9,238</td><td>49.2%</td><td>Same figures: no burst day</td></tr><tr><td>September 2010</td><td>7,640</td><td>19.0%</td><td>71.4%</td><td>11,896</td><td>31.4%</td><td>29.3%</td><td>11,896</td><td>63.2%</td><td><b>Not available</b></td></tr><tr><td>October 2010</td><td>8,491</td><td>0.0%</td><td>75.5%</td><td>13,994</td><td>11.4%</td><td>36.5%</td><td>13,994</td><td>63.9%</td><td>Same figures: no burst day</td></tr><tr><td>November 2010</td><td>57,501</td><td>93.0%</td><td>19.8%</td><td>67,862</td><td>65.6%</td><td>16.3%</td><td>67,862</td><td>87.2%</td><td><b>Not available</b></td></tr><tr><td>December 2010</td><td>11,534</td><td>0.0%</td><td>85.4%</td><td>20,126</td><td>34.9%</td><td>25.8%</td><td>19,434</td><td>49.5%</td><td>Same figures: no burst day</td></tr></tbody></table></div>
+<p><b>Not available:</b> the burst-day and other-day versions of these shares cannot be given for July, September and November 2010. The totals we kept cannot separate the two for those months, so this one table is an exception to our rule for this study of showing every table with and without burst days. It describes whole months. It does not compare burst days with other days, and a month's figures must not be put down to its burst transactions. In an earlier internal note we called the share with a new receiving script stable; that was an average over months, and the monthly figures here (19.8% to 86.5%) show it was not.</p>
+<h3 id="checks">Sensitivity checks</h3>
+<p><b>Other rules.</b> Each row changes one thing and leaves the rest. The first row is the main rule. Four rows change how a busy day is defined, and one moves the start of the earlier stretch. The last column applies the two bars: C above one half, and R of at least 2.</p>
+<div class="tbl on"><table><thead><tr><th>Rule</th><th>Burst days, May 22 to December 31</th><th>Share of transactions on them (C)</th><th>Other days, times as many a day (R)</th><th>Outcome</th></tr></thead><tbody><tr><td>Main rule: 3 times the usual day</td><td>25</td><td>63.8%</td><td>22.3</td><td>More than half: yes. At least doubled: yes</td></tr><tr><td>2 times the usual day</td><td>33</td><td>66.8%</td><td>21.2</td><td>More than half: yes. At least doubled: yes</td></tr><tr><td>5 times the usual day</td><td>19</td><td>61.5%</td><td>23.0</td><td>More than half: yes. At least doubled: yes</td></tr><tr><td>Usual day worked out without earlier busy days</td><td>31</td><td>65.4%</td><td>21.9</td><td>More than half: yes. At least doubled: yes</td></tr><tr><td>Usual day from the four weeks before and after</td><td>20</td><td>62.4%</td><td>22.5</td><td>More than half: yes. At least doubled: yes</td></tr><tr><td>Earlier period starts October 12, 2009</td><td>25</td><td>63.8%</td><td>21.6</td><td>More than half: yes. At least doubled: yes</td></tr></tbody></table></div>
+<p>No day lacks a usual day in the row that leaves out earlier burst days. All rows keep the floor of 100 transactions and the May 22 split. <b>With no rule at all</b>, the median day goes from 2 to 195 transactions, 97.5 times as many, and 8 days hold half. That row compares medians over all days, so it gets no outcome and does not test the list of 25 days.</p>
+<p><b>If the entries that create new bitcoin were counted too.</b> This row was not in the protocol. We added it after the method was fixed, so read it as exploratory. The later stretch has 43,511 blocks, each with one such entry, and 6,672 of them fall on burst days. Counting them on the same 25 dates, burst days would hold (71,593 + 6,672) ÷ (112,249 + 43,511) = 50.2% instead of 63.8%. That is still over half, but barely. Such entries come one per block, and burst days had more blocks: an average of 267 a day, against 185 on other days.</p>
+<p>These rows share the same data and most of the same rule. That they agree shows the description does not hang on one choice. It is not a confirmation.</p>
+<p><b>A second program.</b> A separate AI session wrote its own program from the last draft of the protocol, without our code or our numbers. The final text changed words and table columns, not any calculation. All 42 compared items matched. They cover the counts, C, R and outcome of every rule, the no-rule row, and the tables the program writes; the <a href="/research/bitcoin-early-growth-and-a-few-busy-days/data/second_program_comparison.txt">comparison file</a> lists them. Both programs were written by AI models from the same family. This is a re-implementation, not an independent review.</p>
+<p><b>Invented data.</b> These runs came before the method was fixed and are in <a href="/research/bitcoin-early-growth-and-a-few-busy-days/materials/#data">the data files</a>. They check the program, not Bitcoin's record. We ran the program 1,000 times on made-up series with no burst days planted. It never said that most transactions fell on burst days. About a third of those series still had at least one flagged day by chance, so a single flagged day means little. A planted ten-day run at three times the usual level had only 61% of its days flagged: the rule gets used to a new level. These rates hold for the invented series, not for Bitcoin's record.</p>
+<p><b>Late block times.</b> 0 of the blocks to height 100,409 carry a time after December 31, 2010 (0 transactions).</p>
+<p><b>Input.</b> Every height from 1 to 100,409 is in the input once, in order, and the monthly transaction counts from the two reads of our node agree for every month. We checked this outside the locked program, which does not check it itself.</p>
+<p><b>Known gaps in the locked program.</b> A reviewer found that it would report some undefined cases less fully than the protocol asks, for example a stretch with fewer than 100 transactions, or with no other days to average. None of them occurs here: both stretches compared have thousands of transactions and at least 199 other days, and the run recorded no errors. The program was already fixed, so we left it as it was.</p>
+<h3 id="limits">What we can't tell, in full</h3>
+<ul><li>This describes a period whose monthly and daily counts we had already seen. The bars and labels were chosen after seeing them. It is not a test or a confirmation (evidence class D).</li><li>A transaction is not a person, a payment or a purchase. One sender can make many, and moving bitcoin between one's own addresses counts like any other.</li><li>Days are cut by the block's own header time (UTC), which says when a block was dated, not when a transaction was sent.</li><li>The count leaves out the entries that create new bitcoin, one per block. With them, the share on the same 25 dates between May 22 and December 31, 2010 would be 50.2% instead of 63.8%. That row was added after the method was fixed and is exploratory.</li><li>Days are called burst days because their counts are high, so a high share on them is partly built in. The rule splits the days; it does not show a separate kind of activity.</li><li>The number of transactions also depends on how wallets and services built them, for example by splitting or combining transfers. We did not test this. When miners produced and dated blocks can also shift counts between days.</li><li>The earlier stretch had very few transactions, so R depends heavily on that small starting number.</li><li>The rule for a burst day is ours. It needs at least 100 transactions, so small bursts in 2009 cannot be flagged, and in a long run of high days it stops flagging once the run has raised the usual level.</li><li>The two dates that split the calendar are reference points taken from old web pages. Nothing is claimed about their effect.</li><li>R compares two averages. It does not show steady growth, and months inside each stretch differ widely.</li><li>The shares in Table 4 cover whole months. They cannot be given without burst days for July, September and November 2010.</li><li>The locked run used data already seen in the trial run, so it shows that the method was fixed, not that the result was predicted.</li><li>We read six earlier works closely. A search is not proof that nothing else compares.</li></ul>
+<h3 id="what-this-adds-to-earlier-work">What this adds to earlier work</h3>
+<p>That the early record comes in bursts was already known. <a href="https://doi.org/10.1371/journal.pone.0258001">Óskarsdóttir and Mallett (2021)</a> show isolated runs of very many transactions in April, July and November 2010, and link them to unusual patterns in how some blocks were mined. <a href="https://coinmetrics.substack.com/p/coin-metrics-state-of-the-network-25c">Coin Metrics</a> describes the jump of July 2010 and suggests reasons for it. We credit both descriptions and did not test either explanation. <a href="https://doi.org/10.1007/978-3-642-39884-1_2">Ron and Shamir (2013)</a> follow very large transfers, one of them from November 2010, and <a href="https://doi.org/10.1371/journal.pone.0086197">Kondor and co-authors (2014)</a> find low activity and large swings in the network until fall 2010.  Earlier work already described bursts of transactions in 2010; this study measures what share fell on burst days and what the other days recorded, under one stated rule.</p>
+</section>
+</details>
+<details class="layer" id="materials">
+<summary class="layer-h"><span class="label">Layer 3</span><span class="lt">Research materials, code and data</span><span class="ld">The locked run's output, the programs, the timestamped protocol, every review with our responses, and how to cite this study.</span></summary>
+<section aria-label="Research materials, code and data">
+<h2 class="vh">Research materials, code and data</h2>
+<h3 id="data-and-code">Data and code</h3>
+<ul class="notes">
+<li><b>Data (CC0):</b> <a href="/research/bitcoin-early-growth-and-a-few-busy-days/materials/#data">the locked run's tables</a> (stretches, months, burst days, runs of days, the month table), the counts from our node read that the month table uses, the invented-data results and the comparison with the second program.</li>
+<li><b>Code (MIT):</b> <a href="/research/bitcoin-early-growth-and-a-few-busy-days/materials/#code">the locked program</a>, its tests, the invented-data program and the second program. <a href="/research/bitcoin-early-growth-and-a-few-busy-days/code/rebuild.py">The rebuild script</a> redraws every chart and the tables behind them from the run's tables.</li>
+<li><b>To redraw the charts:</b> download the study's files, then <code>python3 -I code/rebuild.py out</code> (Python 3, standard library only).</li>
+<li><b>To redo the count:</b> list height, time and number of transactions for blocks 1 to 100,409 from any Bitcoin node in a gzipped CSV with columns <code>height,time,ntx</code>, then run <code>python3 -I code/study_f72.py --blocks blocks.csv.gz --node node --out out</code>. The folder <code>node</code> holds our two month files from <code>data/</code> under the names <code>counts.csv</code> and <code>moved_on.csv</code>.</li>
+</ul>
+<!-- how-to-cite -->
+<h3 id="set-in-advance">What was set in advance</h3>
+<ul class="notes">
+<li><b>Before the daily counts:</b> only the rule for a burst day. The bars, the outcome wording and the month table came after them.</li>
+<li><b>Before the locked run:</b> the <a href="/research/bitcoin-early-growth-and-a-few-busy-days/materials/#protocol">protocol, the program and its inputs</a>, listed in a manifest timestamped on Bitcoin on December 30, 2026.</li>
+</ul>
+<h3 id="how-checked">How this was checked</h3>
+<table><tbody>
+<tr><td>Method, program and inputs fixed in a <a href="/research/bitcoin-early-growth-and-a-few-busy-days/materials/#protocol">manifest timestamped on Bitcoin</a></td><td>Done (December 30, 2026)</td></tr>
+<tr><td>Locked run, same numbers as the trial run</td><td>Done (December 30, 2026)</td></tr>
+<tr><td>Rebuild of every chart, and the table behind it, from the run's tables</td><td>Done</td></tr>
+<tr><td>Second program written from the protocol's last draft, without our code (AI re-implementation)</td><td>42 of 42 items matched (December 30, 2026)</td></tr>
+<tr><td>Earlier work read and compared</td><td>Done (December 30, 2026)</td></tr>
+<tr><td>Outside AI review of the design, before the method was fixed (AI review, not peer review)</td><td>Done (December 30, 2026)</td></tr>
+<tr><td>Outside AI review of the methods, results and claims (AI review, not peer review)</td><td>Done in two rounds, on the numbers of the trial run (December 30, 2026): no critical finding</td></tr>
+</tbody></table>
+<ul class="notes">
+<li><b>Reviews:</b> <a href="/research/bitcoin-early-growth-and-a-few-busy-days/materials/#reviews">every review, unedited, with our responses</a>.</li>
+</ul>
+</section>
+</details>
+</main>
+
+
+
+
+<footer><div class="in">
+<div class="fid"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><p>Independent research into Bitcoin as an economic system.</p></div>
+<nav class="fcols" aria-label="Site"><div><p class="fh">Research</p><ul><li><a href="https://theeconomicnode.com/research/">Research register</a></li><li><a href="https://theeconomicnode.com/methods/">Methods</a></li><li><a href="https://theeconomicnode.com/challenge/">Challenge our research</a></li></ul></div><div><p class="fh">About</p><ul><li><a href="https://theeconomicnode.com/about/">About</a></li><li><a href="https://theeconomicnode.com/independence/">Independence</a></li><li><a href="https://theeconomicnode.com/licence/">Licence</a></li><li><a href="https://theeconomicnode.com/privacy/">Privacy</a></li><li><a href="https://theeconomicnode.com/terms/">Terms</a></li></ul></div><div><p class="fh">Connect</p><ul><li><a href="https://theeconomicnode.com/contact/">Contact</a></li><li><a href="https://theeconomicnode.com/subscribe/">Subscribe</a></li><li><a href="https://theeconomicnode.com/feed.xml">RSS feed</a></li><li class="social"><a rel="me" href="https://bsky.app/profile/theeconomicnode.com">Bluesky</a> · <a rel="me" href="https://njump.me/npub163wv5gkddendmzynm7j8tv6rurh8nhxfj5xp0wdt0altem2dcakqtwcv7n">Nostr</a> · <a rel="me" href="https://x.com/theeconomicnode">X</a> · <a rel="me" href="https://www.youtube.com/@TheEconomicNode">YouTube</a></li></ul></div></nav>
+<div class="flegal"><p>Research, not financial advice. <a href="https://theeconomicnode.com/independence/">Independence policy</a></p>
+<p>© 2026 The Economic Node. Research text and charts: CC BY 4.0. Code: MIT. Datasets: CC0 1.0. <a href="https://theeconomicnode.com/licence/">Licence details</a></p></div>
+</div></footer>
+<script>
+/* Open a closed layer when a link or the address points inside it. */
+(function(){function op(){var h=location.hash.slice(1);if(!h)return;var t=document.getElementById(h);for(var e=t;e;e=e.parentElement){if(e.tagName==='DETAILS')e.open=true}if(t)t.scrollIntoView()}addEventListener('hashchange',op);op()})();
+</script>
+</body>
+</html>
