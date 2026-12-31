@@ -177,6 +177,15 @@ class NoTextOnlyBankTests(unittest.TestCase):
         self.assertTrue(B.has_graphic({'card': {'kind': 'bar'}}))
         self.assertFalse(B.has_graphic({'text': 'words only'}))
 
+class ToolLinkTests(unittest.TestCase):
+    """A tool post (PLAYBOOK 12e) may link only an approved tool page that exists."""
+    def test_approved_tool_page_passes(self):
+        self.assertEqual(B.tool_link_error('https://theeconomicnode.com/tools/bitcoin-dust-and-quantum-signatures/'), '')
+
+    def test_other_urls_fail(self):
+        self.assertIn('must be', B.tool_link_error('https://theeconomicnode.com/research/x/'))
+        self.assertIn('does not exist', B.tool_link_error('https://theeconomicnode.com/tools/no-such-tool/'))
+
 
 if __name__ == '__main__':
     unittest.main()

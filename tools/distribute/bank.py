@@ -354,13 +354,16 @@ def check(b, page=None, ann=None):
         if p.get('use') in CARRIED:
             continue
         text, xt = p.get('text', ''), p.get('x_text', '')
+        if p.get('link_url'):
+            err = tool_link_error(p['link_url'])
+            if err: E.append(f'{w}: link_url {err}')
         if p.get('link_part'):
             # link_part = true (Dec 23, 2026): the standard two-part layout. The text carries no link, so it has the whole
             # length for the finding; the queued post gets a second part with LINK_LINE and the study link.
             if 'http' in text:
                 E.append(f'{w}: with link_part = true the text carries no link; the link goes in the second part')
-        elif not text.rstrip().endswith(url):
-            E.append(f'{w}: text must end with the study link {url}')
+        elif not text.rstrip().endswith(p.get('link_url') or url):
+            E.append(f'{w}: text must end with the {"tool" if p.get("link_url") else "study"} link {p.get("link_url") or url}')
         if q.text_length('bluesky', text) > q.LIMITS['bluesky']:
             E.append(f'{w}: text is {q.text_length("bluesky", text)} characters on Bluesky (limit {q.LIMITS["bluesky"]})')
         if xt and q.text_length('x', xt) > q.LIMITS['x']:
@@ -448,6 +451,7 @@ def render_graphic(b, p, url, folder):
 
 LINK_LINE = ("This post comes from a study by The Economic Node. You can read all of it for free, with its data and what it "
              "can't show, here:")
+TOOL_LINK_LINE = "Try it yourself, with the study's data and limits:"   # a tool post (PLAYBOOK 12e)
 
 
 _READS = None
@@ -501,6 +505,19 @@ def has_graphic(p):
     return bool(p.get('chart') or p.get('card'))
 
 
+def tool_link_error(link):
+    """A tool post (PLAYBOOK 12e) links the tool page instead of the study page. The page must be a tool page that the
+    founder approved (product-approvals.json) and that exists in the repository. Returns '' when it does, else why not."""
+    m = re.fullmatch(re.escape(q.SITE) + r'/tools/([a-z0-9-]+)/', link or '')
+    if not m: return f'must be {q.SITE}/tools/<name>/'
+    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    page = f'content/tools/{m.group(1)}.html'
+    if not os.path.isfile(os.path.join(root, page)): return f'points at a tool page that does not exist ({page})'
+    appr = json.load(open(os.path.join(root, 'product-approvals.json'), encoding='utf-8')).get('approved', [])
+    if not any(page in a.get('paths', []) for a in appr): return f'points at {page}, which has no founder approval in product-approvals.json'
+    return ''
+
+
 def write_post(b, p, when, slot, launch, at=None):
     import package as P
     slug = b['slug']
@@ -522,7 +539,7 @@ def write_post(b, p, when, slot, launch, at=None):
     if img:
         L += img
     if p.get('link_part'):
-        L += ['', '[[parts]]', f'text = {P.toml_str(LINK_LINE + chr(10) + chr(10) + url)}']
+        L += ['', '[[parts]]', f'text = {P.toml_str((TOOL_LINK_LINE if p.get("link_url") else LINK_LINE) + chr(10) + chr(10) + (p.get("link_url") or url))}']
     if p.get('x_text'):
         L += ['', '[[variants.x.parts]]', f'text = {P.toml_str(p["x_text"].strip())}'] + [
             x.replace('[[parts.images]]', '[[variants.x.parts.images]]') for x in (img or [])]
@@ -635,7 +652,7 @@ def main(argv):
     sub = ap.add_subparsers(dest='cmd', required=True)
     c = sub.add_parser('check'); c.add_argument('banks', nargs='*')
     stp = sub.add_parser('stamp'); stp.add_argument('banks', nargs='+')
-    qq = sub.add_parser('queue'); qq.add_argument('bank')
+    qq = sub.add_parser('queue'); qq.add_argument('bank'); qq.add_argument('--after', help='first day to consider (YYYY-MM-DD); default launch + 3 (a tool post, PLAYBOOK 12e, goes on the first free day after its tool page is live)')
     fl = sub.add_parser('fill'); fl.add_argument('--days', type=int, default=14); fl.add_argument('--state')
     r = sub.add_parser('release'); r.add_argument('--count', type=int, default=1); r.add_argument('--after'); r.add_argument('--state')
     pl = sub.add_parser('plan'); pl.add_argument('--state')
@@ -660,7 +677,7 @@ def main(argv):
         b = load(a.bank)
         if (errs := check(b)):
             sys.exit('Bank refused:\n  ' + '\n  '.join(errs))
-        for pid, when in queue_initial(b):
+        for pid, when in queue_initial(b, dt.date.fromisoformat(a.after) if a.after else None):
             print(f'queued {pid} for {when}')
         return 0
     if a.cmd == 'fill':
