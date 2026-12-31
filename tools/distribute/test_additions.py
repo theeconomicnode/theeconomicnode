@@ -229,6 +229,8 @@ class DiscoveryTests(unittest.TestCase):
             package.discovery({**st, 'discovery': {'number': '30% → 6.7%', 'sentence': 'S.'}}, 'S. 6.7%')
         with self.assertRaises(SystemExit):        # sentence not on the page
             package.discovery({**st, 'discovery': {'number': '6.7%', 'sentence': 'Other.'}}, 'S. 6.7%')
+        with self.assertRaises(SystemExit):        # a study name is never the bold line (founder, Dec 31, 2026)
+            package.discovery({**st, 'title': 'Repeated bitcoin amounts', 'discovery': {'number': 'Repeated bitcoin amounts', 'sentence': 'S.'}}, 'S.')
         d = package.discovery({**st, 'discovery': {'number': '6.7%', 'sentence': 'S.'}}, 'S. 6.7%')
         parts = package.discovery_parts(st, 'https://theeconomicnode.com/research/s/', {}, d)
         self.assertTrue(parts[0].startswith('6.7%'))
