@@ -1,43 +1,54 @@
 {
  "post": "2026-12-29-bitcoin-fees-weigh-most-on-small-transactions-narrated",
- "post_sha256": "0b300fa7c3d76b2194b00b161b924a10a3b12e2e3f91a7f7ed5007b78f5e750e",
+ "post_sha256": "cb30619cea300b95ac6593bcf9f8a7997c4c1c6f56e6558784c46d2b72b48d72",
+ "round": 1,
+ "reviewed_at": "2026-12-31T13:47:42Z",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-29",
+ "date": "2026-12-31",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "2e506ee7ab4c4f3c1c8c251502139881e83c165381ab41ff23d2361fcf3a3861",
+ "source_sha256": "fe81074d68a864191b6d1521dda841f9f6939ee83c1d8ac25e7e340f89a7cee9",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0353,
+ "reviewed_with": 1,
+ "cost_usd": 0.0166,
  "usage": {
-  "prompt_tokens": 47952,
-  "completion_tokens": 4543,
-  "total_tokens": 52495,
+  "prompt_tokens": 48702,
+  "completion_tokens": 3562,
+  "total_tokens": 52264,
   "prompt_tokens_details": {
-   "cached_tokens": 9583,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 9583,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3971,
+   "reasoning_tokens": 2784,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The description's finding and limit are supported. Its opening lacks the required everyday comparison.",
+ "verdict": "The description's finding and limitation are supported. The opening could be clearer for newcomers.",
  "findings": [
   {
    "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "YouTube, part 1",
+   "problem": "“Its fee pays for room on the blockchain” leaves “blockchain” unexplained for a newcomer.",
+   "fix": "Replace it with: “Its fee pays for room on Bitcoin's public record.”"
+  },
+  {
+   "id": "F2",
    "severity": "minor",
    "rule": 0,
-   "where": "youtube part 1",
-   "problem": "“A Bitcoin transaction moves bitcoin” opens with a definition rather than an everyday comparison or an expectation and its turn.",
-   "fix": "Precede it with: “For letters of the same weight, a stamp costs the same whatever money is inside.”"
+   "where": "YouTube, part 1",
+   "problem": "“A Bitcoin transaction moves bitcoin” does not open with an everyday comparison or an expectation and its turn.",
+   "fix": "Replace the first two sentences with: “Think of a stamp. A Bitcoin fee pays for room on Bitcoin's public record, not for the amount inside.”"
   }
  ],
  "could_not_verify": [
-  "The video, narration and subtitles were not supplied, so their exact wording and the chart's displayed source, units, date and caption cannot be checked."
+  "The supplied text does not include the video itself, so its narration, subtitles, duration, chapters and chart presentation cannot be checked."
  ],
- "responses": {}
+ "responses": {},
+ "stamp": "964fed899c5ad6b50948237caa69a21490bd81884cfbc8cc63e7f31f50abb11b"
 }
