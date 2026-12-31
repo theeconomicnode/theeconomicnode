@@ -1,8 +1,10 @@
-# Daily audit, 2026-12-30
+# Daily audit, 2026-12-31
 
-**Result: 23 problem(s)** (run 2026-12-30T18:07Z)
+**Result: 37 problem(s)** (run 2026-12-31T10:56Z)
 
 ## Workflows failing on main: problem
+- Open escalation for 0 day(s): "Merge Zenodo DOIs from branch zenodo/doi-52851398206" (issue 1557, https://github.com/theeconomicnode/theeconomicnode/issues/1557)
+- Open escalation for 0 day(s): "Merge Zenodo DOIs from branch zenodo/doi-52814707822" (issue 1550, https://github.com/theeconomicnode/theeconomicnode/issues/1550)
 - Open escalation for 0 day(s): "Merge Zenodo DOIs from branch zenodo/doi-52741402116" (issue 1539, https://github.com/theeconomicnode/theeconomicnode/issues/1539)
 - Open escalation for 0 day(s): "Merge Zenodo DOIs from branch zenodo/doi-52740919507" (issue 1538, https://github.com/theeconomicnode/theeconomicnode/issues/1538)
 - Open escalation for 0 day(s): "Merge Zenodo DOIs from branch zenodo/doi-52737103131" (issue 1533, https://github.com/theeconomicnode/theeconomicnode/issues/1533)
@@ -11,6 +13,7 @@
 
 ## Posts and releases, next 7 days: problem
 - Tue Jan 05: no social post and no release queued
+- Wed Jan 06: no social post and no release queued
 
 ## Posts held past their slot: problem
 - 2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-bank-bigger-coins-less: held since 2026-12-30, its slot was 2026-12-27 14:45: not yet re-voiced: not in voice-released.txt. Fix the post, give it a new slot, or move it to distribution/held/
@@ -18,6 +21,7 @@
 ## Posts accepted but not delivered: ok
 
 ## Independent archive copies: problem
+- No Internet Archive copy yet: https://theeconomicnode.com/data/does-anyone-price-in-bitcoin/v1/does-anyone-price-in-bitcoin-v1.6.zip
 - No Internet Archive copy yet: https://theeconomicnode.com/data/small-bitcoin-coins-are-spent-more-often/v2/small-bitcoin-coins-are-spent-more-often-v2.5.zip
 - No Internet Archive copy yet: https://theeconomicnode.com/data/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/v1/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-v1.4.zip
 - No Internet Archive copy yet: https://theeconomicnode.com/data/which-currencies-do-bitcoin-amounts-round-to/v1/which-currencies-do-bitcoin-amounts-round-to-v1.2.zip
@@ -41,7 +45,17 @@
 
 ## DOIs on published studies: ok
 
-## Translations: ok
+## Translations: problem
+- Translation not on the site: /es/work-with-us/sample-standard/ (incomplete (2 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
+- Translation not on the site: /pt/work-with-us/sample-standard/ (incomplete (2 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
+- Translation not on the site: /zh/work-with-us/sample-standard/ (incomplete (2 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
+- Translation not on the site: /ja/work-with-us/sample-standard/ (incomplete (2 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
+- Translation not on the site: /ko/work-with-us/sample-standard/ (incomplete (2 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
+- Translation not on the site: /tr/work-with-us/sample-standard/ (incomplete (2 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
+- Translation not on the site: /vi/work-with-us/sample-standard/ (incomplete (2 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
+- Translation not on the site: /hi/work-with-us/sample-standard/ (incomplete (2 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
+- Translation not on the site: /id/work-with-us/sample-standard/ (incomplete (2 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
+- Translation not on the site: /de/work-with-us/sample-standard/ (incomplete (2 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
 
 ## Notable mentions (weekly mention check): ok
 
