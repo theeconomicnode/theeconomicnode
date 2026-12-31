@@ -361,11 +361,19 @@ def discovery_card(spec):
         size, kind_px, sent, sent_min, cav, foot, mark = (200 if n <= 8 else 150 if n <= 12 else 112 if n <= 16 else 84), 32, 52, 44, 38, 32, 34
     else:
         size, kind_px, sent, sent_min, cav, foot, mark = (150 if n <= 10 else 112 if n <= 16 else 88), 20, 34, 26, 26, 19, 24
+    mt = 72 if phone else 24 if link else 48
+    if n <= 24:   # a short figure or comparison: one line of big type
+        headline = (f'<div data-fit="number" data-axis="x" data-min="{round(size * 0.6)}" style="flex:none;margin-top:{mt}px;font:650 {size}px/1 {SERIF};'
+                    f'color:{INK};letter-spacing:-0.02em;white-space:nowrap;overflow:hidden">{html.escape(spec["number"])}</div>')
+    else:         # a plain finding sentence (founder, Dec 31, 2026): up to two lines, balanced
+        hs = 64 if phone else 50 if link else 54
+        headline = (f'<div data-fit="title" data-min="{round(hs * 0.7)}" style="flex:none;margin-top:{mt}px;font:650 {hs}px/1.1 {SERIF};color:{INK};'
+                    f'letter-spacing:-0.01em;text-wrap:balance;max-height:{round(hs * 1.1 * 2 + 4)}px;overflow:hidden">{html.escape(spec["number"])}</div>')
     body = f'''
 <div style="position:absolute;left:0;top:0;right:0;height:{10 if phone or link else 8}px;background:{BTC_BRAND}"></div>
 <div style="position:absolute;inset:{56 if phone else 38 if link else 48}px {64 if link else 72}px {40 if phone or link else 30}px;display:flex;flex-direction:column">
   <div style="flex:none;font:{700 if link else 600} {kind_px}px/1 {SANS};letter-spacing:.08em;text-transform:uppercase;color:{INK2}">{html.escape(KINDS['research'])} · data discovery</div>
-  <div data-fit="number" data-axis="x" data-min="{round(size * 0.6)}" style="flex:none;margin-top:{72 if phone else 24 if link else 48}px;font:650 {size}px/1 {SERIF};color:{INK};letter-spacing:-0.02em;white-space:nowrap;overflow:hidden">{html.escape(spec['number'])}</div>
+  {headline}
   <div data-fit="text" data-min="{sent_min}" style="flex:1 1 0;min-height:0;overflow:hidden;margin-top:{44 if phone else 18 if link else 30}px;font-size:{sent}px">
     <div style="font:500 1em/{1.28 if link else 1.3} {SANS};color:{INK};text-wrap:balance">{esc(spec["sentence"])}</div>
     <div class="caveat" style="margin-top:{28 if phone else 14 if link else 16}px;font:400 {cav / sent:.4f}em/1.35 {SANS};color:{INK2}">What it doesn't show: {esc(spec['caveat'])}</div>

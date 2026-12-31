@@ -6,7 +6,7 @@
 python3 tools/cards/card.py site static/og/default.png          # site preview card, 1200x630
 python3 tools/cards/card.py chart SPEC.json OUT.png             # chart card, 1200x675, plus OUT.alt.txt
 python3 tools/cards/card.py discovery SPEC.json OUT.png         # big-number card: {number, sentence, caveat, title, version, url}
-# the "number" is the finding's own figure or comparison ("9 in 100, luck gives 3"), never the study name (founder, Dec 31, 2026; package.py refuses a number with no figure)
+# the "number" is the study's most interesting finding: a short figure/comparison (24 characters or fewer) or one plain insight sentence (up to 90 characters, wraps to two lines), never the study name (founder, Dec 31, 2026)
 python3 tools/cards/card.py picture SPEC.json OUT.png           # picture card: the post's own numbers as dots or bars
 ```
 
@@ -109,3 +109,5 @@ and `limit` (the one thing the figures cannot show). Post cards are listed in `d
 picture that readers do not understand is worse than a plain sentence.
 
 `link` with a `takeaway` in the spec draws variant D (founder Dec 28, 2026): the study's question as the big line, the takeaway line (different from the post text), a dark "Read the full study →" button and the full address. The caveat stays in the alt text and the post, not on the picture. Without a takeaway the `link` shape draws the standard discovery layout. In study.json the optional fields `card_question` (the big hook line, spec key `hook`) and `card_takeaway` (about 30 words) feed it; both must exist, otherwise the standard card is drawn. Card text only: published titles and findings are never touched.
+
+A discovery card's headline is checked by `tools/distribute/package.py`: a short figure or one plain insight sentence, never the study name. When a long headline is used the body sentence and limit line under it carry the precise evidence.
