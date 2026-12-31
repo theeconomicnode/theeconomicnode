@@ -67,6 +67,11 @@ class ReaderTests(unittest.TestCase):
         self.assertEqual(R.channel('feedly.com')[1], 'follower')
         self.assertEqual(R.channel(''), ('Direct (typed, bookmarked or unknown)', 'follower'))
         self.assertEqual(R.channel('example.net'), R.OTHER)
+        # TikTok, Instagram, Threads and Facebook are reported on their own, not inside "Other sites" (distribution audit, Dec 31 2026)
+        for name, ch in (('tiktok.com', 'TikTok'), ('tiktok', 'TikTok'), ('l.instagram.com', 'Instagram'), ('instagram', 'Instagram'),
+                         ('threads.net', 'Threads'), ('threads.com', 'Threads'), ('threads', 'Threads'),
+                         ('l.facebook.com', 'Facebook'), ('m.facebook.com', 'Facebook'), ('facebook', 'Facebook')):
+            self.assertEqual(R.channel(name), (ch, 'discovery'), name)
 
     def test_public_counter_without_token(self):
         text = R.run('2027-01-01', '2027-01-31', impact=None, env={}, get=FakeAPI())
