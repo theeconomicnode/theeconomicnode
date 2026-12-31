@@ -1029,6 +1029,121 @@
   },
   {
    "kind": "text",
+   "en": "Old-format change share",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<code>old-format-change-share</code> · version 1, December 31, 2026 · percent",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "In two-output transactions whose inputs all spend legacy single-key (P2PKH) outputs, with change inferred as the single non-round output when exactly one output is an exact multiple of 100,000 sats and at least 100,000: the share of inferred change outputs that are P2PKH, pooled over the weeks of a period.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> share = sum over weeks of (P2PKH inferred change outputs) / sum over weeks of (inferred change outputs)",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Inferred change outputs in R-identified leg2 transactions",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Weekly and by ISO year, 2016-W01 to 2017-W39, 2019-W02 to 2020-W52 and 2023-W01 to 2026-W48, every non-coinbase transaction outside the 1-in-100 discovery sample.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Change is inferred, not observed; covers 6 to 10% of such transactions in 2019-26 and about a quarter in 2016-17; repeated cross-sections, no wallet followed; P2PKH versus non-P2PKH, not SegWit adoption.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>Kepekaan yang diketahui:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "R10: 10,000-sat round rule",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a>",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a>",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Old-format population ratio",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<code>old-format-population-ratio</code> · version 1, December 31, 2026 · ratio",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Mean weekly count of two-output transactions spending only legacy single-key (P2PKH) inputs with an inferred change output (round-amount rule) in 2023-W01 to 2025-W52, divided by the same mean weekly count in 2019-W02 to 2020-W52.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> ratio = (count 2023-W01..2025-W52 / 156 weeks) / (count 2019-W02..2020-W52 / 103 weeks)",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Mean weekly count in 2019-W02 to 2020-W52",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> 2019-W02 to 2020-W52 against 2023-W01 to 2025-W52, every non-coinbase transaction outside the 1-in-100 discovery sample.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> A ratio of weekly rates, not of users or wallets; counts move with demand, batching, fees and the mix of activity; context ratios for all leg2 (0.130) and any legacy input (0.155) are reported beside it.",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>Definisi alternatif:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "all leg2 transactions",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "transactions with any legacy input",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a>",
+   "tr": ""
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a>",
+   "tr": ""
+  },
+  {
+   "kind": "text",
    "en": "Six-confirmation bunching (W)",
    "tr": "Penumpukan enam konfirmasi (W)"
   },
@@ -1175,7 +1290,7 @@
   {
    "kind": "text",
    "en": "<b>Alternative definitions:</b>",
-   "tr": "<b>Definisi alternatif:</b>"
+   "tr": ""
   },
   {
    "kind": "text",
@@ -1385,7 +1500,7 @@
   {
    "kind": "text",
    "en": "<b>Known sensitivities:</b>",
-   "tr": "<b>Kepekaan yang diketahui:</b>"
+   "tr": ""
   },
   {
    "kind": "text",
