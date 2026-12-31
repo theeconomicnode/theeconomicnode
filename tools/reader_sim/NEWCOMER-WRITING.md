@@ -109,6 +109,10 @@ The founder (December 31, 2026, 18:12Z and 18:16Z) approves single words that re
 
 When to ask him: only when one word is the main thing stopping a text (the same word named as a stop phrase in at least three readings or two different texts), after the two fix rounds. One-off stops and phrases ("fee price", "model") are fixed by rewording, not a card. The card is plain: the word, the sentence it sits in, what readers said it means, options (approve as everyday / keep rewording / replace with a plainer word) and a recommendation. His approval goes into the file with the message id, plus a decision-log row. Later texts using an approved word are not held for it.
 
+## Never-generate phrasings (founder, December 31, 2026, 18:26Z)
+
+Phrasings that readers took to mean something false are never approved as words and are kept out of generated text altogether: they live in `tools/reader_sim/never-phrases.json` (coins turned into people, "cost more in fees than they hold" read as lost or worthless, bigger coins read as safer). `writing_tells.py` warns on each, writers and card or post generators read the list before drafting, and a new phrase is added only from a recorded misread, with the plain wording that replaces it. "It depends on context" is settled this way: the word may stay, the misreading sentence does not.
+
 ## Misread triggers (from 16,380 simulated reads, December 23, 2026)
 
 Why: a text can be understood by most readers and still be misread by some. `ledger/READER-READS.jsonl.gz` (research repo) holds 16,380 reads, 2,967 flagged `would_misread` (18% on average). The patterns below are the ones whose texts were misread far more often than that. They are checked before any reader sees a draft (`newcomer_precheck.py` misread triggers; the writer step is `WRITER-PROMPT-ANSWER.md`). People-word and "held back" ideas that seemed likely were measured too and are NOT rules: texts that name holders misread 2%, texts with "hide / held back / pushed" 11%.
