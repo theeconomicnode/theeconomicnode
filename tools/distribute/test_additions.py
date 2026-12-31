@@ -781,12 +781,12 @@ class HeadlineAndWordsTest(unittest.TestCase):
 
     def test_vague_headline_and_record_word_warn(self):
         import check
-        w = check.warn_headline_and_words(self._post("The record shows amounts.", 'Picture card from The Economic Node. A few extra bitcoin amounts sat on round dollar figures. x'))
+        w = check.headline_and_words(self._post("The record shows amounts.", 'Picture card from The Economic Node. A few extra bitcoin amounts sat on round dollar figures. x'))
         self.assertEqual(len(w), 2)
 
     def test_figure_headline_and_blockchain_pass(self):
         import check
-        w = check.warn_headline_and_words(self._post('The blockchain shows amounts.', 'Picture card from The Economic Node. About 3 in 100 amounts sat on round figures. x'))
+        w = check.headline_and_words(self._post('The blockchain shows amounts.', 'Picture card from The Economic Node. About 3 in 100 amounts sat on round figures. x'))
         self.assertEqual(w, [])
 
     def test_vague_picture_card_title_warns_even_with_a_dollar_figure(self):
