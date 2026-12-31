@@ -1,46 +1,46 @@
 {
  "post": "2027-01-04-when-fees-rise-bitcoin-clean-ups-get-smaller-bank-block-space",
- "post_sha256": "2b58136ac37e958428a7c1f9dc12f223bb5299aa5f188d85823f9551dd2dbb69",
- "round": 2,
- "reviewed_at": "2026-12-31T13:16:23Z",
+ "post_sha256": "fac6a993c1a58fc841629f7acddd6443b0916467f0552290d625e7c222f8ce72",
+ "round": 3,
+ "reviewed_at": "2026-12-31T13:24:07Z",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-31",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "87cf28ac652084967a038183b3d68f200ad83a83cd3d19987c06c1702c4c7e4b",
  "source_sent": true,
- "reviewed_with": 3,
- "cost_usd": 0.0201,
+ "reviewed_with": 1,
+ "cost_usd": 0.0344,
  "usage": {
-  "prompt_tokens": 28686,
-  "completion_tokens": 6345,
-  "total_tokens": 35031,
+  "prompt_tokens": 27331,
+  "completion_tokens": 1409,
+  "total_tokens": 28740,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 9583,
+   "cached_tokens": 9583,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5883,
+   "reasoning_tokens": 1176,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The main post is supported, but the image alt text attributes the broad-count figures to too narrow a group.",
+ "verdict": "The finding and its qualification are supported. The post uses an unexplained term for the activity it describes.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 1,
-   "where": "Bluesky and Nostr, part 1 image alt",
-   "problem": "“On our loosest count they took over a third to over a half of the space” refers back to transactions combining coins into one. The broad count also includes transactions with more than one output. The study's own alt text repeats this wording, but its methods describe the broader count.",
-   "fix": "Cut this sentence."
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Transactions shaped like coin merges” does not explain what a coin merge is to a newcomer.",
+   "fix": "Replace the finding sentence with: “Since 2015, transactions turning several coins into one took about a fifth of the space used on Bitcoin.”"
   }
  ],
  "could_not_verify": [
-  "The chart image was not supplied, so its source line, labels and units cannot be checked."
+  "Whether the Bluesky and Nostr chart images retain their source, units, date range and meaningful caption; only their alt text was supplied."
  ],
  "responses": {},
- "stamp": "6f06ab838cd2fdbb217a8555b11bd5e298387c58701c19571ede64a72e9d17f0"
+ "stamp": "7f6497017567c9c345298fee490437cb5f6d51a5aed8182f9eae0f09e1b2e2a4"
 }
