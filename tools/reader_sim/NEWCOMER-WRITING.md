@@ -99,9 +99,9 @@ Two feeds of six search-style titles, 24 simulated newcomers per wording (12 per
 
 **Founder override, December 31, 2026 (replaces the December 26 rule above, no further test asked):** write "blockchain" where the text said "Bitcoin's record" or "public record" in NEW public text (posts, cards, videos, titles, pages written from now on); sent and live texts are not rewritten. Keep it plain: define it once in a clause where a reader needs it, and keep "records show amounts, not people" style limits in the same plain words with "blockchain" in place of "record".
 
-## Post and card headlines lead with the economic point (founder, December 31, 2026)
+## Post and card headlines lead with the most interesting finding (founder, December 31, 2026)
 
-The bold line of a card, and the first line of a post, is the finding in economic terms: what happened to money, price or behaviour, with the study's own figure ("9 in 100 repeated amounts kept their dollar value; luck gives 3"). A study name, a technical observation ("a few extra amounts sat on round numbers") or a method detail is never the bold line; if the headline only makes sense with the study open, it fails. The data is the interesting part and the presentation must say why it matters. `tools/distribute/package.py` already refuses a discovery number with no figure (PR 1565); the rest is judged by the newcomer gate and the review.
+The bold line of a card, and the first line of a post, is the study's most interesting finding, in economic terms where the study has one (what happened to money, price or behaviour) and otherwise the single most interesting thing the data shows (founder: "or just the most interesting finding, you both figure it out"), with the study's own figure ("9 in 100 repeated amounts kept their dollar value; luck gives 3"). A study name, a technical observation ("a few extra amounts sat on round numbers") or a method detail is never the bold line; if the headline only makes sense with the study open, it fails. The data is the interesting part and the presentation must say why it matters. `tools/distribute/package.py` already refuses a discovery number with no figure (PR 1565); the rest is judged by the newcomer gate and the review.
 
 ## Misread triggers (from 16,380 simulated reads, December 23, 2026)
 
