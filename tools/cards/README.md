@@ -6,7 +6,7 @@
 python3 tools/cards/card.py site static/og/default.png          # site preview card, 1200x630
 python3 tools/cards/card.py chart SPEC.json OUT.png             # chart card, 1200x675, plus OUT.alt.txt
 python3 tools/cards/card.py discovery SPEC.json OUT.png         # big-number card: {number, sentence, caveat, title, version, url}
-# the "number" is the finding's own figure or comparison ("9 in 100, luck gives 3"), never the study name (founder, Dec 31, 2026; package.py refuses a number with no figure)
+# the "number" is the study's most interesting finding: a short figure/comparison (24 characters or fewer) or one plain finding sentence (up to 90, wraps to two lines), never the study name (founder, Dec 31, 2026)
 python3 tools/cards/card.py picture SPEC.json OUT.png           # picture card: the post's own numbers as dots or bars
 ```
 

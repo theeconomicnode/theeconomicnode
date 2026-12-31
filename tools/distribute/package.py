@@ -186,11 +186,12 @@ def discovery(st, text):
     if not d.get('number') or not d.get('sentence'):
         sys.exit('study.json needs "discovery": {"number": "21.5% → 6.7%", "sentence": "<one published sentence that says what '
                  'the number is>"}. Every study package carries one standalone data discovery (PLAYBOOK.md 7a).')
-    if not NUM_RE.search(d['number']) or d['number'].strip().lower() in (st.get('title') or '').lower():
+    sentence_headline = len(d['number']) > 24   # a plain finding sentence needs no figure of its own (founder, Dec 31, 2026)
+    if (not sentence_headline and not NUM_RE.search(d['number'])) or d['number'].strip().lower() in (st.get('title') or '').lower():
         sys.exit(f'discovery.number "{d["number"]}" holds no figure: the big bold line of the card is the finding\'s own number or comparison '
                  '(founder, Dec 31, 2026: a study name is never the bold line).')
-    if len(d['number']) > 24:
-        sys.exit('discovery.number is over 24 characters; it is one striking figure or one comparison, not a sentence.')
+    if len(d['number']) > 90:
+        sys.exit('discovery.number is over 90 characters; it is one short figure (24 or fewer) or one plain finding sentence.')
     if text:
         if d['sentence'] not in text:
             sys.exit(f'discovery.sentence "{d["sentence"][:70]}..." is not word for word on the published page.')
