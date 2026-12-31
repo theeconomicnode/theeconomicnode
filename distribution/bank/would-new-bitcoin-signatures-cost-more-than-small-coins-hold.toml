@@ -101,34 +101,3 @@ x_text = """The signature sizes in this Bitcoin model come from drafts and may c
 [[post.claims]]
 claim = """The signature sizes in this Bitcoin model come from drafts and may change. If they do, we will publish a dated revision."""
 support = """What we can't tell: 'The sizes come from draft proposals ... and may change.' What comes next: 'If the draft signature sizes change, we will publish a dated revision.'"""
-
-# Tool post (PLAYBOOK 12e, founder Dec 31, 2026): the explorer built on this study's published coin counts. Posted on the first day
-# with no study release after the tool page is live; link_url sends the second part to the tool page, source stays the study.
-[[post]]
-id = "try-it-yourself"
-type = "implication"
-priority = "high"
-status = "initial"
-link_part = true
-link_url = "https://theeconomicnode.com/tools/bitcoin-dust-and-quantum-signatures/"
-text = """Bitcoin fees go by size. The proof that you may spend a coin would get bigger if Bitcoin protected itself against quantum computers. In a model, tiny coins that cost more in fees than they hold would go from about 1 in 10 to nearly half. Try other fee prices."""
-x_text = """Bitcoin fees go by size. The proof that you may spend a coin would get bigger if Bitcoin protected itself against quantum computers. In a model, tiny coins that cost more in fees than they hold would go from about 1 in 10 to nearly half. Try other fee prices."""
-[post.card]
-kind = "research"
-chart = "bar"
-title = "Coins that cost more to add than they hold, by signature size"
-subtitle = "Share of all Bitcoin coins, one fixed fee price in a model, December 10, 2026"
-x = ["Types in use today", "Lightest new", "Mid-size new", "Large new"]
-unit = "%"
-note = "A coin is not a person. Many coins can have one owner."
-alt = "Bar chart of the share of Bitcoin coins that would cost more to add to a transaction than they hold, in a model with one fixed fee price: about 1 in 10 (8.97%) with the signature types in use in December 2026, 45.93% with the lightest new signature, 51.83% with a mid-size one and 55.46% with a large one."
-[[post.card.series]]
-name = "Share of coins"
-values = [8.97, 45.93, 51.83, 55.46]
-[post.card.source]
-title = "Would new Bitcoin signatures cost more than small coins hold?"
-url = "https://theeconomicnode.com/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/"
-version = "1.1"
-[[post.claims]]
-claim = """In a model, tiny coins that cost more in fees than they hold would go from about 1 in 10 to nearly half if Bitcoin used new signatures built to resist quantum computers."""
-support = """Finding in one sentence: 'In a model with one fixed fee price, the lightest new signature would make nearly half of Bitcoin's coins, all tiny, cost more in fees than they hold.' In 30 seconds: 'Without it, about 1 in 10 would.' Bitcoin fees go by size (study text: a signature adds weight to a transaction)."""
