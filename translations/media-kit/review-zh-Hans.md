@@ -367,3 +367,34 @@ Only after the fixes below. One study’s link adds a different study’s findin
   Proposed fix: 比特币金额恰好是 0.0001 比特币的整数倍时，计为整额。
 - **F166** (major, segment 204): “比特币按 0.0001 的步长计算” does not tell a standalone reader what qualifies as a round bitcoin amount for the comparison.  
   Proposed fix: 比特币金额恰好是 0.0001 比特币的整数倍时，计为整额。
+
+## Minimal-diff review, 2026-12-29
+
+Segments [12, 13, 14, 15, 16, 17, 19, 20, 22, 23, 25, 26, 113, 115, 200] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The main issues are wording that makes paired amounts sound like identical amounts or payments, obscures what was compared across price swings, or changes the scope of a numerical claim.
+
+- **F167** (major, segment 14): “重复出现的比特币金额” makes the standalone heading sound as though the same numerical amounts reappeared. The amounts were paired because the same address received them, not because they were already equal.  
+  Proposed fix: 同一比特币地址先后收到的金额
+- **F168** (major, segment 16): “在价格波动后更常保持美元价值” puts the observation after the price swing and can sound like a single amount retaining its value. The finding compares two amounts across the swing, in dollars and in bitcoin.  
+  Proposed fix: <b>发现。</b> 对同一比特币地址在价格波动前后收到的两笔金额，2024–26 年按美元计值相符的情况比 2011–15 年更常见，按比特币数额相符的情况则更少见。
+- **F169** (major, segment 17): “没有说明的事项” sounds like a list of topics the study did not discuss, rather than a limit on what the finding shows. “以美元思考” is also too literal to convey that the limitation concerns the unit people use when thinking about amounts.  
+  Proposed fix: <b>这一发现不能说明什么。</b> 两笔金额按美元计值相符，并不表明有人在心里用美元来衡量金额。
+- **F170** (major, segment 19): “在价格大幅波动后保持美元价值” makes the alt text sound as though amounts retained their value after the swing. The chart compares the dollar values of two amounts received on either side of the swing.  
+  Proposed fix: 同一比特币地址在价格大幅波动前后收到的两笔金额，按美元计值相符的情况随时间变得更常见。每 100 对金额中，按美元计值相符的对数比仅凭偶然预期的多：2011–15 年约 0.2 对，2016–20 年 1.8 对，2021–23 年 2.9 对，2024–26 年 5.8 对。虚线标在每 100 对多出 1 对的位置，这是事先认定有实际意义的最小差值。
+- **F171** (major, segment 20): “在两笔之间价格大幅波动的重复比特币金额中” leaves a standalone reader to work out what was paired and can imply the bitcoin amounts were already identical.  
+  Proposed fix: 把同一比特币地址在价格大幅波动前后收到的两笔金额视为一对。2024–26 年，每 100 对中，按美元计值相符的比仅凭偶然预期的多约 6 对。
+- **F172** (major, segment 22): “在价格大幅波动后比特币数量保持不变” suggests that a quantity stayed unchanged after the swing. The chart counts pairs whose two amounts matched in bitcoin across the swing.  
+  Proposed fix: 同一比特币地址在价格大幅波动前后收到的两笔金额，按比特币数额相符的情况随时间变得更少见。每 100 对金额中，按比特币数额相符的对数比仅凭偶然预期的多：2011–15 年约 43 对，2016–20 年 29 对，2021–23 年 22 对，2024–26 年 18 对。
+- **F173** (major, segment 23): “重复比特币金额” can suggest the amounts already matched in bitcoin, making “比特币数量保持不变” sound like a condition of inclusion rather than the measured outcome.  
+  Proposed fix: 把同一比特币地址在价格大幅波动前后收到的两笔金额视为一对。每 100 对中，按比特币数额相符的，2011–15 年比仅凭偶然预期的多约 43 对，2024–26 年多 18 对。
+- **F174** (major, segment 25): “两次收款” implies payments rather than two amounts received by an address. “每 100 笔第二笔金额中” also obscures that exactly one second amount is evaluated per pair.  
+  Proposed fix: 2024–26 年，与比特币价格在同一地址收到两笔金额之间上涨 20–30% 的情况相比，价格翻倍时，每 100 对金额中，第二笔无论按比特币还是按美元计都与第一笔不相符的，多约 20 对。价格减半时则多约 24 对，但这一结果只基于 62 对金额。这些是直接计算出的比例，未与仅凭偶然预期的比例比较。
+- **F175** (major, segment 26): “落在两个范围之外的金额多于 20–30% 波动之后” grammatically compares amounts with a time, rather than comparing how often amounts fell outside both ranges after different price moves.  
+  Proposed fix: 2024–26 年，与价格波动 20–30% 的情况相比，价格翻倍或减半后，有更多金额同时落在按比特币计和按美元计的两个匹配范围之外；无论价格上涨还是下跌，都是如此。只有 62 对金额的两笔之间出现了价格减半。
+- **F176** (critical, segment 113): “10,000 美元以下” can include exactly 10,000 dollars, which “under $10,000” excludes. “附近金额” also obscures that the comparison is with numerically similar amounts.  
+  Proposed fix: 自 2020 年以来，在每一年低于 10,000 美元的比特币金额中，按美元计的整额比数值相近的其他金额更常见；按欧元计的整额相对于数值相近的其他金额，多出的幅度则小得多。
+- **F177** (critical, segment 115): “各自至少有一个虚构汇率得出的结果不低于实际结果” commits to the weaker reading of “did not beat theirs”: that the yuan and yen failed to beat at least one rate each. The English does not explicitly say whether they failed to beat any rate or merely failed to beat all 16.  
+  Proposed fix: 人民币和日元的实际结果没有超过各自用虚构汇率得出的结果，英镑的实际结果则低于用其虚构汇率得出的结果。
+- **F178** (critical, segment 200): “已经存在的比特币中，一年内被花费的比例” can be read as the share of existing bitcoin moved at least once. The English instead puts the amount spent over the year in the numerator and the amount of bitcoin already in existence in the denominator. “统计的是币” does not make that distinction clear on its own.  
+  Proposed fix: 以已有的比特币总量为分母，一年中被花费（指被转移，不一定是付给了某人）的比特币数额所占的比例，2023–25 年低于 2016–17 年。币处于未花费状态的时间更长，可能是部分原因。统计对象是币，也就是一份份独立的比特币。

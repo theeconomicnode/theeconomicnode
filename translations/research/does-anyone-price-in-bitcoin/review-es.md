@@ -110,3 +110,11 @@ Only after the fixes below. The description changes the cutoff for fixing the pr
   Proposed fix: <b>Entre los importes grandes, el 10.9 % eran múltiplos del incremento mayor en bitcoin y el 0.4 % eran redondos en dólares</b>
 - **F44** (major, segment 307): “La historia de Bitcoin con precio” does not clearly identify the scope as the period for which bitcoin price data are available.  
   Proposed fix: durante todo el período con datos de precios de bitcoin (de agosto de 2010 a diciembre de 2026)
+
+## Minimal-diff review, 2026-12-29
+
+Segments [67] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 67 is faithful enough to publish as a labelled translation.
+
+None.

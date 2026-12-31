@@ -200,3 +200,11 @@ Only after the fixes below. The translation obscures two central excess-count re
   Proposed fix: 2023’ten Kasım 2026’ya kadar 10.000 $ altındaki Bitcoin tutarlarını gösteren nokta grafiği. Kontrol amacıyla her para birimi için 16 varsayımsal döviz kuru kullanılarak test tekrarlandı. Euro için her 100 tutarda görülen 0,19’luk fazlalık, euroya ait 16 varsayımsal kurun her biriyle elde edilen fazlalıktan daha büyüktü. Yuan ve yen için bulunan değerler, kendi varsayımsal kurlarıyla elde edilen değerlerin tümünü aşmadı; sterlin için bulunan değer ise kendi varsayımsal kurlarıyla elde edilen değerlerin altında kaldı.
 - **F89** (major, segment 368): “hangi parayla saydığı” sounds like counting money rather than using a currency to reckon values. “hangi ulusal birimlerde” also leaves the monetary meaning of “units” unclear.  
   Proposed fix: İnsanların değerleri hangi para birimi cinsinden hesapladığı, para iktisadının temelindeki hesap birimi sorusudur. Bitcoin’in herkese açık kaydı, kimsenin kimliğini bilmeden bazı tutarların hangi ulusal para birimleri cinsinden belirlenmiş olabileceğine dair ipuçları aramamıza olanak verir.
+
+## Minimal-diff review, 2026-12-29
+
+Segments [103] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 103 is faithful enough to publish as a labelled translation.
+
+None.

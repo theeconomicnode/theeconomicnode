@@ -1,8 +1,8 @@
 {
  "page": "/glossary/",
  "lang": "id",
- "translation_sha256": "0ae6b4af059a0c1580c5b94e19c7692cfa7af3d690ad3e5db654db06fa8545e1",
- "source_sha256": "443f740c2ce88122dbe2c4b154c557ed13e11165f30bc0458457764c1ebdadec",
+ "translation_sha256": "70d649c77d8da31ab0e42ed9515eec656a96bddb3956a5073c534bf390f89a78",
+ "source_sha256": "5cd46704caecf6b4117688ff9d5247257f2c9b0744b91f9c79686018698addf4",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -1169,6 +1169,86 @@
    "problem": "The category label “Pembelanjaan” suggests purchases rather than coin movements and should match the topic filter.",
    "fix": "Replace “Pembelanjaan” with “Pemindahan koin bitcoin”.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F154",
+   "severity": "critical",
+   "segment": 180,
+   "problem": "“Mempertahankan nilai dolar AS dan jumlah bitcoin” reads as if the same repeated amounts stayed stable in both units. The heading names two separate proportions, each measured against its own chance level.",
+   "fix": "Replace the heading text before the link with: “Jumlah bitcoin yang berulang saat harga bergejolak: selisih dari tingkat kebetulan untuk proporsi pasangan dengan nilai dolar AS yang stabil dan, secara terpisah, untuk proporsi pasangan dengan jumlah bitcoin yang stabil”.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F155",
+   "severity": "critical",
+   "segment": 181,
+   "problem": "The link label repeats “mempertahankan nilai dolar AS dan jumlah bitcoin”, making the two measures sound like one joint condition.",
+   "fix": "Tautan ke Jumlah bitcoin yang berulang saat harga bergejolak: selisih dari tingkat kebetulan untuk proporsi pasangan dengan nilai dolar AS yang stabil dan, secara terpisah, untuk proporsi pasangan dengan jumlah bitcoin yang stabil",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F156",
+   "severity": "critical",
+   "segment": 183,
+   "problem": "“4 sampai 500 output yang dihitung di atas 1.000 sats” does not clearly attach the sats threshold to each output’s amount. “Pasangan output berurutan yang dihitung dengan harga” can also read as pairs calculated using the price, rather than pairs formed from successive counted outputs and then selected by the price change between them.",
+   "fix": "Untuk rangkaian output berulang ke script penerima yang sama (4 sampai 500 output yang dihitung, masing-masing dengan jumlah lebih dari 1.000 sats; output tersebut berjarak sedikitnya tujuh hari menurut aturan bergulir dan jumlah dalam sats hampir tidak berubah ketika harga tenang: median perubahan logaritmik absolut paling banyak 0,02 pada sedikitnya dua pasangan dengan perubahan harga di bawah 5%), pasangkan setiap output yang dihitung dengan output berikutnya yang juga dihitung. Pilih pasangan yang dari output pertama ke output kedua harga penutupan harian BTC/USD-nya naik 20% atau lebih atau turun 16,67% atau lebih (|Δlog p| ≥ log 1,2).",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F157",
+   "severity": "critical",
+   "segment": 185,
+   "problem": "The opening repeats “output yang dihitung di atas 1.000 sats” and “pasangan output berurutan yang dihitung dengan harga”, obscuring what the sats threshold applies to and which outputs are paired before the price filter is applied.",
+   "fix": "Replace the opening through “(‖Δlog p‖ ≥ log 1,2)” with the corrected opening in segment 183, retaining the single absolute-value bars in the expression.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F158",
+   "severity": "critical",
+   "segment": 185,
+   "problem": "“Tetap dalam rentang 0,5%” and “tetap dalam rentang 2%” do not clearly say that these are maximum changes between the two outputs, not ranges for the amounts or values themselves.",
+   "fix": "Sisi bitcoin: proporsi pasangan tersebut yang besarnya perubahan jumlah dalam sats paling banyak 0,5%. Sisi dolar: dari pasangan yang tersisa, proporsi yang besarnya perubahan nilai dalam USD paling banyak 2%.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F159",
+   "severity": "critical",
+   "segment": 185,
+   "problem": "“Semua perubahan sebesar ini” can imply identical price changes rather than one bucket for all changes meeting the threshold. “Inilah tingkat kebetulan” can point to that bucket instead of the average across permutations, and “pasangan perubahan” does not identify the output pairs to which the percentage-point differences refer.",
+   "fix": "Kurangi setiap proporsi teramati dengan rata-rata proporsi yang sama dari 100 permutasi, yaitu tingkat kebetulan untuk proporsi tersebut. Dalam tiap permutasi, acak perubahan harga antarpasangan dalam strata yang sama menurut tahun kalender, usia rangkaian, jeda waktu antar-output, dan kategori besarnya perubahan harga (semua perubahan harga yang memenuhi ambang tadi masuk dalam satu kategori). Nyatakan selisihnya dalam poin persentase untuk pasangan output yang memenuhi ambang perubahan harga tersebut.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F160",
+   "severity": "major",
+   "segment": 187,
+   "problem": "The protected inline formula was altered: “porsi”, “rerata_perm”, “harga” and the localized decimal separators replace text and notation that must remain unchanged inside the code element.",
+   "fix": "<code class=\"f\">share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δlog price| ≥ log 1.2 (sats band checked first)</code>",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F161",
+   "severity": "critical",
+   "segment": 189,
+   "problem": "“Jumlah yang tidak diubah oleh apa pun” reads as a claim that nothing acted on the amounts. The limitation is observational: the bitcoin side includes amounts that did not change.",
+   "fix": "Replace the final clause with: “dan sisi bitcoin mencakup jumlah dalam bitcoin yang tidak berubah”.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F162",
+   "severity": "major",
+   "segment": 191,
+   "problem": "In the standalone linked title, “apakah nilai dolar AS-nya cocok?” can ask whether a dollar value is suitable, rather than whether the two receipts have the same dollar value.",
+   "fix": "Keep the linked English title and replace the bracketed translation with “[Satu alamat menerima bitcoin dua kali: apakah nilai keduanya dalam dolar AS sama?]”.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F163",
+   "severity": "major",
+   "segment": 335,
+   "problem": "“Pembelanjaan multisig” can read as purchases made with multisig. The English refers to coins being spent in the technical sense, not necessarily used to make a payment.",
+   "fix": "Replace the clause before the comma with: “Taproot dapat menyembunyikan penggunaan multisig saat koin dibelanjakan”.",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -1328,7 +1408,17 @@
   "F150": "rejected: segment 500: the link label repeats the heading of segment 499 word for word; answered with the finding on segment 499 (the site-wide term for \"ruled out\" is \"dikesampingkan\").",
   "F151": "fixed: segment 504: the unresolved case now says the data could not settle the question (\"tidak dapat menjawab pertanyaan itu\"), not that it gave a tentative answer; \"dikesampingkan\" is kept as the site-wide term for \"ruled out\" (the proposed \"disingkirkan oleh data\" would give one outcome two names)",
   "F152": "fixed: segment 506: \"tidak dapat memastikannya\" (could not confirm) replaced with \"tidak dapat mengatakannya\", the glossary form for \"we cannot tell / say\"",
-  "F153": "rejected: segment 541: category label \"Pembelanjaan\" is the glossary word for the English \"Spending\" and has to match the topic filter and every other entry of the category; same answer as the finding on segment 27."
+  "F153": "rejected: segment 541: category label \"Pembelanjaan\" is the glossary word for the English \"Spending\" and has to match the topic filter and every other entry of the category; same answer as the finding on segment 27.",
+  "F154": "fixed: wording changed on this page and wherever the same line appears",
+  "F155": "fixed: wording changed on this page and wherever the same line appears",
+  "F156": "fixed: wording changed on this page and wherever the same line appears",
+  "F157": "fixed: wording changed on this page and wherever the same line appears",
+  "F158": "fixed: wording changed on this page and wherever the same line appears",
+  "F159": "fixed: wording changed on this page and wherever the same line appears",
+  "F160": "fixed: wording changed on this page and wherever the same line appears",
+  "F161": "fixed: wording changed on this page and wherever the same line appears",
+  "F162": "fixed: wording changed on this page and wherever the same line appears",
+  "F163": "fixed: wording changed on this page and wherever the same line appears"
  },
  "carried_over": [
   {
@@ -1484,6 +1574,58 @@
     321
    ],
    "reason": "fixes for findings of the Dec 28, 2026 review of changed lines collected on PR 1413 (one review round)",
+   "numbers_kept": true,
+   "delta_reviewed": "2026-12-29"
+  },
+  {
+   "from_translation_sha256": "0ae6b4af059a0c1580c5b94e19c7692cfa7af3d690ad3e5db654db06fa8545e1",
+   "date": "2026-12-29",
+   "segments": 11,
+   "delta": [
+    11,
+    180,
+    181,
+    182,
+    183,
+    185,
+    187,
+    189,
+    191,
+    193,
+    335
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "b527b31b6a4e8eddfaf6072d0c85971875a1d557ac27e5cab1e42d306429c139",
+   "date": "2026-12-30",
+   "segments": 8,
+   "delta": [
+    180,
+    181,
+    183,
+    185,
+    187,
+    189,
+    191,
+    364
+   ],
+   "reason": "review findings on the release 13 lines answered"
+  },
+  {
+   "from_translation_sha256": "493ca6ae5c29eb3eaad68c14b9ec6692a16bcbc48ffd023e29d8d2adf64b0af7",
+   "date": "2026-12-30",
+   "segments": 5,
+   "delta": [
+    102,
+    164,
+    327,
+    485,
+    635
+   ],
+   "reason": "fix wording: bigger coins were spent more OFTEN, not a larger amount (bracketed study title)",
    "numbers_kept": true
   }
  ],
@@ -1498,7 +1640,7 @@
   "cbeae5d2c6a6",
   "7304f159fa73",
   "596f815f4d0f",
-  "e6e7ac64b276",
+  "205bb69a84b1",
   "e2344b9f846a",
   "c6a30f39f5a5",
   "1a7bc6b3addd",
@@ -1667,6 +1809,20 @@
   "58924cd37500",
   "7c98a9b5f0e3",
   "612f801fb678",
+  "78dbe6dd5016",
+  "c9536221082f",
+  "5c93c8305aa5",
+  "ff6d9495b901",
+  "a29a14ad7ef1",
+  "b2ee0947b933",
+  "c6908c8f525e",
+  "05b56bbf6f54",
+  "ddf7f22a04ea",
+  "1da0aa0f9dd2",
+  "8de865df05e0",
+  "214d33bfd8d0",
+  "7c98a9b5f0e3",
+  "4b6c4ec9d820",
   "ed62ea28414a",
   "b2d79cd4c3cb",
   "71a5bae649d8",
@@ -2254,6 +2410,39 @@
     "F151",
     "F152",
     "F153"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    11,
+    180,
+    181,
+    182,
+    183,
+    185,
+    187,
+    189,
+    191,
+    193,
+    335
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14382,
+   "tokens_out": 5115,
+   "cost_usd": 0.04,
+   "verdict": "Only after the fixes below. The revised entries need to distinguish the two measures, make the pair-selection and percentage thresholds unambiguous, and preserve the inline formula.",
+   "findings": [
+    "F154",
+    "F155",
+    "F156",
+    "F157",
+    "F158",
+    "F159",
+    "F160",
+    "F161",
+    "F162",
+    "F163"
    ]
   }
  ]

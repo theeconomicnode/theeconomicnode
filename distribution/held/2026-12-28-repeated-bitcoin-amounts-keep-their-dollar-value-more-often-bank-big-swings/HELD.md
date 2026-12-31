@@ -1,9 +1,7 @@
-# Held Dec 28, 2026
+# Held Dec 29 2026: valid major finding not yet fixed
 
-Reserve post from the bank (big swings), planned for January 4, 2027. Not sent.
+The reviewer's fix was tried and read by six newcomers; every wording tried failed the newcomer read (1 to 3 of 6, with misreads). Two fix rounds are the cap, so the post waits for a new idea for the wording. Held, not deleted; its slot is Jan 4 to Jan 9. When a wording passes the read and the review, git mv it back to distribution/queue and rename post.toml.held to post.toml.
 
-- Outside review, Dec 28 03:52Z: one critical. "20–30% price swings" also covers falls of 20–30%, while the study's smaller-fall comparison covers falls of about 17–23%.
-- Reworded with the reviewer's fix ("when the price had moved less in between"); newcomer read 6 of 6.
-- Outside review of the reworded post, Dec 28: two criticals. "Moved less" covers smaller moves in general, not the specific smaller swings the study compared; and in the picture description "After the price halved, about 24 more" reads as if it were compared with a 20–30% rise.
-
-Two fix rounds are used (round cap). Needs a wording that names the compared swings exactly (rises of 20–30%, falls of about 17–23%) and still passes the newcomer read, plus a picture description that names the benchmark for the halving figure; then the chain again.
+Open majors:
+- Bluesky, Nostr and X, part 1: The posts give the comparison after the price “doubled or halved” without a limit. Only 62 pairs followed a halving or greater fall, which matters to interpreting that half of the comparison. Reviewer's fix: Shorten the opening if needed and add: “Only 62 pairs followed a halving.”
+- Bluesky, Nostr and X, part 1 image alt: “After the price halved, about 24 more” does not name the comparison. The preceding sentence names a 20–30% rise, but the 24 is relative to smaller falls. Reviewer's fix: Replace that sentence with: “After the price halved, about 24 more than after smaller falls, from only 62 pairs.”

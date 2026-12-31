@@ -20,4 +20,5 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install --quiet pyarrow
+      - run: python3 tools/scoreboard.py --check  # the track record page matches scoreboard.json
       - run: python3 build.py --check

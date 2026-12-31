@@ -61,6 +61,37 @@ class ReuseTests(unittest.TestCase):
         self.assertEqual(m['n'], 'outputs')                    # not the other file's meaning
         self.assertNotIn('label', m)
 
+    def test_main_tables_in_a_subfolder(self):
+        """The fees study offers its main tables, not only the price index, each explained by its own folder's README (Dec 30, 2026)."""
+        slug, root = 'bitcoin-fees-weigh-most-on-small-transactions', os.path.dirname(HERE)
+        files = reuse.data_tables(root, slug)
+        self.assertEqual(files[0], 'p008/econ_fees.csv'); self.assertEqual(reuse.download_files(root, slug), files)
+        rd = reuse.file_readme(root, slug, files[0])
+        cols = reuse.csv_rows(os.path.join(root, 'studies', slug, 'data', files[0]))[0]
+        self.assertEqual(set(reuse.column_meanings(rd, files[0].split('/')[-1], cols)), set(cols))
+        self.assertIn('One row per UTC day', reuse.file_note(rd, files[1])); self.assertIn('consumer price index', reuse.file_note(reuse.file_readme(root, slug, files[2]), files[2]))
+
+    def test_section_ends_at_the_next_heading_of_its_level(self):
+        t = '## a.csv\n\none\n\n### detail\n\ntwo\n\n### b.csv\n\nthree\n\n## c\n\nfour\n'
+        self.assertIn('two', reuse.readme_section(t, 'a.csv')); self.assertNotIn('four', reuse.readme_section(t, 'a.csv'))
+        self.assertEqual(reuse.readme_section(t, 'x/b.csv').strip(), 'three'); self.assertEqual(reuse.readme_section(t, 'zz.csv'), '')
+
+    def test_a_note_shared_by_several_files(self):
+        self.assertEqual(reuse.file_note('- `a.csv`, `a.json`: recorded amounts, by day\n- `b.csv`: other\n', 'a.csv'), 'recorded amounts, by day')
+
+    def test_rerun_guide_downloads_every_code_file_it_needs(self):
+        """The guide's script stopped on a missing standalone.py (Dec 30, 2026): each code file it runs may import only files it downloads."""
+        import re
+        root = os.path.dirname(HERE)
+        text = open(os.path.join(root, 'content', 'methods-notes', 'how-to-reproduce-a-study.html'), encoding='utf-8').read()
+        slug = re.search(r'research/([a-z0-9-]+)', re.search(r'<pre>.*?</pre>', text, re.S).group(0)).group(1)
+        code = os.path.join(root, 'studies', slug, 'code'); got = set(re.findall(r'([\w-]+)\.py', text))
+        for f in sorted(got):
+            p = os.path.join(code, f + '.py')
+            if os.path.isfile(p):
+                for m in re.findall(r'^\s*(?:import|from)\s+([\w]+)', open(p, encoding='utf-8').read(), re.M):
+                    if os.path.isfile(os.path.join(code, m + '.py')): self.assertIn(m, got, f'{f}.py needs {m}.py')
+
     def test_data_package(self):
         with tempfile.TemporaryDirectory() as root:
             reg = study(root)
@@ -156,6 +187,39 @@ class ReuseTests(unittest.TestCase):
             types = [i['tags'][0] for i in feed['items']]
             self.assertIn('release', types); self.assertIn('correction', types)
             self.assertIn('<feed xmlns="http://www.w3.org/2005/Atom">', atom); self.assertIn('Fixed z.', atom)
+
+
+class PackedTables(unittest.TestCase):
+    """Studies that keep their tables packed or in a subfolder (#6, F17) get the same download and mirrors as the others."""
+    def test_one_rule_for_download_archive_and_mirrors(self):
+        import gzip, zipfile
+        sys.path.insert(0, os.path.join(HERE, 'distribute'))
+        import corpus, datasets
+        with tempfile.TemporaryDirectory() as root:
+            reg = study(root); e = reg['studies'][0]
+            d = os.path.join(root, 'studies', 's', 'data')
+            self.assertEqual(reuse.download_files(root, 's'), ['t.csv'])
+            os.remove(os.path.join(d, 't.csv')); os.makedirs(os.path.join(d, 'postrun'))
+            with open(os.path.join(d, 'result.json'), 'w') as f: f.write('{}')
+            top = [f for f in os.listdir(d) if f.endswith('.csv')]
+            for f in top: os.remove(os.path.join(d, f))
+            self.assertEqual(reuse.download_files(root, 's'), [])      # JSON only: no download, so nothing links to one
+            with open(os.path.join(d, 'postrun', 'm.csv'), 'w') as f: f.write('# count-columns: n\nmonth,n\n2015-01,4\n')
+            with gzip.open(os.path.join(d, 'x.csv.gz'), 'wt') as f: f.write('day,n\n2020-01-01,1\n2020-01-02,2\n')
+            files = reuse.download_files(root, 's')
+            self.assertEqual([f for f in files if 'csv' in f], ['postrun/m.csv', 'x.csv.gz'])
+            dist = os.path.join(root, 'dist'); top = corpus.data_api(root, SITE, reg, dist)
+            sj = json.load(open(os.path.join(root, 'studies/s/study.json')))
+            z = os.path.join(dist, reuse.download_url(SITE, e, sj)[len(SITE['base_url']) + 1:])
+            with zipfile.ZipFile(z) as f:
+                self.assertEqual(sorted(f.namelist()).count('README.md'), 1)
+                self.assertTrue(set(files) <= set(f.namelist()))
+            self.assertEqual(top['studies'], [])      # no endpoints promised that do not exist
+            out = os.path.join(root, 'm')
+            self.assertEqual(datasets.folder(root, e, out), ['m.csv', 'x.csv'])
+            with open(os.path.join(out, 'x.csv')) as f: self.assertEqual(f.readline(), 'day,n\n')
+            card = open(os.path.join(out, 'README.md')).read()
+            self.assertIn('`m.csv`: 1 rows. Columns: month, n.', card); self.assertIn('`x.csv`: 2 rows. Columns: day, n.', card)
 
 
 class NotebookTests(unittest.TestCase):

@@ -2,6 +2,7 @@
 import os
 import sys
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(__file__))
 import privacy_check as pc  # noqa: E402
@@ -36,6 +37,11 @@ class PrivacyCheck(unittest.TestCase):
     def test_exempt_files(self):
         self.assertFalse(self.text('osuser', 'tools/release_check.py'))
         self.assertFalse(self.text('10.0.0.12', 'tools/distribute/test_distribute.py'))
+
+    def test_links_refused(self):
+        listing = b'120000 abc 0\tstudies/x/page.html\x00100644 abc 0\tbuild.py\x00'
+        with mock.patch.object(pc.subprocess, 'run', return_value=mock.Mock(stdout=listing)):
+            self.assertEqual(len(pc.links(['studies/x/page.html', 'build.py'])), 1)
 
 
 if __name__ == '__main__':

@@ -10,6 +10,7 @@ interactions over its platforms, and lists at most --max candidates that:
   - were sent 60 to 90 days ago, are study posts (launch thread, discovery post or a content-bank post) and carried a
     chart or card;
   - did clearly well: at least MIN_INTERACTIONS and in the top quarter of the posts sent in the window;
+  - were never deleted (retracted/ in the state folder), and have numbers (missing is not zero);
   - have no reshare yet (no bank post with reshare_of naming them).
 It prints what an agent needs to write the reshare into the study's bank: a NEW post (not the old text reworded: the
 bank check refuses more than 50% word overlap), with a chart, reshare_of = the original, status reserve. Then
@@ -52,10 +53,15 @@ def already(banks):
     return {(b['slug'], p['reshare_of']) for b in banks for p in b.get('post', []) if p.get('reshare_of')}
 
 
-def candidates(snapshot, banks, today, limit=1):
+def withdrawn(state):
+    root = os.path.join(state, 'retracted')
+    return set(os.listdir(root)) if os.path.isdir(root) else set()
+
+
+def candidates(snapshot, banks, today, limit=1, gone=()):
     by = {}
     for r in snapshot:
-        if 'counts' not in r:
+        if not r.get('counts') or r['post'] in gone:
             continue
         sent = dt.datetime.fromisoformat(r['scheduled']).date()
         e = by.setdefault(r['post'], {'post': r['post'], 'sent': sent, 'score': 0, 'urls': [], 'labels': r.get('labels', {})})
@@ -86,7 +92,7 @@ def main(argv):
     ap.add_argument('--max', type=int, default=1)
     a = ap.parse_args(argv)
     today = dt.date.fromisoformat(a.today) if a.today else dt.date.today()
-    cands = candidates(latest_snapshot(a.state), B.all_banks(), today, a.max)
+    cands = candidates(latest_snapshot(a.state), B.all_banks(), today, a.max, withdrawn(a.state))
     if not cands:
         print(f'No reshare candidate today (posts {AGE_MIN}-{AGE_MAX} days old, top quarter, at least {MIN_INTERACTIONS} interactions).')
         return 0

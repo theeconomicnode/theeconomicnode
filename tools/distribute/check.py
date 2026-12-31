@@ -347,7 +347,7 @@ def check_media(media_dir=None):
             if st.get('shorts'):
                 sys.path.insert(0, os.path.join(q.ROOT, 'tools', 'media'))
                 import shorts as SH
-                sj, page = SH.load(sd); SH.scripts(sj, page)
+                sj, page = SH.load(sd); SH.scripts(sj, page, SH.angles_of(slug))
         except SystemExit as e:
             (E if _bank.upcoming(slug) else N).append(f'distribution/media/{name}: {e}')
     return E, N
@@ -387,15 +387,15 @@ def _unread(post):
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'reader_sim')); sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
     import short_items as si, comprehension_gate as cg
     recs, out, seen = cg.load_records(), [], set()
-    texts = [pt.get('text') for pl in post.platforms for pt in post.parts(pl)]
+    texts = [('post', pt.get('text')) for pl in post.platforms for pt in post.parts(pl)]
     vj = os.path.join(q.QUEUE, post.id, 'video.json')
     if os.path.isfile(vj):
-        d = json.load(open(vj, encoding='utf-8')); texts += [d.get('title')] + [s.get('caption') for s in d.get('slides') or []]
-    for t in texts:
+        d = json.load(open(vj, encoding='utf-8')); texts += [('media_text', t) for t in [d.get('title')] + [s.get('caption') for s in d.get('slides') or []]]
+    for kind, t in texts:
         c = si.post_text(t)
-        if len(c) < 3 or si.sha(c) in seen: continue
-        seen.add(si.sha(c))
-        if not cg.record_ok(recs.get(si.sha(c)) or {'passed': False}): out.append(c[:70])
+        if len(c) < 3 or (kind, si.sha(c)) in seen: continue
+        seen.add((kind, si.sha(c)))
+        if not cg.record_ok(recs.get(si.sha(c)), kind): out.append(c[:70])
     return out
 
 
@@ -403,6 +403,27 @@ def comprehension_block(post):
     """Founder, Dec 21, 2026: a post or video cannot be released for sending until six simulated newcomers have read its words."""
     u = _unread(post)
     return [f'released for sending, but {len(u)} text(s) have no passing newcomer reading (tools/comprehension_gate.py; reader_sim/NEWCOMER-WRITING.md): ' + '; '.join(u[:3])] if u else []
+
+
+def bank_floor_block(post):
+    """A supporting (content bank) post is optional, so it needs more than "nobody misread it": at least bank.READER_FLOOR of
+    its 6 newcomers must have said each text back. One below that is dropped (moved to distribution/held/), not rewritten
+    (founder, Dec 30, 2026). Launches, discovery posts, videos and page texts keep their own standards."""
+    import bank
+    if not bank.is_bank_post(post):
+        return []
+    low = [(t, n) for t, n in ((pt.get('text'), bank.readers_ok(pt.get('text'))) for pl in post.platforms for pt in post.parts(pl))
+           if n is not None and n < bank.READER_FLOOR]
+    return ([f'supporting post misread, or said back by fewer than {bank.READER_FLOOR} of 6 newcomers: drop it (git mv to distribution/held/ '
+             'with a HELD.md), do not rewrite it; an empty slot is better (PLAYBOOK 7d)'] if low else [])
+
+
+def limits_short_block(post):
+    """A queued limits Short whose study did not ask for one (founder, Dec 30, 2026: opt-in)."""
+    m = re.match(r'\d{4}-\d{2}-\d{2}-(.+)-short-limits(?:-v\d+)?$', post.id)
+    if not m or q.limits_short(m.group(1)):
+        return []
+    return [f'a limits Short is opt-in: set limits_short = true in distribution/media/{m.group(1)}.toml, or git mv this post to distribution/held/']
 
 
 def comprehension_warn(post):
@@ -468,7 +489,11 @@ def main(argv):
         unsent = isinstance(post.scheduled, dt.datetime) and post.scheduled > dt.datetime.now(dt.timezone.utc)   # a sent post cannot be unsent
         E += comprehension_block(post) if unsent and post.id in released else []
         W += comprehension_warn(post) if unsent and post.id not in released else []
+        E += bank_floor_block(post) + limits_short_block(post) if unsent else []
         mm = media_mismatch(post) if isinstance(post.scheduled, dt.datetime) and post.scheduled >= VOICE_BLOCK_FROM else ''
+        _alt = (post.data.get('video') or {}).get('alt', '')
+        if unsent and _alt and not _alt.rstrip().endswith(('.', '!', '?', '"', '\u201d', ')')):
+            E.append('video alt text is cut off mid-sentence (ends "' + _alt[-25:] + '"); shorten it, do not slice it')
         if mm and post.id in released:
             E.append('released for sending, but its video no longer matches the live page: ' + mm)
         elif mm:

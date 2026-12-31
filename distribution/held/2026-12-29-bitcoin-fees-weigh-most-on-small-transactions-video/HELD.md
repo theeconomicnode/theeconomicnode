@@ -1,0 +1,3 @@
+# Held Dec 29 2026: major findings not yet fixed
+
+Reviewer majors: no sentence on what the study does not show (Bluesky and X part 1), and "Bitcoin transactions" and "fees" unexplained (part 1 and YouTube). Two rewordings of the YouTube description read 2 and 3 of 6 with misreads (the reviewer's explanation of fees makes readers misread), so the post waits for a new wording. The narrated video of the same study carries the reworded text that did pass (see its post.toml). Held, not deleted. To release: new wording passes the read and review, git mv back to distribution/queue, rename post.toml.held to post.toml.

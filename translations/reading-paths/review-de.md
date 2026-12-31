@@ -104,3 +104,16 @@ Only after the fixes below. The German title for the spending study needs its ow
   Proposed fix: <b>Warum sie in diesem Pfad steht:</b> Sie prüft diese Frage: Entfällt auf Coins mit weniger als 0,01 Bitcoin ein größerer Anteil an den Netzwerkgebühren als am Bitcoin-Bestand?
 - **F34** (major, segment 63): “der Bitcoin-Betrag in winzigen Coins” can sound like the combined amount in many coins. The comparison is with the amount in an individual coin.  
   Proposed fix: [Würden neue Bitcoin-Signaturen mehr kosten, als ein winziger Bitcoin-Coin enthält?]
+
+## Minimal-diff review, 2026-12-29
+
+Segments [36, 37, 38, 39] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The German should make clear that the receipts recur, not that their amounts are already identical, and should preserve the scope of the study question and the meaning of its limitation.
+
+- **F35** (major, segment 37): “Wiederholte Beträge” reads as amounts that were already identical. What recurred was receipt at the same address; whether the amounts matched in dollars or in bitcoin was the comparison.  
+  Proposed fix: Wenn dieselbe Bitcoin-Adresse wiederholt Bitcoin erhielt, stimmte der Dollarwert der Beträge trotz Preisschwankungen 2024–26 häufiger überein als 2011–15, der Betrag in Bitcoin dagegen seltener.
+- **F36** (major, segment 38): “Stark schwankt” restricts the question to large price swings, which the English does not specify. “Wiederholte Bitcoin-Beträge” also makes it sound as though the amounts in bitcoin already match, although that is one of the possibilities being tested.  
+  Proposed fix: <b>Warum sie in diesem Pfad steht:</b> Sie prüft diese Frage: Wenn der Bitcoin-Preis schwankt, bleibt bei wiederholten Übertragungen von Bitcoin dann der Dollarwert oder der Betrag in Bitcoin gleich?
+- **F37** (major, segment 39): “Ein erhaltener Dollarwert” can mean a dollar value that was received, especially after a reference to an address receiving bitcoin. The limitation concerns a dollar value that stayed the same.  
+  Proposed fix: <b>Was die Studie nicht zeigt:</b> Dass der Dollarwert gleich bleibt, zeigt nicht, dass jemand in Dollar denkt.

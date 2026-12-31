@@ -69,29 +69,39 @@ jobs:
           fail=0
           prs=$(gh api "repos/${{ github.repository }}/pulls?state=open&per_page=100" \
                 --jq '.[] | select(.head.repo.full_name == "${{ github.repository }}") | "\(.head.ref)|\(.base.ref)"')
+          saved_reviews() {   # reviews of posts on main, kept on post-reviews; answers given on main win (overlay_reviews.py)
+            rm -rf "$RUNNER_TEMP/pr"; mkdir -p "$RUNNER_TEMP/pr"
+            git fetch -q origin post-reviews || return 0
+            git archive FETCH_HEAD distribution/reviews 2>/dev/null | tar -x -C "$RUNNER_TEMP/pr" || return 0
+            git show origin/main:tools/distribute/overlay_reviews.py > "$RUNNER_TEMP/overlay_reviews.py"
+            python3 "$RUNNER_TEMP/overlay_reviews.py" "$RUNNER_TEMP/pr/distribution/reviews" distribution/reviews
+          }
           one_pass() {   # $1: arguments for review_posts.py; only branches with a pending batch when $2 = pending
             for pr in $prs; do
               br=${pr%%|*}; base=${pr##*|}
               if [ -n "$ONLY" ] && [ "$br" != "$ONLY" ]; then continue; fi
-              git fetch -q origin "$br" "$base" && git checkout -q -B "$br" "origin/$br"
+              git fetch -q origin main "$br" "$base" && git checkout -q -f -B "$br" "origin/$br"
               if [ "$2" = pending ] && [ ! -f distribution/queue/_review_batch.json ]; then continue; fi
-              if git diff --quiet "origin/$base...HEAD" -- distribution/queue tools/distribute/brief-posts.md; then continue; fi
+              if git diff --quiet "origin/$base...HEAD" -- distribution/queue; then continue; fi
               echo "::group::$br"
-              # a branch made before batch and just-in-time reviews carries a review_posts.py and postqueue.py without
-              # --batch/--collect/--window: run the base branch's copies for this pass (never committed: only
-              # distribution/queue is added)
-              overlay=0
-              if ! grep -q -- "'--window'" tools/distribute/review_posts.py || ! grep -q "def current_review" tools/distribute/postqueue.py; then
-                git checkout -q "origin/$base" -- tools/distribute/review_posts.py tools/distribute/postqueue.py && overlay=1
-              fi
+              # Security audit SEC-01 (December 30, 2026): this step holds the OpenAI key, so a waiting branch is text to read,
+              # never code to run, and the reviewer's brief, guides and model come from main too (review-evals.yml is where a
+              # changed brief is tested). Never committed: only distribution/queue is added.
+              if ! git show origin/main:tools/trusted_tools.sh | bash; then fail=1; git reset -q --hard; echo "::endgroup::"; continue; fi
+              # the rounds a post had on main count here too; never committed on this branch
+              saved_reviews
               if python3 tools/distribute/review_posts.py --max 12 --window "${WINDOW_DAYS:-8}" --changed-since "origin/$base" $1; then :; else fail=1; fi
-              if [ "$overlay" = 1 ]; then git checkout -q HEAD -- tools/distribute/review_posts.py tools/distribute/postqueue.py; fi
+              git checkout -q HEAD -- distribution/reviews 2>/dev/null || true; git clean -fdq distribution/reviews
               git add distribution/queue
+              made=0
               if ! git diff --cached --quiet; then
-                git commit -q -m "Outside review of posts against the published source and the editorial rules"
-                for i in 1 2 3; do git push -q origin "HEAD:$br" && break; sleep $((i * 5)); git pull -q --rebase origin "$br"; done
+                git commit -q -m "Outside review of posts against the published source and the editorial rules"; made=1
               fi
               python3 tools/distribute/check.py || true
+              git reset -q --hard; git clean -fdq
+              if [ "$made" = 1 ]; then
+                for i in 1 2 3; do git push -q origin "HEAD:$br" && break; sleep $((i * 5)); git pull -q --rebase origin "$br"; done
+              fi
               echo "::endgroup::"
             done
           }
@@ -101,7 +111,8 @@ jobs:
             # distribution-publish.yml copies them into distribution/reviews/ before it publishes.
             [ -n "$ONLY" ] && [ "$ONLY" != main ] && return 0
             git fetch -q origin main && git checkout -q -B main origin/main
-            if git fetch -q origin post-reviews; then git checkout -q FETCH_HEAD -- distribution/reviews 2>/dev/null || true; fi
+            saved_reviews
+            if [ -f "$RUNNER_TEMP/pr/distribution/reviews/_batch.json" ]; then cp "$RUNNER_TEMP/pr/distribution/reviews/_batch.json" distribution/reviews/; fi
             if [ "$2" = pending ] && [ ! -f distribution/reviews/_batch.json ]; then return 0; fi
             echo "::group::main"
             if python3 tools/distribute/review_posts.py --max 40 --window "${WINDOW_DAYS:-8}" --out distribution/reviews $1; then :; else fail=1; fi

@@ -302,3 +302,30 @@ Only after the fixes below. The translated study titles repeatedly omit the stud
   Proposed fix: 「中央で統制する機関がなくても生まれる秩序。」
 - **F138** (critical, segment 550): The Japanese title beginning 「金額の大きい」 omits the finding's 2014–25 period.  
   Proposed fix: Replace the bracketed translation with [2014–25 年、ビットコインでは金額の大きいコインのほうが使用率が高かったものの、最近はその差が縮まりました].
+
+## Minimal-diff review, 2026-12-29
+
+Segments [11, 180, 181, 182, 183, 185, 187, 189, 191, 193] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The Japanese headings obscure what the measure compares, two numerical criteria need clearer referents, the inline formula must be restored verbatim, and the limitation must describe unchanged amounts without implying anything about whether someone adjusted them.
+
+- **F139** (major, segment 180): 「ドルの価値を保つ」 can mean preserving the value of the dollar itself, rather than an amount staying nearly the same in US dollars. 「超過分」 also leaves a standalone reader unable to tell what is being compared.  
+  Proposed fix: ビットコインの価格変動を挟んで繰り返し現れる金額：米ドル換算額とビットコインの量のそれぞれについて、ほぼ同じだった割合と偶然に期待される割合との差<a class="perm" href="#recurring-amount-dollar-excess" aria-label="Link to Dollar-kept and bitcoin-kept excess of repeated amounts through price swings">#</a>
+- **F140** (major, segment 181): 「ドルの価値を保つ超過分とビットコインの量を保つ超過分」 repeats the misleading reference to the dollar's own value and does not identify the comparison. The accessible link label should match the corrected heading.  
+  Proposed fix: 「ビットコインの価格変動を挟んで繰り返し現れる金額：米ドル換算額とビットコインの量のそれぞれについて、ほぼ同じだった割合と偶然に期待される割合との差」へのリンク
+- **F141** (major, segment 183): 「移動規則」 reads as a rule about moving bitcoin, not a rolling rule for which outputs count toward the seven-day spacing requirement.  
+  Proposed fix: Replace 「1,000 satsを超えるカウント対象の出力が4から500個で、移動規則により少なくとも七日ずつ離れ」 with 「1,000 satsを超える出力を、間隔を測る起点を順次更新するルールに従って少なくとも七日間隔で数えると4～500個あり」.
+- **F142** (critical, segment 183): In 「価格変化が5%未満のペア二つ以上で、絶対対数変化の中央値が0.02以下」, the quantity whose log change is measured is left unstated. The 0.02 cutoff applies to changes in amounts in sats, not to changes in price.  
+  Proposed fix: 具体的には、価格変化が5%未満のペアが少なくとも二つあり、そうしたペアにおけるsats建ての金額の対数変化の絶対値の中央値が0.02以下
+- **F143** (major, segment 185): 「移動規則」 again makes the rolling spacing rule sound like a rule about moving bitcoin.  
+  Proposed fix: Replace 「1,000 satsを超えるカウント対象の出力が4から500個で、移動規則により少なくとも七日ずつ離れ」 with 「1,000 satsを超える出力を、間隔を測る起点を順次更新するルールに従って少なくとも七日間隔で数えると4～500個あり」.
+- **F144** (critical, segment 185): 「価格変化が5%未満のペア二つ以上で、絶対対数変化の中央値が0.02以下」 again leaves it unclear that the 0.02 cutoff is for changes in amounts in sats, not for price changes.  
+  Proposed fix: 具体的には、価格変化が5%未満のペアが少なくとも二つあり、そうしたペアにおけるsats建ての金額の対数変化の絶対値の中央値が0.02以下
+- **F145** (critical, segment 185): 「satsの金額が0.5%以内に収まった」 and 「米ドルでの価値が2%以内に収まった」 apply the percentage limits to the amounts or values themselves, without saying that the limits are on how much they changed between the two outputs.  
+  Proposed fix: ビットコイン側は、これらのペアのうち、二つの出力の間でsats建ての金額の変化が0.5%以内だったペアの割合です。ドル側は、残りのペアのうち、二つの出力の間で米ドル換算額の変化が2%以内だったペアの割合です。
+- **F146** (major, segment 185): 「変動ペアに占める割合のパーセントポイント」 does not clearly distinguish the difference between shares from a share itself, and 「変動ペア」 can be read as pairs whose amounts changed rather than pairs that met the price-move threshold.  
+  Proposed fix: 上記の価格変動条件を満たすペアを対象に、こうして求めた差をパーセントポイントで表します。
+- **F147** (major, segment 187): The inline formula was translated, including identifiers such as 「割合」, 「並べ替え平均」 and 「Δlog 価格」. The inline code must remain verbatim.  
+  Proposed fix: <code class="f">share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δlog price| ≥ log 1.2 (sats band checked first)</code>
+- **F148** (critical, segment 189): 「何の変更も加えられなかった金額」 implies that no one made an adjustment. The limitation is observational: the bitcoin side includes amounts that did not change in sats.  
+  Proposed fix: ビットコイン側には、sats建ての金額がまったく変わらなかったケースも含まれます。

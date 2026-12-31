@@ -163,3 +163,20 @@ Only after the fixes below. The translation needs to make clear what is being co
 - **F63** (major, segment 70): “有可能联手拖慢它” can sound like speculation about whether miners might cooperate, rather than a statement that they could do so. “拖慢它” also leaves a standalone reader unsure what would slow down.  
   Proposed fix: <span class="badge b-study">研究</span> <span class="muted">2026年12月17日</span>
 <a class="pt" href="/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/">Bitcoin&#x27;s miners could slow it down together. Did they?</a> [比特币矿工可以联手让区块来得更慢。他们这样做了吗？]
+
+## Minimal-diff review, 2026-12-29
+
+Segments [36, 37, 38, 39] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The translation shifts the main finding from what happened through price swings to what happened afterward, narrows the study question, and obscures the distinction between recorded values and how people think about them.
+
+- **F64** (critical, segment 37): “在价格波动后” means after the price swings. The finding compares how often amounts kept their value through the swings, not what happened afterward.  
+  Proposed fix: 在价格波动中
+- **F65** (major, segment 37): “比特币数量” can be read as a count. The English refers to the amount denominated in bitcoin, for which the glossary specifies “比特币数额”.  
+  Proposed fix: 比特币数额
+- **F66** (major, segment 38): “价格大幅波动时” restricts the question to large price swings. The English does not specify a magnitude.  
+  Proposed fix: 比特币价格波动时
+- **F67** (major, segment 38): “比特币数量” can be read as a count. The question contrasts dollar value with the amount denominated in bitcoin, not with a count of coins.  
+  Proposed fix: 比特币数额
+- **F68** (major, segment 39): “以美元思考” is a literal rendering that obscures the limitation: an unchanged dollar value does not show that anyone uses dollars as their mental unit for judging value.  
+  Proposed fix: <b>它没有说明的：</b>美元价值保持不变，并不能说明有人在心里用美元来衡量价值。

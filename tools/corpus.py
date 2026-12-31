@@ -19,6 +19,14 @@ import base64, html, json, os, re
 
 
 
+def stamped_file(p, url):
+    """Which file the Bitcoin proof covers. A plan frozen with others is stamped through a list of fingerprints (its manifest),
+    and then a check of the proof against protocol.md itself fails (credibility audit, Dec 30, 2026)."""
+    f = p.get('manifest') or 'protocol/protocol.md'; name = f.rsplit('/', 1)[1]
+    how = f'ots verify {name}.ots' + ('' if f == 'protocol/protocol.md' else f'; then sha256sum protocol.md, and find that fingerprint in {name}')
+    return {'proof': f'{url}{f}.ots', 'proofCovers': url + f, 'proofCoversSha256': p.get('manifest_sha256') if p.get('manifest') else p.get('sha256'), 'howToCheck': how}
+
+
 def _published(reg):
     return [s for s in reg['studies'] if s.get('published') and s.get('date')]
 
@@ -33,6 +41,16 @@ def _files(root, slug, sub, ext):
     return sorted(f for f in os.listdir(d) if f.endswith(ext)) if os.path.isdir(d) else []
 
 
+def data_tables(root, slug):
+    import reuse
+    return reuse.data_tables(root, slug)
+
+
+def last_changed(sj, first):
+    """The date of a study's latest version: its newest changelog entry, never earlier than its publication."""
+    return max([first, sj.get('updated') or ''] + [c.get('date') or '' for c in sj.get('changelog') or []])
+
+
 def study_record(root, site, reg, s):
     b = site['base_url']
     url = f'{b}/research/{s["slug"]}/'
@@ -43,7 +61,7 @@ def study_record(root, site, reg, s):
         '@type': 'ScholarlyArticle', '@id': url + '#article', 'url': url, 'name': s['title'],
         'genre': 'Study',
         'version': str(sj.get('version') or s.get('version') or ''), 'datePublished': s['date'],
-        'dateModified': sj.get('updated') or s['date'], 'about': s.get('territory'),
+        'dateModified': last_changed(sj, s['date']), 'about': s.get('territory'),
         'identifier': [x for x in (sj.get('doi') or s.get('doi'), sj.get('concept_doi')) if x],
         'license': 'https://creativecommons.org/licenses/by/4.0/',
         'question': sj.get('question'), 'shortAnswer': sj.get('short_answer') or s.get('summary'),
@@ -59,10 +77,10 @@ def study_record(root, site, reg, s):
                         for c in sj.get('connections') or []] or None,
         'addresses': sj.get('addresses'),
         'protocol': ({'url': url + 'protocol/protocol.md', 'sha256': (sj.get('protocol') or {}).get('sha256'),
-                      'timestamped': (sj.get('protocol') or {}).get('timestamped_utc'), 'proof': url + 'protocol/protocol.md.ots'}
+                      'timestamped': (sj.get('protocol') or {}).get('timestamped_utc'), **stamped_file(sj['protocol'], url)}
                      if sj.get('protocol') else None),
         'dataset': [{'@type': 'Dataset', 'name': f, 'contentUrl': f'{url}data/{f}', 'encodingFormat': 'text/csv',
-                     'license': 'https://creativecommons.org/publicdomain/zero/1.0/'} for f in _files(root, s['slug'], 'data', '.csv')],
+                     'license': 'https://creativecommons.org/publicdomain/zero/1.0/'} for f in data_tables(root, s['slug'])],
         'code': url + 'code/rebuild.py' if os.path.isfile(os.path.join(root, 'studies', s['slug'], 'code', 'rebuild.py')) else None,
         'reviews': [url + 'reviews/' + f for f in _files(root, s['slug'], 'reviews', '.md')],
         'charts': [{'url': f'{url}outputs/{c["file"]}', 'caption': c.get('caption'), 'alt': c.get('alt')}
@@ -71,18 +89,39 @@ def study_record(root, site, reg, s):
         'reusePackage': url + 'press.md',
         'facts': f'{b}/data/{s["slug"]}/facts.json',
         'dataApi': (f'{b}/data/{s["slug"]}/v' + (str(sj.get('version') or s.get('version') or '1').split('.')[0] or '1') + '/index.json'
-                    if _files(root, s['slug'], 'data', '.csv') else None),
+                    if data_tables(root, s['slug']) else None),
         'related': [{'url': by_id[str(r['study'])], 'relation': r.get('relation'), 'note': r.get('note')} if isinstance(r, dict) else by_id[str(r)]
                     for r in sj.get('related') or [] if str(r['study'] if isinstance(r, dict) else r) in by_id],
         'themes': sj.get('themes'),
         'supersedes': sj.get('supersedes'), 'supersededBy': sj.get('superseded_by'),
         'findings': [{k: v for k, v in {'id': f['id'], 'text': f['text'], 'kind': f.get('kind'), 'status': f.get('status'),
-                      'evidence': (f.get('basis') or {}).get('evidence'), 'url': f'{url}#finding-{f["id"]}'}.items() if v}
+                      'evidence': (f.get('basis') or {}).get('evidence'), 'evidenceStatus': evidence_status(sj, f), 'url': f'{url}#finding-{f["id"]}'}.items() if v}
                      for f in sj.get('findings') or []] or None,
         'citation': f'The Economic Node ({s["date"][:4]}). {s["title"]} (version {sj.get("version") or s.get("version")}). {url}'
                     + (f' https://doi.org/{sj.get("doi") or s.get("doi")}' if (sj.get('doi') or s.get('doi')) else ''),
     }
     return {k: v for k, v in rec.items() if v not in (None, '', [], {})}
+
+
+EVIDENCE_STATUS_BY_BASIS = {'confirmatory': 'protocol-tested', 'exploratory': 'exploratory', 'interpretive': 'interpretation'}
+
+
+def evidence_status(sj, f):
+    """One derived evidence status per finding, for machines only (facts.json, the catalogue, the MCP server); no page
+    shows it (founder, December 28, 2026: "internal field only"). Values, strongest claim last in each group:
+    exploratory, interpretation, protocol-tested (the finding's basis.evidence), then, only when study.json records
+    them in `outside_checks` [{finding (optional id), kind: reproduced | replicated | challenged, resolved (challenged only)}],
+    independently-reproduced, independently-replicated or challenged. A superseded study reads corrected-or-withdrawn.
+    No outside check exists yet, so the outside values are not emitted today."""
+    if sj.get('superseded_by'):
+        return 'corrected-or-withdrawn'
+    checks = [c for c in sj.get('outside_checks') or [] if isinstance(c, dict) and c.get('finding') in (None, f.get('id'))]
+    if any(c.get('kind') == 'challenged' and not c.get('resolved') for c in checks):
+        return 'challenged'
+    for kind, label in (('replicated', 'independently-replicated'), ('reproduced', 'independently-reproduced')):
+        if any(c.get('kind') == kind for c in checks):
+            return label
+    return EVIDENCE_STATUS_BY_BASIS.get((f.get('basis') or {}).get('evidence'), 'not-recorded')
 
 
 def catalogue(root, site, reg, notes):
@@ -165,10 +204,17 @@ def data_api(root, site, reg, dist):
            'changes': {'atom': b + '/data/feed.xml', 'json': b + '/data/feed.json'},
            'studies': []}
     for s in _published(reg):
-        files = _files(root, s['slug'], 'data', '.csv')
-        if not files:
-            continue
+        files = data_tables(root, s['slug'])
         import reuse  # datapackage.json, README.md with examples, Parquet copies; reads past '#' note lines (tools/reuse.py)
+        if not files:      # packed tables or tables in a subfolder: no endpoints, but the same download as every study
+            packed = reuse.download_files(root, s['slug'])
+            if packed:
+                url = reuse.download_url(site, s, _sj(root, s['slug']))
+                rel = url[len(b) + 1:].rsplit('/', 1)[0]
+                os.makedirs(os.path.join(dist, rel), exist_ok=True)
+                reuse.download_zip(root, site, s, _sj(root, s['slug']), os.path.join(dist, rel), rel,
+                                   study_record(root, site, reg, s).get('citation'), packed)
+            continue
         files = reuse.plain_first(root, s['slug'], files)   # the first table is the default one: a file with no note lines
         sj = _sj(root, s['slug'])
         major = 'v' + (str(sj.get('version') or s.get('version') or '1').split('.')[0] or '1')
@@ -178,6 +224,7 @@ def data_api(root, site, reg, dist):
         eps = []
         for f in files:
             src = os.path.join(root, 'studies', s['slug'], 'data', f)
+            os.makedirs(os.path.dirname(os.path.join(out, f)), exist_ok=True)
             shutil.copy(src, os.path.join(out, f))
             rows = reuse.csv_rows(src)
             stem = os.path.splitext(f)[0]

@@ -46,22 +46,23 @@ concentration · blocks (about every ten minutes, a batch of payments) once, the
 (More are added by `short_tabulate.py` to content/comprehension-log.json: every failed text with its stop phrases, by content type.)
 
 ## Writers: draft variants, read them in ONE batch, keep the best (founder, Dec 21, 2026)
-The read is noisy: near-identical wordings score 2 of 6 and 6 of 6, so write many and let the readers choose.
-1. For every text that needs a reading, draft 5 to 8 variants (8 to 12 for posts) from the patterns above. Vary the subject
-   order, the plain word for the thing, and where the limit sits; do not just swap synonyms.
+The read is noisy: near-identical wordings score 2 of 6 and 6 of 6, so a pile of near-copies only finds a lucky one.
+1. For every text that needs a reading, draft 3 or 4 genuinely different wordings (founder, December 30, 2026; it was 5 to 12) from the
+   patterns above. Vary the idea that leads, the plain word for the thing, and where the limit sits; do not just swap synonyms. When an
+   optional text (a supporting post, an extra caption) has no clear idea to say, drop it instead of wording it more ways.
 2. `python3 tools/reader_sim/variants.py build variants.json <folder>` pre-checks each variant with `newcomer_precheck.py` (a
    variant it rejects is dropped, so no read is wasted) and writes one set of briefs. Send ALL variants in one batch: one reader
    session per `batch_NNN.txt`, then the grader, then `short_tabulate.py tabulate <folder>`.
-3. `variants.py choose variants.json <folder> --records <records>` keeps, per text, the best level, then most readers correct,
-   then fewest misreads, then the shortest. It names any text whose best variant is only floor, borderline or fail: draft a
-   second round for those from what the stop phrases show.
+3. `variants.py choose variants.json <folder> --records <records>` keeps, per text, the best level. At the same level it takes the
+   one with fewer misreads, then the simpler, then the shorter: one reader more or less is noise. It names any text whose best variant is only floor, borderline
+   or fail. Draft a second round only when the readers point at a real problem (the same stop phrase, the same false belief), and fix that.
 4. **Levels** (`short_tabulate.level`): **pass** = 5 of 6 say it back and nobody misreads (titles, subtitles and other short titles
    may have one misread). **floor** (posts) = 4 of 6, no misread: it may go out once its feed test passes and the outside review has
    no criticals, with no approval card (founder, Dec 21, 2026, 19:45Z); it is flagged in the gate output. A question line on an
    answer page has its own floor ("Question-line floor" below). **defendable** (captions, alts, posts and the question-list cards; Dec 25, 2026) = fewer than 4 of 6 but no misread: flagged, never blocks ("Round cap" item 5). **borderline** (captions, alts, findings and other texts
    that are not titles) = 4 of 6 or one misread: flagged, never blocks. **fail** = 3 of 6 or fewer, or a misread beyond that,
    or any title below 5 of 6: blocks. Below the floor a post's slot stays empty.
-5. Each exact text is read once. A failed variant is never re-read; write a new one.
+5. Each exact text is read once. An incomplete run (`RUN AGAIN`) is no read at all: send that brief again, never rewrite because of it. A failed variant is never re-read; write a new one.
 6. `brief_rubric.txt` is a single-rater screen to fill by hand ({ITEMS}, {OUT}); it gives only a prior and never replaces the six-reader read.
 7. A floor post is released, by adding its id to voice-released.txt, only after its outside review has no critical (check.py reports the review). The founder does not approve posts one by one (Dec 21, 2026, 19:45Z); releases are reported in normal updates.
 
@@ -80,7 +81,7 @@ Why: the 41 texts of the first answer pages took three rounds because they were 
 5. **Never name "the link", "the gap", "the pattern" or "this" without saying between what.**
 6. **Avoid the words that stopped readers:** point estimate, controlled for, network-wide average, fee rate, held (as in "bitcoin held"), coarse and fine steps, near the floor. The pre-check flags the first, second, third, fifth and last of these.
 7. **Write the study's own short answer and "does not show" in the same pass, in one-idea sentences,** so an answer text is a cut of them and a fact review of the study covers the answer too.
-8. **Order of work:** fact review first, then 3 variants per text, then one batch read of all variants. Rounds: "Round cap and simplification rule" item 1.
+8. **Order of work:** fact review first, then 3 or 4 wordings per text, then one batch read of all variants. Rounds: "Round cap and simplification rule" item 1.
 
 **Question-line floor (founder, December 24, 2026, card "Which F113 question line should ship", then "that standard would be fine for the future"):** the question at the top of an answer page (item kind `answer_ask`, id `<qid>:ask`) is search wording that newcomers often cannot picture ("coins", "fees"), and twelve F113 wordings all failed the strict read. A question line therefore never blocks: a read below 5 of 6 (but at least 1 of 6 saying it back) is level `floor` and flagged, provided (1) the card and the page under it have non-failing records (pass or borderline) (`comprehension_gate.status` fails the line otherwise) and (2) the fact review of the page finds no critical (a manual step; the code cannot check it). The wording still follows the most likely search wording (Dec 23 rule), stays true to the study, and never names people as payers ("pay" misled readers). Study reader questions and titles stay strict. F113's line "How much of Bitcoin's fees come from the smallest coins?" is the first at the floor (1 of 6).
 
@@ -114,11 +115,11 @@ The reads also show three misreads no word list catches, so the writer step asks
 
 Wording work has a limit, so a sentence cannot loop for hours. It applies to every writer of reader-facing text.
 
-1. **At most two fix rounds per text** (founder, December 23, 2026, 20:39Z; about 6 variants a round, one batch of reads each): a text that fails its first read gets up to two rewrites, each re-read. After that, use the best text that is true and has no misread, even if it is only borderline (4 of 6), and flag it. **Study titles and findings stay strict** (5 of 6 and no misread beyond the title limit) and get at most 3 read rounds.
+1. **At most two fix rounds per text** (founder, December 23, 2026, 20:39Z; 3 or 4 wordings a round, one batch of reads each): a text that fails its first read gets up to two rewrites, each re-read. After that, use the best text that is true and has no misread, even if it is only borderline (4 of 6), and flag it. **Study titles and findings stay strict** (5 of 6 and no misread beyond the title limit) and get at most 3 read rounds.
 2. **At most 2 outside-review rounds on settled wording.** Rebuild posts once per round, only after the page wording is settled. A critical that survives round 2 goes to the founder with the two best candidates; the best text readers pass goes out meanwhile, with the remaining critical flagged.
 3. **Simplify before rewording.** Headline sentences (title, finding, discovery card, 30-second bullets) carry no year ranges and few figures; the exact figures stay in the short answer, charts and tables. Define at most one term per sentence.
 4. **A repeated stop phrase is removed**, not reworded around, when two rounds in a row show the same one.
-5. **Defendable test for captions, alts and posts (founder, December 25, 2026, 15:32Z, card "Which simpler scoring rule should replace the multi-round newcomer reads?", chose "Defendable test"):** a chart caption, a chart alt, or a social or thread post needs ONE read of 6 with 0 misreads, and the text must be true and backed by the page; the limit may sit on the page or in the link, so a read that drops the limit but misreads nothing passes. Level `defendable` (`short_tabulate.level`: 0 misreads with fewer than 4 of 6 saying it back; 4 of 6 or more keeps its usual level): flagged, never blocks, records carry a note citing this rule. Writers confirm "true and backed by the page" by hand (the code cannot). It extends the Dec 23 tweet rule (PLAYBOOK 7b) to captions, alts and threads. **Titles and finding sentences stay strict** (5 of 6, no misread beyond the title limit, 3 read rounds), and so do the outside review and the method and fact reviews. Every rule stops at two fix rounds; a text with a misread after round 2 ships only as its best true wording and is flagged.
+5. **Defendable test for captions, alts and posts (founder, December 25, 2026, 15:32Z, card "Which simpler scoring rule should replace the multi-round newcomer reads?", chose "Defendable test"):** a chart caption, a chart alt, or a social or thread post needs ONE read of 6 with 0 misreads, and the text must be true and backed by the page; the limit may sit on the page or in the link, so a read that drops the limit but misreads nothing passes. Level `defendable` (`short_tabulate.level`: 0 misreads with fewer than 4 of 6 saying it back; 4 of 6 or more keeps its usual level): flagged, never blocks, records carry a note citing this rule. Writers confirm "true and backed by the page" by hand (the code cannot). It extends the Dec 23 tweet rule (PLAYBOOK 7b) to captions, alts and threads. **Optional supporting posts (content bank) need at least 3 of 6 as well** (founder, December 30, 2026): one below that is dropped, not rewritten (`check.py`, PLAYBOOK 7d). **Titles and finding sentences stay strict** (5 of 6, no misread beyond the title limit, 3 read rounds), and so do the outside review and the method and fact reviews. Every rule stops at two fix rounds; a text with a misread after round 2 ships only as its best true wording and is flagged.
 5. Write subject first, past tense with the years measured, and name the periods compared in any "highest" or "most" claim.
 6. Budget: about 40 texts read per study for page wording; ask before going past it.
 
@@ -138,6 +139,7 @@ For narrated videos, threads and posts. These are tips only: no check, gate, rea
 
 1. **Open on the finding or the change** (the 5-second moment), and **end on the strongest number**. No wind-down line after it.
 2. **In threads, join parts with "but" or "therefore"**, never "and then". Each post should follow from the one before it.
+2b. **In Shorts with more than one point, the same "but" or "therefore" link** (Dec 28, 2026): choose page sentences that follow from the one before; never reword one to add it. PLAYBOOK 12b has the pacing check (a visual change at least every 10 s) and the retention-overlay step.
 3. **In narrated videos, raise the question early and answer it at the end** (an open loop).
 
 4. **Keep one odd, true detail.** Pick the one specific fact from the data that a reader would repeat to a friend (a single number, date or comparison), and keep it in the text instead of a general statement.

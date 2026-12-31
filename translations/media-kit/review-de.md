@@ -302,3 +302,22 @@ Only after the fixes below. The translation needs to preserve the references for
   Proposed fix: Nennen Sie <b>The Economic Node</b> als Urheber der Forschung und verlinken Sie die Studie, über die Sie berichten, nicht nur unsere Startseite. Eine Zeile wie diese genügt:
 - **F133** (major, segment 221): The named internal page “About” is left without the German title in square brackets required by the glossary, leaving a German reader with an untranslated destination label.  
   Proposed fix: und die Seite <a href="/about/">About [Über uns]</a>.
+
+## Minimal-diff review, 2026-12-29
+
+Segments [12, 13, 14, 15, 16, 17, 19, 20, 22, 23, 25, 26, 196, 212] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The German needs to preserve the limitation about thinking in dollars, make the chart comparisons clear on their own, and avoid assigning the step-size comparison to Bitcoin amounts alone.
+
+- **F134** (critical, segment 17): “Ein erhaltener Dollarwert” can mean a dollar value that was received. The limitation concerns a Bitcoin amount whose dollar value stayed the same, not the receipt of a dollar value.  
+  Proposed fix: <b>Was er nicht zeigt.</b> Dass ein Betrag seinen Dollarwert behält, zeigt nicht, dass jemand in Dollar denkt.
+- **F135** (major, segment 19): “Je 100 Paare, über das hinaus, was allein der Zufall ergäbe” leaves the reader to infer what the listed numbers count. “Die kleinste Größe” also leaves it unclear whether the line at 1 marks an amount size or the minimum excess over chance.  
+  Proposed fix: Bei wiederholten Beträgen an dieselbe Bitcoin-Adresse stimmten die Dollarwerte über große Preisschwankungen hinweg im Lauf der Zeit öfter überein. Je 100 Paare gab es mehr Übereinstimmungen, als allein durch Zufall zu erwarten wäre: etwa 0,2 zusätzliche Übereinstimmungen in 2011–15, 1,8 in 2016–20, 2,9 in 2021–23 und 5,8 in 2024–26. Die gestrichelte Linie bei 1 markiert den kleinsten Überschuss gegenüber dem Zufallswert, der vorab als bedeutsam eingestuft wurde.
+- **F136** (major, segment 22): “Blieben … seltener in Bitcoin gleich” does not plainly say that the two Bitcoin amounts in a pair matched. The fragment “Je 100 Paare, über das hinaus …” then leaves the reader to infer that the numbers count additional matching pairs, not all matching pairs.  
+  Proposed fix: Bei wiederholten Beträgen an dieselbe Bitcoin-Adresse stimmten die Bitcoin-Beträge über große Preisschwankungen hinweg im Lauf der Zeit seltener überein. Je 100 Paare gab es mehr Übereinstimmungen, als allein durch Zufall zu erwarten wäre: etwa 43 zusätzliche Übereinstimmungen in 2011–15, 29 in 2016–20, 22 in 2021–23 und 18 in 2024–26.
+- **F137** (major, segment 25): “Einfache Anteile, nicht mit dem Zufall verglichen” does not clearly distinguish the observed shares from a comparison with the shares expected by chance. That distinction matters when the alt text is read on its own.  
+  Proposed fix: Das sind die beobachteten Anteile, ohne Vergleich mit den Anteilen, die allein durch Zufall zu erwarten wären.
+- **F138** (critical, segment 196): In the standalone alt text, “die 2009 ausgegebenen Coins” can mean coins issued in 2009. The 19 % and 37 % figures exclude coins moved on the blockchain in 2009, not coins issued that year. The alt text also leaves “Coins” unexplained, making it easier to mistake separate pieces of bitcoin for whole bitcoins.  
+  Proposed fix: Diagramm mit übereinanderliegenden Bändern, 2012 bis 2026. Der Anteil der gesamten vorhandenen Bitcoin-Menge in Coins (einzelnen Stücken Bitcoin), die seit mindestens vier Jahren nicht ausgegeben worden waren (also nicht auf der Blockchain weiterbewegt worden waren), stieg von 21 % im Jahr 2016 auf 39 % im Jahr 2025. Ohne die Coins, die 2009 ausgegeben (auf der Blockchain weiterbewegt) wurden, lagen die Anteile bei 19 % und 37 %. Das Diagramm zeigt Coins, keine Menschen.
+- **F139** (critical, segment 212): “Bitcoin-Beträge, die bei einer gröberen Schrittweite als rund galten” attaches the step size only to the classification of Bitcoin amounts. The English places the frequency comparison at one step size and then at a finer one without specifying that only the Bitcoin criterion changes.  
+  Proposed fix: <b>Der Befund.</b> 2025 waren runde Dollarbeträge bei einer Schrittweite häufiger als runde Bitcoin-Beträge und bei einer feineren Schrittweite seltener.

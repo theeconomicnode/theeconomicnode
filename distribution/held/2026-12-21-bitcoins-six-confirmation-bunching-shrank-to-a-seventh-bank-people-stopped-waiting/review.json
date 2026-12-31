@@ -1,51 +1,59 @@
 {
  "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-bank-people-stopped-waiting",
- "post_sha256": "55c3a6dfb00a5034844e85bbe1b1905e997fcc139b1f31cb9eeaa522723c325e",
+ "post_sha256": "7399f91610564b8c81203ffe18296348335cb3b6d1800e95a3786bdfb4651793",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-23",
+ "date": "2026-12-27",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "5ad8d09b110559d76054d3b9de81caec543e5bd43fac149a9e0cd6288ab114cc",
+ "source_sha256": "5cf14c2b889240af46c7ed99d81a867ef0752e5c5cc5c9be7fc8cf04305a0e0a",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0266,
+ "reviewed_with": 3,
+ "cost_usd": 0.0184,
  "usage": {
-  "prompt_tokens": 26198,
-  "completion_tokens": 5410,
-  "total_tokens": 31608,
+  "prompt_tokens": 26499,
+  "completion_tokens": 5751,
+  "total_tokens": 32250,
   "prompt_tokens_details": {
-   "cached_tokens": 9478,
+   "cached_tokens": 9583,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4683,
+   "reasoning_tokens": 4630,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The finding and its people-versus-coins limit are supported. The comparison needs dates, and the card uses a measure the house rules exclude from a first part.",
+ "verdict": "No critical findings. Name the periods in the post and clarify the card’s comparison.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 8,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“used to be moved again” and “That has faded” do not name the periods being compared.",
-   "fix": "Replace the post text with: “In 2015, bitcoin was moved again about an hour after arriving unusually often. By 2025, that pattern had mostly faded. Bitcoin’s record shows bitcoin moving, not people or their reasons.”"
+   "where": "bluesky, nostr and x part 1",
+   "problem": "“Used to” and “has faded” do not name either comparison period.",
+   "fix": "Replace the first two sentences with: “In 2015–18, coins on Bitcoin were spent unusually often about an hour after arriving. By 2025, only a small part of that bump was left.”"
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 8,
-   "where": "Bluesky and Nostr, part 1 image alt",
-   "problem": "“how many extra for every 100 expected” uses the excluded per-100-expected formulation.",
-   "fix": "Replace the chart with a picture card: “In 2015–18, coins about an hour old were spent unusually often. By 2022–25, the pattern had mostly faded. Coins, not people.” Keep the study source."
+   "where": "bluesky and nostr part 1 image alt",
+   "problem": "“How many extra for every 100 expected” does not say what the coins are compared with.",
+   "fix": "Replace that sentence with: “Coins spent at about an hour old: how many more than expected from the ages just before and after.”"
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "bluesky, nostr and x part 1",
+   "problem": "The post opens with the finding rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open with “Picture parcels leaving a warehouse,” and shorten the following sentences to fit."
   }
  ],
  "could_not_verify": [
-  "The rendered card’s labels, scale and source line cannot be checked from the alt text alone."
+  "Only alt text was supplied for the bluesky and nostr card; its visible labels and layout cannot be checked."
  ],
  "responses": {}
 }

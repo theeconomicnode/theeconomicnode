@@ -112,3 +112,11 @@ Only after the fixes below. The description drops the fact that the predictions 
   Proposed fix: <b>Trước đây:</b> <a href="https://farside.co.uk/bitcoin-transaction-output-value-precision/">BitMEX Research</a> (2020) cho thấy các số tiền tính bằng bitcoin được ghi theo những nấc giá trị ngày càng nhỏ. Đây là một dấu hiệu đi ngược với nhận định rằng bitcoin đang trở thành đơn vị dùng để tính và biểu thị giá trị. Một nghiên cứu năm 2024 về phân cụm địa chỉ giả định rằng người ta chọn số tiền theo đơn vị đô la.
 - **F45** (major, segment 307): “Giai đoạn lịch sử có giá của Bitcoin” can suggest the period when bitcoin had any price, rather than the period covered by the price data.  
   Proposed fix: Trong số các nghiên cứu chúng tôi đã đọc, không có nghiên cứu nào so sánh tỷ lệ số tiền tròn theo đô la và theo bitcoin trên cùng các đầu ra, theo từng nhóm số tiền, trong suốt giai đoạn có dữ liệu giá bitcoin (tháng 8 năm 2010 đến tháng 12 năm 2026).
+
+## Minimal-diff review, 2026-12-29
+
+Segments [67] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 67 is faithful enough to publish as a labelled translation.
+
+None.

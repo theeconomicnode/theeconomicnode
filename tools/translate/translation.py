@@ -18,7 +18,7 @@ How it works (details in translations/README.md):
 
 The English version is authoritative; every translated page says so at the top and links to it.
 """
-import hashlib, html, json, os, re
+import hashlib, html, json, os, re, sys
 from decimal import Decimal, InvalidOperation
 from html.parser import HTMLParser
 from urllib.parse import urljoin
@@ -197,7 +197,8 @@ KEEP_SLOT = re.compile(r'<div data-tr-keep="(\d+)"></div>')
 # translation link it shows for a missing language goes away page by page as each reviewed translation is built).
 # Not in the list because their text changes daily or is generated: /releases/, /charts/ and every chart page, /chartbook/,
 # /research-index/, /corrections/, /thank-you/. They keep the machine translation link until the founder decides otherwise.
-SITE_PAGES = ('/research/', '/about/', '/subscribe/', '/reading-paths/', '/glossary/',
+MAP = '/research/explore/'   # the research map: its changing parts are rebuilt per language (tools/explorer.py, source and fill)
+SITE_PAGES = ('/research/', MAP, '/about/', '/subscribe/', '/reading-paths/', '/glossary/',
               '/methods/', '/methods/measures/', '/methods/timestamps/', '/data/', '/independence/', '/challenge/',
               '/contact/', '/privacy/', '/terms/', '/licence/', '/media-kit/', '/support/', '/podcast/', '/ai/', '/verify/',
               '/research/extraction/',
@@ -363,7 +364,25 @@ def source_doc(dist, path):
     """The built English text that a translation of path is made from, or None if it is not published."""
     if path == HOME: return home_doc(dist)
     f = dist_file(dist, path)
-    return strip_keep(open(f, encoding='utf-8').read()) if os.path.isfile(f) else None
+    if not os.path.isfile(f): return None
+    doc = strip_keep(open(f, encoding='utf-8').read())
+    return explorer().source(doc) if path == MAP and '<!--map:script-->' in doc else doc
+
+def explorer():
+    if os.path.join(ROOT, 'tools') not in sys.path: sys.path.append(os.path.join(ROOT, 'tools'))
+    import explorer as X
+    return X
+
+def map_only_words_missing(path, doc, lang):
+    """True when the map's translation lacks only strings of its data (a new study or link) and everything it has passes the
+    mechanical check: the map then stays live and shows those strings in English until they are translated."""
+    if path != MAP: return False
+    doc = MARK.sub('', doc); at = doc.find(explorer().WORDS)
+    segs = extract(doc); trs, _ = match(segs, load(tfile(path, lang)) or {'segments': []})
+    gone = [s for s, tr in zip(segs, trs) if tr is None]
+    if at < 0 or not gone or any(s['start'] is None or s['start'] < at for s in gone): return False
+    have = [(s, tr) for s, tr in zip(segs, trs) if tr is not None]
+    return not check_pairs([s for s, _ in have], [tr for _, tr in have], lang)
 
 def fill_home(doc, lang, live):
     """Puts the list of a language's live pages ({english path: (title, description)}) into its landing page; a group
@@ -687,6 +706,7 @@ def check_pairs(segs, trs, lang):
         ne, _ = _numbers(s['en'], 'en', months=LANGS[lang]['months']); nt, bad = _numbers(tr, lang, s['en'])
         errs += [f'[{i}] {b}' for b in bad]
         if re.search(r'(?![0-9])\d', tr): errs.append(f'[{i}] write digits as 0-9 (no native or full-width digits), as the English does')
+        if s['en'].count('{n}') != tr.count('{n}'): errs.append(f'[{i}] keep {{n}} (a number goes there)')
         if ne != nt: errs.append(f'[{i}] numbers differ: English {ne}, translation {nt}')
         if s['kind'] == 'text':
             te, ce = _inline(s['en']); tt, ct = _inline(tr)
@@ -804,8 +824,9 @@ def hreflang_block(base, en_path, langs):
     links.append(f'<link rel="alternate" hreflang="x-default" href="{base}{en_path}">')
     return '<!--tr-->' + ''.join(links) + '<!--/tr-->\n'
 
-def assemble(doc, path, lang, trs, segs, base, langs, interim=False):
-    """The translated page: the English page with every segment replaced, then marked as a translation."""
+def assemble(doc, path, lang, trs, segs, base, langs, interim=False, listed=None, reviewed=False):
+    """The translated page: the English page with every segment replaced, then marked as a translation. listed: whether it is
+    in the language cluster (default: unless interim). reviewed: an interim page's present text has had its review."""
     L = LANGS[lang]; doc = MARK.sub('', doc)
     en_path = '/' if path == HOME else path   # a landing page stands in for the English homepage
     en_url, url = base + en_path, base + tr_path(path, lang)
@@ -837,8 +858,8 @@ def assemble(doc, path, lang, trs, segs, base, langs, interim=False):
     doc = _ld(doc, en_url, url, L['html_lang'], title, desc)
     # An interim page is not in the language cluster (the English and live pages do not list it), so it declares no
     # alternates: hreflang must be reciprocal, and a one-way list fails the link audit (Dec 28, 2026).
-    if not interim: doc = doc.replace('</head>', hreflang_block(base, en_path, langs) + '</head>', 1)
-    label = (f'<!--tr--><aside class="tr-label" lang="{L["html_lang"]}" aria-label="{L["name"]}"><p>{INTERIM[lang] if interim else L["label"]}'
+    if (not interim) if listed is None else listed: doc = doc.replace('</head>', hreflang_block(base, en_path, langs) + '</head>', 1)
+    label = (f'<!--tr--><aside class="tr-label" lang="{L["html_lang"]}" aria-label="{L["name"]}"><p>{(INTERIM if reviewed else INTERIM_UNREVIEWED)[lang] if interim else L["label"]}'
              + (f' <a href="{en_path}" hreflang="en" lang="en">{L["read_en"]}</a>.' if path != HOME or interim else '') + '</p></aside><!--/tr-->\n')
     if interim: label = '<!--interim-->' + label
     m = re.search(r'</h1>\n?', doc)
@@ -867,6 +888,26 @@ INTERIM = {   # plain notice shown on an interim page, in the reader's language 
     'id': 'Terjemahan mesin, ditinjau satu kali oleh AI. Halaman bahasa Inggris ditulis lebih dulu dan menjadi versi resmi.',
     'de': 'Maschinelle Übersetzung, einmal von einer KI geprüft. Die englische Seite wurde zuerst geschrieben und ist die maßgebliche Fassung.',
 }
+
+# The same notice without the review claim, for a page whose present text has had no review: never reviewed, or some of it
+# changed since (outside audit, phase 4; founder, Dec 30, 2026).
+INTERIM_UNREVIEWED = {
+    'es': 'Traducción automática. La página en inglés se escribió primero y es la versión oficial.',
+    'pt-BR': 'Tradução automática. A página em inglês foi escrita primeiro e é a versão oficial.',
+    'zh-Hans': '机器翻译。英文页面是原文，也是官方版本。',
+    'ja': '機械翻訳です。英語のページが原文であり、公式版です。',
+    'ko': '기계 번역입니다. 영어 페이지가 원문이자 공식 버전입니다.',
+    'tr': 'Makine çevirisi. İngilizce sayfa önce yazıldı ve resmî sürümdür.',
+    'vi': 'Bản dịch máy. Trang tiếng Anh được viết trước và là bản chính thức.',
+    'hi': 'मशीन अनुवाद। अंग्रेज़ी पेज पहले लिखा गया था और वही आधिकारिक संस्करण है।',
+    'id': 'Terjemahan mesin. Halaman bahasa Inggris ditulis lebih dulu dan menjadi versi resmi.',
+    'de': 'Maschinelle Übersetzung. Die englische Seite wurde zuerst geschrieben und ist die maßgebliche Fassung.',
+}
+
+def text_reviewed(path, lang, st):
+    """True when a review has read every string the page shows now. `delta` moves the review's hash to edited text at once, so
+    'blocked' alone is not enough: no edited string may still be waiting."""
+    return st == 'blocked' and not delta_pending(load(rfile(path, lang)))[0]
 
 def interim_langs(path):
     """Languages whose page may be published before its review passes: translations/interim.json (founder exception,
@@ -899,39 +940,56 @@ def build_translations(dist, base, log=print):
     language's landing page (if its text is ready and the language has a live page). Last, links between live
     translations in one language are pointed at each other. Returns {translated url: date} for the sitemap."""
     urls, live, written = {}, {lang: {} for lang in LANGS}, {lang: [] for lang in LANGS}
+    map_data, map_words = None, {}   # the map's English data, and {lang: {English: translation}} where it is live
     paths = [p for p in pages_with_translations() if p != HOME]
     for path in [p for p in paths if p not in SITE_PAGES] + [p for p in paths if p in SITE_PAGES]:
         f = dist_file(dist, path)
         if not os.path.isfile(f):
             log(f'Translation skipped: {path} is not a published English page'); continue
-        full = open(f, encoding='utf-8').read(); doc = strip_keep(full)
-        ready, interim = [], []
+        full = open(f, encoding='utf-8').read(); doc = source_doc(dist, path)
+        ready, interim, reviewed = [], [], set()
         for lang in LANGS:
             st, details = status(path, doc, lang)
+            if text_reviewed(path, lang, st): reviewed.add(lang)
             if st == 'ready': ready.append(lang)
             elif st in ('unreviewed', 'blocked') and lang in interim_langs(path):   # interim: mechanical checks pass, review pending or findings open
                 ready.append(lang); interim.append(lang)
                 log(f'Translation published as INTERIM (machine-translated, review pending): {tr_path(path, lang)}')
+            elif st == 'incomplete' and lang in interim_langs(path) and map_only_words_missing(path, doc, lang):
+                ready.append(lang); interim.append(lang)
+                log(f'Map published with new strings in English until they are translated: {tr_path(path, lang)}')
             elif st != 'missing': log(f'Translation not published: {tr_path(path, lang)} is {st}' + (f' ({len(details)} issues; run tools/translate/translate.py check)' if details else ''))
         if not ready: continue
         segs = extract(doc)
+        # A map that has been reviewed stays in the language cluster while strings of newer studies wait for their review
+        # (it changes with every study); its notice still says so.
+        out_of = [l for l in interim if not (path == MAP and os.path.isfile(rfile(path, l)) and status(path, doc, l)[0] != 'blocked')]
+        listed = [l for l in ready if l not in out_of]
         for lang in ready:
             trs, _ = match(segs, load(tfile(path, lang)))
+            if path == MAP and '<!--map:script-->' in full:
+                map_data = explorer().page_data(full)
+                map_words[lang] = {html.unescape(s['en']): html.unescape(tr) for s, tr in zip(segs, trs) if tr is not None}
+                trs = [s['en'] if tr is None else tr for s, tr in zip(segs, trs)]
             out = dist_file(dist, tr_path(path, lang))
             os.makedirs(os.path.dirname(out), exist_ok=True)
-            page = fill_keep(assemble(doc, path, lang, trs, segs, base, [l for l in ready if l not in interim], lang in interim), full, lang, live[lang])
+            page = fill_keep(assemble(doc, path, lang, trs, segs, base, listed, lang in interim, lang in listed, lang in reviewed), full, lang, live[lang])
+            if lang in map_words and path == MAP:
+                page = explorer().fill(page, map_data, map_words[lang], live[lang], lambda p, l=lang: tr_path(p, l),
+                                       {'stop': '。' if lang in ('zh-Hans', 'ja') else '. ', 'en': LANGS[lang]['in_en']})
             if 'id="cite"' not in page: page = page.replace('href="#cite"', f'href="{path}#cite" hreflang="en"')   # the Use-this-study bar is English-only: its Cite link goes to the English page
             open(out, 'w', encoding='utf-8').write(page)
             written[lang].append(out)
             urls[base + tr_path(path, lang)] = (load(rfile(path, lang)) or {}).get('date')
             head = {s['kind']: tr for s, tr in zip(segs, trs) if s['kind'] in ('title', 'description')}
             live[lang][path] = (head.get('title', path), head.get('description', ''))
-        open(f, 'w', encoding='utf-8').write(mark_english(full, path, base, [l for l in ready if l not in interim]))
+        open(f, 'w', encoding='utf-8').write(mark_english(full, path, base, listed))
     doc = home_doc(dist)
-    ready, interim = [], []
+    ready, interim, reviewed = [], [], set()
     if doc is not None:
         for lang in LANGS:
             st, details = status(HOME, doc, lang)
+            if text_reviewed(HOME, lang, st): reviewed.add(lang)
             if st == 'ready' and live[lang]: ready.append(lang)
             elif st in ('unreviewed', 'blocked') and lang in interim_langs(HOME) and live[lang]:   # blocked = a review came back with findings still open
                 ready.append(lang); interim.append(lang)
@@ -943,7 +1001,7 @@ def build_translations(dist, base, log=print):
             trs, _ = match(segs, load(tfile(HOME, lang)))
             out = dist_file(dist, tr_path(HOME, lang))
             os.makedirs(os.path.dirname(out), exist_ok=True)
-            open(out, 'w', encoding='utf-8').write(fill_home(assemble(doc, HOME, lang, trs, segs, base, [l for l in ready if l not in interim], lang in interim), lang, live[lang]))
+            open(out, 'w', encoding='utf-8').write(fill_home(assemble(doc, HOME, lang, trs, segs, base, [l for l in ready if l not in interim], lang in interim, reviewed=lang in reviewed), lang, live[lang]))
             written[lang].append(out)
             urls[base + tr_path(HOME, lang)] = max((urls.get(base + tr_path(p, lang)) or '' for p in live[lang]), default='') or None
         if [l for l in ready if l not in interim]:
@@ -964,5 +1022,7 @@ def build_translations(dist, base, log=print):
         targets = set(live[lang]) | ({'/'} if lang in ready else set())
         for out in written[lang]:
             page = open(out, encoding='utf-8').read()
+            if map_words.get(lang) and out == dist_file(dist, tr_path(HOME, lang)): page = explorer().localize_home(page, map_data, map_words[lang])
+            page = explorer().localize(page, map_data, map_words.get(lang))
             open(out, 'w', encoding='utf-8').write(localize_links(page, lang, targets))
     return urls

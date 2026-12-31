@@ -147,6 +147,7 @@ export const TOOLS = [
     inputSchema: { type: 'object', properties: {
       study: str('Optional: a study address, slug or title words.'),
       evidence: { type: 'string', enum: ['any', 'confirmatory', 'exploratory', 'interpretive'], description: 'Default any.' },
+      evidence_status: { type: 'string', enum: ['protocol-tested', 'exploratory', 'interpretation', 'independently-reproduced', 'independently-replicated', 'challenged', 'corrected-or-withdrawn'], description: 'Derived evidence status. Outside values (reproduced, replicated, challenged) appear only once someone outside has checked a finding.' },
       query: str('Optional words the finding must relate to.') } },
   },
   {
@@ -221,7 +222,7 @@ const handlers = {
       question: p.question, finding: p.findingSentence, shortAnswer: p.shortAnswer, resultType: p.findingType, claimType: p.claimType,
       doesNotShow: p.doesNotShow, limitations: p.limitations || [], strongestAlternative: p.strongestAlternative || null,
       measure: p.measure, measures: (p.measures || []).map((u) => u.split('#')[1]),
-      findings: (p.findings || []).map(({ id, text, kind, status, evidence, url }) => ({ id, text, kind, status, evidence, url })),
+      findings: (p.findings || []).map(({ id, text, kind, status, evidence, evidenceStatus, url }) => ({ id, text, kind, status, evidence, evidenceStatus, url })),
       openQuestions: (p.openQuestions || []).map(({ text, url }) => ({ text, url })),
       related: p.related || [], connections: (p.connections || []).map(({ text, url, status }) => ({ text, url, status })),
       themes: p.themes, protocol: p.protocol, code: p.code, reviews: p.reviews, charts: p.charts,
@@ -235,8 +236,9 @@ const handlers = {
     let items = (await catalogue(env)).filter((p) => p.kind === 'study');
     if (a.study) items = [await resolveStudy(env, a.study)];
     let rows = items.flatMap((p) => (p.findings || []).map((f) => ({ study: p.name, studyUrl: p.url, id: f.id, text: f.text,
-      kind: f.kind, status: f.status, evidence: f.evidence, url: f.url, _s: p })));
+      kind: f.kind, status: f.status, evidence: f.evidence, evidenceStatus: f.evidenceStatus, url: f.url, _s: p })));
     if (a.evidence && a.evidence !== 'any') rows = rows.filter((r) => r.evidence === a.evidence);
+    if (a.evidence_status) rows = rows.filter((r) => r.evidenceStatus === a.evidence_status);
     if (a.query && String(a.query).trim()) {
       rows = rows.map((r) => [score(a.query, [[r.text, 3], [r._s.name, 1], [r._s.question, 1]]), r]).filter(([s]) => s > 0)
         .sort((x, y) => y[0] - x[0]).map(([, r]) => r);
@@ -272,12 +274,14 @@ const handlers = {
     if (!p.dataApi) throw new ToolError(`"${p.name}" has no data files.`);
     const idx = await fetchPublic(env, p.dataApi);
     const pkg = idx.datapackage ? await fetchPublic(env, idx.datapackage) : { resources: [] };
-    const cols = Object.fromEntries((pkg.resources || []).map((r) => [r.name, (r.schema && r.schema.fields) || []]));
+    const cols = Object.fromEntries((pkg.resources || []).map((r) => [r.path, r]));
+    // matched by the file's address: a table in a subfolder has a slash in its name here and a dash in datapackage.json
+    const about = (f) => cols[f.csv] || {};
     return {
       study: p.name, studyUrl: p.url, version: idx.version, license: 'CC0 1.0 (public domain dedication)', citation: idx.citation || pkg['x-citation'],
       coverage: pkg['x-coverage'], updatePolicy: idx.updatePolicy, download: idx.download, datapackage: idx.datapackage, readme: idx.readme,
       measure: idx.measure, doesNotShow: idx.doesNotShow,
-      files: (idx.files || []).map((f) => ({ name: f.name, rows: f.rows, csv: f.csv, json: f.json, columns: cols[f.name] || [] })),
+      files: (idx.files || []).map((f) => ({ name: f.name, rows: f.rows, csv: f.csv, json: f.json, about: about(f).description, columns: (about(f).schema && about(f).schema.fields) || [] })),
       examples: idx.examples,
     };
   },
@@ -287,7 +291,8 @@ const handlers = {
     if (!p.dataApi) throw new ToolError(`"${p.name}" has no data files.`);
     const idx = await fetchPublic(env, p.dataApi);
     const files = idx.files || [];
-    const f = a.file ? files.find((x) => x.name === String(a.file).replace(/\.csv$/, '')) : files[0];
+    const want = String(a.file || '').replace(/\.csv$/, '');
+    const f = a.file ? files.find((x) => x.name === want) || files.find((x) => x.name.split('/').pop() === want) : files[0];
     if (!f) throw new ToolError(`No data file "${a.file}". Files: ${files.map((x) => x.name).join(', ')}.`);
     const limit = clamp(a.limit, 1, 200, 50);
     const cursor = a.cursor === undefined || a.cursor === null || a.cursor === '' ? 0 : Number(a.cursor);
@@ -351,9 +356,11 @@ async function csvHeader(env, url) {
   const key = 'header:' + url, hit = memo.get(key);
   if (hit && Date.now() - hit.at < CACHE_SECONDS * 1000) return hit.value;
   const head = await readRange(env, url, 0, 16383);
-  const nl = head.indexOf(10);
+  // Lines starting with '#' above the header are notes (tools/reuse.py comment_lines): the header is the first line after them.
+  let from = 0, nl = head.indexOf(10);
+  while (nl >= 0 && head[from] === 35) { from = nl + 1; nl = head.indexOf(10, from); }
   if (nl < 0) throw new ToolError('The data file has no header line.');
-  const value = { columns: parseCsvLine(new TextDecoder().decode(head.subarray(0, nl)).replace(/\r$/, '')), end: nl + 1 };
+  const value = { columns: parseCsvLine(new TextDecoder().decode(head.subarray(from, nl)).replace(/\r$/, '')), end: nl + 1 };
   memo.set(key, { at: Date.now(), value });
   return value;
 }
@@ -372,7 +379,7 @@ export async function scanCsv(env, url, where, cursor, limit) {
   // Pre-filter on the raw line only for values a CSV writes unchanged (a quote is written doubled).
   const plain = where.filter(([, v]) => !v.includes('"'));
   const rows = [];
-  while (scanned < SCAN_BUDGET) {
+  while (scanned + CHUNK <= SCAN_BUDGET) {  // a chunk is cut back to a line start, so "scanned < budget" could fetch a third chunk
     const bytes = await readRange(env, url, pos, pos + CHUNK - 1);
     if (!bytes.length) return { columns, rows, next: null };
     const eof = bytes.length < CHUNK;

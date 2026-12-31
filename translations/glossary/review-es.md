@@ -237,3 +237,30 @@ Only after the fixes below. The translation needs to clarify what several measur
   Proposed fix: Para un grupo de monedas de tamaño similar, se divide la cantidad de bitcoin gastada en un año entre la cantidad de bitcoin que contiene el grupo. Un 10 significa que se gastó diez veces la cantidad que contiene el grupo.
 - **F105** (major, segment 544): «Sats gastados de la banda» repeats the unclear group label from segment 542. «El promedio de sats que la banda contuvo cada día» also leaves it unclear whether an average is taken within each day or across the daily balances.  
   Proposed fix: Se divide la cantidad de sats gastada por las monedas del grupo durante el año entre el promedio de las cantidades de sats que contenía el grupo en cada uno de esos días. Una rotación de 10 significa que se gastó diez veces ese promedio. No significa que cada moneda se moviera diez veces.
+
+## Minimal-diff review, 2026-12-29
+
+Segments [11, 180, 181, 182, 183, 185, 187, 189, 191, 193, 216, 410, 412, 442] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The heading and its accessible label blur the distinction between two measures, parts of the definition obscure what is being compared, and the formula does not preserve the source code.
+
+- **F106** (major, segment 180): “Conservan su valor en dólares o su cantidad en bitcoin tras cambios de precio” reads as one combined category measured after price changes. The English names two separate excess measures across price swings.  
+  Proposed fix: Replace the heading text before the link with: “Importes repetidos durante oscilaciones del precio de bitcoin: exceso sobre lo esperado por azar para los que conservan su valor en dólares y para los que conservan su cantidad de bitcoin”.
+- **F107** (major, segment 181): “Enlace a Exceso de importes repetidos que conservan su valor en dólares o su cantidad en bitcoin tras cambios de precio” repeats the combined category and the changed timing in the accessible label.  
+  Proposed fix: Enlace a «Importes repetidos durante oscilaciones del precio de bitcoin: exceso sobre lo esperado por azar para los que conservan su valor en dólares y para los que conservan su cantidad de bitcoin»
+- **F108** (major, segment 183): “Series recurrentes a un mismo script receptor” does not clearly say what recurs. The series consists of outputs sent to the same receiving script.  
+  Proposed fix: Para las series de salidas enviadas repetidamente a un mismo script receptor
+- **F109** (major, segment 185): “Series recurrentes a un mismo script receptor” again leaves unclear what is grouped into a series.  
+  Proposed fix: Para las series de salidas enviadas repetidamente a un mismo script receptor
+- **F110** (major, segment 185): “Se mantuvo dentro del 0.5 %” and “se mantuvo dentro del 2 %” do not clearly identify the percentages as maximum changes between the two outputs in a pair.  
+  Proposed fix: Lado del bitcoin: la proporción de esos pares en los que el importe en sats varió como máximo un 0.5 % entre ambas salidas. Lado del dólar: entre los pares restantes, la proporción en la que el valor en USD varió como máximo un 2 % entre ambas salidas.
+- **F111** (major, segment 185): “Es el nivel del azar” can attach to the price-move bucket rather than to the permutation mean. “Pares de cambio” also obscures that the unit refers to output pairs selected because the price moved by the stated amount.  
+  Proposed fix: A cada proporción se le resta la media de esa misma proporción en 100 permutaciones, en las que los cambios de precio se barajan entre pares del mismo estrato de año natural, antigüedad de la serie, separación y grupo por magnitud de la variación del precio (todas las variaciones de esta magnitud se incluyen en un solo grupo). Esa media es el nivel esperado por azar. Las diferencias se expresan en puntos porcentuales para los pares seleccionados por esas variaciones del precio.
+- **F112** (major, segment 187): The formula inside the code tag changes “share”, “mean_perm” and “price”, among other text. Inline code must be preserved verbatim.  
+  Proposed fix: <code class="f">share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δlog price| ≥ log 1.2 (sats band checked first)</code>
+- **F113** (major, segment 189): “Importes que nada cambió” obscures the caveat: the bitcoin measure includes cases in which the amount in sats did not change.  
+  Proposed fix: y el lado del bitcoin incluye importes en sats que no variaron.
+- **F114** (major, segment 216): “Se basa en las comisiones atribuidas a las monedas al gastarse” and “en el valor de las monedas” replace the English distinction between spending and remaining unspent with accounting details not stated in this limitation.  
+  Proposed fix: Una moneda no es un dueño y cada comisión corresponde a una transacción. La parte de las comisiones contabiliza lo que se gasta y la de la tenencia contabiliza lo que sigue sin gastarse. Por eso, el cociente no representa una factura de comisiones por persona.
+- **F115** (major, segment 442): “Que gaste muchas monedas” defines the size of the automated spender by the number of coins spent. The English does not specify how size is measured.  
+  Proposed fix: Un solo actor que gaste a gran escala de forma automatizada puede generar esa concentración

@@ -24,7 +24,7 @@ Runs only when ZENODO_ENABLED is "true" and the secret ZENODO_TOKEN is set (a Ze
 scopes deposit:write and deposit:actions; distribution/SETUP.md section 17). ZENODO_URL may point at
 https://sandbox.zenodo.org for a test.
 """
-import argparse, io, json, os, sys, urllib.error, urllib.request, zipfile
+import argparse, html, io, json, os, re, sys, urllib.error, urllib.request, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -340,10 +340,42 @@ def refresh_metadata(root, reg, zenodo_meta, log=print):
     return written
 
 
+def request_community(root, z, slug, community, comment='', dry=False, log=print):
+    """Asks a Zenodo community's curators to include a study's current record (founder, December 29, 2026: a place in
+    a community with independent curation is what an outside reproducibility check, CODECHECK, asks of a working paper).
+    It is a request: the curators decide, and Zenodo shows their answer on the record. Nothing in the deposit changes,
+    so the signed package and the DOI stay as they are. Returns True when Zenodo took the request."""
+    if not re.fullmatch(r'[a-z0-9][a-z0-9_-]*', community or ''):
+        raise SystemExit(f'bad community id: {community!r}')
+    p = os.path.join(root, 'studies', slug, 'study.json')
+    if not os.path.isfile(p):
+        raise SystemExit(f'no study at studies/{slug}')
+    doi = json.load(open(p, encoding='utf-8')).get('doi') or ''
+    m = re.fullmatch(r'10\.5281/zenodo\.(\d+)', doi)
+    if not m:
+        raise SystemExit(f'{slug} has no Zenodo DOI yet')
+    entry = {'id': community, 'require_review': True}
+    if comment.strip():
+        entry['comment'] = {'payload': {'content': html.escape(comment.strip()), 'format': 'html'}}
+    if dry:
+        log(f'would ask community {community} to include record {m.group(1)} ({slug}); note: {comment.strip() or "none"}')
+        return True
+    r = z.call('POST', f'/api/records/{m.group(1)}/communities', {'communities': [entry]})
+    errors = r.get('errors') or []
+    for e in errors:
+        log(f'Zenodo refused: {e}')
+    for ok in r.get('processed') or []:
+        log(f'request sent to {ok.get("community_id") or community}: request {ok.get("request_id") or ok.get("request")}')
+    return not errors and bool(r.get('processed'))
+
+
 def main(argv):
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=('deposit', 'apply', 'sync'))
+    ap.add_argument('cmd', choices=('deposit', 'apply', 'sync', 'community'))
     ap.add_argument('--state')
+    ap.add_argument('--study', help='community: the study slug')
+    ap.add_argument('--community', help='community: the Zenodo community id (its address after /communities/)')
+    ap.add_argument('--comment', default='', help='community: a short note to the curators')
     ap.add_argument('--dry-run', action='store_true')
     a = ap.parse_args(argv)
     if a.cmd in ('deposit', 'apply') and not a.state:
@@ -353,12 +385,16 @@ def main(argv):
         return 0
     token = os.environ.get('ZENODO_TOKEN', '')
     if os.environ.get('ZENODO_ENABLED') != 'true' and not a.dry_run:
-        print('ZENODO_ENABLED is not "true": nothing deposited.')
-        return 0
+        print('ZENODO_ENABLED is not "true": nothing ' + ('sent.' if a.cmd == 'community' else 'deposited.'))
+        return 1 if a.cmd == 'community' else 0   # a request someone asked for by hand must not look sent
     if not token and not a.dry_run:
         print('ZENODO_TOKEN is not set (SETUP.md section 17): nothing deposited.')
         return 1
     z = Zenodo(token, os.environ.get('ZENODO_URL') or 'https://zenodo.org')
+    if a.cmd == 'community':
+        if not (a.study and a.community):
+            ap.error('--study and --community are required for community')
+        return 0 if request_community(ROOT, z, a.study, a.community, a.comment, dry=a.dry_run) else 1
     if a.cmd == 'sync':
         sync(ROOT, z, dry=a.dry_run)
     else:

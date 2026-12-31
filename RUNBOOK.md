@@ -168,6 +168,8 @@ Founder decisions, December 11, 2026. Records and identifiers now; the outside n
 
 RePEc (IDEAS, EconPapers) is the index economists search (CHANNELS.md, row 3). `tools/repec.py` builds our archive into the site at `/RePEc/<code>/` on every deploy: an archive template, one series (studies), one template per published study, and a plain file listing in each folder (GitHub Pages has no directory browsing). Methods notes are left out. The author is "The Economic Node", never a person. A new publication is indexed on its own at RePEc's next harvest; nothing is sent per study.
 
+**Status (December 29, 2026):** RePEc assigned the code `hzw` (handle RePEc:hzw) and `site.json` `repec.archive_code` is set. Directory: https://theeconomicnode.com/RePEc/hzw/ (archive template, series template, `wpaper/` with one template per published study, an index.html in every folder). Remaining: the founder sends the one-line reply with that URL; then step 4.
+
 **Switching it on (once):**
 1. The founder sends the email below from research@theeconomicnode.com. RePEc archives are for institutions, and they assign the three-letter code.
 2. When RePEc replies with the code, an agent sets `site.json` `repec.archive_code` to it in an ordinary pull request and merges it (the files go live with the next deploy).

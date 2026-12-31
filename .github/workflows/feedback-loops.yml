@@ -1,0 +1,79 @@
+name: "Monitor: weekly feedback loops"
+# Five read-only loops that turn numbers we already collect into recommendations (tools/monitor/feedback_loops.py):
+# search (Search Console, 28 days against 28), voice (post and video performance as proposed rule changes), language,
+# simulated-reader check and study demand. Runs after the Monday metrics collection. Writes monitor/loops/<date>.md on
+# the distribution-log branch and the run's summary page. Changes nothing; no new cost (free APIs, no model calls).
+on:
+  schedule:
+    - cron: '47 10 * * 1'    # Mondays 10:47 UTC, after distribution-metrics (09:17)
+  workflow_dispatch:
+permissions:
+  contents: write
+  id-token: write            # keyless Google sign-in for Search Console (tools/monitor/gsc.json)
+concurrency:
+  group: distribution
+  cancel-in-progress: false
+jobs:
+  loops:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: distribution
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Load the log branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git fetch --quiet origin distribution-log; then
+            git worktree add --quiet --detach state FETCH_HEAD
+          else
+            git worktree add --quiet --detach state
+            git -C state checkout --quiet --orphan distribution-log
+            git -C state rm -rf --quiet .
+            printf '# Distribution log\n\nWritten by the Actions. Do not edit by hand.\n' > state/README.md
+          fi
+      - name: Build the site (internal links for the search recommendations)
+        run: |
+          pip install --quiet cryptography
+          python3 build.py
+      - name: Read Search Console settings
+        id: gsc
+        run: |
+          echo "provider=$(jq -r '.workload_identity_provider // ""' tools/monitor/gsc.json)" >> "$GITHUB_OUTPUT"
+          echo "account=$(jq -r '.service_account // ""' tools/monitor/gsc.json)" >> "$GITHUB_OUTPUT"
+      - name: Google sign-in for Search Console (keyless; the report says if it failed)
+        id: gauth
+        if: steps.gsc.outputs.provider != ''
+        continue-on-error: true
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ steps.gsc.outputs.provider }}
+          service_account: ${{ steps.gsc.outputs.account }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/webmasters.readonly
+          create_credentials_file: false
+      - name: Feedback loops
+        env:
+          GSC_ACCESS_TOKEN: ${{ steps.gauth.outputs.access_token }}
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_PROPERTY: ${{ vars.GSC_PROPERTY }}
+          GOATCOUNTER_API_TOKEN: ${{ secrets.GOATCOUNTER_API_TOKEN }}
+        run: python3 tools/monitor/feedback_loops.py --state state
+      - name: Save report
+        if: always()
+        run: |
+          cd state
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit --quiet -m "Monitor: run ${{ github.run_id }}"
+            saved=no
+            for i in 1 2 3 4 5; do
+              if git push --quiet origin HEAD:distribution-log; then saved=yes; break; fi
+              # Another workflow pushed first: replay this commit on top of it (records are separate files).
+              sleep $((i * 5)); git pull --quiet --rebase origin distribution-log || git rebase --abort
+            done
+            if [ "$saved" != yes ]; then echo "::error::could not save the records to distribution-log"; exit 1; fi
+          fi
