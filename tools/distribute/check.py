@@ -465,14 +465,14 @@ def text_only(post):
 
 # Founder, Dec 31, 2026: a card's bold line is the study's most interesting finding in plain words (never a vague
 # hedge such as "A few extra ... sat on round numbers", never the study name), and new text says "blockchain" where it
-# said "record". Warnings only: a reviewed post cannot be reworded without a new review, so these steer new texts.
+# said "record". Errors for posts from Jan 1, 2027 (founder Dec 31: fix, not warn; the unsent posts were fixed the same day).
 HEADLINE_FROM = dt.datetime(2027, 1, 1, tzinfo=dt.timezone.utc)
 VAGUE_HEADLINE = re.compile(r'^\s*(a few|a handful|some|several|a little|slightly|a bit)\b', re.I)
 _LARGE_TYPE = re.compile(r'(?:In large type:|Picture card from The Economic Node\.)\s*([^.]*(?:\.\d[^.]*)*)')
 RECORD_WORDS = re.compile(r"\b(bitcoin's record|the public record|public record|the record (?:shows|can't|cannot|says|keeps)|bitcoin record)\b", re.I)
 
 
-def warn_headline_and_words(post):
+def headline_and_words(post):
     when = post.scheduled if isinstance(post.scheduled, dt.datetime) else None
     if when is None or when < HEADLINE_FROM or post.kind == 'video':
         return []
@@ -510,7 +510,8 @@ def main(argv):
         E, W = q.check_post(post, published)
         E2, W2 = check_parts_standalone(post)
         E += check_plain(post) + check_standalone(post) + check_context_free(post) + E2
-        W += warn_grade(post) + warn_repeat_chart(post, posts) + W2 + warn_social_voice(post) + warn_headline_and_words(post)
+        W += warn_grade(post) + warn_repeat_chart(post, posts) + W2 + warn_social_voice(post)
+        E += headline_and_words(post)
         trips = voice_trips(post)
         if trips and post.id in released:
             E.append('released for sending, but its first part uses ' + ', '.join(repr(t) for t in trips) + ': rewrite it in '
