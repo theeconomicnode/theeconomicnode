@@ -1,0 +1,58 @@
+<!--{"title": "How many bitcoin coins would cost more in fees than they hold?", "description": "Pick a fee rate and a post-quantum signature size to see how many of Bitcoin's 161 million coins would cost at least their value to add to a transaction.", "path": "/tools/bitcoin-dust-and-quantum-signatures/", "nav": "research", "seo_title": "Bitcoin dust and quantum signatures: how many coins?", "kind": "tool"}-->
+<link rel="stylesheet" href="/tools/bitcoin-dust-and-quantum-signatures/tool.css">
+<div class="dustx">
+<h1>How many bitcoin coins would cost more in fees than they hold?</h1>
+<p class="lede">Bitcoin may one day switch to signatures that quantum computers cannot break. They are bigger, so each payment would cost more in fees. This shows how many coins would then be worth less than the fee it takes to spend them. One owner can hold many coins.</p>
+<p class="small"><b>Built on our study "Would new Bitcoin signatures cost more than small coins hold?" (published December 26, 2026) · snapshot December 10, 2026, block 979,536 · matches the study to two decimals</b> · <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Read the study</a> · <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/utxo_hist_A.csv">Download the data (CSV, CC0)</a></p>
+
+
+<p class="sr" id="live" aria-live="polite"></p>
+<div>
+<p class="big" id="big">–</p>
+<p class="lede" id="sentence" style="margin-top:6px"></p>
+<p class="small" id="assume" style="margin-top:-8px"></p>
+</div>
+<div class="grid">
+<div class="card"><span class="lab">Same fee price, coins as they are now</span><b id="today">–</b><span class="small">of coins already cost more than they hold (each at its own current type)</span></div>
+<div class="card"><span class="lab">Share of all bitcoin these coins hold</span><b id="supply">–</b><span class="small">counted by value, not by number of coins</span></div>
+</div>
+<p class="small" id="line" style="margin-top:10px"></p>
+
+<div class="panel">
+<span class="lab" id="l1">1. Signature size, added for each coin spent</span>
+<div class="chips" id="schemes" role="group" aria-labelledby="l1"></div>
+<p class="small" id="schemeNote" style="margin:8px 0 0"></p>
+<div style="height:14px"></div>
+<div class="row"><label for="fee" style="margin:0">2. Fee rate, in sats per virtual byte (sat/vB)</label><span class="val"><span id="feeV">5</span> sat/vB</span></div>
+<input type="range" id="fee" min="0" max="1000" value="304" aria-describedby="feeHelp"><div class="row small" aria-hidden="true" style="margin-top:-2px"><span>1</span><span>5</span><span>20</span><span>100</span><span>200</span></div>
+<div class="chips" id="presets" style="margin:6px 0 8px"><label for="feeN" class="sr">Exact fee rate</label><input type="number" id="feeN" min="1" max="200" step="0.1" value="5" inputmode="decimal" style="font:inherit;width:90px;min-height:44px;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"><button type="button" data-f="1">1</button><button type="button" data-f="5">5</button><button type="button" data-f="20">20</button><button type="button" data-f="100">100</button></div>
+<p class="small" id="feeHelp" style="margin:0">A virtual byte (vB) is a unit of transaction size. Type a rate, tap a preset, or slide (log scale, 1 to 200). The rate is held fixed, as in the study.</p>
+</div>
+
+<h2>How the share of coins changes with the fee rate</h2>
+<svg id="c1" viewBox="0 0 520 330" role="img" aria-label="Line chart of the share of coins costing at least their value, by fee price"></svg>
+<p class="src"><b style="color:light-dark(#c2410c,#f47230)">Solid orange</b>: the signature size you picked. <b>Dashed grey</b>: coins as they are now. Dot: your pick. The steps in the lines come from the value bands in the data, where many coins sit at the same few amounts.</p>
+
+<details><summary>Compare all signature sizes at this fee rate</summary><div id="bars" style="margin-top:8px"></div></details>
+
+<h2>What this does and does not show</h2>
+<ul>
+<li><b>A coin is not a person.</b> It counts coins. One owner can hold many small coins, and combining them is not modeled. These are not claims that anything will be lost or stuck.</li>
+<li>It holds the fee price fixed. It does not predict how fees or transaction sizes would react to bigger signatures.</li>
+<li>The six new signature types are reference sizes from drafts, not a forecast of what Bitcoin will use.</li>
+<li>"Cost" is the extra fee for adding one more coin as an input. It is not the cost of spending a coin on its own.</li>
+<li>It is a picture of December 10, 2026, not a live feed. It gives no advice and makes no call on price.</li>
+</ul>
+
+<details open><summary>Check against the study</summary>
+<p class="small">The tool recomputes the study's numbers from the study's published coin counts. At 5 sat/vB it should match the study's table:</p>
+<table id="chk"><thead><tr><th>Signature</th><th>This tool</th><th>Study table</th></tr></thead><tbody></tbody></table>
+</details>
+<details><summary>Data and method</summary>
+<p class="small">Data: counts and values of all 161,435,372 unspent coins at block 979,536 (December 10, 2026), grouped by output type and value band, from our study of new Bitcoin signatures (CC0). Inside a band coins are spread evenly on a log scale, as in the study. A coin counts when fee price × input size is at least its value. Input sizes: Taproot 57.5, SHRINCS 193 and 1,499.75, Falcon-512 435.25, ML-DSA-44 977.5, SLH-DSA-128s 2,015.5 and 128f 4,323.5 virtual bytes. Today's baseline uses each coin's own type (Taproot 57.5, native SegWit 68, wrapped SegWit 91, SegWit script 104.5, old pay-to-key 114, legacy 148). Dollar figures use the study's one fixed price of $46,866.60 (December 10, 2026 close) and are only a size guide.</p>
+<p class="small"><a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Read the full study</a> · <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/utxo_hist_A.csv">Download the data</a></p>
+</details>
+<p class="small" style="margin-top:28px">The Economic Node is independent research into Bitcoin as an economic system. Nothing here is financial advice.</p>
+</div>
+<script src="/tools/bitcoin-dust-and-quantum-signatures/data.js"></script>
+<script src="/tools/bitcoin-dust-and-quantum-signatures/tool.js"></script>

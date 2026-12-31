@@ -239,6 +239,18 @@ def packed(items, size=20, kinds=None):
     return out
 
 
+def approved_words():
+    """Founder-approved everyday words (approved-words.json): the OK dictionary the reader gate does not flag."""
+    return _json(os.path.join(HERE, 'approved-words.json'), {'words': []}).get('words', [])
+
+
+def approved_note():
+    ws = approved_words()
+    if not ws: return ''
+    return (' The founder has approved these as everyday words every reader knows, so never stop at them and never count them as hard: '
+            + '; '.join(f'"{w["word"]}" ({w["meaning"]})' for w in ws) + '.')
+
+
 def briefs(items, folder, size=20, n=6, seed=20261220, kinds=None):
     os.makedirs(folder, exist_ok=True)
     if glob.glob(os.path.join(folder, '*batch_*.json')) or glob.glob(os.path.join(folder, 'batch_*.txt')):
@@ -252,7 +264,7 @@ def briefs(items, folder, size=20, n=6, seed=20261220, kinds=None):
         name = f'batch_{b:03d}'
         block = '\n\n'.join(f'Q{i}  [{KINDS.get(it["kind"], it["kind"])}]\n{it["text"]}' for i, it in enumerate(chunk, 1))
         prof = profile(chunk[0]['kind']); tpl = tpl_little if prof == LITTLE else tpl_main
-        txt = tpl.replace('{READERS}', readers).replace('{NREADERS}', str(n)).replace('{ITEMS}', block) \
+        txt = tpl.replace('{APPROVED_WORDS}', approved_note() if tpl is tpl_main else '').replace('{READERS}', readers).replace('{NREADERS}', str(n)).replace('{ITEMS}', block) \
                  .replace('{OUT}', os.path.join(folder, f'out_{name}.json'))
         open(os.path.join(folder, name + '.txt'), 'w', encoding='utf-8').write(txt)
         _dump([dict(it, q=f'Q{i}', profile=prof) for i, it in enumerate(chunk, 1)], os.path.join(folder, name + '_items.json'))
