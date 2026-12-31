@@ -170,7 +170,8 @@ def recommendations(recs, visits=None, today=None):
     lines += cross_lines(hits)
     lines += video_lines(recs)
     if visits:
-        for ch, label in (('Bluesky', 'bluesky'), ('X', 'x'), ('Nostr', 'nostr'), ('Mastodon and the fediverse', 'mastodon')):
+        for ch, label in (('Bluesky', 'bluesky'), ('X', 'x'), ('Nostr', 'nostr'), ('Mastodon and the fediverse', 'mastodon'),
+                          ('TikTok', 'tiktok'), ('Instagram', 'instagram'), ('Threads', 'threads'), ('Facebook', 'facebook')):
             sent = sum(1 for r in recs if r['platform'] == label)
             if sent >= MIN_GROUP and visits['this'].get(ch, 0) + visits['prev'].get(ch, 0) == 0:
                 lines.append(f'**{ch}, visits:** {sent} posts in 90 days and no visits to the site in the last 14 days. '
