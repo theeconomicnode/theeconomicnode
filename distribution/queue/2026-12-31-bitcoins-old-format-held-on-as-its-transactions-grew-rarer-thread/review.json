@@ -1,59 +1,62 @@
 {
  "post": "2026-12-31-bitcoins-old-format-held-on-as-its-transactions-grew-rarer-thread",
- "post_sha256": "a94f7763c5f089d5c4e4919602106d6025376c27197f35cdb56c74a27b9fbe4c",
+ "post_sha256": "888c1d25474891b4fd7495ef899886fc90ef55c02b7dfc6fc38a1ca34a0d278c",
+ "round": 2,
+ "reviewed_at": "2026-12-31T11:32:26Z",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-28",
+ "date": "2026-12-31",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "d328fdac0929fcc12ea52e0d353159f021e78a15dbef7f0a515251f596f34f6a",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0245,
+ "cost_usd": 0.0416,
  "usage": {
-  "prompt_tokens": 27691,
-  "completion_tokens": 4251,
-  "total_tokens": 31942,
+  "prompt_tokens": 27718,
+  "completion_tokens": 2778,
+  "total_tokens": 30496,
   "prompt_tokens_details": {
-   "cached_tokens": 9583,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 9583,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3801,
+   "reasoning_tokens": 2357,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The reported comparisons are supported, but the first part needs a clearer period and both parts need to explain Bitcoin addresses.",
+ "verdict": "The main finding matches the source. The second part needs clearer wording, and the thread format and X link need changes.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 8,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“In the years we tested” does not tell a cold reader which years the 19-in-20 figure covers.",
-   "fix": "Hold the post."
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“Transactions ... that split in two” does not explain what was split, so a newcomer may not understand the count.",
+   "fix": "Replace the first sentence with: “Bitcoin transactions from old-style addresses where we could tell which part went back to the sender were about an eighth as many a week in 2023–25 as in 2019–20.”"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Old-style addresses (the original kind of Bitcoin address)” says how old the addresses are, but not what a Bitcoin address is for.",
-   "fix": "Replace that phrase with “old-style addresses, where bitcoin is received,”."
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "The second part adds another finding instead of serving only as a study pointer and link.",
+   "fix": "Replace part 2 on Bluesky and Nostr with “Study, version 1.0.” and the study link; remove part 2 on X."
   },
   {
    "id": "F3",
-   "severity": "major",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“Old-style addresses (the original kind)” does not explain what a Bitcoin address is for when this part is read alone.",
-   "fix": "Open: “Bitcoin addresses are where bitcoin is received. Transactions from old-style addresses that split into two amounts were about an eighth as many a week in 2023–25 as in 2019–20.”"
+   "severity": "minor",
+   "rule": 0,
+   "where": "X, part 2",
+   "problem": "The X version includes a study link, although X versions carry no link by house rule.",
+   "fix": "Remove the link from X."
   }
  ],
  "could_not_verify": [
-  "The actual Bluesky and Nostr chart images were not supplied, so their visible source lines, labels, date ranges and captions cannot be checked."
+  "The chart images themselves were not provided, so their source lines, labels and captions cannot be checked."
  ],
- "responses": {}
+ "responses": {},
+ "stamp": "4d6654c484fb2a257bc09967aefbde208776b63e96df99bcf397885730a00f8e"
 }
