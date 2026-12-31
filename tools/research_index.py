@@ -365,6 +365,8 @@ def body(S, root=ROOT):
             '<p>Outside datasets we use or have assessed for Bitcoin economics: '
             'what each measures, its license and its limits. This is not a catalog of metrics.</p>'
             f'<ol class="ri-list">{ds}</ol></details></section>' +
+            '<p class="ri-note-free">We list only work we could read in full for free, as a web page or an open copy. Nothing here sits behind a paywall or an account. '
+            f'Know of research we missed? Email <a href="mailto:{e_(S.get("contact_email", ""))}">{e_(S.get("contact_email", ""))}</a>. We look for new work every month.</p>'
             '<p class="ri-links">For programs and AI tools: <a href="/research-index.json">research-index.json</a> (CC BY 4.0 for our notes). '
             'See also our <a href="/research/">own studies</a> and the <a href="https://github.com/theeconomicnode/awesome-bitcoin-economics">Awesome '
             'Bitcoin Economics</a> reading list.</p>' + RI_JS)
@@ -395,7 +397,7 @@ RI_CSS = ('<style>.ri-sec{margin:28px 0;padding-top:8px;border-top:1px solid var
           '.ri-area>summary::before{content:"\\25B8";font-size:1.1em;color:var(--ink2,#5f5f5f)}.ri-area[open]>summary::before{content:"\\25BE"}'
           '.ri-area>summary h2{margin:0;font-size:1.25rem}.ri-tog{flex:1 1 100%;margin:0}.ri-tog button{font:inherit;font-size:.85em;padding:6px 10px;min-height:36px;'
           'border:1px solid var(--rule,#bbb);border-radius:6px;background:transparent;color:inherit;cursor:pointer}'
-          '.ri-count{flex:1 1 100%;margin:0;font-size:.85em;color:var(--ink2,#5f5f5f)}.ri-links{font-size:.9em;margin-top:28px}</style>')
+          '.ri-count{flex:1 1 100%;margin:0;font-size:.85em;color:var(--ink2,#5f5f5f)}.ri-links{font-size:.9em;margin-top:28px}.ri-note-free{margin-top:28px;padding:12px 14px;border-left:3px solid var(--rule,#bbb);font-size:.95em}</style>')
 # Search and filters, all on the page (no server). ?topic=<id> and ?q=<text> preset them; without JavaScript everything shows.
 # A work shows under an area if that is any of its topics; the "Also relevant here" lines hide while a filter is on.
 RI_JS = ('<script>(function(){var f=document.querySelector(".ri-filter");if(!f)return;f.hidden=false;'
