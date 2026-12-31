@@ -67,11 +67,6 @@
    "freeze": "2619bd38",
    "data": "explored",
    "freeze_note": "Frozen in our own record and stamped on Bitcoin about ten hours later; the run came the next day. The test confirms a pattern first seen in a small sample of the same years, scored on nearly all the rest, so it is not a test on data we had not examined. (Updated December 30, 2026: we first counted this stamp as after the run. It came before the test was scored but after data collection had begun, so we do not count it as stamped before the run.)"
-  },
-  "bitcoins-old-format-held-on-as-its-transactions-grew-rarer": {
-   "freeze": "fb2f06f7",
-   "data": "holdout",
-   "freeze_note": "Stamped on Bitcoin (block time) before the one run. The test was chosen after exploring a small sample, and the run used the other 99 in 100 of the same history."
   }
  },
  "entries": [
@@ -360,27 +355,6 @@
    "rule": "Supported if the lower end of the likely range is at least 10 points in every year from 2024. Contradicted if the upper end is below 10 in any year.",
    "happened": "The change was 22.1, 13.2 and 30.9 points in 2024, 2025 and 2026 (lowest likely-range end 10.9).",
    "result": "held"
-  },
-  {
-   "study": "bitcoins-old-format-held-on-as-its-transactions-grew-rarer",
-   "expected": "Most old-style change would stay in the old style: at least 80% of the transactions we could tell apart, across 2019-20 and 2023-26.",
-   "rule": "Supported if the whole likely range for the pooled share is at or above 80%. Contradicted if the whole range is below 70%. Otherwise mixed.",
-   "happened": "The share was 94.7% (likely range 94.5% to 94.9%).",
-   "result": "held"
-  },
-  {
-   "study": "bitcoins-old-format-held-on-as-its-transactions-grew-rarer",
-   "expected": "The share of change leaving the old style would rise by at least 2 points in the weeks around the June 2020 release of Bitcoin Core 0.20.0, more than in any comparison period.",
-   "rule": "Supported if the rise is at least 2 points and larger than every one of the 46 comparison weeks. Contradicted if the rise is under 0.5 points or at or below the comparison median.",
-   "happened": "The share fell by 0.15 points, and 74% of comparison weeks rose at least as much.",
-   "result": "missed"
-  },
-  {
-   "study": "bitcoins-old-format-held-on-as-its-transactions-grew-rarer",
-   "expected": "Transactions whose change we could tell apart would become much rarer: in 2023-25 under a quarter of the weekly count in 2019-20.",
-   "rule": "Supported if the ratio of the two weekly averages is below 0.25.",
-   "happened": "The ratio was 0.126.",
-   "result": "held"
   }
  ],
  "excluded_kinds": [
@@ -395,10 +369,6 @@
   {
    "study": "would-new-bitcoin-signatures-cost-more-than-small-coins-hold",
    "text": "A fourth expectation in this study was a rule for choosing which result to headline, not a pass-or-fail test, so it is not scored."
-  },
-  {
-   "study": "bitcoins-old-format-held-on-as-its-transactions-grew-rarer",
-   "text": "A fourth question in this study, whether the shift away from the old style came in bursts, was reported as a description with no pass-or-fail rule, so it is not scored."
   }
  ],
  "crosswalk": [
