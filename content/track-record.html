@@ -1,11 +1,11 @@
 <!--{"title":"Our track record","description":"The expectations we froze before testing, what happened, and whether the data had been explored first. Misses are listed like hits.","path":"/track-record/","nav":"methods","seo_title":"Our Bitcoin research track record | The Economic Node"}-->
 <h1>Our track record</h1>
 <p class="lede">We write down what we expect and how we will score it before the scoring test. Where we had already looked at some of the data, this page says so. Misses are listed like hits.</p>
-<p class="tr-sum"><b>So far: 39 expectations from 12 studies. 26 held up, 9 did not hold, 4 are not settled.</b></p>
+<p class="tr-sum"><b>So far: 42 expectations from 13 studies. 28 held up, 10 did not hold, 4 are not settled.</b></p>
 <p><b>Not every line is a test on data we had not examined.</b> Some expectations were written after we had already explored the same data, and some Bitcoin stamps came after the run. The heading above each group says which. The split below shows the counts by kind of test.</p>
 <ul>
 <li>Stamped before the run, on data we had not examined: 5 expectations (1 held up, 4 did not hold, 0 not settled)</li>
-<li>Stamped before the run, chosen after exploring part of the data and scored on a separate part: 14 expectations (11 held up, 3 did not hold, 0 not settled)</li>
+<li>Stamped before the run, chosen after exploring part of the data and scored on a separate part: 17 expectations (13 held up, 4 did not hold, 0 not settled)</li>
 <li>Stamped before the run, but on data we had already explored (a second scan of the same data): 4 expectations (3 held up, 1 did not hold, 0 not settled)</li>
 <li>Protocol stamped before the run, chosen after exploring a 1% sample and scored on the full history, that sample included: 1 expectation (1 held up, 0 did not hold, 0 not settled)</li>
 <li>Frozen in our own record, with the Bitcoin stamp after the run: 11 expectations (6 held up, 1 did not hold, 4 not settled)</li>
@@ -31,6 +31,7 @@
 <li><a href="#no-sign-of-miners-gaming-bitcoins-difficulty-clock">Bitcoin's miners could slow it down together. Did they?</a> (2 expectations)</li>
 <li><a href="#bitcoins-six-confirmation-bunching-shrank-to-a-seventh">After an hour, was bitcoin spent more often than usual?</a> (4 expectations)</li>
 <li><a href="#repeated-bitcoin-amounts-keep-their-dollar-value-more-often">An address gets bitcoin twice: do the dollar values match?</a> (3 expectations)</li>
+<li><a href="#bitcoins-old-format-held-on-as-its-transactions-grew-rarer">Did old-style Bitcoin transactions switch, or just fade?</a> (3 expectations)</li>
 <li><a href="#bitcoin-do-small-coins-pay-more-than-their-share-of-fees">On Bitcoin, small coins carry far more fees than value</a> (1 expectation)</li>
 <li><a href="#bitcoin-do-bigger-coins-more-often-show-multisig-locks">Do bigger Bitcoin coins have locks with more keys?</a> (2 expectations)</li>
 </ul>
@@ -121,6 +122,14 @@
 <li><p><b>Held up.</b> <em>Expected:</em> Those dollar matches, above the chance baseline, would be more common in 2024–26 than in 2011–15.</p><p><em>Rule fixed before the scoring run:</em> Supported if the lower end of the likely range for the difference is at least 1 percentage point. Contradicted if the upper end is below 0.5 points. Otherwise not settled.</p><p><em>What happened:</em> 5.60 points higher (likely range 5.42 to 5.79).</p></li>
 <li><p><b>Held up.</b> <em>Expected:</em> In the same kind of pairs, matches in the bitcoin amount (within 0.5%), above the chance baseline, would be less common in 2024–26 than in 2011–15.</p><p><em>Rule fixed before the scoring run:</em> Supported if the lower end of the likely range for the fall is at least 5 percentage points. Contradicted if the upper end is below 2.5 points. Otherwise not settled.</p><p><em>What happened:</em> 24.37 points lower (likely range 23.79 to 24.94).</p></li>
 </ul>
+<h3 id="bitcoins-old-format-held-on-as-its-transactions-grew-rarer"><a href="/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/">Did old-style Bitcoin transactions switch, or just fade?</a></h3>
+<p><small>Frozen Dec 15, 2026. Stamped on Bitcoin (block 980,300, Dec 15, 2026) before the run. Chosen after exploring part of the data; scored on a separate part.</small></p>
+<ul class="tr-list">
+<li><p><b>Held up.</b> <em>Expected:</em> Most old-style change would stay in the old style: at least 80% of the transactions we could tell apart, across 2019-20 and 2023-26.</p><p><em>Rule fixed before the scoring run:</em> Supported if the whole likely range for the pooled share is at or above 80%. Contradicted if the whole range is below 70%. Otherwise mixed.</p><p><em>What happened:</em> The share was 94.7% (likely range 94.5% to 94.9%).</p></li>
+<li><p><b>Did not hold.</b> <em>Expected:</em> The share of change leaving the old style would rise by at least 2 points in the weeks around the June 2020 release of Bitcoin Core 0.20.0, more than in any comparison period.</p><p><em>Rule fixed before the scoring run:</em> Supported if the rise is at least 2 points and larger than every one of the 46 comparison weeks. Contradicted if the rise is under 0.5 points or at or below the comparison median.</p><p><em>What happened:</em> The share fell by 0.15 points, and 74% of comparison weeks rose at least as much.</p></li>
+<li><p><b>Held up.</b> <em>Expected:</em> Transactions whose change we could tell apart would become much rarer: in 2023-25 under a quarter of the weekly count in 2019-20.</p><p><em>Rule fixed before the scoring run:</em> Supported if the ratio of the two weekly averages is below 0.25.</p><p><em>What happened:</em> The ratio was 0.126.</p></li>
+</ul>
+<p><small>A fourth question in this study, whether the shift away from the old style came in bursts, was reported as a description with no pass-or-fail rule, so it is not scored.</small></p>
 <h3 id="bitcoin-do-small-coins-pay-more-than-their-share-of-fees"><a href="/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/">On Bitcoin, small coins carry far more fees than value</a></h3>
 <p><small>Frozen Dec 17, 2026. Protocol stamped on Bitcoin (block 980,710, Dec 18, 2026) before the run. Chosen after exploring a 1% sample; scored on the full history, including that sample.</small></p>
 <ul class="tr-list">
@@ -155,6 +164,8 @@
 <dd>Stamped on Bitcoin (block time) before the one run. The test was chosen after exploring a small sample, and the run used data outside that sample.</dd>
 <dt><a href="/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/">An address gets bitcoin twice: do the dollar values match?</a></dt>
 <dd>Stamped on Bitcoin (block time) before the run. Addresses were split into two groups by a code computed from each address's script (its locking rule). The tests were chosen after exploring one group, and the run used the other, over the same years.</dd>
+<dt><a href="/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/">Did old-style Bitcoin transactions switch, or just fade?</a></dt>
+<dd>Stamped on Bitcoin (block time) before the one run. The test was chosen after exploring a small sample, and the run used the other 99 in 100 of the same history.</dd>
 <dt><a href="/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/">On Bitcoin, small coins carry far more fees than value</a></dt>
 <dd>The protocol was frozen on December 17, 2026 and stamped on Bitcoin before the run. Two dated code amendments followed. Their stamps were requested before the run started. The Bitcoin block that confirms them (980,959) carries a time 27 minutes after the start. The results were scored later, on December 21. The comparison was chosen after exploring a 1-in-100 sample, and the scored run read the whole history, that sample included. (Updated December 28, 2026: this note first said the dates had not yet been checked against the run record. We have now checked them.)</dd>
 <dt><a href="/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/">Do bigger Bitcoin coins have locks with more keys?</a></dt>
