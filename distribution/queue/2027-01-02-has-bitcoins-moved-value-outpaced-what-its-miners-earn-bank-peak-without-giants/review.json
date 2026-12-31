@@ -1,0 +1,54 @@
+{
+ "post": "2027-01-02-has-bitcoins-moved-value-outpaced-what-its-miners-earn-bank-peak-without-giants",
+ "post_sha256": "44efa08931c94b25fadfdd2426dfa4907967c0af8039d3aaff0c5f62e4ab69b6",
+ "round": 1,
+ "reviewed_at": "2026-12-31T15:41:35Z",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-31",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "13242c0c11920ed63b1296896a400d12c4533099326c3d6ec973bc79f8317315",
+ "source_sent": true,
+ "reviewed_with": 3,
+ "cost_usd": 0.0211,
+ "usage": {
+  "prompt_tokens": 26937,
+  "completion_tokens": 7268,
+  "total_tokens": 34205,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 9583,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6042,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The figures and the large-transaction check are supported. The post needs clearer terms for a newcomer.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Miners” and “transactions” are used without explaining them to a newcomer.",
+   "fix": "Replace “miners” with “Bitcoin's record-keepers” and “transactions of 10,000 bitcoin or more” or “giant transactions, of 10,000 bitcoin or more” with “the biggest moves.”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The post opens directly with the figures rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Use: “A delivery company can compare wages with parcel value. In 2020–24, about 363 bitcoin moved for each bitcoin paid to Bitcoin's record-keepers on a typical day. Without the biggest moves, it was about 120.” Keep the study link on Bluesky and Nostr."
+  }
+ ],
+ "could_not_verify": [
+  "The image itself was not supplied, so its visible source line, labels and caption cannot be checked."
+ ],
+ "responses": {},
+ "stamp": "f4b0f5908e17b09c14ecb0d3aa347e9eabc3fbe4ecec3c55b105a5808b10aeea"
+}
