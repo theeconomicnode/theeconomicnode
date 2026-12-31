@@ -64,3 +64,14 @@ Only after the fix below. The parenthetical must distinguish the study number fr
 
 - **F19** (critical, segment 19): “1 ve v16, 1.6 sürümü demektir” says that both “1” and “v16” denote version 1.6. In the English, “1” is the study number and only “v16” denotes version 1.6.  
   Proposed fix: Replace the parenthetical with “(1 çalışma numarasını, v16 ise 1.6 sürümünü gösterir)”.
+
+## Minimal-diff review, 2026-12-31
+
+Segments [19, 23] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 19 must distinguish the study number from the version code, and segment 23 must say that the citation lets readers find the exact table the author used.
+
+- **F20** (critical, segment 19): “1 ve v16, 1.6 sürümü demektir” makes both parts of the citation key denote version 1.6. In the English, 1 is the study number and v16 denotes version 1.6.  
+  Proposed fix: (çalışma numarası için 1, 1.6 sürümü için v16)
+- **F21** (major, segment 23): “sizinle aynı tabloya” says readers can reach the same table as the author, but does not specify that it is the exact table the author used.  
+  Proposed fix: Yine de atıf yapmanızı istiyoruz; çünkü okurlarınızın kullandığınız tablonun aynısına ulaşabilmesinin tek yolu budur.

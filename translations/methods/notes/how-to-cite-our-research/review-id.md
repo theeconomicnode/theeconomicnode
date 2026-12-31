@@ -48,3 +48,12 @@ Segments [19] only; the rest of the page keeps the review above. gpt-6.2-sol (Op
 Yes. Segment 19 is faithful enough to publish as a labelled translation. The rest of the page was outside the scope of this review.
 
 None.
+
+## Minimal-diff review, 2026-12-31
+
+Segments [9, 19] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below.
+
+- **F11** (major, segment 9): “Keterangan yang sama tentang cakupan dan tingkat kepastian klaimnya” narrows “the same qualifications” to scope and certainty. The English also covers other caveats and conditions that affect how the findings should be read.  
+  Proposed fix: versi yang sama, angka yang sama, serta catatan pembatas yang sama

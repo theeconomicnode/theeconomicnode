@@ -101,6 +101,14 @@
    "problem": "“Dihargai dalam bitcoin” can mean valued in bitcoin rather than having a price set in bitcoin, and “semuanya dolar” does not clearly say that the alternative is prices set in dollars.",
    "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Adakah yang harganya ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“Keterangan yang sama tentang cakupan dan tingkat kepastian klaimnya” narrows “the same qualifications” to scope and certainty. The English also covers other caveats and conditions that affect how the findings should be read.",
+   "fix": "versi yang sama, angka yang sama, serta catatan pembatas yang sama",
+   "delta_review": "2026-12-31"
   }
  ],
  "could_not_verify": [
@@ -138,7 +146,8 @@
     9
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
-   "numbers_kept": true
+   "numbers_kept": true,
+   "delta_reviewed": "2026-12-31"
   },
   {
    "from_translation_sha256": "ef09d14719e6c20756843f7ef9b78b141d53ec2b57ce2298bcc3625d3ffd647d",
@@ -237,6 +246,21 @@
    "cost_usd": 0.0139,
    "verdict": "Yes. Segment 19 is faithful enough to publish as a labelled translation. The rest of the page was outside the scope of this review.",
    "findings": []
+  },
+  {
+   "date": "2026-12-31",
+   "segments": [
+    9,
+    19
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12977,
+   "tokens_out": 932,
+   "cost_usd": 0.0176,
+   "verdict": "Only after the fix below.",
+   "findings": [
+    "F11"
+   ]
   }
  ]
 }

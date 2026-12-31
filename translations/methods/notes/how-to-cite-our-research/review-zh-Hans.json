@@ -152,6 +152,22 @@
    "problem": "“1 和 v16 表示 1.6 版” makes both “1” and “v16” sound like version identifiers. In the English, “1” is the study number, and only “v16” denotes version 1.6.",
    "fix": "该引用键包含研究编号和版本标识（研究编号为 1，v16 表示 1.6 版）",
    "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“演讲、演示文稿” turns the single source item “presentation” into two distinct formats, adding speeches as a separate use case.",
+   "fix": "如果你在文章、报告、演示文稿或帖子中使用了某项发现，引用能让读者追溯到相应的证据。",
+   "delta_review": "2026-12-31"
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 19,
+   "problem": "“1 和 v16 表示 1.6 版” says that both parts of the key denote the version. The English identifies “1” as the study number and “v16” as the code for version 1.6.",
+   "fix": "该键包含研究编号和版本（1 是研究编号，v16 对应 1.6 版），因此后续版本会得到不同的键，旧的引用不会悄悄指向新的数字。",
+   "delta_review": "2026-12-31"
   }
  ],
  "could_not_verify": [
@@ -197,7 +213,8 @@
     35
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
-   "numbers_kept": true
+   "numbers_kept": true,
+   "delta_reviewed": "2026-12-31"
   },
   {
    "from_translation_sha256": "49de4cee803b81f39a6bb8d7ed6cb961ad9d0031b4e7424669e36f612a5aa33a",
@@ -300,6 +317,24 @@
    "verdict": "Only after the fix below. The translation needs to distinguish the study number from the version identifier.",
    "findings": [
     "F17"
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "segments": [
+    10,
+    19,
+    25,
+    35
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13626,
+   "tokens_out": 1565,
+   "cost_usd": 0.0215,
+   "verdict": "Only after the fixes below. The translation adds a separate use case in segment 10 and misstates what the two parts of the citation key mean in segment 19.",
+   "findings": [
+    "F18",
+    "F19"
    ]
   }
  ]

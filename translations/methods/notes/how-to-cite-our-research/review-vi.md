@@ -61,3 +61,14 @@ Segments [19] only; the rest of the page keeps the review above. gpt-6.2-sol (Op
 Yes. Segment 19 is faithful enough to publish as a labelled translation. No critical or major fixes are needed.
 
 None.
+
+## Minimal-diff review, 2026-12-31
+
+Segments [19, 35, 37, 39] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 35 turns a warning about misrepresenting a result into a prediction about readers, and segment 39 blurs what the authors will correct.
+
+- **F18** (major, segment 35): “Người đọc sẽ hiểu ngược một phần kết quả” predicts how readers will interpret the quotation. The English says that the partial quotation itself reverses part of the result.  
+  Proposed fix: Việc chỉ trích dẫn nửa đầu làm đảo ngược một phần kết quả.
+- **F19** (major, segment 39): “Lỗi về cách trích dẫn chúng tôi được sửa như bất kỳ lỗi nào khác” can be read as a promise to fix errors in other people's citations. The English says that corrections to the project's own citation information are handled like any other correction.  
+  Proposed fix: Chúng tôi xử lý các đính chính về cách trích dẫn tài liệu của mình như mọi đính chính khác.

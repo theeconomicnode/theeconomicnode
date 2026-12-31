@@ -1,0 +1,288 @@
+{
+ "page": "/research/explore/",
+ "lang": "de",
+ "translation_sha256": "31e1ae680ed3bf9faae1485712ecdf31ef383486524c8e713f248399dd12089f",
+ "source_sha256": "12b0f1946d6149d2b5881c7f49d868d9fc8ce7eed776445f1ed9fe2a563c44e8",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-31",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 66505,
+ "tokens_in": 15579,
+ "tokens_out": 9791,
+ "cost_usd": 0.0645,
+ "usage": {
+  "prompt_tokens": 15579,
+  "completion_tokens": 9791,
+  "total_tokens": 25370,
+  "prompt_tokens_details": {
+   "cached_tokens": 11072,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6947,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The German needs to distinguish fees attributed to coins from the cost of spending them, preserve what was compared in several findings, and make clear that repeated amounts to an address were not established to be payments.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“Verbindungen, die die Studien erklären” can mean either links that the studies explain or links that explain the studies. The English only means the former.",
+   "fix": "Von den Studien erklärte Verbindungen"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 26,
+   "problem": "“Aus der anderen Studie” identifies the source as the other study. “From that study” points to the study just indicated without specifying that it is the other one.",
+   "fix": "Aus der betreffenden Studie:"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 37,
+   "problem": "After “als ein runder Bitcoin-Betrag,” the phrase “bei einer Schrittgröße” can be read as applying only to the Bitcoin amount. The step size qualifies the comparison, and the direction of that comparison reverses at the finer step size.",
+   "fix": "2025 kamen bei einer bestimmten Schrittweite für runde Beträge runde Dollarbeträge häufiger vor als runde Bitcoin-Beträge. Bei einer feineren Schrittweite war es umgekehrt."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 39,
+   "problem": "The first use of “ausgegeben” has no gloss. A general reader can take it to mean paying for something, whereas the study counts bitcoin moved on the blockchain, not necessarily payments.",
+   "fix": "Wird Bitcoin mehr oder weniger ausgegeben als früher? „Ausgegeben“ heißt hier: auf der Blockchain bewegt, nicht unbedingt als Zahlung."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 40,
+   "problem": "The first use of “kleine Coins” does not explain that a Coin is a separate piece of bitcoin, not a whole bitcoin or a different cryptocurrency.",
+   "fix": "2023–25 wurden kleine Bitcoin-Coins (einzelne Stücke Bitcoin) häufiger ausgegeben als gleich alte Coins in den Jahren 2013–16, während von der bereits vorhandenen Bitcoin-Menge weniger ausgegeben wurde; der Grund ist nicht geklärt."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 42,
+   "problem": "The trailing “bei gleichem Bitcoin-Betrag” can be read as comparing individual coins of the same value. The English compares large and small coins on an equal-total-bitcoin basis.",
+   "fix": "Zuletzt ist der Unterschied kleiner geworden. Über zwölf Jahre wurden große Bitcoin-Coins jedoch häufiger ausgegeben als kleine, wenn man beide Gruppen auf denselben Bitcoin-Gesamtbetrag bezieht."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 43,
+   "problem": "“Blockplatz” is opaque in a standalone heading and can suggest an individual slot. The English refers to the space in blocks.",
+   "fix": "Gebühren und Platz in Bitcoin-Blöcken"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 50,
+   "problem": "“Der Überschuss” does not say what was higher and can be read as a monetary surplus. The English compares how much more frequently round figures occurred than nearby figures.",
+   "fix": "Bitcoin-Beträge unter 10.000 $ entsprachen von 2020 bis November 2026 häufiger runden Dollarbeträgen als benachbarten Beträgen. Bei runden Beträgen in Euro, Yen, Pfund und Yuan war diese Häufung gegenüber benachbarten Beträgen weit schwächer."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 57,
+   "problem": "“Trug Bitcoin in kleinen Stücken … Gebühren” suggests that the bitcoin itself bore or paid the fees. The question is about the share of fees attributed to those pieces.",
+   "fix": "Entfiel auf kleine Bitcoin-Stücke ein überproportionaler Anteil der Gebühren?"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 60,
+   "problem": "“Bei fast der Hälfte der Bitcoin-Coins die Gebühren … übersteigen” leaves unclear what would incur the fees. The finding concerns what it would cost to spend the coins with the new signature, not just how much in fees would be attributed to them.",
+   "fix": "In einem Modell mit einem einzigen festen Gebührensatz würde das Ausgeben von fast der Hälfte der Bitcoin-Coins mit der neuen Signatur, die am wenigsten Platz im Block benötigt, jeweils mehr an Gebühren kosten, als der betreffende Coin enthält. Alle betroffenen Coins sind sehr klein."
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 62,
+   "problem": "“Wenn dieselbe Bitcoin-Adresse wiederholt Bitcoin erhielt” makes any repeated receipts at one address sound eligible. The English makes repeated amounts to the same address the subject of the finding.",
+   "fix": "Wiederkehrende Beträge an dieselbe Bitcoin-Adresse behielten trotz Preisschwankungen 2024–26 häufiger ihren Dollarwert als 2011–15, ihren Bitcoin-Betrag dagegen seltener."
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 63,
+   "problem": "“Welchen Anteil nehmen Bitcoin-Gebühren von kleinen Beträgen?” is a literal construction that obscures the question: what share of a small amount goes to fees?",
+   "fix": "Welcher Anteil kleiner Beträge entfällt auf Bitcoin-Gebühren?"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 64,
+   "problem": "“Kleine Bitcoin-Transaktionen … gaben … für Gebühren ab” makes the transactions sound like actors paying out part of their value. The finding compares the share of transaction value that went to fees.",
+   "fix": "Von 2012 bis 2025 entfiel bei kleinen Bitcoin-Transaktionen ein weit größerer Anteil ihres Werts auf Gebühren als bei großen."
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 65,
+   "problem": "“Sie zeigt, dass” presents the comparison as something the study demonstrates rather than a finding it reports. “Zahlungen … abwanderten” also makes the payments sound like actors; the shift away from Bitcoin is an untested possible explanation.",
+   "fix": "Die Gebührenstudie verwendet dieselben Größenklassen in Dollar, und zwar für ganze Transaktionen. Sie kommt zu dem Ergebnis, dass bei kleinen Transaktionen ein weit größerer Anteil ihres Werts auf Gebühren entfiel. Das ist für eine weitere mögliche Erklärung des Ergebnisses dieser Studie relevant: Kleine Zahlungen könnten bei steigenden Gebühren von Bitcoin auf andere Wege verlagert worden sein. Keine der beiden Studien prüft diese Erklärung."
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 66,
+   "problem": "“Die kleinsten Coins” leaves the subject of the standalone question open to being read as small units of any cryptocurrency rather than small pieces of bitcoin.",
+   "fix": "Werden die kleinsten Bitcoin-Coins in Zeiträumen mit niedrigeren Gebührensätzen häufiger bewegt?"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 69,
+   "problem": "“Ein zusätzliches Ausgeben” can mean one extra act of spending. “Extra spends” refers to more coins being spent than expected around that point.",
+   "fix": "Bei Bitcoin wurden früher etwa eine Stunde oder sechs Blöcke nach dem Eintreffen von Coins mehr Coins ausgegeben als erwartet. Wenn es länger als eine Stunde dauert, bis sechs Blöcke hinzukommen, gibt es dann noch eine solche Häufung? Tritt sie nach sechs Blöcken, nach einer Stunde oder zu keinem der beiden Zeitpunkte auf?"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 70,
+   "problem": "“Mit runden Dollarbeträgen entstanden” can suggest that dollar amounts were used to create the coins. The comparison is between the coins’ dollar values at creation. The standalone question also leaves “Coins” unqualified.",
+   "fix": "Werden Bitcoin-Coins, deren Dollarwert bei ihrer Entstehung einem runden Betrag entsprach, früher ausgegeben als Bitcoin-Coins mit einem nicht runden Dollarwert bei ihrer Entstehung?"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 71,
+   "problem": "“Zeigt, dass” upgrades “finds” to a demonstration. “Tendenziell” correctly retains the qualification on the result itself and should stay.",
+   "fix": "Jene Studie fragt, wann die Gebühren von Bitcoin höher sind, und kommt zu dem Ergebnis, dass sie tendenziell höher waren, wenn Blöcke seltener kamen. Diese Studie stellt eine andere Frage: Wie verteilen sich Gebühren auf Coins verschiedener Größe, wenn jede Gebühr nach Wert aufgeteilt wird?"
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 72,
+   "problem": "“Fester Gebührenpreis” can mean a fixed fee amount rather than the fixed fee rate used in the model. “Leichteste neue Signatur” also leaves it unclear that “lightest” refers to the space the signature uses in a block.",
+   "fix": "In einem Modell mit einem einzigen festen Gebührensatz würde das Ausgeben von fast der Hälfte der Bitcoin-Coins mit der neuen Signatur, die am wenigsten Platz im Block benötigt, jeweils mehr an Gebühren kosten, als der betreffende Coin enthält. Alle betroffenen Coins sind sehr klein. In den Jahren, die eine andere Studie untersuchte, wurde Coins unter 0,01 Bitcoin ein viel größerer Anteil der Gebühren zugeordnet, als ihrem Anteil am Bitcoin-Bestand entsprach. Dabei wurde jede Gebühr nach Wert aufgeteilt. Wie weit überschneiden sich die beiden Gruppen?"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 73,
+   "problem": "“Die Coins” leaves the currency unnamed in the question. A reader seeing the question alone should not have to infer that it refers to pieces of bitcoin.",
+   "fix": "Gehören die Bitcoin-Coins, die mit neuen Signaturen beim Hinzufügen zu einer Transaktion mehr kosten würden, als sie enthalten, zu den kleinen Bitcoin-Coins, die häufiger ausgegeben wurden als früher Coins desselben Alters?"
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 75,
+   "problem": "“Jene Studie zeigt” presents a demonstrated result where the English reports what that study found. The following limitation that neither result confirms the other should remain unchanged.",
+   "fix": "Jene Studie kommt zu dem Ergebnis, dass einzelne Beträge unter 10.000 $ häufiger runden Dollarbeträgen entsprachen als benachbarten Beträgen."
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
+   "segment": 76,
+   "problem": "“Sie stellt nicht fest, dass …” can read as saying that the study did not state or identify something. The limitation is about what the analysis establishes: repeated amounts are not evidence sufficient to classify them as payments.",
+   "fix": "Die erste Studie ließ offen, ob die Beträge wiederkehrender Zahlungen bei Preisänderungen in Dollar oder in Bitcoin gleich bleiben. Diese Studie greift die Frage indirekt auf, indem sie wiederholte Beträge an dieselbe Adresse untersucht. Sie belegt nicht, dass es sich dabei um Zahlungen handelte."
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 79,
+   "problem": "“Transaktionen, die … für Gebühren abgeben” treats transactions as actors giving something up. The comparison is between shares of total transaction value that go to fees.",
+   "fix": "Kommen runde Dollarbeträge in Transaktionen vor, bei denen ein größerer Anteil ihres Werts auf Gebühren entfällt als bei anderen Transaktionen mit demselben Gesamtwert?"
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 80,
+   "problem": "“Aktivität auf der Blockchain mit kleinen Dollarbeträgen” can suggest that dollars themselves move on the blockchain rather than that the amounts have low dollar values. “Zu jenem Zeitpunkt” also leaves the comparison point less clear than the English: the period when blocks arrived slowly and fees were higher.",
+   "fix": "Wenn Bitcoin-Blöcke in größeren Abständen hinzukommen und die Gebühren höher sind, ist dann die Aktivität auf der Blockchain bei Beträgen mit geringem Dollarwert ein Jahr später niedriger als in dieser Phase?"
+  }
+ ],
+ "could_not_verify": [
+  "Segment 56: The English “some may be hidden” does not explicitly name what may be hidden. The German takes it to mean some of the locks; the supplied material does not confirm that referent."
+ ],
+ "responses": {},
+ "read_segments": [
+  "e0e073ab24a9",
+  "e215c3e59aa2",
+  "1c4ef9e395d3",
+  "1f7a3230eabd",
+  "2a99aea9bc98",
+  "160bcbe02bee",
+  "261f7f3a3228",
+  "95406fd404b9",
+  "0b8b6fae22bf",
+  "d377fcd44cbf",
+  "98f36ad496d9",
+  "0a589ebadf29",
+  "e3b1e96eede0",
+  "8ee1106ac710",
+  "518fffc28b6e",
+  "1ceaeca49815",
+  "50bf06d217ea",
+  "a4114d1a13cb",
+  "a2c1a83e31d9",
+  "89e1354c085f",
+  "f3fa5f311e92",
+  "82338a984c63",
+  "d79c4dae7532",
+  "34312d966a86",
+  "f0688deaa3b0",
+  "9d137e2007d0",
+  "c51d17e64707",
+  "21c20ebb2a93",
+  "3f34fdd1dfa2",
+  "fa85c790f6c7",
+  "c31c8fdb1d66",
+  "a2623526d512",
+  "49d002f67bda",
+  "2963826db7ba",
+  "55a06dfad577",
+  "4cb6d6d5cd39",
+  "bb330c352891",
+  "5cefe8179e71",
+  "55f77386d28a",
+  "56edf8c34b43",
+  "8b6eb8f157bf",
+  "4cd7174362bd",
+  "3796db0b8f95",
+  "ca21458e4e74",
+  "cfe270bf9fe4",
+  "bcd6d163352f",
+  "5a9a11d49099",
+  "826b8584fdf2",
+  "0991c603c653",
+  "e078f4209ede",
+  "83a26d09103f",
+  "d4b4d7841f46",
+  "f2519042f53e",
+  "e8b5c331b2c2",
+  "91647d379019",
+  "a56e1c048216",
+  "065e5b7c33f5",
+  "2e1ea762d6c2",
+  "c6416e9f7c20",
+  "1c8fecfd4f26",
+  "45170e5ac29f",
+  "e11f93283397",
+  "e00a48951bae",
+  "59829e01c666",
+  "8dc4044214d2",
+  "ce0b29f51b82",
+  "14630e223c67",
+  "31f9bbe62866",
+  "0b8f10dfa7f2",
+  "4d5288299805",
+  "de778572e871",
+  "60f82cf0a329",
+  "1bbef29c41aa",
+  "fc44cf1398ec",
+  "4df711d9881a",
+  "254f5f697a5d",
+  "c1a5ed2b09c5",
+  "b1fb194ca375",
+  "d7b17aaaff66",
+  "0c3d6e43d270"
+ ]
+}

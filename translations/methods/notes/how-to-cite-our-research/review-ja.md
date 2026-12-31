@@ -53,3 +53,12 @@ Only after the fix below. Segment 19 misidentifies what the two parts of the cit
 
 - **F13** (critical, segment 19): 「1とv16がバージョン1.6を表します」 says both parts denote version 1.6. In the English, 1 is the study number and only v16 denotes version 1.6.  
   Proposed fix: Replace 「（1とv16がバージョン1.6を表します）」 with 「（1は研究番号を、v16はバージョン1.6を表します）」.
+
+## Minimal-diff review, 2026-12-31
+
+Segments [19, 25] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. Segment 19 must distinguish the study number from the version marker.
+
+- **F14** (critical, segment 19): 「1とv16がバージョン1.6を表します」 says both parts denote version 1.6. In the English, 1 is the study number and v16 denotes version 1.6.  
+  Proposed fix: キーには、研究番号（この例では1）と、バージョンを示す部分（バージョン1.6の場合はv16）が含まれるため

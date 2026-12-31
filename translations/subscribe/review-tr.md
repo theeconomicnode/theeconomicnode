@@ -41,3 +41,16 @@ Only after the fixes below. The description drops the promise never to send trad
   Proposed fix: ücretlerin ne kadar tuttuğu
 - **F7** (major, segment 4): At the first use in the page body, “daha az harcanıp harcanmadığı” lacks the gloss distinguishing movement on the blockchain from payment. Readers who do not see the standalone description could infer that the study measures payments.  
   Proposed fix: After the sentence ending “tek bir sade soruyu sınar,” add: Burada “harcanmak”, bitcoin'in blokzincir üzerinde aktarılması demektir; bu aktarımın bir ödeme olması gerekmez.
+
+## Minimal-diff review, 2026-12-31
+
+Segments [2, 4, 17] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The description omits the promise never to send trading signals, and both the standalone description and the body need to clarify that spending means moving bitcoin, not necessarily making a payment.
+
+- **F8** (critical, segment 2): “Fiyat görüşü yok” omits trading signals and does not preserve the explicit promise never to send either kind of content.  
+  Proposed fix: Fiyata ilişkin görüş ya da alım satım sinyali hiçbir zaman göndermeyiz.
+- **F9** (major, segment 2): “bitcoin'in nasıl harcandığı” can suggest purchases or payments. The standalone description omits the required first-use gloss that explains what is measured.  
+  Proposed fix: Replace “bitcoin'in nasıl harcandığı” with “bitcoin'in nasıl harcandığı (yani ödeme olsun ya da olmasın, Bitcoin ağında nasıl aktarıldığı)”.
+- **F10** (major, segment 4): “bitcoin'in eskisinden daha az harcanıp harcanmadığı” lacks the first-use gloss in the body, so readers may take the example to be about payments rather than movements of bitcoin.  
+  Proposed fix: After the sentence ending in “sınar”, add: “Burada harcanmak, Bitcoin ağında aktarılmak demektir; bu aktarımın ödeme olması gerekmez.”

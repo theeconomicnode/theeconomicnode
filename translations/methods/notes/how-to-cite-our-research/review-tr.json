@@ -165,6 +165,22 @@
    "problem": "“1 ve v16, 1.6 sürümü demektir” says that both “1” and “v16” denote version 1.6. In the English, “1” is the study number and only “v16” denotes version 1.6.",
    "fix": "Replace the parenthetical with “(1 çalışma numarasını, v16 ise 1.6 sürümünü gösterir)”.",
    "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 19,
+   "problem": "“1 ve v16, 1.6 sürümü demektir” makes both parts of the citation key denote version 1.6. In the English, 1 is the study number and v16 denotes version 1.6.",
+   "fix": "(çalışma numarası için 1, 1.6 sürümü için v16)",
+   "delta_review": "2026-12-31"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 23,
+   "problem": "“sizinle aynı tabloya” says readers can reach the same table as the author, but does not specify that it is the exact table the author used.",
+   "fix": "Yine de atıf yapmanızı istiyoruz; çünkü okurlarınızın kullandığınız tablonun aynısına ulaşabilmesinin tek yolu budur.",
+   "delta_review": "2026-12-31"
   }
  ],
  "could_not_verify": [
@@ -220,7 +236,8 @@
     23
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
-   "numbers_kept": true
+   "numbers_kept": true,
+   "delta_reviewed": "2026-12-31"
   },
   {
    "from_translation_sha256": "ad9ad137fbe4ff63a6370eda80275e5e12506c44792baf53302b95d1e1c08366",
@@ -320,6 +337,22 @@
    "verdict": "Only after the fix below. The parenthetical must distinguish the study number from the version code.",
    "findings": [
     "F19"
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "segments": [
+    19,
+    23
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13061,
+   "tokens_out": 606,
+   "cost_usd": 0.0161,
+   "verdict": "Only after the fixes below. Segment 19 must distinguish the study number from the version code, and segment 23 must say that the citation lets readers find the exact table the author used.",
+   "findings": [
+    "F20",
+    "F21"
    ]
   }
  ]

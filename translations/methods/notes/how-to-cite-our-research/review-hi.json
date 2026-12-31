@@ -162,6 +162,22 @@
    "problem": "“अध्ययन की संख्या” reads as the number of studies. Here, 1 is the identifier assigned to this study, not a count.",
    "fix": "कुंजी में अध्ययन का क्रमांक और संस्करण का संकेत होता है (इस अध्ययन का क्रमांक 1 है और संस्करण 1.6 का संकेत v16 है)।",
    "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 19,
+   "problem": "“अध्ययन की संख्या” reads as a count of studies, not the assigned number of the study being cited. The 1 in the example identifies the study.",
+   "fix": "कुंजी में अध्ययन का क्रमांक और उसका संस्करण, दोनों होते हैं (संस्करण 1.6 के लिए क्रमशः 1 और v16)",
+   "delta_review": "2026-12-31"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 26,
+   "problem": "“एक भविष्यवाणी और निर्णय-नियमों के आधार पर” says what the check was based on, but does not clearly say that the prediction and decision rules were the criteria against which the finding was tested.",
+   "fix": "एक <b>पुष्टि-परीक्षण वाले</b> निष्कर्ष को एक पूर्वानुमान और निर्णय-नियमों की कसौटी पर परखा गया था। पूर्वानुमान और निर्णय-नियम, दोनों, पुष्टि-परीक्षण चलाने से पहले तय किए गए थे।",
+   "delta_review": "2026-12-31"
   }
  ],
  "could_not_verify": [
@@ -220,7 +236,8 @@
     35
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
-   "numbers_kept": true
+   "numbers_kept": true,
+   "delta_reviewed": "2026-12-31"
   },
   {
    "from_translation_sha256": "a15c5ccb9db6ffff6cdda911bc3eddb62767fcd23e24ef358d289c8fc85dff1f",
@@ -326,6 +343,24 @@
    "verdict": "The translation is faithful enough to publish as a labelled translation only after the fix below.",
    "findings": [
     "F18"
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "segments": [
+    10,
+    19,
+    26,
+    35
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13528,
+   "tokens_out": 2420,
+   "cost_usd": 0.0256,
+   "verdict": "Only after the fixes below. The citation key must identify the study by its assigned number, and the definition of a confirmatory finding must make clear that the finding was tested against the prediction and decision rules.",
+   "findings": [
+    "F19",
+    "F20"
    ]
   }
  ]

@@ -61,3 +61,14 @@ Only after the fix below. The translation needs to distinguish the study number 
 
 - **F17** (critical, segment 19): “1 和 v16 表示 1.6 版” makes both “1” and “v16” sound like version identifiers. In the English, “1” is the study number, and only “v16” denotes version 1.6.  
   Proposed fix: 该引用键包含研究编号和版本标识（研究编号为 1，v16 表示 1.6 版）
+
+## Minimal-diff review, 2026-12-31
+
+Segments [10, 19, 25, 35] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The translation adds a separate use case in segment 10 and misstates what the two parts of the citation key mean in segment 19.
+
+- **F18** (major, segment 10): “演讲、演示文稿” turns the single source item “presentation” into two distinct formats, adding speeches as a separate use case.  
+  Proposed fix: 如果你在文章、报告、演示文稿或帖子中使用了某项发现，引用能让读者追溯到相应的证据。
+- **F19** (critical, segment 19): “1 和 v16 表示 1.6 版” says that both parts of the key denote the version. The English identifies “1” as the study number and “v16” as the code for version 1.6.  
+  Proposed fix: 该键包含研究编号和版本（1 是研究编号，v16 对应 1.6 版），因此后续版本会得到不同的键，旧的引用不会悄悄指向新的数字。

@@ -35,3 +35,16 @@ Only after the fixes below. The description drops the commitment never to send t
   Proposed fix: sobre cómo se gasta el bitcoin (es decir, cómo se mueve, no necesariamente como pago) y cuánto cuestan las comisiones
 - **F4** (major, segment 4): At the first use in the page body, «si se gasta bitcoin menos que antes» can be read as a question about whether people use bitcoin less often to pay, rather than whether bitcoin is moved less than before.  
   Proposed fix: por ejemplo, si el bitcoin se gasta menos que antes (aquí, «gastar» significa moverlo, no necesariamente pagar a alguien)
+
+## Minimal-diff review, 2026-12-31
+
+Segments [2, 4, 7] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The description omits the promise never to send trading signals, and both the standalone description and the page body need to clarify that spending bitcoin means moving it, not necessarily making a payment.
+
+- **F5** (critical, segment 2): “Sin opiniones de precio” omits the explicit assurance that the newsletter never sends trading signals.  
+  Proposed fix: Nunca enviamos opiniones sobre el precio de bitcoin ni señales de compraventa.
+- **F6** (major, segment 2): In the standalone description, “cómo se gasta bitcoin” can be read as referring to purchases. The required first-use gloss is missing.  
+  Proposed fix: sobre cómo se gasta bitcoin (es decir, cómo se mueve, no necesariamente como pago) y cuánto cuestan las comisiones
+- **F7** (major, segment 4): “Si se gasta bitcoin menos que antes” lacks the first-use gloss in the page body, so readers could take the example to be about purchases rather than movements of bitcoin.  
+  Proposed fix: por ejemplo, si el bitcoin se gasta menos que antes (aquí, gastar significa mover bitcoin, no necesariamente hacer un pago).

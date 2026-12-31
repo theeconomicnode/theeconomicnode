@@ -50,3 +50,11 @@ Segments [19] only; the rest of the page keeps the review above. gpt-6.2-sol (Op
 Sí. El segmento 19 es suficientemente fiel al inglés para publicarse como traducción identificada.
 
 None.
+
+## Minimal-diff review, 2026-12-31
+
+Segments [19, 33] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Yes. Segments 19 and 33 are faithful enough to publish as a labelled translation. Neither requires a critical or major fix.
+
+None.

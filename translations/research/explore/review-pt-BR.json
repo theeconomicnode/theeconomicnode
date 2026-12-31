@@ -1,0 +1,247 @@
+{
+ "page": "/research/explore/",
+ "lang": "pt-BR",
+ "translation_sha256": "d376ab81fa261bea0488cef456e44893d83a275038b3db6847596a0020ad858c",
+ "source_sha256": "12b0f1946d6149d2b5881c7f49d868d9fc8ce7eed776445f1ed9fe2a563c44e8",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-31",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 66504,
+ "tokens_in": 15608,
+ "tokens_out": 8578,
+ "cost_usd": 0.0585,
+ "usage": {
+  "prompt_tokens": 15608,
+  "completion_tokens": 8578,
+  "total_tokens": 24186,
+  "prompt_tokens_details": {
+   "cached_tokens": 11072,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6617,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation changes what was compared in the repeated-amount finding, weakens the fee-rate comparison, and obscures what several of the studies measured.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 26,
+   "problem": "“Segundo aquele estudo” means “according to that study” and introduces a claim. “From that study” labels the source of the material that follows.",
+   "fix": "Daquele estudo:"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 37,
+   "problem": "“Em um tamanho de passo” and “em um passo mais fino” do not tell a Brazilian reader what changes between the two comparisons: the spacing between values counted as round.",
+   "fix": "Em 2025, com um determinado intervalo entre os valores considerados redondos em cada moeda, os valores redondos em dólares foram mais comuns do que os valores redondos em bitcoin. Com um intervalo menor, ocorreu o contrário."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 39,
+   "problem": "The first use of “gasto” lacks the required gloss. A reader can take it to mean bitcoin used for purchases rather than bitcoin moved on the network.",
+   "fix": "O bitcoin é gasto (isto é, movimentado na rede, não necessariamente como pagamento) mais ou menos do que antes?"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 40,
+   "problem": "The first use of “moedas pequenas de bitcoin” lacks the required gloss. The finding counts separate pieces of bitcoin, not whole bitcoins or different currencies.",
+   "fix": "Replace “as moedas pequenas de bitcoin” with “as moedas de bitcoin de baixo valor (cada moeda é uma peça separada de bitcoin)”."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 55,
+   "problem": "In this question, “bloqueios” can suggest frozen or blocked funds rather than locks associated with keys.",
+   "fix": "As moedas de bitcoin de maior valor têm travas com mais chaves?"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 56,
+   "problem": "“Sem outras moedas na mesma transação” can exclude coins created by the transaction as well as other coins spent in it. The English restricts the comparison to coins that were spent alone.",
+   "fix": "Replace “entre as moedas gastas sem outras moedas na mesma transação” with “entre as moedas que foram as únicas gastas em suas respectivas transações”."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 57,
+   "problem": "“Proporção excessiva” suggests that the fees were higher than they should have been. The English asks about a disproportionate share, not whether that share was justified. “Arcou com” also makes the bitcoin sound like the payer.",
+   "fix": "Uma parcela desproporcional das taxas foi atribuída ao bitcoin em pedaços pequenos?"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 62,
+   "problem": "“Os valores recebidos em ocasiões diferentes pelo mesmo endereço” includes any amounts received on separate occasions. The English finding concerns repeated amounts sent to that address.",
+   "fix": "Entre os valores que se repetiram em envios para o mesmo endereço de Bitcoin, o valor em dólares se manteve apesar das oscilações de preço com mais frequência em 2024–26 do que em 2011–15, enquanto a quantidade de bitcoin se manteve com menos frequência."
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 65,
+   "problem": "“Cederam em taxas” is not in the submitted translation: the sentence ends at “uma proporção muito maior de seu valor” without stating that this proportion went to fees. That omits what the study measured.",
+   "fix": "O estudo constata que as taxas representaram uma parcela muito maior do valor das transações pequenas."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 65,
+   "problem": "“Pagamentos pequenos terem saído do Bitcoin” can suggest that people stopped using bitcoin as a currency. The hypothesis is that small payments moved off the Bitcoin network.",
+   "fix": "Replace “a de pagamentos pequenos terem saído do Bitcoin com a alta das taxas” with “a de que pagamentos de baixo valor tenham deixado de passar pela rede Bitcoin à medida que as taxas subiam”."
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 67,
+   "problem": "“Períodos de duas semanas em que as taxas por byte foram mais baixas” can mean periods with lower rates. The English specifies the periods with the lowest rates.",
+   "fix": "As saídas de menos de 0,01 BTC são gastas com mais frequência nos períodos de duas semanas com as menores taxas por byte, levando em conta a idade das saídas?"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 69,
+   "problem": "“Gastos adicionais” normally means additional expenses in Brazilian Portuguese. Here the observation is an above-expected count of coins spent, not an increase in costs or in the amount spent.",
+   "fix": "No Bitcoin, já se observou um número de moedas gastas acima do esperado cerca de uma hora, ou seis blocos, após a chegada dessas moedas. Quando seis blocos levam mais de uma hora, ainda se observa esse excesso? Ele aparece ao fim de seis blocos, ao fim de uma hora ou em nenhum desses dois momentos?"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 70,
+   "problem": "“Valores quebrados” can mean amounts with cents. The comparison is with all non-round dollar amounts, which can include whole-dollar amounts.",
+   "fix": "As moedas de bitcoin criadas com valores redondos em dólares são gastas em menos tempo do que as criadas com valores não redondos?"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 71,
+   "problem": "“Cada taxa é repartida por valor” does not make clear that the value of each coin determines its proportional share of the fee. It can sound like the fees are grouped by value.",
+   "fix": "Este estudo faz uma pergunta diferente: como as taxas se distribuem entre moedas de valores diferentes quando cada taxa é repartida proporcionalmente ao valor de cada moeda."
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 72,
+   "problem": "“Um único preço fixo das taxas” can read as a flat fee rather than a fixed price used to calculate fees that vary with the space taken up by the signature.",
+   "fix": "Replace “com um único preço fixo das taxas” with “com um único preço fixo para calcular as taxas”."
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 72,
+   "problem": "“Com cada taxa repartida por valor” again leaves the allocation rule unclear: each fee is split in proportion to the values of the coins.",
+   "fix": "Replace “com cada taxa repartida por valor” with “com cada taxa repartida proporcionalmente ao valor de cada moeda”."
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 75,
+   "problem": "“Caíram em números redondos em dólares mais do que nos valores vizinhos” is an opaque calque and does not make clear that the study compares frequencies at round and neighboring amounts.",
+   "fix": "Aquele estudo constata que valores individuais abaixo de US$ 10.000 coincidiram mais vezes com valores redondos em dólares do que com valores vizinhos."
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 80,
+   "problem": "The first use of “na cadeia” lacks the required gloss. In the same question, “com pequenos valores em dólares” can sound like actual dollars moved on the chain rather than bitcoin amounts measured in dollars.",
+   "fix": "Quando os blocos chegam devagar e as taxas são mais altas, a atividade na cadeia (a blockchain do Bitcoin) envolvendo valores baixos medidos em dólares é menor um ano depois do que era naquele momento?"
+  }
+ ],
+ "could_not_verify": [
+  "In segment 56, “some may be hidden” does not specify whether it refers to locks or keys. The Portuguese chooses locks; the intended referent cannot be verified from the supplied text.",
+  "The segment labels do not identify which entries marked “text” render as headings or are reused outside the map, so their interface context and reuse could not be verified."
+ ],
+ "responses": {},
+ "read_segments": [
+  "e0e073ab24a9",
+  "e215c3e59aa2",
+  "1c4ef9e395d3",
+  "1f7a3230eabd",
+  "2a99aea9bc98",
+  "160bcbe02bee",
+  "261f7f3a3228",
+  "95406fd404b9",
+  "0b8b6fae22bf",
+  "d377fcd44cbf",
+  "98f36ad496d9",
+  "0a589ebadf29",
+  "e3b1e96eede0",
+  "8ee1106ac710",
+  "518fffc28b6e",
+  "1ceaeca49815",
+  "50bf06d217ea",
+  "a4114d1a13cb",
+  "a2c1a83e31d9",
+  "89e1354c085f",
+  "f3fa5f311e92",
+  "82338a984c63",
+  "d79c4dae7532",
+  "34312d966a86",
+  "f0688deaa3b0",
+  "9d137e2007d0",
+  "c51d17e64707",
+  "21c20ebb2a93",
+  "3f34fdd1dfa2",
+  "fa85c790f6c7",
+  "c31c8fdb1d66",
+  "a2623526d512",
+  "49d002f67bda",
+  "2963826db7ba",
+  "55a06dfad577",
+  "4cb6d6d5cd39",
+  "bb330c352891",
+  "5cefe8179e71",
+  "55f77386d28a",
+  "56edf8c34b43",
+  "8b6eb8f157bf",
+  "4cd7174362bd",
+  "3796db0b8f95",
+  "ca21458e4e74",
+  "cfe270bf9fe4",
+  "bcd6d163352f",
+  "5a9a11d49099",
+  "826b8584fdf2",
+  "0991c603c653",
+  "e078f4209ede",
+  "83a26d09103f",
+  "d4b4d7841f46",
+  "f2519042f53e",
+  "e8b5c331b2c2",
+  "91647d379019",
+  "a56e1c048216",
+  "065e5b7c33f5",
+  "2e1ea762d6c2",
+  "c6416e9f7c20",
+  "1c8fecfd4f26",
+  "45170e5ac29f",
+  "e11f93283397",
+  "e00a48951bae",
+  "59829e01c666",
+  "8dc4044214d2",
+  "ce0b29f51b82",
+  "14630e223c67",
+  "31f9bbe62866",
+  "0b8f10dfa7f2",
+  "4d5288299805",
+  "de778572e871",
+  "60f82cf0a329",
+  "1bbef29c41aa",
+  "fc44cf1398ec",
+  "4df711d9881a",
+  "254f5f697a5d",
+  "c1a5ed2b09c5",
+  "b1fb194ca375",
+  "d7b17aaaff66",
+  "0c3d6e43d270"
+ ]
+}

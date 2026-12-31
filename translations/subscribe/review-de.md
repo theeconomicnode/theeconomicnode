@@ -38,3 +38,18 @@ Only after the fixes below. The description narrows one promise and omits anothe
   Proposed fix: Geld durch Bitcoin verstehen, Befund für Befund.
 - **F6** (major, segment 4): “seltener ausgegeben” makes frequency the measure, but “spent less” does not specify whether the comparison concerns frequency or how much bitcoin was moved. The first use of “ausgegeben” in the body also needs the movement gloss so that readers do not infer purchases.  
   Proposed fix: etwa ob Bitcoin weniger ausgegeben wird als früher (mit „ausgegeben“ ist gemeint, dass Bitcoin weiterbewegt wird, nicht unbedingt als Zahlung).
+
+## Minimal-diff review, 2026-12-31
+
+Segments [2, 4, 17] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The description omits the commitment not to send trading signals and narrows the commitment about price views. The body also makes the example research question more specific than the English does.
+
+- **F7** (critical, segment 2): “Keine Kursprognosen” rules out only price forecasts, not price views more broadly, and omits the commitment never to send trading signals.  
+  Proposed fix: Wir verschicken weder Kurseinschätzungen noch Handelssignale.
+- **F8** (major, segment 2): “wie bitcoin ausgegeben wird” leaves “ausgegeben” unexplained at first use. In a standalone description, readers may take it to mean payments rather than movements on the blockchain.  
+  Proposed fix: Kostenloser Newsletter zur Bitcoin-Ökonomie: jeden Montag eine kurze E-Mail dazu, wie Bitcoin ausgegeben wird (also auf der Blockchain bewegt wird, nicht unbedingt als Zahlung) und wie hoch die Gebühren sind.
+- **F9** (major, segment 4): “seltener ausgegeben” specifically means “spent less often.” The English “spent less” does not specify frequency rather than amount or overall extent.  
+  Proposed fix: etwa ob Bitcoin in geringerem Umfang ausgegeben wird als früher.
+- **F10** (major, segment 17): “Jede Studie, eine KI-generierte Stimme liest den veröffentlichten Wortlaut jeder Studie vor” begins with a dangling “Jede Studie” and then restarts the sentence, making the German read like a broken fragment.  
+  Proposed fix: Jede Studie wird in ihrer veröffentlichten Fassung von einer KI-generierten Stimme vorgelesen. <a href="/podcast/">Über den Podcast</a>.

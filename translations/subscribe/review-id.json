@@ -75,6 +75,38 @@
    "problem": "“Dibelanjakan lebih jarang dari dulu” makes the example specifically about frequency, which the English “spent less” does not specify. The first use in the page body also lacks the gloss that distinguishes moving bitcoin from paying with it.",
    "fix": "misalnya apakah aktivitas membelanjakan bitcoin (artinya memindahkannya, tidak selalu untuk pembayaran) kini berkurang dibandingkan dahulu.",
    "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Tanpa pandangan harga” leaves out trading signals and replaces the explicit commitment “We never send” with a fragment.",
+   "fix": "Kami tidak pernah mengirimkan pendapat tentang harga atau sinyal perdagangan.",
+   "delta_review": "2026-12-31"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Bitcoin dibelanjakan” can suggest purchases. The standalone description does not gloss the term to make clear that it means bitcoin was moved, not necessarily used for a payment.",
+   "fix": "tentang bagaimana bitcoin dibelanjakan (dipindahkan, tidak selalu untuk pembayaran) dan berapa biaya transaksinya.",
+   "delta_review": "2026-12-31"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Dibelanjakan lebih jarang” specifies a drop in frequency. The English “is spent less” does not specify how the reduction is measured.",
+   "fix": "misalnya apakah aktivitas membelanjakan bitcoin (memindahkannya, tidak selalu untuk pembayaran) kini berkurang dibandingkan dahulu.",
+   "delta_review": "2026-12-31"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“Setiap studi, teks yang diterbitkan untuk setiap studi” is grammatically broken and can suggest that a separate text published for each study is read, rather than the study itself being read from its published text.",
+   "fix": "Setiap studi dibacakan dari teksnya yang telah diterbitkan dengan suara yang dihasilkan AI. <a href=\"/podcast/\">Tentang podcast</a>.",
+   "delta_review": "2026-12-31"
   }
  ],
  "could_not_verify": [],
@@ -114,7 +146,8 @@
     17
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
-   "numbers_kept": true
+   "numbers_kept": true,
+   "delta_reviewed": "2026-12-31"
   },
   {
    "from_translation_sha256": "a10056a8b27427279b063a1c94f4b91fcc95827f8783da7f15fa3e728f5645a8",
@@ -186,6 +219,25 @@
     "F4",
     "F5",
     "F6"
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "segments": [
+    2,
+    4,
+    17
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11786,
+   "tokens_out": 1795,
+   "cost_usd": 0.0208,
+   "verdict": "Only after the fixes below. The description omits the commitment not to send trading signals and leaves the meaning of “spent” unclear. The body text narrows the example research question to frequency, and the podcast blurb obscures that each study is read from its own published text.",
+   "findings": [
+    "F7",
+    "F8",
+    "F9",
+    "F10"
    ]
   }
  ]
