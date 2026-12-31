@@ -1030,37 +1030,37 @@
   {
    "kind": "text",
    "en": "Old-format change share",
-   "tr": ""
+   "tr": "Anteil des Wechselgelds im alten Format"
   },
   {
    "kind": "text",
    "en": "<code>old-format-change-share</code> · version 1, December 31, 2026 · percent",
-   "tr": ""
+   "tr": "<code>old-format-change-share</code> · Version 1, 31. Dezember 2026 · Prozent"
   },
   {
    "kind": "text",
    "en": "In two-output transactions whose inputs all spend legacy single-key (P2PKH) outputs, with change inferred as the single non-round output when exactly one output is an exact multiple of 100,000 sats and at least 100,000: the share of inferred change outputs that are P2PKH, pooled over the weeks of a period.",
-   "tr": ""
+   "tr": "In Transaktionen mit zwei Outputs, deren Inputs sämtlich Legacy-Outputs mit einem einzelnen Schlüssel (P2PKH) ausgeben, wobei das Wechselgeld als der einzige nicht runde Output abgeleitet wird, wenn genau ein Output ein exaktes Vielfaches von 100.000 sats und mindestens 100.000 ist: der Anteil der abgeleiteten Wechselgeld-Outputs, die P2PKH sind, über die Wochen eines Zeitraums zusammengefasst."
   },
   {
    "kind": "text",
    "en": "<b>Formula:</b> share = sum over weeks of (P2PKH inferred change outputs) / sum over weeks of (inferred change outputs)",
-   "tr": ""
+   "tr": "<b>Formel:</b> share = sum over weeks of (P2PKH inferred change outputs) / sum over weeks of (inferred change outputs)"
   },
   {
    "kind": "text",
    "en": "<b>Denominator:</b> Inferred change outputs in R-identified leg2 transactions",
-   "tr": ""
+   "tr": "<b>Nenner:</b> Abgeleitete Wechselgeld-Outputs in per R identifizierten leg2-Transaktionen"
   },
   {
    "kind": "text",
    "en": "<b>Coverage:</b> Weekly and by ISO year, 2016-W01 to 2017-W39, 2019-W02 to 2020-W52 and 2023-W01 to 2026-W48, every non-coinbase transaction outside the 1-in-100 discovery sample.",
-   "tr": ""
+   "tr": "<b>Abdeckung:</b> Wöchentlich und nach ISO-Jahr, 2016-W01 bis 2017-W39, 2019-W02 bis 2020-W52 und 2023-W01 bis 2026-W48, jede Nicht-Coinbase-Transaktion außerhalb der 1-zu-100-Entdeckungsstichprobe."
   },
   {
    "kind": "text",
    "en": "<b>Limitations:</b> Change is inferred, not observed; covers 6 to 10% of such transactions in 2019-26 and about a quarter in 2016-17; repeated cross-sections, no wallet followed; P2PKH versus non-P2PKH, not SegWit adoption.",
-   "tr": ""
+   "tr": "<b>Einschränkungen:</b> Das Wechselgeld wird abgeleitet, nicht beobachtet; es betrifft 6 bis 10 % solcher Transaktionen in 2019–26 und etwa ein Viertel in 2016–17; wiederholte Querschnitte, kein Wallet wird verfolgt; P2PKH gegenüber Nicht-P2PKH, nicht die Verbreitung von SegWit."
   },
   {
    "kind": "text",
@@ -1070,52 +1070,52 @@
   {
    "kind": "text",
    "en": "R10: 10,000-sat round rule",
-   "tr": ""
+   "tr": "R10: Regel für runde Beträge bei 10.000 sats"
   },
   {
    "kind": "text",
    "en": "<b>Introduced by:</b> <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a>",
-   "tr": ""
+   "tr": "<b>Eingeführt durch:</b> <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade? [Wechselten Bitcoin-Transaktionen im alten Stil, oder wurden sie nur seltener?]</a>"
   },
   {
    "kind": "text",
    "en": "Used in: <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a>",
-   "tr": ""
+   "tr": "Verwendet in: <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade? [Wechselten Bitcoin-Transaktionen im alten Stil, oder wurden sie nur seltener?]</a>"
   },
   {
    "kind": "text",
    "en": "Old-format population ratio",
-   "tr": ""
+   "tr": "Verhältnis der Transaktionen im alten Format"
   },
   {
    "kind": "text",
    "en": "<code>old-format-population-ratio</code> · version 1, December 31, 2026 · ratio",
-   "tr": ""
+   "tr": "<code>old-format-population-ratio</code> · Version 1, 31. Dezember 2026 · Verhältnis"
   },
   {
    "kind": "text",
    "en": "Mean weekly count of two-output transactions spending only legacy single-key (P2PKH) inputs with an inferred change output (round-amount rule) in 2023-W01 to 2025-W52, divided by the same mean weekly count in 2019-W02 to 2020-W52.",
-   "tr": ""
+   "tr": "Mittlere wöchentliche Anzahl von Transaktionen mit zwei Outputs, die nur Legacy-Inputs mit einem einzelnen Schlüssel (P2PKH) ausgeben und einen abgeleiteten Wechselgeld-Output haben (Regel für runde Beträge), in 2023-W01 bis 2025-W52, geteilt durch dieselbe mittlere wöchentliche Anzahl in 2019-W02 bis 2020-W52."
   },
   {
    "kind": "text",
    "en": "<b>Formula:</b> ratio = (count 2023-W01..2025-W52 / 156 weeks) / (count 2019-W02..2020-W52 / 103 weeks)",
-   "tr": ""
+   "tr": "<b>Formel:</b> ratio = (count 2023-W01..2025-W52 / 156 weeks) / (count 2019-W02..2020-W52 / 103 weeks)"
   },
   {
    "kind": "text",
    "en": "<b>Denominator:</b> Mean weekly count in 2019-W02 to 2020-W52",
-   "tr": ""
+   "tr": "<b>Nenner:</b> Mittlere wöchentliche Anzahl in 2019-W02 bis 2020-W52"
   },
   {
    "kind": "text",
    "en": "<b>Coverage:</b> 2019-W02 to 2020-W52 against 2023-W01 to 2025-W52, every non-coinbase transaction outside the 1-in-100 discovery sample.",
-   "tr": ""
+   "tr": "<b>Abdeckung:</b> 2019-W02 bis 2020-W52 gegenüber 2023-W01 bis 2025-W52, jede Nicht-Coinbase-Transaktion außerhalb der 1-zu-100-Entdeckungsstichprobe."
   },
   {
    "kind": "text",
    "en": "<b>Limitations:</b> A ratio of weekly rates, not of users or wallets; counts move with demand, batching, fees and the mix of activity; context ratios for all leg2 (0.130) and any legacy input (0.155) are reported beside it.",
-   "tr": ""
+   "tr": "<b>Einschränkungen:</b> Ein Verhältnis wöchentlicher Raten, nicht von Nutzern oder Wallets; die Anzahlen bewegen sich mit Nachfrage, Bündelung, Gebühren und dem Aktivitätsmix; Kontextverhältnisse für alle leg2-Transaktionen (0,130) und für jede Transaktion mit einem Legacy-Input (0,155) werden daneben berichtet."
   },
   {
    "kind": "text",
@@ -1125,22 +1125,22 @@
   {
    "kind": "text",
    "en": "all leg2 transactions",
-   "tr": ""
+   "tr": "alle leg2-Transaktionen"
   },
   {
    "kind": "text",
    "en": "transactions with any legacy input",
-   "tr": ""
+   "tr": "Transaktionen mit einem beliebigen Legacy-Input"
   },
   {
    "kind": "text",
    "en": "<b>Introduced by:</b> <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a>",
-   "tr": ""
+   "tr": "<b>Eingeführt durch:</b> <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade? [Wechselten Bitcoin-Transaktionen im alten Stil, oder wurden sie nur seltener?]</a>"
   },
   {
    "kind": "text",
    "en": "Used in: <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a>",
-   "tr": ""
+   "tr": "Verwendet in: <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade? [Wechselten Bitcoin-Transaktionen im alten Stil, oder wurden sie nur seltener?]</a>"
   },
   {
    "kind": "text",
@@ -1290,7 +1290,7 @@
   {
    "kind": "text",
    "en": "<b>Alternative definitions:</b>",
-   "tr": ""
+   "tr": "<b>Alternative Definitionen:</b>"
   },
   {
    "kind": "text",
@@ -1500,7 +1500,7 @@
   {
    "kind": "text",
    "en": "<b>Known sensitivities:</b>",
-   "tr": ""
+   "tr": "<b>Bekannte Empfindlichkeiten:</b>"
   },
   {
    "kind": "text",
