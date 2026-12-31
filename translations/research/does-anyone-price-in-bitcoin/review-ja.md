@@ -96,3 +96,12 @@ Only after the fixes below. The Japanese needs to distinguish differences betwee
   Proposed fix: 三本の線がすべて見えるように、小さい値の範囲を軸上で広く取っています。
 - **F37** (major, segment 298): 「粗いビットコインの刻みで切りがよかった」 does not make the larger-step criterion clear in this repeated standalone chart title.  
   Proposed fix: <b>大口の金額のうち、ビットコインの大きいほうの刻み幅の整数倍に当たるものは 10.9%、ドルで切りがよかったものは 0.4% でした</b>
+
+## Minimal-diff review, 2026-12-29
+
+Segments [67] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Only after the fix below. The label should make clear that the current study provides context for the linked study, not the other way around.
+
+- **F38** (major, segment 67): 「背景を与える先」 is an unnatural label in Japanese and leaves the relationship between the two studies unclear. “Gives context to” means that the current study helps readers understand the background to the linked study.  
+  Proposed fix: <b>この研究は、次の研究の背景を理解するのに役立ちます：</b>

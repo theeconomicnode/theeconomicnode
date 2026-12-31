@@ -53,3 +53,11 @@ Only after the fixes below. The description omits the comparison with the other 
   Proposed fix: El exceso del euro, de 0.19 por cada 100 importes, superó el resultado obtenido con cada uno de sus 16 tipos de cambio inventados. Ni el resultado del yuan ni el del yen superaron todos los resultados de sus respectivos controles, y el de la libra quedó por debajo de los de su control.
 - **F16** (major, segment 339): «Superó a sus 16 tipos inventados» compares the observed excess with the rates themselves rather than with the results obtained using them. «No superaron a los suyos» can also imply that the yuan and yen did not beat any of their controls, rather than that they did not beat them all.  
   Proposed fix: El exceso del euro, de 0.19 por cada 100 importes, superó el resultado obtenido con cada uno de sus 16 tipos de cambio inventados. Ni el resultado del yuan ni el del yen superaron todos los resultados de sus respectivos controles, y el de la libra quedó por debajo de los de su control.
+
+## Minimal-diff review, 2026-12-29
+
+Segments [103] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 103 is faithful enough to publish as a labelled translation.
+
+None.

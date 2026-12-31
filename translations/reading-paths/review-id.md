@@ -116,3 +116,24 @@ Only after the fixes below. The main publication blockers are ambiguous comparis
   Proposed fix: <b>Mengapa ada di jalur ini:</b> Studi ini menguji pertanyaan berikut: Apakah bitcoin lebih sering daripada yang diperkirakan dibelanjakan satu jam setelah tercatat masuk, dan apakah pola itu bertahan?
 - **F41** (major, segment 60): “Total bitcoin yang dipegang” can suggest a pool defined by what people hold. The comparison is with the share of the overall bitcoin stock contained in the coins below the cutoff.  
   Proposed fix: Di jaringan Bitcoin, dalam lima tahun yang diuji dalam rentang 2018–25, porsi biaya yang dialokasikan ke koin bernilai kurang dari 0,01 bitcoin sekitar 60 hingga 140 kali proporsi jumlah bitcoin secara keseluruhan yang termuat dalam koin-koin itu.
+
+## Minimal-diff review, 2026-12-29
+
+Segments [35, 36, 37, 38, 39, 68, 70] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The translation needs to distinguish the dollar value of a bitcoin amount from the value of the dollar itself, identify the fee attributable to adding one coin to a transaction, and preserve the scope of the study’s limitations.
+
+- **F42** (critical, segment 35): “Nilai sebuah koin tidak sama dengan kekayaan seseorang” reads as a numerical inequality. The limitation is that the amount of bitcoin in a coin does not tell us how wealthy anyone is.  
+  Proposed fix: Replace “Nilai sebuah koin tidak sama dengan kekayaan seseorang” with “Jumlah bitcoin yang termuat dalam sebuah koin tidak menunjukkan seberapa besar kekayaan seseorang”.
+- **F43** (major, segment 36): In the standalone title, “apakah nilai dolar AS-nya cocok?” can ask whether a value is suitable or matches an unstated reference. The English asks whether the two receipts have the same dollar value.  
+  Proposed fix: [Sebuah alamat menerima bitcoin dua kali: apakah nilai kedua kiriman itu dalam dolar AS sama?]
+- **F44** (major, segment 37): “Jumlah berulang ke alamat Bitcoin yang sama” does not clearly say what went to the address: amounts of bitcoin, not counts. “Melewati perubahan harga” also obscures that the amounts were compared across fluctuations in bitcoin’s price.  
+  Proposed fix: Untuk jumlah yang berulang dalam kiriman ke alamat Bitcoin yang sama, nilainya dalam dolar AS lebih sering tetap sama di tengah fluktuasi harga bitcoin pada 2024–26 dibandingkan dengan 2011–15, sedangkan jumlah bitcoinnya lebih jarang tetap sama.
+- **F45** (critical, segment 38): “Berubah tajam” restricts the question to sharp price changes. The English asks about price swings without specifying a threshold for their size or speed.  
+  Proposed fix: <b>Mengapa ada di jalur ini:</b> Studi ini menguji pertanyaan berikut: Ketika harga bitcoin berfluktuasi, apakah jumlah yang berulang dalam kiriman bitcoin tetap sama jika diukur dalam dolar AS atau dalam bitcoin?
+- **F46** (critical, segment 39): “Bertahannya nilai dolar AS” reads as the U.S. dollar itself retaining its value. The English refers to a bitcoin amount retaining its value when measured in dollars.  
+  Proposed fix: <b>Yang tidak ditunjukkannya:</b> Nilai yang tetap sama jika diukur dalam dolar AS tidak menunjukkan bahwa ada orang yang berpikir tentang nilai dengan dolar AS sebagai acuan.
+- **F47** (critical, segment 68): “Biaya transaksi untuk membelanjakan masing-masing” can be read as the full fee for a transaction spending each coin. The comparison is between the fee attributable to including one coin in a transaction and the amount of bitcoin that coin contains.  
+  Proposed fix: Dalam model dengan satu tarif biaya tetap, jika tanda tangan baru yang paling ringan digunakan, biaya untuk memasukkan masing-masing dari hampir separuh koin Bitcoin—semuanya bernilai sangat kecil—ke dalam transaksi akan melebihi jumlah bitcoin yang termuat dalam koin tersebut.
+- **F48** (critical, segment 70): “Jika tanda tangan baru digunakan” narrows what the study cannot tell about behavior to what people would do after adoption. The English does not condition that limitation on adoption; it also leaves open what people would do about adoption itself.  
+  Proposed fix: <b>Yang tidak ditunjukkannya:</b> apa yang akan dilakukan orang, siapa pemilik koin tersebut, atau bagaimana biaya akan berubah dalam skenario yang dimodelkan.

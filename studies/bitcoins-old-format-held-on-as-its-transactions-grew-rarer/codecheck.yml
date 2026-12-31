@@ -1,0 +1,28 @@
+---
+version: https://codecheck.org.uk/spec/config/1.0/
+manifest:
+  - file: "outputs/annual.csv"
+    comment: "Published table"
+  - file: "outputs/annual.svg"
+    comment: "Chart: A Bitcoin transaction often hands part of the amount back to the sender, like change from a banknote. About 19 in 20 transactions from old-style addresses (the original kind of Bitcoin address) sent that change back to one, in the years we tested. We only counted transactions whose change we could tell apart."
+  - file: "outputs/count.svg"
+    comment: "Chart: Among Bitcoin transactions whose change could be told apart, the original kind of address sent about an eighth as many a week in 2023 to 2025 as in 2019 to 2020: about 8,800 against 69,400."
+  - file: "outputs/fees.csv"
+    comment: "Published table"
+  - file: "outputs/population.svg"
+    comment: "Chart: Bitcoin transactions usually send part of the money back to the sender. We counted those where we could see that part. From the oldest address type, which starts with 1, they fell from about 77,000 a week in 2019 to 6,600 in 2025."
+  - file: "outputs/ratios.svg"
+    comment: "Chart: From 2019–20 to 2023–25, weekly Bitcoin transactions split into two amounts fell to about an eighth from old-style addresses (the original kind, starting with 1), and grew about four times from newer addresses starting with bc1q."
+  - file: "outputs/share.svg"
+    comment: "Chart: A Bitcoin transaction often hands part of the amount back to the sender, like change from a banknote. About 19 in 20 transactions from old-style addresses (the original kind of Bitcoin address) sent that change back to one, in the years we tested. We only counted transactions whose change we could tell apart."
+  - file: "outputs/tests.csv"
+    comment: "Published table"
+  - file: "outputs/weekly.csv"
+    comment: "Published table"
+  - file: "outputs/weekly.svg"
+    comment: "Chart: Each week in 2019–20, a small share of the transactions we checked from old-style Bitcoin addresses sent their leftover to another kind of address. That share did not jump in June 2020, when a well-known wallet program began sending its own leftovers to a newer kind."
+paper:
+  title: "Did old-style Bitcoin transactions switch, or just fade?"
+  authors:
+    - name: "The Economic Node"
+  reference: "https://theeconomicnode.com/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/"

@@ -1,8 +1,8 @@
 {
  "page": "/media-kit/",
  "lang": "ko",
- "translation_sha256": "f0d371958101c188d44ab2e704f26ec11e72e2717ba76d113a6b135e510f9bfe",
- "source_sha256": "f84029b468caa7b77e0262dfac6b4ff0cbab7c5ee434e7993bc3da7ad6a436c2",
+ "translation_sha256": "5e1d3841ee6873a843fa9d575517fff8296b47eb8ad49162790b10381f0c9374",
+ "source_sha256": "c0079794160cf16b19259bc162490610cf24b3f5f5aa602a86d7a1c1c5c2fe91",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -1176,6 +1176,110 @@
    "problem": "“잔잔한 날” does not identify price volatility in standalone alt text, and “비트코인은 0.0001 단위로 셉니다” makes the step sound like a counting unit rather than a roundness criterion.",
    "fix": "막대는 2025년과 2026년에 영보다 위였고, 가격 변동이 작았던 날만 보면 2020년부터 2022년까지도 그랬습니다. 비트코인 금액이 딱 떨어지는지는 0.0001 비트코인 단위로 판단합니다.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F155",
+   "severity": "major",
+   "segment": 14,
+   "problem": "As a standalone label, “반복되는 비트코인 금액” suggests that the numerical amounts repeat. The comparison concerns amounts received on separate occasions, whether or not they match.",
+   "fix": "같은 주소로 반복해서 들어온 비트코인 금액",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F156",
+   "severity": "critical",
+   "segment": 15,
+   "problem": "“우연만으로는 약 3쌍이 나옵니다” states the chance result as a fact. The English gives an expected count under chance alone, not an observed count.",
+   "fix": "우연만으로라면 약 3쌍이 달러 가치를 유지할 것으로 예상됩니다.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F157",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "“경우는 … 더 많았고 … 더 적었습니다” reads as a comparison of counts, whereas the finding compares how often the values matched. “비트코인 수량” also departs from the glossary’s “비트코인 양” and can suggest a count.",
+   "fix": "<b>발견.</b> 같은 비트코인 주소로 반복해서 들어온 금액 쌍을 보면, 가격 변동에도 달러 가치가 같았던 비율은 2011–15년보다 2024–26년에 높았고, 비트코인 양이 같았던 비율은 더 낮았습니다.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F158",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“달러로 생각한다” is a literal rendering that leaves unclear what people are thinking about in dollar terms. The limitation concerns whether people use dollars as their reference when thinking about amounts.",
+   "fix": "<b>보여 주지 않는 것.</b> 달러 가치가 유지됐다는 사실만으로는 누군가가 금액을 달러 기준으로 생각하는지 알 수 없습니다.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F159",
+   "severity": "critical",
+   "segment": 19,
+   "problem": "“경우는 시간이 갈수록 많아졌습니다” suggests rising counts rather than a rising share. “우연만으로 나올 수를 넘는 분” does not clearly identify the figures as excess matches above the count expected by chance, and “가장 작은 크기” leaves the dashed line’s unit unclear.",
+   "fix": "같은 비트코인 주소에 두 차례 들어온 금액을 한 쌍으로 보면, 큰 가격 변동에도 두 금액의 달러 가치가 같았던 비율은 시간이 갈수록 높아졌습니다. 100쌍당 달러 가치가 같았던 쌍은 우연만으로 예상되는 수보다 2011–15년에 약 0.2쌍, 2016–20년에 1.8쌍, 2021–23년에 2.9쌍, 2024–26년에 5.8쌍 많았습니다. 점선은 100쌍당 예상보다 1쌍 더 많은 지점으로, 미리 정한 최소 기준을 나타냅니다.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F160",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“사이에 … 반복 비트코인 금액 100쌍” does not clearly place the price swing between the two receipts in each pair. “우연만으로 나올 수보다” obscures that the comparison is with an expected count, not the most that chance could produce.",
+   "fix": "같은 주소로 반복해서 들어온 비트코인 금액 중 두 수령 시점 사이에 가격이 크게 변한 쌍을 보면, 2024–26년에는 100쌍당 달러 가치가 같았던 쌍이 우연만으로 예상되는 수보다 약 6쌍 많았습니다.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F161",
+   "severity": "critical",
+   "segment": 22,
+   "problem": "“경우는 시간이 갈수록 적어졌습니다” suggests falling counts rather than a falling share. “비트코인으로 같게 유지된” obscures what matched, and “우연만으로 나올 수를 넘는 분” does not clearly say the figures count matches above the chance expectation.",
+   "fix": "같은 비트코인 주소에 두 차례 들어온 금액을 한 쌍으로 보면, 큰 가격 변동에도 두 금액의 비트코인 양이 같았던 비율은 시간이 갈수록 낮아졌습니다. 100쌍당 비트코인 양이 같았던 쌍은 우연만으로 예상되는 수보다 2011–15년에 약 43쌍, 2016–20년에 29쌍, 2021–23년에 22쌍, 2024–26년에 18쌍 많았습니다.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F162",
+   "severity": "major",
+   "segment": 23,
+   "problem": "“반복 비트코인 금액” can suggest that the amounts were already identical, and “비트코인으로 같게 유지된” does not clearly identify equality in bitcoin amount as the measured outcome. “우연만으로 나올 수보다” also obscures the expected-count comparison.",
+   "fix": "같은 주소로 반복해서 들어온 비트코인 금액 중 두 수령 시점 사이에 가격이 크게 변한 쌍을 보면, 100쌍당 비트코인 양이 같았던 쌍은 우연만으로 예상되는 수보다 2011–15년에 약 43쌍, 2024–26년에 18쌍 많았습니다.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F163",
+   "severity": "critical",
+   "segment": 25,
+   "problem": "“100건당” does not identify the denominator as second amounts, and “약 24건 많았지만, 62쌍에만 근거한” can read as 24 additional cases out of the 62 observed pairs. Both differences are per 100 second amounts.",
+   "fix": "2024–26년에 한 주소로 들어온 두 금액 사이에 비트코인 가격이 두 배가 된 경우, 둘째 금액이 비트코인 양으로도 달러 가치로도 첫째 금액과 일치하지 않은 경우는 가격이 20–30% 오른 뒤보다 둘째 금액 100건당 약 20건 많았습니다. 가격이 절반으로 떨어진 뒤에는 둘째 금액 100건당 약 24건 많았지만, 이 수치는 62쌍에만 근거합니다. 이 비율은 관측값 그대로이며, 우연만으로 예상되는 비율과 비교한 값이 아닙니다.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F164",
+   "severity": "major",
+   "segment": 26,
+   "problem": "“두 범위를 모두 벗어난 금액이 … 많았으며” can be read as a comparison of raw totals rather than of the observed shares described in segment 25. The standalone caption also leaves the two comparison ranges unnamed.",
+   "fix": "2024–26년에는 가격이 두 배가 되거나 절반으로 떨어진 뒤, 둘째 금액이 첫째 금액과 비교해 비트코인 양과 달러 가치 양쪽의 일치 범위를 모두 벗어난 비율이 가격이 20–30% 변동한 뒤보다 높았습니다. 이는 가격 상승과 하락 모두에서 나타났지만, 가격이 절반으로 떨어진 경우는 62쌍뿐이었습니다.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F165",
+   "severity": "major",
+   "segment": 43,
+   "problem": "“수수료율” replaces the model input called “수수료 가격” in segment 36 with an unexplained technical term. In a standalone caption, readers may mistake it for the fee as a percentage of the $11 amount, which is what the model compares across signature types.",
+   "fix": "수수료 가격(트랜잭션이 차지하는 공간 단위당 수수료)을 한 값으로 고정한 모델에서, 표준 비트코인 트랜잭션의 수수료가 전형적인 소액인 약 11달러에서 차지하는 비율을 일곱 가지 서명 유형별로 보여 줍니다.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F166",
+   "severity": "major",
+   "segment": 167,
+   "problem": "In standalone alt text, “코인 크기” does not explain that each column groups separate pieces of bitcoin by the amount they contain. “지출되었다” without a gloss also invites a reading about payments rather than movements.",
+   "fix": "색의 진하기로 비트코인 지출 빈도를 보여 주는 차트입니다. 2014년부터 2025년까지 해마다 한 행, 2026년은 12월 8일까지 한 행으로 표시하며, 각 열은 코인(비트코인의 개별 조각)에 담긴 비트코인 양의 한 구간을 나타냅니다. 색이 짙을수록 같은 양의 비트코인을 기준으로 코인이 더 자주 지출되었다는 뜻입니다. 여기서 지출은 옮겨졌다는 뜻입니다. 가장 큰 코인(100 비트코인 이상)은 대부분의 해에 색이 가장 짙었고, 지출 빈도는 2022년에 106.8회로 가장 높았습니다.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F167",
+   "severity": "major",
+   "segment": 196,
+   "problem": "Without a gloss, “네 해 이상 지출되지 않은 코인” can be read as bitcoin not used for purchases, rather than separate pieces of bitcoin not moved for four years or more. “이것은 사람이 아니라 코인입니다” also leaves unclear what the chart counts.",
+   "fix": "2012년부터 2026년까지를 보여 주는 누적 띠 차트입니다. 네 해 이상 지출되지 않은(옮겨지지 않은) 코인(비트코인의 개별 조각)에 담긴 비트코인이 당시 존재하던 비트코인 전체에서 차지하는 비중은 2016년의 21%에서 2025년의 39%로 올랐습니다(2009년에 지출된 코인을 빼면 각각 19%와 37%). 이 차트는 사람이 아니라 코인을 기준으로 집계한 것입니다.",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -1338,7 +1442,20 @@
   "F151": "fixed: now 같은 두 해에 각각 37.5%와 5.6%, tying the smaller-step figures to the same two years named before (2014 and 2025)",
   "F152": "fixed: the finer step is now the rule for judging whether a bitcoin amount is round (더 촘촘한 단위로 판단하면), not a way of counting bitcoin",
   "F153": "fixed: now 비트코인 금액이 딱 떨어지는지는 0.0001 단위로 판단합니다, so 0.0001 is the roundness step and not a counting unit",
-  "F154": "fixed: 잔잔한 날 changed to 가격 변동이 작았던 날만 보면 in this alt text and the 0.0001 sentence now says it is the roundness criterion (same fix as F153)"
+  "F154": "fixed: 잔잔한 날 changed to 가격 변동이 작았던 날만 보면 in this alt text and the 0.0001 sentence now says it is the roundness criterion (same fix as F153)",
+  "F155": "fixed: wording changed on this page and wherever the same line appears",
+  "F156": "fixed: wording changed on this page and wherever the same line appears",
+  "F157": "fixed: wording changed on this page and wherever the same line appears",
+  "F158": "fixed: wording changed on this page and wherever the same line appears",
+  "F159": "fixed: wording changed on this page and wherever the same line appears",
+  "F160": "fixed: wording changed on this page and wherever the same line appears",
+  "F161": "fixed: wording changed on this page and wherever the same line appears",
+  "F162": "fixed: wording changed on this page and wherever the same line appears",
+  "F163": "fixed: wording changed on this page and wherever the same line appears",
+  "F164": "fixed: wording changed on this page and wherever the same line appears",
+  "F165": "fixed: wording changed on this page and wherever the same line appears",
+  "F166": "fixed: wording changed on this page and wherever the same line appears",
+  "F167": "fixed: wording changed on this page and wherever the same line appears"
  },
  "carried_over": [
   {
@@ -1521,7 +1638,56 @@
     176
    ],
    "reason": "fixes for findings of the Dec 28, 2026 review of changed lines collected on PR 1413 (one review round)",
-   "numbers_kept": true
+   "numbers_kept": true,
+   "delta_reviewed": "2026-12-29"
+  },
+  {
+   "from_translation_sha256": "f0d371958101c188d44ab2e704f26ec11e72e2717ba76d113a6b135e510f9bfe",
+   "date": "2026-12-29",
+   "segments": 17,
+   "delta": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    22,
+    23,
+    25,
+    26,
+    43,
+    112,
+    167,
+    177,
+    196
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "af263afb77382e62c13b2169d14e37dad18079f4bd5c9af095009b67f1a304c7",
+   "date": "2026-12-30",
+   "segments": 13,
+   "delta": [
+    34,
+    35,
+    36,
+    37,
+    39,
+    40,
+    42,
+    43,
+    45,
+    46,
+    63,
+    187,
+    216
+   ],
+   "reason": "review findings on the release 13 lines answered"
   }
  ],
  "read_segments": [
@@ -1536,6 +1702,26 @@
   "b88a3dbf3f14",
   "2d0d56563cbc",
   "0897a7635270",
+  "214d33bfd8d0",
+  "e6d2f081f953",
+  "8dddd5a9e782",
+  "231530264cfa",
+  "4d5a591ba211",
+  "953f853c5c8f",
+  "c480c73a92c8",
+  "12ebf3e82515",
+  "a53b8ea56009",
+  "70cbbb2ee1f7",
+  "b9d62bc39376",
+  "17b855b43856",
+  "70cbbb2ee1f7",
+  "805bfaccb7bc",
+  "6365d4eaaf6a",
+  "70cbbb2ee1f7",
+  "78cf8d1a0cc0",
+  "38ea3c931c35",
+  "69f430c5cd27",
+  "fb089f2dfd59",
   "72dddc5b57d7",
   "b7ed17cfff95",
   "a68d56908106",
@@ -2011,6 +2197,48 @@
     "F152",
     "F153",
     "F154"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    22,
+    23,
+    25,
+    26,
+    43,
+    112,
+    167,
+    177,
+    196
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 15023,
+   "tokens_out": 7679,
+   "cost_usd": 0.0534,
+   "verdict": "Only after the fixes below. The changed Korean segments need to distinguish rates from raw counts, expected results under chance from observed results, and on-chain movement from payment.",
+   "findings": [
+    "F155",
+    "F156",
+    "F157",
+    "F158",
+    "F159",
+    "F160",
+    "F161",
+    "F162",
+    "F163",
+    "F164",
+    "F165",
+    "F166",
+    "F167"
    ]
   }
  ]

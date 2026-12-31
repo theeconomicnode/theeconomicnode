@@ -40,12 +40,15 @@ jobs:
           shutil.copy(f, os.path.join(root, 'voices', row['filename']))
           with open(os.path.join(root, 'voices', 'voices.jsonl'), 'w') as o:
               o.write(json.dumps(row) + '\n')
+          # Neither upstream repository ships the licence text, and Apache 2.0 section 4(a) asks for a copy (legal audit L-03, Dec 30, 2026).
+          shutil.copy('tools/media/LICENSE-phonon-Apache-2.0.txt', os.path.join(root, 'LICENSE-Apache-2.0.txt'))
           for lic in ('LICENSE', 'README.md'):
               p = os.path.join(m, lic)
               if os.path.isfile(p): shutil.copy(p, os.path.join(root, lic))
           open(os.path.join(root, 'SOURCE.txt'), 'w').write(
               f'Mirror of gradium/phonon-31m-en@{tts.REVISION} (files except safetensors) and voice {row["name"]} from '
-              f'gradium/phonon-voices@{tts.VOICES_REVISION}. Apache License 2.0, by Gradium. Unmodified.\n')
+              f'gradium/phonon-voices@{tts.VOICES_REVISION}. Apache License 2.0, by Gradium (LICENSE-Apache-2.0.txt). '
+              'The files are unmodified, except that voices/voices.jsonl is cut down to the one voice included.\n')
           for dp, dn, fn in os.walk(root):
               for x in fn: print(os.path.join(dp, x), os.path.getsize(os.path.join(dp, x)))
           with tarfile.open(f'{name}.tar.gz', 'w:gz') as t:
@@ -74,12 +77,21 @@ jobs:
             exit 0
           fi
           name=$(cat name.txt); tag="voice-model-$name"
+          # The licence text sits beside the tarball too, so a mirror made before it was packed inside has it as well.
+          add_licence() {
+            gh release view "$tag" --json assets --jq '.assets[].name' | grep -qx LICENSE-Apache-2.0.txt && return 0
+            cp tools/media/LICENSE-phonon-Apache-2.0.txt LICENSE-Apache-2.0.txt
+            gh release upload "$tag" LICENSE-Apache-2.0.txt
+            echo "Added the licence text to $tag." | tee -a "$GITHUB_STEP_SUMMARY"
+          }
           # Never replace a mirror that exists: the tarball is not byte-for-byte reproducible, so a new upload changes
           # its sha256 and breaks every narration run until tts.py's MIRROR_SHA256 is re-pinned (December 12, 2026).
           if gh release view "$tag" --json assets --jq '.assets[].name' 2>/dev/null | grep -qx "$name.tar.gz"; then
             echo "Mirror $tag already exists; left unchanged." | tee -a "$GITHUB_STEP_SUMMARY"
+            add_licence
             exit 0
           fi
           gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --prerelease --title "Narration voice model mirror ($name)" \
-            --notes "Unmodified mirror of the narration model and voice pinned in tools/media/tts.py (Phonon 31M English by Gradium, Apache License 2.0). Used by the narration tools where Hugging Face can't be reached. sha256 $(cut -d' ' -f1 sha.txt)" --target "${{ github.sha }}"
+            --notes "Mirror of the narration model and voice pinned in tools/media/tts.py: gradium/phonon-31m-en and one voice of gradium/phonon-voices, by Gradium, Apache License 2.0 (full text attached). The files are unmodified, except that the voice list is cut down to the one voice included. Used by the narration tools where Hugging Face can't be reached. sha256 $(cut -d' ' -f1 sha.txt)" --target "${{ github.sha }}"
           gh release upload "$tag" "$name.tar.gz"
+          add_licence

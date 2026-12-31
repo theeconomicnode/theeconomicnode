@@ -1,8 +1,8 @@
 {
  "page": "/podcast/",
  "lang": "de",
- "translation_sha256": "46ad2834dc658a3785d964d1aef9579808215b02613142b7452c18150208616b",
- "source_sha256": "088b74fb2d772d384c429ca9284ef01650f44432269fe11a7d96980d07351368",
+ "translation_sha256": "45a8990b30b869c78e35306c37143f7a69bf20907c56640de87136833b4f738e",
+ "source_sha256": "53f5b21c55e0266177c52c1479970c266446e7a592c7ea0bdd15cd5b29d6fa10",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -86,6 +86,14 @@
    "problem": "“winzige Coins” leaves a standalone reader to guess what is tiny. “Bitcoin” modifies “Signaturen,” but the title does not explain that the coins are separate pieces of bitcoin containing very small amounts.",
    "fix": "Replace the linked title with “Würden neue Bitcoin-Signaturen mehr kosten, als in Coins (einzelnen Stücken Bitcoin) mit sehr kleinem Betrag steckt?”",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 12,
+   "problem": "The German title, “[Eine Adresse erhält zweimal Bitcoin: Stimmen die Dollarwerte überein?]”, sits outside the study link. Readers cannot click the German title, and the link text on its own is English-only.",
+   "fix": "<a class=\"pt\" href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match? [Eine Adresse erhält zweimal Bitcoin: Stimmen die Dollarwerte überein?]</a>",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -100,7 +108,8 @@
   "F5": "rejected: the link text keeps the English hedge \"could slow it down together\"; meaning preserved",
   "F6": "rejected: \"zuletzt weniger\" matches the study's own German title and the English \"less so lately\"; meaning preserved",
   "F7": "rejected: the link text follows the English headline \"spent more or less than it used to be\", which is ambiguous at source; meaning preserved",
-  "F8": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)"
+  "F8": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F9": "rejected: site convention keeps only the English title inside the link and puts the translated gloss after it"
  },
  "carried_over": [
   {
@@ -108,8 +117,8 @@
    "date": "2026-12-26",
    "segments": 3,
    "delta": [
-    13,
-    14
+    14,
+    15
    ],
    "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated"
   },
@@ -123,6 +132,17 @@
    ],
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-28",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "46ad2834dc658a3785d964d1aef9579808215b02613142b7452c18150208616b",
+   "date": "2026-12-29",
+   "segments": 1,
+   "delta": [
+    12
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
    "english": true
   }
  ],
@@ -138,6 +158,7 @@
   "f624310ba4c5",
   "fff63b9dfab5",
   "4abadb74e68d",
+  "fb6de70e4471",
   "c7f8d7d0ccee",
   "683bfa03a5d3",
   "1a6bf22d6871",
@@ -164,6 +185,20 @@
    "verdict": "Only after the fix below. The title in segment 12 needs to make clear that “tiny” refers to the amount of bitcoin in each coin. Segment 16 has no critical or major issues.",
    "findings": [
     "F8"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    12
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12818,
+   "tokens_out": 591,
+   "cost_usd": 0.0158,
+   "verdict": "Only after the fix below. The German title is faithful, but it needs to be part of the study link.",
+   "findings": [
+    "F9"
    ]
   }
  ]

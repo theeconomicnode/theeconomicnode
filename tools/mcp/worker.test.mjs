@@ -110,6 +110,8 @@ test('list_findings filters by evidence and study', async () => {
   assert.ok(all.total >= studies.length);
   const conf = (await call('list_findings', { evidence: 'confirmatory' })).structuredContent;
   assert.ok(conf.findings.every((f) => f.evidence === 'confirmatory'));
+  const tested = (await call('list_findings', { evidence_status: 'protocol-tested' })).structuredContent;
+  assert.ok(tested.total > 0 && tested.findings.every((f) => f.evidenceStatus === 'protocol-tested'));
   const one = (await call('list_findings', { study: studies[0].url })).structuredContent;
   assert.ok(one.findings.every((f) => f.studyUrl === studies[0].url));
 });
@@ -156,6 +158,16 @@ test('get_dataset, read_data and get_citation', async () => {
   assert.match(bib.record, /@techreport/);
   const txt = (await call('get_citation', { study: s.url })).structuredContent;
   assert.equal(txt.citation, s.citation);
+});
+
+test('get_dataset gives the columns of every table, also one kept in a subfolder', async () => {
+  const s = studies.find((x) => x.url.includes('bitcoin-fees-weigh-most-on-small-transactions'));
+  const d = (await call('get_dataset', { study: s.url })).structuredContent;
+  assert.equal(d.files[0].name, 'p008/econ_fees');
+  for (const f of d.files) assert.ok(f.columns.length > 0, f.name);
+  assert.ok(d.files[0].columns.every((c) => c.description), 'econ_fees columns are explained');
+  const rows = (await call('read_data', { study: s.url, file: 'econ_fees.csv', limit: 1 })).structuredContent;
+  assert.equal(rows.file, 'p008/econ_fees');
 });
 
 // Every row of a file, read straight from the build, for comparison.
@@ -224,6 +236,31 @@ test('only the public site is ever read', async () => {
     await handleRequest(new Request('https://x/mcp', { method: 'POST', body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: {} } }) }), spy);
   }
   assert.ok(seen.length && seen.every((u) => u.startsWith('https://theeconomicnode.com/')));
+});
+
+test('note lines above a CSV header are skipped', async () => {
+  const { scanCsv } = await import('./worker.js');
+  const url = 'https://theeconomicnode.com/data/n/v1/n.csv';
+  const file = (csv) => ({ ...env, fetch: async (u, i) => { const b = new TextEncoder().encode(csv);
+    const m = /bytes=(\d+)-(\d+)/.exec(i.headers.Range); return new Response(b.subarray(+m[1], +m[2] + 1), { status: 206 }); } });
+  const table = 'year,n\n2009,1\n2010,2\n#3,3\n';
+  const want = [{ year: '2009', n: '1' }, { year: '2010', n: '2' }, { year: '#3', n: '3' }];
+  for (const notes of ['', '# count-columns: n\n', '# count-columns: n,m\r\n# "é, a quote\n']) {
+    clearCache();
+    const e = file(notes + table);
+    assert.deepEqual((await scanCsv(e, url, [], 0, 10)).rows, want);
+    assert.deepEqual((await scanCsv(e, url, [['year', '2010']], 0, 10)).rows, [want[1]]);
+    const first = await scanCsv(e, url, [], 0, 1);
+    assert.deepEqual((await scanCsv(e, url, [], first.next, 10)).rows, want.slice(1));
+  }
+  clearCache();
+  await assert.rejects(scanCsv(file('# only a note\n'), url, [], 0, 10), /no header line/);
+  for (const [slug, name, col] of [['repeated-bitcoin-amounts-keep-their-dollar-value-more-often', 'boot', 'variant'],
+    ['would-new-bitcoin-signatures-cost-more-than-small-coins-hold', 'fee_rate_bands', 'year']]) {
+    const sc = (await call('read_data', { study: slug, file: name, limit: 1 })).structuredContent;
+    assert.equal(sc.columns[0], col);
+    assert.ok(sc.rows[0][col] && sc.rows[0][col] !== col);
+  }
 });
 
 test('csv parser handles quotes', () => {

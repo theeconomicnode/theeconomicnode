@@ -1,8 +1,8 @@
 {
  "page": "/reading-paths/",
  "lang": "ja",
- "translation_sha256": "0eeb8a6fbad632c0251ed234995fcb25d515947b9c4b584c6bad0122eaa8d8de",
- "source_sha256": "ecd778aa5df15a2541c538e78fe3d61c8a4feb7d61fe2f0f2d405c57d6f27a36",
+ "translation_sha256": "3cbc4417b1c99c55076a402cc2262aafe0b5cd39c1b1f013588b671d4c1fac79",
+ "source_sha256": "5e5f36065a07dc8ef2375654fe5b650662a9ab9006ce376b0a76e02d87decb60",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -503,6 +503,30 @@
    "problem": "「毎週月曜日に……短いメールをお送りします」 gives the schedule but does not explicitly preserve the promise of one email each Monday.",
    "fix": "毎週月曜日に、その週の新しいビットコイン研究をまとめた短いメールを1通お送りします。",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F63",
+   "severity": "critical",
+   "segment": 37,
+   "problem": "「繰り返しの金額」 can be read as amounts with the same numerical value recurring. The study compares amounts sent repeatedly to the same address to see how often their dollar value or bitcoin amount stayed the same; it does not assume the amounts were identical.",
+   "fix": "同じビットコインアドレスに繰り返し送られた金額を比べると、2011–15年より2024–26年のほうが、価格が変動してもドルでの価値が保たれた割合は高く、ビットコインの量が保たれた割合は低いという結果でした。",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F64",
+   "severity": "major",
+   "segment": 38,
+   "problem": "「繰り返し現れるビットコインの金額」 suggests that the same figures recur, making the research question sound as if it assumes what it tests.",
+   "fix": "<b>このパスに入っている理由：</b>次の問いを検証しています。ビットコインの価格が変動したとき、繰り返し送られた金額について、ドルでの価値とビットコインの量のどちらが保たれるのでしょうか。",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F65",
+   "severity": "critical",
+   "segment": 70,
+   "problem": "「人々がどう行動するか、手数料がどう変化するか」 can be read as referring to actual behavior or future changes in general. The English limits both to hypothetical responses; coin ownership is a separate limitation.",
+   "fix": "<b>示していないこと：</b>仮に新しい署名が使われた場合に、人々がどう行動するか、手数料がそれに応じてどう変わるかは示していません。コインを誰が所有しているかも示していません。",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -570,7 +594,10 @@
   "F58": "fixed: segment 65, Bitcoin is named, the coin is 少額のコイン and the comparison is with the coin's own amount, not 価値.",
   "F59": "fixed: segment 70, できました (managed to) replaced by 可能でした (had the ability) and the second question asks whether they did.",
   "F61": "fixed: segment 75, ブロックの生成が遅かった (one block taking long) replaced by the pace at which blocks are added being slower.",
-  "F62": "fixed: segment 85, 一通 added so the one-email-per-Monday promise is explicit; written in kanji because a digit would fail the number check."
+  "F62": "fixed: segment 85, 一通 added so the one-email-per-Monday promise is explicit; written in kanji because a digit would fail the number check.",
+  "F63": "fixed: wording changed on this page and wherever the same line appears",
+  "F64": "fixed: wording changed on this page and wherever the same line appears",
+  "F65": "fixed: wording changed on this page and wherever the same line appears"
  },
  "carried_over": [
   {
@@ -714,7 +741,35 @@
     66
    ],
    "reason": "fixes for findings of the Dec 28, 2026 review of changed lines collected on PR 1413 (one review round)",
-   "numbers_kept": true
+   "numbers_kept": true,
+   "delta_reviewed": "2026-12-29"
+  },
+  {
+   "from_translation_sha256": "0eeb8a6fbad632c0251ed234995fcb25d515947b9c4b584c6bad0122eaa8d8de",
+   "date": "2026-12-29",
+   "segments": 6,
+   "delta": [
+    36,
+    37,
+    38,
+    39,
+    63,
+    70
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "c66dc003e59003ce26e558f5a570745bc001fcc640d4800638e38405fb852ac8",
+   "date": "2026-12-30",
+   "segments": 3,
+   "delta": [
+    37,
+    38,
+    70
+   ],
+   "reason": "review findings on the release 13 lines answered"
   }
  ],
  "read_segments": [
@@ -753,6 +808,10 @@
   "a56e1c048216",
   "dd0a8ba35c2b",
   "624f9b87db95",
+  "3e4142187a0b",
+  "e11f93283397",
+  "e5af7e226415",
+  "90c5d9f1ee3a",
   "255dcbc97b05",
   "917145d57be9",
   "5da500b8d63c",
@@ -946,6 +1005,27 @@
     "F60",
     "F61",
     "F62"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    36,
+    37,
+    38,
+    39,
+    63,
+    70
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13463,
+   "tokens_out": 2425,
+   "cost_usd": 0.0256,
+   "verdict": "Only after the fixes below. The translation needs to distinguish repeated receipts from repeated numerical amounts and make clear that the study does not show how people or fees would respond if new signatures were used.",
+   "findings": [
+    "F63",
+    "F64",
+    "F65"
    ]
   }
  ]

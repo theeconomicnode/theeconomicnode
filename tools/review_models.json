@@ -5,6 +5,10 @@
    "what": "outside review of social posts against the published page and the editorial rules (tools/distribute/review_posts.py)",
    "model": "gpt-6.1-terra",
    "effort": "high",
+   "eval_set": {
+    "name": "v5",
+    "sha256": "23312fe41557136fab0e8dd7326571a0e0ac3ec0cb053d9944f3fe09912a7494"
+   },
    "eval": {
     "model": "gpt-6.1-terra",
     "effort": "high",
@@ -12,6 +16,9 @@
     "verdict": "PASS",
     "date": "2026-12-24",
     "result": "evals/reviewers/results/2026-12-24-posts-09ef60ea.json",
+    "set": "v5",
+    "set_sha256": "23312fe41557136fab0e8dd7326571a0e0ac3ec0cb053d9944f3fe09912a7494",
+    "scoring": 1,
     "recall": 1.0,
     "false_rate": 0.2812,
     "baseline": {
@@ -19,6 +26,12 @@
      "effort": "high",
      "recall": 1.0,
      "false_rate": 0.3438
+    },
+    "catches": {
+     "checked": 12,
+     "wrong": 0,
+     "recall": 1.0,
+     "date": "2026-12-30"
     }
    }
   },
@@ -26,6 +39,10 @@
    "what": "outside review of each translation against the English (tools/translate/review.py)",
    "model": "gpt-6.2-sol",
    "effort": "high",
+   "eval_set": {
+    "name": "v1",
+    "sha256": "ef66b62804f153d7ad9818d533bab1252c4ecabfced6cc09a5fcbc36308bc6a3"
+   },
    "eval": {
     "model": "gpt-6.2-sol",
     "effort": "high",
@@ -33,6 +50,9 @@
     "verdict": "PASS",
     "date": "2026-12-21",
     "result": "evals/reviewers/results/2026-12-21-both-e7584973.json",
+    "set": "v1",
+    "set_sha256": "ef66b62804f153d7ad9818d533bab1252c4ecabfced6cc09a5fcbc36308bc6a3",
+    "scoring": 1,
     "recall": 0.914,
     "false_rate": 0.0095,
     "baseline": {
@@ -46,9 +66,9 @@
  },
  "rules": {
   "posts": {
-   "rules_sha256": "bb3988b0b6a7f3b226bdfce3cde08ff5851e7dd1fd568621290f81190b3dce63",
+   "rules_sha256": "2513e550bf6e0698c3d45a8361a762004eba3f6be99fb22583afe4b943a69265",
    "brief_sha256": "65013b58d8a3319afa85343b95b04499aa794b3bcd27122d86f00a028cd63028",
-   "date": "2026-12-28"
+   "date": "2026-12-29"
   }
  }
 }

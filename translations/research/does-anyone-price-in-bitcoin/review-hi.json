@@ -1,8 +1,8 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "hi",
- "translation_sha256": "70ce8eb6e34db431748658272cb2158f910618c7a8ecc7e32fd41053c217afc6",
- "source_sha256": "eb333eb848efbd121d30fa103f660a7b523ab9b55f8b16b62319202f8b62c860",
+ "translation_sha256": "b2e238297c08434b24be50c58f2a390a67fdf609394a776298aa800b646ae8c4",
+ "source_sha256": "6b172c1f53a1b862a19b9fb7de911416188bc40e212840df9152da9984891643",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -730,6 +730,14 @@
    "problem": "“उन्हीं आउटपुट” can refer back to outputs in the cited works, rather than saying that each comparison would use the same outputs for both measures. “Bitcoin के कीमत वाले इतिहास” obscures that the scope is the period with available bitcoin prices.",
    "fix": "हमने जो अध्ययन पढ़े, उनमें किसी ने भी आउटपुट के एक ही समूह पर, राशि के आकार के अनुसार, डॉलर और बिटकॉइन में गोलाई की तुलना नहीं की है, और वह भी उस पूरी अवधि के लिए जिसके बिटकॉइन के मूल्य-आँकड़े उपलब्ध हैं (अगस्त 2010 से दिसंबर 2026)।",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F97",
+   "severity": "major",
+   "segment": 67,
+   "problem": "“इसे संदर्भ देता है” leaves both the subject and the referent of “इसे” unclear. The English label introduces the linked study as the one that receives context from the current study.",
+   "fix": "<b>यह अध्ययन इस शोध के लिए संदर्भ देता है:</b>",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -834,7 +842,8 @@
   "F64": "fixed: the share of round-bitcoin amounts fell, by both measures",
   "F65": "rejected: follows the English \"counts by day, transaction shape and size\"; wording preference",
   "F66": "fixed: timestamp recorded on Bitcoin, not certification",
-  "F67": "fixed: rerun by our own agents, not independent"
+  "F67": "fixed: rerun by our own agents, not independent",
+  "F97": "fixed: wording changed on this page and wherever the same line appears"
  },
  "carried_over": [
   {
@@ -906,17 +915,37 @@
     25,
     32,
     33,
-    83,
-    100,
-    103,
-    137,
-    262,
-    266,
-    297,
-    307
+    84,
+    101,
+    104,
+    138,
+    263,
+    267,
+    298,
+    308
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
    "numbers_kept": true
+  },
+  {
+   "from_translation_sha256": "70ce8eb6e34db431748658272cb2158f910618c7a8ecc7e32fd41053c217afc6",
+   "date": "2026-12-29",
+   "segments": 1,
+   "delta": [
+    67
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "7d8051ca1ea7a14ffab4046f27291a22edda61d9d3b7df167f8959818ce62cd5",
+   "date": "2026-12-30",
+   "segments": 1,
+   "delta": [
+    68
+   ],
+   "reason": "review findings on the release 13 lines answered"
   }
  ],
  "read_segments": [
@@ -986,6 +1015,7 @@
   "fe396c7b4b84",
   "88f7a1cd370d",
   "23ce204313a7",
+  "a25400d02fb3",
   "12ea22ec1154",
   "b8cd7e89cf20",
   "6320244ad5cf",
@@ -1373,6 +1403,20 @@
     "F94",
     "F95",
     "F96"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    67
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11451,
+   "tokens_out": 525,
+   "cost_usd": 0.0141,
+   "verdict": "Only after the fix below. The cross-reference label needs to make clear that the current study provides context for the linked study.",
+   "findings": [
+    "F97"
    ]
   }
  ]

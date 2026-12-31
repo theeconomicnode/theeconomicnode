@@ -157,3 +157,16 @@ Only after the fixes below. The revised segments need to preserve the stated per
   Proposed fix: <b>このパスに入っている理由：</b>ブロックが追加されるタイミングを利用者の視点から調べています。ブロックの追加ペースが遅かったときは、手数料率がより高い水準にありました。
 - **F62** (critical, segment 85): 「毎週月曜日に……短いメールをお送りします」 gives the schedule but does not explicitly preserve the promise of one email each Monday.  
   Proposed fix: 毎週月曜日に、その週の新しいビットコイン研究をまとめた短いメールを1通お送りします。
+
+## Minimal-diff review, 2026-12-29
+
+Segments [36, 37, 38, 39, 63, 70] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The translation needs to distinguish repeated receipts from repeated numerical amounts and make clear that the study does not show how people or fees would respond if new signatures were used.
+
+- **F63** (critical, segment 37): 「繰り返しの金額」 can be read as amounts with the same numerical value recurring. The study compares amounts sent repeatedly to the same address to see how often their dollar value or bitcoin amount stayed the same; it does not assume the amounts were identical.  
+  Proposed fix: 同じビットコインアドレスに繰り返し送られた金額を比べると、2011–15年より2024–26年のほうが、価格が変動してもドルでの価値が保たれた割合は高く、ビットコインの量が保たれた割合は低いという結果でした。
+- **F64** (major, segment 38): 「繰り返し現れるビットコインの金額」 suggests that the same figures recur, making the research question sound as if it assumes what it tests.  
+  Proposed fix: <b>このパスに入っている理由：</b>次の問いを検証しています。ビットコインの価格が変動したとき、繰り返し送られた金額について、ドルでの価値とビットコインの量のどちらが保たれるのでしょうか。
+- **F65** (critical, segment 70): 「人々がどう行動するか、手数料がどう変化するか」 can be read as referring to actual behavior or future changes in general. The English limits both to hypothetical responses; coin ownership is a separate limitation.  
+  Proposed fix: <b>示していないこと：</b>仮に新しい署名が使われた場合に、人々がどう行動するか、手数料がそれに応じてどう変わるかは示していません。コインを誰が所有しているかも示していません。

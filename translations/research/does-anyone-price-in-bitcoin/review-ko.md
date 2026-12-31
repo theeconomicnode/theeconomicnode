@@ -97,3 +97,12 @@ Only after the fixes below. The translation needs to make clear that the second 
   Proposed fix: <b>큰 금액 중 10.9%는 큰 비트코인 단위의 배수였고, 0.4%는 달러로 딱 떨어졌습니다</b>
 - **F37** (major, segment 307): “비트코인에 가격이 있는 역사” obscures that the comparison covers the full historical period for which Bitcoin price data were available.  
   Proposed fix: 비트코인 가격 자료가 있는 전체 기간(2010년 8월~2026년 12월)에 걸쳐
+
+## Minimal-diff review, 2026-12-29
+
+Segments [67] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Only after the fix below. The label in segment 67 can make readers reverse the relationship between the two studies.
+
+- **F38** (major, segment 67): “맥락을 제공하는 연구” reads as if the linked study provides context. “Gives context to” says that the current study provides context for the linked study.  
+  Proposed fix: <b>이 연구가 맥락을 제공하는 연구:</b>

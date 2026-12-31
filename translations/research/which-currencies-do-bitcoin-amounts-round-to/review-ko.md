@@ -79,3 +79,12 @@ Only after the fixes below. The translation obscures the comparison in the descr
   Proposed fix: 비트코인의 공개 기록을 보면 누구의 신원도 모르는 상태에서 일부 금액이 어느 나라의 통화 단위로 정해졌을 수 있는지에 대한 단서를 찾을 수 있습니다.
 - **F29** (major, segment 368): “일부 금액을 보내는 사람이나 소프트웨어가 달러로 정했을” can attach “일부 금액” to the act of sending, leaving unclear what was set in dollars. The hypothesis is about how some amounts were set, regardless of who or what set them.  
   Proposed fix: 이는 일부 금액이 달러로 정해졌을 가능성과 부합합니다. 그렇다면 보낸 사람이 정했는지 소프트웨어가 정했는지는 기록만으로 알 수 없습니다.
+
+## Minimal-diff review, 2026-12-29
+
+Segments [103] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. Segment 103 reverses which study provides context for the other.
+
+- **F30** (major, segment 103): “맥락을 제공하는 연구:” labels the linked study as the one that provides context. “Gives context to:” means the current study provides context for the linked study.  
+  Proposed fix: <b>이 연구는 다음 연구에 맥락을 제공합니다:</b>

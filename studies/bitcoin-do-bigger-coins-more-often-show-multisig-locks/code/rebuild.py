@@ -9,7 +9,8 @@ by the size of the amount spent.
    which seeded each era with 20261219 + k, is kept as data/results_f96.json; data/seed_comparison_f96.json compares
    every label and interval (no label and no point estimate changed).
 2. Writes bands.csv (share of single-input spends revealing a multisig arrangement, by coin size and period),
-   taproot.csv (2023-25: revealed share and the maximum-possible bound) and dollars.csv (the same share by the coin's dollar value).
+   taproot.csv (2023-25: revealed share and the maximum-possible bound) and dollars.csv (the same share by the coin's dollar value,
+   at the closing price two days before the spend: an error in the frozen scan, see protocol/README.md).
 3. Draws gap.svg (key chart: tiny and mid-sized coins, three periods, from the same shares as bands.csv), bands.svg,
    taproot.svg and dollars.svg. The page versions are drawn by the page generator from the same functions.
 Standard library only; no network, no randomness, fixed number formatting. No number is recomputed from the chain.
@@ -59,8 +60,8 @@ TAP_CAP = 'A newer Bitcoin format can hide a lock naming several keys. One line 
 TAP_N = 'What-if (dashed): the share if every one-key spend in the newer format had hidden such a lock; not an estimate. 2023–25 ends December 17, 2025. ' + SRC
 USD_T = ('Up to $100,000, Bitcoin coins worth more dollars more often showed several-key locks in 2020–25',
          "Of every 100 Bitcoin coins spent alone, how many showed a lock naming several keys, by the coin's dollar value")
-USD_CAP = "In 2020 to 2025, Bitcoin coins worth more dollars more often showed a lock naming several keys, up to tens of thousands of dollars. Dollars use the day's closing price."
-USD_N = '2013–16 (dashed) was set aside in advance as deciding nothing. Dollar values at each day\'s close (Bitview). ' + SRC
+USD_CAP = "Bitcoin coins spent alone from 2020 to 2025 showed a lock naming several keys most often when worth tens of thousands of dollars. By mistake, our code used the closing price two days before each coin was spent."
+USD_N = '2013–16 (dashed) was set aside in advance as deciding nothing. Dollar values at the close two days before each spend, an error in our code (Bitview). ' + SRC
 
 
 def load():
@@ -147,7 +148,7 @@ def bands_svg(title, sub, rows, **kw):
 
 def dollars_svg(title, sub, rows, **kw):
     return lines_svg(title, sub, [ULAB[b] for b in USD], era_series(rows), 30, ('tU', 'dU'), note=kw.pop('note', '') or USD_N,
-                     xname='Coin value, US dollars on the day', **kw)
+                     xname='US dollars, closing price two days before the spend', **kw)
 
 
 def taproot_svg(title, sub, rows, **kw):

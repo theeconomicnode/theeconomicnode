@@ -53,8 +53,8 @@
     "apple_url": "https://podcasts.apple.com/us/podcast/the-economic-node/id6846469726",
     "spotify_url": "https://open.spotify.com/show/6VHo6obzy6rpqBxpF6nIeL",
     "youtube_playlist_url": null,
-    "_youtube_note": "YouTube locks API uploads to private until Google's API audit passes (distribution/SETUP.md, YouTube). Set youtube_public to true once the audit passes and the uploads are made public; until then study pages show no 'Watch the narrated study on YouTube' link, which would lead readers to a private video.",
-    "youtube_public": false
+    "_youtube_note": "Uploads have been public since Google closed its API review on December 21, 2026 (distribution/SETUP.md, YouTube step 7). youtube_public turns on the 'Watch the narrated study on YouTube' link on study pages. The deploy keeps a link only when YouTube says that video is public (tools/distribute/shared_links.py), so an older private upload gets no link.",
+    "youtube_public": true
   },
   "support": {
     "_note": "Reader support (founder design, December 11, 2026): \"Support the research\" button in the footer and after each study, opening a dialog with three separate hosted checkouts. Each option shows only once its https URL is set here; with none set there is no button, dialog or /support/ page. card_*: Stripe Payment Link URLs (Stripe-hosted; set each link's after-payment redirect to https://theeconomicnode.com/thank-you/). bitcoin_onchain_url: hosted checkout (fresh address per payment), preferred; else bitcoin_address: one reusable on-chain address (founder accepted the privacy trade-off, December 11, 2026). Lightning: lightning_url (hosted invoice page) and/or lightning_address (name@domain). Never put keys or secrets here: these are public links.",
@@ -76,8 +76,8 @@
     "lightning_address": "theeconomicnode@coinos.io"
   },
   "repec": {
-    "archive_code": null,
-    "note": "Three-letter code RePEc assigns on registration (RUNBOOK.md, RePEc). Until set, no RePEc files are built."
+    "archive_code": "hzw",
+    "note": "Three-letter code RePEc assigns on registration (RUNBOOK.md, RePEc). Assigned by RePEc on Dec 29, 2026: hzw (handle RePEc:hzw)."
   },
   "study_standfirst": {
     "_note": "Who is talking, in two sentences under every study headline (voice audit, founder approval December 20, 2026: simulated professionals' main reason not to return was not knowing who is behind a study, and newcomers could not place the writer). No personal name, no claim about review or approval. English pages only; build.py adds it.",
@@ -98,8 +98,9 @@
       },
       {
         "lead": "See how our studies connect.",
-        "text": "Open the research map to see which studies link to each other.",
-        "href": "/research/explore/"
+        "text": "Open our Bitcoin research map to see which studies link to each other.",
+        "href": "/research/explore/",
+        "en_only": true
       },
       {
         "lead": "New to Bitcoin economics?",
@@ -198,5 +199,30 @@
   },
   "not_yet_in_place": [
     "a methods review of our second study's corrected version"
-  ]
+  ],
+  "rebuild_scope": {
+   "_note": "What each study's rebuild script does; shown on its materials page. Change a study's line when its package gains the tables behind its tests.",
+   "kinds": {
+    "recalculates": "The rebuild script runs the study's tests again on the published tables, then writes every table and chart.",
+    "recalculates_but_calm_days": "The rebuild script runs the study's tests again on the published table, then writes every table and chart. The check on calm days uses its saved result, because it reads an exchange's price file that we may not republish.",
+    "rerun_apart": "The rebuild script redraws every table and chart from our saved test results. The tables the tests read are published too, so you can also run the test script itself; the data README names the files.",
+    "redraws": "The rebuild script redraws every table and chart from our saved test results. The tables behind those results are not in this package, so it does not recalculate the tests.",
+    "both": "For the fee-burden part, the rebuild script runs the tests again on the published daily table. For the part on small payments after fee surges, it redraws the tables and charts from our saved test results. The tables those tests read are published too, so you can run the tests again apart, with your own copy of the daily price file; the data README names the files.",
+    "first_test_only": "The rebuild script runs the study's first test again on the published table. It redraws the tables and charts of the two later tests from our saved results, because the tables behind those are not in this package."
+   },
+   "studies": {
+    "does-anyone-price-in-bitcoin": "recalculates_but_calm_days",
+    "small-bitcoin-coins-are-spent-more-often": "recalculates",
+    "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed": "first_test_only",
+    "when-bitcoin-blocks-come-slower-fees-rise": "recalculates",
+    "which-currencies-do-bitcoin-amounts-round-to": "recalculates",
+    "no-sign-of-miners-gaming-bitcoins-difficulty-clock": "rerun_apart",
+    "would-new-bitcoin-signatures-cost-more-than-small-coins-hold": "rerun_apart",
+    "bitcoin-fees-weigh-most-on-small-transactions": "both",
+    "bitcoins-six-confirmation-bunching-shrank-to-a-seventh": "rerun_apart",
+    "bitcoin-do-bigger-coins-more-often-show-multisig-locks": "redraws",
+    "bitcoin-do-small-coins-pay-more-than-their-share-of-fees": "redraws",
+    "repeated-bitcoin-amounts-keep-their-dollar-value-more-often": "redraws"
+   }
+  }
 }

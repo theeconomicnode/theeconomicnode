@@ -1,8 +1,8 @@
 {
  "page": "/reading-paths/",
  "lang": "pt-BR",
- "translation_sha256": "ba6c0711d61d107789362cfbd2a870c09a2839ed8c6a6de08c3956d0dc2296fc",
- "source_sha256": "ecd778aa5df15a2541c538e78fe3d61c8a4feb7d61fe2f0f2d405c57d6f27a36",
+ "translation_sha256": "e34a6f78aab4a6ea48bc4ded6f1466f40da785b0b6ef09e85e1e1a5ed0c9e875",
+ "source_sha256": "5e5f36065a07dc8ef2375654fe5b650662a9ab9006ce376b0a76e02d87decb60",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -296,6 +296,22 @@
    "problem": "“Ação isolada” can mean a one-off incident. “Acting alone” is about whether a miner or group acted independently, not how often it acted.",
    "fix": "<b>O que não mostra:</b> O estudo não permite descartar que um minerador ou um grupo de mineradores tenha agido por conta própria. Também não permite descartar efeitos menores do que a magnitude que definimos de antemão como relevante.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F36",
+   "severity": "critical",
+   "segment": 37,
+   "problem": "“Após oscilações de preço” means after the price swings. The English says the values held through the swings, not that they held afterward.",
+   "fix": "Em 2024–26, os valores repetidos enviados ao mesmo endereço de Bitcoin mantiveram o valor em dólares apesar das oscilações de preço com mais frequência do que em 2011–15. Já a quantidade de bitcoin se manteve com menos frequência em 2024–26 do que em 2011–15.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F37",
+   "severity": "critical",
+   "segment": 38,
+   "problem": "“Oscila muito” limits the research question to large price swings. The English does not specify how large the swings must be.",
+   "fix": "<b>Por que está neste roteiro:</b> Testa esta pergunta: quando o preço do bitcoin oscila, os valores repetidos em bitcoin mantêm o mesmo valor em dólares ou a mesma quantidade de bitcoin?",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -336,7 +352,9 @@
   "F32": "fixed: segment 35 now says \"O valor de uma moeda não é a riqueza de ninguém\" (one coin's value is not anyone's wealth, not a general claim) and \"seu bloqueio\", matching the study wording.",
   "F33": "fixed: segment 57 now asks if bitcoin was spent \"com frequência maior do que a esperada\" an hour after arrival, so \"unusually often\" means more often and not unusually low or high.",
   "F34": "fixed: segment 64 now says almost half of the coins \"custasse mais em taxas para ser gasta do que o valor que contém\", so the fee is the cost of spending an existing coin and not a separate inclusion charge.",
-  "F35": "fixed: segment 73 now says the study cannot rule out that a miner or group \"tenha agido por conta própria\", independent action and not a one-off incident."
+  "F35": "fixed: segment 73 now says the study cannot rule out that a miner or group \"tenha agido por conta própria\", independent action and not a one-off incident.",
+  "F36": "fixed: wording changed on this page and wherever the same line appears",
+  "F37": "fixed: wording changed on this page and wherever the same line appears"
  },
  "carried_over": [
   {
@@ -443,6 +461,40 @@
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-28",
    "english": true
+  },
+  {
+   "from_translation_sha256": "ba6c0711d61d107789362cfbd2a870c09a2839ed8c6a6de08c3956d0dc2296fc",
+   "date": "2026-12-29",
+   "segments": 4,
+   "delta": [
+    36,
+    37,
+    38,
+    39
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "4ddb20bad3310bbb66586a9f9366079dbe86f85a7094649aac80fbb5183d78b5",
+   "date": "2026-12-30",
+   "segments": 2,
+   "delta": [
+    37,
+    38
+   ],
+   "reason": "review findings on the release 13 lines answered"
+  },
+  {
+   "from_translation_sha256": "8d828ed6fe8523d6d30ec8fdb65e01719a74409617a004e5f7dcfda112d17650",
+   "date": "2026-12-30",
+   "segments": 1,
+   "delta": [
+    24
+   ],
+   "reason": "fix wording: bigger coins were spent more OFTEN, not a larger amount (bracketed study title)",
+   "numbers_kept": true
   }
  ],
  "read_segments": [
@@ -481,6 +533,10 @@
   "a56e1c048216",
   "dd0a8ba35c2b",
   "624f9b87db95",
+  "3e4142187a0b",
+  "e11f93283397",
+  "e5af7e226415",
+  "90c5d9f1ee3a",
   "255dcbc97b05",
   "917145d57be9",
   "5da500b8d63c",
@@ -617,6 +673,24 @@
     "F33",
     "F34",
     "F35"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    36,
+    37,
+    38,
+    39
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12522,
+   "tokens_out": 1959,
+   "cost_usd": 0.0223,
+   "verdict": "Only after the fixes below. Segment 37 shifts the finding from values holding through price swings to values holding after them, and segment 38 adds a condition that the swings be large.",
+   "findings": [
+    "F36",
+    "F37"
    ]
   }
  ]

@@ -113,3 +113,18 @@ Only after the fixes below. The translation needs to clarify the comparison peri
   Proposed fix: <b>보여 주지 않는 것:</b> 사람들이 어떻게 행동할지, 코인의 소유자가 누구인지, 또는 수수료가 어떻게 달라질지는 보여 주지 않습니다.
 - **F42** (major, segment 67): “좌우하는가” asks whether rewards and rules determine what happens, which is stronger than asking whether they shape it. This is the same English question as in segment 15.  
   Proposed fix: 보상과 규칙은 비트코인에서 일어나는 일에 영향을 미칠까요?
+
+## Minimal-diff review, 2026-12-29
+
+Segments [36, 37, 38, 39, 64] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The comparison in segment 37 must describe how often the amounts kept their value, not how many cases there were. The other fixes clarify what recurred, what it means to think in dollars, and what the coin-size threshold measures.
+
+- **F43** (critical, segment 37): “더 많았고 … 더 적었습니다” can be read as comparing absolute counts across the two periods. The English compares how often each kind of value was maintained. “반복 금액” also leaves it unclear what recurred.  
+  Proposed fix: 같은 비트코인 주소로 여러 번 들어온 금액을 비교한 결과, 가격 변동을 거치고도 달러 가치가 유지된 경우는 2011–15년보다 2024–26년에 더 잦았고, 비트코인 양이 유지된 경우는 덜 잦았습니다.
+- **F44** (major, segment 38): “반복되는 비트코인 금액” can imply that the same amount in bitcoin already recurred. Whether the bitcoin amount stayed the same is one of the things the study tests. “비트코인 수량” also departs from the glossary term “비트코인 양”.  
+  Proposed fix: <b>이 경로에 있는 이유:</b> 다음 질문을 검증합니다. 비트코인 가격이 오르내릴 때, 여러 번 들어온 금액은 달러 가치를 유지할까요, 아니면 비트코인 양을 유지할까요?
+- **F45** (major, segment 39): “달러로 생각한다” is a literal rendering that does not clearly convey thinking about value in dollar terms.  
+  Proposed fix: <b>보여 주지 않는 것:</b> 달러 가치가 유지되었다는 사실만으로는 누군가가 가치를 달러 기준으로 생각한다는 점을 알 수 없습니다.
+- **F46** (major, segment 64): Read on its own, “0.01비트코인 미만의 코인” can sound like a reference to other cryptocurrencies worth less than 0.01 bitcoin. The threshold applies to the amount of bitcoin contained in each coin.  
+  Proposed fix: Replace “0.01비트코인 미만의 코인” with “하나에 담긴 비트코인 양이 0.01비트코인 미만인 코인”.

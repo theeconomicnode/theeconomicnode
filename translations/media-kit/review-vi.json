@@ -1,8 +1,8 @@
 {
  "page": "/media-kit/",
  "lang": "vi",
- "translation_sha256": "47d3f3ddd76aaba72c4f560a262490683d7269372d9775e3615df938e8e0da91",
- "source_sha256": "f84029b468caa7b77e0262dfac6b4ff0cbab7c5ee434e7993bc3da7ad6a436c2",
+ "translation_sha256": "c6bdcfde64c7c2399847e8776fc71c7cdeebcd4a7392e9c6c5971fa7cd467585",
+ "source_sha256": "c0079794160cf16b19259bc162490610cf24b3f5f5aa602a86d7a1c1c5c2fe91",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -1198,6 +1198,86 @@
    "problem": "“Những ngày yên ắng” does not identify low price volatility, and “bước mịn hơn của bitcoin” does not identify the closer spacing between round bitcoin values. “Trên mọi ngày” can also be read as a claim about each day rather than the pooled sample.",
    "fix": "Năm 2025, trong nhóm khoản nhỏ, số khoản tròn theo đô la Mỹ nhiều hơn số khoản tròn theo bitcoin cả khi gộp tất cả các ngày lẫn khi chỉ xét những ngày giá ít biến động. Khi dùng các mốc tròn theo bitcoin gần nhau hơn, số khoản tròn theo bitcoin nhiều hơn nếu gộp tất cả các ngày.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F156",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Các số tiền bitcoin lặp lại” can read as a heading about identical bitcoin amounts. What repeats is the receipt of bitcoin at an address; whether the amounts match is the question.",
+   "fix": "Các khoản bitcoin nhận nhiều lần tại cùng một địa chỉ",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F157",
+   "severity": "critical",
+   "segment": 15,
+   "problem": "“Chỉ riêng ngẫu nhiên sẽ cho khoảng 3” does not explicitly frame 3 as the result expected if chance alone were at work. The bare “chưa đến 1” can then be read as another chance estimate rather than the observed count for 2011–15. “Giá trị đô la” can also mean the value of the dollar itself.",
+   "fix": "Hãy hình dung 100 cặp. Mỗi cặp gồm hai số tiền nhận được tại cùng một địa chỉ Bitcoin được dùng nhiều lần, với một đợt biến động giá lớn giữa hai lần nhận. Trong giai đoạn 2024–26, khoảng 9 cặp có cùng giá trị tính theo đô la; nếu chỉ do ngẫu nhiên thì dự kiến sẽ có khoảng 3 cặp như vậy. Trong giai đoạn 2011–15, chưa đến 1 cặp có cùng giá trị tính theo đô la.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F158",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "“Các số tiền lặp lại tới cùng một địa chỉ Bitcoin” can imply the amounts already match in bitcoin, which contradicts the finding that they matched in bitcoin less often. “Giữ giá trị đô la” also obscures that the comparison is between the two receipts’ values expressed in dollars.",
+   "fix": "<b>Phát hiện.</b> Khi cùng một địa chỉ Bitcoin nhận tiền nhiều lần và giá biến động giữa các lần nhận, các số tiền nhận được trùng nhau về giá trị tính theo đô la thường xuyên hơn trong giai đoạn 2024–26 so với giai đoạn 2011–15, nhưng ít trùng nhau về lượng bitcoin hơn.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F159",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“Giữ nguyên giá trị đô la” can be read as maintaining the value of the dollar, and the literal “suy nghĩ bằng đô la” does not plainly state the limitation about the unit people use to think about value.",
+   "fix": "<b>Điều nghiên cứu không cho thấy.</b> Việc hai số tiền có cùng giá trị tính theo đô la không cho thấy có ai lấy đô la làm đơn vị để nghĩ về giá trị.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F160",
+   "severity": "critical",
+   "segment": 19,
+   "problem": "“Phần nhiều hơn mức chỉ riêng ngẫu nhiên tạo ra” leaves the chart unit unclear and presents the benchmark as something chance produces rather than what would be expected from chance alone. The figures are extra matching pairs per 100 pairs, not the total number of matches.",
+   "fix": "Qua các đợt biến động giá lớn, hai số tiền nhận tại cùng một địa chỉ Bitcoin có cùng giá trị tính theo đô la ngày càng thường xuyên hơn. Cứ 100 cặp, số cặp có cùng giá trị tính theo đô la cao hơn mức dự kiến nếu chỉ do ngẫu nhiên khoảng 0,2 cặp trong giai đoạn 2011–15, 1,8 cặp trong 2016–20, 2,9 cặp trong 2021–23 và 5,8 cặp trong 2024–26. Đường nét đứt ở mức 1 đánh dấu mức chênh lệch nhỏ nhất được xem là đủ lớn để lưu ý theo tiêu chí đặt ra từ trước.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F161",
+   "severity": "critical",
+   "segment": 20,
+   "problem": "“Mức chỉ riêng ngẫu nhiên tạo ra” reads as an outcome produced by chance, not as a chance-only expectation. “Cặp số tiền bitcoin lặp lại” can also make the standalone caption sound as though the pairs were selected for having equal bitcoin amounts.",
+   "fix": "Trong giai đoạn 2024–26, cứ 100 cặp số tiền nhận tại cùng một địa chỉ Bitcoin với một đợt biến động giá lớn giữa hai lần nhận, số cặp có cùng giá trị tính theo đô la cao hơn khoảng 6 cặp so với mức dự kiến nếu chỉ do ngẫu nhiên.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F162",
+   "severity": "critical",
+   "segment": 22,
+   "problem": "“Các số tiền lặp lại” can imply that the bitcoin amounts were already equal, even though equality is what the chart counts. “Phần nhiều hơn mức chỉ riêng ngẫu nhiên tạo ra” does not clearly identify the figures as extra matching pairs per 100 relative to a chance-only expectation.",
+   "fix": "Qua các đợt biến động giá lớn, hai số tiền nhận tại cùng một địa chỉ Bitcoin ngày càng ít trùng nhau về lượng bitcoin. Cứ 100 cặp, số cặp có cùng lượng bitcoin cao hơn mức dự kiến nếu chỉ do ngẫu nhiên khoảng 43 cặp trong giai đoạn 2011–15, 29 cặp trong 2016–20, 22 cặp trong 2021–23 và 18 cặp trong 2024–26.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F163",
+   "severity": "critical",
+   "segment": 23,
+   "problem": "“Cặp số tiền bitcoin lặp lại” can suggest that equality in bitcoin was a condition for inclusion, rather than the outcome measured. “Mức chỉ riêng ngẫu nhiên tạo ra” also obscures that 43 and 18 are excess counts over a chance-only expectation.",
+   "fix": "Cứ 100 cặp số tiền nhận tại cùng một địa chỉ Bitcoin với một đợt biến động giá lớn giữa hai lần nhận, số cặp có cùng lượng bitcoin cao hơn mức dự kiến nếu chỉ do ngẫu nhiên khoảng 43 cặp trong giai đoạn 2011–15 và 18 cặp trong giai đoạn 2024–26.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F164",
+   "severity": "critical",
+   "segment": 25,
+   "problem": "“Không khớp … cả theo bitcoin lẫn theo đô la” can be read as not matching in both units at once, which would include amounts that match in one unit. The English counts amounts that match in neither. “Con số này nhiều hơn khoảng 24” can also read as 24 more than the preceding difference of about 20.",
+   "fix": "Trong giai đoạn 2024–26, khi giá bitcoin tăng gấp đôi giữa hai lần nhận tại cùng một địa chỉ, cứ 100 số tiền nhận ở lần thứ hai thì có thêm khoảng 20 số tiền không trùng với lần đầu về lượng bitcoin và cũng không trùng về giá trị tính theo đô la, so với khi giá tăng 20–30%. Khi giá giảm một nửa, mức chênh lệch tương ứng là khoảng 24 trên 100, nhưng chỉ dựa trên 62 cặp. Đây là các tỷ lệ tính trực tiếp từ số liệu quan sát, không đối chiếu với mức dự kiến nếu chỉ do ngẫu nhiên.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F165",
+   "severity": "major",
+   "segment": 106,
+   "problem": "“Mức dự kiến từ các giá trị lân cận” makes it sound as though the comparator comes from the nearby numerical values themselves, rather than from how often amounts at those nearby values occurred.",
+   "fix": "Cứ 100 khoản, chênh lệch giữa số khoản ở các mốc tròn và mức tính từ số khoản ở các mức ngay sát những mốc đó là 2,57 với đô la, 0,19 với euro, 0,15 với nhân dân tệ",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -1360,7 +1440,17 @@
   "F152": "fixed: segment 180, same change as F125.",
   "F153": "fixed: segment 192 now says round dollar amounts were more common when the round bitcoin values are further apart, and less common when they are closer together.",
   "F154": "fixed: segment 198 now says \"các mốc tròn cách nhau 0,0001 bitcoin\" and \"0,00001 bitcoin\", so the figures are the spacing between values counted as round; all percentages unchanged.",
-  "F155": "fixed: segment 205 now says \"khi gộp mọi ngày\" (pooled days) and \"những ngày giá ít biến động\" (calm days = low price movement), and \"các mốc tròn theo bitcoin gần nhau hơn\" for the finer step."
+  "F155": "fixed: segment 205 now says \"khi gộp mọi ngày\" (pooled days) and \"những ngày giá ít biến động\" (calm days = low price movement), and \"các mốc tròn theo bitcoin gần nhau hơn\" for the finer step.",
+  "F156": "fixed: wording changed on this page and wherever the same line appears",
+  "F157": "fixed: wording changed on this page and wherever the same line appears",
+  "F158": "fixed: wording changed on this page and wherever the same line appears",
+  "F159": "fixed: wording changed on this page and wherever the same line appears",
+  "F160": "fixed: wording changed on this page and wherever the same line appears",
+  "F161": "fixed: wording changed on this page and wherever the same line appears",
+  "F162": "fixed: wording changed on this page and wherever the same line appears",
+  "F163": "fixed: wording changed on this page and wherever the same line appears",
+  "F164": "fixed: wording changed on this page and wherever the same line appears",
+  "F165": "fixed: wording changed on this page and wherever the same line appears"
  },
  "carried_over": [
   {
@@ -1540,7 +1630,50 @@
     195
    ],
    "reason": "fixes for findings of the Dec 28, 2026 review of changed lines collected on PR 1413 (one review round)",
-   "numbers_kept": true
+   "numbers_kept": true,
+   "delta_reviewed": "2026-12-29"
+  },
+  {
+   "from_translation_sha256": "47d3f3ddd76aaba72c4f560a262490683d7269372d9775e3615df938e8e0da91",
+   "date": "2026-12-29",
+   "segments": 14,
+   "delta": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    22,
+    23,
+    25,
+    26,
+    106,
+    215
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "b6e1fd7243846a0644333e74806191c74bf2018ad9c782ac511855ab6e00f45f",
+   "date": "2026-12-30",
+   "segments": 10,
+   "delta": [
+    34,
+    35,
+    36,
+    37,
+    39,
+    40,
+    42,
+    43,
+    45,
+    126
+   ],
+   "reason": "review findings on the release 13 lines answered"
   }
  ],
  "read_segments": [
@@ -1555,6 +1688,26 @@
   "b88a3dbf3f14",
   "2d0d56563cbc",
   "0897a7635270",
+  "214d33bfd8d0",
+  "e6d2f081f953",
+  "8dddd5a9e782",
+  "231530264cfa",
+  "4d5a591ba211",
+  "953f853c5c8f",
+  "c480c73a92c8",
+  "12ebf3e82515",
+  "a53b8ea56009",
+  "70cbbb2ee1f7",
+  "b9d62bc39376",
+  "17b855b43856",
+  "70cbbb2ee1f7",
+  "805bfaccb7bc",
+  "6365d4eaaf6a",
+  "70cbbb2ee1f7",
+  "78cf8d1a0cc0",
+  "38ea3c931c35",
+  "69f430c5cd27",
+  "fb089f2dfd59",
   "72dddc5b57d7",
   "b7ed17cfff95",
   "a68d56908106",
@@ -2054,6 +2207,42 @@
     "F153",
     "F154",
     "F155"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    22,
+    23,
+    25,
+    26,
+    106,
+    215
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14317,
+   "tokens_out": 5502,
+   "cost_usd": 0.0418,
+   "verdict": "Only after the fixes below. The translation needs to distinguish receipts that recur at one Bitcoin address from amounts that match, and to make clear that the reported excesses are relative to what chance alone would be expected to produce.",
+   "findings": [
+    "F156",
+    "F157",
+    "F158",
+    "F159",
+    "F160",
+    "F161",
+    "F162",
+    "F163",
+    "F164",
+    "F165"
    ]
   }
  ]

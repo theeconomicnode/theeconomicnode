@@ -175,5 +175,117 @@ class QuestionLineFloor(unittest.TestCase):
         self.assertEqual([i['id'] for i in cg.status(items, recs)[1]], ['q-x:ask', 'q-x:page'])
 
 
+def one(kind='post', text='Old coins moved less.', id_='a'): return {'id': id_, 'kind': kind, 'text': text, 'intended_meaning': 'm', 'sha256': si.sha(text)}
+
+
+class NewRule(unittest.TestCase):
+    """Founder, Dec 30, 2026 (reader simulation audit): the grader decides misreads, audiences are never mixed, a broken run gives no record."""
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(); self.t = self.tmp.name; self.addCleanup(self.tmp.cleanup)
+
+    def write(self, name, obj):
+        with open(os.path.join(self.t, name), 'w') as f: json.dump(obj, f)
+
+    def run_one(self, kind='post', grade=None, read=None, reads=None, grades=None, regrade=True):
+        """grade / read: {reader number: changed fields}."""
+        si.briefs([one(kind)], self.t)
+        rs = [dict({'reader': f'R{i}', 'item': 'Q1', 'say_back': 's', 'guessed': False, 'stop_phrase': '', 'would_misread': False}, **(read or {}).get(i, {})) for i in range(1, 7)]
+        gs = [dict({'reader': f'R{i}', 'item': 'Q1', 'grade': 'correct', 'misread': False, 'misread_words': ''}, **(grade or {}).get(i, {})) for i in range(1, 7)]
+        self.write('out_batch_001.json', reads(rs) if reads else rs)
+        with contextlib.redirect_stdout(io.StringIO()): self.graded = st.write_graders(self.t)
+        self.write('grade_out_batch_001.json', grades(gs) if grades else gs)
+        if not regrade: self.write('out_batch_001.json', [dict(rs[0], say_back='changed')] + rs[1:])
+        rec, pr = st.tabulate(self.t, '2026-12-30')
+        return next(iter(rec.values()), None), pr
+
+    def test_the_grader_decides_a_misread_and_the_reader_flag_is_a_hint(self):
+        r, pr = self.run_one(read={1: {'would_misread': True}})
+        self.assertEqual((r['level'], r['would_misread'], r['reader_flags'], pr), ('pass', 0, 1, []))
+
+    def test_a_correct_say_back_with_a_false_belief_is_not_a_pass(self):
+        r, _ = self.run_one(grade={1: {'misread': True, 'misread_words': 'people waited'}})
+        self.assertEqual((r['level'], r['readers_ok'], r['would_misread'], r['misread_words']), ('fail', 5, 1, ['people waited']))
+
+    def test_a_lucky_guess_does_not_count(self):
+        r, _ = self.run_one(grade={1: {'grade': 'guess'}, 2: {'grade': 'guess'}}, read={1: {'guessed': True}})
+        self.assertEqual(r['readers_ok'], 4)
+        with open(os.path.join(self.t, 'grade_batch_001.txt')) as f: self.assertIn('R1 (guess): s', f.read())
+
+    def test_broken_runs_give_no_record(self):
+        cases = [dict(reads=lambda r: r[:5]), dict(reads=lambda r: r + [r[0]]), dict(reads=lambda r: [dict(r[0], would_misread='no')] + r[1:]),
+                 dict(reads=lambda r: [dict(r[0], reader='R9')] + r[1:]), dict(reads=lambda r: [dict(r[0], say_back=' ')] + r[1:]),
+                 dict(grades=lambda g: g[:5]), dict(grades=lambda g: [dict(g[0], grade='great')] + g[1:]), dict(grades=lambda g: g + [g[0]]),
+                 dict(grades=lambda g: [dict(g[0], misread=True)] + g[1:]), dict(grades=lambda g: {'a': 1}), dict(regrade=False)]
+        for n, c in enumerate(cases):
+            with self.subTest(n), tempfile.TemporaryDirectory() as t:
+                self.t = t; r, pr = self.run_one(**c)
+                self.assertIsNone(r); self.assertTrue(pr and 'again' in pr[0], pr)
+
+    def test_a_used_folder_is_refused(self):
+        si.briefs([one()], self.t)
+        with self.assertRaises(ValueError): si.briefs([one()], self.t)
+
+    def test_audiences_are_never_in_one_brief(self):
+        ps = si.briefs([one('answer_page', 'A page.', 'p'), one('post', 'A post.', 'q')], self.t)
+        self.assertEqual(len(ps), 2)
+        for i, (kind, prof, words) in enumerate((('post', 'newcomer', 'None has ever owned'), ('answer_page', 'little', 'knows a little about Bitcoin')), 1):
+            with open(os.path.join(self.t, f'batch_00{i}_items.json')) as f: self.assertEqual([(x['kind'], x['profile']) for x in json.load(f)], [(kind, prof)])
+            with open(ps[i - 1]) as f: self.assertIn(words, f.read())
+
+    def test_a_record_is_judged_by_the_kind_it_is_used_as(self):
+        r = {'kind': 'chart_caption', 'level': 'defendable', 'passed': False, 'readers_ok': 3, 'n': 6, 'would_misread': 0}
+        self.assertTrue(cg.record_ok(r, 'chart_caption')); self.assertFalse(cg.record_ok(r, 'study_title'))
+        title = {'kind': 'study_title', 'level': 'pass', 'passed': True, 'readers_ok': 5, 'n': 6, 'would_misread': 1}
+        self.assertTrue(cg.record_ok(title, 'study_title')); self.assertFalse(cg.record_ok(title, 'post'))
+        page = {'kind': 'answer_page', 'level': 'pass', 'passed': True, 'readers_ok': 6, 'n': 6, 'would_misread': 0}
+        self.assertFalse(cg.record_ok(page, 'post')); it = one('post')
+        self.assertEqual(cg.status([it], {it['sha256']: page})[0], [it])   # still needs a newcomer reading
+
+    def test_unknown_level_blocks_and_cap_stays(self):
+        self.assertFalse(cg.record_ok({'level': 'great', 'passed': True})); self.assertTrue(cg.record_ok({'level': 'cap', 'passed': False, 'kind': 'post'}, 'post'))
+        self.assertFalse(cg.record_ok(None, 'post'))
+
+    def test_two_kinds_of_the_same_words_keep_both_readings(self):
+        new = lambda kind, lv, ok, mis=0: {'id': kind, 'kind': kind, 'level': lv, 'passed': lv == 'pass', 'readers_ok': ok, 'n': 6, 'would_misread': mis}
+        self.assertEqual(st.merge(None, new('post', 'fail', 0))['level'], 'fail'); self.assertEqual(st.merge(new('post', 'pass', 6), new('post', 'fail', 2))['readers_ok'], 6)
+        r = st.merge(new('post', 'pass', 6), new('study_reader_question', 'pass', 5, 1)); self.assertTrue(cg.record_ok(r, 'post')); self.assertTrue(cg.record_ok(r, 'study_reader_question'))
+        for a, b in ((new('answer_page', 'pass', 6), new('post', 'pass', 5)), (new('post', 'fail', 4, 1), new('answer_page', 'pass', 6))):
+            r = st.merge(a, b); self.assertEqual((cg.level_for(r, a['kind']), cg.level_for(r, b['kind'])), (a['level'], b['level']))
+        r = st.merge(new('study_finding', 'pass', 6), dict(new('email_text', 'fail', 3)))          # a noisy second read
+        self.assertTrue(cg.record_ok(r, 'study_finding')); self.assertTrue(cg.record_ok(r, 'email_text'))
+        r = st.merge(new('chart_caption', 'defendable', 3), new('study_title', 'pass', 6))
+        self.assertEqual((cg.level_for(r, 'chart_caption'), cg.level_for(r, 'study_title')), ('defendable', 'pass'))
+
+    def test_old_grades_never_count_for_new_answers(self):
+        self.run_one(regrade=False)
+        with contextlib.redirect_stdout(io.StringIO()): self.assertEqual(st.write_graders(self.t), ['batch_001'])
+        rec, pr = st.tabulate(self.t); self.assertEqual(rec, {}); self.assertIn('not graded yet', pr[0])
+
+    def test_one_cut_off_file_does_not_stop_the_other_batches(self):
+        si.briefs([one('answer_page', 'A page.', 'p'), one('post', 'A post.', 'q')], self.t)
+        good = [{'reader': f'R{i}', 'item': 'Q1', 'say_back': 's', 'guessed': False, 'stop_phrase': '', 'would_misread': False} for i in range(1, 7)]
+        with open(os.path.join(self.t, 'out_batch_001.json'), 'w') as f: f.write('[{"reader"')
+        self.write('out_batch_002.json', good)
+        with contextlib.redirect_stdout(io.StringIO()) as o: self.assertEqual(st.write_graders(self.t), ['batch_002'])
+        self.assertIn('RUN AGAIN batch_001', o.getvalue())
+
+    def test_variants_prefer_the_simpler_wording_at_the_same_level(self):
+        import variants as va
+        a, b = 'Coins moved less often.', 'Considerably diminished circulation characterised older coins.'
+        rec = lambda ok: {'kind': 'post', 'level': 'pass', 'passed': True, 'readers_ok': ok, 'n': 6, 'would_misread': 0}
+        spec = [{'id': 'x', 'kind': 'post', 'variants': [b, a]}]
+        self.assertEqual(va.choose(spec, {si.sha(a): rec(5), si.sha(b): rec(6)})[0]['chosen'], a)
+        bad = dict(rec(5), level='borderline', would_misread=1); fine = dict(rec(4), level='borderline')
+        self.assertEqual(va.choose(spec, {si.sha(a): bad, si.sha(b): fine})[0]['chosen'], b)          # nobody misread it
+        self.assertEqual(va.choose(spec, {si.sha(a): dict(rec(0), level='fail'), si.sha(b): dict(rec(4), level='cap')})[0]['level'], 'cap')
+        with self.assertRaises(ValueError): va.build([dict(spec[0], variants=[a] * 5)], self.t)
+
+    def test_bitcoin_words_are_advice_for_readers_who_know_a_little(self):
+        import newcomer_precheck as n
+        t = 'A payment with six confirmations is hard to undo.'
+        self.assertTrue(any('jargon' in p for p in n.problems(t, 'post'))); self.assertEqual(n.problems(t, 'answer_page'), []); self.assertTrue(n.advice(t, 'answer_page'))
+        self.assertTrue(n.problems('The placebo gave a null result.', 'answer_page')); self.assertEqual(n.advice('The placebo gave a null result.', 'answer_page'), [])
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -1,0 +1,59 @@
+{
+ "post": "2026-12-31-bitcoins-old-format-held-on-as-its-transactions-grew-rarer-video",
+ "post_sha256": "52792349e1f10593c109ce3061ed8c16e976abe39da3d5b1f1d3ebe9decabdee",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-27",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "29eb03db46ea856c12a89a3e16129636774e5fbf071479aa8538dbad005bad45",
+ "source_sent": true,
+ "reviewed_with": 2,
+ "cost_usd": 0.015,
+ "usage": {
+  "prompt_tokens": 28168,
+  "completion_tokens": 6361,
+  "total_tokens": 34529,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 9583,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5620,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "No critical findings. The platform text and video title need more context for a reader seeing them alone.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "bluesky part 1; x part 1",
+   "problem": "“In the years we tested” does not tell a standalone reader when the 19-in-20 finding applies.",
+   "fix": "Replace the finding sentence with: “In 2020, 95.2% of transactions from old-style addresses (the original kind of Bitcoin address) sent their change back to one.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "youtube part 1",
+   "problem": "“In the years we tested” does not tell a standalone reader when the 19-in-20 finding applies.",
+   "fix": "Replace the finding sentence with: “In 2020, 95.2% of transactions from old-style addresses (the original kind) sent their change back to one.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 8,
+   "where": "video title",
+   "problem": "“Bitcoin's old format” does not tell a cold reader that the title concerns an address style.",
+   "fix": "“In charts: Where did transactions from Bitcoin's original address style send change?”"
+  }
+ ],
+ "could_not_verify": [
+  "The actual narration and chart images were not supplied, so their wording, source lines, units and date labels cannot be checked from the alt text alone."
+ ],
+ "responses": {}
+}

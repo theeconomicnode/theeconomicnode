@@ -1,0 +1,387 @@
+{
+ "what": "audit_prevout_f96.py: post-run audit of missing previous-output data in the F96 held-out day parts (founder, Dec 20,\n2026, v4 review item 3). Changes no result; reads the day parts the frozen run already read and counts, per era and BTC\nband, the held-out inputs whose previous output carried no script type (key type \"None\", which is how scan_f95_f96.py\nrecords an input whose prevout was missing: value 0, band \"<0.01\", arrangement \"other\"), and the inputs under keys whose summed value is 0 (a lower count of zero-value inputs).\nReports these for single-input spends (the primary population) and for all inputs, plus the primary H1 point ratio\nrecomputed with the untyped inputs left out of every band's denominator (a bound on their effect; decides nothing).",
+ "zero_value_keys_note": "inputs under keys whose summed value is 0; the parts do not count zero-value inputs one by one, so a typed zero-value input that shares a key with a non-zero one is not counted",
+ "range": [
+  "2013-01-01",
+  "2025-12-17"
+ ],
+ "days_read": 4734,
+ "eras": {
+  "2013-16": {
+   "single_input": {
+    "<0.01": {
+     "inputs": 9227128,
+     "untyped": 0,
+     "zero_value_keys": 28864,
+     "numerator": 730882,
+     "untyped_share": 0.0
+    },
+    "0.01-0.1": {
+     "inputs": 27330805,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 1920385,
+     "untyped_share": 0.0
+    },
+    "0.1-1": {
+     "inputs": 34648608,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 4359511,
+     "untyped_share": 0.0
+    },
+    "1-10": {
+     "inputs": 24849187,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 5065036,
+     "untyped_share": 0.0
+    },
+    "10-100": {
+     "inputs": 11416058,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 1961158,
+     "untyped_share": 0.0
+    },
+    "100+": {
+     "inputs": 3209946,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 248974,
+     "untyped_share": 0.0
+    }
+   },
+   "all_inputs": {
+    "<0.01": {
+     "inputs": 145906505,
+     "untyped": 0,
+     "zero_value_keys": 219159,
+     "numerator": 10511201,
+     "untyped_share": 0.0
+    },
+    "0.01-0.1": {
+     "inputs": 124871794,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 8064305,
+     "untyped_share": 0.0
+    },
+    "0.1-1": {
+     "inputs": 98060279,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 9055874,
+     "untyped_share": 0.0
+    },
+    "1-10": {
+     "inputs": 51628508,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 6971290,
+     "untyped_share": 0.0
+    },
+    "10-100": {
+     "inputs": 17945559,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 2512712,
+     "untyped_share": 0.0
+    },
+    "100+": {
+     "inputs": 3681907,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 343714,
+     "untyped_share": 0.0
+    }
+   },
+   "primary_h1_ratio": {
+    "as_run": 1.5884416467521627,
+    "untyped_left_out": 1.5884416467521627
+   }
+  },
+  "2017-19": {
+   "single_input": {
+    "<0.01": {
+     "inputs": 58098156,
+     "untyped": 0,
+     "zero_value_keys": 1,
+     "numerator": 2884153,
+     "untyped_share": 0.0
+    },
+    "0.01-0.1": {
+     "inputs": 68810549,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 6662677,
+     "untyped_share": 0.0
+    },
+    "0.1-1": {
+     "inputs": 55676348,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 11683341,
+     "untyped_share": 0.0
+    },
+    "1-10": {
+     "inputs": 32510172,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 7240954,
+     "untyped_share": 0.0
+    },
+    "10-100": {
+     "inputs": 14593195,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 1944155,
+     "untyped_share": 0.0
+    },
+    "100+": {
+     "inputs": 2372125,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 504102,
+     "untyped_share": 0.0
+    }
+   },
+   "all_inputs": {
+    "<0.01": {
+     "inputs": 308515983,
+     "untyped": 0,
+     "zero_value_keys": 1,
+     "numerator": 35507932,
+     "untyped_share": 0.0
+    },
+    "0.01-0.1": {
+     "inputs": 224450748,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 31589885,
+     "untyped_share": 0.0
+    },
+    "0.1-1": {
+     "inputs": 118735775,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 25114194,
+     "untyped_share": 0.0
+    },
+    "1-10": {
+     "inputs": 50655690,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 11371404,
+     "untyped_share": 0.0
+    },
+    "10-100": {
+     "inputs": 18030887,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 2825697,
+     "untyped_share": 0.0
+    },
+    "100+": {
+     "inputs": 2779205,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 629338,
+     "untyped_share": 0.0
+    }
+   },
+   "primary_h1_ratio": {
+    "as_run": 4.227079004540632,
+    "untyped_left_out": 4.227079004540632
+   }
+  },
+  "2020-22": {
+   "single_input": {
+    "<0.01": {
+     "inputs": 80974493,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 3320471,
+     "untyped_share": 0.0
+    },
+    "0.01-0.1": {
+     "inputs": 67950101,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 6152518,
+     "untyped_share": 0.0
+    },
+    "0.1-1": {
+     "inputs": 42359309,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 10038420,
+     "untyped_share": 0.0
+    },
+    "1-10": {
+     "inputs": 24134286,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 5895213,
+     "untyped_share": 0.0
+    },
+    "10-100": {
+     "inputs": 7031870,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 1040723,
+     "untyped_share": 0.0
+    },
+    "100+": {
+     "inputs": 1479931,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 104007,
+     "untyped_share": 0.0
+    }
+   },
+   "all_inputs": {
+    "<0.01": {
+     "inputs": 535478192,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 56938621,
+     "untyped_share": 0.0
+    },
+    "0.01-0.1": {
+     "inputs": 218335683,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 27544416,
+     "untyped_share": 0.0
+    },
+    "0.1-1": {
+     "inputs": 84429123,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 17119655,
+     "untyped_share": 0.0
+    },
+    "1-10": {
+     "inputs": 34241321,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 7908525,
+     "untyped_share": 0.0
+    },
+    "10-100": {
+     "inputs": 9323920,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 1566589,
+     "untyped_share": 0.0
+    },
+    "100+": {
+     "inputs": 1873825,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 190912,
+     "untyped_share": 0.0
+    }
+   },
+   "primary_h1_ratio": {
+    "as_run": 5.779164296386247,
+    "untyped_left_out": 5.779164296386247
+   }
+  },
+  "2023-25": {
+   "single_input": {
+    "<0.01": {
+     "inputs": 303607620,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 1426681,
+     "untyped_share": 0.0
+    },
+    "0.01-0.1": {
+     "inputs": 55419452,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 2512722,
+     "untyped_share": 0.0
+    },
+    "0.1-1": {
+     "inputs": 27231524,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 3027638,
+     "untyped_share": 0.0
+    },
+    "1-10": {
+     "inputs": 15658309,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 1668585,
+     "untyped_share": 0.0
+    },
+    "10-100": {
+     "inputs": 4600131,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 423513,
+     "untyped_share": 0.0
+    },
+    "100+": {
+     "inputs": 876570,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 76638,
+     "untyped_share": 0.0
+    }
+   },
+   "all_inputs": {
+    "<0.01": {
+     "inputs": 884982258,
+     "untyped": 0,
+     "zero_value_keys": 114,
+     "numerator": 31604024,
+     "untyped_share": 0.0
+    },
+    "0.01-0.1": {
+     "inputs": 144428376,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 10760745,
+     "untyped_share": 0.0
+    },
+    "0.1-1": {
+     "inputs": 49640973,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 5244042,
+     "untyped_share": 0.0
+    },
+    "1-10": {
+     "inputs": 21975067,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 2690440,
+     "untyped_share": 0.0
+    },
+    "10-100": {
+     "inputs": 6497456,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 780567,
+     "untyped_share": 0.0
+    },
+    "100+": {
+     "inputs": 1225033,
+     "untyped": 0,
+     "zero_value_keys": 0,
+     "numerator": 138111,
+     "untyped_share": 0.0
+    }
+   },
+   "primary_h1_ratio": {
+    "as_run": 23.66016615610224,
+    "untyped_left_out": 23.66016615610224
+   }
+  }
+ }
+}

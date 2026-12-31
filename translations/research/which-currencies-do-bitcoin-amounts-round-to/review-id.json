@@ -1,8 +1,8 @@
 {
  "page": "/research/which-currencies-do-bitcoin-amounts-round-to/",
  "lang": "id",
- "translation_sha256": "61aca6117451c679a886bbc175f355366fa9acb6a2b5ded295b3ed246bb7197d",
- "source_sha256": "f6b679ea8b390c8204268e84404d2d977fefd121cce0e08fe8463ef1834bc55e",
+ "translation_sha256": "1629d256b4b1ffff2dccf6c832d2e6007aee32560dd31384b41303f7cbee6c4b",
+ "source_sha256": "ec6216933d79878d4d11f0b42579389eb160eb599483db702611c2674406564e",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -869,6 +869,14 @@
    "problem": "“Sejalan dengan sebagian jumlah yang ditetapkan dalam dolar” can take dollar denomination as a fact. The English says the pattern fits that explanation, and the record cannot distinguish whether the sender or the software set the unit.",
    "fix": "“Pola itu sejalan dengan kemungkinan bahwa sebagian jumlah ditetapkan dalam dolar, baik oleh pengirim maupun oleh perangkat lunak. Catatan publik Bitcoin tidak dapat menunjukkan mana di antara keduanya yang menetapkan satuan itu.”",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F118",
+   "severity": "major",
+   "segment": 103,
+   "problem": "“Apakah nilai dolar AS-nya cocok?” can read as a question about the value of the US dollar itself rather than whether the two amounts of bitcoin received had the same value in dollars. It also changes “dolar” to “dolar AS” where the English uses the same term as in segment 102.",
+   "fix": "[Satu alamat menerima bitcoin dua kali: apakah kedua jumlah bitcoin yang diterima itu bernilai sama dalam dolar?]",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -993,7 +1001,8 @@
   "F93": "fixed: the line now reads \"Analisis konfirmasi dijalankan sekali pada 99% di luar sampel penemuan\"",
   "F94": "fixed: \"Red team AI\" changed to \"Tim merah (red team) AI\", the glossary term",
   "F95": "fixed: the measure name now matches the measures page: \"setelah dikurangi kebetulan (memperhitungkan penutup)\"",
-  "F96": "fixed: now \"meskipun situs ini tidak lagi tersedia\""
+  "F96": "fixed: now \"meskipun situs ini tidak lagi tersedia\"",
+  "F118": "fixed: wording changed on this page and wherever the same line appears"
  },
  "carried_over": [
   {
@@ -1068,12 +1077,33 @@
     27,
     39,
     66,
-    311,
     312,
-    334,
-    368
+    313,
+    335,
+    369
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  },
+  {
+   "from_translation_sha256": "61aca6117451c679a886bbc175f355366fa9acb6a2b5ded295b3ed246bb7197d",
+   "date": "2026-12-29",
+   "segments": 1,
+   "delta": [
+    103
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "efc54024bbb54d5d0fa226ada11e113794896fdb9f5460db13012c3ddd538e67",
+   "date": "2026-12-30",
+   "segments": 1,
+   "delta": [
+    103
+   ],
+   "reason": "review findings on the release 13 lines answered",
    "numbers_kept": true
   }
  ],
@@ -1180,6 +1210,7 @@
   "fe396c7b4b84",
   "88f7a1cd370d",
   "2a8a349997e1",
+  "a25400d02fb3",
   "b2d3eb65ba78",
   "3aef9222b8ad",
   "735c940c9230",
@@ -1562,6 +1593,20 @@
     "F115",
     "F116",
     "F117"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    103
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11517,
+   "tokens_out": 647,
+   "cost_usd": 0.0148,
+   "verdict": "Only after the fix below. The translated title should make clear that it compares the dollar values of the two bitcoin receipts.",
+   "findings": [
+    "F118"
    ]
   }
  ]

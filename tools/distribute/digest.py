@@ -29,7 +29,7 @@ Layout (founder, December 20, 2026, after the simulated-reader test of the email
 audits/notes-email-journey-audit-2026-12-20.md): the subject is the lead study's reader question, not a count; with two
 or more studies a short menu of their questions opens the email; studies run in reader-appeal order where
 distribution/digest-order.txt lists them (one slug a line, most appealing first), newest first otherwise, because
-subscribers read fewer than two items; "What this means for you" is the first sentence of the study's for_you field,
+subscribers read fewer than two items; "Why it matters" is the study's why_it_matters line, else the first sentence of its for_you field when that stands alone,
 with why_it_matters as the fallback; a chart caption that is only a chart title is dropped; the footer says where the
 data, method and citation are, points newcomers to Start here and the glossary, and repeats the Monday promise
 (EMAIL_PROMISE, one sentence shared with the sign-up box and the welcome email).
@@ -112,11 +112,24 @@ def study_email_warnings(sj):
     return W
 
 
+# A sentence that only announces what the next ones say ("two things set the fee."): complete grammar, half a thought.
+ANNOUNCES_RE = re.compile(r'\b(?:one|two|three|four|five|a few|several|these|the following) (?:\w+ )?'
+                          r'(?:things?|reasons?|points?|questions?|ways?|steps?|facts?)(?: [\w\']+){0,4}[.:]$|:$', re.I)
+
+
 def for_you_line(sj):
-    """The first sentence of the study's "What this means for you" text, when it is plain; else None."""
+    """The first sentence of the study's "What this means for you" text, when it is plain and does not lean on the
+    sentences after it; else None. Used only when the study's why_it_matters line cannot be (compose)."""
     ss = sentences(sj.get('for_you'))
-    # A very short first piece is a cut at an abbreviation ("In the U.S."), not a sentence: use the fallback instead.
-    return ss[0] if ss and len(ss[0].split()) >= 6 and not plain_errors(ss[0]) else None
+    # A very short first piece is a cut at an abbreviation ("In the U.S."), not a sentence.
+    return (ss[0] if ss and len(ss[0].split()) >= 6 and not plain_errors(ss[0]) and not ANNOUNCES_RE.search(ss[0]) else None)
+
+
+def limit_line(text):
+    """The study's published limit under its label. Some studies publish it as the end of the page's own line ("who owns the
+    small coins, or who bore the fees."): then the label opens the sentence, so the email shows a whole thought. The
+    published words themselves never change."""
+    return f'**This study doesn\'t show** {text}' if text[:1].islower() else f"**What it doesn't show.** {text}"
 
 
 SITE_JSON = os.path.join(q.ROOT, 'site.json')
@@ -125,14 +138,29 @@ REPLY_LINE = ('Our studies can start with your question. If something about mone
 SIGN_OFF = ['Thanks for reading,', 'The editor, The Economic Node']
 
 
+# Reasons that name a kind of change, not a mistake: "Error corrected." tells a reader nothing (founder, Dec 30, 2026).
+GENERIC_WHY_RE = re.compile(r'^(?:errors? corrected|wording\b.* brought in line|accuracy|editorial|new information|pre-publication|'
+                            r'first publication|disclosure|corrections?\b)', re.I)
+
+
+def corrected(sj, published):
+    """True when the study's record holds a correction made after it came out on `published` (ISO day): the email then
+    links to that record. On the day itself only an entry listed after "First published" counts."""
+    log = sj.get('changelog') or []
+    first = next((k for k, c in enumerate(log) if (c.get('text') or '').lower().startswith('first published')), None)
+    return any(c.get('type') == 'correction' and ((c.get('date') or '') > published
+               or (c.get('date') == published and first is not None and k > first)) for k, c in enumerate(log))
+
+
 def got_wrong(sj):
     """One plain sentence from the study's own corrections record (study.json changelog, type "correction"), or None.
-    Read from the record only, never written for the email: the newest correction whose reason (or text) is plain,
-    one sentence and short enough. Most records are technical, so the line is usually absent."""
+    Read from the record only, never written for the email: the newest correction whose reason (or text) says what was
+    wrong, is plain, one sentence and short enough. Most records are technical, so the line is usually absent; the link
+    to the study's corrections (corrected) is there either way."""
     for c in sorted((c for c in (sj.get('changelog') or []) if c.get('type') == 'correction'), key=lambda c: c.get('date') or '', reverse=True):
         for f in ('why', 'text'):
             t = re.sub(r'\s+', ' ', c.get(f) or '').strip()
-            if t and len(t.split()) <= 30 and len(sentences(t)) == 1 and not plain_errors(t):
+            if t and not GENERIC_WHY_RE.search(t) and len(t.split()) <= 30 and len(sentences(t)) == 1 and not plain_errors(t):
                 return t
     return None
 
@@ -214,7 +242,7 @@ def publications(root=None):
                     'date': s['date'], 'version': s.get('version') or sj.get('version'), 'url': url,
                     'file': os.path.join('studies', s['slug']), 'slug': s['slug'], 'question': sj.get('reader_question'),
                     'for_you': for_you_line(sj),
-                    'got_wrong': got_wrong(sj) if kind == 'study' else None,
+                    'got_wrong': got_wrong(sj) if kind == 'study' else None, 'corrected': kind == 'study' and corrected(sj, s['date']),
                     'short_answer': sj.get('short_answer') or s.get('summary'),
                     'finding': sj.get('finding_sentence'), 'why': sj.get('why_it_matters'),
                     'limitation': sj.get('does_not_show') or (sj.get('limitations') or [None])[0],
@@ -268,14 +296,19 @@ def compose(items, today, next_q=None, email=False):
                 cap = it['chart'].get('caption')
                 if plain(cap) and not repeats(cap, finding) and not title_only(cap):
                     L += [f'*{cap}*', '']
-            if it.get('for_you'):
-                L += [f'**What this means for you.** {it["for_you"]}', '']
-            elif plain(it.get('why')):
+            # Whole, standalone thoughts only (founder, Dec 30, 2026): the study's one-line "why it matters" was written to
+            # stand alone; the first sentence of the longer "what this means for you" text often was not.
+            # One that only says the finding again gives way to it.
+            if plain(it.get('why')) and not (it.get('for_you') and repeats(it['why'], finding)):
                 L += [f'**Why it matters.** {it["why"]}', '']
+            elif it.get('for_you'):
+                L += [f'**What this means for you.** {it["for_you"]}', '']
             if plain(it.get('limitation')):
-                L += [f"**What it doesn't show.** {it['limitation']}", '']
+                L += [limit_line(it['limitation']), '']
             if email and it.get('got_wrong'):
                 L += [f'**What we got wrong along the way.** {it["got_wrong"]}', '']
+            if email and it.get('corrected'):
+                L += [f'We have corrected this study since it first came out. [What changed, and why]({SITE}/corrections/#{it["slug"]})', '']
         L += [f'[Read the {LABEL.get(it["kind"], "page").split(" (")[0].lower()}]({it["url"]})', '']
     if email:
         # Warmth and return levers (founder approval, December 20, 2026): next Monday's question, a reply path that is

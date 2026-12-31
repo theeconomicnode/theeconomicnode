@@ -58,7 +58,9 @@ def resolve(e, d, fz):
         when = r['stamp_vs_run']
         bt = us_date(r['block_time_utc'])
         if when == 'before':
-            backing = 'Stamped on Bitcoin (block {:,}, {}) before the run.'.format(block, bt)
+            backing = s.get('stamped_what', 'Stamped') + ' on Bitcoin (block {:,}, {}) before the run.'.format(block, bt)
+        elif when == 'unknown':
+            backing = 'Our own record. The Bitcoin stamp (block {:,}, {}) came before the test was scored but after data collection had begun, so we do not count it as stamped before the run.'.format(block, bt)
         else:
             backing = 'Our own record. The Bitcoin stamp (block {:,}, {}) came after the run.'.format(block, bt)
     else:
@@ -95,13 +97,24 @@ DATA_TAGS = {
 }
 
 
+PART_LABELS = {
+    'followup': 'second test, after the first result',
+    'fresh_followup': 'third test, on new data',
+}
+
+
+def part_label(r, first):
+    """Short label that tells apart two frozen files of the same study."""
+    return PART_LABELS.get(r['data'], 'first test' if first else 'another test')
+
+
 def kind(r):
     """Exclusive test kinds for the split of the counts (no percentages)."""
-    if r['when'] == 'unverified':
-        return 'unverified'
+    if r['when'] == 'unknown':
+        return 'unknown'
     if r['when'] != 'before':
         return 'late'
-    return {'fresh': 'fresh', 'holdout': 'holdout'}.get(r['data'], 'explored')
+    return {'fresh': 'fresh', 'holdout': 'holdout', 'mixed': 'mixed'}.get(r['data'], 'explored')
 
 
 def build():
@@ -126,8 +139,9 @@ def build():
     KINDS = [('fresh', 'Stamped before the run, on data we had not examined'),
              ('holdout', 'Stamped before the run, chosen after exploring part of the data and scored on a separate part'),
              ('explored', 'Stamped before the run, but on data we had already explored (a second scan of the same data)'),
-             ('unverified', 'Chosen after exploring a 1% sample and scored on the full history, that sample included; the stamps are reported as before the run finished, not yet checked against its start'),
-             ('late', 'Frozen in our own record, with the Bitcoin stamp after the run')]
+             ('mixed', 'Protocol stamped before the run, chosen after exploring a 1% sample and scored on the full history, that sample included'),
+             ('late', 'Frozen in our own record, with the Bitcoin stamp after the run'),
+             ('unknown', 'Frozen in our own record, with a Bitcoin stamp made before the scoring but after data collection had begun')]
     p.append('<ul>')
     for k, label in KINDS:
         c = collections_count([r for r in rs if kind(r) == k])
@@ -137,7 +151,7 @@ def build():
     p.append('<h2>How to read this</h2><ul>')
     p.append('<li><b>What counts.</b> A frozen file is a copy we set aside, with a fingerprint, before the test is run. We list the scored expectations: each hypothesis a frozen file gave its own scoring rule and that one of our published studies reports as a verdict. That includes ones that repeat earlier work (the first test in the currencies study) and ones that probe a side question (removing the very largest coins). We do not turn measurement choices, checks or sensitivity runs into predictions after the fact; the list at the end shows what we left out, study by study.</li>')
     p.append('<li><b>Hits and misses look the same.</b> Every line has the same layout.</li>')
-    p.append('<li><b>Three things to look for under each heading.</b> (1) <em>Data we had not examined:</em> our team had not examined the observations used for the test when the file was frozen. (2) <em>Data we had already explored:</em> we had looked at these data first, so the expectation was written after exploratory work and is a weaker test. Some tests were chosen after exploring one part of the history and scored on a separate part; the heading says so. (3) <em>Stamp after the run:</em> a Bitcoin stamp (a fingerprint of the file, recorded in the public Bitcoin record; the file itself is not stored there) lets anyone verify that this exact file matches a commitment included in the cited block. It does not show when we first looked at the data or when we ran the test. We call a stamp "before" or "after" the run by comparing the time of the block that holds it with the time of the first scoring run we recorded; the stamp itself does not prove when that run started. Where the stamp came after the run, the date rests on our own record, and the heading says so.</li>')
+    p.append('<li><b>Three things to look for under each heading.</b> (1) <em>Data we had not examined:</em> our team had not examined the observations used for the test when the file was frozen. (2) <em>Data we had already explored:</em> we had looked at these data first, so the expectation was written after exploratory work and is a weaker test. Some tests were chosen after exploring one part of the history and scored on a separate part; the heading says so. (3) <em>Stamp after the run:</em> a Bitcoin stamp (a fingerprint of the file, recorded in the public Bitcoin record; the file itself is not stored there) lets anyone verify that this exact file matches a commitment included in the cited block. It does not show when we first looked at the data or when we ran the test. We call a stamp "before" or "after" the run by comparing the time of the block that holds it with the time of the first scoring run we recorded; the stamp itself does not prove when that run started. Where the stamp came after the run, the date rests on our own record, and the heading says so. Where we did not record when the run started, we call the order not established.</li>')
     p.append('<li><b>Rule fixed before the scoring run.</b> Each rule was written into the frozen file before the run that scored it. For some, we had already seen an earlier result: those headings say so.</li>')
     p.append('<li><b>Likely range.</b> Every measured number is an estimate. Its likely range is the band of values the data leave plausible for that estimate. It is not the spread of individual cases. A narrow range means a firmer estimate.</li>')
     p.append('<li><b>Not settled</b> means our rule was not met either way. We do not round it up or down.</li>')
@@ -170,7 +184,10 @@ def build():
         while aid in used:
             aid += '-b'
         used.add(aid)
-        p.append('<h3 id="{}"><a href="/research/{}/">{}</a></h3>'.format(aid, r0['study'], esc(r0['title'])))
+        multi = sum(1 for kk, _ in groups if kk[0] == r0['study']) > 1
+        first = all(kk[0] != r0['study'] for kk, _ in groups[:i])
+        tail = ' <small>({}, {})</small>'.format(esc(part_label(r0, first)), esc(us_date(r0['frozen']))) if multi else ''
+        p.append('<h3 id="{}"><a href="/research/{}/">{}</a>{}</h3>'.format(aid, r0['study'], esc(r0['title']), tail))
         p.append('<p><small>Frozen {}. {} {}</small></p>'.format(esc(us_date(r0['frozen'])), esc(r0['backing']), esc(DATA_TAGS[r0['data']])))
         p.append('<ul class="tr-list">')
         for r in g:
@@ -180,8 +197,18 @@ def build():
         if r0['study'] in ns and last_group[r0['study']] == i:
             p.append('<p><small>{}</small></p>'.format(esc(ns[r0['study']]['text'])))
     p.append('<h2>Notes on the dates</h2><dl class="topics">')
+    by_study, order = {}, []
     for r in notes:
-        p.append('<dt><a href="/research/{}/">{}</a></dt><dd>{}</dd>'.format(r['study'], esc(r['title']), esc(r['note'])))
+        if r['study'] not in by_study:
+            by_study[r['study']] = []
+            order.append(r['study'])
+        by_study[r['study']].append(r)
+    for sl in order:
+        g = by_study[sl]
+        p.append('<dt><a href="/research/{}/">{}</a></dt>'.format(sl, esc(g[0]['title'])))
+        for j, r in enumerate(g):
+            lead = '<b>{}.</b> '.format(esc(part_label(r, j == 0).capitalize())) if len(g) > 1 else ''
+            p.append('<dd>{}{}</dd>'.format(lead, esc(r['note'])))
     p.append('</dl>')
     p.append('<h2>What we leave out</h2><ul>')
     for k in d['excluded_kinds']:

@@ -476,7 +476,10 @@ def x(post, parts):
     import requests
     h = {'Authorization': f'Bearer {x_access_token()}'}
 
+    reply0 = str(post.data.get('x_reply_to') or '') or None    # a follow-up under an already sent X post (its tweet id)
+
     def send(part, prev):
+        prev = prev or reply0
         body = {'text': tag_text(part.get('text', ''), 'x', post.id)}
         if post.data.get('video') and not prev:
             body['media'] = {'media_ids': [x_upload_video(os.path.join(post.dir, post.data['video']['file']), h)]}

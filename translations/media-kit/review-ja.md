@@ -373,3 +373,28 @@ Only after the fixes below. Several findings and chart descriptions lose the pop
   Proposed fix: 2025年の金額を大きさ別に示した棒グラフです。100ドル未満では、ドルで切りのいい金額が3.9%、ビットコインで切りのいい金額は、粗い刻み幅（0.0001ビットコイン）で2.0%、細かい刻み幅（0.00001ビットコイン）で5.6%でした。100ドルから10,000ドルでは同じ順に3.0%、5.8%、8.4%、10,000ドル超では0.4%、10.9%、12.2%でした。
 - **F169** (major, segment 204): 「穏やかな日」 does not identify low price movement and can read as a reference to the weather in the standalone alt text.  
   Proposed fix: 棒がゼロより上だったのは2025年と2026年で、価格の値動きが小さい日に限ると、2020年から2022年もゼロより上でした。
+
+## Minimal-diff review, 2026-12-29
+
+Segments [12, 13, 14, 15, 16, 17, 19, 20, 22, 23, 25, 26, 168] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The Japanese repeatedly makes successive receipts sound like repetitions of the same numerical amount, obscuring what the study compares. A few other passages need to distinguish the timing of receipts, a halving of the price, and comparisons between periods.
+
+- **F170** (major, segment 14): 「繰り返し現れるビットコインの金額」 sounds as though the same numerical amounts recur. The label refers to amounts received on separate occasions, whether or not they match.  
+  Proposed fix: 繰り返し受け取ったビットコインの金額
+- **F171** (major, segment 16): 「同じビットコインアドレスへの繰り返しの金額」 makes it sound as though the amounts themselves recur. What recurs is receipt at the same address; whether the amounts match is the finding.  
+  Proposed fix: <b>知見。</b> 同じビットコインアドレスで繰り返し受け取った金額を比べると、価格が変動してもドルでの価値が保たれた割合は2011–15年より2024–26年のほうが高く、ビットコインの量が同じだった割合は逆に低くなっていました。
+- **F172** (major, segment 19): 「一つのビットコインアドレスへの繰り返しの金額」 does not clearly tell a reader of the alt text that each pair consists of two receipts at the same address, rather than two already-matching amounts.  
+  Proposed fix: 同じビットコインアドレスでの二度の受け取りを比べると、その間に価格が大きく変動してもドルでの価値が保たれた割合は、時とともに高くなりました。100組あたりで偶然だけで見込まれる数を上回った分は、2011–15年に約0.2組、2016–20年に1.8組、2021–23年に2.9組、2024–26年に5.8組です。100組あたり1組の位置にある破線は、意味があるとあらかじめ判断した最小の差を示します。
+- **F173** (major, segment 20): 「繰り返しのビットコイン金額のペア」 can be read as pairs selected because their bitcoin amounts already match. The caption is counting pairs of separate receipts with a price swing between them.  
+  Proposed fix: 同じビットコインアドレスでの二度の受け取りの間に価格が大きく変動したペアを比べると、2024–26年にドルでの価値が保たれたのは、100組あたりで偶然だけで見込まれる数より約6組多くなりました。
+- **F174** (major, segment 22): 「一つのビットコインアドレスへの繰り返しの金額」 can be read as amounts that are already equal in bitcoin, although equality in bitcoin is the outcome being counted.  
+  Proposed fix: 同じビットコインアドレスでの二度の受け取りを比べると、その間に価格が大きく変動してもビットコインの量が同じだった割合は、時とともに低くなりました。100組あたりで偶然だけで見込まれる数を上回った分は、2011–15年に約43組、2016–20年に29組、2021–23年に22組、2024–26年に18組です。
+- **F175** (major, segment 23): 「繰り返しのビットコイン金額のペア」 makes it sound as though the pairs were selected for having the same bitcoin amount. The caption reports how often the amounts matched, among pairs of receipts separated by a large price swing.  
+  Proposed fix: 同じビットコインアドレスでの二度の受け取りの間に価格が大きく変動したペアを比べると、ビットコインの量が同じだったのは、100組あたりで偶然だけで見込まれる数より、2011–15年には約43組、2024–26年には18組多くなりました。
+- **F176** (major, segment 25): 「一つのアドレスへの二つの金額の間に価格が倍になった」 places a change over time between two numerical amounts. The price doubled in the interval between the two receipts.  
+  Proposed fix: 2024–26年に、同じアドレスでの二度の受け取りの間にビットコインの価格が倍になった場合、二度目の受け取り額がビットコインでもドルでも最初の受け取り額と一致しなかった例は、価格が20–30%上がった場合より100件あたり約20件多くありました。価格が半分になった場合は約24件多く、この値は62組だけに基づきます。いずれも単純な割合で、偶然だけで見込まれる割合との比較ではありません。
+- **F177** (major, segment 26): 「半減のあとのペア」 can be read as pairs after a Bitcoin mining-reward halving. The 62 pairs followed a halving of the market price.  
+  Proposed fix: 価格が半分になったあとのペアは62組だけでした。
+- **F178** (major, segment 168): 「2020年から使われる頻度が下がり」 and 「2023〜25年に使われる頻度が上がりました」 suggest a decline beginning in 2020 and a rise taking place within 2023–25. The English reports lower and higher spending frequencies for those periods, not trends within them.  
+  Proposed fix: 中程度の大きさのコインが使われた頻度は2020年以降のほうが低く、調べた中で最小のコインが使われた頻度は2023–25年のほうが高くなっていました。

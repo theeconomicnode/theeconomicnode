@@ -143,3 +143,16 @@ Only after the fixes below. The translation needs to preserve the study period a
   Proposed fix: <a class="pt" href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold?</a> [Nếu dùng chữ ký mới trên Bitcoin, phí để đưa một coin chứa rất ít bitcoin vào giao dịch có cao hơn lượng bitcoin trong coin đó không?]
 - **F55** (critical, segment 66): “Nếu Bitcoin áp dụng loại chữ ký mới” adds a specific network-adoption scenario and limits two of the listed unknowns to that scenario. The English does not impose that condition.  
   Proposed fix: <b>Điều nghiên cứu không cho thấy:</b> người ta sẽ làm gì, ai sở hữu các coin, hay phí sẽ thay đổi ra sao.
+
+## Minimal-diff review, 2026-12-29
+
+Segments [36, 37, 38, 39, 60] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The Vietnamese needs to make clear which values matched across repeated transfers and preserve the distinction between those matches and how people think about money.
+
+- **F56** (major, segment 37): “Các số tiền lặp lại tới cùng một địa chỉ Bitcoin giữ giá trị đô la” and “giữ lượng bitcoin ít thường xuyên hơn” obscure what was compared: whether amounts sent to the same address on different occasions matched in dollar value or in quantity of bitcoin. The latter phrase can be read as retaining bitcoin less often.  
+  Proposed fix: Qua các đợt biến động giá, số tiền của những lần chuyển bitcoin đến cùng một địa chỉ trùng nhau về giá trị quy ra đô la thường xuyên hơn trong giai đoạn 2024–26 so với giai đoạn 2011–15, nhưng ít trùng nhau về lượng bitcoin hơn.
+- **F57** (major, segment 38): “Biến động mạnh” restricts the question to large price swings, which the English does not specify. “Kiểm tra câu hỏi” and “các số tiền bitcoin lặp lại giữ nguyên” also make it unclear that the study tests whether amounts match across separate occasions.  
+  Proposed fix: <b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu này kiểm tra xem khi giá bitcoin biến động, số tiền chuyển bằng bitcoin ở những lần khác nhau trùng nhau về giá trị quy ra đô la hay về lượng bitcoin.
+- **F58** (major, segment 39): “Suy nghĩ bằng đô la” is a literal calque that obscures the limitation: matching dollar values do not show whether anyone uses dollars as their mental unit of value.  
+  Proposed fix: <b>Điều nghiên cứu không cho thấy:</b> Việc giá trị quy ra đô la không đổi không cho thấy rằng có ai lấy đô la làm thước đo khi nghĩ về các khoản tiền.

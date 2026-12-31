@@ -1,8 +1,8 @@
 {
  "page": "/reading-paths/",
  "lang": "zh-Hans",
- "translation_sha256": "88ebf652575c087e2cadb9d1b8e9829636af4d8f38f353bfd3a662d1a801ba1f",
- "source_sha256": "ecd778aa5df15a2541c538e78fe3d61c8a4feb7d61fe2f0f2d405c57d6f27a36",
+ "translation_sha256": "6bf117a0338938388636bc42efbc72d947179923fb1c5eb23c51669b3261fcdf",
+ "source_sha256": "5e5f36065a07dc8ef2375654fe5b650662a9ab9006ce376b0a76e02d87decb60",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -511,6 +511,46 @@
    "problem": "“有可能联手拖慢它” can sound like speculation about whether miners might cooperate, rather than a statement that they could do so. “拖慢它” also leaves a standalone reader unsure what would slow down.",
    "fix": "<span class=\"badge b-study\">研究</span> <span class=\"muted\">2026年12月17日</span>\n<a class=\"pt\" href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a> [比特币矿工可以联手让区块来得更慢。他们这样做了吗？]",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F64",
+   "severity": "critical",
+   "segment": 37,
+   "problem": "“在价格波动后” means after the price swings. The finding compares how often amounts kept their value through the swings, not what happened afterward.",
+   "fix": "在价格波动中",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F65",
+   "severity": "major",
+   "segment": 37,
+   "problem": "“比特币数量” can be read as a count. The English refers to the amount denominated in bitcoin, for which the glossary specifies “比特币数额”.",
+   "fix": "比特币数额",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F66",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“价格大幅波动时” restricts the question to large price swings. The English does not specify a magnitude.",
+   "fix": "比特币价格波动时",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F67",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“比特币数量” can be read as a count. The question contrasts dollar value with the amount denominated in bitcoin, not with a count of coins.",
+   "fix": "比特币数额",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F68",
+   "severity": "major",
+   "segment": 39,
+   "problem": "“以美元思考” is a literal rendering that obscures the limitation: an unchanged dollar value does not show that anyone uses dollars as their mental unit for judging value.",
+   "fix": "<b>它没有说明的：</b>美元价值保持不变，并不能说明有人在心里用美元来衡量价值。",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -580,7 +620,12 @@
   "F60": "fixed: segment 61 now says 分析中归到……的手续费份额, separating assignment in the analysis from who bore the fees",
   "F61": "fixed: segment 63 now keeps the English title as link text and adds a Chinese bracket saying the fee to spend tiny coins might exceed the bitcoin they hold, so the signature has no price of its own",
   "F62": "fixed: segment 65 now compares the fee for adding a small coin to a transaction with the bitcoin it contains (若采用新的比特币签名，把一枚小额币加入交易所需的手续费，会超过这枚币所含的比特币数额吗)",
-  "F63": "fixed: segment 70 bracket now reads 比特币矿工如果联手，可能放慢出块速度。他们这么做了吗？, stating what would slow and that they could do it"
+  "F63": "fixed: segment 70 bracket now reads 比特币矿工如果联手，可能放慢出块速度。他们这么做了吗？, stating what would slow and that they could do it",
+  "F64": "fixed: wording changed on this page and wherever the same line appears",
+  "F65": "fixed: wording changed on this page and wherever the same line appears",
+  "F66": "fixed: wording changed on this page and wherever the same line appears",
+  "F67": "fixed: wording changed on this page and wherever the same line appears",
+  "F68": "fixed: wording changed on this page and wherever the same line appears"
  },
  "carried_over": [
   {
@@ -733,6 +778,31 @@
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-28",
    "english": true
+  },
+  {
+   "from_translation_sha256": "88ebf652575c087e2cadb9d1b8e9829636af4d8f38f353bfd3a662d1a801ba1f",
+   "date": "2026-12-29",
+   "segments": 4,
+   "delta": [
+    36,
+    37,
+    38,
+    39
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "fae678b2b91412656578f522f327276c790b64abb5ae61cd77679adc7b826f03",
+   "date": "2026-12-30",
+   "segments": 3,
+   "delta": [
+    37,
+    38,
+    39
+   ],
+   "reason": "review findings on the release 13 lines answered"
   }
  ],
  "read_segments": [
@@ -771,6 +841,10 @@
   "a56e1c048216",
   "dd0a8ba35c2b",
   "624f9b87db95",
+  "3e4142187a0b",
+  "e11f93283397",
+  "e5af7e226415",
+  "90c5d9f1ee3a",
   "255dcbc97b05",
   "917145d57be9",
   "5da500b8d63c",
@@ -961,6 +1035,27 @@
     "F61",
     "F62",
     "F63"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    36,
+    37,
+    38,
+    39
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12570,
+   "tokens_out": 1674,
+   "cost_usd": 0.0209,
+   "verdict": "Only after the fixes below. The translation shifts the main finding from what happened through price swings to what happened afterward, narrows the study question, and obscures the distinction between recorded values and how people think about them.",
+   "findings": [
+    "F64",
+    "F65",
+    "F66",
+    "F67",
+    "F68"
    ]
   }
  ]
