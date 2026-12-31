@@ -8,6 +8,9 @@
 # never say or imply that bigger coins are better protected: a lock is not a measure of safety.)
 # a coin is not a holding; never "people protect bigger savings better"; 2023-25 always with the Taproot limit;
 # the leveling above 0.1-1 bitcoin only "grouped by size in bitcoin".
+# Dec 30 2026: the dollar groups used the closing price of two days before each spend (a code error; see the page's methods).
+# Estimate, no recount: shares move under 0.3 points, except $1m+ in 2017-19 (23.8 to about 23.3); no reliable estimate for $1m+ in 2013-16.
+# The 2017-19 label for the higher dollar groups is unresolved; never write "on the day" or "the day's price".
 slug = "bitcoin-do-bigger-coins-more-often-show-multisig-locks"
 standard = "3f41e43b0126"   # writing rules this bank was last read against (bank.py stamp)
 
@@ -29,7 +32,7 @@ claim = """Few tiny Bitcoin coins spent alone showed a lock naming several keys 
 support = """In 30 seconds: 'Mid-sized coins showed several-key locks (multisig) much more often than tiny coins did from 2020 to 2022.' Main chart table, 2020–22: '4.1%' and '23.7%'."""
 [[announcement.claims]]
 claim = """Measured in bitcoin, coins above mid size did not more often show a lock naming several keys. Measured in dollars, they did, """
-support = """In 30 seconds: 'Coin size measured in dollars told a different story from size measured in bitcoin from 2020 to 2025.' The surprising part: 'Group coins by their size in bitcoin, and locks showed no big further rise above mid-sized coins. That holds only in that grouping. Group them instead by what each coin was worth in US dollars on the day, and the climb carried on in 2020–25.'"""
+support = """In 30 seconds: 'Coin size measured in dollars told a different story from size measured in bitcoin from 2020 to 2025.' The surprising part: 'Group coins by their size in bitcoin, and locks showed no big further rise above mid-sized coins. That holds only in that grouping. Group them instead by dollar value, using the closing price two days before each spend, and the share showing such a lock kept rising up to coins worth $10,000 to $100,000, in both 2020–22 and 2023–25.'"""
 [[announcement.claims]]
 claim = """The record counts coins, not owners, so it can't say whether people with more at stake protect it better. A newer coin t"""
 support = """In 30 seconds: 'What it doesn't show: who is behind a coin or how safe it is. Some several-key locks are hidden in 2023 to 2025.'"""
@@ -44,7 +47,7 @@ text = """Among coins spent alone, grouped by size in bitcoin, those above mid s
 x_text = """Among coins spent alone, grouped by size in bitcoin, those above mid size did not much more often show a lock naming several keys. Grouped by dollar value, bigger ones did, up to $100,000, from 2020 to 2025. This counts coins, not people."""
 [[post.claims]]
 claim = """Among coins spent alone, grouped by size in bitcoin, those above mid size did not much more often show a lock naming several keys. Grouped by dollar value, bigger ones did, up to $100,000, from 2020 to 2025. This counts coins, not people."""
-support = """The surprising part: 'Group coins by their size in bitcoin, and locks showed no big further rise above mid-sized coins. That holds only in that grouping. Group them instead by what each coin was worth in US dollars on the day, and the climb carried on in 2020–25.' Main chart source line: 'This counts coins, not people or wealth.'"""
+support = """The surprising part: 'Group coins by their size in bitcoin, and locks showed no big further rise above mid-sized coins. That holds only in that grouping. Group them instead by dollar value, using the closing price two days before each spend, and the share showing such a lock kept rising up to coins worth $10,000 to $100,000, in both 2020–22 and 2023–25.' Main chart source line: 'This counts coins, not people or wealth.'"""
 
 [[post]]
 id = "hidden-locks"
