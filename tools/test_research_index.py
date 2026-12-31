@@ -12,12 +12,10 @@ class Fixture(unittest.TestCase):
         json.dump({'studies': [{'slug': 's1', 'title': 'Study one', 'published': True}]}, open(os.path.join(self.d, 'studies.json'), 'w'))
         self.sj = {'prior_work': [{'citation': 'A (2020), Paper', 'status': 'read', 'how': 'full text', 'url': 'https://example.org/a'}],
                    'literature_search': {'not_included': [{'citation': 'B (2019), Other', 'reason': 'full text unavailable'}]}}
-        self.ix = {'topics': {'fees': 'Fees'}, 'exclude': [],
+        self.ix = {'topics': {'fees': 'Fees'}, 'exclude': [{'alias': 'B (2019), Other', 'reason': 'not read'}],
                    'sources': [{'id': 'a', 'authors': ['Ann A'], 'title': 'Paper', 'year': 2020, 'url': 'https://example.org/a/', 'topics': ['fees'],
                                 'note': {'finding': 'f', 'method': 'm', 'data': 'd', 'evidence': 'e'}},
                                ],
-                   'not_included': [{'id': 'b', 'authors': ['Bob B'], 'title': 'Other', 'year': 2019, 'url': 'https://example.org/b',
-                                     'aliases': ['B (2019), Other'], 'topics': ['fees'], 'reason': 'Full text behind a paywall.'}],
                    'datasets': []}
         self.write()
 
@@ -31,17 +29,20 @@ class Fixture(unittest.TestCase):
         self.assertEqual(RI.errors(self.d), [])
         es = {e['id']: e for e in RI.merged(self.d)[0]}
         self.assertTrue(RI.assessed(es['a'])); self.assertNotIn('b', es)
-        self.assertEqual([x['id'] for x in RI.not_included(self.d)], ['b'])
+        self.assertEqual(RI.not_included(self.d), [])
 
     def test_listed_only_entry_fails(self):
         self.ix['sources'].append({'id': 'c', 'authors': ['Cy C'], 'title': 'T', 'year': 2024, 'url': 'https://example.org/c', 'topics': ['fees']})
         self.write()
         self.assertTrue(any('not read in full and assessed' in x for x in RI.errors(self.d)))
 
-    def test_not_included_needs_reason_and_no_note(self):
-        del self.ix['not_included'][0]['reason']; self.ix['not_included'][0]['note'] = {'finding': 'x'}; self.write()
-        errs = RI.errors(self.d)
-        self.assertTrue(any('missing reason' in x for x in errs)); self.assertTrue(any('has a note' in x for x in errs))
+    def test_unread_work_is_never_listed(self):
+        self.ix['not_included'] = [{'id': 'b', 'authors': ['Bob B'], 'title': 'Other', 'year': 2019, 'url': 'https://example.org/b'}]; self.write()
+        self.assertTrue(any('retired' in x for x in RI.errors(self.d)))
+
+    def test_unread_cited_work_needs_exclude_row(self):
+        self.ix['exclude'] = []; self.write()
+        self.assertTrue(any('B (2019), Other' in x for x in RI.errors(self.d)))
 
     def test_unmatched_prior_work_fails(self):
         self.sj['prior_work'].append({'citation': 'C (2021)', 'status': 'read', 'how': 'full text'}); self.write()
@@ -65,7 +66,7 @@ class Fixture(unittest.TestCase):
         self.assertNotIn('c', {e['id'] for e in RI.merged(self.d)[0]})
         self.assertEqual([x['id'] for x in RI.queue(self.d)], ['c'])
         S = {'base_url': 'https://x', 'name': 'TEN'}
-        self.assertNotIn('example.org/c', RI.body(S, self.d)); self.assertIn('Not included', RI.body(S, self.d))
+        self.assertNotIn('example.org/c', RI.body(S, self.d)); self.assertNotIn('Not included', RI.body(S, self.d))
 
 
 class Responses(Fixture):
