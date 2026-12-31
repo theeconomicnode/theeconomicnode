@@ -1340,7 +1340,7 @@ def connections_block(slug):
         later = addressed_by(slug, c.get('id'))
         further = ('<br><small class="further">Further studied in: ' + ', '.join(f'<a href="/research/{x["slug"]}/">{e(x["title"])}</a>' for x in later)
                    + '</small>') if later else ''
-        lis.append(f'<li id="c-{e(c.get("id") or "")}">{e(c.get("question") or "")} <span class="muted">With <a href="/research/{t["slug"]}/">{e(t["title"])}</a>.</span>{further}</li>')
+        lis.append(f'<li id="c-{e(c.get("id") or "")}">{e(c.get("question") or "")} <span class="muted">{e(c.get("with_label") or "With")} <a href="/research/{t["slug"]}/">{e(t["title"])}</a>.</span>{further}</li>')
     if not lis: return ''
     return ('<nav class="connections" aria-label="Possible connections"><h2>Possible connections (untested)</h2>'
             '<p class="muted">Links between this result and our earlier studies that no study has tested yet. Each is a question, not a finding; they feed our list of future studies.</p>'
