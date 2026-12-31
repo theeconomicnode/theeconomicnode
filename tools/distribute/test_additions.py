@@ -229,6 +229,8 @@ class DiscoveryTests(unittest.TestCase):
             package.discovery({**st, 'discovery': {'number': '30% → 6.7%', 'sentence': 'S.'}}, 'S. 6.7%')
         with self.assertRaises(SystemExit):        # sentence not on the page
             package.discovery({**st, 'discovery': {'number': '6.7%', 'sentence': 'Other.'}}, 'S. 6.7%')
+        with self.assertRaises(SystemExit):        # a study name is never the bold line (founder, Dec 31, 2026)
+            package.discovery({**st, 'title': 'Repeated bitcoin amounts', 'discovery': {'number': 'Repeated bitcoin amounts', 'sentence': 'S.'}}, 'S.')
         d = package.discovery({**st, 'discovery': {'number': '6.7%', 'sentence': 'S.'}}, 'S. 6.7%')
         parts = package.discovery_parts(st, 'https://theeconomicnode.com/research/s/', {}, d)
         self.assertTrue(parts[0].startswith('6.7%'))
@@ -704,7 +706,7 @@ class ReachScorecard(unittest.TestCase):
     def rec(self, day, **counts):
         import datetime as dt
         return {'post': f'p{day}', 'platform': 'x', 'scheduled': dt.datetime(2026, 12, day, 14, tzinfo=dt.timezone.utc),
-                'counts': counts, 'labels': {}}
+                'counts': counts, 'week1': counts, 'labels': {}}
 
     def test_splits_at_the_standard_and_rates_engagement(self):
         import metrics
@@ -766,6 +768,32 @@ class KaggleCreateFallback(unittest.TestCase):
             with self.assertRaises(subprocess.CalledProcessError):
                 datasets.upload_kaggle('/tmp/x', 'a-study', {'KAGGLE_API_TOKEN': 't', 'KAGGLE_USERNAME': 'u'}, True)
         self.assertEqual(calls, ['create'])
+
+
+class HeadlineAndWordsTest(unittest.TestCase):
+    """Founder, Dec 31, 2026: a vague hedge is not a card headline; new text says blockchain, not record."""
+
+    def _post(self, text, alt):
+        import types
+        part = {'text': text, 'images': [{'alt': alt}]}
+        return types.SimpleNamespace(scheduled=dt.datetime(2027, 1, 5, tzinfo=dt.timezone.utc), kind='study', platforms=['x'],
+                                     parts=lambda platform: [part])
+
+    def test_vague_headline_and_record_word_warn(self):
+        import check
+        w = check.warn_headline_and_words(self._post("The record shows amounts.", 'Picture card from The Economic Node. A few extra bitcoin amounts sat on round dollar figures. x'))
+        self.assertEqual(len(w), 2)
+
+    def test_figure_headline_and_blockchain_pass(self):
+        import check
+        w = check.warn_headline_and_words(self._post('The blockchain shows amounts.', 'Picture card from The Economic Node. About 3 in 100 amounts sat on round figures. x'))
+        self.assertEqual(w, [])
+
+    def test_vague_picture_card_title_warns_even_with_a_dollar_figure(self):
+        import postcards
+        c = {'id': 'x', 'picture': 'bars', 'title': 'A few extra bitcoin amounts sat on round dollar figures, like $50'}
+        self.assertTrue(any('vague hedge' in e for e in postcards.vague_title(c)))
+        self.assertEqual(postcards.vague_title({'id': 'y', 'picture': 'bars', 'title': 'About 3 in 100 amounts sat on round figures'}), [])
 
 
 if __name__ == '__main__':

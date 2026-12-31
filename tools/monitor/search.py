@@ -392,6 +392,34 @@ def check(env=os.environ, get=_get, post=_post):
         return False, L
 
 
+def inspect_urls(urls, env=os.environ):
+    """Chosen URLs (sitemap or not) through the URL Inspection API, with the page Google picked as canonical: for tracing a
+    Search Console indexing reason on pages the sitemap does not list. Read-only."""
+    if not configured(env):
+        print('Not set up: no Search Console access.'); return 1
+    base = S['base_url']
+    urls = [u for u in urls if u.startswith(base + '/')]  # only our own addresses
+    tok = access(env)
+    prop = find_property(tok, env)
+    L = ['### URL inspection of chosen pages', '']
+    for u in urls[:MAX_INSPECT]:
+        body = json.dumps({'inspectionUrl': u, 'siteUrl': prop}).encode()
+        try:
+            r = _post(INSPECT, body, 'application/json', tok).get('inspectionResult', {}).get('indexStatusResult', {})
+            L.append(f"- {u}: {r.get('verdict', 'UNKNOWN')} | {r.get('coverageState', '')} | Google canonical: {r.get('googleCanonical', '-')} | "
+                     f"declared canonical: {r.get('userCanonical', '-')} | last crawl {(r.get('lastCrawlTime') or '-')[:10]}")
+        except urllib.error.HTTPError as e:
+            L.append(f'- {u}: HTTP {e.code}')
+            if e.code == 429:
+                break
+        time.sleep(0.12)
+    text = '\n'.join(L) + '\n'
+    print(text)
+    if env.get('GITHUB_STEP_SUMMARY'):
+        open(env['GITHUB_STEP_SUMMARY'], 'a').write(text)
+    return 0
+
+
 def inspect_now(env=os.environ):
     """Every URL of the LIVE sitemap through the URL Inspection API: the indexing section of the monthly report, on demand."""
     if not configured(env):
@@ -414,6 +442,7 @@ def main(argv):
     ap.add_argument('--check', action='store_true')
     ap.add_argument('--inspect', action='store_true', help='inspect every URL in the live sitemap now and print the pages '
                     'Google has not indexed, by reason (read-only; for a Search Console indexing report between monthly runs)')
+    ap.add_argument('--urls', help='inspect these addresses (separated by spaces) instead of the sitemap, and show the canonical Google chose')
     ap.add_argument('--dist', default=os.path.join(ROOT, 'dist'))
     a = ap.parse_args(argv)
     if a.check:
@@ -422,6 +451,8 @@ def main(argv):
         if os.environ.get('GITHUB_STEP_SUMMARY'):
             open(os.environ['GITHUB_STEP_SUMMARY'], 'a').write('## Search Console check\n\n' + '\n'.join(f'- {x}' for x in lines) + '\n')
         return 0 if ok else 1
+    if a.urls:
+        return inspect_urls(a.urls.split())
     if a.inspect:
         return inspect_now()
     if not (a.since and a.until):

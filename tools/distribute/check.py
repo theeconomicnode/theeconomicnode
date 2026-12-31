@@ -463,6 +463,35 @@ def text_only(post):
              f'a picture, or the study\'s chart; founder, December 28, 2026: "no text only"; PLAYBOOK "Graphics")'] if bare else [])
 
 
+# Founder, Dec 31, 2026: a card's bold line is the study's most interesting finding in plain words (never a vague
+# hedge such as "A few extra ... sat on round numbers", never the study name), and new text says "blockchain" where it
+# said "record". Warnings only: a reviewed post cannot be reworded without a new review, so these steer new texts.
+HEADLINE_FROM = dt.datetime(2027, 1, 1, tzinfo=dt.timezone.utc)
+VAGUE_HEADLINE = re.compile(r'^\s*(a few|a handful|some|several|a little|slightly|a bit)\b', re.I)
+_LARGE_TYPE = re.compile(r'(?:In large type:|Picture card from The Economic Node\.)\s*([^.]*(?:\.\d[^.]*)*)')
+RECORD_WORDS = re.compile(r"\b(bitcoin's record|the public record|public record|the record (?:shows|can't|cannot|says|keeps)|bitcoin record)\b", re.I)
+
+
+def warn_headline_and_words(post):
+    when = post.scheduled if isinstance(post.scheduled, dt.datetime) else None
+    if when is None or when < HEADLINE_FROM or post.kind == 'video':
+        return []
+    W = []
+    for platform in post.platforms:
+        for part in post.parts(platform):
+            for im in part.get('images') or []:
+                m = _LARGE_TYPE.search(im.get('alt') or '')
+                head = (m.group(1) if m else '').strip()
+                if head and VAGUE_HEADLINE.match(head) and not re.search(r'\d', head):
+                    W.append(f'{platform}: the card headline "{head[:60]}" is a vague hedge with no figure; the bold line is the '
+                             "study's most interesting finding in plain words (NEWCOMER-WRITING.md, headlines)")
+            text = part.get('text', '')
+            if RECORD_WORDS.search(text):
+                W.append(f'{platform}: says "record" where new text says "blockchain" (founder, Dec 31, 2026; NEWCOMER-WRITING.md)')
+    seen = set()
+    return [w for w in W if not (w.split(': ', 1)[1] in seen or seen.add(w.split(': ', 1)[1]))]
+
+
 def main(argv):
     preview = '--preview' in argv
     posts, errors = q.load_all()
@@ -481,7 +510,7 @@ def main(argv):
         E, W = q.check_post(post, published)
         E2, W2 = check_parts_standalone(post)
         E += check_plain(post) + check_standalone(post) + check_context_free(post) + E2
-        W += warn_grade(post) + warn_repeat_chart(post, posts) + W2 + warn_social_voice(post)
+        W += warn_grade(post) + warn_repeat_chart(post, posts) + W2 + warn_social_voice(post) + warn_headline_and_words(post)
         trips = voice_trips(post)
         if trips and post.id in released:
             E.append('released for sending, but its first part uses ' + ', '.join(repr(t) for t in trips) + ': rewrite it in '

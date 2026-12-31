@@ -65,6 +65,15 @@ def problems(c):
     return E
 
 
+def vague_title(c):
+    """Warning (founder, Dec 31, 2026): a picture card's bold title is the most interesting finding in plain words, not a
+    vague hedge ("A few extra amounts sat on round numbers"); a figure inside the hedge ("like $50") does not rescue it."""
+    t = c.get('title') or ''
+    if c.get('picture') and re.match(r'\s*(a few|a handful|some|several|a little|slightly|a bit)\b', t, re.I):
+        return [f'{c["id"]}: title "{t[:60]}" is a vague hedge; the bold line is the most interesting finding in plain words']
+    return []
+
+
 def mismatches(c):
     """Warnings (social voice audit, Dec 20, 2026): a card repeats its post's own claim. Simulated readers noticed a card
     whose big figure was not in the post under it and trusted neither. Every figure in the card's big line must be in the
@@ -189,7 +198,7 @@ def check():
                 errs.append(f'{c["id"]}: {os.path.relpath(f, ROOT)} is missing; run postcards.py build')
     cards = load()
     for c in cards:
-        for w in mismatches(c):
+        for w in mismatches(c) + vague_title(c):
             print('warn  ' + w)
         v = variety(c, cards)
         if v and v[0] == 'FAIL':
