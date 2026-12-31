@@ -1,37 +1,54 @@
 {
  "post": "2027-01-04-when-fees-rise-bitcoin-clean-ups-get-smaller-narrated",
- "post_sha256": "493a9d8db20a4d5da28b3d03bba0fc6db14e0aa7f3403a5c922eac0ab283bed2",
- "round": 2,
- "reviewed_at": "2026-12-31T13:16:23Z",
+ "post_sha256": "f8765a4c421711f0adb8be38c60bb2b1a4eedc4996ba5f49918fa5b97469c22a",
+ "round": 1,
+ "reviewed_at": "2026-12-31T20:14:58Z",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-31",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "87cf28ac652084967a038183b3d68f200ad83a83cd3d19987c06c1702c4c7e4b",
+ "source_sha256": "d96139b9a3b8e430370af040a027ed8292825e3c139544cfe4af01c55a92f5fd",
  "source_sent": true,
- "reviewed_with": 3,
- "cost_usd": 0.0201,
+ "reviewed_with": 1,
+ "cost_usd": 0.0207,
  "usage": {
-  "prompt_tokens": 28686,
-  "completion_tokens": 6345,
-  "total_tokens": 35031,
+  "prompt_tokens": 27312,
+  "completion_tokens": 2806,
+  "total_tokens": 30118,
   "prompt_tokens_details": {
    "cached_tokens": 0,
    "cache_write_tokens": 9583,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5883,
+   "reasoning_tokens": 2493,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The supplied description and title are supported by the study.",
- "findings": [],
+ "verdict": "The description’s findings and limitation match the study. The description and title use terms a newcomer may not understand.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "YouTube part 1",
+   "problem": "“Bitcoin’s usual fee” and “transactions” are not explained for a newcomer.",
+   "fix": "Since 2020, on days when it cost more to use Bitcoin, combining several coins into one took fewer coins on average. The number of such combinations was about the same."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "Video title",
+   "problem": "“When fees rise, do Bitcoin transactions combine fewer coins?” uses “fees” and “transactions” without explaining them.",
+   "fix": "When Bitcoin costs more to use, are fewer coins combined at a time?"
+  }
+ ],
  "could_not_verify": [
-  "The video was not supplied, so its narration, runtime, cards, chart and subtitles cannot be checked."
+  "The rendered video was not supplied, so its duration, AI narration, subtitles and key chart presentation cannot be checked."
  ],
  "responses": {},
- "stamp": "79d2b51f36d5b1caf49c39e0c808f5c2aaa1f9e5029db9107b37fee748b6f7f8"
+ "stamp": "4f67c98e5da71b88bf5161f1220c5b9e453bbab4adaac7a539834df03602b208"
 }
