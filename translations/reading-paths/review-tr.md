@@ -128,3 +128,12 @@ Only after the fixes below. The translation needs to restore the exact period in
 <a class="pt" href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold?</a> [Yeni Bitcoin imzaları kullanılsaydı, maliyetleri çok küçük coin'lerin içerdiği bitcoin miktarını aşar mıydı?]
 - **F46** (critical, segment 66): “Kimin ne yapacağını” suggests that the study cannot identify who would take which action. The English limitation is that the model cannot show what anyone would do under the hypothetical at all.  
   Proposed fix: <b>Neyi göstermediği:</b> Yeni imzalar kullanılsaydı herhangi birinin ne yapacağını, coin'lerin kime ait olduğunu ya da ücretlerin bu durumda nasıl değişeceğini.
+
+## Minimal-diff review, 2026-12-29
+
+Segments [36, 37, 38, 39] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. Segment 38 narrows the study question to sharp price swings, a condition the English does not state.
+
+- **F47** (major, segment 38): “Sert dalgalandığında” adds “sharply,” implying that the study tests only sharp price swings. The English does not specify how large the swings must be.  
+  Proposed fix: Replace “Bitcoin fiyatı sert dalgalandığında” with “Bitcoin fiyatı dalgalandığında”.

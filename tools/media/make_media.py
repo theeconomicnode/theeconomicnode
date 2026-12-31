@@ -40,7 +40,7 @@ any other host without listeners resubscribing.
 Requires: ffmpeg, and for `make` the packages in tools/media/requirements.txt (Phonon, free and open-weight, on the
 CPU) and Chrome or Chromium for the video frames.
 """
-import argparse, datetime as dt, hashlib, html, json, os, re, shutil, subprocess, sys, tempfile, urllib.error, urllib.request
+import argparse, datetime as dt, hashlib, html, http.client, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -341,6 +341,45 @@ def make(src, upload=True, video=True):
     return ep
 
 
+def package():
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'distribute'))
+    import package as P
+    return P
+
+
+def retime(text, ep, by_hand):
+    """The post's length and chapter lines from the new video (outside audit R3-03, Dec 29, 2026). Nothing else in the text
+    changes. A post edited by hand is left alone: check.py names what no longer fits."""
+    if by_hand:
+        return text
+    v = ep.get('video') or {}
+    text = re.sub(r'(?<=^alt = """Narrated video, )[\d:]+(?= long\.)', clock(v.get('duration_s', ep['duration_s'])), text, count=1, flags=re.M)
+    P = package()
+    chs = v.get('chapters', ep.get('chapters', []))
+    block = P.toml_str('\n\nChapters\n' + '\n'.join(f'{clock(t)} {c}' for t, c in chs))[3:] if len(chs) >= 3 else '"""'      # as package.py
+    text = re.sub(r'\n\nChapters\n(?:[\d:]+ [^\n]*\n?)+(?<=""")', lambda m: block, text, count=1)
+    body, sep, _ = text.rpartition(P.GEN_MARK)
+    return P.generated_text(body.splitlines()) if sep else text      # still a generated file: its mark follows its text
+
+
+def keep_reading(old, new):
+    """The newcomer reading is recorded per exact text. When only chapter times moved, the reading still holds: record it for the new text."""
+    import tomllib
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'reader_sim'))
+    import short_items as si
+    path = os.path.join(ROOT, 'content', 'comprehension.json')
+    texts = [(tomllib.loads(t).get('parts') or [{}])[0].get('text', '') for t in (old, new)]
+    if texts[0] == texts[1] or not os.path.isfile(path):
+        return
+    untimed = [re.sub(r'(?m)^[\d:]+ ', '', t) for t in texts]
+    was, now = (si.sha(si.post_text(t)) for t in texts)
+    recs = json.load(open(path, encoding='utf-8'))
+    if untimed[0] == untimed[1] and was in recs and now not in recs:
+        recs[now] = {**recs[was], 'same_text_as': was}
+        with open(path, 'w', encoding='utf-8') as f:
+            f.write(json.dumps(recs, indent=1, ensure_ascii=False) + '\n')
+
+
 def repoint_narrated_posts(ep):
     """A remade narration gets a new release name. Queued narrated YouTube posts for the same study still name the old
     release, which fails distribution/check.py on every branch (Dec 13, 2026, twice). Point them at the new one."""
@@ -355,12 +394,19 @@ def repoint_narrated_posts(ep):
         t = open(post, encoding='utf-8').read()
         u = re.sub(r'^release = "[^"]*"', f'release = "{ep["release"]}"', t, count=1, flags=re.M)
         u = re.sub(r'^sha256 = "[0-9a-f]{64}"', f'sha256 = "{v["sha256"]}"', u, count=1, flags=re.M)
+        when = re.search(r'^scheduled = (\S+)', t, flags=re.M)
+        if u != t and when and dt.datetime.fromisoformat(when[1].replace('Z', '+00:00')) > dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=7):
+            u = retime(u, ep, by_hand=package().hand_edited(post))      # the same 7 days as postqueue.can_still_send
+            keep_reading(t, u)
         if u != t:
             open(post, 'w', encoding='utf-8').write(u)
             print(f'repointed {os.path.relpath(post, ROOT)} to {ep["release"]}', file=sys.stderr)
 
 
 # ---- GitHub releases ---------------------------------------------------------------------------------------------
+
+RETRY_WAITS = (5, 20, 60)      # seconds
+
 
 def gh(method, path, data=None, raw=None, ctype=None, host='api.github.com'):
     tok = os.environ.get('GITHUB_TOKEN') or os.environ.get('GH_TOKEN')
@@ -372,13 +418,24 @@ def gh(method, path, data=None, raw=None, ctype=None, host='api.github.com'):
     req = urllib.request.Request(f'https://{host}{path}', data=body, method=method, headers={
         'Authorization': f'Bearer {tok}', 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28',
         **({'Content-Type': ctype or 'application/json'} if body is not None else {})})
-    try:
-        with urllib.request.urlopen(req, timeout=600) as r:
-            txt = r.read()
-            return json.loads(txt) if txt else {}
-    except urllib.error.HTTPError as e:
-        if e.code == 404: return None
-        raise SystemExit(f'GitHub API {method} {path}: {e.code} {e.read()[:300]!r}')
+    for wait in RETRY_WAITS + (None,):
+        again = wait is not None and method in ('GET', 'PATCH')      # safe to repeat; a repeated POST could upload twice
+        try:
+            with urllib.request.urlopen(req, timeout=600) as r:
+                txt = r.read()
+                return json.loads(txt) if txt else {}
+        except urllib.error.HTTPError as e:
+            if e.code == 404: return None
+            body_ = e.read()[:300]
+            why = f'{e.code} {body_!r}'
+            limited = e.code == 403 and (e.headers.get('Retry-After') or e.headers.get('x-ratelimit-remaining') == '0' or b'rate limit' in body_.lower())
+            again = again and (e.code >= 500 or e.code == 429 or limited)      # GitHub also answers 403 to too many requests
+        except (OSError, http.client.HTTPException, json.JSONDecodeError) as e:      # a dropped or cut-off answer
+            why = f'{type(e).__name__}: {e}'
+        if not again:
+            raise SystemExit(f'GitHub API {method} {path}: {why}')
+        print(f'GitHub API {method} {path}: {why}; trying again in {wait} s', file=sys.stderr)
+        time.sleep(wait)
 
 
 def find_release(t):
@@ -431,7 +488,9 @@ def publish():
     """Run by the site deploy on main. For each merged episode: publish its draft release, check every asset's size
     and sha256 against episode.json, and list the episodes that passed in media/live.json, the only ones the feed
     and the pages use. An episode that fails is left out with a warning; it never blocks the site. While Zenodo may
-    still archive this repository's releases (zenodo_archives_releases), drafts stay drafts and their episodes wait."""
+    still archive this repository's releases (zenodo_archives_releases), drafts stay drafts and their episodes wait.
+    When GitHub itself can't be read this fails, and the deploy stops with the last good site still up: an unread release
+    is not a missing one (December 29, 2026: one dropped answer took the podcast page and feed down for seven minutes)."""
     live = []
     hold = zenodo_archives_releases()
     for ep in episodes():
@@ -447,9 +506,12 @@ def publish():
             print(f'WARNING {ep["id"]}: release {ep["release"]} stays a draft until Zenodo\'s GitHub switch is Off '
                   f'(distribution/zenodo-github.json); left out of the feed'); continue
         if r['draft']:
-            gh('PATCH', f'/repos/{repo()}/releases/{r["id"]}', {'draft': False, 'tag_name': ep['release'],
-                                                                'target_commitish': os.environ.get('GITHUB_SHA', 'main'),
-                                                                'make_latest': 'false'})
+            try:
+                gh('PATCH', f'/repos/{repo()}/releases/{r["id"]}', {'draft': False, 'tag_name': ep['release'],
+                                                                    'target_commitish': os.environ.get('GITHUB_SHA', 'main'),
+                                                                    'make_latest': 'false'})
+            except SystemExit as e:      # a new episode only: the ones already out are unaffected
+                print(f'WARNING {ep["id"]}: could not publish release {ep["release"]} ({e}); left out until the next deploy'); continue
             print(f'{ep["id"]}: published release {ep["release"]}')
         live.append(ep['id'])
     os.makedirs(MEDIA, exist_ok=True)

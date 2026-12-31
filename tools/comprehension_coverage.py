@@ -22,7 +22,7 @@ EXCLUDED = {   # pattern: reason
     'distribution/held/*/video.json': 'video build data; the captions are read from distribution/media',
     'distribution/queue/*/*.png': 'pictures (their words come from postcards.toml and the post text)',
     'distribution/pipeline.json': 'machine state', 'distribution/media-hold.json': 'machine state',
-    'distribution/digest-order.txt': 'ordering list', 'distribution/voice-released.txt': 'ids',
+    'distribution/digest-order.txt': 'ordering list', 'distribution/voice-released.txt': 'ids', 'distribution/reviews-before-stamps.txt': 'review hashes',
     'distribution/zenodo-github.json': 'machine data', 'distribution/history-rewrite-map.tsv': 'machine data',
     'distribution/*.toml': 'targets, follows, channels, retractions: no new reader text',
     'distribution/withdrawn/**': 'withdrawn, never sent', 'distribution/datawrapper/**': 'chart settings',

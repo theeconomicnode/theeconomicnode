@@ -28,6 +28,7 @@ import argparse, datetime as dt, hashlib, json, os, subprocess, sys, tomllib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import postqueue as q
+import review_stamp
 import platforms as P
 
 MAX_ATTEMPTS = 3
@@ -42,6 +43,10 @@ MIRROR_GAP_HOURS = 2   # was 3 (founder, Dec 16); 2 since Dec 19 so three stagge
 # parts still go out together, as one post. Two hours is the founder's choice (December 26, 2026, 16:09Z: "Do 2 hours";
 # it was 90 minutes for an hour). The three daily slots (9:45 AM, 12:30 PM, 4 PM New York) are further apart than that.
 PLATFORM_GAP_MINUTES = 120
+# One YouTube upload a day (founder, December 29, 2026, card "Spread the queued, reviewed videos and posts into a steady
+# daily stream"): several videos booked for one slot go out one per New York calendar day, in due order. Nothing is
+# re-dated, so no review is lost. Mirrors (TikTok, Instagram) follow their own spacing.
+DAILY_CAP = {'youtube': 1}
 BACKFILL_REASON = 'expired before the platform was switched on'
 PROFILE = os.path.join(q.ROOT, 'distribution', 'profile.toml')
 REWRITE_MAP = os.path.join('distribution', 'history-rewrite-map.tsv')
@@ -172,14 +177,34 @@ def publish_profile(state, dry, enabled):
 def overdue_alert(post, now, why):
     """Dec 19, 2026 (founder: "important we learn the cause"): a post whose slot passed over an hour ago and has not been
     sent on any platform is a missed post. The #6 launch thread sat "held: not yet re-voiced" for 9 hours with only a log
-    line. Print a GitHub error annotation (shows on the run and in the workflow summary) so a due post that is blocked is
+    line. Print a GitHub annotation (shows on the run and in the workflow summary; a warning, it does not fail the run) so a due post that is blocked is
     never silent; the daily audit also lists these."""
     try:
         late = (now - post.scheduled).total_seconds() / 3600
     except Exception:
         return
     if late > 1:
-        print(f'::error title=Missed post::{post.id} was due {late:.1f} h ago and has not gone out: {why}')
+        print(f'::warning title=Held post missed its slot::{post.id} was due {late:.1f} h ago and has not gone out: {why}')
+
+
+def save_holds(root, holds, now):
+    """holds.json on the distribution-log branch: every unsent post a content rule is holding, with its slot and the reason
+    (outside audit phase 5, approved December 30, 2026). A hold is the rules working, so it never fails the run: red means
+    a real fault (a failed or partial send, a broken queue). The daily audit lists the ones whose slot has passed.
+    "since" survives from run to run, and the file is rewritten only when something changed."""
+    path = os.path.join(root, 'holds.json')
+    try:
+        with open(path, encoding='utf-8') as f:
+            old = json.load(f)
+    except (OSError, ValueError):
+        old = {}
+    new = {pid: {'since': (old.get(pid) or {}).get('since') or now.isoformat(timespec='seconds'), **h}
+           for pid, h in sorted(holds.items())}
+    if new != old or not os.path.exists(path):
+        os.makedirs(root, exist_ok=True)
+        with open(path, 'w', encoding='utf-8') as f:
+            json.dump(new, f, indent=2, ensure_ascii=False)
+            f.write('\n')
 
 
 def main(argv):
@@ -205,6 +230,20 @@ def main(argv):
     log('Platforms switched on: ' + (', '.join(p for p, c in configured.items() if c) or 'none'))
     ok &= publish_profile(state, dry, enabled)
 
+    holds = {}
+
+    def hold_post(post, why, late=None):
+        """Record a post that a content rule is holding, unless it has gone to every platform and mirror that is switched
+        on. Returns False for a post with no usable slot: that is a broken post, not a held one."""
+        if not isinstance(post.scheduled, dt.datetime) or post.scheduled.tzinfo is None:
+            log(f'ERROR [{post.id}] "scheduled" must be a date and time with a time zone')
+            return False
+        left = [p for p in post.platforms + q.mirror_platforms(post) if configured.get(p) and needs_send(state.get(post.id, p), p)]
+        if left and not (post.expired(now) and all(p in q.MIRRORS for p in left)):    # old posts' mirrors are no longer awaited
+            holds[post.id] = {'due': post.scheduled.isoformat(), 'reason': why[:300], 'platforms': left}
+            overdue_alert(post, now, late or why)
+        return True
+
     last_mirror = mirror_last_sent(state)
     # Deleted posts (distribution/retract.toml) are never sent again, not even to a mirror that was switched on later
     # (founder, Dec 16, 2026: delete and redo; the old text must never go out).
@@ -220,9 +259,13 @@ def main(argv):
             # founder, Dec 17, 2026 22:51Z: nothing goes out in the old voice. A post not yet sent waits until it has been
             # rewritten to distribution/VOICE.md and its id is listed in distribution/voice-released.txt.
             log(f'[{post.id}] held: not yet re-voiced (add its id to distribution/voice-released.txt once rewritten)')
-            overdue_alert(post, now, 'held: not in voice-released.txt')
+            ok &= hold_post(post, 'not yet re-voiced: not in voice-released.txt')
             continue
         E, _ = q.check_post(post, published)
+        if E and E == q.check_review(post)[0]:      # nothing wrong but open review findings: held, not broken
+            log(f'[{post.id}] held: {E[0]}')
+            ok &= hold_post(post, E[0])
+            continue
         if E:
             log(f'[{post.id}] skipped: fails check.py ({E[0]})')
             overdue_alert(post, now, f'fails check.py ({E[0]})')
@@ -250,7 +293,8 @@ def main(argv):
         pending = [p for p in targets if needs_send(state.get(post.id, p), p)]
         if not pending:
             continue
-        if post.expired(now):
+        # a post waiting only for its capped platform's next free day gets a week of grace instead of 72 hours
+        if post.expired(now) and not (any(p in DAILY_CAP for p in pending) and not post.expired(now - dt.timedelta(days=7))):
             for p in [p for p in pending if p not in q.MIRRORS]:
                 if not state.get(post.id, p):
                     log(f'[{post.id}] {p}: expired before it could be sent; recorded as skipped')
@@ -268,19 +312,25 @@ def main(argv):
                 if _check.voice_trips(post, always=True) else '')
         if hold:
             log(f'[{post.id}] held for {", ".join(pending)}: {hold}; rewrite or rebuild it before release')
-            if not post.expired(now):
-                overdue_alert(post, now, 'held: ' + hold[:60])
+            ok &= hold_post(post, hold, hold[:60])
             continue
         if q.needs_review(post) and q.current_review(post)[1] is None:
             # never sent unreviewed (founder, Dec 17, 2026: reviews run nightly once a post is within a week of its slot)
             log(f'[{post.id}] due, but its current text has no outside review yet: waiting for the nightly review '
                 '(or dispatch distribution-review.yml)')
-            ok = False
+            ok &= hold_post(post, 'no outside review of its current text yet (dispatch distribution-review.yml)')
+            continue
+        if q.needs_review(post) and not review_stamp.genuine(q.current_review(post)[1]):
+            # security audit SEC-03, Dec 30, 2026: a review counts only if the review job wrote it
+            log(f'[{post.id}] held: its review record has no valid stamp from the review job; dispatch distribution-review.yml '
+                'for this post (it reviews an unstamped post again)')
+            ok &= hold_post(post, 'its review was not written by the review job (dispatch distribution-review.yml)')
             continue
         if not dry:
             approved, why = approval(post.dir)
             if not approved:
                 log(f'[{post.id}] not sent: not approved ({why})')
+                ok &= hold_post(post, f'not approved ({why})')
                 continue
             log(f'[{post.id}] approved: {why}')
         for p in pending:
@@ -293,7 +343,7 @@ def main(argv):
                     log(f'[{post.id}] {p}: spacing mirror posts; next one after {wait:%Y-%m-%d %H:%M} UTC')
                     continue
             else:
-                wait = platform_wait(last_sent.get(p), now)
+                wait = platform_wait(last_sent.get(p), now) or daily_cap_wait(p, last_sent.get(p), now)
                 if wait:
                     log(f'[{post.id}] {p}: steady stream, another post went out less than {PLATFORM_GAP_MINUTES} minutes ago; '
                         f'this one goes after {wait:%Y-%m-%d %H:%M} UTC')
@@ -348,6 +398,10 @@ def main(argv):
                 state.put(post.id, p, {'status': 'failed', 'attempts': n, 'error': f'{type(e).__name__}: {e}'})
                 log(f'[{post.id}] {p}: FAILED (attempt {n} of {MAX_ATTEMPTS}): {type(e).__name__}: {e}')
                 ok = False
+    if not dry:
+        save_holds(a.state, holds, now)
+    log(f'Result: {"no faults" if ok else "FAULTS above need fixing"}; {len(holds)} post(s) held by a content rule'
+        + (': ' + ', '.join(sorted(holds)) if holds else ''))
     return 0 if ok else 1
 
 
@@ -432,6 +486,20 @@ def platform_wait(last, now):
         return None
     nxt = last + dt.timedelta(minutes=PLATFORM_GAP_MINUTES)
     return nxt if nxt > now else None
+
+
+def daily_cap_wait(platform, last, now):
+    """None when the platform's once-a-day cap (DAILY_CAP) allows a post now, else the start of the next New York day.
+    Only the most recent send is known here, which is enough: sends go out in time order."""
+    if last is None or platform not in DAILY_CAP:
+        return None
+    from zoneinfo import ZoneInfo
+    ny = ZoneInfo('America/New_York')
+    day = last.astimezone(ny).date()
+    if now.astimezone(ny).date() != day:
+        return None
+    nxt = dt.datetime.combine(day + dt.timedelta(days=1), dt.time(0, 0), tzinfo=ny)
+    return nxt.astimezone(dt.timezone.utc)
 
 
 def mirror_wait(last, now):

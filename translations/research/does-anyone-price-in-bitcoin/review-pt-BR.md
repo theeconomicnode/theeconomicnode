@@ -187,3 +187,11 @@ Only after the fixes below. The translation changes a key pre-analysis timing di
   Proposed fix: Entre os estudos que lemos, nenhum compara, nas mesmas saídas e por faixa de valor, a frequência de valores redondos em dólares e em bitcoin ao longo de todo o período com dados de preço do bitcoin (agosto de 2010 a dezembro de 2026).
 - **F75** (major, segment 308): “Principal parcela redonda em bitcoin” can mean the largest share rather than the share under the main criterion. “Nenhuma das duas” points to the two shares in Portuguese; the limitation applies to the comparisons.  
   Proposed fix: <b>Agora:</b> podemos dizer que, entre as saídas pequenas na cadeia, a proporção líquida de valores redondos em dólares supera a proporção de valores redondos em bitcoin pelo critério principal. Ao longo de dez anos, a maior parte da mudança aritmética nessa diferença ocorreu porque os valores redondos em bitcoin ficaram menos frequentes. Na mudança final, de 2024–25, as duas proporções mudaram. Nenhuma das duas comparações identifica por que uma proporção mudou.
+
+## Minimal-diff review, 2026-12-29
+
+Segments [67] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 67 can be published as a labelled translation without changes.
+
+None.

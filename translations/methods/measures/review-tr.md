@@ -314,3 +314,30 @@ Only after the fixes below. The Turkish text drops the study period from several
   Proposed fix: [Yeni Bitcoin imzaları kullanılsaydı, maliyetleri çok küçük tutarlı coin'lerde bulunan bitcoin miktarını aşar mıydı?]
 - **F147** (critical, segment 279): “Fazlaya mı mal olur?” leaves the hypothetical condition unstated. “Değerinden” does not identify the bitcoin contained in the coins as the amount being compared with the cost.  
   Proposed fix: [Yeni Bitcoin imzaları kullanılsaydı, maliyetleri çok küçük tutarlı coin'lerde bulunan bitcoin miktarını aşar mıydı?]
+
+## Minimal-diff review, 2026-12-29
+
+Segments [280, 281, 282, 283, 284, 285, 286, 287, 288] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Yalnızca aşağıdaki düzeltmelerden sonra yayımlanabilir. Başlık iki ayrı ölçüyü tek ölçü gibi gösteriyor; yöntem metninde ise fiyat hareketinin hangi iki çıktı arasında ölçüldüğü, yüzde sınırlarının neye uygulandığı ve yüzde puanın hangi çiftlere dayandığı netleştirilmeli.
+
+- **F148** (critical, segment 280): «Dolar değerini ve bitcoin miktarını koruyan … fazlalık» ifadesi, iki koşulu birden karşılayan tutarlar için tek bir fazlalık hesaplandığını düşündürüyor. İngilizce, dolar değeri ve bitcoin miktarı için ayrı sonuçları adlandırıyor.  
+  Proposed fix: Fiyat dalgalanmalarında tekrarlanan tutarlar: Dolar değeri korunan çiftlerin payı ile bitcoin miktarı korunan çiftlerin payı için beklenene göre ayrı ayrı hesaplanan fark
+- **F149** (critical, segment 281): «Dalgalanma çiftlerinin yüzde puanı» ifadesi, iki fiyat dalgalanmasının eşleştirildiğini düşündürüyor. Eşleştirilenler çıktılardır; yüzde puan, aralarında ölçüte uyan bir fiyat hareketi bulunan çıktı çiftlerinin payındaki farkı ifade eder.  
+  Proposed fix: <code>recurring-amount-dollar-excess</code> · sürüm 1, 28 Aralık 2026 · fiyat hareketi ölçütünü karşılayan çıktı çiftlerinin payındaki fark, yüzde puan cinsinden (her 100 fiyat hareketi başına)
+- **F150** (major, segment 282): «Aynı alıcı betiğe yinelenen seriler» neyin tekrarlandığını belirsiz bırakıyor ve sözlükte değiştirilmeden bırakılması gereken «script» terimini «betik» olarak veriyor. «Neredeyse hiç değişmeyenler» de fiyatın sakin olduğu döneme ilişkin koşulu seriler yerine tek tek çıktılara bağlıyor gibi okunabiliyor.  
+  Proposed fix: Aynı alıcı script'e ait yinelenen çıktı serileri (her birinin tutarı 1.000 sats'ın üzerinde olan, sayıma alınmış 4 ila 500 çıktı; kaydırmalı bir kurala göre ardışık çıktılar arasında en az yedi gün; fiyatın sakin olduğu zamanlarda sats cinsinden tutarlar neredeyse hiç değişmez: fiyat değişiminin %5'in altında kaldığı en az iki çıktı çiftinde tutardaki mutlak logaritmik değişimin medyanı en fazla 0,02) için
+- **F151** (critical, segment 282): «Sats tutarı %0,5 içinde» ve «USD değeri %2 içinde» ifadeleri, yüzdelerin tutar ve değerdeki değişime uygulanan üst sınırlar olduğunu açıkça söylemiyor.  
+  Proposed fix: Bitcoin tarafı: Bu çiftler arasında, sats cinsinden tutarın en fazla %0,5 değiştiği çiftlerin payı. Dolar tarafı: Geri kalan çiftler arasında, ABD doları cinsinden değerin en fazla %2 değiştiği çiftlerin payı.
+- **F152** (major, segment 282): «Aynı takvim yılı, seri yaşı, aralık ve dalgalanma grubundaki tabakanın çiftleri» ifadesi, fiyat değişimlerinin yalnızca dört ölçüte göre aynı tabakaya giren çiftler arasında karıştırıldığını belirsiz bırakıyor.  
+  Proposed fix: Fiyat değişimleri, takvim yılı, seri yaşı, iki çıktı arasındaki süre ve fiyat hareketi grubu bakımından aynı tabakaya giren çiftler arasında rastgele yeniden dağıtılır. Bu büyüklükteki tüm fiyat hareketleri aynı gruptadır. Her paydan, 100 permütasyonda hesaplanan karşılık gelen payın ortalaması çıkarılır; bu ortalama rastlantı düzeyidir.
+- **F153** (critical, segment 282): «Dalgalanma çiftlerinin yüzde puanı» sonuç birimini iki dalgalanmanın eşleştirilmesine bağlıyor gibi okunuyor. Yüzde puan farkı, fiyat hareketi ölçütünü karşılayan çıktı çiftlerinin payı üzerinden ifade ediliyor.  
+  Proposed fix: Sonuç, fiyat hareketi ölçütünü karşılayan çıktı çiftlerinin payındaki fark olarak, yüzde puan cinsinden verilir.
+- **F154** (critical, segment 284): «Yinelenen serilerde, günlük kapanış fiyatının … yükseldiği ya da … düştüğü» ifadesi, fiyat değişiminin serinin genelinde değil, her bir çiftteki iki çıktı arasında ölçüldüğünü açıkça belirtmiyor. «Dalgalanma çiftleri» de eşleştirilenlerin çıktılar olduğunu belirsizleştiriyor.  
+  Proposed fix: <b>Payda:</b> Yinelenen serilerde sayıma alınan ardışık çıktı çiftlerinden, günlük kapanış fiyatının iki çıktı arasında %20 veya daha fazla yükseldiği ya da %16,67 veya daha fazla düştüğü çiftler
+- **F155** (major, segment 285): «Alıcı betiklerin … (betiğin …)» ifadesi, örneklemi tanımlayan ve sözlükte değiştirilmeden bırakılması gereken «script» terimini değiştiriyor.  
+  Proposed fix: Alıcı script'lerin ayrı tutulan yarısı (script'in SHA-256 hash'inin ilk baytı tek sayı olanlar)
+- **F156** (major, segment 286): «Alıcı betikler … bir betik» ifadesi, sözlükte değiştirilmeden bırakılması gereken «script» terimini değiştiriyor.  
+  Proposed fix: Alıcı script'ler kişi değildir: Bir script bir borsaya, bir hizmete ya da otomatik bir sisteme ait olabilir.
+- **F157** (critical, segment 286): «Hiçbir şeyin değiştirmediği tutarlar» ifadesi, değişikliğe yol açan bir etken bulunmadığına ilişkin nedensel bir iddia gibi okunuyor. Sınırlılık, tutarın hiç değişmediği çiftlerin de bitcoin tarafına dahil edilmesidir.  
+  Proposed fix: Dolar değerinin korunması, dolar cinsinden düşünüldüğünü göstermez; bitcoin tarafına, tutarın hiç değişmediği çiftler de dahildir.

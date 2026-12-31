@@ -40,7 +40,8 @@ Colours come from the one shared palette, `tools/chart_palette.py` (chart design
 
 | Shape | Size | Use |
 |---|---|---|
-| `wide` (default) | 1200x675 | link previews, desktop |
+| `wide` (default) | 1200x675 | desktop post images |
+| `link` | 1200x630 | a study's discovery card as the link preview (X, Facebook, LinkedIn, Bluesky show 1.91:1 and crop taller images); standing rule, founder Dec 28, 2026: new discovery cards use it, type 40/30/26 px, existing cards stay as they are |
 | `phone` | 1080x1350 | pictures shared into feeds read on a phone; no lettering under 32px (about 11px in a feed) |
 
 ```
@@ -78,6 +79,10 @@ The founder's rule: the graphic is the most interesting part of a post. It shows
 - `picture = "columns"`: the same comparison as upright bars, two to four of them, the figure in words over each and the label under it. Takes `scale` and `whole` as bars do.
 - `picture = "units"`: one small square for each one counted, so "about 74 times a year" is 74 squares. One or two rows, whole figures from 1 to 100, and `each` says what a square is ("Each square is one move a year").
 
+Lesson from the feed tests of December 28, 2026: a card for a model result shows one figure, the post's own claim
+("about 10 of every 100 coins"). Two model figures side by side (46 of 100 beside almost none) were read as a forecast
+by 2 to 5 of 6 readers in three tries, even with "a model, not a forecast" on the card.
+
 ### Layouts: vary them, as long as the picture stays clear (founder, December 24, 2026)
 
 Three cards in a row were the same two bars. The founder's rule, for new graphics and for every study: keep varying the chart design from card to card and from study to study, as long as each one is still clear. The pool of approved layouts is `LAYOUTS` in `card.py`: bars, dots, columns and units. `python3 tools/distribute/postcards.py layout NAME` says which of them fit a card's finding and which to use: one that neither of the two carded posts before it (by send time) nor its study's last card used, when one fits. `postcards.py check` warns on a needless repeat and fails for posts due from January 4, 2027; cards queued and reviewed before the rule stay as they are, and nothing already posted is rebuilt. Every other card rule stands: the finding's own numbers as the picture, one limit line, the fit check, the palette, the article link bottom left.
@@ -101,3 +106,5 @@ Each row has `label`, `value`, `big` (the figure in words, such as "about 22") a
 and `limit` (the one thing the figures cannot show). Post cards are listed in `distribution/postcards.toml` and built with
 `python3 tools/distribute/postcards.py build NAME`. Test a new card in the simulated feed before it replaces a card: a
 picture that readers do not understand is worse than a plain sentence.
+
+`link` with a `takeaway` in the spec draws variant D (founder Dec 28, 2026): the study's question as the big line, the takeaway line (different from the post text), a dark "Read the full study →" button and the full address. The caveat stays in the alt text and the post, not on the picture. Without a takeaway the `link` shape draws the standard discovery layout. In study.json the optional fields `card_question` (the big hook line, spec key `hook`) and `card_takeaway` (about 30 words) feed it; both must exist, otherwise the standard card is drawn. Card text only: published titles and findings are never touched.

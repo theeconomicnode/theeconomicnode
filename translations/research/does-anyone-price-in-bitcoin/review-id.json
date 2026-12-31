@@ -1,8 +1,8 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "id",
- "translation_sha256": "8d9f38b569e04157ea35026925f1672bf2648ea944832caebf247013988838a2",
- "source_sha256": "eb333eb848efbd121d30fa103f660a7b523ab9b55f8b16b62319202f8b62c860",
+ "translation_sha256": "39c7f1441d5ecf3acf650f826a24602402f8388cf424d3ae90670c8d13ca23b1",
+ "source_sha256": "6b172c1f53a1b862a19b9fb7de911416188bc40e212840df9152da9984891643",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -777,6 +777,14 @@
    "problem": "“Di sepanjang sejarah Bitcoin yang memiliki harga” does not clearly identify the scope as the period covered by historical price data.",
    "fix": "Di antara studi yang kami baca, tidak ada yang membandingkan pembulatan dalam dolar dan dalam bitcoin pada output yang sama, menurut besarnya jumlah, sepanjang riwayat Bitcoin yang tercakup oleh data harga (Agustus 2010 hingga Desember 2026).",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F103",
+   "severity": "major",
+   "segment": 67,
+   "problem": "“Apakah nilai dolar AS-nya cocok?” can be read as asking about the value of the US dollar itself, rather than comparing what the bitcoin received on each occasion was worth in dollars. It also renders “dollar” as “dolar AS,” whereas the adjacent title uses “dolar.”",
+   "fix": "<b>Memberi konteks bagi:</b> <a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a> [Satu alamat menerima bitcoin dua kali: apakah nilai dalam dolar sama untuk kedua penerimaan itu?].",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -884,7 +892,8 @@
   "F65": "rejected: \"Ini bukan harga yang ditetapkan toko mana pun\" renders the English \"It isn't what any shop charges\", and the sentence before it already says the study shows how amounts are written on the chain.",
   "F66": "fixed: \"berasal dari ukuran itu sendiri\" now \"berasal dari cara pengukurannya sendiri\" (English \"the measure itself\"), so it does not refer to output size.",
   "F67": "fixed: \"Keduanya dibuktikan di Bitcoin\" now \"Keberadaan keduanya dicatat di Bitcoin\", so it attests existence, not content.",
-  "F68": "fixed: \"prediksi terbukti sesuai\" replaced by \"prediksi sesuai dengan hasil, dalam cakupan yang lebih sempit\", with no proof word."
+  "F68": "fixed: \"prediksi terbukti sesuai\" replaced by \"prediksi sesuai dengan hasil, dalam cakupan yang lebih sempit\", with no proof word.",
+  "F103": "fixed: wording changed on this page and wherever the same line appears"
  },
  "carried_over": [
   {
@@ -957,20 +966,41 @@
     25,
     32,
     33,
-    83,
-    137,
-    152,
-    180,
+    84,
+    138,
+    153,
     181,
-    188,
-    257,
-    262,
-    266,
-    269,
-    307
+    182,
+    189,
+    258,
+    263,
+    267,
+    270,
+    308
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
    "numbers_kept": true
+  },
+  {
+   "from_translation_sha256": "8d9f38b569e04157ea35026925f1672bf2648ea944832caebf247013988838a2",
+   "date": "2026-12-29",
+   "segments": 1,
+   "delta": [
+    67
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "e1e02adfc8d6272c57e2d6f4f3676a0183a15d8c243ca1d172317eb123b305e0",
+   "date": "2026-12-30",
+   "segments": 2,
+   "delta": [
+    50,
+    68
+   ],
+   "reason": "review findings on the release 13 lines answered"
   }
  ],
  "read_segments": [
@@ -1040,6 +1070,7 @@
   "fe396c7b4b84",
   "88f7a1cd370d",
   "23ce204313a7",
+  "a25400d02fb3",
   "12ea22ec1154",
   "b8cd7e89cf20",
   "6320244ad5cf",
@@ -1432,6 +1463,20 @@
     "F100",
     "F101",
     "F102"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    67
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11437,
+   "tokens_out": 854,
+   "cost_usd": 0.0157,
+   "verdict": "Only after the fix below. The translated title should make clear that the comparison is between the dollar values of the two amounts of bitcoin received.",
+   "findings": [
+    "F103"
    ]
   }
  ]

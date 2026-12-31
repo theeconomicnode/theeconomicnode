@@ -47,3 +47,14 @@ Only after the fixes below. Segment 12 needs a clearer comparison between the co
   Proposed fix: Would new Bitcoin signatures cost more than tiny coins hold? [비트코인에서 새 서명 방식을 쓴다면, 그 비용이 아주 작은 코인에 담긴 금액보다 클까요?]
 - **F14** (major, segment 16): “Do Bitcoin amounts match round dollar figures, like $50?” is left entirely in English. Keep the English title for the research link, but add the Korean translation in square brackets.  
   Proposed fix: Do Bitcoin amounts match round dollar figures, like $50? [비트코인 금액을 미 달러로 환산하면 50달러처럼 딱 떨어지는 금액과 일치합니까?]
+
+## Minimal-diff review, 2026-12-29
+
+Segments [12] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The Korean title should be part of the clickable title, and it should make clear that the comparison is between the dollar values of the two bitcoin receipts.
+
+- **F15** (major, segment 12): The Korean title follows `</a>`, so the clickable episode title is English-only. The glossary requires retaining the English title with its bracketed translation, but the Korean title should also be part of the link.  
+  Proposed fix: Move the bracketed Korean title inside the existing link, immediately after the English title and before `</a>`. Keep the link target unchanged.
+- **F16** (major, segment 12): “달러 가치는 일치할까요?” can be read as asking about the value of the dollar itself. The English compares the dollar values of the bitcoin received on the two occasions.  
+  Proposed fix: [한 비트코인 주소에 비트코인이 두 번 들어오면, 각각 달러로 환산한 금액은 같을까요?]

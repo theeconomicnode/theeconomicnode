@@ -1,8 +1,8 @@
 {
  "page": "/media-kit/",
  "lang": "de",
- "translation_sha256": "167cd5f23d33f31d4a52b52334279b892c0f143119abf21c2e8fb8c944594775",
- "source_sha256": "f84029b468caa7b77e0262dfac6b4ff0cbab7c5ee434e7993bc3da7ad6a436c2",
+ "translation_sha256": "f799f93623fb260d37784e3e30643b85f4fb8797a7695fefec5101fd8e7b33d3",
+ "source_sha256": "c0079794160cf16b19259bc162490610cf24b3f5f5aa602a86d7a1c1c5c2fe91",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -1022,6 +1022,54 @@
    "problem": "The named internal page “About” is left without the German title in square brackets required by the glossary, leaving a German reader with an untranslated destination label.",
    "fix": "und die Seite <a href=\"/about/\">About [Über uns]</a>.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F134",
+   "severity": "critical",
+   "segment": 17,
+   "problem": "“Ein erhaltener Dollarwert” can mean a dollar value that was received. The limitation concerns a Bitcoin amount whose dollar value stayed the same, not the receipt of a dollar value.",
+   "fix": "<b>Was er nicht zeigt.</b> Dass ein Betrag seinen Dollarwert behält, zeigt nicht, dass jemand in Dollar denkt.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F135",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“Je 100 Paare, über das hinaus, was allein der Zufall ergäbe” leaves the reader to infer what the listed numbers count. “Die kleinste Größe” also leaves it unclear whether the line at 1 marks an amount size or the minimum excess over chance.",
+   "fix": "Bei wiederholten Beträgen an dieselbe Bitcoin-Adresse stimmten die Dollarwerte über große Preisschwankungen hinweg im Lauf der Zeit öfter überein. Je 100 Paare gab es mehr Übereinstimmungen, als allein durch Zufall zu erwarten wäre: etwa 0,2 zusätzliche Übereinstimmungen in 2011–15, 1,8 in 2016–20, 2,9 in 2021–23 und 5,8 in 2024–26. Die gestrichelte Linie bei 1 markiert den kleinsten Überschuss gegenüber dem Zufallswert, der vorab als bedeutsam eingestuft wurde.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F136",
+   "severity": "major",
+   "segment": 22,
+   "problem": "“Blieben … seltener in Bitcoin gleich” does not plainly say that the two Bitcoin amounts in a pair matched. The fragment “Je 100 Paare, über das hinaus …” then leaves the reader to infer that the numbers count additional matching pairs, not all matching pairs.",
+   "fix": "Bei wiederholten Beträgen an dieselbe Bitcoin-Adresse stimmten die Bitcoin-Beträge über große Preisschwankungen hinweg im Lauf der Zeit seltener überein. Je 100 Paare gab es mehr Übereinstimmungen, als allein durch Zufall zu erwarten wäre: etwa 43 zusätzliche Übereinstimmungen in 2011–15, 29 in 2016–20, 22 in 2021–23 und 18 in 2024–26.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F137",
+   "severity": "major",
+   "segment": 25,
+   "problem": "“Einfache Anteile, nicht mit dem Zufall verglichen” does not clearly distinguish the observed shares from a comparison with the shares expected by chance. That distinction matters when the alt text is read on its own.",
+   "fix": "Das sind die beobachteten Anteile, ohne Vergleich mit den Anteilen, die allein durch Zufall zu erwarten wären.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F138",
+   "severity": "critical",
+   "segment": 196,
+   "problem": "In the standalone alt text, “die 2009 ausgegebenen Coins” can mean coins issued in 2009. The 19 % and 37 % figures exclude coins moved on the blockchain in 2009, not coins issued that year. The alt text also leaves “Coins” unexplained, making it easier to mistake separate pieces of bitcoin for whole bitcoins.",
+   "fix": "Diagramm mit übereinanderliegenden Bändern, 2012 bis 2026. Der Anteil der gesamten vorhandenen Bitcoin-Menge in Coins (einzelnen Stücken Bitcoin), die seit mindestens vier Jahren nicht ausgegeben worden waren (also nicht auf der Blockchain weiterbewegt worden waren), stieg von 21 % im Jahr 2016 auf 39 % im Jahr 2025. Ohne die Coins, die 2009 ausgegeben (auf der Blockchain weiterbewegt) wurden, lagen die Anteile bei 19 % und 37 %. Das Diagramm zeigt Coins, keine Menschen.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F139",
+   "severity": "critical",
+   "segment": 212,
+   "problem": "“Bitcoin-Beträge, die bei einer gröberen Schrittweite als rund galten” attaches the step size only to the classification of Bitcoin amounts. The English places the frequency comparison at one step size and then at a finer one without specifying that only the Bitcoin criterion changes.",
+   "fix": "<b>Der Befund.</b> 2025 waren runde Dollarbeträge bei einer Schrittweite häufiger als runde Bitcoin-Beträge und bei einer feineren Schrittweite seltener.",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -1163,7 +1211,13 @@
   "F130": "fixed: segment 201 now says \"Als rund gelten Bitcoin-Beträge, die Vielfache von 0,0001 sind\"",
   "F131": "fixed: segment 204 now says \"Als rund gelten Bitcoin-Beträge, die Vielfache von 0,0001 sind\"",
   "F132": "fixed: segment 215 now says \"als Urheber der Forschung\", the organization that did the research and not a source used in it",
-  "F133": "fixed: segment 221 now follows the English page name with its German title in square brackets: \"About</a> [Über The Economic Node]\""
+  "F133": "fixed: segment 221 now follows the English page name with its German title in square brackets: \"About</a> [Über The Economic Node]\"",
+  "F134": "fixed: wording changed on this page and wherever the same line appears",
+  "F135": "fixed: wording changed on this page and wherever the same line appears",
+  "F136": "fixed: wording changed on this page and wherever the same line appears",
+  "F137": "fixed: wording changed on this page and wherever the same line appears",
+  "F138": "fixed: wording changed on this page and wherever the same line appears",
+  "F139": "fixed: wording changed on this page and wherever the same line appears"
  },
  "carried_over": [
   {
@@ -1327,7 +1381,46 @@
     192
    ],
    "reason": "fixes for findings of the Dec 28, 2026 review of changed lines collected on PR 1413 (one review round)",
-   "numbers_kept": true
+   "numbers_kept": true,
+   "delta_reviewed": "2026-12-29"
+  },
+  {
+   "from_translation_sha256": "167cd5f23d33f31d4a52b52334279b892c0f143119abf21c2e8fb8c944594775",
+   "date": "2026-12-29",
+   "segments": 14,
+   "delta": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    22,
+    23,
+    25,
+    26,
+    196,
+    212
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "14dc446b1346ff623d1268a7ff072c9e917a2a38edd3781f55bf57b31d0c3101",
+   "date": "2026-12-30",
+   "segments": 6,
+   "delta": [
+    37,
+    39,
+    42,
+    45,
+    216,
+    232
+   ],
+   "reason": "review findings on the release 13 lines answered"
   }
  ],
  "read_segments": [
@@ -1342,6 +1435,26 @@
   "b88a3dbf3f14",
   "2d0d56563cbc",
   "0897a7635270",
+  "214d33bfd8d0",
+  "e6d2f081f953",
+  "8dddd5a9e782",
+  "231530264cfa",
+  "4d5a591ba211",
+  "953f853c5c8f",
+  "c480c73a92c8",
+  "12ebf3e82515",
+  "a53b8ea56009",
+  "70cbbb2ee1f7",
+  "b9d62bc39376",
+  "17b855b43856",
+  "70cbbb2ee1f7",
+  "805bfaccb7bc",
+  "6365d4eaaf6a",
+  "70cbbb2ee1f7",
+  "78cf8d1a0cc0",
+  "38ea3c931c35",
+  "69f430c5cd27",
+  "fb089f2dfd59",
   "72dddc5b57d7",
   "b7ed17cfff95",
   "a68d56908106",
@@ -1809,6 +1922,38 @@
     "F131",
     "F132",
     "F133"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    22,
+    23,
+    25,
+    26,
+    196,
+    212
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13987,
+   "tokens_out": 5303,
+   "cost_usd": 0.0405,
+   "verdict": "Only after the fixes below. The German needs to preserve the limitation about thinking in dollars, make the chart comparisons clear on their own, and avoid assigning the step-size comparison to Bitcoin amounts alone.",
+   "findings": [
+    "F134",
+    "F135",
+    "F136",
+    "F137",
+    "F138",
+    "F139"
    ]
   }
  ]

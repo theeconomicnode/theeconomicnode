@@ -1,8 +1,8 @@
 {
  "page": "/glossary/",
  "lang": "zh-Hans",
- "translation_sha256": "75dc330a55cfe41162049589011c45259947b55638b04c7c4ebff1828e3e7c38",
- "source_sha256": "443f740c2ce88122dbe2c4b154c557ed13e11165f30bc0458457764c1ebdadec",
+ "translation_sha256": "81b3af3e0d50ed66b88de09b72e2dcb407f9e1d76e6bf6a652421547d5246363",
+ "source_sha256": "5cd46704caecf6b4117688ff9d5247257f2c9b0744b91f9c79686018698addf4",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -1297,6 +1297,70 @@
    "problem": "“这些年间” omits the 2014–25 study period. “大额的币” also fails to name Bitcoin in the Chinese title.",
    "fix": "Replace the bracketed translation with [2014–25 年，比特币中金额较大的币更常被花费（即在链上转移），但近来差距缩小了]",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F161",
+   "severity": "major",
+   "segment": 180,
+   "problem": "“价格波动后” puts the measurement only after the price swing, rather than comparing amounts across it. “超出部分” can be read as an excess amount of money; the measure is the difference between each observed share and its chance baseline.",
+   "fix": "比特币价格波动前后，重复出现的金额保持美元价值或比特币数额的比例与各自随机基准的差值<a class=\"perm\" href=\"#recurring-amount-dollar-excess\" aria-label=\"Link to Dollar-kept and bitcoin-kept excess of repeated amounts through price swings\">#</a>",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F162",
+   "severity": "major",
+   "segment": 181,
+   "problem": "The standalone link label repeats “价格波动后” and “超出部分”, obscuring both the before-and-after comparison and the fact that the excess is a difference in shares.",
+   "fix": "链接到“比特币价格波动前后，重复出现的金额保持美元价值或比特币数额的比例与各自随机基准的差值”",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F163",
+   "severity": "major",
+   "segment": 183,
+   "problem": "“同一接收脚本反复收款” describes repeated receipts of payment. The source groups outputs by a recurring receiving script without classifying the outputs as payments.",
+   "fix": "Replace “对于同一接收脚本反复收款的序列” with “对于按同一接收脚本归组的输出序列”.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F164",
+   "severity": "major",
+   "segment": 185,
+   "problem": "“同一接收脚本反复收款” again treats outputs grouped by script as receipts of payment.",
+   "fix": "Replace “对于同一接收脚本反复收款的序列” with “对于按同一接收脚本归组的输出序列”.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F165",
+   "severity": "major",
+   "segment": 185,
+   "problem": "“这一幅度的所有波动” can mean moves of one exact size rather than all moves meeting the stated thresholds. “以占波动对的百分点计” does not clearly identify the pairs as output pairs spanning those price moves or say that percentage points are the unit of the difference.",
+   "fix": "Replace the final sentence with “按日历年份、序列存续时间、两个输出的时间间隔和价格变动幅度档对输出对分层；达到上述涨跌幅门槛的价格变动都归入同一档。在每一层内的输出对之间随机打乱价格变动，共置换 100 次。用各自的观测比例减去同一比例在置换中的均值（即随机基准）。对于经历上述幅度价格变动的输出对，所得比例差以百分点表示。”",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F166",
+   "severity": "major",
+   "segment": 187,
+   "problem": "The translation rewrites the inline formula, including the notation “share”, “mean_perm” and “price”. Inline code must remain unchanged.",
+   "fix": "<code class=\"f\">share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δlog price| ≥ log 1.2 (sats band checked first)</code>",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F167",
+   "severity": "critical",
+   "segment": 189,
+   "problem": "“没有任何因素改变过的金额” claims that no factor acted to change the amounts. The limitation is observational: the Bitcoin side includes pairs whose amount in sats simply did not change.",
+   "fix": "Replace “而比特币一侧也包含没有任何因素改变过的金额” with “而比特币一侧也包括以 sats 计的金额没有变化的输出对”.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F168",
+   "severity": "major",
+   "segment": 308,
+   "problem": "“汇总结果” could include averages or other summary statistics. The English specifically says the studies report totals.",
+   "fix": "我们的研究报告总计值，不识别单个矿工。",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -1462,7 +1526,15 @@
   "F157": "fixed: segment 508 bracket now says 比特币网络过去有时生成新区块较慢。那些时候，手续费上涨了吗？",
   "F158": "fixed: segment 527 now says 比特币区块空间的手续费率……分别看费率较低、居中和较高的情况, so it is not read as positions within a block",
   "F159": "fixed: segment 535 bracket now says 比特币网络过去有时生成新区块较慢。那些时候，手续费上涨了吗？",
-  "F160": "fixed (years declined): segment 550 bracket now names Bitcoin and says 比特币中金额较大的币更常被花费（即在链上转移）, so it is about how often coins are spent, not the amount; the years 2014–25 are not repeated in the bracket because the number check counts digits exactly and the English link text directly above already carries them"
+  "F160": "fixed (years declined): segment 550 bracket now names Bitcoin and says 比特币中金额较大的币更常被花费（即在链上转移）, so it is about how often coins are spent, not the amount; the years 2014–25 are not repeated in the bracket because the number check counts digits exactly and the English link text directly above already carries them",
+  "F161": "fixed: wording changed on this page and wherever the same line appears",
+  "F162": "fixed: wording changed on this page and wherever the same line appears",
+  "F163": "fixed: wording changed on this page and wherever the same line appears",
+  "F164": "fixed: wording changed on this page and wherever the same line appears",
+  "F165": "fixed: wording changed on this page and wherever the same line appears",
+  "F166": "fixed: wording changed on this page and wherever the same line appears",
+  "F167": "fixed: wording changed on this page and wherever the same line appears",
+  "F168": "fixed: wording changed on this page and wherever the same line appears"
  },
  "carried_over": [
   {
@@ -1863,6 +1935,58 @@
     294
    ],
    "reason": "fixes for findings of the Dec 28, 2026 review of changed lines collected on PR 1413 (one review round)",
+   "numbers_kept": true,
+   "delta_reviewed": "2026-12-29"
+  },
+  {
+   "from_translation_sha256": "75dc330a55cfe41162049589011c45259947b55638b04c7c4ebff1828e3e7c38",
+   "date": "2026-12-29",
+   "segments": 12,
+   "delta": [
+    11,
+    146,
+    180,
+    181,
+    182,
+    183,
+    185,
+    187,
+    189,
+    191,
+    193,
+    308
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "f5b597a46673c18038eb79b7006a394800c8efc61f6b7171da939eb732bea455",
+   "date": "2026-12-30",
+   "segments": 7,
+   "delta": [
+    180,
+    181,
+    183,
+    185,
+    187,
+    189,
+    337
+   ],
+   "reason": "review findings on the release 13 lines answered"
+  },
+  {
+   "from_translation_sha256": "e8d967e2c99e27ddaf2f5622e9e18a5ddcd50e48ab91ddef615627c492b19beb",
+   "date": "2026-12-30",
+   "segments": 5,
+   "delta": [
+    102,
+    164,
+    327,
+    485,
+    635
+   ],
+   "reason": "fix wording: bigger coins were spent more OFTEN, not a larger amount (bracketed study title)",
    "numbers_kept": true
   }
  ],
@@ -1877,7 +2001,7 @@
   "cbeae5d2c6a6",
   "7304f159fa73",
   "596f815f4d0f",
-  "e6e7ac64b276",
+  "205bb69a84b1",
   "e2344b9f846a",
   "c6a30f39f5a5",
   "1a7bc6b3addd",
@@ -2046,6 +2170,20 @@
   "58924cd37500",
   "7c98a9b5f0e3",
   "612f801fb678",
+  "78dbe6dd5016",
+  "c9536221082f",
+  "5c93c8305aa5",
+  "ff6d9495b901",
+  "a29a14ad7ef1",
+  "b2ee0947b933",
+  "c6908c8f525e",
+  "05b56bbf6f54",
+  "ddf7f22a04ea",
+  "1da0aa0f9dd2",
+  "8de865df05e0",
+  "214d33bfd8d0",
+  "7c98a9b5f0e3",
+  "4b6c4ec9d820",
   "ed62ea28414a",
   "b2d79cd4c3cb",
   "71a5bae649d8",
@@ -3051,6 +3189,38 @@
     "F158",
     "F159",
     "F160"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    11,
+    146,
+    180,
+    181,
+    182,
+    183,
+    185,
+    187,
+    189,
+    191,
+    193,
+    308
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14367,
+   "tokens_out": 4269,
+   "cost_usd": 0.0357,
+   "verdict": "Only after the fixes below. The translation obscures what the glossary measure compares, describes recurring outputs as receipts of payment, and turns an observation about unchanged amounts into a claim about what caused them to stay unchanged.",
+   "findings": [
+    "F161",
+    "F162",
+    "F163",
+    "F164",
+    "F165",
+    "F166",
+    "F167",
+    "F168"
    ]
   }
  ]

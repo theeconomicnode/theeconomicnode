@@ -440,6 +440,16 @@ def submit(a, key):
         items.append({'id': cid, 'page': path, 'lang': lang, 'translation_sha256': T.tr_hash(t), 'bytes': size, 'delta': nums})
         print(f'{"Would send" if a.dry_run or not key else "Sending"}: {T.tr_path(path, lang)} (minimal-diff review of segments {nums}, about {size // 4:,} tokens)')
     if not items: print('Nothing to review: every complete translation has a review of its current text.'); return
+    budget = getattr(a, 'budget_usd', None)
+    if budget is not None:
+        # nightly budget guard (founder, Dec 30, 2026, tools/translate/spend_guard.py): pages over tonight's allowance wait for a later night
+        import spend_guard as G
+        send, wait, used = G.choose(items, budget)
+        for it in wait: print(f'Held for a later night (monthly budget; tonight allows ${budget:.2f}): {T.tr_path(it["page"], it["lang"])}')
+        keep = {it['id'] for it in send}
+        lines = [l for l, it in zip(lines, items) if it['id'] in keep]; items = [it for it in items if it['id'] in keep]
+        print(f'BUDGET_SPEND {used:.2f}')
+        if not items: print('Nothing sent tonight: the monthly review budget is used for tonight.'); return
     if a.dry_run: return
     if not key: print('No key (secret OPENAI_TRANSLATION_KEY not set); nothing sent.'); return
     if getattr(a, 'direct', False): return direct(a, key, lines, items, brief)
@@ -551,6 +561,7 @@ def main():
     ap.add_argument('--extra-round', action='store_true', help=f'allow one review beyond {MAX_ROUNDS} rounds (only for a critical fix)')
     ap.add_argument('--whole-older', action='store_true', help='with --extra-round: send the whole page for a pending minimal-diff record whose reviewed text is not in git (the earlier record and its answers are kept)')
     ap.add_argument('--settle-hours', type=float, default=0, help='send a page only when its English (translation file) has been unchanged this long; the nightly run uses 20, a manual urgent submit 0')
+    ap.add_argument('--budget-usd', type=float, help='nightly budget guard: send only about this many dollars of reviews tonight (study pages first, then the cheapest); the rest wait')
     ap.add_argument('--direct', action='store_true', help='send the requests now at full price instead of as a batch')
     ap.add_argument('--max-usd', type=float, help='with --direct: stop sending when the reviews written cost this much (default 60)')
     a = ap.parse_args()

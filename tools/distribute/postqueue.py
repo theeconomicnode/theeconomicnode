@@ -48,6 +48,13 @@ def with_media(st):
     out.update({k: m[k] for k in MEDIA_KEYS if k in m})
     return out
 
+def limits_short(slug):
+    """True when the study's media file asks for the second, limits Short (limits_short = true at the top of the file).
+    A [[shorts]] block with angle "limits" only holds its lines; it does not ask for the Short (founder, Dec 30, 2026)."""
+    f = media_file(slug)
+    if not os.path.isfile(f): return False
+    with open(f, 'rb') as fh: return tomllib.load(fh).get('limits_short') is True
+
 def _toml_val(v):
     if isinstance(v, bool): return 'true' if v else 'false'
     if isinstance(v, (int, float)): return str(v)
@@ -356,8 +363,10 @@ def check_post(post, published=None):
         E.append('expires_after_hours must be a whole number of hours (0 = never)')
     elif post.expires_after_hours == 0 and post.kind != 'test':
         E.append('only test posts may never expire')
+    # x_reply_to: tweet id of an already sent X post; the post's first X part is sent as a reply to it (a link follow-up
+    # under a launch thread that went out without the article link, founder Dec 28, 2026).
     unknown = set(d) - {'id', 'kind', 'scheduled', 'platforms', 'source', 'expires_after_hours', 'parts', 'variants',
-                        'allow_hex', 'claims', 'labels', 'article', 'video', 'pin'}
+                        'allow_hex', 'claims', 'labels', 'article', 'video', 'pin', 'x_reply_to'}
     if unknown:
         E.append(f'unknown fields: {", ".join(sorted(unknown))}')
     labels = d.get('labels', {})
@@ -488,16 +497,54 @@ def check_post(post, published=None):
 VIDEO_KEYS = {'file', 'title', 'alt', 'release', 'sha256', 'synthetic', 'mirror', 'youtube_from'}
 
 
-def release_asset(release, name):
-    """The media/<id>/episode.json entry for a video kept in a GitHub release (tools/media/make_media.py), or None."""
+def release_episode(release):
+    """The media/<id>/episode.json record whose current release this is, or None."""
     d = os.path.join(ROOT, 'media')
     for ep_id in (os.listdir(d) if os.path.isdir(d) else []):
         f = os.path.join(d, ep_id, 'episode.json')
         if os.path.isfile(f):
             ep = json.load(open(f, encoding='utf-8'))
             if ep.get('release') == release:
-                return ep.get('assets', {}).get(name)
+                return ep
     return None
+
+
+def release_asset(release, name):
+    """The entry of one file kept in a GitHub release (tools/media/make_media.py), or None."""
+    return ((release_episode(release) or {}).get('assets') or {}).get(name)
+
+
+def can_still_send(post, now=None):
+    """False once a video's slot is more than 7 days past: it was sent or has expired (publish.py), so its text is only a record."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    return not isinstance(post.scheduled, dt.datetime) or now - post.scheduled <= dt.timedelta(days=7)
+
+
+def _seconds(clock):
+    n = 0
+    for x in clock.split(':'):
+        n = n * 60 + int(x)
+    return n
+
+
+def stale_video_text(post, vid):
+    """A narrated video that was made again has a new length and new chapter times; the post must state the new ones (outside
+    audit R3-03, Dec 29, 2026: a re-made video kept "1:54 long" for a 2:54 video). One second of rounding is allowed."""
+    ep = release_episode(vid['release']) or {}
+    v = ep.get('video') or {}
+    said, real = re.match(r'Narrated video, ([\d:]+) long\.', vid.get('alt') or ''), v.get('duration_s', ep.get('duration_s'))
+    E = []
+    if said and real and abs(_seconds(said[1]) - real) > 1.5:
+        E.append(f'video.alt says {said[1]} long, but the video is {int(real) // 60}:{int(real) % 60:02d} (it was made again): run package.py, or fix the text')
+    if 'youtube' in (post.platforms or []):
+        text = '\n'.join(p.get('text', '') for p in post.parts('youtube'))
+        have = [ln.split(' ', 1) for ln in text.partition('\nChapters\n')[2].splitlines() if re.match(r'[\d:]+ ', ln)]
+        want = v.get('chapters', ep.get('chapters', []))
+        if len(want) < 3 or '\nChapters\n' not in text:      # package.py lists three chapters or more; a post may leave them out
+            want = []
+        if [t for _, t in have] != [t for _, t in want] or any(abs(_seconds(a) - b) > 1.5 for (a, _), (b, _) in zip(have, want)):
+            E.append('the chapters in the description are not those of the current video (it was made again): run package.py, or fix the text')
+    return E
 
 
 def check_video(post, vid):
@@ -528,6 +575,8 @@ def check_video(post, vid):
             E.append(f'video {f} is not listed in any media/<id>/episode.json with release {vid["release"]}')
         elif a.get('sha256') != vid.get('sha256'):
             E.append(f'video.sha256 does not match media episode.json for {vid["release"]}/{f}')
+        if can_still_send(post) and majors_block(post):      # from Dec 30 on; earlier ones are out
+            E += stale_video_text(post, vid)
         if [p for p in post.platforms or [] if p != 'youtube']:
             E.append('a release (long-form) video goes to youtube only')
         if vid.get('synthetic') is not True:
@@ -801,26 +850,42 @@ def review_files(post):
 
 
 def current_review(post):
-    """(path, record) of the review of the post's exact current text, from its folder or distribution/reviews; or (None, None)."""
-    import hashlib
+    """(path, record) of the review of the post's exact current text, from its folder or distribution/reviews; or (None, None).
+    When both places hold one, the one the review job wrote wins (review_stamp.py), so a new review replaces one that does not count."""
+    import hashlib, review_stamp
+    found = []
     sha = hashlib.sha256(open(post.path, 'rb').read()).hexdigest()
     for f in review_files(post):
         rec = json.load(open(f, encoding='utf-8'))
         if rec.get('post_sha256') == sha:
-            return f, rec
-    return None, None
+            if review_stamp.genuine(rec):
+                return f, rec
+            found.append((f, rec))
+    return found[0] if found else (None, None)
 
 
 # Founder, Dec 19, 2026 (release-process audit item 2): at most three outside-review rounds per post, as for translations.
-# A round is a review of a new version made after the previous version had an open critical finding. After the third,
+# A round is a review of a new version made after the previous version had an open finding that blocks. After the third,
 # the post is not reviewed again: the writer holds it (distribution/held/ with the reason) or asks the coordinator,
 # instead of looping against its send time. #6's thread took seven rounds on Dec 19, 2026.
 MAX_REVIEW_ROUNDS = 3
 
 
-def open_criticals(rec):
+# Founder, Dec 29, 2026: a valid major finding is fixed before a post or video goes out. So from this date's slots on, every major
+# has one of two endings: the text is fixed, or the finding is answered under "responses" with the reason it needs no change
+# (for example: the text is true, its plain reading is right and it passed the newcomer read). Earlier posts went out under the old rule.
+MAJORS_BLOCK_FROM = dt.datetime(2026, 12, 30, tzinfo=dt.timezone.utc)
+
+
+def majors_block(post):
+    return not isinstance(post.scheduled, dt.datetime) or post.scheduled >= MAJORS_BLOCK_FROM
+
+
+def open_blocking(rec, post):
+    """Findings that stop the post: not answered, and critical (or major, where majors block)."""
     answered = (rec or {}).get('responses', {})
-    return [x for x in (rec or {}).get('findings', []) if x.get('severity') == 'critical' and x.get('id') not in answered]
+    levels = ('critical', 'major') if majors_block(post) else ('critical',)
+    return [x for x in (rec or {}).get('findings', []) if x.get('severity') in levels and x.get('id') not in answered]
 
 
 def latest_review(post):
@@ -843,14 +908,14 @@ def review_round(post):
         return 1
     if prev.get('post_sha256') == hashlib.sha256(open(post.path, 'rb').read()).hexdigest():
         return prev.get('round', 1)
-    return prev.get('round', 1) + 1 if open_criticals(prev) else 1
+    return prev.get('round', 1) + 1 if open_blocking(prev, post) else 1
 
 
 def check_review(post):
     """The outside review (tools/distribute/review_posts.py). Founder decision, December 10, 2026: only a critical finding
     on the post's current text blocks it, until the post is fixed or the finding is answered under "responses" in
-    review.json. Critical includes a missing qualification that changes a finding's scope or population. Major and minor
-    findings are warnings the founder sees in the pull request; posts are not rewritten until every warning disappears."""
+    review.json. Critical includes a missing qualification that changes a finding's scope or population. Since December 29,
+    2026 an open major blocks too (MAJORS_BLOCK_FROM): fixed, or answered with a reason. Minor findings are warnings."""
     if not needs_review(post):
         return [], []
     f, rec = current_review(post)
@@ -859,16 +924,16 @@ def check_review(post):
                 if not in_review_window(post) else 'the nightly review workflow reviews it')
         if review_files(post):
             if review_round(post) > MAX_REVIEW_ROUNDS:
-                return [f'REVIEW ROUND CAP: {MAX_REVIEW_ROUNDS} outside-review rounds ended with an open critical finding, '
+                return [f'REVIEW ROUND CAP: {MAX_REVIEW_ROUNDS} outside-review rounds ended with a finding still open, '
                             'so this version is not reviewed again and is never sent; hold the post (distribution/held/, '
                             'with the reason) or ask the coordinator (founder, Dec 19, 2026)'], []
             return [], [f'the outside review is of an earlier version of this post; {when}']
         return [], [f'no outside review yet ({when}; it is never sent unreviewed)']
     answered = rec.get('responses', {})
-    open_ = [x for x in rec.get('findings', []) if x.get('severity') == 'critical' and x['id'] not in answered]
+    open_ = open_blocking(rec, post)
     return ([f'outside review {x["id"]} ({x["severity"]}, rule {x.get("rule")}): {x.get("problem", "")[:160]}' for x in open_],
             [f'outside review {x["id"]} ({x["severity"]}): {x.get("problem", "")[:120]}' for x in rec.get('findings', [])
-             if x.get('severity') in ('major', 'minor') and x['id'] not in answered])
+             if x.get('severity') in ('major', 'minor') and x['id'] not in answered and x not in open_])
 
 
 # ---- mirrored platforms (TikTok, Instagram, Threads, Facebook via Buffer) -------------------------------------------
@@ -915,7 +980,7 @@ def short_links(text, platform):
         code = shortlink.code(mm.group(1))
         if not code:
             return m.group(0)
-        short = SITE.split('://', 1)[1] + '/s/' + code
+        short = SITE.split('://', 1)[1] + '/' + code   # no "/s/" since Dec 28, 2026; both still redirect
         return short + (' (link in bio)' if platform == 'instagram' else '')
     return URL_RE.sub(sub, text)
 AI_VOICE_NOTE = 'Narrated by an AI-generated voice from the published text.'

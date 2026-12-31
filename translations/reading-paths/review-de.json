@@ -1,8 +1,8 @@
 {
  "page": "/reading-paths/",
  "lang": "de",
- "translation_sha256": "1e10489f5ee47a8fffa4cbe50dd5edd8ec1533892029e8377e8e1d598aa3b7d4",
- "source_sha256": "ecd778aa5df15a2541c538e78fe3d61c8a4feb7d61fe2f0f2d405c57d6f27a36",
+ "translation_sha256": "a7b68410a978142ae77b1796c37043c3d895a14c3901a132d129a5101d73df48",
+ "source_sha256": "5e5f36065a07dc8ef2375654fe5b650662a9ab9006ce376b0a76e02d87decb60",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -290,6 +290,30 @@
    "problem": "“der Bitcoin-Betrag in winzigen Coins” can sound like the combined amount in many coins. The comparison is with the amount in an individual coin.",
    "fix": "[Würden neue Bitcoin-Signaturen mehr kosten, als ein winziger Bitcoin-Coin enthält?]",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F35",
+   "severity": "major",
+   "segment": 37,
+   "problem": "“Wiederholte Beträge” reads as amounts that were already identical. What recurred was receipt at the same address; whether the amounts matched in dollars or in bitcoin was the comparison.",
+   "fix": "Wenn dieselbe Bitcoin-Adresse wiederholt Bitcoin erhielt, stimmte der Dollarwert der Beträge trotz Preisschwankungen 2024–26 häufiger überein als 2011–15, der Betrag in Bitcoin dagegen seltener.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F36",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“Stark schwankt” restricts the question to large price swings, which the English does not specify. “Wiederholte Bitcoin-Beträge” also makes it sound as though the amounts in bitcoin already match, although that is one of the possibilities being tested.",
+   "fix": "<b>Warum sie in diesem Pfad steht:</b> Sie prüft diese Frage: Wenn der Bitcoin-Preis schwankt, bleibt bei wiederholten Übertragungen von Bitcoin dann der Dollarwert oder der Betrag in Bitcoin gleich?",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F37",
+   "severity": "major",
+   "segment": 39,
+   "problem": "“Ein erhaltener Dollarwert” can mean a dollar value that was received, especially after a reference to an address receiving bitcoin. The limitation concerns a dollar value that stayed the same.",
+   "fix": "<b>Was die Studie nicht zeigt:</b> Dass der Dollarwert gleich bleibt, zeigt nicht, dass jemand in Dollar denkt.",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -330,7 +354,10 @@
   "F29": "fixed: segment 49 now says \"in größeren Abständen hinzufügte\", so the comparison is about the spacing of new batches and not the time to process one",
   "F30": "fixed: segment 50 now says \"in größeren Abständen aufeinanderfolgten\", the wording used in segment 49",
   "F32": "fixed: segment 59 bracket now starts \"Bei Bitcoin entfällt auf kleine Coins ...\", restoring \"On Bitcoin\"; \"Netzwerkgebühren\" is not used because the glossary term for fee is \"Gebühr\" and the English says only \"fees\"",
-  "F33": "fixed: segment 61 now starts \"Entfällt bei Bitcoin auf Coins ...\", restoring \"On Bitcoin\"; \"Netzwerkgebühren\" is not used because the English says only \"fees\""
+  "F33": "fixed: segment 61 now starts \"Entfällt bei Bitcoin auf Coins ...\", restoring \"On Bitcoin\"; \"Netzwerkgebühren\" is not used because the English says only \"fees\"",
+  "F35": "fixed: wording changed on this page and wherever the same line appears",
+  "F36": "fixed: wording changed on this page and wherever the same line appears",
+  "F37": "fixed: wording changed on this page and wherever the same line appears"
  },
  "carried_over": [
   {
@@ -448,6 +475,41 @@
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-28",
    "english": true
+  },
+  {
+   "from_translation_sha256": "1e10489f5ee47a8fffa4cbe50dd5edd8ec1533892029e8377e8e1d598aa3b7d4",
+   "date": "2026-12-29",
+   "segments": 4,
+   "delta": [
+    36,
+    37,
+    38,
+    39
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "e22924a841e2c668c939848b54c233b19420e51fa5fdb31d8d3b53524e2ee069",
+   "date": "2026-12-30",
+   "segments": 3,
+   "delta": [
+    37,
+    38,
+    39
+   ],
+   "reason": "review findings on the release 13 lines answered"
+  },
+  {
+   "from_translation_sha256": "ad39619cdac62fac56ad47547b3a191a11e1b46d1c29a97c07a0bc41977f1ece",
+   "date": "2026-12-30",
+   "segments": 1,
+   "delta": [
+    24
+   ],
+   "reason": "fix wording: bigger coins were spent more OFTEN, not a larger amount (bracketed study title)",
+   "numbers_kept": true
   }
  ],
  "read_segments": [
@@ -486,6 +548,10 @@
   "a56e1c048216",
   "dd0a8ba35c2b",
   "624f9b87db95",
+  "3e4142187a0b",
+  "e11f93283397",
+  "e5af7e226415",
+  "90c5d9f1ee3a",
   "255dcbc97b05",
   "917145d57be9",
   "5da500b8d63c",
@@ -654,6 +720,25 @@
     "F32",
     "F33",
     "F34"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    36,
+    37,
+    38,
+    39
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12504,
+   "tokens_out": 1798,
+   "cost_usd": 0.0215,
+   "verdict": "Only after the fixes below. The German should make clear that the receipts recur, not that their amounts are already identical, and should preserve the scope of the study question and the meaning of its limitation.",
+   "findings": [
+    "F35",
+    "F36",
+    "F37"
    ]
   }
  ]

@@ -1,8 +1,8 @@
 {
  "page": "/reading-paths/",
  "lang": "id",
- "translation_sha256": "097e21febef8b504e2facc56d7a985d905dcdbff4a5a9925864d36dd9e295065",
- "source_sha256": "ecd778aa5df15a2541c538e78fe3d61c8a4feb7d61fe2f0f2d405c57d6f27a36",
+ "translation_sha256": "99a36273519ba5c79664e500ad0fdff509a0cda98fc3a2d6f31602822703f263",
+ "source_sha256": "5e5f36065a07dc8ef2375654fe5b650662a9ab9006ce376b0a76e02d87decb60",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -345,6 +345,62 @@
    "problem": "“Total bitcoin yang dipegang” can suggest a pool defined by what people hold. The comparison is with the share of the overall bitcoin stock contained in the coins below the cutoff.",
    "fix": "Di jaringan Bitcoin, dalam lima tahun yang diuji dalam rentang 2018–25, porsi biaya yang dialokasikan ke koin bernilai kurang dari 0,01 bitcoin sekitar 60 hingga 140 kali proporsi jumlah bitcoin secara keseluruhan yang termuat dalam koin-koin itu.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F42",
+   "severity": "critical",
+   "segment": 35,
+   "problem": "“Nilai sebuah koin tidak sama dengan kekayaan seseorang” reads as a numerical inequality. The limitation is that the amount of bitcoin in a coin does not tell us how wealthy anyone is.",
+   "fix": "Replace “Nilai sebuah koin tidak sama dengan kekayaan seseorang” with “Jumlah bitcoin yang termuat dalam sebuah koin tidak menunjukkan seberapa besar kekayaan seseorang”.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F43",
+   "severity": "major",
+   "segment": 36,
+   "problem": "In the standalone title, “apakah nilai dolar AS-nya cocok?” can ask whether a value is suitable or matches an unstated reference. The English asks whether the two receipts have the same dollar value.",
+   "fix": "[Sebuah alamat menerima bitcoin dua kali: apakah nilai kedua kiriman itu dalam dolar AS sama?]",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F44",
+   "severity": "major",
+   "segment": 37,
+   "problem": "“Jumlah berulang ke alamat Bitcoin yang sama” does not clearly say what went to the address: amounts of bitcoin, not counts. “Melewati perubahan harga” also obscures that the amounts were compared across fluctuations in bitcoin’s price.",
+   "fix": "Untuk jumlah yang berulang dalam kiriman ke alamat Bitcoin yang sama, nilainya dalam dolar AS lebih sering tetap sama di tengah fluktuasi harga bitcoin pada 2024–26 dibandingkan dengan 2011–15, sedangkan jumlah bitcoinnya lebih jarang tetap sama.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F45",
+   "severity": "critical",
+   "segment": 38,
+   "problem": "“Berubah tajam” restricts the question to sharp price changes. The English asks about price swings without specifying a threshold for their size or speed.",
+   "fix": "<b>Mengapa ada di jalur ini:</b> Studi ini menguji pertanyaan berikut: Ketika harga bitcoin berfluktuasi, apakah jumlah yang berulang dalam kiriman bitcoin tetap sama jika diukur dalam dolar AS atau dalam bitcoin?",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F46",
+   "severity": "critical",
+   "segment": 39,
+   "problem": "“Bertahannya nilai dolar AS” reads as the U.S. dollar itself retaining its value. The English refers to a bitcoin amount retaining its value when measured in dollars.",
+   "fix": "<b>Yang tidak ditunjukkannya:</b> Nilai yang tetap sama jika diukur dalam dolar AS tidak menunjukkan bahwa ada orang yang berpikir tentang nilai dengan dolar AS sebagai acuan.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F47",
+   "severity": "critical",
+   "segment": 68,
+   "problem": "“Biaya transaksi untuk membelanjakan masing-masing” can be read as the full fee for a transaction spending each coin. The comparison is between the fee attributable to including one coin in a transaction and the amount of bitcoin that coin contains.",
+   "fix": "Dalam model dengan satu tarif biaya tetap, jika tanda tangan baru yang paling ringan digunakan, biaya untuk memasukkan masing-masing dari hampir separuh koin Bitcoin—semuanya bernilai sangat kecil—ke dalam transaksi akan melebihi jumlah bitcoin yang termuat dalam koin tersebut.",
+   "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F48",
+   "severity": "critical",
+   "segment": 70,
+   "problem": "“Jika tanda tangan baru digunakan” narrows what the study cannot tell about behavior to what people would do after adoption. The English does not condition that limitation on adoption; it also leaves open what people would do about adoption itself.",
+   "fix": "<b>Yang tidak ditunjukkannya:</b> apa yang akan dilakukan orang, siapa pemilik koin tersebut, atau bagaimana biaya akan berubah dalam skenario yang dimodelkan.",
+   "delta_review": "2026-12-29"
   }
  ],
  "could_not_verify": [
@@ -392,7 +448,14 @@
   "F38": "fixed: segment 51: \"sengaja membiarkan sebagian ruang dalam blok tidak terpakai\" narrowed the English; it is now \"menahan sebagian ruang blok\" (hold space back), without saying how",
   "F39": "fixed: segment 53: a spend is now glossed as a coin being moved, so it is not read as a purchase; \"pembelanjaan\" is kept as the glossary term",
   "F40": "fixed: segment 57: same correction as F33 (\"lebih sering daripada biasanya\")",
-  "F41": "fixed: segment 60: same correction as F34 (coins' share of all bitcoin; no \"dipegang\")"
+  "F41": "fixed: segment 60: same correction as F34 (coins' share of all bitcoin; no \"dipegang\")",
+  "F42": "fixed: wording changed on this page and wherever the same line appears",
+  "F43": "fixed: wording changed on this page and wherever the same line appears",
+  "F44": "fixed: wording changed on this page and wherever the same line appears",
+  "F45": "fixed: wording changed on this page and wherever the same line appears",
+  "F46": "fixed: wording changed on this page and wherever the same line appears",
+  "F47": "fixed: wording changed on this page and wherever the same line appears",
+  "F48": "fixed: wording changed on this page and wherever the same line appears"
  },
  "carried_over": [
   {
@@ -528,6 +591,49 @@
     66
    ],
    "reason": "fixes for findings of the Dec 28, 2026 review of changed lines collected on PR 1413 (one review round)",
+   "numbers_kept": true,
+   "delta_reviewed": "2026-12-29"
+  },
+  {
+   "from_translation_sha256": "097e21febef8b504e2facc56d7a985d905dcdbff4a5a9925864d36dd9e295065",
+   "date": "2026-12-29",
+   "segments": 7,
+   "delta": [
+    35,
+    36,
+    37,
+    38,
+    39,
+    68,
+    70
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-29",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "15a5c96b1dd225984a4674110038411d474bfb6e4846e1582fcea5c44fb84b81",
+   "date": "2026-12-30",
+   "segments": 7,
+   "delta": [
+    35,
+    36,
+    37,
+    38,
+    39,
+    68,
+    70
+   ],
+   "reason": "review findings on the release 13 lines answered"
+  },
+  {
+   "from_translation_sha256": "53d7201c0a5e185ba20a2a3f9225fc458d6dce44273baf3c5f03d2ed5aef0573",
+   "date": "2026-12-30",
+   "segments": 1,
+   "delta": [
+    24
+   ],
+   "reason": "fix wording: bigger coins were spent more OFTEN, not a larger amount (bracketed study title)",
    "numbers_kept": true
   }
  ],
@@ -567,6 +673,10 @@
   "a56e1c048216",
   "dd0a8ba35c2b",
   "624f9b87db95",
+  "3e4142187a0b",
+  "e11f93283397",
+  "e5af7e226415",
+  "90c5d9f1ee3a",
   "255dcbc97b05",
   "917145d57be9",
   "5da500b8d63c",
@@ -751,6 +861,32 @@
     "F39",
     "F40",
     "F41"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "segments": [
+    35,
+    36,
+    37,
+    38,
+    39,
+    68,
+    70
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13258,
+   "tokens_out": 4803,
+   "cost_usd": 0.0373,
+   "verdict": "Only after the fixes below. The translation needs to distinguish the dollar value of a bitcoin amount from the value of the dollar itself, identify the fee attributable to adding one coin to a transaction, and preserve the scope of the study’s limitations.",
+   "findings": [
+    "F42",
+    "F43",
+    "F44",
+    "F45",
+    "F46",
+    "F47",
+    "F48"
    ]
   }
  ]

@@ -42,7 +42,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install --quiet cryptography
+      - run: pip install --quiet cryptography==51.0.1    # one known version beside the signing key; raise it on purpose
       - name: Check the inputs
         env:
           BRANCH: ${{ inputs.branch }}
@@ -102,6 +102,9 @@ jobs:
           [ -n "$list" ] || { echo "::error::no study to sign"; exit 1; }
           for s in $list; do
             [ -f "studies/$s/study.json" ] || { echo "::error::no study at studies/$s on this branch"; exit 1; }
+            # The rerun README and codecheck.yml (tools/rerun_meta.py), for packages revised from December 30, 2026:
+            # written here so every new study and every new version carries them without a manual step.
+            python3 "$GITHUB_WORKSPACE/tools/rerun_meta.py" --if-applies "studies/$s"
             python3 "$GITHUB_WORKSPACE/tools/sign.py" sign "studies/$s" --key "$RUNNER_TEMP/k" --allowed "$allowed"
             python3 "$GITHUB_WORKSPACE/tools/sign.py" verify "studies/$s" --allowed "$allowed"
           done

@@ -53,3 +53,11 @@ Only after the fixes below. The German description drops a key limitation and do
   Proposed fix: „Die Frage, mit welchem Geld Menschen rechnen, ist die Frage nach der Recheneinheit und steht im Zentrum der Geldökonomik.“
 - **F16** (critical, segment 368): “Damit vereinbar, dass manche Beträge in Dollar festgelegt worden sein könnten” adds a hedge inside the compatibility claim. The English says the finding is consistent with some amounts having been set in dollars; it does not assert that they were.  
   Proposed fix: „Der Befund ist damit vereinbar, dass manche Beträge in Dollar festgelegt wurden – sei es vom Sender oder von der Software.“
+
+## Minimal-diff review, 2026-12-29
+
+Segments [103] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 103 is faithful enough to publish as part of the labelled German translation.
+
+None.

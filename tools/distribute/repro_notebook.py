@@ -65,9 +65,8 @@ def build(root, entry):
     sj = json.load(open(os.path.join(root, 'studies', slug, 'study.json'), encoding='utf-8'))
     url = f'{SITE}/research/{slug}/'
     major = 'v' + (str(sj.get('version') or entry.get('version') or '1').split('.')[0] or '1')
-    csvs = sorted(f for f in os.listdir(os.path.join(root, 'studies', slug, 'data')) if f.endswith('.csv'))
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import reuse   # tools/reuse.py
-    csvs = reuse.plain_first(root, slug, csvs)   # the first cell reads csvs[0] with plain pandas: a file with no '#' note lines
+    csvs = reuse.plain_first(root, slug, reuse.data_tables(root, slug))   # the first cell reads csvs[0] with plain pandas: a file with no '#' note lines
     raw = f'https://raw.githubusercontent.com/{REPO}/main/studies/{slug}/'
     fallback = None if csvs else repo_data_file(root, slug)   # no plain CSV on the data API: read the repository copy instead
     api = f'{SITE}/data/{slug}/{major}'

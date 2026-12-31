@@ -20,7 +20,7 @@ import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(HERE, 'reader_sim')); sys.path.insert(0, HERE)
-import short_items
+import short_items, short_tabulate
 
 RECORDS = os.path.join(ROOT, 'content', 'comprehension.json')
 
@@ -30,15 +30,44 @@ def load_records(path=None):
     except (OSError, ValueError): return {}
 
 
-def record_ok(r):
-    """A record blocks only when its level is 'fail' ('floor' is for posts, 'borderline' for other non-title texts, 'defendable' for captions, alts and posts with 0 misreads (Dec 25, 2026); see
-    short_tabulate.level). Records made before levels existed use passed."""
-    return (r.get('level') != 'fail') if 'level' in r else bool(r.get('passed'))
+OK_LEVELS = {'pass', 'floor', 'defendable', 'borderline', 'cap'}   # 'cap' = the round-cap rule, written by hand with a note (Dec 22, 2026)
+
+
+def for_kind(r, kind=None):
+    """The reading of these words made for this kind, when there is one beside the first (short_tabulate.merge); else the record itself."""
+    return ((r or {}).get('also') or {}).get(kind) or r
+
+
+def audience_ok(r, kind):
+    """A text read by people who know a little Bitcoin has not been read by a newcomer; the other way round is the harder test."""
+    r = for_kind(r, kind)
+    prof = r.get('profile') or short_items.profile(r.get('kind'))
+    return kind is None or prof != short_items.LITTLE or short_items.profile(kind) == short_items.LITTLE
+
+
+def level_for(r, kind=None):
+    """A record's level where the text is used. The same words can be a caption in one place and a title in another, and each kind
+    has its own rule, so a reading made for another kind is judged again under the rule of the kind asked for (Dec 30, 2026). That can
+    only be stricter: a text that failed where it was read does not pass somewhere else."""
+    r = for_kind(r, kind)
+    if not r: return 'fail'
+    if kind and r.get('kind') and r['kind'] != kind:
+        if level_for(r) == 'fail' or not audience_ok(r, kind) or not all(isinstance(r.get(k), int) for k in ('n', 'readers_ok', 'would_misread')): return 'fail'
+        return short_tabulate.level(kind, r['n'], r['readers_ok'], r['would_misread'])
+    if 'level' in r: return r['level']
+    return 'pass' if r.get('passed') else 'fail'
+
+
+def record_ok(r, kind=None):
+    """A record lets a text through only at a known level that is not 'fail' ('floor' is for posts, 'borderline' for other non-title
+    texts, 'defendable' for captions, alts and posts with 0 misreads (Dec 25, 2026); see short_tabulate.level). An unknown level
+    blocks. Records made before levels existed use passed. Give the kind of the text as it is used."""
+    return level_for(r, kind) in OK_LEVELS
 
 
 def flagged(items, records):
     """Borderline items: they do not block, but the writer should rework them (4 of 6, or one misread more than the kind allows)."""
-    return [i for i in items if (records.get(i['sha256']) or {}).get('level') in ('borderline', 'floor', 'defendable')]
+    return [i for i in items if level_for(records.get(i['sha256']), i['kind']) in ('borderline', 'floor', 'defendable', 'cap')]
 
 
 def status(items, records):
@@ -47,13 +76,14 @@ def status(items, records):
     by_id = {i['id']: i for i in items}
     for it in items:
         r = records.get(it['sha256'])
-        if r and record_ok(r) and it['kind'] == 'answer_ask' and r.get('level') == 'floor':
+        if r and not audience_ok(r, it['kind']): r = None   # read by the other audience: it still needs its own reading
+        if r and it['kind'] == 'answer_ask' and level_for(r, 'answer_ask') == 'floor':
             # question-line floor (founder, Dec 24, 2026): below the pass mark only while the card and page under it pass
             qid = it['id'].rsplit(':', 1)[0]
             sib = [by_id.get(f'{qid}:card'), by_id.get(f'{qid}:page')]
-            if not all(x and x['sha256'] in records and record_ok(records[x['sha256']]) for x in sib):
+            if not all(x and x['sha256'] in records and record_ok(records[x['sha256']], x['kind']) for x in sib):
                 failed.append(it); continue
-        (ok if r and record_ok(r) else failed if r else missing).append(it)
+        (ok if r and record_ok(r, it['kind']) else failed if r else missing).append(it)
     return missing, failed, ok
 
 
@@ -77,7 +107,7 @@ def blocking(items, records, grandfathered=None):
 def report(items, records, limit=8):
     """-> (problems [str], n_ok). One line per kind of problem, with examples."""
     missing, failed, ok = status(items, records)
-    out = []
+    records = dict(records, **{i['sha256']: for_kind(records[i['sha256']], i['kind']) for i in failed}); out = []
     if failed:
         out.append(f'{len(failed)} text(s) read and not understood: ' + '; '.join(
             f'{i["id"]} ({records[i["sha256"]]["readers_ok"]}/{records[i["sha256"]]["n"]} readers ok'
@@ -116,9 +146,9 @@ def main(argv=None):
     if lst:
         for i in items:
             r = recs.get(i['sha256'])
-            print(f'{(("PASS" if r["passed"] else r.get("level", "fail").upper()) if r else "none")}\t{i["kind"]}\t{i["id"]}\t{i["text"][:90]}')
+            print(f'{(level_for(r, i["kind"]).upper() if r else "none")}\t{i["kind"]}\t{i["id"]}\t{i["text"][:90]}')
     problems, n_ok = report(items, recs)
-    for i in flagged(items, recs): print(f'FLAG  {recs[i["sha256"]]["level"]} ({recs[i["sha256"]]["readers_ok"]}/{recs[i["sha256"]]["n"]}): {i["id"]}: {i["text"][:80]}')
+    for i in flagged(items, recs): print(f'FLAG  {level_for(recs[i["sha256"]], i["kind"])} ({recs[i["sha256"]]["readers_ok"]}/{recs[i["sha256"]]["n"]}): {i["id"]}: {i["text"][:80]}')
     lvl = 'WARN' if warn else 'FAIL'
     for p in problems: print(f'{lvl}  {p}')
     print(f'COMPREHENSION GATE: {n_ok} of {len(items)} short texts have a passing newcomer reading' + ('' if not problems else f'; {lvl} (see above)'))

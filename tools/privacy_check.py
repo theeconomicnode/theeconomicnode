@@ -56,6 +56,13 @@ def tracked_files():
     return [p for p in out.decode('utf-8', 'replace').split('\0') if p]
 
 
+def links(paths):
+    """Tracked symbolic links: one could make a build publish, or a reviewer read, a file outside the repository (security audit SEC-01)."""
+    out = subprocess.run(['git', 'ls-files', '-s', '-z'], capture_output=True).stdout.decode('utf-8', 'replace')
+    found = {e.split('\t', 1)[1] for e in out.split('\0') if e.startswith('120000 ')}
+    return [f'{p}: symbolic link (commit the file itself)' for p in paths if p in found]
+
+
 def check_path(path):
     if CODE_DIRS.match(path):
         return []
@@ -96,7 +103,7 @@ def check(paths, read=None):
 
 def main(argv):
     paths = argv[1:] or tracked_files()
-    problems = check(paths)
+    problems = links(paths) + check(paths)
     if problems:
         print('Privacy check FAILED. This repository is public; move this material to the private research repo '
               '(theeconomicnode/research) or remove it:')

@@ -23,6 +23,12 @@ Current-events track (same run, Sundays and Wednesdays): headlines from owner-pu
 macro news (NEWS_FEEDS) from the last 8 days, kept when they touch Bitcoin or a macro/monetary subject, saved to
 <store>/news/<date>.jsonl (headline, link, date, short scrubbed summary). Claude keeps only events our node can test
 through a real mechanism (discovery/README.md "Current-events track").
+Prediction-market track (same run, Sundays only; founder approved Dec 26, 2026): titles and trading volume of open
+Polymarket (public Gamma search API) and Kalshi (public events feed) markets that touch our topics (MARKET_TOPICS),
+saved to <store>/markets/<date>.jsonl. A reading list for how people word questions about Bitcoin, quantum, old
+coins, fees and the dollar, so answer pages can use the wording people search. It never picks studies, stores no
+odds or prices, and makes no prediction. Claude triages it with the weekly pass (research repo discovery/README.md
+"Prediction-market track").
 Not used: X (founder refused its API, Dec 10, 2026); Reddit (new API access needs a pre-approved application under
 its Responsible Builder Policy; unauthenticated scraping is not a permitted route); Google Trends (API is an
 invitation-only alpha; scraping is not permitted); Bitcointalk (its RSS answers automated clients with 403
@@ -503,6 +509,74 @@ def news(store, now, dry_run=False, days=DEFAULT_DAYS):
     return rows, status
 
 
+# ---- prediction-market track: market titles people search ---------------------------------------------------------
+
+POLYMARKET_SEARCH = 'https://gamma-api.polymarket.com/public-search'
+KALSHI_EVENTS = 'https://api.elections.kalshi.com/trade-api/v2/events'
+# Search terms for Polymarket and the keyword filter for Kalshi. Topics only: no price or odds data is stored.
+MARKET_TOPICS = ['bitcoin', 'satoshi', 'quantum', 'stablecoin', 'halving', 'hashrate', 'bitcoin reserve', 'bitcoin etf',
+                 'strategy bitcoin', 'fed rate', 'inflation', 'dollar']
+MARKET_RE = re.compile(r'\b(?:bitcoin|btc|satoshi|quantum|rsa|sha-?256|stablecoins?|usdt|usdc|halving|hash ?rate|mining|'
+                       r'crypto\w*|fed(?:eral)? (?:funds|reserve|rate)\w*|rate cuts?|cpi|inflation|dollar|tether)\b', re.I)
+MARKET_CAP_PER_TOPIC = 40
+
+
+def markets(store, now, dry_run=False):
+    seen = set()
+    for path in glob.glob(os.path.join(store, 'markets', '*.jsonl')):
+        with open(path) as f:
+            seen.update(json.loads(line)['id'] for line in f if line.strip())
+    rows, status = [], {}
+
+    def add(platform, url, title, volume, topic):
+        title = scrub(strip_html(title))[:300]
+        i = hashlib.sha1(url.encode()).hexdigest()[:16]
+        if not title or i in seen:
+            return 0
+        seen.add(i)
+        rows.append({'id': i, 'platform': platform, 'url': url, 'date': f'{now:%Y-%m-%d}', 'title': title,
+                     'volume_usd': round(float(volume or 0)), 'topic': topic})
+        return 1
+
+    kept = 0
+    try:
+        for topic in MARKET_TOPICS:
+            data = get(POLYMARKET_SEARCH, {'q': topic, 'limit_per_type': MARKET_CAP_PER_TOPIC, 'events_status': 'active'})
+            for ev in (data.get('events') or [])[:MARKET_CAP_PER_TOPIC]:
+                if ev.get('slug') and MARKET_RE.search(ev.get('title', '')):
+                    kept += add('polymarket', f'https://polymarket.com/event/{ev["slug"]}', ev.get('title', ''),
+                                ev.get('volume'), topic)
+            time.sleep(1)
+        status['polymarket'] = f'ok {kept}'
+    except Exception as e:
+        status['polymarket'] = f'failed {type(e).__name__}'
+    kept, cursor = 0, None
+    try:
+        for _ in range(10):
+            params = {'status': 'open', 'limit': 200}
+            if cursor:
+                params['cursor'] = cursor
+            data = get(KALSHI_EVENTS, params)
+            for ev in data.get('events') or []:
+                if ev.get('event_ticker') and MARKET_RE.search(ev.get('title', '')):
+                    kept += add('kalshi', f'https://kalshi.com/events/{ev["event_ticker"]}', ev.get('title', ''), 0,
+                                (ev.get('category') or '').lower())
+            cursor = data.get('cursor')
+            if not cursor:
+                break
+            time.sleep(1)
+        status['kalshi'] = f'ok {kept}'
+    except Exception as e:
+        status['kalshi'] = f'failed {type(e).__name__}'
+    print('markets        ' + ', '.join(f'{k} {v}' for k, v in status.items()) + f'; {len(rows)} new titles')
+    if rows and not dry_run:
+        os.makedirs(os.path.join(store, 'markets'), exist_ok=True)
+        with open(os.path.join(store, 'markets', f'{now:%Y-%m-%d}.jsonl'), 'a') as f:
+            for r in rows:
+                f.write(json.dumps(r, ensure_ascii=False) + '\n')
+    return rows, status
+
+
 class SkipSource(Exception):
     pass
 
@@ -583,6 +657,11 @@ def run(store, days=None, only=None, dry_run=False, now=None):
             _, state['news'] = news(store, now, dry_run)
         except Exception as e:
             print(f'news           failed {type(e).__name__}')
+    if (only and 'markets' in only) or (not only and now.weekday() == 6):     # Sundays only (weekday 6)
+        try:
+            _, state['markets'] = markets(store, now, dry_run)
+        except Exception as e:
+            print(f'markets        failed {type(e).__name__}')
     if not only or 'literature' in only:
         try:
             literature(store, state, now, dry_run)

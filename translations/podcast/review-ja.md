@@ -43,3 +43,12 @@ Only after the fixes below. Segment 12 needs to make clear that the comparison i
   Proposed fix: <a class="pt" href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold? [ビットコインで新しい署名方式を使うと、その費用はごく少額のコインに含まれるビットコインの金額を上回るのでしょうか？]</a>
 - **F12** (major, segment 16): “Do Bitcoin amounts match round dollar figures, like $50?” is left entirely in English. Keep the original title, but add a Japanese translation that makes clear that 50 is an example of a round US-dollar amount.  
   Proposed fix: <a class="pt" href="/research/which-currencies-do-bitcoin-amounts-round-to/">Do Bitcoin amounts match round dollar figures, like $50? [ビットコインの金額は、米ドルに換算すると、50ドルのようなきりのよい金額と一致しますか？]</a>
+
+## Minimal-diff review, 2026-12-29
+
+Segments [12] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. The Japanese title is visible beside the link, but the linked title itself is still English-only.
+
+- **F13** (major, segment 12): The Japanese title, “［一つのアドレスが二度ビットコインを受け取るとき、ドルでの価値は一致するのか？］”, appears after the closing </a> tag. The link therefore has an English-only title when read on its own.  
+  Proposed fix: <a class="pt" href="/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/">An address gets bitcoin twice: do the dollar values match? [ビットコインが同じ受取先（アドレス）に二度届いた場合、それぞれのドル換算額は一致しますか？]</a>

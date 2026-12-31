@@ -323,3 +323,28 @@ Only after the fixes below. The translation obscures several measurement definit
   Proposed fix: Der Bitcoin-Betrag, der in einem Jahr aus einer Größenklasse ausgegeben wird, geteilt durch den Bitcoin-Betrag im Bestand dieser Gruppe. Ein Wert von 10 bedeutet, dass das Zehnfache des Bestands ausgegeben wurde.
 - **F148** (major, segment 550): “In diesen Jahren” leaves the dates unstated in German, and the cited title does not identify the coins as Bitcoin coins.  
   Proposed fix: <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 wurden große Bitcoin-Coins öfter ausgegeben als kleine, doch zuletzt war der Unterschied kleiner]
+
+## Minimal-diff review, 2026-12-29
+
+Segments [11, 180, 181, 182, 183, 185, 187, 189, 191, 193, 326, 327, 331, 349] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The changed segments need to distinguish the two excess measures, identify which pairs the percentages refer to, preserve the limitation on inferring how people think, and keep the inline formula unchanged.
+
+- **F149** (major, segment 180): “Überschuss wiederholter Beträge, die … ihren Dollarwert oder ihren Betrag in Bitcoin behalten” reads as one combined excess for amounts meeting either condition. The English names two separate excess measures.  
+  Proposed fix: Wiederholte Bitcoin-Beträge bei Kursschwankungen: Überschuss über das Zufallsniveau, getrennt nach stabilem US-Dollar-Wert und stabilem Betrag in Bitcoin<a class="perm" href="#recurring-amount-dollar-excess" aria-label="Link to Dollar-kept and bitcoin-kept excess of repeated amounts through price swings">#</a>
+- **F150** (major, segment 181): “Überschuss … ihren Dollarwert oder ihren Betrag in Bitcoin behalten” makes the accessible link label sound as though it points to one combined measure rather than two separate measures.  
+  Proposed fix: Link zum Eintrag „Wiederholte Bitcoin-Beträge bei Kursschwankungen: Überschuss über das Zufallsniveau, getrennt nach stabilem US-Dollar-Wert und stabilem Betrag in Bitcoin“
+- **F151** (critical, segment 185): In “vom Rest der Anteil, dessen USD-Wert innerhalb von 2 % blieb”, “dessen” assigns the USD value to the share itself rather than to the remaining output pairs. Both tolerances describe changes between the two outputs in a pair.  
+  Proposed fix: Bitcoin-Seite: der Anteil dieser Paare, bei denen sich der Betrag in sats um höchstens 0,5 % änderte; Dollar-Seite: der Anteil der übrigen Paare, bei denen sich der Wert in US-Dollar um höchstens 2 % änderte.
+- **F152** (critical, segment 185): “In Prozentpunkten der Schwankungspaare” can be read as referring to pairs of price swings. The reference is to pairs of counted outputs that meet the price-move threshold stated above.  
+  Proposed fix: Die Differenz wird in Prozentpunkten angegeben und bezieht sich auf die Output-Paare, die die genannte Schwelle für die Kursänderung erfüllen.
+- **F153** (major, segment 187): The inline code was changed: “share”, “mean_perm” and “price” were replaced with “Anteil”, “Perm.-Mittel” and “Preis”, and the numeric notation and parenthetical were also altered. The inline formula must be preserved verbatim.  
+  Proposed fix: <code class="f">share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δlog price| ≥ log 1.2 (sats band checked first)</code>
+- **F154** (critical, segment 189): “Ein erhaltener Dollarwert zeigt kein Denken in Dollar” can be read as saying that a received dollar value shows an absence of dollar thinking. The English says that an unchanged dollar value does not establish how anyone thinks.  
+  Proposed fix: Aus einem gleichbleibenden Dollarwert lässt sich nicht schließen, dass jemand in Dollar denkt.
+- **F155** (major, segment 326): In the standalone heading, “nach Coin-Wert” can mean by market value rather than by the amount in bitcoin. “Sperrregel für mehrere Schlüssel” also does not explain what the rule specifies: how many of the available keys are needed.  
+  Proposed fix: Einzeln ausgegebene Bitcoin-Coins: Anteil mit offengelegter Regel dafür, wie viele von mehreren Schlüsseln zur Freigabe nötig sind (Multisig), nach Betrag in Bitcoin<a class="perm" href="#revealed-multisig-share" aria-label="Link to Revealed multisig share, by coin size">#</a>
+- **F156** (major, segment 327): The accessible link label repeats the ambiguous “nach Coin-Wert” and the opaque “Sperrregel für mehrere Schlüssel”. It should identify the grouping by amount in bitcoin and explain what the revealed rule specifies.  
+  Proposed fix: Link zum Eintrag „Einzeln ausgegebene Bitcoin-Coins: Anteil mit offengelegter Regel dafür, wie viele von mehreren Schlüsseln zur Freigabe nötig sind (Multisig), nach Betrag in Bitcoin“
+- **F157** (critical, segment 349): “Erwartete Anzahl” makes the chance baseline an absolute count in both sentences. The English specifies a net excess over chance without specifying that the baseline is a count.  
+  Proposed fix: Es geht um Coins, nicht um Zahlungen. Angegeben wird der Nettoüberschuss gegenüber dem, was durch Zufall zu erwarten wäre, nicht die Zahl der Coins, die wir identifiziert haben. Werden Coins mit einem Wert nahe an einem runden Dollarbetrag beiseitegelassen, fällt ein Teil des betrachteten Wertebereichs jeder Währung weg. Bei der Schätzung dessen, was durch Zufall zu erwarten wäre, wird dieser Wegfall berücksichtigt.

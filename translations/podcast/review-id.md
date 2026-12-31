@@ -51,3 +51,12 @@ Only after the fixes below. Segment 12 adds a finding that the English does not 
   Proposed fix: <a class="pt" href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold?</a> [Jika tanda tangan baru digunakan di Bitcoin, apakah biayanya akan melebihi nilai koin bitcoin yang sangat kecil (bagian bitcoin yang terpisah)?]
 - **F16** (critical, segment 16): “Jumlah Bitcoin berupa angka dolar AS bulat” treats the bitcoin amounts themselves as dollar figures. The English asks whether those amounts match round dollar values; $50 is an example of the dollar equivalent. The link also replaces the exact English study title instead of retaining it.  
   Proposed fix: <a class="pt" href="/research/which-currencies-do-bitcoin-amounts-round-to/">Do Bitcoin amounts match round dollar figures, like $50?</a> [Apakah jumlah bitcoin setara dengan angka bulat dalam dolar AS, seperti $50?]
+
+## Minimal-diff review, 2026-12-29
+
+Segments [12] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. The standalone episode title should make clear that the comparison is between the US-dollar values of the two bitcoin receipts.
+
+- **F17** (major, segment 12): “Apakah nilai dolar AS-nya cocok?” leaves unclear whose value is meant and what it is supposed to match. The English asks whether the bitcoin received on the two occasions had the same value in US dollars.  
+  Proposed fix: [Satu alamat menerima bitcoin dua kali: apakah kedua penerimaan itu bernilai sama dalam dolar AS?]

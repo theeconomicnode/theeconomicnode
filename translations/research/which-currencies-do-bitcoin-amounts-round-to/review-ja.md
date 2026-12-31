@@ -67,3 +67,12 @@ Only after the fixes below. The Japanese sometimes blurs what was counted, what 
   Proposed fix: 2023年から2026年11月までの、10,000ドル未満のビットコインの金額を示す点グラフです。確認のため、通貨ごとに架空の為替レートを16通り作り、もう一度調べました。ユーロでは、切りのいい額に当てはまった件数が見込みを上回った分は100件あたり0.19件で、ユーロ用の架空の為替レートで得られた16通りの値をすべて上回りました。人民元と円では、それぞれの通貨用の架空の為替レートで得られた値をすべて上回ることはありませんでした。ポンドの値は、ポンド用の架空の為替レートで得られた値を下回りました。
 - **F23** (major, segment 368): “切りのいい額での上乗せの大半は切りのいいドルの額にあり、その大半は少額でした” can read as a finding about monetary additions and their size. The English is about excess observations falling at round dollar figures, chiefly in the small-amount range.  
   Proposed fix: それでも、調べた五つの通貨を通して見ると、切りのいい額に当てはまった件数が見込みを上回った分の大半は、ドルで切りのいい額に当てはまったもので、主に少額の金額帯に集中していました。
+
+## Minimal-diff review, 2026-12-29
+
+Segments [103] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. The label should make clear that the current study provides context for the linked study.
+
+- **F24** (major, segment 103): 「背景を与える先」 sounds like a destination label and obscures the relationship: the current study helps readers understand the linked study.  
+  Proposed fix: <b>本研究は次の研究を理解するための背景情報を提供します：</b>
