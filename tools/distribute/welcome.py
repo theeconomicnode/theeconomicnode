@@ -10,16 +10,19 @@ it; the text is pasted into Buttondown's welcome email setting.
   python3 tools/distribute/welcome.py check                  wording checks (exit 1 on a failure)
   python3 tools/distribute/welcome.py preview <out.html>     an HTML preview for the founder
   python3 tools/distribute/welcome.py send --state <dir> [--dry-run]       send to new subscribers (the Action, every 30 min)
-  python3 tools/distribute/welcome.py probe --state <dir> --to <address>   send once to one subscribed address (a test)
+  python3 tools/distribute/welcome.py probe --state <dir>    send once to our own subscribed address, PROBE_TO (a test)
 
 How it is sent (December 17, 2026): Buttondown's own welcome email is on, but its text can only be changed on the paid
 Standard plan. So we send ours through the free API: the email is created once as an "imported" email (final, so
 Buttondown lets it be sent to one subscriber, and an import never mails the list), then sent to each new subscriber
-with POST /v1/subscribers/{id}/emails/{email_id}. On its first run the sender records every existing subscriber as
-already welcomed, so nobody who subscribed before it was switched on gets it. Only subscribers who confirmed (type
-"regular") within the last WINDOW_DAYS days are considered.
-State on the distribution-log branch: <state>/welcome/email.json (the Buttondown email id and a hash of the text it
-was made from; a changed text makes a new one) and <state>/welcome/sent.json (subscriber id -> date and how).
+with POST /v1/subscribers/{id}/emails/{email_id}. Only subscribers who confirmed (type "regular") within the last
+WINDOW_DAYS days are considered.
+Who has had it (legal audit L-01, December 30, 2026): a dated mark (MARK) in the private notes of the subscriber's own
+Buttondown record, written and read back BEFORE the email is sent. Nothing about a subscriber, not even an id, is
+written to this public repository or its run logs. (Buttondown's metadata field would do too, but needs a paid plan.)
+State on the distribution-log branch: <state>/welcome/email.json only (the Buttondown email id and a hash of the text
+it was made from; a changed text makes a new one). An old <state>/welcome/sent.json is carried over into the marks once,
+then deleted.
 Switch: site.json newsletter.welcome_email = true (a file, since agents cannot set GitHub variables; founder yes,
 December 17, 2026; DISTRIBUTION_ENABLED and BUTTONDOWN_API_KEY are needed too); otherwise a dry run.
 Explorer link (founder, December 17, 2026): once the research explorer is live (tools/explorer.py live(), the same gate
@@ -132,17 +135,33 @@ Sent once, right after someone confirms their subscription. Buttondown adds its 
 
 API = 'https://api.buttondown.com/v1'
 WINDOW_DAYS = 7
+MARK = 'welcome email sent'      # in the subscriber's private notes
+PROBE_TO = 'research@theeconomicnode.com'
 
 
 def _h():
     return {'Authorization': f'Token {os.environ["BUTTONDOWN_API_KEY"].strip()}', 'X-API-Version': '2026-04-01'}
 
 
+class Refused(RuntimeError):
+    """Buttondown answered no (HTTP 4xx): the request certainly did nothing."""
+
+
+def _private(text):
+    """The run logs are public: no subscriber id or email address in an error message."""
+    text = re.sub(r'(/subscribers/)[^/\s"]+', r'\1<id>', text)
+    text = re.sub(r'\bsub_[A-Za-z0-9]+', '<id>', text)
+    return re.sub(r'[^\s"\'<>:,]+@[^\s"\'<>,]+', '<address>', text)
+
+
 def _req(method, url, **kw):
     import requests
-    r = requests.request(method, url, headers=_h(), timeout=30, **kw)
+    try:
+        r = requests.request(method, url, headers=_h(), timeout=30, **kw)
+    except requests.RequestException as e:      # its message holds the address asked for; `from None` keeps it out of the log
+        raise RuntimeError(f'no answer to {method}: {_private(str(e))}') from None
     if r.status_code >= 400:
-        raise RuntimeError(f'HTTP {r.status_code} from {method} {url.split("?")[0]}: {r.text[:400]}')
+        raise (Refused if r.status_code < 500 else RuntimeError)(f'HTTP {r.status_code} from {method} {_private(url.split("?")[0])}: {_private(r.text[:400])}')
     return r.json() if r.text.strip() else {}
 
 
@@ -184,52 +203,74 @@ def send_to(sub_id, email_id):
     _req('POST', f'{API}/subscribers/{sub_id}/emails/{email_id}')
 
 
-def run(state, dry, today=None, list_subs=None, send=None, make=None):
-    """Welcome every confirmed subscriber not yet recorded. The first run only records who is already there."""
+def get_notes(sub_id):
+    return _req('GET', f'{API}/subscribers/{sub_id}').get('notes') or ''
+
+
+def set_notes(sub_id, notes):
+    """Save the notes and return them as Buttondown now holds them."""
+    return _req('PATCH', f'{API}/subscribers/{sub_id}', json={'notes': notes}).get('notes') or ''
+
+
+def mark(sub_id, notes, today, save):
+    """Write the mark into the subscriber's notes, keeping what is there. Stops the run if it did not stick: without
+    the mark the next run would send the email again."""
+    if MARK not in save(sub_id, '\n'.join(x for x in (notes, f'{MARK} {today.isoformat()}') if x)):
+        raise RuntimeError('Buttondown did not keep the welcome mark in a subscriber\'s notes: nothing sent')
+
+
+def run(state, dry, today=None, list_subs=None, send=None, make=None, notes=None, save=None):
+    """Welcome every confirmed subscriber of the last WINDOW_DAYS days whose record has no mark yet."""
     today = today or dt.datetime.now(dt.timezone.utc).date()
-    list_subs, send = list_subs or subscribers, send or send_to
-    path = os.path.join(state, 'welcome', 'sent.json')
-    first = not os.path.isfile(path)
-    sent = {} if first else json.load(open(path))
-    since = dt.date(2000, 1, 1) if first else today - dt.timedelta(days=WINDOW_DAYS)
-    new = [s for s in list_subs(since) if s['id'] not in sent]
-    if first:
-        for s in new:
-            sent[s['id']] = {'date': today.isoformat(), 'how': 'baseline: subscribed before the welcome email'}
-        print(f'First run: recorded {len(new)} existing subscriber(s) as already welcomed; nobody was emailed.')
-    elif not new:
-        print('No new subscribers to welcome.')
-        return 0
-    elif dry:
+    list_subs, send, notes, save = list_subs or subscribers, send or send_to, notes or get_notes, save or set_notes
+    old = os.path.join(state, 'welcome', 'sent.json')
+    done = set(json.load(open(old))) if os.path.isfile(old) else set()
+    new, carried = [], 0
+    for s in list_subs(today - dt.timedelta(days=WINDOW_DAYS)):
+        had = notes(s['id'])
+        if MARK in had:
+            continue
+        if s['id'] not in done:
+            new.append((s['id'], had))
+        else:
+            carried += 1
+            if not dry:
+                mark(s['id'], had, today, save)
+    if carried:
+        print(f'{"Would carry" if dry else "Carried"} {carried} earlier welcome(s) over into the subscriber record.')
+    if dry:
         print(f'Dry run: would welcome {len(new)} new subscriber(s).')
         return 0
-    else:
-        email_id, _ = ensure_email(state, make)
-        os.makedirs(os.path.dirname(path), exist_ok=True)
-        for s in new:
-            send(s['id'], email_id)
-            sent[s['id']] = {'date': today.isoformat(), 'how': 'welcome email', 'email': email_id}
-            # Saved after every send, so a failure partway never mails the same person twice.
-            json.dump(sent, open(path, 'w'), indent=2, sort_keys=True)
-        print(f'Welcomed {len(new)} new subscriber(s).')
-    if dry and first:
-        print('(dry run: the baseline is not saved)')
+    if os.path.isfile(old):
+        os.remove(old)
+        print('Deleted the old sent record.')
+    if not new:
+        print('No new subscribers to welcome.')
         return 0
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    json.dump(sent, open(path, 'w'), indent=2, sort_keys=True)
+    email_id, _ = ensure_email(state, make)
+    for sub_id, had in new:
+        mark(sub_id, had, today, save)      # first, so a failure partway never mails the same person twice
+        try:
+            send(sub_id, email_id)
+        except Refused:
+            save(sub_id, had)               # certainly not sent: the next run tries again
+            raise
+        except Exception as e:              # no clear answer: it may have gone out, so the mark stays (one missed email, never two)
+            raise RuntimeError(f'A welcome email may not have gone out; it will not be sent again. {e}') from None
+    print(f'Welcomed {len(new)} new subscriber(s).')
     return 0
 
 
-def probe(state, to):
-    """Send the welcome email once to one subscribed address, to test the route end to end."""
-    matches = [s for s in subscribers(dt.date(2000, 1, 1)) if s.get('email_address', '').lower() == to.lower()]
+def probe(state):
+    """Send the welcome email once to our own subscribed address, to test the route end to end."""
+    matches = [s for s in subscribers(dt.date(2000, 1, 1)) if s.get('email_address', '').lower() == PROBE_TO]
     if not matches:
-        print(f'{to} is not a confirmed subscriber: nothing sent.')
+        print(f'{PROBE_TO} is not a confirmed subscriber: nothing sent.')
         return 1
     email_id, created = ensure_email(state)
     print(f'Welcome email id {email_id} ({"created now" if created else "already existed"}).')
     send_to(matches[0]['id'], email_id)
-    print(f'Sent the welcome email to {to} only.')
+    print(f'Sent the welcome email to {PROBE_TO} only.')
     return 0
 
 
@@ -239,7 +280,6 @@ def main(argv):
     ap.add_argument('out', nargs='?')
     ap.add_argument('--state')
     ap.add_argument('--dry-run', action='store_true')
-    ap.add_argument('--to')
     a = ap.parse_args(argv)
     if a.cmd in ('send', 'probe'):
         if not a.state:
@@ -252,9 +292,7 @@ def main(argv):
             print('BUTTONDOWN_API_KEY is missing: nothing done.')
             return 0 if a.cmd == 'send' else 1
         if a.cmd == 'probe':
-            if not a.to:
-                ap.error('probe needs --to')
-            return probe(a.state, a.to)
+            return probe(a.state)
         site = json.load(open(os.path.join(q.ROOT, 'site.json'), encoding='utf-8'))
         on = (os.environ.get('DISTRIBUTION_ENABLED', '').strip().lower() == 'true'
               and (site.get('newsletter') or {}).get('welcome_email') is True)

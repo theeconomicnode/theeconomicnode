@@ -6,6 +6,7 @@
 - `prevout_audit_f96.json`: inputs whose previous output was missing (none in any period) and zero-value inputs, by period and band (`code/audit_prevout_f96.py`).
 - `RUN.json`: the run record (finish time, manifest and SHA-256 values of the validation and results files; it also names the record-only second analysis that shared the scan).
 - `validation.json`: the checks the run made before the analysis.
-- `shares_by_band_and_period.csv`: the same figures as a table: for each grouping (coin size in bitcoin, or dollar value on the day), period and band, the single-input spends, those revealing multisig, the share, and (bitcoin grouping) the Taproot single-signature share, the ceiling and the shares by kind of multisig. Written from `results_f96_seed_exact.json`.
+- `shares_by_band_and_period.csv`: the same figures as a table: for each grouping (coin size in bitcoin, or dollar value at the closing price of two days before the spend, an error in the frozen code), period and band, the single-input spends, those revealing multisig, the share, and (bitcoin grouping) the Taproot single-signature share, the ceiling and the shares by kind of multisig. Written from `results_f96_seed_exact.json`.
+- Dollar groups, wherever they appear in these files and in `outputs/dollars.csv`: the values use the closing price of two days before the spend (see `protocol/README.md`). They have not been recounted.
 
 Aggregates only: counts and shares by day, band and period; no transaction ids, addresses or transaction-level records. `code/rebuild.py` rebuilds every published chart and CSV table in `outputs/` from `results_f96_seed_exact.json`.

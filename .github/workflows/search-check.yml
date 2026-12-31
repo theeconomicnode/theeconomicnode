@@ -14,6 +14,10 @@ on:
         description: 'Also inspect every sitemap URL and list the pages Google has not indexed, by reason'
         type: boolean
         default: false
+      urls:
+        description: 'Instead: inspect only these addresses (space-separated) and show the canonical Google chose'
+        type: string
+        default: ''
 permissions:
   contents: read
   id-token: write            # lets Google check this workflow really is ours (no stored key)
@@ -45,8 +49,15 @@ jobs:
           GSC_PROPERTY: ${{ vars.GSC_PROPERTY }}
         run: python3 tools/monitor/search.py --check
       - name: Indexing status of every sitemap page (on demand)
-        if: steps.gsc.outputs.provider != '' && github.event_name == 'workflow_dispatch' && inputs.inspect
+        if: steps.gsc.outputs.provider != '' && github.event_name == 'workflow_dispatch' && inputs.inspect && inputs.urls == ''
         env:
           GSC_ACCESS_TOKEN: ${{ steps.gauth.outputs.access_token }}
           GSC_PROPERTY: ${{ vars.GSC_PROPERTY }}
         run: python3 tools/monitor/search.py --inspect
+      - name: Inspect chosen addresses (on demand)
+        if: steps.gsc.outputs.provider != '' && github.event_name == 'workflow_dispatch' && inputs.urls != ''
+        env:
+          GSC_ACCESS_TOKEN: ${{ steps.gauth.outputs.access_token }}
+          GSC_PROPERTY: ${{ vars.GSC_PROPERTY }}
+          INSPECT_URLS: ${{ inputs.urls }}
+        run: python3 tools/monitor/search.py --urls "$INSPECT_URLS"

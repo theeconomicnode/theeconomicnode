@@ -81,8 +81,9 @@ def card(root, entry):
     p = os.path.join(root, 'studies', slug, 'study.json')
     sj = json.load(open(p, encoding='utf-8')) if os.path.isfile(p) else {}
     url = f'{SITE}/research/{slug}/'
-    readme = os.path.join(root, 'studies', slug, 'data', 'README.md')
-    cols = open(readme, encoding='utf-8').read().strip() if os.path.isfile(readme) else ''
+    # the README of every folder a mirrored table comes from (the fees study keeps its main tables in data/p008/)
+    readmes = [os.path.join(root, 'studies', slug, 'data', d, 'README.md') for d in dict.fromkeys([os.path.dirname(f) for f in study_files(root, slug)] + [''])]
+    cols = '\n\n'.join(open(r, encoding='utf-8').read().strip() for r in readmes if os.path.isfile(r))
     caveat = sj.get('does_not_show') or (sj.get('limitations') or [None])[0]
     version = sj.get('version') or entry.get('version') or ''
     doi = sj.get('doi') or entry.get('doi')

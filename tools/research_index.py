@@ -9,11 +9,13 @@ copy at /research-index.json. Rules (also in research-index.json `_note`):
 - Every entry is read in full and assessed (founder, Dec 16, 2026: "make sure to read all in full if you add them to
   index so none say Listed, not assessed"): a note (what it found, method, data, how solid the evidence is) plus a
   reading record, either a published study's prior_work entry whose `how` says it was read in full, or the entry's own
-  `read` {how, date}. An entry without both fails the build. A work whose full text we cannot read goes in
-  `not_included` with its reason (credit only, no assessment), never in `sources`.
+  `read` {how, date}. An entry without both fails the build. A work whose full text we could not read is NOT listed
+  at all (founder, Dec 31, 2026: "no reason to list something we did not read; we cannot claim to know its
+  relevance"); a study that cites one records it in an `exclude` row so the build passes, and the private research
+  repository keeps the note of what was tried.
 - No truth scores or verdicts on claims: notes describe the evidence and its limits (check_text refuses verdict words).
 - Kept current as a by-product: every published study's prior_work and literature_search.not_included must match an
-  entry (by url, extra urls or alias), a `not_included` row or an `exclude` row, or the build fails. Sources found in
+  entry (by url, extra urls or alias) or an `exclude` row, or the build fails. Sources found in
   the private prior-research checks (research-index-checks.json, written by the research repository's export) are a
   reading queue: they are not shown until someone reads them in full and adds an entry with a note.
 
@@ -84,12 +86,12 @@ def match(entries, citation, url=None):
 
 def not_included(root=ROOT):
     """Works we could not read in full (credit and reason only, no assessment)."""
-    return [dict(x) for x in load(root).get('not_included') or []]
+    return []  # retired Dec 31, 2026: works not read are never listed
 
 
 def queue(root=ROOT):
     """Rows from the private prior-research checks not yet in the index: works waiting to be read in full."""
-    d = load(root); known = [dict(e) for e in d['sources']] + [dict(x) for x in d.get('not_included') or []]
+    d = load(root); known = [dict(e) for e in d['sources']]
     return [c for c in d['_checks'] if not match(known, None, c.get('url'))]
 
 
@@ -98,7 +100,7 @@ def merged(root=ROOT):
     [{slug, title, how}] (published studies that read it in full) and `cited_by` [{slug, title}]."""
     d = load(root)
     entries = [dict(e) for e in d['sources']]
-    unread = [dict(x) for x in d.get('not_included') or []]
+    unread = []
     problems = []
     excl = {x['alias'].strip() for x in d.get('exclude') or []}
     for e in entries: e['reads'], e['cited_by'] = [], []
@@ -158,7 +160,7 @@ def errors(root=ROOT):
         if not e.get('topics'): out.append(f'{tag}: no topic')
         if not assessed(e):
             out.append(f'{tag}: not read in full and assessed. Every entry needs a note and a reading record (founder, Dec 16, 2026: '
-                       f'none "Listed, not assessed"); read it in full and add them, or move it to not_included with the reason')
+                       f'none "Listed, not assessed"); read it in full and add them, or leave it out of the index (works not read are never listed)')
         if e.get('note'):
             if not (e['reads'] or (e.get('read') or {}).get('how')):
                 out.append(f'{tag}: has a note but no record of a full reading (a published study\'s prior_work read in full, '
@@ -167,12 +169,9 @@ def errors(root=ROOT):
                 if not e['note'].get(f): out.append(f'{tag}: note.{f} missing')
                 w = check_text(e['note'].get(f))
                 if w: out.append(f'{tag}: note.{f} uses verdict wording "{w}": describe the evidence, never judge the claim')
-    for x in not_included(root):
-        tag = x.get('id') or x.get('title') or '?'
-        for f in REQUIRED + ('reason',):
-            if not x.get(f): out.append(f'not_included {tag}: missing {f}')
-        if x.get('note'): out.append(f'not_included {tag}: has a note; works not read in full are never assessed')
-        if x.get('id') in seen_ids: out.append(f'not_included {tag}: id also used by an entry')
+    if load(root).get('not_included'):
+        out.append('not_included: retired (founder, Dec 31, 2026); works we did not read in full are never listed. '
+                   'Move the row to `exclude` (alias only) and note it in the private research repository.')
     for e in entries:
         for sl in e.get('related_studies') or []:
             if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', str(sl)): out.append(f'{e.get("id")}: related_studies entry {sl!r} is not a study slug')
@@ -221,13 +220,11 @@ def json_index(S, root=ROOT):
         'publisher': S['name'], 'url': f'{b}/research-index/', 'licence': 'CC BY 4.0 (our notes); each work belongs to its authors',
         'rules': ['Authors, title, year and a link to the original for every entry.',
                   'A work is included only when its full text is freely available without an account and we have read all of it; '
-                  'every work listed has a note. Works we could not read in full are under not_included, credited but never assessed.',
+                  'every work listed has a note. Works we did not read in full are not listed.',
                   'Notes describe the evidence, its quality and its limits. No truth scores or verdicts on claims.'],
         'topics': topics,
         'coverage': coverage(entries, topics, root),
         'sources': [record(e, b) for e in _sort(entries)],
-        'not_included': [{k: x[k] for k in ('id', 'authors', 'title', 'year', 'venue', 'url', 'reason') if k in x}
-                         for x in _sort(not_included(root))],
         'datasets': [{k: x[k] for k in ('id', 'name', 'publisher', 'url', 'measures', 'coverage', 'licence', 'limits') if k in x}
                      for x in datasets],
     }
@@ -279,6 +276,21 @@ def coverage(entries, topics, root=ROOT):
 LEVELS = {'none yet': 'Nothing read yet', 'thin': 'Thin', 'some': 'Some', 'broad': 'Broad'}
 
 
+MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+
+
+def last_added(entries, root=ROOT):
+    """U.S. long date of the newest reading record behind the index: an entry's own `read` date, or the publication date
+    of a study that read it in full. It is the date the index last grew, shown on the page so readers can see it is kept."""
+    dates = [(e.get('read') or {}).get('date') for e in entries]
+    pub = {slug: sj.get('date') for slug, _, sj in published(root)}
+    dates += [pub.get(r['slug']) for e in entries for r in e.get('reads') or []]
+    dates = [d for d in dates if d and re.fullmatch(r'\d{4}-\d\d-\d\d', str(d))]
+    if not dates: return ''
+    y, m, d = max(dates).split('-')
+    return f'{MONTHS[int(m) - 1]} {int(d)}, {y}'
+
+
 def body(S, root=ROOT):
     e_ = html.escape
     entries, datasets, topics, _ = merged(root)
@@ -313,12 +325,12 @@ def body(S, root=ROOT):
         xs = [x for x in _sort(entries) if (x.get('topics') or ['methods'])[0] == k]
         also = [x for x in _sort(entries) if k in (x.get('topics') or [])[1:]]
         gaps = ('<p class="ri-gaps"><strong>Not covered yet:</strong> ' + '; '.join(e_(g) for g in c['gaps']) + '.</p>') if c['gaps'] else ''
-        secs += (f'<section class="ri-sec" id="{k}"><h2>{e_(c["name"])} <small class="ri-n">{len(xs)}</small></h2>'
+        secs += (f'<section class="ri-sec" id="{k}"><details class="ri-area"><summary><h2>{e_(c["name"])} <small class="ri-n">{len(xs)}</small></h2></summary>'
                  + (f'<p class="ri-covers">{e_(c["covers"])}</p>' if c['covers'] else '') + gaps
                  + (f'<ol class="ri-list">' + ''.join(item(x) for x in xs) + '</ol>' if xs else
                     '<p class="ri-empty">No work in this area has been read in full yet.</p>')
                  + ('<p class="ri-also">Also relevant here: ' + ', '.join(f'<a href="#{e_(x["id"])}">{e_(credit(x))}</a>' for x in also) + '.</p>'
-                    if also else '') + '</section>')
+                    if also else '') + '</details></section>')
     rows = ''.join(f'<tr><th scope="row"><a href="#{c["topic"]}">{e_(c["name"])}</a></th><td>{c["works"]}</td>'
                    f'<td><span class="ri-lv ri-lv-{c["level"].replace(" ", "-")}">{LEVELS[c["level"]]}</span></td></tr>' for c in cov)
     scope = ('<section class="ri-scope" id="coverage"><h2>What the index covers</h2>'
@@ -330,32 +342,31 @@ def body(S, root=ROOT):
                  f'<p class="ri-meta">{e_(x["measures"])}</p><details class="ri-more"><summary>License and limits</summary><dl class="ri-note">'
                  + (f'<dt>Coverage</dt><dd>{e_(x["coverage"])}</dd>' if x.get('coverage') else '')
                  + f'<dt>License</dt><dd>{e_(x["licence"])}</dd><dt>Limits</dt><dd>{e_(x["limits"])}</dd></dl></details></li>' for x in datasets)
-    ni = _sort(not_included(root))
-    nis = ('<section class="ri-sec" id="not-included"><details class="ri-more"><summary>Not included: full text unavailable '
-           f'<small class="ri-n">{len(ni)}</small></summary><p>Works our studies or this index looked for but could not read in full. '
-           'They are credited here and not assessed.</p><ul class="ri-ni">'
-           + ''.join(f'<li>{e_(credit(x))}. <a href="{e_(x["url"])}"><cite>{e_(x["title"])}</cite></a>. {e_(x["reason"])}</li>' for x in ni)
-           + '</ul></details></section>') if ni else ''
     topt = ''.join(f'<option value="{k}">{e_(v)}</option>' for k, v in topics.items())
     yopt = ''.join(f'<option value="{k}">{e_(v)}</option>' for k, v in TYPES.items())
     filt = ('<form class="ri-filter" role="search" hidden onsubmit="return false">'
             '<label class="ri-q"><span>Search</span><input type="search" id="ri-q" placeholder="Author, title or subject" autocomplete="off"></label>'
             f'<label><span>Area</span><select id="ri-topic"><option value="">All areas</option>{topt}</select></label>'
             f'<label><span>Type</span><select id="ri-type"><option value="">All types</option>{yopt}</select></label>'
-            '<p class="ri-count" id="ri-count" aria-live="polite"></p></form>')
+            '<p class="ri-count" id="ri-count" aria-live="polite"></p>'
+            '<p class="ri-tog"><button type="button" id="ri-open">Open all areas</button> <button type="button" id="ri-shut">Close all areas</button></p></form>')
+    la = last_added(entries, root)
     return (RI_CSS + '<h1>Bitcoin economics research index</h1>'
             '<p class="lede">Papers and reports on Bitcoin as an economic system, credited to their authors and linked to the original. '
             'We have read every one in full.</p>'
-            f'<p>{len(entries)} works, grouped by area. Each shows what it found and our most relevant study, if we have one; open '
+            f'<p>{len(entries)} works, grouped by area' + (f'; last added {la}' if la else '') + '. Each shows what it found and our most relevant study, if we have one; open '
             '"Method, data and evidence" for how it was done, how solid the evidence is and how our result relates to it. We describe '
             'the evidence and its limits; we never score anyone\'s claims as true or false. The index grows as each of our studies checks '
             'the earlier research on its question. It is not a complete review of the literature: we include a work only when its full text is '
-            'freely available without an account and we have read all of it, so paywalled work is left out (listed at the end of the page). Missing something? '
+            'freely available without an account and we have read all of it, so paywalled work is left out and never listed. Missing something? '
             '<a href="/contact/">Tell us</a>.</p>'
             + scope + filt + secs +
-            '<section class="ri-sec" id="data-sources"><h2>Data sources</h2><p>Outside datasets we use or have assessed for Bitcoin economics: '
+            '<section class="ri-sec" id="data-sources"><details class="ri-area"><summary><h2>Data sources <small class="ri-n">' + str(len(datasets)) + '</small></h2></summary>'
+            '<p>Outside datasets we use or have assessed for Bitcoin economics: '
             'what each measures, its license and its limits. This is not a catalog of metrics.</p>'
-            f'<ol class="ri-list">{ds}</ol></section>' + nis +
+            f'<ol class="ri-list">{ds}</ol></details></section>' +
+            '<p class="ri-note-free">We list only work we could read in full for free, as a web page or an open copy. Nothing here sits behind a paywall or an account. '
+            f'Know of research we missed? Email <a href="mailto:{e_(S.get("contact_email", ""))}">{e_(S.get("contact_email", ""))}</a>. We look for new work every month.</p>'
             '<p class="ri-links">For programs and AI tools: <a href="/research-index.json">research-index.json</a> (CC BY 4.0 for our notes). '
             'See also our <a href="/research/">own studies</a> and the <a href="https://github.com/theeconomicnode/awesome-bitcoin-economics">Awesome '
             'Bitcoin Economics</a> reading list.</p>' + RI_JS)
@@ -382,7 +393,11 @@ RI_CSS = ('<style>.ri-sec{margin:28px 0;padding-top:8px;border-top:1px solid var
           '.ri-filter label{display:flex;flex-direction:column;font-size:.85em;gap:3px}.ri-filter .ri-q{flex:1 1 100%}'
           '.ri-filter input[type=search],.ri-filter select{font:inherit;font-size:1rem;padding:6px 8px;border:1px solid var(--rule,#bbb);border-radius:6px;background:transparent;color:inherit}'
           '.ri-filter select option{color:#111}.ri-filter .ri-cb{flex-direction:row;align-items:center;gap:6px;font-size:.95em}'
-          '.ri-count{flex:1 1 100%;margin:0;font-size:.85em;color:var(--ink2,#5f5f5f)}.ri-links{font-size:.9em;margin-top:28px}</style>')
+          '.ri-area>summary{cursor:pointer;list-style:none;padding:6px 0;display:flex;align-items:center;gap:8px}.ri-area>summary::-webkit-details-marker{display:none}'
+          '.ri-area>summary::before{content:"\\25B8";font-size:1.1em;color:var(--ink2,#5f5f5f)}.ri-area[open]>summary::before{content:"\\25BE"}'
+          '.ri-area>summary h2{margin:0;font-size:1.25rem}.ri-tog{flex:1 1 100%;margin:0}.ri-tog button{font:inherit;font-size:.85em;padding:6px 10px;min-height:36px;'
+          'border:1px solid var(--rule,#bbb);border-radius:6px;background:transparent;color:inherit;cursor:pointer}'
+          '.ri-count{flex:1 1 100%;margin:0;font-size:.85em;color:var(--ink2,#5f5f5f)}.ri-links{font-size:.9em;margin-top:28px}.ri-note-free{margin-top:28px;padding:12px 14px;border-left:3px solid var(--rule,#bbb);font-size:.95em}</style>')
 # Search and filters, all on the page (no server). ?topic=<id> and ?q=<text> preset them; without JavaScript everything shows.
 # A work shows under an area if that is any of its topics; the "Also relevant here" lines hide while a filter is on.
 RI_JS = ('<script>(function(){var f=document.querySelector(".ri-filter");if(!f)return;f.hidden=false;'
@@ -390,16 +405,22 @@ RI_JS = ('<script>(function(){var f=document.querySelector(".ri-filter");if(!f)r
          'ct=document.getElementById("ri-count"),'
          'items=[].slice.call(document.querySelectorAll(".ri-item[data-text]")),u=new URLSearchParams(location.search);'
          'if(u.get("topic"))tp.value=u.get("topic");if(u.get("q"))q.value=u.get("q");'
-         'function run(){var w=q.value.toLowerCase().trim().split(/\\s+/).filter(Boolean),n=0,on_=!!(w.length||tp.value||ty.value);'
+         'var was=false;function run(){var w=q.value.toLowerCase().trim().split(/\\s+/).filter(Boolean),n=0,on_=!!(w.length||tp.value||ty.value);'
          'items.forEach(function(i){var on=(!tp.value||(" "+i.dataset.topics+" ").indexOf(" "+tp.value+" ")>=0)&&(!ty.value||i.dataset.type===ty.value)'
          '&&w.every(function(x){return i.dataset.text.indexOf(x)>=0});'
          'i.hidden=!on;if(on)n++;});'
-         'document.querySelectorAll(".ri-sec").forEach(function(s){if(s.id==="data-sources"||s.id==="not-included")return;'
-         'var k=s.querySelectorAll(".ri-item[data-text]:not([hidden])").length;s.hidden=on_&&!k;'
+         'document.querySelectorAll(".ri-sec").forEach(function(s){if(s.id==="data-sources")return;'
+         'var k=s.querySelectorAll(".ri-item[data-text]:not([hidden])").length;s.hidden=on_&&!k;var dt=s.querySelector("details.ri-area");if(dt&&(on_||was))dt.open=on_&&k>0;'
          's.querySelectorAll(".ri-also,.ri-gaps,.ri-covers,.ri-empty").forEach(function(p){p.hidden=on_;});var c=s.querySelector(".ri-n");if(c)c.textContent=k;});'
-         'var sc=document.getElementById("coverage");if(sc)sc.hidden=on_;'
+         'var sc=document.getElementById("coverage");if(sc)sc.hidden=on_;was=on_;'
          'ct.textContent=on_?n+" of "+items.length+" works"+(n?"":". Try fewer words or another area."):items.length+" works";}'
-         '[q,tp,ty].forEach(function(el){el.addEventListener("input",run);el.addEventListener("change",run);});run();})();</script>')
+         '[q,tp,ty].forEach(function(el){el.addEventListener("input",run);el.addEventListener("change",run);});run();'
+         'function all(o){document.querySelectorAll("details.ri-area").forEach(function(d){if(!d.closest("[hidden]"))d.open=o;});}'
+         'document.getElementById("ri-open").addEventListener("click",function(){all(true);});'
+         'document.getElementById("ri-shut").addEventListener("click",function(){all(false);});})();'
+         '(function(){function go(){var h=location.hash.slice(1),t=h&&document.getElementById(h);if(!t)return;'
+         'for(var n=t.parentElement;n;n=n.parentElement){if(n.tagName==="DETAILS")n.open=true;}t.scrollIntoView();}'
+         'window.addEventListener("hashchange",go);go();})();</script>')
 
 
 def llms_section(S, root=ROOT):
@@ -427,10 +448,6 @@ def llms_section(S, root=ROOT):
     out += ['## Data sources', '']
     for x in datasets:
         out += [f'- {x["name"]} ({x["publisher"]}), {x["url"]}: measures {x["measures"]} License: {x["licence"]} Limits: {x["limits"]}']
-    ni = not_included(root)
-    if ni:
-        out += ['', '## Not included: full text unavailable (credited, not assessed)', '']
-        out += [f'- {credit(x)}. {x["title"]}. {x["url"]} ({x["reason"]})' for x in _sort(ni)]
     return '\n'.join(out) + '\n'
 
 
@@ -442,7 +459,7 @@ def main(argv):
         if not errs: print('research index: ok')
         return 1 if errs else 0
     if cmd == 'stats':
-        es = merged()[0]; print(f'{len(es)} works, {sum(assessed(e) for e in es)} read in full, {len(not_included())} not included, '
+        es = merged()[0]; print(f'{len(es)} works, {sum(assessed(e) for e in es)} read in full, '
                                 f'{len(queue())} waiting in the reading queue'); return 0
     print(__doc__); return 2
 

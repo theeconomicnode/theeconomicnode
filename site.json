@@ -199,5 +199,30 @@
   },
   "not_yet_in_place": [
     "a methods review of our second study's corrected version"
-  ]
+  ],
+  "rebuild_scope": {
+   "_note": "What each study's rebuild script does; shown on its materials page. Change a study's line when its package gains the tables behind its tests.",
+   "kinds": {
+    "recalculates": "The rebuild script runs the study's tests again on the published tables, then writes every table and chart.",
+    "recalculates_but_calm_days": "The rebuild script runs the study's tests again on the published table, then writes every table and chart. The check on calm days uses its saved result, because it reads an exchange's price file that we may not republish.",
+    "rerun_apart": "The rebuild script redraws every table and chart from our saved test results. The tables the tests read are published too, so you can also run the test script itself; the data README names the files.",
+    "redraws": "The rebuild script redraws every table and chart from our saved test results. The tables behind those results are not in this package, so it does not recalculate the tests.",
+    "both": "For the fee-burden part, the rebuild script runs the tests again on the published daily table. For the part on small payments after fee surges, it redraws the tables and charts from our saved test results. The tables those tests read are published too, so you can run the tests again apart, with your own copy of the daily price file; the data README names the files.",
+    "first_test_only": "The rebuild script runs the study's first test again on the published table. It redraws the tables and charts of the two later tests from our saved results, because the tables behind those are not in this package."
+   },
+   "studies": {
+    "does-anyone-price-in-bitcoin": "recalculates_but_calm_days",
+    "small-bitcoin-coins-are-spent-more-often": "recalculates",
+    "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed": "first_test_only",
+    "when-bitcoin-blocks-come-slower-fees-rise": "recalculates",
+    "which-currencies-do-bitcoin-amounts-round-to": "recalculates",
+    "no-sign-of-miners-gaming-bitcoins-difficulty-clock": "rerun_apart",
+    "would-new-bitcoin-signatures-cost-more-than-small-coins-hold": "rerun_apart",
+    "bitcoin-fees-weigh-most-on-small-transactions": "both",
+    "bitcoins-six-confirmation-bunching-shrank-to-a-seventh": "rerun_apart",
+    "bitcoin-do-bigger-coins-more-often-show-multisig-locks": "redraws",
+    "bitcoin-do-small-coins-pay-more-than-their-share-of-fees": "redraws",
+    "repeated-bitcoin-amounts-keep-their-dollar-value-more-often": "redraws"
+   }
+  }
 }

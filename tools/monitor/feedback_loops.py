@@ -34,6 +34,8 @@ import argparse, collections, datetime as dt, glob, json, os, re, statistics, sy
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
+sys.path.append(os.path.join(os.path.dirname(HERE), 'distribute'))
+import improve  # noqa: E402  (group_labels)
 
 MIN_GROUP = 8          # posts in a group before a difference counts (same bar as metrics.py)
 MIN_IMPR = 20          # impressions before a page or search counts (same bar as search.py)
@@ -136,9 +138,10 @@ def inter(c):
 
 
 def load_snapshot(state):
-    """Records of the newest metrics snapshot (metrics/<date>.json), or []."""
+    """Records of the newest metrics snapshot (metrics/<date>.json), or []. 'counts' here are the numbers at one week old
+    (metrics.prepare), so old and new posts compare fairly; a post without them has none."""
     files = sorted(glob.glob(os.path.join(state, 'metrics', '20*.json')))
-    return json.load(open(files[-1])) if files else []
+    return [{**r, 'counts': r.get('week1')} for r in json.load(open(files[-1]))] if files else []
 
 
 def voice_loop(recs):
@@ -154,7 +157,7 @@ def voice_loop(recs):
         if len(when) >= 13:
             d = dt.datetime.fromisoformat(when)
             extra = [('hour_utc', f'{d:%H}:00'), ('weekday', f'{d:%a}')]
-        for k, v in list(r.get('labels', {}).items()) + extra:
+        for k, v in improve.group_labels(r.get('labels', {})) + extra:
             groups[(r['platform'], k, v)].append(inter(r['counts']))
     ahead, behind, small = [], [], 0
     for (pl, k, v), vals in sorted(groups.items()):
@@ -178,7 +181,7 @@ def voice_loop(recs):
                  'needs a reviewer-eval run first (AGENTS.md).')
     for pl, k, v, n, m, b in behind:
         L.append(f'- **Use less** `{k}={v}` on {pl}: median {m:g} over {n} posts against {b:g}. Same files as above.')
-    tube = [r for r in got if r.get('yt')]
+    tube = [r for r in recs if r.get('yt')]
     L += ['', '### Video watch time (YouTube Analytics)', '']
     if not tube:
         L.append('No YouTube numbers in the snapshot.')

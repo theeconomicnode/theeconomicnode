@@ -117,14 +117,18 @@ class Panel(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             page = os.path.join(d, 'p.txt'); open(page, 'w').write('text')
             self.assertEqual(len(expert_panel.briefs(page, d, 'S1')), 5)
-            ok = {'study': 'S1', 'hunt': [{'item': 'x', 'found': 'yes'}], 'number_checks': [{'figure': '1', 'reconciled': True}]}
+            ok = {'study': 'S1', 'hunt': [{'item': i + ' (as in the brief)', 'found': 'yes'} for i in expert_panel.ITEMS], 'number_checks': [{'figure': '1', 'reconciled': True}],
+                  'first_90_seconds': {'verdict': 'stay'}, 'trust': {'score_1_to_5': 3}, 'leave_point': {'last_read': 'x'}}
             for e in ('E1', 'E2', 'E3', 'E4'): json.dump({**ok, 'expert': e}, open(os.path.join(d, f'out_S1_{e}.json'), 'w'))
             res = expert_panel.load(d)
             self.assertEqual(expert_panel.missing(d, res), [('S1', 'E5')])
             self.assertEqual(expert_panel.tabulate(d), 1)
-            json.dump({**ok, 'expert': 'E5', 'number_checks': [{'figure': '2', 'reconciled': 'false'}]}, open(os.path.join(d, 'out_S1_E5.json'), 'w'))
+            json.dump({**ok, 'expert': 'E5', 'number_checks': [{'figure': '2', 'reconciled': False}]}, open(os.path.join(d, 'out_S1_E5.json'), 'w'))
             res = expert_panel.load(d)
             self.assertEqual(expert_panel.missing(d, res), []); self.assertEqual(len(expert_panel.blockers(res)), 1)
+            for part in ({'number_checks': [{'figure': '2', 'reconciled': 'false'}]}, {'number_checks': []}, {'hunt': ok['hunt'][:6]}, {'trust': None}):   # incomplete: run again
+                json.dump({**ok, 'expert': 'E5', **part}, open(os.path.join(d, 'out_S1_E5.json'), 'w'))
+                self.assertEqual(expert_panel.missing(d, expert_panel.load(d)), [('S1', 'E5')])
             json.dump({**ok, 'expert': 'E5'}, open(os.path.join(d, 'out_S1_E5.json'), 'w'))
             self.assertEqual(expert_panel.tabulate(d), 0)
 

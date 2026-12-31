@@ -17,7 +17,7 @@ Write ONE JSON object to the output file named below, and nothing else in it:
  "hunt": [  // one entry for EACH of these seven items, in this order: "method or estimator", "sample size and data window", "headline number with its uncertainty interval", "what was fixed before looking at the data (pre-registration)", "limits and alternative explanations", "data and code to reproduce", "how to cite and who is responsible"
    {"item": "...", "found": "yes"|"partly"|"no", "where": "<layer 1|layer 2|layer 3> / <verbatim heading it sits under>", "quote": "<verbatim, max 200 characters>", "effort": "immediate"|"one click"|"hunting"|"gave up", "problem": "<what made it slow, unclear or unconvincing for this expert, 30 words max, or empty>"}
  ],
- "number_checks": [ // up to 4: figures this expert tried to reconcile between the article and the deeper layers, or between text and table
+ "number_checks": [ // 1 to 4: figures this expert tried to reconcile between the article and the deeper layers, or between text and table
    {"figure": "<verbatim>", "reconciled": true|false, "note": "<30 words max>"}
  ],
  "strongest_objection": {"objection": "<the first serious objection someone in this expert's field would raise, 40 words max>", "answered_on_page": "yes"|"partly"|"no", "where": "<layer / verbatim heading, or empty>", "would_they_have_found_the_answer": true|false},

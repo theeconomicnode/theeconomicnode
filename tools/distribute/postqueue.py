@@ -48,6 +48,13 @@ def with_media(st):
     out.update({k: m[k] for k in MEDIA_KEYS if k in m})
     return out
 
+def limits_short(slug):
+    """True when the study's media file asks for the second, limits Short (limits_short = true at the top of the file).
+    A [[shorts]] block with angle "limits" only holds its lines; it does not ask for the Short (founder, Dec 30, 2026)."""
+    f = media_file(slug)
+    if not os.path.isfile(f): return False
+    with open(f, 'rb') as fh: return tomllib.load(fh).get('limits_short') is True
+
 def _toml_val(v):
     if isinstance(v, bool): return 'true' if v else 'false'
     if isinstance(v, (int, float)): return str(v)
@@ -843,14 +850,18 @@ def review_files(post):
 
 
 def current_review(post):
-    """(path, record) of the review of the post's exact current text, from its folder or distribution/reviews; or (None, None)."""
-    import hashlib
+    """(path, record) of the review of the post's exact current text, from its folder or distribution/reviews; or (None, None).
+    When both places hold one, the one the review job wrote wins (review_stamp.py), so a new review replaces one that does not count."""
+    import hashlib, review_stamp
+    found = []
     sha = hashlib.sha256(open(post.path, 'rb').read()).hexdigest()
     for f in review_files(post):
         rec = json.load(open(f, encoding='utf-8'))
         if rec.get('post_sha256') == sha:
-            return f, rec
-    return None, None
+            if review_stamp.genuine(rec):
+                return f, rec
+            found.append((f, rec))
+    return found[0] if found else (None, None)
 
 
 # Founder, Dec 19, 2026 (release-process audit item 2): at most three outside-review rounds per post, as for translations.

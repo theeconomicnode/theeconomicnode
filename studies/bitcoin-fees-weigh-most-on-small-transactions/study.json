@@ -3,7 +3,7 @@
  "slug": "bitcoin-fees-weigh-most-on-small-transactions",
  "kind": "study",
  "title": "How big a bite do Bitcoin fees take from small amounts?",
- "version": "1.1",
+ "version": "1.3",
  "date": "2026-12-29",
  "reader_question": "How much of a small Bitcoin transaction goes to fees, compared with a large one?",
  "question": "How far were Bitcoin fees from value-based pricing (2017 to December 6, 2026), and about a year after the 2020-07 and 2023-24 fee episodes, were payment-shaped transactions under $20 (2024 dollars) below their pre-episode trend and behind $1,000+ transactions?",
@@ -13,14 +13,14 @@
  "why_it_matters": "A price for room puts a bigger percentage cost on small amounts, even with no rule that says so.",
  "for_you": "If you move bitcoin on its main network, two things set the fee. One is the room your transaction takes. The other is the price offered for that room. This study cannot tell you what you will pay. It describes past transactions, and it is not a forecast. Back to the stamp. Two letters of the same weight, sent at the same rate, cost the same to post. For the one holding $20, the stamp is a real part of the total. For the one holding $20,000, it hardly shows. Two Bitcoin transactions that take the same room, at the same price for it, work the same way. A price for room puts a bigger percentage cost on small amounts, even with no rule that says so. That is how a market for scarce room can work. It is not a judgment that the fee is unfair. The stamp only explains the rule. It is not evidence about other ways of paying.",
  "discovery": {
-  "number": "Three in four",
+  "number": "Fees took a far bigger share of small Bitcoin transactions than large ones",
   "sentence": "In 2021, three in four Bitcoin transactions under $100 paid one percent or more in fees."
  },
  "surprise": {
   "text": "Counted in fixed amounts of bitcoin, small transactions had gained on large ones after both surges.",
   "chart": "yardstick.svg"
  },
- "counterargument": "The gap in the dollar count may have little to do with fees. Bitcoin's price about tripled after each surge, which can move unchanged transactions out of the under-$20 group.",
+ "counterargument": "The gap in the dollar count may have little to do with fees. A year after each surge, bitcoin's price was about triple its pre-surge level, which can move unchanged transactions out of the under-$20 group.",
  "finding_type": "supported (Part 1, all four hypotheses); shortfall after both fee surges (Part 2)",
  "outcome": "Part 1 (P008b): SUPPORTED, all four hypotheses. Part 2 (P022): 2020-07 SHORTFALL; 2023-24 MATERIAL SHORTFALL (fixed-sat small-to-large ratio, reported and not deciding: rose after both)",
  "unit": "Part 1: transactions (daily aggregates by value class); Part 2: weeks of payment-shaped transactions",
@@ -907,6 +907,24 @@
    "why": "Wording brought in line with the evidence.",
    "affects_conclusion": false,
    "affects": "One added statement and a definitions note. No number, label, finding or conclusion changed."
+  },
+  {
+   "date": "2026-12-30",
+   "version": "1.2",
+   "type": "correction",
+   "text": "One sentence in the strongest counterargument said bitcoin's price \"about tripled after each surge\". It now says that a year after each surge the price was about triple its level just before the surge (2.7 and 3.2 times), which is what the study measured.",
+   "why": "Editorial clarity.",
+   "affects_conclusion": false,
+   "affects": "One sentence in the counterargument. No number, label, finding or conclusion changed."
+  },
+  {
+   "date": "2026-12-30",
+   "version": "1.3",
+   "type": "correction",
+   "text": "The materials section said Kraken publishes the same daily data through its public API. When we tried it, the API returned only 721 days, so it cannot replace the price file the study used; the page now says so. The methods section called this page version 1.0 and now names the current version. The note in the rerun script for Part 2 said it needs only Python; it also needs numpy.",
+   "why": "Error corrected.",
+   "affects_conclusion": false,
+   "affects": "Three notes. No number, label, finding or conclusion changed."
   }
  ],
  "search_title": "How much do Bitcoin fees take from a small transaction?",
@@ -971,5 +989,13 @@
    "does the bitcoin fee depend on the amount sent"
   ],
   "nearest_answers": []
- }
+ },
+ "doi": "10.5281/zenodo.25803887",
+ "concept_doi": "10.5281/zenodo.25754737",
+ "supersedes": [
+  {
+   "version": "1.0",
+   "doi": "10.5281/zenodo.25754738"
+  }
+ ]
 }

@@ -49,6 +49,12 @@ KINDS = {
     'email_text': 'a paragraph of an email from the project',
 }
 ORDER = list(KINDS)
+# Who reads a kind (founder, Dec 23, 2026): answer pages are read by people who know a little Bitcoin, everything else by newcomers.
+LITTLE, NEWCOMER = 'little', 'newcomer'
+RULE = '2026-12-30'   # reads made under this rule: the grader decides misreads, and an incomplete run gives no record (short_tabulate.py)
+
+
+def profile(kind): return LITTLE if kind == 'answer_page' else NEWCOMER
 
 
 def _dump(obj, path):
@@ -226,11 +232,29 @@ def collect(root=ROOT, dist=None, study=None, strict=False):
 def packed(items, size=20, kinds=None):
     items = [i for i in items if not kinds or i['kind'] in kinds]
     items.sort(key=lambda i: (ORDER.index(i['kind']) if i['kind'] in ORDER else 99, i['id']))
-    return [items[i:i + size] for i in range(0, len(items), size)]
+    out = []
+    for p in (NEWCOMER, LITTLE):   # never both audiences in one brief: each batch has one kind of reader
+        mine = [i for i in items if profile(i['kind']) == p]
+        out += [mine[i:i + size] for i in range(0, len(mine), size)]
+    return out
+
+
+def approved_words():
+    """Founder-approved everyday words (approved-words.json): the OK dictionary the reader gate does not flag."""
+    return _json(os.path.join(HERE, 'approved-words.json'), {'words': []}).get('words', [])
+
+
+def approved_note():
+    ws = approved_words()
+    if not ws: return ''
+    return (' The founder has approved these as everyday words every reader knows, so never stop at them and never count them as hard: '
+            + '; '.join(f'"{w["word"]}" ({w["meaning"]})' for w in ws) + '.')
 
 
 def briefs(items, folder, size=20, n=6, seed=20261220, kinds=None):
     os.makedirs(folder, exist_ok=True)
+    if glob.glob(os.path.join(folder, '*batch_*.json')) or glob.glob(os.path.join(folder, 'batch_*.txt')):
+        raise ValueError(f'{folder} already holds a run: use an empty folder, so answers are never matched to other texts')
     tpl_main = open(os.path.join(HERE, 'brief_short.txt'), encoding='utf-8').read()
     tpl_little = open(os.path.join(HERE, 'brief_short_little.txt'), encoding='utf-8').read()
     readers = '\n'.join(personas.draw(n, seed))
@@ -239,13 +263,13 @@ def briefs(items, folder, size=20, n=6, seed=20261220, kinds=None):
     for b, chunk in enumerate(packed(items, size, kinds), 1):
         name = f'batch_{b:03d}'
         block = '\n\n'.join(f'Q{i}  [{KINDS.get(it["kind"], it["kind"])}]\n{it["text"]}' for i, it in enumerate(chunk, 1))
-        # answer pages are read by people who know a little Bitcoin (founder, Dec 23, 2026), everything else by total newcomers
-        tpl = tpl_little if all(it['kind'] == 'answer_page' for it in chunk) else tpl_main
-        txt = tpl.replace('{READERS}', readers).replace('{NREADERS}', str(n)).replace('{ITEMS}', block) \
+        prof = profile(chunk[0]['kind']); tpl = tpl_little if prof == LITTLE else tpl_main
+        txt = tpl.replace('{APPROVED_WORDS}', approved_note() if tpl is tpl_main else '').replace('{READERS}', readers).replace('{NREADERS}', str(n)).replace('{ITEMS}', block) \
                  .replace('{OUT}', os.path.join(folder, f'out_{name}.json'))
         open(os.path.join(folder, name + '.txt'), 'w', encoding='utf-8').write(txt)
-        _dump([dict(it, q=f'Q{i}') for i, it in enumerate(chunk, 1)], os.path.join(folder, name + '_items.json'))
+        _dump([dict(it, q=f'Q{i}', profile=prof) for i, it in enumerate(chunk, 1)], os.path.join(folder, name + '_items.json'))
         paths.append(os.path.join(folder, name + '.txt'))
+    _dump({'rule': RULE, 'readers': [f'R{i}' for i in range(1, n + 1)], 'graded_reads': {}}, os.path.join(folder, 'run.json'))
     return paths
 
 
@@ -266,7 +290,7 @@ def main():
         items = json.load(open(a.items, encoding='utf-8'))
         if a.only_missing:
             import comprehension_gate as cg
-            items = [i for i in items if not cg.record_ok(cg.load_records().get(i['sha256']) or {'passed': False})]
+            recs = cg.load_records(); items = [i for i in items if not cg.record_ok(recs.get(i['sha256']), i['kind'])]
         ps = briefs(items, a.folder, a.size, a.n, a.seed, a.kinds.split(',') if a.kinds else None)
         print(f'{len(items)} items, {len(ps)} briefs in {a.folder}')
 

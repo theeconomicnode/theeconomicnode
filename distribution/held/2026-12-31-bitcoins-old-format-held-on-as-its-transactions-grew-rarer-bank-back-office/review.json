@@ -1,0 +1,41 @@
+{
+ "post": "2026-12-31-bitcoins-old-format-held-on-as-its-transactions-grew-rarer-bank-back-office",
+ "post_sha256": "f17bf208fe25b50aaca6acb9a6c7147d3f79d227ab8ca2d5e94d49fb14f12f6d",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-27",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "29eb03db46ea856c12a89a3e16129636774e5fbf071479aa8538dbad005bad45",
+ "source_sent": true,
+ "reviewed_with": 6,
+ "cost_usd": 0.0122,
+ "usage": {
+  "prompt_tokens": 29559,
+  "completion_tokens": 8774,
+  "total_tokens": 38333,
+  "prompt_tokens_details": {
+   "cached_tokens": 9583,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 7241,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Warning: the post gives a supported possibility but not the finding it is meant to explain.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“It may be a few automated systems” is a possibility, but the post does not say what the study found about the old format.",
+   "fix": "Replace the post text with: “Bitcoin's old addresses sent most of their change back to the old style, even as transactions grew rarer. A few automated systems could explain it; the study cannot say who made the transactions.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

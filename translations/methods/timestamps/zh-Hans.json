@@ -34,8 +34,8 @@
   },
   {
    "kind": "text",
-   "en": "24 freezes. Before the run: 12, after the run: 8, during data collection: 3, not established: 1.",
-   "tr": "24 次冻结。运行之前：12，运行之后：8，数据收集期间：3，未能确定：1。"
+   "en": "25 freezes. Before the run: 13, after the run: 8, during data collection: 3, not established: 1.",
+   "tr": "共 25 次冻结。运行之前：13，运行之后：8，数据收集期间：3，未能确定：1。"
   },
   {
    "kind": "text",
@@ -994,8 +994,43 @@
   },
   {
    "kind": "text",
-   "en": "Download: <a href=\"/methods/timestamps/freezes.csv\" download>freezes.csv</a> (every freeze) · <a href=\"/methods/timestamps/ledger.csv\" download>ledger.csv</a> (attested proofs only). A study's materials page gives its protocol's SHA-256, so each row can be matched to the study it belongs to once that study is published. <a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we timestamp our tests</a>.",
-   "tr": "下载：<a href=\"/methods/timestamps/freezes.csv\" download>freezes.csv</a>（每一次冻结）· <a href=\"/methods/timestamps/ledger.csv\" download>ledger.csv</a>（仅含已获证明的记录）。研究的材料页会给出其方案的 SHA-256，所以研究发布之后，每一行都可以与它所属的研究对应起来。<a href=\"/methods/notes/why-we-timestamp-protocols/\">我们为什么给检验加盖时间戳</a>。"
+   "en": "<code title=\"fb2f06f7e2937c89fa9aff84c74c48464a5f74adbcd30d09b3b4242743a792e8\" style=\"white-space:nowrap\">fb2f06f7…</code>",
+   "tr": "<code title=\"fb2f06f7e2937c89fa9aff84c74c48464a5f74adbcd30d09b3b4242743a792e8\" style=\"white-space:nowrap\">fb2f06f7…</code>"
+  },
+  {
+   "kind": "attr",
+   "en": "fb2f06f7e2937c89fa9aff84c74c48464a5f74adbcd30d09b3b4242743a792e8",
+   "tr": "fb2f06f7e2937c89fa9aff84c74c48464a5f74adbcd30d09b3b4242743a792e8"
+  },
+  {
+   "kind": "text",
+   "en": "Dec 15, 2026 16:59",
+   "tr": "Dec 15, 2026 16:59"
+  },
+  {
+   "kind": "text",
+   "en": "Dec 16, 2026 09:05",
+   "tr": "Dec 16, 2026 09:05"
+  },
+  {
+   "kind": "text",
+   "en": "Dec 15, 2026 17:09",
+   "tr": "Dec 15, 2026 17:09"
+  },
+  {
+   "kind": "text",
+   "en": "Before the run",
+   "tr": "运行之前"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/timestamps/proofs/fb2f06f7e2937c89fa9aff84c74c48464a5f74adbcd30d09b3b4242743a792e8.ots\" download>proof</a>",
+   "tr": "<a href=\"/methods/timestamps/proofs/fb2f06f7e2937c89fa9aff84c74c48464a5f74adbcd30d09b3b4242743a792e8.ots\" download>证明文件</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Download: <a href=\"/methods/timestamps/freezes.csv\" download>freezes.csv</a> (every plan listed here) · <a href=\"/methods/timestamps/ledger.csv\" download>ledger.csv</a> (attested proofs only). A study's materials page gives its protocol's SHA-256, so each row can be matched to the study it belongs to once that study is published. <a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we timestamp our tests</a>.",
+   "tr": "下载：<a href=\"/methods/timestamps/freezes.csv\" download>freezes.csv</a>（此处列出的每一份方案）· <a href=\"/methods/timestamps/ledger.csv\" download>ledger.csv</a>（仅含已获证明的记录）。研究的材料页会给出其方案的 SHA-256，所以研究发布之后，每一行都可以与它所属的研究对应起来。<a href=\"/methods/notes/why-we-timestamp-protocols/\">我们为什么给检验加盖时间戳</a>。"
   },
   {
    "kind": "text",
@@ -1029,8 +1064,18 @@
   },
   {
    "kind": "text",
-   "en": "When a study is published, its package carries the frozen protocol (<code>protocol/protocol.md</code>) and its proof, and <code>study.json</code> gives the same SHA-256. For a batch frozen as a manifest, the published manifest lists each file&#x27;s hash. Anyone can check the match:",
-   "tr": "研究发布时，其包中带有冻结的方案（<code>protocol/protocol.md</code>）及其证明文件，<code>study.json</code> 给出同一个 SHA-256。对以清单形式冻结的一批文件，发布的清单列出每个文件的哈希。任何人都可以核对是否对应："
+   "en": "When a study is published, its package carries the frozen protocol (<code>protocol/protocol.md</code>) and its proof, and <code>study.json</code> gives the same SHA-256. Most plans were frozen together with other files. Then the ledger&#x27;s hash and the proof belong to the manifest, a list of each file&#x27;s hash, and <code>study.json</code> names it (<code>protocol.manifest</code>). In that case <code>protocol.md.ots</code> is a copy of the manifest&#x27;s proof and does not match <code>protocol.md</code> by itself.",
+   "tr": "研究发布时，其包中带有冻结的方案（<code>protocol/protocol.md</code>）及其证明文件，<code>study.json</code> 给出同一个 SHA-256。大多数方案是与其他文件一起冻结的。这时，记录中的哈希和证明文件属于清单，即列出每个文件哈希的文件，<code>study.json</code> 会写明清单的名称（<code>protocol.manifest</code>）。在这种情况下，<code>protocol.md.ots</code> 是清单证明文件的副本，单独与 <code>protocol.md</code> 核对是对不上的。"
+  },
+  {
+   "kind": "text",
+   "en": "A plan stamped on its own:",
+   "tr": "单独加盖时间戳的方案："
+  },
+  {
+   "kind": "text",
+   "en": "A plan stamped through a manifest (use the name the study&#x27;s materials page gives):",
+   "tr": "通过清单加盖时间戳的方案（请使用该研究材料页面给出的名称）："
   },
   {
    "kind": "text",

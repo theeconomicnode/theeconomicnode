@@ -1,4 +1,4 @@
-<!--{"title":"Why do we fix our tests before we see the results?","description":"Why we write down each study's tests before the confirming run and timestamp them on Bitcoin, what that proves, and where we have fallen short.","feed_summary":"Why do we write down a study's tests first? This note explains: we do it before the confirming run, and timestamp the tests on Bitcoin, meaning a date is stamped into its record. It also covers what that proves and where we have fallen short.","path":"/methods/notes/why-we-timestamp-protocols/","nav":"methods","kind":"methods-note","date":"2026-12-09","seo_title":"Why we timestamp Bitcoin research tests | The Economic Node","updated":"2026-12-20"}-->
+<!--{"title":"Why do we fix our tests before we see the results?","description":"Why we write down each study's tests before the confirming run and timestamp them on Bitcoin, what that proves, and where we have fallen short.","feed_summary":"Why do we write down a study's tests first? This note explains: we do it before the confirming run, and timestamp the tests on Bitcoin, meaning a date is stamped into its record. It also covers what that proves and where we have fallen short.","path":"/methods/notes/why-we-timestamp-protocols/","nav":"methods","kind":"methods-note","date":"2026-12-09","seo_title":"Why we timestamp Bitcoin research tests | The Economic Node","updated":"2026-12-30"}-->
 <h1>Why do we fix our tests before we see the results?</h1>
 <p class="lede">To show we did not change the rules after seeing results, we write down our plan first and save a proof of it in Bitcoin's public record. Nobody can edit that proof.</p>
 <p class="eg"><b>For example:</b> think of sealing your prediction in an envelope, with the date stamped by someone neither side controls, before the match is played. The plans for our first studies were recorded this way in December 2026, before their final tests were run.</p>
@@ -30,13 +30,14 @@
 <pre><code>sha256sum protocol.md
 ots verify protocol.md.ots</code></pre>
 <p>The first prints the fingerprint; the second confirms which Bitcoin block attests to it.</p>
+<p>Most of our plans were frozen together with other files. Then the timestamp covers a list of fingerprints, a file whose name starts with <code>MANIFEST</code>, and the plan is one line in that list. For those studies, run <code>ots verify</code> on the list's own proof, then check that the fingerprint of <code>protocol.md</code> appears in the list. Each study's materials page names the file to check.</p>
 
 <h2>What a timestamp proves, and what it doesn't</h2>
 <p>It proves that this exact document existed by a certain time. If the study's results could not have existed before that time, the tests were fixed before the results. It also makes silent changes visible: a protocol edited after the fact no longer matches its proof.</p>
 <p>It does not prove three things, and we don't claim it does:</p>
 <ul>
 <li><b>That nobody looked early.</b> A timestamp fixes the document, not our behavior. We keep exploration and confirmation data apart and log what was examined when, but that log is our own record.</li>
-<li><b>That we published every protocol.</b> Someone could stamp several and release only the one that worked. Our defense is a commitment to publish null, narrower and inconclusive results in the <a href="/research/">research register</a>, and to release each study's protocol with the study.</li>
+<li><b>That we published every protocol.</b> Someone could stamp several and release only the one that worked. Our defense has two parts. Every published study comes with its protocol and shows the tests that failed. The <a href="/methods/timestamps/">timestamp record</a> lists every plan we froze up to December 13, 2026, published or not. Plans frozen after that date appear when their study is published, so the record does not show every test we have run since.</li>
 <li><b>That the tests were good ones.</b> A badly designed test, fixed in advance, is still badly designed. That is what the technical review and independent challenge are for.</li>
 </ul>
 

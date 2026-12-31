@@ -105,6 +105,19 @@ HAND = {
   'One statement was added to the research outcome and to the limits. The 2020-07 label of "shortfall" depends on a statistics setting the plan left open. '
   'With the setting we used, the label is shortfall. With the more common setting, the same data give "material shortfall". The label for 2023-24 is the same under both.',
   'One added statement. No number, label or finding changed.'),
+ ('bitcoin-fees-weigh-most-on-small-transactions', 2): (
+  'One sentence in the strongest counterargument said bitcoin\'s price "about tripled after each surge". It now says that a year after each surge the price was about triple its level just before the surge (2.7 and 3.2 times). '
+  'The old wording did not say what the price was compared with.',
+  'One sentence. No number, label or finding changed.'),
+ ('bitcoin-fees-weigh-most-on-small-transactions', 3): (
+  'The page said Kraken, an exchange, offers the same daily prices through its free data service. When we tried it, the service returned only about two years, so it cannot replace the price file we used. The page now says so. '
+  'The page also gave an out-of-date version number for itself, and a note said a rerun script needs only Python. It also needs numpy, a free add-on.',
+  'Three notes. No number, label or finding changed.'),
+ ('bitcoin-do-bigger-coins-more-often-show-multisig-locks', 2): (
+  'One check groups coins by what they were worth in dollars. The page said it used the closing price on the day each coin was spent. Our code used the closing price from two days before. The page now says so. '
+  'We kept the published figures and did not count again. We estimate that the right price would change the shares shown by less than 0.3 percentage points (28.9% would become about 28.8%, for example). There is one exception: for coins worth $1 million or more in 2017–19, 23.8% would become about 23.3%. For that same group in 2013–16 we have no reliable estimate. '
+  'One result of this check, for higher dollar groups in 2017–19, is now marked unresolved, because a new count could change it.',
+  'The check by dollar value: its chart, its table and its test results. The main finding and the tests by bitcoin size use no price and are not affected.'),
  ('does-anyone-price-in-bitcoin', 18): (
   'The answer to "Will these numbers change?" said a weekly check compares them with newer blocks. No such check runs on this study yet. '
   'The answer now says we plan to compare them with newer blocks, and that any change would be published as a new, dated version with the original kept.',

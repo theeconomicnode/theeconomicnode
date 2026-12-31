@@ -1029,6 +1029,121 @@
   },
   {
    "kind": "text",
+   "en": "Old-format change share",
+   "tr": "पुराने प्रारूप के चेंज का हिस्सा"
+  },
+  {
+   "kind": "text",
+   "en": "<code>old-format-change-share</code> · version 1, December 31, 2026 · percent",
+   "tr": "<code>old-format-change-share</code> · संस्करण 1, 31 दिसंबर 2026 · प्रतिशत"
+  },
+  {
+   "kind": "text",
+   "en": "In two-output transactions whose inputs all spend legacy single-key (P2PKH) outputs, with change inferred as the single non-round output when exactly one output is an exact multiple of 100,000 sats and at least 100,000: the share of inferred change outputs that are P2PKH, pooled over the weeks of a period.",
+   "tr": "दो-आउटपुट वाले उन लेनदेनों में जिनके सभी इनपुट पुराने एकल-कुंजी (P2PKH) आउटपुट खर्च करते हैं, और जिनमें चेंज की पहचान तब उस अकेले गैर-गोल आउटपुट के रूप में की जाती है जब ठीक एक आउटपुट 100,000 sats का ठीक गुणज और कम से कम 100,000 हो: अनुमानित चेंज आउटपुटों का वह हिस्सा जो P2PKH हैं, किसी अवधि के सप्ताहों पर जोड़कर।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> share = sum over weeks of (P2PKH inferred change outputs) / sum over weeks of (inferred change outputs)",
+   "tr": "<b>सूत्र:</b> share = sum over weeks of (P2PKH inferred change outputs) / sum over weeks of (inferred change outputs)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Inferred change outputs in R-identified leg2 transactions",
+   "tr": "<b>भाजक:</b> R-पहचाने गए leg2 लेनदेनों में अनुमानित चेंज आउटपुट"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Weekly and by ISO year, 2016-W01 to 2017-W39, 2019-W02 to 2020-W52 and 2023-W01 to 2026-W48, every non-coinbase transaction outside the 1-in-100 discovery sample.",
+   "tr": "<b>कवरेज:</b> साप्ताहिक और ISO वर्ष के अनुसार, 2016-W01 से 2017-W39, 2019-W02 से 2020-W52 और 2023-W01 से 2026-W48, 1-में-100 खोज नमूने से बाहर का हर गैर-कॉइनबेस लेनदेन।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Change is inferred, not observed; covers 6 to 10% of such transactions in 2019-26 and about a quarter in 2016-17; repeated cross-sections, no wallet followed; P2PKH versus non-P2PKH, not SegWit adoption.",
+   "tr": "<b>सीमाएँ:</b> चेंज अनुमानित है, देखा हुआ नहीं; ऐसे लेनदेनों के 2019-26 में 6 से 10% और 2016-17 में लगभग एक चौथाई को कवर करता है; बार-बार लिए गए अनुप्रस्थ-काट, कोई वॉलेट आगे नहीं ट्रैक किया गया; P2PKH बनाम गैर-P2PKH, SegWit अपनाने की माप नहीं।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>ज्ञात संवेदनशीलताएँ:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "R10: 10,000-sat round rule",
+   "tr": "R10: 10,000-sat गोल-राशि नियम"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a>",
+   "tr": "<b>प्रस्तुत करने वाला अध्ययन:</b> <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a> [क्या पुराने ढंग के बिटकॉइन लेनदेन नए रूप में बदल गए, या बस कम होते गए?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a>",
+   "tr": "इनमें उपयोग हुआ: <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a> [क्या पुराने ढंग के बिटकॉइन लेनदेन नए रूप में बदल गए, या बस कम होते गए?]"
+  },
+  {
+   "kind": "text",
+   "en": "Old-format population ratio",
+   "tr": "पुराने प्रारूप का जनसंख्या अनुपात"
+  },
+  {
+   "kind": "text",
+   "en": "<code>old-format-population-ratio</code> · version 1, December 31, 2026 · ratio",
+   "tr": "<code>old-format-population-ratio</code> · संस्करण 1, 31 दिसंबर 2026 · अनुपात"
+  },
+  {
+   "kind": "text",
+   "en": "Mean weekly count of two-output transactions spending only legacy single-key (P2PKH) inputs with an inferred change output (round-amount rule) in 2023-W01 to 2025-W52, divided by the same mean weekly count in 2019-W02 to 2020-W52.",
+   "tr": "2023-W01 से 2025-W52 में केवल पुराने एकल-कुंजी (P2PKH) इनपुट खर्च करने वाले, अनुमानित चेंज आउटपुट (गोल-राशि नियम) वाले दो-आउटपुट लेनदेनों की औसत साप्ताहिक संख्या, जिसे 2019-W02 से 2020-W52 की इसी औसत साप्ताहिक संख्या से भाग दिया गया है।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> ratio = (count 2023-W01..2025-W52 / 156 weeks) / (count 2019-W02..2020-W52 / 103 weeks)",
+   "tr": "<b>सूत्र:</b> ratio = (count 2023-W01..2025-W52 / 156 weeks) / (count 2019-W02..2020-W52 / 103 weeks)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Mean weekly count in 2019-W02 to 2020-W52",
+   "tr": "<b>भाजक:</b> 2019-W02 से 2020-W52 में औसत साप्ताहिक संख्या"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> 2019-W02 to 2020-W52 against 2023-W01 to 2025-W52, every non-coinbase transaction outside the 1-in-100 discovery sample.",
+   "tr": "<b>कवरेज:</b> 2019-W02 से 2020-W52 बनाम 2023-W01 से 2025-W52, 1-में-100 खोज नमूने से बाहर का हर गैर-कॉइनबेस लेनदेन।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> A ratio of weekly rates, not of users or wallets; counts move with demand, batching, fees and the mix of activity; context ratios for all leg2 (0.130) and any legacy input (0.155) are reported beside it.",
+   "tr": "<b>सीमाएँ:</b> साप्ताहिक दरों का अनुपात, उपयोगकर्ताओं या वॉलेटों का नहीं; संख्याएँ माँग, बैचिंग, शुल्क और गतिविधियों के मिश्रण के साथ बदलती हैं; सभी leg2 (0.130) और किसी भी legacy इनपुट वाले (0.155) लेनदेनों के संदर्भ अनुपात इसके बगल में दिए गए हैं।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>वैकल्पिक परिभाषाएँ:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "all leg2 transactions",
+   "tr": "सभी leg2 लेनदेन"
+  },
+  {
+   "kind": "text",
+   "en": "transactions with any legacy input",
+   "tr": "किसी भी legacy इनपुट वाले लेनदेन"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a>",
+   "tr": "<b>प्रस्तुत करने वाला अध्ययन:</b> <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a> [क्या पुराने ढंग के बिटकॉइन लेनदेन नए रूप में बदल गए, या बस कम होते गए?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a>",
+   "tr": "इनमें उपयोग हुआ: <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a> [क्या पुराने ढंग के बिटकॉइन लेनदेन नए रूप में बदल गए, या बस कम होते गए?]"
+  },
+  {
+   "kind": "text",
    "en": "Six-confirmation bunching (W)",
    "tr": "छह-पुष्टि गुच्छा (W)"
   },

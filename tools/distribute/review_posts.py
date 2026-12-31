@@ -23,6 +23,7 @@ import argparse, datetime as dt, hashlib, http.client, json, os, re, subprocess,
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import postqueue as q  # noqa: E402
+import review_stamp as STAMP  # noqa: E402
 
 BRIEF = os.path.join(HERE, 'brief-posts.md')
 VOICE = os.path.join(q.ROOT, 'distribution', 'VOICE.md')
@@ -136,6 +137,10 @@ def todo(posts):
         if p.kind not in REVIEWED_KINDS or not (p.source or '').startswith(q.SITE):
             continue
         _, rec = q.current_review(p)   # in the post's folder or in distribution/reviews
+        if rec is not None and STAMP.key() and not STAMP.genuine(rec):
+            print(f'{p.id}: its review was not written by this job (no valid stamp), so it is reviewed again.')
+            out.append(p)
+            continue
         if rec is not None and rec.get('brief_sha256') in (None, brief_sha()):
             continue
         if rec is None and q.review_round(p) > q.MAX_REVIEW_ROUNDS:
@@ -192,9 +197,12 @@ def reuse_review(p, brief_sha):
             continue
         if not isinstance(rec, dict) or (rec.get('post_sha256'), rec.get('brief_sha256'), rec.get('source_sha256')) != want:
             continue
+        if STAMP.key() and not STAMP.genuine(rec):
+            continue
         rec['round'] = q.review_round(p)      # this post's own count, not the other branch's
         rec['reviewed_at'] = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
         rec['reused_from'] = c[:12]   # same record otherwise, so the monthly cost check counts its cost once
+        STAMP.stamp(rec)
         json.dump(rec, open(os.path.join(rdir(p), 'review.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
         write_md(p, rec, rec.get('cost_usd') or 0, rec.get('reviewed_with') or 1)
         print(f'Reused the review of {p.id} from commit {c[:12]}: same text, brief and source, no call.')
@@ -212,6 +220,7 @@ def write(p, out, brief_sha, source_sent, cost, shared, usage=None):
            'cost_usd': round(cost, 4),
            'usage': usage or {},   # raw usage of the shared call, for the monthly API cost check
            'verdict': out.get('verdict', ''), 'findings': findings, 'could_not_verify': out.get('could_not_verify') or [], 'responses': {}}
+    STAMP.stamp(rec)
     json.dump(rec, open(os.path.join(rdir(p), 'review.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     write_md(p, rec, cost, shared)
     blocking = sum(x['severity'] == 'critical' for x in findings)
@@ -285,6 +294,7 @@ def submit_batch(TR, key, system, requests, bsha):
                                                       'completion_window': '24h'}).encode(), {'Content-Type': 'application/json'})
     state = {'batch': res['id'], 'submitted': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'),
              'brief_sha256': bsha, 'items': items}
+    STAMP.seal(state)
     with open(STATE, 'w', encoding='utf-8') as fh:
         fh.write(json.dumps(state, ensure_ascii=False, indent=1) + '\n')
     print(f'Submitted {sum(len(i["posts"]) for i in items)} post review(s) in {len(items)} request(s) as batch {res["id"]}.')
@@ -299,6 +309,10 @@ def collect(TR, key):
         print('No key; cannot collect.')
         return False
     st = json.load(open(STATE, encoding='utf-8'))
+    if not STAMP.sealed(st):     # edited on the branch, or from before December 30, 2026
+        os.remove(STATE)
+        print(f'Batch {st.get("batch")}: its note was not written by this job, so its results are not used; its posts are sent again.')
+        return True
     b = TR.api(key, 'GET', f'/batches/{st["batch"]}')
     if b['status'] in ('validating', 'in_progress', 'finalizing'):
         print(f'Batch {st["batch"]}: {b["status"]} (submitted {st["submitted"]}).')
