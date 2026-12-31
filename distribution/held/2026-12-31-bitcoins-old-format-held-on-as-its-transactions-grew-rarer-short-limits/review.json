@@ -1,0 +1,59 @@
+{
+ "post": "2026-12-31-bitcoins-old-format-held-on-as-its-transactions-grew-rarer-short-limits",
+ "post_sha256": "c8109025da5f6877d1b50162ae45fd50a0857f6e99a6920c3de0c1f17d446ab3",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-27",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "29eb03db46ea856c12a89a3e16129636774e5fbf071479aa8538dbad005bad45",
+ "source_sent": true,
+ "reviewed_with": 6,
+ "cost_usd": 0.0122,
+ "usage": {
+  "prompt_tokens": 29559,
+  "completion_tokens": 8774,
+  "total_tokens": 38333,
+  "prompt_tokens_details": {
+   "cached_tokens": 9583,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 7241,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Publication is blocked: the title reverses the finding, and the description can imply a shrinking population of users.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 1,
+   "where": "Video title",
+   "problem": "“What this study does not establish: Bitcoin's old format held on as its transactions grew rarer” reads as saying the study did not establish the finding.",
+   "fix": "Replace the title with: “Bitcoin's old addresses: what the study can't tell”."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "YouTube, part 1",
+   "problem": "“Whether the shrinking population switched wallets” suggests a shrinking population of users. The study measured fewer transactions and cannot establish fewer users.",
+   "fix": "Replace the sentence with: “Fewer transactions does not mean fewer users. The record cannot say who made these transactions or why.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 8,
+   "where": "YouTube, part 1",
+   "problem": "“What this study can't tell us” does not name the finding, and “Entity-blind” and “custodians” are unexplained.",
+   "fix": "Replace the opening and limits with: “Bitcoin transactions from old-style addresses grew rarer. Fewer transactions does not mean fewer users. The record cannot say who made these transactions or why.”"
+  }
+ ],
+ "could_not_verify": [
+  "The narrated audio and subtitles were not supplied."
+ ],
+ "responses": {}
+}
