@@ -1,8 +1,8 @@
 {
  "page": "/methods/notes/how-to-cite-our-research/",
  "lang": "ja",
- "translation_sha256": "71bac95e142d278c260584005882c7de965fa3859c6edd83d4b29c7364ad1be1",
- "source_sha256": "c5bc46c01d4f29c0ff1311fed8a9b9fc1136487ca5e2ca460bf2a1816efd4bc0",
+ "translation_sha256": "9b99344062af75728efaf052dd24e03ee768e7a538505e5f297c8b7bdcd3eb68",
+ "source_sha256": "4264604f2b3fa030c307b8fde0f9618b8cc663ec174cc25f0bf95c0dc14e7422",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -114,6 +114,22 @@
    "problem": "「ビットコインで切りのよい金額の割合の低下」 says that the proportion of round amounts declined. The English says only “the decline in bitcoin rounding”; it does not specify a proportion.",
    "fix": "Replace 「ビットコインで切りのよい金額の割合の低下」 with 「ビットコイン建てで切りのよい金額が見られる傾向が弱まったこと」.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 19,
+   "problem": "「1とv16がバージョン1.6を表します」 says both parts denote version 1.6. In the English, 1 is the study number and only v16 denotes version 1.6.",
+   "fix": "Replace 「（1とv16がバージョン1.6を表します）」 with 「（1は研究番号を、v16はバージョン1.6を表します）」.",
+   "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 19,
+   "problem": "「1とv16がバージョン1.6を表します」 says both parts denote version 1.6. In the English, 1 is the study number and v16 denotes version 1.6.",
+   "fix": "キーには、研究番号（この例では1）と、バージョンを示す部分（バージョン1.6の場合はv16）が含まれるため",
+   "delta_review": "2026-12-31"
   }
  ],
  "could_not_verify": [
@@ -132,7 +148,9 @@
   "F11": "rejected: one review round only (founder, Dec 23, 2026); only findings that touch a number, limit, hedge or result claim are fixed. Wording preference; the translation keeps the English meaning, numbers and hedges.",
   "F12": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
   "F5": "rejected: the wording quoted in the finding is not in the current Japanese text (an earlier fix already changed it); the current sentence matches the English",
-  "F6": "rejected: the wording quoted in the finding is not in the current Japanese text (an earlier fix already changed it); the current sentence matches the English"
+  "F6": "rejected: the wording quoted in the finding is not in the current Japanese text (an earlier fix already changed it); the current sentence matches the English",
+  "F13": "fixed: （1は研究番号、v16はバージョン1.6を表します）",
+  "F14": "fixed: same edit as F13; study number 1 and version v16 now separated"
  },
  "carried_over": [
   {
@@ -153,7 +171,19 @@
     25
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
-   "numbers_kept": true
+   "numbers_kept": true,
+   "delta_reviewed": "2026-12-31"
+  },
+  {
+   "from_translation_sha256": "71bac95e142d278c260584005882c7de965fa3859c6edd83d4b29c7364ad1be1",
+   "date": "2026-12-30",
+   "segments": 1,
+   "delta": [
+    19
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-30",
+   "english": true
   }
  ],
  "read_segments": [
@@ -175,7 +205,7 @@
   "9b9c84b01e8c",
   "c96af0901174",
   "c9fb0dc19043",
-  "a0c23898d28b",
+  "acf7a7915868",
   "945b74bca577",
   "d161a6de96e4",
   "e9cbbb64abbc",
@@ -227,6 +257,35 @@
    "verdict": "Only after the fix below. Segment 25 specifies a measure that the English does not name.",
    "findings": [
     "F12"
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "segments": [
+    19
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13079,
+   "tokens_out": 453,
+   "cost_usd": 0.0153,
+   "verdict": "Only after the fix below. Segment 19 misidentifies what the two parts of the citation key refer to.",
+   "findings": [
+    "F13"
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "segments": [
+    19,
+    25
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13506,
+   "tokens_out": 1195,
+   "cost_usd": 0.0195,
+   "verdict": "Only after the fix below. Segment 19 must distinguish the study number from the version marker.",
+   "findings": [
+    "F14"
    ]
   }
  ]

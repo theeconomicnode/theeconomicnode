@@ -85,3 +85,11 @@ Only after the fixes below. The changed segments need to distinguish turnover re
   Proposed fix: 2020–22 年，比特币大额币被花费（即在链上移动）得更频繁；到 2023–25 年，花费频率低得多
 - **F28** (critical, segment 425): “持币较多” can mean a larger balance rather than a greater number of coins, while “移动这些币的速度较快” can imply faster transfer execution rather than higher turnover.  
   Proposed fix: After the Campajola, D'Errico and Tessone citation, use “发现，在研究推定的实体中，持有的币枚数较多的实体，其币的周转率更高。”
+
+## Minimal-diff review, 2027-01-01
+
+Segments [435, 436] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segments 435 and 436 are faithful enough to publish as part of the labelled translation.
+
+None.

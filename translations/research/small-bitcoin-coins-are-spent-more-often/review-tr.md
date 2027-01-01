@@ -281,3 +281,18 @@ Only after the fixes below. The most consequential issues are unclear denominato
   Proposed fix: <b>Düşük tutarlı bitcoin coin'lerinin harcanma sıklığı, aynı yaştaki coin'lerin geçmişteki harcanma sıklığından daha yüksekti.</b> Her çizgi, içerdiği bitcoin miktarına göre belirlenen bir coin grubunu gösterir. Sıfırın üzerinde, o gruptaki coin'ler 2013–16'da aynı yaşta olan coin'lere göre daha sık harcandı; sıfırın altında ise daha seyrek.
 - **F130** (major, segment 300): “Yalnızca yaşlı coin'ler … açıklardı” and “yaşlı coin'lerin ortaya çıkaracağı değer” make the comparison sound like a result for a subset of old coins. The counterfactual changes only the age distribution and keeps spending frequency at each age fixed.  
   Proposed fix: Her yaştaki coin 2013–16'daki kadar sık harcansaydı, coin yaşlarının dağılımındaki değişim tek başına düşüşün yaklaşık yarısını açıklardı (aralık %39 ile %96). Turuncu çizgi gözlenen değerleri gösterir. Kesikli gri çizgi, yalnızca coin yaşlarının dağılımı değişseydi elde edilecek değerleri gösterir.
+
+## Minimal-diff review, 2027-01-01
+
+Segments [101, 105, 316, 317] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Both translated citations omit the study period and turn a comparison of how much moved into a comparison of how often coins moved. The surrounding prose also needs to identify what moved and keep coin movement distinct from payments.
+
+- **F131** (critical, segment 101): The bracketed title, “Büyük Bitcoin coin'leri daha sık harcandı, ancak son dönemde fark azaldı,” omits the 2014–25 period and translates “were spent more” as “were spent more often,” changing the measure to frequency.  
+  Proposed fix: [2014–25 döneminde büyük Bitcoin coin'leri daha fazla harcandı, ancak son dönemde fark daraldı]
+- **F132** (major, segment 101): “Her coin boyutunun ne kadar hareket ettiğini” makes the size itself what moves. “Her yaştaki harcamadan” can read as expenditure by people of each age rather than the movement of coins at each coin age.  
+  Proposed fix: O çalışma, her boyut grubundaki coin'lerin ne ölçüde hareket ettiğini ölçer. Bu çalışma ise var olan coin'lerin yaşını ve coin'lerin her yaşta nasıl harcandığını ayrı ayrı inceler. Aynı yaştaki coin'ler karşılaştırıldığında küçük coin'lerin daha sık harcandığını bulur.
+- **F133** (critical, segment 105): The bracketed title, “Büyük Bitcoin coin'leri daha sık harcandı, ancak son dönemde fark azaldı,” omits 2014–25 and substitutes frequency for how much moved. That blurs the distinction the question asks readers to consider.  
+  Proposed fix: [2014–25 döneminde büyük Bitcoin coin'leri daha fazla harcandı, ancak son dönemde fark daraldı]
+- **F134** (major, segment 105): “En küçük coin boyutlarının hareket etme miktarındaki artış” makes the sizes themselves appear to move, obscuring what increased after 2022.  
+  Proposed fix: 2022'den sonra en küçük boyut gruplarındaki coin'lerin daha fazla hareket etmesi, küçük coin'lerin yaşlarına göre beklenenden daha sık harcanmasıyla aynı değişim mi?

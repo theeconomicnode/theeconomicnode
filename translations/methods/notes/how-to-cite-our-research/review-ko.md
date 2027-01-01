@@ -38,3 +38,14 @@ Only after the fix below. Segment 19 should make clear that a citation to an old
 
 - **F9** (major, segment 19): “예전 인용이 조용히 새 숫자를 가리키는” is a literal rendering that obscures the point. After the sentence lists the numbers in the citation key, “새 숫자” can be read as new digits in that key rather than updated figures in the study. “조용히” means that the change would go unnoticed, not that it would be quiet.  
   Proposed fix: 이후 버전에는 다른 키가 부여되므로, 이전 버전을 가리키던 인용이 아무 표시 없이 새 버전의 수치를 가리키는 일은 없습니다.
+
+## Minimal-diff review, 2026-12-30
+
+Segments [19] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 19 misidentifies what the study number refers to and obscures why version-specific citation keys matter.
+
+- **F10** (critical, segment 19): “1과 v16은 버전 1.6을 뜻합니다” says that both parts of the key denote version 1.6. In the English, 1 is the study number; only v16 denotes the version.  
+  Proposed fix: 키에는 연구 번호와 버전이 들어 있습니다. 1은 연구 번호이고, v16은 버전 1.6을 뜻합니다.
+- **F11** (major, segment 19): “옛 참조가 조용히 새 수치를 가리키는” reads like a generic cross-reference acting quietly. The point is that an existing citation will not start pointing to new figures without any indication.  
+  Proposed fix: 따라서 이후 버전에는 다른 키가 부여되며, 기존 참고문헌 표기가 아무런 표시 없이 새 수치를 가리키는 일은 없습니다.

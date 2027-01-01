@@ -346,3 +346,11 @@ Only after the fixes below. The translation needs to identify Bitcoin in standal
   Proposed fix: Eğilim çizgisinden hesaplanan fark: 54, 38, sonra 6,5 kat.
 - **F159** (critical, segment 426): “Kayıt bir coin'in hangisi olduğunu göstermez” can mean that the record does not identify the coin. The limitation is that the record does not distinguish saving from spending. “Hareket eden bir coin ... taşıması olabilir” also equates the coin itself with an action rather than giving one possible explanation for its movement.  
   Proposed fix: Bitcoin'in kaydı, bir coin'in tasarruf için mi ayrıldığını yoksa harcandığını mı göstermez; büyüklük ile harcanma arasındaki bağ da zamanla değişmiştir. Bir coin bir banknot değildir: büyüklüğü gönderilen tutara ve para üstüne bağlıdır; bir coin'in hareket etmesi, sahibinin bitcoin'i kendi cüzdanları arasında aktarmasından kaynaklanabilir.
+
+## Minimal-diff review, 2027-01-01
+
+Segments [435, 436] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segments 435 and 436 are faithful enough to publish. Both preserve the first test run as the reference point, and segment 436 preserves the timing: before that run.
+
+None.

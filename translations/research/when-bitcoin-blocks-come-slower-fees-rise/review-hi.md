@@ -222,3 +222,18 @@ Only after the fixes below. The revised Hindi can be published as a labelled tra
   Proposed fix: इनमें से किसी भी गिनती से यह नहीं पता चलता कि कोई न्यूनतम सीमा वास्तव में शुल्क दर को उससे नीचे जाने से रोक रही थी। इन आँकड़ों से न तो यह पता चलता है कि ब्लॉकों की रफ़्तार बदलने पर शुल्क बदल नहीं सकते थे, न यह कि न्यूनतम सीमा की वजह से शुल्कों में लगभग कोई बदलाव नहीं आया। हम इन सालों के आँकड़े अलग से, सिर्फ़ वर्णन के लिए देते हैं और इस सवाल के किसी भी जवाब के पक्ष में इन्हें साक्ष्य नहीं मानते।
 - **F101** (critical, segment 284): “जगह रोकने वाले माइनर या पूल भी शुल्क बढ़ा सकते थे” reads as a claim about miners or pools who withheld space and their ability to raise fees. The English presents withholding itself as a hypothetical mechanism, not an observed action.  
   Proposed fix: अगर माइनर या माइनिंग पूल ब्लॉक में कुछ जगह रोककर रखें, तो इससे भी शुल्क बढ़ सकते हैं और सबसे पहले सबसे कम शुल्क वाले लेनदेन पर असर पड़ सकता है।
+
+## Minimal-diff review, 2027-01-01
+
+Segments [16, 121, 125, 294, 295] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The translation needs to make clear who might have withheld block space, distinguish coin movement from spending in the research question, and restore the date range in the translated study title.
+
+- **F102** (major, segment 16): In “माइनर, जो Bitcoin के लेनदेन-ब्लॉक जोड़ते हैं, शुल्क बढ़ाने के लिए जगह रोक रखी हो सकती है,” the miners are not grammatically linked to the act of withholding space. The English identifies them as the possible actors, without claiming that anyone did it.  
+  Proposed fix: माइनर Bitcoin में लेनदेन के ब्लॉक जोड़ते हैं। हो सकता है कि उन्होंने शुल्क बढ़ाने के लिए ब्लॉक में जगह रोक रखी हो।
+- **F103** (major, segment 121): “इस शोध को संदर्भ देता है” can be read as saying that this study cites the linked research. “Gives context to” means that this study provides background for understanding it.  
+  Proposed fix: <b>यह अध्ययन इस शोध को समझने के लिए पृष्ठभूमि देता है:</b>
+- **F104** (major, segment 125): “सबसे छोटे सिक्के अधिक बार खर्च होते हैं” can be read as asking whether the coins are used for purchases more often. The English asks whether they move more often, regardless of whether there is a payment.  
+  Proposed fix: क्या कम शुल्क दर वाली अवधियों में बिटकॉइन के सबसे छोटे सिक्के चेन पर अधिक बार आगे भेजे जाते हैं?
+- **F105** (critical, segment 125): The Hindi title “बड़े बिटकॉइन सिक्के छोटे सिक्कों से ज़्यादा बार खर्च हुए, पर हाल में यह अंतर घटा है” leaves out 2014–25, so Hindi readers must rely on the English title for the period. It also adds “छोटे सिक्कों से,” a comparison the English title does not explicitly name.  
+  Proposed fix: [2014–25 में बिटकॉइन के बड़े सिक्के ज़्यादा बार खर्च हुए, लेकिन हाल में यह अंतर कम रहा]

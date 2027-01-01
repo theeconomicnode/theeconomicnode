@@ -1,8 +1,8 @@
 {
  "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
  "lang": "zh-Hans",
- "translation_sha256": "ad3139d1b8ee11b2fafe11b3eaa8b81ad7b95a270b98972ea2e29a7032d67770",
- "source_sha256": "eef87cb081dc21c3b6850f4c17e298ccb6cfb3cc1934f586ceb1172a8f0efc42",
+ "translation_sha256": "eaec8fc20d0dd8e717cbb77a899f0f0121292cc01a966168f7426ab8298e2b42",
+ "source_sha256": "6b5d96b97413d897f445514286b5a9a5a315e5d013cc8fabfd2562eab5f3a72b",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -343,6 +343,38 @@
    "problem": "“交易需求” adds a qualifier to “demand” and can be read as demand to trade bitcoin rather than demand in the fee market. The parallel passage in segment 87 leaves “需求” unqualified.",
    "fix": "某种同时影响挖矿和需求的因素，例如价格波动期间的活动骤增，也可能把两者联系起来。",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F42",
+   "severity": "major",
+   "segment": 121,
+   "problem": "“小额交易” changes “small amounts” into “small transactions.” The title asks what share of a small monetary amount the fee takes, not how fees relate to transaction size.",
+   "fix": "[金额较小时，比特币手续费占其中多大比例？]",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F43",
+   "severity": "major",
+   "segment": 125,
+   "problem": "“最小的币” does not say that the coins are pieces of bitcoin ranked by their amount; it can be read as referring to the smallest currencies. “手续费率” also departs from the fixed term “手续费费率.”",
+   "fix": "在手续费费率较低的时期，比特币网络中金额最小的那些币是否更常被转移？",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F44",
+   "severity": "critical",
+   "segment": 125,
+   "problem": "The Chinese title in brackets omits “In 2014–25.” The dates remain in the English link text, but the Chinese rendering leaves the finding’s time scope unstated.",
+   "fix": "[2014–25 年，比特币网络中金额较大的币更常被花费，但近来差距缩小了]",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F45",
+   "severity": "critical",
+   "segment": 258,
+   "problem": "“少数大型矿池产出了更多区块” refers to a greater absolute number of blocks. “A few large mining groups made more of them” refers to those groups producing a greater share of the blocks, as the identical source sentence is rendered in segment 252.",
+   "fix": "或少数大型矿工团体生成的区块占比更高",
+   "delta_review": "2027-01-01"
   }
  ],
  "could_not_verify": [
@@ -390,7 +422,9 @@
   "F10": "rejected: checked against the English; wording or gloss preference only, no number, limit, hedge or result claim changed (one review round, founder Dec 23, 2026)",
   "F11": "rejected: checked against the English; wording or gloss preference only, no number, limit, hedge or result claim changed (one review round, founder Dec 23, 2026)",
   "F12": "rejected: checked against the English; wording or gloss preference only, no number, limit, hedge or result claim changed (one review round, founder Dec 23, 2026)",
-  "F13": "rejected: checked against the English; wording or gloss preference only, no number, limit, hedge or result claim changed (one review round, founder Dec 23, 2026)"
+  "F13": "rejected: checked against the English; wording or gloss preference only, no number, limit, hedge or result claim changed (one review round, founder Dec 23, 2026)",
+  "F44": "fixed: bracketed title now 大额币被花费得更多 with 2014–25 year span",
+  "F45": "fixed: 产出了更多区块 -> 产出的区块占比更高 (share of blocks)"
  },
  "scope_segments": [
   87,
@@ -415,7 +449,7 @@
    "date": "2026-12-27",
    "segments": 1,
    "delta": [
-    127
+    128
    ],
    "reason": "Email promise line reworded (founder pick Dec 27)"
   },
@@ -506,18 +540,32 @@
     48,
     53,
     120,
-    124,
-    125,
-    143,
-    166,
-    230,
-    239,
-    249,
+    126,
+    144,
+    167,
+    231,
+    240,
     250,
     251
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
    "numbers_kept": true
+  },
+  {
+   "from_translation_sha256": "ad3139d1b8ee11b2fafe11b3eaa8b81ad7b95a270b98972ea2e29a7032d67770",
+   "date": "2027-01-01",
+   "segments": 6,
+   "delta": [
+    121,
+    125,
+    252,
+    258,
+    294,
+    295
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2027-01-01",
+   "english": true
   }
  ],
  "read_segments": [
@@ -641,10 +689,11 @@
   "88f7a1cd370d",
   "5f29111e08b6",
   "e2a3897e718d",
+  "ba2e061c78a2",
   "b2d3eb65ba78",
   "3aef9222b8ad",
   "735c940c9230",
-  "815ad54d75e6",
+  "9a410f90c2c9",
   "46b34ce6496d",
   "12ea22ec1154",
   "b8cd7e89cf20",
@@ -813,6 +862,8 @@
   "c0a6ffcda2fc",
   "1d719b318d2e",
   "eecb66cf0a5e",
+  "ffa4879f288f",
+  "29926761d1fb",
   "262a1d2c474f",
   "8978d90012d2",
   "ba8fc99313f6",
@@ -952,6 +1003,28 @@
     "F39",
     "F40",
     "F41"
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "segments": [
+    121,
+    125,
+    252,
+    258,
+    294,
+    295
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13594,
+   "tokens_out": 2411,
+   "cost_usd": 0.0256,
+   "verdict": "Only after the fixes below. The translation needs to distinguish small amounts from small transactions, restore the cited study’s date range in Chinese, and distinguish a greater share of blocks from a greater number of blocks.",
+   "findings": [
+    "F42",
+    "F43",
+    "F44",
+    "F45"
    ]
   }
  ]

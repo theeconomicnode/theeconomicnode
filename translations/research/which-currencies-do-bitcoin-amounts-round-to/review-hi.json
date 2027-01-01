@@ -1,8 +1,8 @@
 {
  "page": "/research/which-currencies-do-bitcoin-amounts-round-to/",
  "lang": "hi",
- "translation_sha256": "59d5a801ce5eb24d575fabb1e0f1c46ae47da259dd053714b6f884e3068ed54a",
- "source_sha256": "ec6216933d79878d4d11f0b42579389eb160eb599483db702611c2674406564e",
+ "translation_sha256": "b5ea49be40a2e7be4487b24e9bd0f60d59762b8398ef1c7718d2da19c4883053",
+ "source_sha256": "09ae245348781d501771dafe2d3d987b116bd9062b9413ce968566b9e782c3b3",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -790,6 +790,30 @@
    "problem": "“इसे संदर्भ देता है” can read as a reference to the linked study rather than a statement that the current study provides background for understanding it.",
    "fix": "<b>जिस अध्ययन को समझने के लिए यह पृष्ठभूमि देता है:</b>",
    "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F107",
+   "severity": "major",
+   "segment": 107,
+   "problem": "“जल्दी खर्च हुए” turns the open question “Are … spent sooner?” into a question about what happened in the past.",
+   "fix": "Replace “जल्दी खर्च हुए” with “जल्दी खर्च होते हैं”.",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F108",
+   "severity": "major",
+   "segment": 107,
+   "problem": "“बेतरतीब राशियों” can suggest random or haphazard amounts. “Ragged amounts” means dollar amounts that are not round.",
+   "fix": "Replace “बेतरतीब राशियों वाले सिक्कों से” with “गैर-राउंड डॉलर राशियों पर बने सिक्कों से”.",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F109",
+   "severity": "critical",
+   "segment": 107,
+   "problem": "The Hindi title “[बड़े बिटकॉइन सिक्के छोटे सिक्कों से ज़्यादा बार खर्च हुए, पर हाल में यह अंतर घटा है]” omits the 2014–25 study period and explicitly names smaller coins as the comparison group, which the English title does not do.",
+   "fix": "<span class=\"muted\">साथ में देखें: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 में बड़े बिटकॉइन सिक्के ज़्यादा खर्च हुए, लेकिन हाल में यह अंतर कम रहा]।</span>",
+   "delta_review": "2027-01-01"
   }
  ],
  "could_not_verify": [
@@ -902,7 +926,8 @@
   "F81": "fixed: conditional, as in the English",
   "F82": "fixed: the artefact of the method",
   "F84": "fixed: the checks cannot change the research outcome",
-  "F106": "fixed: wording changed on this page and wherever the same line appears"
+  "F106": "fixed: wording changed on this page and wherever the same line appears",
+  "F109": "fixed: bracketed gloss now includes 2014–25 and drops \"छोटे सिक्कों से\"/\"बार\" to match the English title"
  },
  "carried_over": [
   {
@@ -1002,6 +1027,19 @@
    ],
    "reason": "review findings on the release 13 lines answered",
    "numbers_kept": true
+  },
+  {
+   "from_translation_sha256": "59d5a801ce5eb24d575fabb1e0f1c46ae47da259dd053714b6f884e3068ed54a",
+   "date": "2027-01-01",
+   "segments": 3,
+   "delta": [
+    107,
+    380,
+    381
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2027-01-01",
+   "english": true
   }
  ],
  "read_segments": [
@@ -1384,6 +1422,8 @@
   "c0a6ffcda2fc",
   "1d719b318d2e",
   "eecb66cf0a5e",
+  "ffa4879f288f",
+  "103a62089be6",
   "8978d90012d2",
   "ba8fc99313f6",
   "0c905962b7eb",
@@ -1501,6 +1541,24 @@
    "verdict": "Only after the fix below. The link label should make clear that the current study provides context for the linked study.",
    "findings": [
     "F106"
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "segments": [
+    107,
+    380,
+    381
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11970,
+   "tokens_out": 1661,
+   "cost_usd": 0.0203,
+   "verdict": "Only after the fixes below. Segment 107 changes the scope of the question and drops the study period from the Hindi rendering of the linked title.",
+   "findings": [
+    "F107",
+    "F108",
+    "F109"
    ]
   }
  ]

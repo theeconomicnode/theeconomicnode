@@ -342,3 +342,11 @@ Only after the fixes below. Several changed segments blur the distinction betwee
   Proposed fix: <b>यह अध्ययन क्या जोड़ता है:</b> जिन कामों की हमने समीक्षा की, उनमें हमें 2014 से 2025 तक ऐसा कोई माप नहीं मिला जो बताए कि हर आकार के सिक्के, उनमें मौजूद बिटकॉइन की मात्रा के अनुपात में, कितनी बार खर्च हुए। यह अध्ययन उन वर्षों के लिए ऐसा माप देता है। इससे पता चलता है कि 2023–25 में बड़े और छोटे सिक्कों के खर्च होने की दरों का अंतर काफ़ी घटा। यह इसकी भी सीमा बताता है कि सबसे बड़े सिक्कों को हटाने पर 2020–22 का ऊँचा टर्नओवर कितना घटता है।
 - **F157** (critical, segment 470): “न किसी पुष्टिकारक परिणाम का स्थान लेने वाला” says that the correction does not replace another confirmatory result, but does not clearly disclaim the correction itself as a replacement confirmatory result.  
   Proposed fix: अवधि-परीक्षण के मशीन-पठनीय आउटपुट का सुधार रिकॉर्ड (data/p009c_correction.json): यह एक अलग फ़ाइल है, न परीक्षण को दोबारा चलाने का नतीजा और न पुराने नतीजे की जगह दिया गया कोई नया पुष्टि परिणाम। यह फ़्रीज़ किए गए आउटपुट (data/p009c_results.json) के साथ रखी गई है, जिसे बिना बदलाव के प्रकाशित किया गया है। H3 का नतीजा लिखित निर्णय-नियम से तय होता है।
+
+## Minimal-diff review, 2027-01-01
+
+Segments [435, 436] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segments 435 and 436 are faithful and can be published as part of the labelled Hindi translation.
+
+None.

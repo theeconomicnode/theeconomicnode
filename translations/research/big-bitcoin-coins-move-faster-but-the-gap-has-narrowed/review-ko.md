@@ -86,3 +86,11 @@ Only after the fixes below. The translation needs to preserve which figures are 
   Proposed fix: 큰 비트코인 코인의 지출(이동) 빈도는 2020–22년에 더 높았고 2023–25년에는 훨씬 낮아졌습니다
 - **F29** (critical, segment 423): “그 수준의 0.24였습니다” leaves the multiplier unstated. The value is 0.24 times the 2020–22 rate, not a turnover rate of 0.24.  
   Proposed fix: (2020–22년 수준의 0.24배였습니다)
+
+## Minimal-diff review, 2027-01-01
+
+Segments [435, 436] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segments 435 and 436 are faithful to the English and can be published as part of the labelled translation without changes.
+
+None.

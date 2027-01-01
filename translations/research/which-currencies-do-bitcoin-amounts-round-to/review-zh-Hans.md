@@ -87,3 +87,12 @@ Segments [103] only; the rest of the page keeps the review above. gpt-6.2-sol (O
 Yes. Segment 103 is faithful enough to publish as a labelled translation.
 
 None.
+
+## Minimal-diff review, 2027-01-01
+
+Segments [107, 380, 381] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. The Chinese title in segment 107 omits the period covered by the finding. Segments 380 and 381 have no critical or major issues.
+
+- **F30** (critical, segment 107): The Chinese title «比特币中金额较大的币更常被花费，但近来差距缩小了» omits «In 2014–25». The years are present in the English link text, but the Chinese title leaves the finding’s time span unstated.  
+  Proposed fix: [2014–25 年间，比特币中金额较大的币更常被花费，但近来差距缩小了]

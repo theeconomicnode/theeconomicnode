@@ -1,8 +1,8 @@
 {
  "page": "/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/",
  "lang": "id",
- "translation_sha256": "f4be6842d08020088d425402c36de19f70a18cd3c4a3c21ec96ee093b1102d7a",
- "source_sha256": "e050c76a0968867159d412a69599ef2a73a9bfd4bd8f84ad813cc1f71c4c4d07",
+ "translation_sha256": "c94bdb7a98a2512d6a96702b93322e65cabea193989b56556d4a039dad3af3e7",
+ "source_sha256": "ecb92cc9b776d774084f29e4c3b85ec7ba897863e0b84ca1d37440963e1c8df5",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -1181,6 +1181,22 @@
    "problem": "“Perputaran jumlah” does not distinguish an output count from an amount of bitcoin, the distinction between this measure and the preceding value-turnover measure.",
    "fix": "<a href=\"/methods/measures/#count-turnover-by-band\">Perputaran berdasarkan jumlah output menurut pita ukuran output</a> <span class=\"muted\">(versi 1)</span>",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F158",
+   "severity": "critical",
+   "segment": 435,
+   "problem": "“pengujian pertama” means “the first test.” In the English, “first” refers to the run, not to the test itself. The label therefore changes the reference event for the timestamp comparison.",
+   "fix": "Cap waktu dibandingkan dengan pelaksanaan pertama pengujian",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F159",
+   "severity": "critical",
+   "segment": 436,
+   "problem": "“Sebelum pengujian pertama” says the timestamp came before the first test, rather than before the first run of the test. This changes what the timing statement refers to.",
+   "fix": "Sebelum pelaksanaan pertama pengujian",
+   "delta_review": "2027-01-01"
   }
  ],
  "could_not_verify": [
@@ -1346,7 +1362,9 @@
   "F154": "fixed: segment 423: \"Titik kosong\" is now \"Titik berongga\" (a hollow marker) and the held-back thing is named (the 2026 data); 0,24 and the dates unchanged",
   "F155": "fixed: segment 425: the entities are now said to be inferred from the data, not directly observed; 80%, 2019 and four blockchains unchanged",
   "F156": "fixed: segment 461: same correction as segment 289; 12 Desember 2026 unchanged",
-  "F157": "fixed: segment 480: the measure name now says it is turnover by the number of outputs, set apart from value turnover"
+  "F157": "fixed: segment 480: the measure name now says it is turnover by the number of outputs, set apart from value turnover",
+  "F158": "fixed: \"pengujian pertama\" -> \"pelaksanaan pertama pengujian\" in the timestamp label (first run, not first test)",
+  "F159": "fixed: \"Sebelum pengujian pertama\" -> \"Sebelum pelaksanaan pertama pengujian\""
  },
  "carried_over": [
   {
@@ -1495,6 +1513,18 @@
    ],
    "reason": "fixes for findings of the Dec 28, 2026 review of changed lines collected on PR 1413 (one review round)",
    "numbers_kept": true
+  },
+  {
+   "from_translation_sha256": "f4be6842d08020088d425402c36de19f70a18cd3c4a3c21ec96ee093b1102d7a",
+   "date": "2027-01-01",
+   "segments": 2,
+   "delta": [
+    435,
+    436
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2027-01-01",
+   "english": true
   }
  ],
  "read_segments": [
@@ -1932,6 +1962,8 @@
   "c0a6ffcda2fc",
   "1d719b318d2e",
   "eecb66cf0a5e",
+  "ffa4879f288f",
+  "103a62089be6",
   "8978d90012d2",
   "ba8fc99313f6",
   "0c905962b7eb",
@@ -2178,6 +2210,22 @@
     "F155",
     "F156",
     "F157"
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "segments": [
+    435,
+    436
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12372,
+   "tokens_out": 494,
+   "cost_usd": 0.0148,
+   "verdict": "Only after the fixes below. Both segments must distinguish the first run of a test from the first test so that the timestamp is compared with the correct event.",
+   "findings": [
+    "F158",
+    "F159"
    ]
   }
  ]

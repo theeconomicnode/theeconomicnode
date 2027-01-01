@@ -1,8 +1,8 @@
 {
  "page": "/research/small-bitcoin-coins-are-spent-more-often/",
  "lang": "hi",
- "translation_sha256": "212e22e5e59c72bfee9974f7c88a0459286098c4a8d8fe2582190d05fc1c448d",
- "source_sha256": "f80c120d55de9b5926275ac73f36799f067de24bfd3162ee9824cdb45d0c778d",
+ "translation_sha256": "d93c7b9b6155f9c1222c749f7018f9edb01bbbc181cf23643401258ca27b98a3",
+ "source_sha256": "97317572f000b2d357abc12fb265f6f76c2bf4fa3a9a3c56fda9a2e096cdfb40",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -935,6 +935,38 @@
    "problem": "“अकेले पुराने सिक्के … समझाते” leaves the condition implicit in the headline calculation, while “वह जो पुराने सिक्के बनाते” sounds as if older coins would create something. The dashed line shows a counterfactual spending rate with age-specific spending held at the earlier rates.",
    "fix": "अगर केवल सिक्कों की उम्र बदली होती, तो उसी से गिरावट का लगभग आधा हिस्सा समझ में आता (दायरा 39% से 96%)। नारंगी रेखा असल दर दिखाती है। टूटी हुई ग्रे रेखा पहली तुलना दिखाती है: अगर हर उम्र के सिक्के 2013–16 में जितनी बार खर्च होते थे, उतनी ही बार खर्च होते रहते, तो केवल सिक्कों के पुराने होने पर खर्च की दर क्या होती। हल्की ग्रे रेखा दूसरी तुलना दिखाती है: अलग-अलग उम्र के सिक्कों का अनुपात 2013–16 जैसा रखा गया, लेकिन हर उम्र के सिक्कों के खर्च होने की दर बदलने दी गई।",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F127",
+   "severity": "critical",
+   "segment": 101,
+   "problem": "The bracketed Hindi title omits «2014–25». It also adds «छोटे सिक्कों से» and renders «were spent more» as «ज़्यादा बार खर्च हुए», making the comparison explicitly about frequency and against small coins when the English title specifies neither.",
+   "fix": "[2014–25 में बड़े बिटकॉइन सिक्के ज़्यादा खर्च हुए, लेकिन हाल के वर्षों में यह अंतर कम रहा]",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F128",
+   "severity": "major",
+   "segment": 101,
+   "problem": "«हर सिक्का-आकार कितना हिलता है» makes the size itself move, rather than describing how much the coins of each size move. «हर उम्र पर खर्च» can also read as expenditure at each age rather than as coins being spent at that age.",
+   "fix": "वह अध्ययन मापता है कि हर आकार के सिक्कों की कितनी आवाजाही होती है। यह अध्ययन पहले से मौजूद सिक्कों की उम्र और हर उम्र में सिक्कों के खर्च होने को अलग-अलग देखता है। इसमें पाया गया कि समान उम्र में छोटे सिक्के अधिक बार खर्च हुए।",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F129",
+   "severity": "major",
+   "segment": 105,
+   "problem": "«सबसे छोटे सिक्का-आकारों के हिलने» makes the sizes themselves move rather than the coins in those size groups. «अपनी उम्र के अनुमान से» reads as an estimate of the coins’ age; the English instead uses their age to predict how often they would be spent.",
+   "fix": "क्या 2022 के बाद सबसे छोटे आकार के बिटकॉइन सिक्कों की आवाजाही में हुई बढ़ोतरी और छोटे सिक्कों का उनकी उम्र के आधार पर लगाए गए अनुमान से अधिक बार खर्च होना एक ही बदलाव है?",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F130",
+   "severity": "critical",
+   "segment": 105,
+   "problem": "The bracketed Hindi title omits «2014–25». It also adds «छोटे सिक्कों से» and turns «were spent more» into the explicit frequency claim «ज़्यादा बार खर्च हुए».",
+   "fix": "[2014–25 में बड़े बिटकॉइन सिक्के ज़्यादा खर्च हुए, लेकिन हाल के वर्षों में यह अंतर कम रहा]",
+   "delta_review": "2027-01-01"
   }
  ],
  "could_not_verify": [
@@ -1068,7 +1100,9 @@
   "F123": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
   "F124": "fixed: answered 2026-12-28 by an edit to the same sentence for another finding (one review round, founder Dec 23, 2026)",
   "F125": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
-  "F126": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
+  "F126": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F127": "fixed: bracketed gloss now includes 2014–25 and drops \"छोटे सिक्कों से\"/\"बार\" to match the English title",
+  "F130": "fixed: bracketed gloss now includes 2014–25 and drops \"छोटे सिक्कों से\"/\"बार\" to match the English title"
  },
  "carried_over": [
   {
@@ -1095,8 +1129,6 @@
     79,
     83,
     94,
-    101,
-    105,
     118,
     120,
     121,
@@ -1124,10 +1156,10 @@
     307,
     308,
     310,
-    331,
     333,
-    350,
-    354
+    335,
+    352,
+    356
    ],
    "reason": "fix review findings (number/hedge/claim)"
   },
@@ -1209,6 +1241,20 @@
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
    "numbers_kept": true
+  },
+  {
+   "from_translation_sha256": "212e22e5e59c72bfee9974f7c88a0459286098c4a8d8fe2582190d05fc1c448d",
+   "date": "2027-01-01",
+   "segments": 4,
+   "delta": [
+    101,
+    105,
+    316,
+    317
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2027-01-01",
+   "english": true
   }
  ],
  "read_segments": [
@@ -1527,6 +1573,8 @@
   "c0a6ffcda2fc",
   "1d719b318d2e",
   "eecb66cf0a5e",
+  "ffa4879f288f",
+  "29926761d1fb",
   "262a1d2c474f",
   "8978d90012d2",
   "ba8fc99313f6",
@@ -1657,6 +1705,26 @@
     "F124",
     "F125",
     "F126"
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "segments": [
+    101,
+    105,
+    316,
+    317
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13222,
+   "tokens_out": 2625,
+   "cost_usd": 0.0263,
+   "verdict": "Only after the fixes below. The Hindi rendering of the cited title drops the study period and changes the comparison, and the surrounding text obscures the distinction between how much coins move and how often they are spent at a given age.",
+   "findings": [
+    "F127",
+    "F128",
+    "F129",
+    "F130"
    ]
   }
  ]

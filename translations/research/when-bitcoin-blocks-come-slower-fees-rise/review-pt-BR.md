@@ -59,3 +59,14 @@ Only after the fixes below. The search description obscures what remained unreso
   Proposed fix: As taxas mais baixas foram as que mais variaram em termos percentuais
 - **F19** (critical, segment 278): “Um piso limitava a resposta das taxas” changes the first limitation from whether a floor constrained fee levels at all to whether it constrained their response to block pace. The English treats those as separate questions.  
   Proposed fix: Nenhuma das contagens mostra que, sem um piso, as taxas teriam sido mais baixas.
+
+## Minimal-diff review, 2027-01-01
+
+Segments [121, 125, 294, 295] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 125 leaves out the period covered by the cited finding and does not clearly identify the group of bitcoin coins in the question.
+
+- **F20** (major, segment 125): “As moedas menores” can mean smaller coins in general rather than “the smallest coins.” The question also does not identify them as bitcoin coins when read on its own.  
+  Proposed fix: As menores moedas de bitcoin são movimentadas com mais frequência nos períodos em que as taxas por byte são mais baixas?
+- **F21** (critical, segment 125): The bracketed title omits “In 2014–25,” leaving the finding undated. “Nos últimos anos” also makes “lately” more specific than the English does.  
+  Proposed fix: [Em 2014–25, as moedas grandes de bitcoin foram gastas com mais frequência, mas a diferença foi menor na parte mais recente do período]

@@ -1,8 +1,8 @@
 {
  "page": "/research/which-currencies-do-bitcoin-amounts-round-to/",
  "lang": "id",
- "translation_sha256": "1629d256b4b1ffff2dccf6c832d2e6007aee32560dd31384b41303f7cbee6c4b",
- "source_sha256": "ec6216933d79878d4d11f0b42579389eb160eb599483db702611c2674406564e",
+ "translation_sha256": "1e696e36e14b5e09c9f4b95069da435751c08c0fd08b8962455eaf070ec22213",
+ "source_sha256": "09ae245348781d501771dafe2d3d987b116bd9062b9413ce968566b9e782c3b3",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -877,6 +877,46 @@
    "problem": "“Apakah nilai dolar AS-nya cocok?” can read as a question about the value of the US dollar itself rather than whether the two amounts of bitcoin received had the same value in dollars. It also changes “dolar” to “dolar AS” where the English uses the same term as in segment 102.",
    "fix": "[Satu alamat menerima bitcoin dua kali: apakah kedua jumlah bitcoin yang diterima itu bernilai sama dalam dolar?]",
    "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F119",
+   "severity": "critical",
+   "segment": 107,
+   "problem": "The bracketed Indonesian title, “Koin bitcoin besar lebih sering dibelanjakan, tetapi belakangan selisihnya mengecil”, omits “In 2014–25”. Readers relying on the translation lose the period of the finding.",
+   "fix": "[Pada 2014–25, koin bitcoin bernilai besar lebih sering dibelanjakan, tetapi belakangan selisihnya mengecil]",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F120",
+   "severity": "major",
+   "segment": 107,
+   "problem": "“Dibuat pada jumlah dolar bulat” can suggest that the coins were created in dollar denominations. The comparison with “koin pada jumlah yang tidak bulat” also leaves the currency and timing implicit. Both groups are defined by their dollar value at creation.",
+   "fix": "Apakah koin (sepotong bitcoin yang terpisah) yang nilainya dalam dolar berupa angka bulat saat dibuat dibelanjakan (dipindahkan, belum tentu dibayarkan kepada seseorang) lebih cepat setelah dibuat daripada koin yang nilai dolarnya tidak bulat saat dibuat?",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F121",
+   "severity": "major",
+   "segment": 107,
+   "problem": "“Bersama” can suggest that the question was investigated jointly with the linked study, rather than identifying it as a related earlier study.",
+   "fix": "Replace “Bersama” with “Studi terkait:” inside the existing span, leaving the link unchanged.",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F122",
+   "severity": "critical",
+   "segment": 380,
+   "problem": "“Pengujian pertama” can mean the first test in a series. The timestamp is compared with when the test was first run.",
+   "fix": "Cap waktu dibandingkan dengan saat pengujian pertama kali dijalankan",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F123",
+   "severity": "critical",
+   "segment": 381,
+   "problem": "“Sebelum pengujian pertama” can mean before the first test in a series. The label refers to the time before the test was first run.",
+   "fix": "Sebelum pengujian pertama kali dijalankan",
+   "delta_review": "2027-01-01"
   }
  ],
  "could_not_verify": [
@@ -1002,7 +1042,10 @@
   "F94": "fixed: \"Red team AI\" changed to \"Tim merah (red team) AI\", the glossary term",
   "F95": "fixed: the measure name now matches the measures page: \"setelah dikurangi kebetulan (memperhitungkan penutup)\"",
   "F96": "fixed: now \"meskipun situs ini tidak lagi tersedia\"",
-  "F118": "fixed: wording changed on this page and wherever the same line appears"
+  "F118": "fixed: wording changed on this page and wherever the same line appears",
+  "F119": "fixed: added \"Pada 2014–25,\" to the bracketed title; kept \"lebih sering dibelanjakan\" to match the linked study's own translated title",
+  "F122": "fixed: \"pengujian pertama\" -> \"pelaksanaan pertama pengujian\" in the timestamp label",
+  "F123": "fixed: \"Sebelum pengujian pertama\" -> \"Sebelum pelaksanaan pertama pengujian\""
  },
  "carried_over": [
   {
@@ -1105,6 +1148,19 @@
    ],
    "reason": "review findings on the release 13 lines answered",
    "numbers_kept": true
+  },
+  {
+   "from_translation_sha256": "1629d256b4b1ffff2dccf6c832d2e6007aee32560dd31384b41303f7cbee6c4b",
+   "date": "2027-01-01",
+   "segments": 3,
+   "delta": [
+    107,
+    380,
+    381
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2027-01-01",
+   "english": true
   }
  ],
  "read_segments": [
@@ -1487,6 +1543,8 @@
   "c0a6ffcda2fc",
   "1d719b318d2e",
   "eecb66cf0a5e",
+  "ffa4879f288f",
+  "103a62089be6",
   "8978d90012d2",
   "ba8fc99313f6",
   "0c905962b7eb",
@@ -1607,6 +1665,26 @@
    "verdict": "Only after the fix below. The translated title should make clear that it compares the dollar values of the two bitcoin receipts.",
    "findings": [
     "F118"
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "segments": [
+    107,
+    380,
+    381
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11934,
+   "tokens_out": 1554,
+   "cost_usd": 0.0197,
+   "verdict": "Only after the fixes below. The translated study title drops its date range, the question should make clear that roundness refers to the coins’ dollar value at creation, and both timing labels should distinguish the first run of the test from the first test in a series.",
+   "findings": [
+    "F119",
+    "F120",
+    "F121",
+    "F122",
+    "F123"
    ]
   }
  ]

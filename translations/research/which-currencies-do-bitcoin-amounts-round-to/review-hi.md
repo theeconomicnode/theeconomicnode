@@ -239,3 +239,16 @@ Only after the fix below. The link label should make clear that the current stud
 
 - **F106** (major, segment 103): “इसे संदर्भ देता है” can read as a reference to the linked study rather than a statement that the current study provides background for understanding it.  
   Proposed fix: <b>जिस अध्ययन को समझने के लिए यह पृष्ठभूमि देता है:</b>
+
+## Minimal-diff review, 2027-01-01
+
+Segments [107, 380, 381] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 107 changes the scope of the question and drops the study period from the Hindi rendering of the linked title.
+
+- **F107** (major, segment 107): “जल्दी खर्च हुए” turns the open question “Are … spent sooner?” into a question about what happened in the past.  
+  Proposed fix: Replace “जल्दी खर्च हुए” with “जल्दी खर्च होते हैं”.
+- **F108** (major, segment 107): “बेतरतीब राशियों” can suggest random or haphazard amounts. “Ragged amounts” means dollar amounts that are not round.  
+  Proposed fix: Replace “बेतरतीब राशियों वाले सिक्कों से” with “गैर-राउंड डॉलर राशियों पर बने सिक्कों से”.
+- **F109** (critical, segment 107): The Hindi title “[बड़े बिटकॉइन सिक्के छोटे सिक्कों से ज़्यादा बार खर्च हुए, पर हाल में यह अंतर घटा है]” omits the 2014–25 study period and explicitly names smaller coins as the comparison group, which the English title does not do.  
+  Proposed fix: <span class="muted">साथ में देखें: <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 में बड़े बिटकॉइन सिक्के ज़्यादा खर्च हुए, लेकिन हाल में यह अंतर कम रहा]।</span>

@@ -141,3 +141,12 @@ Only after the fixes below. In the changed segments, some translations alter wha
   Proposed fix: Việc đề nghị mức phí để có chỗ trong khối, việc chọn giao dịch nào được đưa vào khối và việc giữ lại chỗ trong khối đều là những cơ chế có thể xảy ra ở đây; không cơ chế nào được quan sát thấy.
 - **F60** (major, segment 284): “Đánh vào các giao dịch rẻ nhất” suggests deliberately targeting those transactions. The English describes which transactions could be affected first, not which ones miners would intend to target. Bare “pool” also breaks with the established “nhóm khai thác.”  
   Proposed fix: Nếu thợ đào hoặc nhóm khai thác giữ lại chỗ trong khối, điều đó cũng có thể làm phí tăng và ảnh hưởng trước hết đến các giao dịch có mức phí thấp nhất.
+
+## Minimal-diff review, 2027-01-01
+
+Segments [121, 125, 294, 295] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. The Vietnamese rendering of the linked study title in segment 125 needs to retain the period covered by the finding.
+
+- **F61** (critical, segment 125): The Vietnamese title starts with “Các coin bitcoin lớn” and omits “In 2014–25.” The dates are still visible in the English link, but the Vietnamese rendering does not state the period the finding covers.  
+  Proposed fix: [Trong giai đoạn 2014–25, các coin bitcoin lớn được chi tiêu thường xuyên hơn, nhưng gần đây chênh lệch đã thu hẹp]

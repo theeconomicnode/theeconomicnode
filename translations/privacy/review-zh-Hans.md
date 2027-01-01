@@ -33,3 +33,18 @@ Only after the fixes below. Segment 20 misstates which companies are protected f
   Proposed fix: Replace “私营公司” with “非上市公司”.
 - **F7** (major, segment 20): “从不识别私人个人……或任何人未公开的地址” can be read as saying the researchers never detect or recognize these people or addresses internally, rather than that they never identify them in what they publish. “私人个人” is also an unnatural rendering of “private individuals”.  
   Proposed fix: 我们从不公开指明以私人身份出现的个人或非上市公司的身份，也不披露任何人未公开的地址；对于上市公司，我们可能会根据其自行公开披露的信息提及其名称。
+
+## Minimal-diff review, 2027-01-01
+
+Segments [5, 14, 22, 23, 24] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The privacy disclosures should distinguish aggregate figures from a single count and state clearly what the YouTube app can read and whether it provides visitor sign-in.
+
+- **F8** (major, segment 14): “我们只看这些数据的总数” reads as though the team sees only a single grand total. The English says it looks at the referral data only in aggregate, which still allows totals by channel.  
+  Proposed fix: 我们只查看这些数据的汇总结果。
+- **F9** (major, segment 23): In “视频列表及其统计数据”, “其” can attach to “视频列表”, making the statistics sound like statistics of the video list rather than of the channel.  
+  Proposed fix: 另一项只能读取我们频道的视频列表和该频道的统计数据，例如观看次数和观看时长（<code>youtube.readonly</code> 和 <code>yt-analytics.readonly</code> 权限范围）。
+- **F10** (major, segment 24): “它不让访客登录” suggests that the app blocks visitors from signing in. The English says the app itself does not sign visitors in.  
+  Proposed fix: 该应用不提供访客登录功能
+- **F11** (major, segment 24): “只以总数形式接收和保存” can be read as limiting the data to counts, but the disclosure covers aggregate channel statistics, including measures such as watch time.  
+  Proposed fix: 我们只接收和保存这些统计数据的汇总值

@@ -1,8 +1,8 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "de",
- "translation_sha256": "e25b997b86cc55a19e7e66e238e60ef4e0f2c4d9a1e893cd2183d7c451e66183",
- "source_sha256": "de0f7bf3b32e373b96f5334f87eae1ddb442a75c5c058240b62758aa54599bfd",
+ "translation_sha256": "8adb44e5710d50fb7506907c53ff56e11a6a334285cd504a1052fcbfd0283ae3",
+ "source_sha256": "6b172c1f53a1b862a19b9fb7de911416188bc40e212840df9152da9984891643",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -319,6 +319,22 @@
    "problem": "“Mit immer feinerer Genauigkeit geschrieben” suggests improving accuracy. BitMEX’s finding was about finer numerical precision in the recorded amounts, not about whether the amounts were more accurate.",
    "fix": "zeigte, dass Bitcoin-Beträge in immer feineren Abstufungen angegeben wurden",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F40",
+   "severity": "major",
+   "segment": 66,
+   "problem": "“Dollar-Größenbänder” is an opaque calque. It does not clearly convey that the fee study uses the same dollar-denominated amount ranges but applies them to whole transactions.",
+   "fix": "Die Gebührenstudie verwendet dieselben in Dollar definierten Betragsklassen, wendet sie aber auf ganze Transaktionen an.",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F41",
+   "severity": "major",
+   "segment": 66,
+   "problem": "“Dass kleine Zahlungen von Bitcoin abwanderten” can be read as a shift away from bitcoin as a currency. The English refers to payments possibly moving off the Bitcoin blockchain, and neither study tests whether that happened.",
+   "fix": "Das ist für eine weitere mögliche Erklärung des Ergebnisses dieser Studie relevant: Als die Gebühren stiegen, könnten kleine Zahlungen von der Bitcoin-Blockchain auf andere Zahlungswege verlagert worden sein. Keine der beiden Studien prüft diese Erklärung.",
+   "delta_review": "2027-01-01"
   }
  ],
  "could_not_verify": [
@@ -446,10 +462,10 @@
     21,
     25,
     32,
-    181,
     182,
-    254,
-    267
+    183,
+    255,
+    268
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
    "numbers_kept": true
@@ -463,6 +479,18 @@
    ],
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-29",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "e25b997b86cc55a19e7e66e238e60ef4e0f2c4d9a1e893cd2183d7c451e66183",
+   "date": "2027-01-01",
+   "segments": 2,
+   "delta": [
+    50,
+    66
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2027-01-01",
    "english": true
   }
  ],
@@ -516,7 +544,7 @@
   "a43f494fb5d5",
   "7659f351980a",
   "2dc007aeb2e5",
-  "0edad3d4b43c",
+  "ba2ffcdce0e2",
   "7e9c0772a3bb",
   "0517f85cde25",
   "67036bbbc7a7",
@@ -532,6 +560,7 @@
   "bbebb98b59c9",
   "fe396c7b4b84",
   "88f7a1cd370d",
+  "2696424c014b",
   "23ce204313a7",
   "a25400d02fb3",
   "12ea22ec1154",
@@ -922,6 +951,22 @@
    "cost_usd": 0.0127,
    "verdict": "Yes. Segment 67 is faithful enough to publish as a labelled translation.",
    "findings": []
+  },
+  {
+   "date": "2027-01-01",
+   "segments": [
+    50,
+    66
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12851,
+   "tokens_out": 2016,
+   "cost_usd": 0.0229,
+   "verdict": "Only after the fixes below. Segment 50 is faithful; segment 66 needs to clarify how the fee study grouped transactions and distinguish a possible shift off the Bitcoin blockchain from a shift away from bitcoin as a currency.",
+   "findings": [
+    "F40",
+    "F41"
+   ]
   }
  ]
 }

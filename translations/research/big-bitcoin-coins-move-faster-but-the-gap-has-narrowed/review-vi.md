@@ -81,3 +81,14 @@ Only after the fixes below. The 2026 comparison is ambiguous, the turnover formu
   Proposed fix: Biểu đồ màu có một hàng cho mỗi năm từ 2014 đến 2025 và một hàng cho năm 2026 đến ngày 8 tháng 12. Mỗi cột là một nhóm coin (những phần bitcoin riêng lẻ) theo kích cỡ. Màu càng đậm thì các coin được chi tiêu (tức được di chuyển) càng thường xuyên, tính trên mỗi bitcoin có trong nhóm. Nhóm coin lớn nhất (từ 100 bitcoin trở lên) có màu đậm nhất trong đa số các năm và đạt tần suất cao nhất là 106,8 lần trong năm 2022.
 - **F26** (major, segment 383): Read alone, “được chi tiêu … rồi ít hơn hẳn” can suggest that the amount used for payments fell. The comparison is about how often large coins moved.  
   Proposed fix: Các coin bitcoin lớn được chi tiêu (tức được di chuyển) thường xuyên hơn trong giai đoạn 2020–22, nhưng đến giai đoạn 2023–25 thì tần suất đã giảm mạnh
+
+## Minimal-diff review, 2027-01-01
+
+Segments [435, 436] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Only after the fixes below. Both segments preserve the timing relationship, but their wording suggests a software test rather than a research test.
+
+- **F27** (major, segment 435): “lượt chạy kiểm thử đầu tiên” suggests a software test run. The surrounding research text uses “phép kiểm định” for the test and “lần chạy” for its execution.  
+  Proposed fix: Dấu thời gian so với lần chạy đầu tiên của phép kiểm định
+- **F28** (major, segment 436): “Trước lượt chạy kiểm thử đầu tiên” makes the timestamp cutoff sound like the first software test run rather than the first run of the research test.  
+  Proposed fix: Trước lần chạy đầu tiên của phép kiểm định

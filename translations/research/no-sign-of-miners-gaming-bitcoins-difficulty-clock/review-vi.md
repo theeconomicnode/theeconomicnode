@@ -105,3 +105,11 @@ Only after the fixes below. The changed segments need to distinguish more clearl
   Proposed fix: Nếu thay đổi này được áp dụng, việc chỉ dịch dấu thời gian của một khối muộn thêm hai giờ vẫn sẽ được phép.
 - **F38** (major, segment 276): “Mỗi chấm là một ngày ... thời gian chúng mất” leaves the plotted quantity unclear: “chúng” has no clear referent. The dots show how long each day’s 144 blocks took, using recorded times, compared with the trend line.  
   Proposed fix: Mỗi chấm biểu thị thời gian để tạo 144 khối trong một ngày của chu kỳ, tính theo thời gian ghi trên các khối, so với đường xu hướng thẳng khớp với số liệu của cả mười bốn ngày (để tính đến khả năng sức mạnh tính toán tăng trong chu kỳ).
+
+## Minimal-diff review, 2027-01-01
+
+Segments [296, 297] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Yes. Segments 296 and 297 are faithful enough to publish as part of the labelled translation. No critical or major fixes are needed.
+
+None.

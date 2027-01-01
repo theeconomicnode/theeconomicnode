@@ -1,8 +1,8 @@
 {
  "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
  "lang": "de",
- "translation_sha256": "18918c45a5eead78e062423a1a474909bb6e7034c26320fe62bfc182b5e74c0a",
- "source_sha256": "eef87cb081dc21c3b6850f4c17e298ccb6cfb3cc1934f586ceb1172a8f0efc42",
+ "translation_sha256": "14a9162f1d4b5a8267a1bae34c63383e94390993a9b9eba274e2ce3ebeefa452",
+ "source_sha256": "6b5d96b97413d897f445514286b5a9a5a315e5d013cc8fabfd2562eab5f3a72b",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -158,6 +158,14 @@
    "problem": "“Keine der beiden Zahlen” leaves readers to pick two values from several counts and percentage estimates. The English refers specifically to the two counts. “Es zeigt nicht” then leaves the subject of the limitation unclear.",
    "fix": "Keine der beiden Zählungen zeigt, dass eine Untergrenze bindend war. Aus den Zählungen geht weder hervor, dass die Gebühren nicht hätten reagieren können, noch dass die Untergrenze die geschätzte Reaktion nahe null verursacht hat.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 125,
+   "problem": "The German title, “Große Bitcoin-Coins wurden häufiger ausgegeben, zuletzt war der Unterschied aber geringer”, omits “In 2014–25”. The dates appear in the English link text, but the German title does not say which period the comparison covers.",
+   "fix": "[Im Zeitraum 2014–25 wurden große Bitcoin-Coins häufiger ausgegeben; zuletzt war der Unterschied aber geringer]",
+   "delta_review": "2027-01-01"
   }
  ],
  "could_not_verify": [
@@ -182,7 +190,8 @@
   "F4": "fixed: \"spiegelt die Nachfrage wider\"",
   "F5": "fixed: the price return as a control variable does not account for the listed factors",
   "F6": "rejected: the quoted wording \"Unsicherheitsbereichen\" is not in the current German text",
-  "F7": "rejected: the quoted wording \"Unsicherheitsbereichen\" is not in the current German text"
+  "F7": "rejected: the quoted wording \"Unsicherheitsbereichen\" is not in the current German text",
+  "F18": "fixed: added the period to the bracketed title: \"Im Zeitraum 2014–25\""
  },
  "scope_segments": [
   2,
@@ -201,7 +210,7 @@
    "date": "2026-12-27",
    "segments": 1,
    "delta": [
-    127
+    128
    ],
    "reason": "Email promise line reworded (founder pick Dec 27)"
   },
@@ -289,13 +298,26 @@
    "delta": [
     2,
     119,
-    124,
-    125,
-    239,
-    278
+    126,
+    240,
+    279
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
    "numbers_kept": true
+  },
+  {
+   "from_translation_sha256": "18918c45a5eead78e062423a1a474909bb6e7034c26320fe62bfc182b5e74c0a",
+   "date": "2027-01-01",
+   "segments": 4,
+   "delta": [
+    121,
+    125,
+    294,
+    295
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2027-01-01",
+   "english": true
   }
  ],
  "read_segments": [
@@ -419,10 +441,11 @@
   "88f7a1cd370d",
   "5f29111e08b6",
   "e2a3897e718d",
+  "ba2e061c78a2",
   "b2d3eb65ba78",
   "3aef9222b8ad",
   "735c940c9230",
-  "815ad54d75e6",
+  "9a410f90c2c9",
   "46b34ce6496d",
   "12ea22ec1154",
   "b8cd7e89cf20",
@@ -591,6 +614,8 @@
   "c0a6ffcda2fc",
   "1d719b318d2e",
   "eecb66cf0a5e",
+  "ffa4879f288f",
+  "29926761d1fb",
   "262a1d2c474f",
   "8978d90012d2",
   "ba8fc99313f6",
@@ -713,6 +738,23 @@
     "F15",
     "F16",
     "F17"
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "segments": [
+    121,
+    125,
+    294,
+    295
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12755,
+   "tokens_out": 808,
+   "cost_usd": 0.0168,
+   "verdict": "Only after the fix below. The German title in segment 125 omits the period covered by the finding.",
+   "findings": [
+    "F18"
    ]
   }
  ]

@@ -245,3 +245,14 @@ Only after the fixes below. The translation obscures which fee levels and block 
   Proposed fix: Olası bir açıklama olağan kıtlıktır: blok sayısı az olduğunda ücret oranları yükselir; yüzde olarak en büyük artış düşük ücretlerde görülür. Ücret teklifi verme, hangi işlemlerin bloklara alınacağını seçme ve blok alanının bir kısmını bilerek boş bırakma burada olası mekanizmalardır; hiçbiri gözlemlenmedi.
 - **F112** (major, segment 284): “Alanı tutan madenciler” can read as though the authors had identified miners withholding space, rather than presenting withholding as a hypothetical mechanism. “Madenciliği ve talebi birlikte oynatan” can also suggest deliberate manipulation where the English only describes a factor affecting both.  
   Proposed fix: Ancak başka etkenler de aynı sonuçları doğurabilir. Madencilerin veya madencilik havuzlarının blok alanının bir kısmını bilerek boş bırakması da ücretleri yükseltebilir ve önce en düşük ücretli işlemleri etkileyebilir. Fiyat dalgalanması sırasında faaliyetin aniden artması gibi, madenciliği ve talebi birlikte etkileyen bir gelişme de bu ikisi arasında bağlantı kurabilir.
+
+## Minimal-diff review, 2027-01-01
+
+Segments [121, 125, 294, 295] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 125 narrows an open research question to the past and omits the study period from the Turkish rendering of the linked title.
+
+- **F113** (major, segment 125): “Daha sık mı hareket etti?” asks what happened in the past, whereas “Do the smallest coins move more often” asks about a possible pattern without limiting the question to past periods.  
+  Proposed fix: Ücret oranlarının daha düşük olduğu dönemlerde en düşük tutarlı coin'ler daha sık mı hareket eder?
+- **F114** (critical, segment 125): “Büyük Bitcoin coin'leri daha sık harcandı, ancak son dönemde fark azaldı” omits “In 2014–25.” The dates appear in the retained English title but not in the Turkish title, so Turkish readers lose the period covered by the finding.  
+  Proposed fix: [2014–25 döneminde yüksek tutarlı Bitcoin coin'leri daha sık harcandı, ancak son dönemde aradaki fark azaldı]

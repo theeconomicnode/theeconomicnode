@@ -1,8 +1,8 @@
 {
  "page": "/methods/notes/how-to-cite-our-research/",
  "lang": "tr",
- "translation_sha256": "ad9ad137fbe4ff63a6370eda80275e5e12506c44792baf53302b95d1e1c08366",
- "source_sha256": "c5bc46c01d4f29c0ff1311fed8a9b9fc1136487ca5e2ca460bf2a1816efd4bc0",
+ "translation_sha256": "4bc4ec04b2d091976965761dc1fda16657a855b25408d4f8a68562133333cdc9",
+ "source_sha256": "4264604f2b3fa030c307b8fde0f9618b8cc663ec174cc25f0bf95c0dc14e7422",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -157,6 +157,30 @@
    "problem": "In “kullandığınız tabloyu tam olarak bulabilmesinin,” “tam olarak” modifies the act of finding. The English specifies which table readers can find: the very one used in the analysis.",
    "fix": "Yine de atıf yapmanızı istiyoruz; çünkü okurlarınızın sizinle aynı tabloya ulaşabilmesinin tek yolu budur.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 19,
+   "problem": "“1 ve v16, 1.6 sürümü demektir” says that both “1” and “v16” denote version 1.6. In the English, “1” is the study number and only “v16” denotes version 1.6.",
+   "fix": "Replace the parenthetical with “(1 çalışma numarasını, v16 ise 1.6 sürümünü gösterir)”.",
+   "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 19,
+   "problem": "“1 ve v16, 1.6 sürümü demektir” makes both parts of the citation key denote version 1.6. In the English, 1 is the study number and v16 denotes version 1.6.",
+   "fix": "(çalışma numarası için 1, 1.6 sürümü için v16)",
+   "delta_review": "2026-12-31"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 23,
+   "problem": "“sizinle aynı tabloya” says readers can reach the same table as the author, but does not specify that it is the exact table the author used.",
+   "fix": "Yine de atıf yapmanızı istiyoruz; çünkü okurlarınızın kullandığınız tablonun aynısına ulaşabilmesinin tek yolu budur.",
+   "delta_review": "2026-12-31"
   }
  ],
  "could_not_verify": [
@@ -180,7 +204,9 @@
   "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F9": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F17": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
-  "F18": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
+  "F18": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F19": "fixed: \"1 ve v16, 1.6 sürümü demektir\" changed to \"1 çalışma numarası, v16 ise 1.6 sürümü için\", so only v16 denotes version 1.6",
+  "F20": "fixed: same edit as F19; 1 is now the study number and only v16 denotes version 1.6"
  },
  "carried_over": [
   {
@@ -209,11 +235,22 @@
    "date": "2026-12-28",
    "segments": 2,
    "delta": [
-    19,
     23
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
-   "numbers_kept": true
+   "numbers_kept": true,
+   "delta_reviewed": "2026-12-31"
+  },
+  {
+   "from_translation_sha256": "ad9ad137fbe4ff63a6370eda80275e5e12506c44792baf53302b95d1e1c08366",
+   "date": "2026-12-30",
+   "segments": 1,
+   "delta": [
+    19
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-30",
+   "english": true
   }
  ],
  "read_segments": [
@@ -235,7 +272,7 @@
   "9b9c84b01e8c",
   "c96af0901174",
   "c9fb0dc19043",
-  "a0c23898d28b",
+  "acf7a7915868",
   "945b74bca577",
   "d161a6de96e4",
   "e9cbbb64abbc",
@@ -288,6 +325,36 @@
    "findings": [
     "F17",
     "F18"
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "segments": [
+    19
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12824,
+   "tokens_out": 785,
+   "cost_usd": 0.0167,
+   "verdict": "Only after the fix below. The parenthetical must distinguish the study number from the version code.",
+   "findings": [
+    "F19"
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "segments": [
+    19,
+    23
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13061,
+   "tokens_out": 606,
+   "cost_usd": 0.0161,
+   "verdict": "Only after the fixes below. Segment 19 must distinguish the study number from the version code, and segment 23 must say that the citation lets readers find the exact table the author used.",
+   "findings": [
+    "F20",
+    "F21"
    ]
   }
  ]

@@ -76,3 +76,16 @@ Only after the fix below. The label should make clear that the current study pro
 
 - **F24** (major, segment 103): 「背景を与える先」 sounds like a destination label and obscures the relationship: the current study helps readers understand the linked study.  
   Proposed fix: <b>本研究は次の研究を理解するための背景情報を提供します：</b>
+
+## Minimal-diff review, 2027-01-01
+
+Segments [107, 380, 381] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The Japanese title gloss omits the period of the cited finding, and two labels narrow “test run” to a statistical test without support in the English wording.
+
+- **F25** (critical, segment 107): “ビットコインでは金額の大きいコインのほうが頻繁に使われましたが、近年はその差が縮まりました” omits the 2014–25 period from the Japanese gloss. The dates are still in the English link title, but a reader relying on the Japanese gloss cannot tell what period the finding covers.  
+  Proposed fix: [ビットコインでは、2014–25年に金額の大きいコインのほうが頻繁に使われましたが、近年はその差が縮まりました]
+- **F26** (major, segment 380): “最初の検定実行” makes the reference point the first statistical test. The English says “the first test run” without specifying that it was a statistical test.  
+  Proposed fix: タイムスタンプと、最初にテストを実行した時点との前後関係
+- **F27** (major, segment 381): “最初の検定実行より前” likewise says the timestamp preceded the first statistical test rather than the first test run.  
+  Proposed fix: 最初にテストを実行する前
