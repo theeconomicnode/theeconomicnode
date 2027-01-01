@@ -17,6 +17,8 @@ that matches in the order above. It describes presentation only; it never touche
 """
 import re
 
+VERSION = 1    # bump when opening_kind or length_kind changes; records carry it so labels from different versions are never mixed
+
 _SENT = re.compile(r'(?<=[.!?])\s+')
 _FIG = re.compile(r'\$\s?\d|\d[\d,.]*\s?%|\b\d{2,}\b|\b[1-9]\s+(?:in|of|out of)\s+\d')
 _EXPECT = re.compile(r"\b(?:you(?:'d| would| might) (?:expect|think|guess|assume)|(?:one|most people|many people|people) "

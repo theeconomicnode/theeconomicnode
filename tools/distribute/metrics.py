@@ -37,7 +37,6 @@ import platforms as P
 import yt_stats
 import buffer_stats
 import improve
-import hooks
 
 WINDOW_DAYS = 90
 WEEK_FROM, WEEK_TO = 7, 14     # a one-week reading: the first report taken when the post was 7 to 14 days old
@@ -48,20 +47,6 @@ SOCIAL = ('Bluesky', 'X', 'Nostr', 'YouTube', 'Mastodon and the fediverse', 'Tik
 
 def log(msg):
     print(msg, flush=True)
-
-
-def opening_label(pid, platform):
-    """{'opening': kind} from the post's first part in distribution/queue, or {} when the file is gone (the post is then left out
-    of opening comparisons: unknown is never guessed)."""
-    import tomllib
-    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'distribution', 'queue', pid, 'post.toml')
-    try:
-        d = tomllib.load(open(path, 'rb'))
-        parts = (d.get('variants', {}).get(platform, {}) or {}).get('parts') or d.get('parts') or []
-        t = parts[0].get('text', '') if parts else ''
-        return {'opening': hooks.opening_kind(t), 'length': hooks.length_kind(t)} if parts else {}
-    except (OSError, ValueError):
-        return {}
 
 
 def load_records(state):
@@ -83,9 +68,7 @@ def load_records(state):
                 continue
             sent = max(when, dt.datetime.fromisoformat(rec.get('recorded_at') or when.isoformat()))   # late posts are younger
             r = {'post': pid, 'platform': fn[:-5], 'ids': rec['ids'], 'urls': rec.get('urls', []),
-                 'labels': rec.get('labels', {}), 'kind': rec.get('kind'), 'scheduled': when, 'sent': sent}
-            if 'opening' not in r['labels'] or 'length' not in r['labels']:      # sent before the label existed: read it from the queued post when it is still there
-                r['labels'] = {**opening_label(pid, r['platform']), **r['labels']}
+                 'labels': rec.get('labels', {}), 'label_version': rec.get('label_version'), 'kind': rec.get('kind'), 'scheduled': when, 'sent': sent}
             if os.path.isfile(os.path.join(state, 'retracted', pid, fn)):     # deleted by us, or marked for deletion by hand
                 r['removed'] = True
             out.append(r)

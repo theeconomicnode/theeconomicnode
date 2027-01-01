@@ -242,15 +242,18 @@ class OpeningHookTests(unittest.TestCase):
 
 
 class FreshConfirmTests(unittest.TestCase):
-    def test_same_posts_never_confirm(self):
+    def test_pilot_uses_only_versioned_followup_posts_in_window(self):
         import datetime as dt, improve
-        d0 = dt.datetime(2027, 1, 5, tzinfo=dt.timezone.utc)
-        mk = lambda i, v, n, day: {'sent': d0 + dt.timedelta(days=day), 'scheduled': d0, 'labels': {'opening': v}, 'week1': {'likes': n}}
-        old = [mk(i, 'comparison', 6, 0) for i in range(12)] + [mk(i, 'finding', 1, 0) for i in range(12)]
-        self.assertFalse(improve.fresh_check(old, 'opening', 'comparison', 'finding', d0.date())[0])   # nothing newer than the candidate
-        new = [mk(i, 'comparison', 6 + i % 3, 3) for i in range(12)] + [mk(i, 'finding', i % 2, 3) for i in range(12)]
-        self.assertTrue(improve.fresh_check(old + new, 'opening', 'comparison', 'finding', d0.date())[0])
-        self.assertFalse(improve.fresh_check(old + new[:20], 'opening', 'comparison', 'finding', d0.date())[0])   # under 12 per group
+        d0 = dt.datetime(2027, 1, 6, tzinfo=dt.timezone.utc)
+        mk = lambda v, n, slot='follow-up', ver=1, day=0: {'sent': d0 + dt.timedelta(days=day), 'scheduled': d0, 'label_version': ver,
+                                                            'labels': {'opening': v, 'slot': slot}, 'week1': {'likes': n}}
+        rows = [mk('comparison', 5 + i % 3) for i in range(10)] + [mk('finding', i % 2) for i in range(10)]
+        r = improve.pilot_report(rows, 'bluesky')
+        self.assertEqual((r['n_a'], r['n_b']), (10, 10))
+        self.assertTrue(r['meets_effect'])
+        junk = [mk('comparison', 9, ver=None), mk('comparison', 9, slot='launch'), mk('comparison', 9, day=-10), mk('comparison', 9, day=40)]
+        self.assertEqual(improve.pilot_report(rows + junk, 'bluesky')['n_a'], 10)
+        self.assertIsNone(improve.pilot_report(junk, 'bluesky'))
 
     def test_length_buckets(self):
         import hooks
