@@ -2,7 +2,7 @@
 """
 release_slot.py: the release queue for approved publications (founder decision, December 11, 2026).
 
-Publications go out on fixed release days, Monday, Tuesday, Thursday and Saturday, launch thread at 9 to 10 AM
+Publications go out on fixed release days, Monday, Thursday and Saturday, launch thread at 9 to 10 AM
 New York (PLAYBOOK.md
 section 10). When the founder approves a study or note, the agent does not pick a date by hand: it runs `assign`,
 which reserves the next free release day in distribution/releases.toml. The publication pull request then uses that
@@ -29,8 +29,8 @@ import argparse, datetime as dt, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import postqueue as q
 
-HEADER = ('# Release queue (tools/distribute/release_slot.py). Fixed release days: Mon, Tue, Thu, Sat, launch at 9 to 10 AM\n'
-          '# New York. One release a day, at most four a week. Written by release_slot.py; status "scheduled" until the\n'
+HEADER = ('# Release queue (tools/distribute/release_slot.py). Fixed release days: Mon, Thu, Sat from Jan 4 2027 (before: Mon, Tue, Thu, Sat), launch at 9 to 10 AM\n'
+          '# New York. One release a day, at most three a week. Written by release_slot.py; status "scheduled" until the\n'
           '# page is live, then "released". Founder decision, December 11, 2026 (PLAYBOOK.md section 10).\n')
 
 
