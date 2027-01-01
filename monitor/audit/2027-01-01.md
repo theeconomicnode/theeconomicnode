@@ -1,13 +1,8 @@
 # Daily audit, 2027-01-01
 
-**Result: 26 problem(s)** (run 2027-01-01T10:54Z)
+**Result: 22 problem(s)** (run 2027-01-01T18:34Z)
 
-## Workflows failing on main: problem
-- Open escalation for 1 day(s): "Merge Zenodo DOIs from branch zenodo/doi-52851398206" (issue 1557, https://github.com/theeconomicnode/theeconomicnode/issues/1557)
-- Open escalation for 1 day(s): "Merge Zenodo DOIs from branch zenodo/doi-52814707822" (issue 1550, https://github.com/theeconomicnode/theeconomicnode/issues/1550)
-- Open escalation for 1 day(s): "Merge Zenodo DOIs from branch zenodo/doi-52741402116" (issue 1539, https://github.com/theeconomicnode/theeconomicnode/issues/1539)
-- Open escalation for 1 day(s): "Merge Zenodo DOIs from branch zenodo/doi-52740919507" (issue 1538, https://github.com/theeconomicnode/theeconomicnode/issues/1538)
-- Open escalation for 1 day(s): "Merge Zenodo DOIs from branch zenodo/doi-52737103131" (issue 1533, https://github.com/theeconomicnode/theeconomicnode/issues/1533)
+## Workflows failing on main: ok
 
 ## Scheduled workflows: ok
 
@@ -20,6 +15,7 @@
 ## Posts accepted but not delivered: ok
 
 ## Independent archive copies: problem
+- No Internet Archive copy yet: https://theeconomicnode.com/data/does-anyone-price-in-bitcoin/v1/does-anyone-price-in-bitcoin-v1.6.zip
 - No Internet Archive copy yet: https://theeconomicnode.com/data/small-bitcoin-coins-are-spent-more-often/v2/small-bitcoin-coins-are-spent-more-often-v2.5.zip
 - No Internet Archive copy yet: https://theeconomicnode.com/data/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/v1/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-v1.4.zip
 - No Internet Archive copy yet: https://theeconomicnode.com/data/which-currencies-do-bitcoin-amounts-round-to/v1/which-currencies-do-bitcoin-amounts-round-to-v1.2.zip
