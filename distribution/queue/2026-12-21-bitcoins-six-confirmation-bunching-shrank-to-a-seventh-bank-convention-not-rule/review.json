@@ -1,0 +1,52 @@
+{
+ "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-bank-convention-not-rule",
+ "post_sha256": "15f8879884ea7e2ae6e4fac0612e960e192380e82889d380f4aec211dc03dd24",
+ "round": 1,
+ "reviewed_at": "2027-01-01T04:28:20Z",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2027-01-01",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "821738c0a1e5ca92f88936e3de7787a5501237b41d33fe4fa3f52530599fa1ae",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0226,
+ "usage": {
+  "prompt_tokens": 25907,
+  "completion_tokens": 3865,
+  "total_tokens": 29772,
+  "prompt_tokens_details": {
+   "cached_tokens": 9583,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3521,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The decline is supported, but the post does not explain what the wait is for or clearly state what the record cannot show.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "bluesky, nostr and x, part 1",
+   "problem": "“Waiting an hour” does not tell a newcomer what the wait is for.",
+   "fix": "Replace the first two sentences with: “An hour is a rule of thumb for treating a Bitcoin payment as final.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "bluesky, nostr and x, part 1",
+   "problem": "“Coins, not people” does not make clear that the record cannot show whether anyone waited an hour.",
+   "fix": "Replace “Coins, not people” with “The record cannot show anyone waited an hour.” To keep the post within the Bluesky limit, also replace the first two sentences with: “An hour is a rule of thumb for treating a Bitcoin payment as final.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {},
+ "stamp": "6836d11800cf6ca7539182acd6942b7ccd051d5b0d9ac292ceaa5ac7b6a81d45"
+}

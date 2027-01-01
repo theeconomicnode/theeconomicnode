@@ -1,0 +1,70 @@
+{
+ "post": "2027-01-07-what-bitcoin-privacy-costs-in-block-space-depends-on-design-video",
+ "post_sha256": "022b0c9e4bc7cf9a3a7bf6c6fe41f98982ca4b39953b30d54d614cf38fa98cf7",
+ "round": 1,
+ "reviewed_at": "2027-01-01T04:28:20Z",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2027-01-01",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "a8c26032cda196a6769471138e8797452df14c0ba2532da95b9fb96e475e8780",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0258,
+ "usage": {
+  "prompt_tokens": 30669,
+  "completion_tokens": 4183,
+  "total_tokens": 34852,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 9583,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3650,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The findings match the study, but the social posts and video need clearer context and a limit. No issue blocks publication.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky part 1; X part 1; video",
+   "problem": "The finding has no limit sentence. The study sorted transactions by shape, so some may not have been built for privacy.",
+   "fix": "Add: “Some may be look-alikes never built for privacy.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky part 1; X part 1; YouTube part 1; video",
+   "problem": "“A simple transaction's space” does not tell a newcomer that the comparison concerns room in Bitcoin's record.",
+   "fix": "Change “a simple transaction's space” to “a simple transaction's room in Bitcoin's record.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 8,
+   "where": "Video title",
+   "problem": "“How much space do privacy-style Bitcoin transactions take?” does not say where that space is.",
+   "fix": "Use: “How much room do privacy-style Bitcoin transactions take in Bitcoin's record?”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky part 1; X part 1; YouTube part 1; video",
+   "problem": "“For each equal coin they made” opens with the measure rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open: “Bitcoin's network fees work like a parcel priced by its size.” Shorten the finding as needed to leave room for the limit."
+  }
+ ],
+ "could_not_verify": [
+  "The supplied text does not show the video itself, so the charts' visible source lines, labels, units and captions cannot be checked."
+ ],
+ "responses": {},
+ "stamp": "a8533491be2bc2e87fcf181cb41b2ba91a69937aea4ea11d859103507db99876"
+}
