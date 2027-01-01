@@ -68,7 +68,7 @@ def load_records(state):
                 continue
             sent = max(when, dt.datetime.fromisoformat(rec.get('recorded_at') or when.isoformat()))   # late posts are younger
             r = {'post': pid, 'platform': fn[:-5], 'ids': rec['ids'], 'urls': rec.get('urls', []),
-                 'labels': rec.get('labels', {}), 'kind': rec.get('kind'), 'scheduled': when, 'sent': sent}
+                 'labels': rec.get('labels', {}), 'label_version': rec.get('label_version'), 'kind': rec.get('kind'), 'scheduled': when, 'sent': sent}
             if os.path.isfile(os.path.join(state, 'retracted', pid, fn)):     # deleted by us, or marked for deletion by hand
                 r['removed'] = True
             out.append(r)

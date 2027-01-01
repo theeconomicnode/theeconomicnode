@@ -1,12 +1,12 @@
 # The Economic Node: runbook
 
-How to run, publish, correct and hand over the site and its research. Written so another competent operator could take over. Grown step by step as each piece is set up (#92). Last updated December 9, 2026.
+How to run, publish, correct and hand over the site and its research. Written so another competent operator could take over. Grown step by step as each piece is set up (#92). Last updated January 1, 2027.
 
 ## What lives where
 
 | Thing | Where | Owner |
 |---|---|---|
-| Website source, study packages, tools | GitHub repository (pending: account under review) | Founder's GitHub account |
+| Website source, study packages, tools | GitHub repository in the theeconomicnode organisation (public), plus a private research repository and off-GitHub bundles of all repositories | Founder's GitHub account |
 | Live website | GitHub Pages at theeconomicnode.com | Founder |
 | Domain | Namecheap (WHOIS privacy, auto-renew, registrar lock on) | Founder |
 | Governing documents | Claude Doc "The Economic Node"; mirrored monthly to the repository as markdown | Founder |
@@ -61,15 +61,15 @@ Every Tuesday a scheduled run reruns each published study's frozen code on the n
 
 Never edit a published finding in place. Publish a new version with a dated note of what changed and why; keep the old version at its own URL; add an entry to `corrections` in `studies.json`; record it in the Record tab.
 
-## First-time setup still to do
+## First-time setup (all done; kept for a rebuild)
 
-1. GitHub account reinstated → create the repository → Claude pushes the site.
-2. GitHub Pages: deploy from the `dist/` output (a GitHub Action builds it on each merge).
-3. Namecheap DNS for theeconomicnode.com: A records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; CNAME `www` → `<github-username>.github.io`. Then tick "Enforce HTTPS" in the repository's Pages settings.
+1. ~~GitHub account reinstated → create the repository → Claude pushes the site.~~ Done December 2026.
+2. ~~GitHub Pages: deploy from the `dist/` output (a GitHub Action builds it on each merge).~~ Done.
+3. Done (kept for a rebuild; HTTPS enforced December 10, 2026). Namecheap DNS for theeconomicnode.com: A records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; CNAME `www` → `<github-username>.github.io`. Then tick "Enforce HTTPS" in the repository's Pages settings.
 4. ~~Email forwarding on the domain → set `contact_email` in `site.json`.~~ Done Dec 9, 2026: research@theeconomicnode.com, shown on /contact/ and the challenge page.
 5. ~~Zenodo linked to the repository.~~ Replaced December 12, 2026: DOIs come from the Zenodo API (SETUP.md section 17); the GitHub integration is switched Off (SETUP.md section 9).
 6. ~~Founder confirms the licence and the AI-assistance statement on About.~~ Done Dec 9, 2026: CC BY 4.0 text and charts, MIT code, CC0 datasets (`LICENSING.md`).
-7. Search Console and Bing Webmaster: verify the domain and submit `sitemap.xml` once (steps below).
+7. Done (kept for a rebuild). Search Console and Bing Webmaster: verify the domain and submit `sitemap.xml` once (steps below).
 
 ## Search engines (one-time setup)
 

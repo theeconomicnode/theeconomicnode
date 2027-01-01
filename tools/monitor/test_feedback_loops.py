@@ -24,10 +24,10 @@ class Loops(unittest.TestCase):
     def test_voice_needs_eight_posts(self):
         few = [rec(str(i), 'bluesky', 5, format='single') for i in range(5)] + [rec('o', 'bluesky', 1)]
         self.assertIn('No rule change proposed', '\n'.join(F.voice_loop(few)))
-        many = [rec(f'a{i}', 'bluesky', 9, hook='question') for i in range(8)] + [rec(f'b{i}', 'bluesky', 2, hook='stat') for i in range(8)]
+        many = [rec(f'a{i}', 'bluesky', 9, opening='question') for i in range(8)] + [rec(f'b{i}', 'bluesky', 2, opening='stat') for i in range(8)]
         t = '\n'.join(F.voice_loop(many))
         self.assertIn('Lean into', t)
-        self.assertIn('hook=question', t)
+        self.assertIn('opening=question', t)
         self.assertIn('Use less', t)
 
     def test_language(self):

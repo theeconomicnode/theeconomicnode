@@ -106,7 +106,7 @@ class SlotTests(unittest.TestCase):
             slot_post(root, 'f', '2027-01-12', 'follow-up')                    # a follow-up does not block a release
             rel = [{'slug': 'x', 'date': dt.date(2027, 1, 13), 'status': 'scheduled'}]
             posts = q.load_all(root)[0]
-            self.assertEqual(q.next_release_day(posts, dt.date(2027, 1, 11), rel), dt.date(2027, 1, 12))
+            self.assertEqual(q.next_release_day(posts, dt.date(2027, 1, 11), rel), dt.date(2027, 1, 14))   # Tue is no longer a release day from Jan 4 2027 (three a week: Mon, Thu, Sat)
             self.assertEqual(q.next_release_day(posts, dt.date(2027, 1, 12), [{'slug': 'x', 'date': dt.date(2027, 1, 12)}]), dt.date(2027, 1, 14))   # Wed is not a release day
             self.assertEqual(q.next_release_day(posts, dt.date(2027, 1, 15), rel), dt.date(2027, 1, 16))   # Fri -> Sat
 

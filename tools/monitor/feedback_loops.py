@@ -157,7 +157,7 @@ def voice_loop(recs):
         if len(when) >= 13:
             d = dt.datetime.fromisoformat(when)
             extra = [('hour_utc', f'{d:%H}:00'), ('weekday', f'{d:%a}')]
-        for k, v in improve.group_labels(r.get('labels', {})) + extra:
+        for k, v in [kv for kv in improve.group_labels(r.get('labels', {})) if kv[0] != 'hook'] + extra:   # 'hook' = old, unreliable label
             groups[(r['platform'], k, v)].append(inter(r['counts']))
     ahead, behind, small = [], [], 0
     for (pl, k, v), vals in sorted(groups.items()):
