@@ -117,7 +117,7 @@ MAX_IMAGES = 4
 ANNOUNCEMENT_RULE_FROM = dt.datetime(2026, 12, 11, tzinfo=dt.timezone.utc)   # earlier announcements were already sent
 MAX_ANNOUNCEMENT_PARTS = 3          # founder standard, Dec 10, 2026: a publication's announcement is at most three posts
 # Labels describe presentation only (PLAYBOOK.md section 13): they feed the metrics report, never topic choice.
-LABEL_KEYS = {'format', 'hook', 'visual', 'link_position', 'experiment', 'arm', 'slot', 'angle', 'reshare_of'}
+LABEL_KEYS = {'format', 'hook', 'visual', 'link_position', 'experiment', 'arm', 'slot', 'angle', 'reshare_of', 'approach'}  # approach: free text (a short name for a storytelling or presentation idea a writer is trying; LEARNINGS.md)
 # Slots (founder decisions, December 10 and 11, 2026): one slot post a day. A post labelled slot = "launch" (a
 # publication's first post), "follow-up" (a later angle on a published study) or "update" (an older study brought back
 # because something real changed) takes that day. Follow-ups and updates use only days left free, so they never crowd

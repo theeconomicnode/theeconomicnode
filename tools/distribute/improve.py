@@ -17,12 +17,15 @@ import math, statistics
 
 MIN_GROUP = 8
 RATIO = 1.5          # best group's median must be at least this many times the worst's
+MIN_CONFIRM = 12     # a lesson is only CONFIRMED by this many NEW posts per group (sent after the candidate report), never the same posts again
 MIN_BEST = 2         # ... and at least this many interactions, so 0.5 vs 0.2 is never a finding
 ALPHA = 0.05         # shared across the comparisons made in one run (Bonferroni), so a lucky split is rare
-DIMENSIONS = ('format', 'opening', 'visual', 'angle', 'link_position', 'kind', 'daypart', 'weekday')
+DIMENSIONS = ('format', 'opening', 'approach', 'length', 'visual', 'angle', 'link_position', 'kind', 'daypart', 'weekday')
 SUGGEST = {
     'format': 'use {best} more often on {pl} and {worst} less',
     'opening': 'on {pl}, open with the "{best}" form more often than "{worst}" (presentation only; the claim and its strength do not change)',
+    'approach': 'on {pl}, try the "{best}" approach again and write down why it might work; drop "{worst}" only after fresh posts agree',
+    'length': 'on {pl}, favor {best} posts over {worst} ones',
     'visual': 'on {pl}, prefer posts with {best} over {worst}',
     'angle': 'give {pl} more {best} posts and fewer {worst}',
     'link_position': 'on {pl}, put the link {best}',
@@ -104,10 +107,22 @@ def platform_hits(pl, rows):
     return out
 
 
+def fresh_check(rows, dim, best, worst, since):
+    """Confirmation test for a candidate (LEARNINGS.md): only posts sent AFTER `since` (the candidate report's date) count, at least
+    MIN_CONFIRM per group, same direction, rank test p < ALPHA, and the same median gap. Returns (confirmed, n_best, n_worst)."""
+    fresh = [r for r in rows if r['sent'].date() > since]
+    g = _groups(fresh, dim)
+    a, b = g.get(best, []), g.get(worst, [])
+    if len(a) < MIN_CONFIRM or len(b) < MIN_CONFIRM:
+        return False, len(a), len(b)
+    ma, mb = statistics.median(a), statistics.median(b)
+    return (ma >= MIN_BEST and ma >= RATIO * max(mb, 0.01) and rank_p(a, b) < ALPHA), len(a), len(b)
+
+
 def platform_lines(pl, rows):
     """Recommendation lines for one platform ([] when nothing clears the noise rule)."""
     return [f'**{pl}, {dim.replace("_", " ")}:** "{best}" posts got a median of {mb:g} interactions ({nb} posts) against '
-            f'{mw:g} for "{worst}" ({nw} posts), a gap too big to be luck at this size. Suggestion: '
+            f'{mw:g} for "{worst}" ({nw} posts), a gap too big to be luck at this size. **Candidate only**: it becomes a lesson after {MIN_CONFIRM} NEW posts per group, sent after this report, point the same way (LEARNINGS.md). Suggestion: '
             + SUGGEST[dim].format(pl=pl, best=best, worst=worst) + '.'
             for dim, best, worst, mb, mw, nb, nw in platform_hits(pl, rows)]
 

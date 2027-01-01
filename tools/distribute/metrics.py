@@ -58,7 +58,8 @@ def opening_label(pid, platform):
     try:
         d = tomllib.load(open(path, 'rb'))
         parts = (d.get('variants', {}).get(platform, {}) or {}).get('parts') or d.get('parts') or []
-        return {'opening': hooks.opening_kind(parts[0].get('text', ''))} if parts else {}
+        t = parts[0].get('text', '') if parts else ''
+        return {'opening': hooks.opening_kind(t), 'length': hooks.length_kind(t)} if parts else {}
     except (OSError, ValueError):
         return {}
 
@@ -83,8 +84,8 @@ def load_records(state):
             sent = max(when, dt.datetime.fromisoformat(rec.get('recorded_at') or when.isoformat()))   # late posts are younger
             r = {'post': pid, 'platform': fn[:-5], 'ids': rec['ids'], 'urls': rec.get('urls', []),
                  'labels': rec.get('labels', {}), 'kind': rec.get('kind'), 'scheduled': when, 'sent': sent}
-            if 'opening' not in r['labels']:      # sent before the label existed: read it from the queued post when it is still there
-                r['labels'] = {**r['labels'], **opening_label(pid, r['platform'])}
+            if 'opening' not in r['labels'] or 'length' not in r['labels']:      # sent before the label existed: read it from the queued post when it is still there
+                r['labels'] = {**opening_label(pid, r['platform']), **r['labels']}
             if os.path.isfile(os.path.join(state, 'retracted', pid, fn)):     # deleted by us, or marked for deletion by hand
                 r['removed'] = True
             out.append(r)

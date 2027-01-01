@@ -49,3 +49,9 @@ def opening_kind(text):
     if _FIG.search(first):
         return 'number'
     return 'finding'
+
+
+def length_kind(text):
+    """Words in the first part, in three buckets, so the report can ask how much explanation works on each platform."""
+    n = len(re.sub(r'https?://\S+', '', text or '').split())
+    return 'short (up to 30 words)' if n <= 30 else 'medium (31-60)' if n <= 60 else 'long (61+)'

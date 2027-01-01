@@ -239,3 +239,20 @@ class OpeningHookTests(unittest.TestCase):
         self.assertEqual(hooks.opening_kind('You would expect big coins to move slowly. They did not.'), 'expectation')
         self.assertEqual(hooks.opening_kind('Fees took 12% of small payments in 2025.'), 'number')
         self.assertEqual(hooks.opening_kind(''), 'finding')
+
+
+class FreshConfirmTests(unittest.TestCase):
+    def test_same_posts_never_confirm(self):
+        import datetime as dt, improve
+        d0 = dt.datetime(2027, 1, 5, tzinfo=dt.timezone.utc)
+        mk = lambda i, v, n, day: {'sent': d0 + dt.timedelta(days=day), 'scheduled': d0, 'labels': {'opening': v}, 'week1': {'likes': n}}
+        old = [mk(i, 'comparison', 6, 0) for i in range(12)] + [mk(i, 'finding', 1, 0) for i in range(12)]
+        self.assertFalse(improve.fresh_check(old, 'opening', 'comparison', 'finding', d0.date())[0])   # nothing newer than the candidate
+        new = [mk(i, 'comparison', 6 + i % 3, 3) for i in range(12)] + [mk(i, 'finding', i % 2, 3) for i in range(12)]
+        self.assertTrue(improve.fresh_check(old + new, 'opening', 'comparison', 'finding', d0.date())[0])
+        self.assertFalse(improve.fresh_check(old + new[:20], 'opening', 'comparison', 'finding', d0.date())[0])   # under 12 per group
+
+    def test_length_buckets(self):
+        import hooks
+        self.assertTrue(hooks.length_kind('word ' * 20).startswith('short'))
+        self.assertTrue(hooks.length_kind('word ' * 70).startswith('long'))
