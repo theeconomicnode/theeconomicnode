@@ -376,8 +376,8 @@ def main(argv):
                 sent = P.PUBLISHERS[p](post, parts)
                 last_sent[p] = now      # only once something really went out: a failed send holds nothing back
                 state.put(post.id, p, {'status': 'posted', 'urls': [x['url'] for x in sent], 'sent_at': now.isoformat(timespec='seconds'),
-                                       'ids': [x['id'] for x in sent], 'labels': {**post.labels, 'opening': H.opening_kind(parts[0].get('text', '')) if parts else 'finding'},
-                                       'scheduled': post.scheduled.isoformat(), 'kind': post.kind,
+                                       'ids': [x['id'] for x in sent], 'labels': {**post.labels, 'opening': H.opening_kind(parts[0].get('text', '')) if parts else 'finding', 'length': H.length_kind(parts[0].get('text', '')) if parts else ''},
+                                       'scheduled': post.scheduled.isoformat(), 'kind': post.kind, 'label_version': H.VERSION,
                                        **({'thumbnail': sent[0]['thumbnail']} if 'thumbnail' in sent[0] else {})})
                 log(f'[{post.id}] {p}: posted {sent[0]["url"]}')
                 if post.data.get('pin') and p in P.PINNERS:
@@ -390,8 +390,8 @@ def main(argv):
             except P.Partial as e:
                 last_sent[p] = now
                 state.put(post.id, p, {'status': 'partial', 'urls': [x['url'] for x in e.sent], 'sent_at': now.isoformat(timespec='seconds'),
-                                       'ids': [x['id'] for x in e.sent], 'labels': {**post.labels, 'opening': H.opening_kind(parts[0].get('text', '')) if parts else 'finding'},
-                                       'scheduled': post.scheduled.isoformat(), 'kind': post.kind, 'error': e.error})
+                                       'ids': [x['id'] for x in e.sent], 'labels': {**post.labels, 'opening': H.opening_kind(parts[0].get('text', '')) if parts else 'finding', 'length': H.length_kind(parts[0].get('text', '')) if parts else ''},
+                                       'scheduled': post.scheduled.isoformat(), 'kind': post.kind, 'label_version': H.VERSION, 'error': e.error})
                 log(f'[{post.id}] {p}: PARTIAL, {len(e.sent)} of {len(parts)} parts out; not retried. {e.error}')
                 ok = False
             except Exception as e:

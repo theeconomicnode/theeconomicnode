@@ -19,10 +19,11 @@ MIN_GROUP = 8
 RATIO = 1.5          # best group's median must be at least this many times the worst's
 MIN_BEST = 2         # ... and at least this many interactions, so 0.5 vs 0.2 is never a finding
 ALPHA = 0.05         # shared across the comparisons made in one run (Bonferroni), so a lucky split is rare
-DIMENSIONS = ('format', 'opening', 'visual', 'angle', 'link_position', 'kind', 'daypart', 'weekday')
+DIMENSIONS = ('format', 'opening', 'length', 'visual', 'angle', 'link_position', 'kind', 'daypart', 'weekday')
 SUGGEST = {
     'format': 'use {best} more often on {pl} and {worst} less',
     'opening': 'on {pl}, open with the "{best}" form more often than "{worst}" (presentation only; the claim and its strength do not change)',
+    'length': 'on {pl}, favor {best} posts over {worst} ones',
     'visual': 'on {pl}, prefer posts with {best} over {worst}',
     'angle': 'give {pl} more {best} posts and fewer {worst}',
     'link_position': 'on {pl}, put the link {best}',
@@ -104,10 +105,37 @@ def platform_hits(pl, rows):
     return out
 
 
+# PILOT 1 (GPT+Claude vote creative-loop r2, January 1, 2027): the only test that can ever support a lesson. One contrast fixed in
+# advance, existing supporting slots only, a fixed window of fresh posts, a minimum absolute effect. The report states the numbers
+# and their uncertainty; it never confirms anything by itself. A lesson needs this AND a Claude-GPT vote (LEARNINGS.md).
+PILOT = {'dim': 'opening', 'a': ('comparison', 'expectation'), 'b': ('finding',), 'slot': 'follow-up',
+         'start': '2027-01-05', 'window_days': 28, 'min_abs_gain': 2.0}   # mean interactions per post at 7-14 days
+
+
+def pilot_report(rows, pl, today=None):
+    """Descriptive numbers for Pilot 1 on one platform: posts with a current-version label, slot follow-up, sent inside the window.
+    Returns None when either arm is empty. Interval: bootstrap 95% of the difference in mean interactions (fixed seed)."""
+    import datetime as dt, random
+    start = dt.date.fromisoformat(PILOT['start']); end = start + dt.timedelta(days=PILOT['window_days'])
+    a, b = [], []
+    for r in rows:
+        if not r.get('label_version') or r['labels'].get('slot') != PILOT['slot'] or not (start <= r['sent'].date() < end):
+            continue
+        v = r['labels'].get(PILOT['dim'])
+        (a if v in PILOT['a'] else b if v in PILOT['b'] else []).append(interactions(r['week1']))
+    if not a or not b:
+        return None
+    diff = statistics.mean(a) - statistics.mean(b)
+    rng = random.Random(1)
+    boots = sorted(statistics.mean(rng.choices(a, k=len(a))) - statistics.mean(rng.choices(b, k=len(b))) for _ in range(2000))
+    return {'n_a': len(a), 'n_b': len(b), 'diff': diff, 'lo': boots[50], 'hi': boots[1949],
+            'meets_effect': diff >= PILOT['min_abs_gain'] and boots[50] > 0}
+
+
 def platform_lines(pl, rows):
     """Recommendation lines for one platform ([] when nothing clears the noise rule)."""
     return [f'**{pl}, {dim.replace("_", " ")}:** "{best}" posts got a median of {mb:g} interactions ({nb} posts) against '
-            f'{mw:g} for "{worst}" ({nw} posts), a gap too big to be luck at this size. Suggestion: '
+            f'{mw:g} for "{worst}" ({nw} posts), a gap too big to be luck at this size. **Descriptive only, not a lesson**: a lesson needs the predefined pilot and a Claude-GPT vote (LEARNINGS.md). Suggestion: '
             + SUGGEST[dim].format(pl=pl, best=best, worst=worst) + '.'
             for dim, best, worst, mb, mw, nb, nw in platform_hits(pl, rows)]
 
@@ -169,6 +197,12 @@ def recommendations(recs, visits=None, today=None):
                          'whether the format fits the platform before posting more of it; the cause is not in these numbers.')
         hits[pl] = platform_hits(pl, rows)
         lines += platform_lines(pl, rows)
+    for pl in sorted({r['platform'] for r in got}):
+        pr = pilot_report([r for r in got if r['platform'] == pl], pl)
+        if pr:
+            lines.append(f'**{pl}, Pilot 1 (descriptive; comparison or expectation opening against plain finding, follow-up slots, from {PILOT["start"]}):** '
+                         f'{pr["n_a"]} against {pr["n_b"]} posts, difference in mean interactions {pr["diff"]:+.1f} (95% range {pr["lo"]:+.1f} to {pr["hi"]:+.1f}); '
+                         f'the pilot asks for at least +{PILOT["min_abs_gain"]:g}. Nothing is confirmed by this line.')
     lines += cross_lines(hits)
     lines += video_lines(recs)
     if visits:

@@ -239,3 +239,23 @@ class OpeningHookTests(unittest.TestCase):
         self.assertEqual(hooks.opening_kind('You would expect big coins to move slowly. They did not.'), 'expectation')
         self.assertEqual(hooks.opening_kind('Fees took 12% of small payments in 2025.'), 'number')
         self.assertEqual(hooks.opening_kind(''), 'finding')
+
+
+class FreshConfirmTests(unittest.TestCase):
+    def test_pilot_uses_only_versioned_followup_posts_in_window(self):
+        import datetime as dt, improve
+        d0 = dt.datetime(2027, 1, 6, tzinfo=dt.timezone.utc)
+        mk = lambda v, n, slot='follow-up', ver=1, day=0: {'sent': d0 + dt.timedelta(days=day), 'scheduled': d0, 'label_version': ver,
+                                                            'labels': {'opening': v, 'slot': slot}, 'week1': {'likes': n}}
+        rows = [mk('comparison', 5 + i % 3) for i in range(10)] + [mk('finding', i % 2) for i in range(10)]
+        r = improve.pilot_report(rows, 'bluesky')
+        self.assertEqual((r['n_a'], r['n_b']), (10, 10))
+        self.assertTrue(r['meets_effect'])
+        junk = [mk('comparison', 9, ver=None), mk('comparison', 9, slot='launch'), mk('comparison', 9, day=-10), mk('comparison', 9, day=40)]
+        self.assertEqual(improve.pilot_report(rows + junk, 'bluesky')['n_a'], 10)
+        self.assertIsNone(improve.pilot_report(junk, 'bluesky'))
+
+    def test_length_buckets(self):
+        import hooks
+        self.assertTrue(hooks.length_kind('word ' * 20).startswith('short'))
+        self.assertTrue(hooks.length_kind('word ' * 70).startswith('long'))
