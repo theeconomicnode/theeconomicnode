@@ -120,3 +120,16 @@ Segments [67] only; the rest of the page keeps the review above. gpt-6.2-sol (Op
 Yes. Segment 67 is faithful enough to publish as a labelled translation.
 
 None.
+
+## Minimal-diff review, 2027-01-01
+
+Segments [50, 66] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. Segment 66 needs to distinguish whole transactions from all transactions, state the fee finding as a proportion, and make clear which possible explanation neither study tested.
+
+- **F46** (major, segment 66): “Cho toàn bộ giao dịch” can mean “for all transactions.” The English says the dollar ranges were applied to each transaction as a whole, not to its individual outputs.  
+  Proposed fix: Nghiên cứu về phí dùng cùng các khoảng giá trị tính bằng đô la, nhưng áp dụng các khoảng đó cho tổng giá trị của từng giao dịch.
+- **F47** (critical, segment 66): “Mất một phần giá trị lớn hơn nhiều cho phí” can be read as a larger absolute fee. The finding is that fees took a much larger proportion of the value of small transactions.  
+  Proposed fix: Nghiên cứu đó cho thấy phí chiếm tỷ lệ lớn hơn nhiều trong giá trị của các giao dịch nhỏ.
+- **F48** (major, segment 66): “Rời khỏi Bitcoin” can imply that small payments stopped using bitcoin altogether, rather than moving off the Bitcoin blockchain. The trailing “mà cả hai nghiên cứu đều không kiểm tra” also leaves it unclear whether neither study tested that possible shift or whether neither examined the rise in fees.  
+  Proposed fix: Phát hiện này có liên quan đến một cách giải thích khả dĩ khác cho kết quả của nghiên cứu này: khi phí tăng, các khoản thanh toán nhỏ có thể đã được chuyển ra ngoài chuỗi Bitcoin. Không nghiên cứu nào trong hai nghiên cứu kiểm tra giả thuyết này.

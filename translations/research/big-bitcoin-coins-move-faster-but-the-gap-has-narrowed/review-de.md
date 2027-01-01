@@ -75,3 +75,11 @@ Only after the fixes below. The standalone title needs to name Bitcoin, and seve
   Proposed fix: Große Bitcoin-Coins wurden 2020–22 öfter ausgegeben und 2023–25 dann deutlich seltener.
 - **F23** (major, segment 426): “Eines einzelnen Geldstücks” normally suggests a physical, minted coin in German. That shifts the opening question away from the Bitcoin Coin being compared with banknotes.  
   Proposed fix: Dahinter steht eine Frage, die sich bei jeder Form von Geld stellt: Lässt sich am Betrag eines Coins erkennen, ob jemand ihn zum Sparen zurücklegt oder ausgibt?
+
+## Minimal-diff review, 2027-01-01
+
+Segments [435, 436] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segments 435 and 436 are faithful enough to publish as part of the labelled translation.
+
+None.

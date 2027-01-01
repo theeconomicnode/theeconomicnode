@@ -57,3 +57,18 @@ Only after the fixes below. The main findings retain their qualifications, but s
   Proposed fix: Für drei Zeiträume: der pro Jahr ausgegebene Anteil des Bitcoin-Betrags je Altersgruppe. Die Gruppen richten sich danach, wie lange die Coins zuvor nicht ausgegeben worden waren.
 - **F17** (major, segment 300): „Dieselben Alter“ does not clearly identify the fixed age distribution, and „das Ausgeben in jedem Alter ändern darf“ obscures what varies: how often Coins of each age are spent. A reader using the caption on its own could miss the distinction between the two comparisons.  
   Proposed fix: Die gestrichelte graue Linie zeigt den ersten Vergleich, die Alterung allein: welche Rate sich allein aus der veränderten Altersverteilung ergeben hätte, wenn Coins jedes Alters so häufig ausgegeben worden wären wie in den Jahren 2013–16. Die hellgraue Linie zeigt den zweiten Vergleich: Die Altersverteilung der Coins bleibt auf dem Stand von 2013–16, während sich ändern darf, wie häufig Coins jedes Alters ausgegeben werden.
+
+## Minimal-diff review, 2027-01-01
+
+Segments [101, 105, 316, 317] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segments 101 and 105 confuse the share of value moved with either an absolute bitcoin amount or how often coins were spent. The German rendering of the linked title also omits the study period.
+
+- **F18** (critical, segment 101): The German title in brackets omits “2014–25” and renders “were spent more” as “wurden häufiger ausgegeben,” which describes how often coins were spent rather than the share of value spent.  
+  Proposed fix: Replace the bracketed title with: [2014–25 wurde bei großen Bitcoin-Coins ein größerer Anteil des Werts ausgegeben, zuletzt war der Unterschied aber geringer].
+- **F19** (critical, segment 101): “wie viel Bitcoin in jeder Coin-Größenklasse bewegt wird” describes an absolute bitcoin amount. The movement measure described in the supplied context is relative to the value of the existing coins.  
+  Proposed fix: Die verlinkte Studie misst für jede Coin-Größenklasse, welcher Anteil ihres Werts bewegt wird;
+- **F20** (critical, segment 105): “Anstieg der bewegten Bitcoin-Menge” makes the question about an increase in absolute bitcoin volume rather than an increase in the share of value moved.  
+  Proposed fix: Replace “der Anstieg der bewegten Bitcoin-Menge in den kleinsten Coin-Größenklassen nach 2022” with “der Anstieg des bewegten Wertanteils in den kleinsten Größenklassen von Bitcoin-Coins nach 2022”.
+- **F21** (critical, segment 105): The German title in brackets again omits “2014–25” and substitutes spending frequency (“häufiger”) for the share of value spent.  
+  Proposed fix: Replace the bracketed title with: [2014–25 wurde bei großen Bitcoin-Coins ein größerer Anteil des Werts ausgegeben, zuletzt war der Unterschied aber geringer].

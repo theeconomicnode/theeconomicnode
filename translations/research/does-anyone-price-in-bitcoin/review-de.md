@@ -109,3 +109,14 @@ Segments [67] only; the rest of the page keeps the review above. gpt-6.2-sol (Op
 Yes. Segment 67 is faithful enough to publish as a labelled translation.
 
 None.
+
+## Minimal-diff review, 2027-01-01
+
+Segments [50, 66] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 50 is faithful; segment 66 needs to clarify how the fee study grouped transactions and distinguish a possible shift off the Bitcoin blockchain from a shift away from bitcoin as a currency.
+
+- **F40** (major, segment 66): “Dollar-Größenbänder” is an opaque calque. It does not clearly convey that the fee study uses the same dollar-denominated amount ranges but applies them to whole transactions.  
+  Proposed fix: Die Gebührenstudie verwendet dieselben in Dollar definierten Betragsklassen, wendet sie aber auf ganze Transaktionen an.
+- **F41** (major, segment 66): “Dass kleine Zahlungen von Bitcoin abwanderten” can be read as a shift away from bitcoin as a currency. The English refers to payments possibly moving off the Bitcoin blockchain, and neither study tests whether that happened.  
+  Proposed fix: Das ist für eine weitere mögliche Erklärung des Ergebnisses dieser Studie relevant: Als die Gebühren stiegen, könnten kleine Zahlungen von der Bitcoin-Blockchain auf andere Zahlungswege verlagert worden sein. Keine der beiden Studien prüft diese Erklärung.

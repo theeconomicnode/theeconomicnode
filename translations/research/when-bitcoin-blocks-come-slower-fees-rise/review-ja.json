@@ -1,8 +1,8 @@
 {
  "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
  "lang": "ja",
- "translation_sha256": "6a6cb652182ba9beb39134ff5ec4405f6c8861dfa2a786a3f02be13ffbd51c48",
- "source_sha256": "eef87cb081dc21c3b6850f4c17e298ccb6cfb3cc1934f586ceb1172a8f0efc42",
+ "translation_sha256": "9b8433f199453dbebf9c13cb22b52ffb755413df5074d957f7b1602db2d6f2f7",
+ "source_sha256": "6b5d96b97413d897f445514286b5a9a5a315e5d013cc8fabfd2562eab5f3a72b",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -326,6 +326,46 @@
    "problem": "「ブロックが希少になると手数料率が上がり」 is presented as a separate categorical statement. The English keeps the entire proposed mechanism within one possible interpretation.",
    "fix": "一つの解釈は、単純な供給不足です。ブロックが少ないと手数料率が上がり、パーセントで見ると安い側で上がり幅が最も大きくなる、という見方です。",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F40",
+   "severity": "major",
+   "segment": 121,
+   "problem": "「少額の取引でどれだけの割合を占める」 frames the question around transactions without naming the amount that serves as the denominator. The English asks what fraction of a small bitcoin amount the fee takes.",
+   "fix": "［少額のビットコインを送るとき、手数料は送金額のどれくらいを占めるのでしょうか］",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F41",
+   "severity": "major",
+   "segment": 125,
+   "problem": "「最も小さなコイン」 does not make clear that ‘smallest’ refers to the amount of bitcoin in each coin, not its physical size.",
+   "fix": "ビットコインのコインのうち、金額が最も小さいものは、手数料率が低い時期に、より頻繁に移動するのでしょうか。",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F42",
+   "severity": "critical",
+   "segment": 125,
+   "problem": "The Japanese linked title 「大きなコインのほうがより多く使われたが、最近はその差が小さくなっている」 omits the 2014–25 study period, which appears only in the English link. 「より多く使われた」 can also be read as a greater quantity spent rather than coins being used more frequently.",
+   "fix": "［ビットコインでは、2014–25年に高額のコインのほうが頻繁に使われましたが、近年はその差が小さくなりました］",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F43",
+   "severity": "major",
+   "segment": 294,
+   "problem": "「最初の検定実行」 specifies a statistical test. The English label only says ‘the first test run’ and does not specify the kind of test.",
+   "fix": "タイムスタンプと初回のテスト実行時点の前後関係",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F44",
+   "severity": "major",
+   "segment": 295,
+   "problem": "「最初の検定実行より後」 narrows the event used for the timing comparison to the running of a statistical test, which the English does not specify.",
+   "fix": "初回のテスト実行より後",
+   "delta_review": "2027-01-01"
   }
  ],
  "could_not_verify": [
@@ -401,7 +441,7 @@
    "date": "2026-12-27",
    "segments": 1,
    "delta": [
-    127
+    128
    ],
    "reason": "Email promise line reworded (founder pick Dec 27)"
   },
@@ -495,20 +535,33 @@
     23,
     53,
     120,
-    124,
-    125,
-    166,
-    174,
-    230,
-    239,
-    249,
+    126,
+    167,
+    175,
+    231,
+    240,
     250,
     251,
-    278,
-    283
+    252,
+    279,
+    284
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
    "numbers_kept": true
+  },
+  {
+   "from_translation_sha256": "6a6cb652182ba9beb39134ff5ec4405f6c8861dfa2a786a3f02be13ffbd51c48",
+   "date": "2027-01-01",
+   "segments": 4,
+   "delta": [
+    121,
+    125,
+    294,
+    295
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2027-01-01",
+   "english": true
   }
  ],
  "read_segments": [
@@ -632,10 +685,11 @@
   "88f7a1cd370d",
   "5f29111e08b6",
   "e2a3897e718d",
+  "ba2e061c78a2",
   "b2d3eb65ba78",
   "3aef9222b8ad",
   "735c940c9230",
-  "815ad54d75e6",
+  "9a410f90c2c9",
   "46b34ce6496d",
   "12ea22ec1154",
   "b8cd7e89cf20",
@@ -804,6 +858,8 @@
   "c0a6ffcda2fc",
   "1d719b318d2e",
   "eecb66cf0a5e",
+  "ffa4879f288f",
+  "29926761d1fb",
   "262a1d2c474f",
   "8978d90012d2",
   "ba8fc99313f6",
@@ -940,6 +996,27 @@
     "F37",
     "F38",
     "F39"
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "segments": [
+    121,
+    125,
+    294,
+    295
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13859,
+   "tokens_out": 2402,
+   "cost_usd": 0.0259,
+   "verdict": "Only after the fixes below. The linked titles need to preserve the fee comparison and the study period, and the timing labels should not narrow “test run” to a statistical test.",
+   "findings": [
+    "F40",
+    "F41",
+    "F42",
+    "F43",
+    "F44"
    ]
   }
  ]

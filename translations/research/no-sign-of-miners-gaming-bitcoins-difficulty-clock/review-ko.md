@@ -106,3 +106,11 @@ Only after the fixes below. The translation needs to clarify what the study meas
   Proposed fix: 확인에 사용한 절반의 데이터를 분석하기 전에 비트코인 블록 980,194에 이 증명을 뒷받침하는 기록이 남았습니다.
 - **F38** (critical, segment 321): “블록 980,194에 기록됨” says the item itself was recorded in the block, rather than attested through the block.  
   Proposed fix: 완료(2026년 12월 14일, 블록 980,194를 통해 증빙됨)
+
+## Minimal-diff review, 2027-01-01
+
+Segments [296, 297] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segments 296 and 297 are faithful enough to publish as part of the labelled Korean translation.
+
+None.

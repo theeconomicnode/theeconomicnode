@@ -1,8 +1,8 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "tr",
- "translation_sha256": "8b9cbfee693bc9796766b5a873998da4a913e7963faddab98ff6fb4bb52787b8",
- "source_sha256": "de0f7bf3b32e373b96f5334f87eae1ddb442a75c5c058240b62758aa54599bfd",
+ "translation_sha256": "487cb232fbae22ec4524a06df36a19e5ec5c0644832ee23b29740755a4b52be7",
+ "source_sha256": "6b172c1f53a1b862a19b9fb7de911416188bc40e212840df9152da9984891643",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -887,6 +887,30 @@
    "problem": "“Yuvarlamayı ölçmedi” and “yuvarlamayı … karşılaştıran” suggest measuring a rounding operation, rather than how often recorded amounts were round. “Bitcoin'in fiyatı bulunan tarihi boyunca” also obscures the scope as the period with price data.",
    "fix": "İki çalışma da tutarların dolar cinsinden ne sıklıkta yuvarlak olduğunu ölçmedi. Okuduğumuz çalışmaların hiçbiri, Bitcoin için fiyat verisi bulunan dönemin tamamında (Ağustos 2010 – Aralık 2026), aynı çıktılarda tutarların dolar ve bitcoin cinsinden ne sıklıkta yuvarlak olduğunu tutar büyüklüğüne göre karşılaştırmıyor.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F118",
+   "severity": "critical",
+   "segment": 66,
+   "problem": "“Ancak tüm işlemler için” means “for all transactions,” which describes sample coverage. “For whole transactions” means that each transaction was measured as a whole. “Dolar boyut aralıkları” also obscures that the bands are based on dollar amounts.",
+   "fix": "Ücretleri inceleyen çalışma, dolar cinsinden aynı tutar aralıklarını kullanır, ancak bu aralıkları her işlemin toplam tutarına uygular.",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F119",
+   "severity": "major",
+   "segment": 66,
+   "problem": "“Küçük işlemlerin değerinin çok daha büyük bir payını ücretlere verdiğini” makes the transactions sound as though they actively gave up value. The finding compares fees as a share of transaction value.",
+   "fix": "Çalışmanın bulgusuna göre, küçük işlemlerde ücretlerin işlem değerine oranı çok daha yüksekti.",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F120",
+   "severity": "major",
+   "segment": 66,
+   "problem": "“Küçük ödemelerin Bitcoin'den çıkması” can be read as small payments ceasing to use bitcoin as a currency. The hypothesis is that they may have moved off the Bitcoin network as fees rose.",
+   "fix": "Bu bulgu, bu çalışmanın sonucuna ilişkin başka bir olası açıklamayla ilgilidir: Ücretler yükseldikçe küçük ödemeler Bitcoin ağı dışına kaymış olabilir. İki çalışma da bu olasılığı sınamaz.",
+   "delta_review": "2027-01-01"
   }
  ],
  "could_not_verify": [
@@ -1080,19 +1104,19 @@
     14,
     15,
     21,
-    84,
-    101,
-    104,
-    138,
-    153,
-    254,
-    256,
-    258,
-    263,
-    267,
-    270,
-    298,
-    308
+    85,
+    102,
+    105,
+    139,
+    154,
+    255,
+    257,
+    259,
+    264,
+    268,
+    271,
+    299,
+    309
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
    "numbers_kept": true
@@ -1106,6 +1130,18 @@
    ],
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-29",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "8b9cbfee693bc9796766b5a873998da4a913e7963faddab98ff6fb4bb52787b8",
+   "date": "2027-01-01",
+   "segments": 2,
+   "delta": [
+    50,
+    66
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2027-01-01",
    "english": true
   }
  ],
@@ -1159,7 +1195,7 @@
   "a43f494fb5d5",
   "7659f351980a",
   "2dc007aeb2e5",
-  "0edad3d4b43c",
+  "ba2ffcdce0e2",
   "7e9c0772a3bb",
   "0517f85cde25",
   "67036bbbc7a7",
@@ -1175,6 +1211,7 @@
   "bbebb98b59c9",
   "fe396c7b4b84",
   "88f7a1cd370d",
+  "2696424c014b",
   "23ce204313a7",
   "a25400d02fb3",
   "12ea22ec1154",
@@ -1587,6 +1624,23 @@
    "cost_usd": 0.0136,
    "verdict": "Yes. Segment 67 is faithful enough to publish as a labelled translation.",
    "findings": []
+  },
+  {
+   "date": "2027-01-01",
+   "segments": [
+    50,
+    66
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12986,
+   "tokens_out": 1185,
+   "cost_usd": 0.0189,
+   "verdict": "Only after the fixes below. Segment 66 misstates the unit of analysis in the fee study and makes the proposed explanation for the result less clear.",
+   "findings": [
+    "F118",
+    "F119",
+    "F120"
+   ]
   }
  ]
 }

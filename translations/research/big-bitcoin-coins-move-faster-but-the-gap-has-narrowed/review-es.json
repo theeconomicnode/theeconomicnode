@@ -1,8 +1,8 @@
 {
  "page": "/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/",
  "lang": "es",
- "translation_sha256": "47b73c66d8537568d10e9aa078207f714858c037083c4e8ba8a3ca02da6e4d4a",
- "source_sha256": "e050c76a0968867159d412a69599ef2a73a9bfd4bd8f84ad813cc1f71c4c4d07",
+ "translation_sha256": "924e14937ddef973a06b19fa110b6df7a80367f763c4a479e2ea83406657ab3a",
+ "source_sha256": "ecb92cc9b776d774084f29e4c3b85ec7ba897863e0b84ca1d37440963e1c8df5",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -175,6 +175,22 @@
    "problem": "«Los pasos de la escala son multiplicativos, no aditivos» adds technical terminology to a standalone caption where the English explains the scale with an ordinary verb.",
    "fix": "En la escala, cada paso multiplica el valor anterior: 1, 3, 10, 30, 100.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 435,
+   "problem": "“La primera ejecución de las pruebas” makes the label sound as though it compares the timestamp with the first run of the whole set of tests, rather than with the first run of the test in question.",
+   "fix": "Sello de tiempo respecto de la primera ejecución de la prueba",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 436,
+   "problem": "“Antes de la primera ejecución de las pruebas” can be read as saying that the timestamp preceded all the tests. The English refers to the first run of the test in question.",
+   "fix": "Antes de la primera ejecución de la prueba",
+   "delta_review": "2027-01-01"
   }
  ],
  "could_not_verify": [
@@ -257,6 +273,18 @@
    ],
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-28",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "47b73c66d8537568d10e9aa078207f714858c037083c4e8ba8a3ca02da6e4d4a",
+   "date": "2027-01-01",
+   "segments": 2,
+   "delta": [
+    435,
+    436
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2027-01-01",
    "english": true
   }
  ],
@@ -695,6 +723,8 @@
   "c0a6ffcda2fc",
   "1d719b318d2e",
   "eecb66cf0a5e",
+  "ffa4879f288f",
+  "103a62089be6",
   "8978d90012d2",
   "ba8fc99313f6",
   "0c905962b7eb",
@@ -803,6 +833,22 @@
     "F17",
     "F18",
     "F19"
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "segments": [
+    435,
+    436
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12392,
+   "tokens_out": 734,
+   "cost_usd": 0.0161,
+   "verdict": "Only after the fixes below. Both segments should refer to the first run of the test in question, not to the first run of the tests as a group.",
+   "findings": [
+    "F20",
+    "F21"
    ]
   }
  ]

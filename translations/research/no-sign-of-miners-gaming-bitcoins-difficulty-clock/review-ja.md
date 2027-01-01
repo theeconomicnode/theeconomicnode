@@ -92,3 +92,11 @@ Only after the fixes below. The translation needs to distinguish the pace of blo
   Proposed fix: <a href="https://arxiv.org/abs/2606.03153">Kim と Seo</a>は、マイニングの開始を遅らせるマイナーの行動をモデル化し（開始までの空白を「マイニングの空白」と呼びます）、2022 年と 2023 年のビットコインのブロック時刻を調べましたが、戦略的な空白は見つかりませんでした。
 - **F32** (major, segment 232): 「データの両方の半分」 can read as half of each of two datasets. The chart shows results separately for the two halves of one dataset.  
   Proposed fix: 意味を持つ大きさを 100% として、各結果がその水準にどれだけ近かったかを、データを二分したそれぞれについて示します。
+
+## Minimal-diff review, 2027-01-01
+
+Segments [296, 297] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segments 296 and 297 are faithful enough to publish as part of the labelled Japanese translation. Both preserve the timing reference to the first test run and use terminology consistent with the supplied context.
+
+None.

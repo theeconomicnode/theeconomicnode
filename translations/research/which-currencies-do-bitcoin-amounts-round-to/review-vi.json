@@ -1,8 +1,8 @@
 {
  "page": "/research/which-currencies-do-bitcoin-amounts-round-to/",
  "lang": "vi",
- "translation_sha256": "d99f2ae624ab0b76d27068ac621ea2565da5995ba2081448ce10572309451eb1",
- "source_sha256": "ec6216933d79878d4d11f0b42579389eb160eb599483db702611c2674406564e",
+ "translation_sha256": "4da930e8b6db32cd4b8219cdc7e8dcc4a94c4a6c9ceeb5d93a0506288888b488",
+ "source_sha256": "09ae245348781d501771dafe2d3d987b116bd9062b9413ce968566b9e782c3b3",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -214,6 +214,30 @@
    "problem": "“Những đơn vị quốc gia” can mean national organizations or administrative units. Here “national units” means national currencies that may have been used to set the amounts.",
    "fix": "Bản ghi công khai của Bitcoin cho phép chúng tôi tìm manh mối về những đồng tiền quốc gia có thể đã được dùng để ấn định một số khoản, mà không cần biết danh tính của ai.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F25",
+   "severity": "critical",
+   "segment": 107,
+   "problem": "The bracketed Vietnamese title starts with “Các coin bitcoin lớn” and omits “In 2014–25.” The dates remain visible in the English link text, but the Vietnamese title does not state the period the finding covers.",
+   "fix": "Replace only the bracketed title with “[Trong giai đoạn 2014–25, các coin bitcoin có giá trị lớn được chi tiêu thường xuyên hơn, nhưng gần đây chênh lệch đã thu hẹp]”.",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 380,
+   "problem": "“Lượt chạy kiểm thử đầu tiên” reads like a software test run. The label compares the timestamp with when the study’s check was first run.",
+   "fix": "Dấu thời gian so với thời điểm chạy phép kiểm tra lần đầu",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F27",
+   "severity": "major",
+   "segment": 381,
+   "problem": "“Trước lượt chạy kiểm thử đầu tiên” can imply that the timestamp predates software testing rather than the first run of the study’s check.",
+   "fix": "Trước khi chạy phép kiểm tra lần đầu",
+   "delta_review": "2027-01-01"
   }
  ],
  "could_not_verify": [
@@ -362,6 +386,19 @@
    ],
    "reason": "review findings on the release 13 lines answered",
    "numbers_kept": true
+  },
+  {
+   "from_translation_sha256": "d99f2ae624ab0b76d27068ac621ea2565da5995ba2081448ce10572309451eb1",
+   "date": "2027-01-01",
+   "segments": 3,
+   "delta": [
+    107,
+    380,
+    381
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2027-01-01",
+   "english": true
   }
  ],
  "read_segments": [
@@ -744,6 +781,8 @@
   "c0a6ffcda2fc",
   "1d719b318d2e",
   "eecb66cf0a5e",
+  "ffa4879f288f",
+  "103a62089be6",
   "8978d90012d2",
   "ba8fc99313f6",
   "0c905962b7eb",
@@ -859,6 +898,24 @@
    "cost_usd": 0.0126,
    "verdict": "Yes. Segment 103 is faithful enough to publish as a labelled translation.",
    "findings": []
+  },
+  {
+   "date": "2027-01-01",
+   "segments": [
+    107,
+    380,
+    381
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12056,
+   "tokens_out": 1600,
+   "cost_usd": 0.0201,
+   "verdict": "Only after the fixes below. The Vietnamese title in segment 107 omits the study period, and segments 380–381 can be read as referring to software testing rather than the first run of the study’s check.",
+   "findings": [
+    "F25",
+    "F26",
+    "F27"
+   ]
   }
  ]
 }

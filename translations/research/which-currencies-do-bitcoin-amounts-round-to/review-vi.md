@@ -78,3 +78,16 @@ Segments [103] only; the rest of the page keeps the review above. gpt-6.2-sol (O
 Yes. Segment 103 is faithful enough to publish as a labelled translation.
 
 None.
+
+## Minimal-diff review, 2027-01-01
+
+Segments [107, 380, 381] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The Vietnamese title in segment 107 omits the study period, and segments 380–381 can be read as referring to software testing rather than the first run of the study’s check.
+
+- **F25** (critical, segment 107): The bracketed Vietnamese title starts with “Các coin bitcoin lớn” and omits “In 2014–25.” The dates remain visible in the English link text, but the Vietnamese title does not state the period the finding covers.  
+  Proposed fix: Replace only the bracketed title with “[Trong giai đoạn 2014–25, các coin bitcoin có giá trị lớn được chi tiêu thường xuyên hơn, nhưng gần đây chênh lệch đã thu hẹp]”.
+- **F26** (major, segment 380): “Lượt chạy kiểm thử đầu tiên” reads like a software test run. The label compares the timestamp with when the study’s check was first run.  
+  Proposed fix: Dấu thời gian so với thời điểm chạy phép kiểm tra lần đầu
+- **F27** (major, segment 381): “Trước lượt chạy kiểm thử đầu tiên” can imply that the timestamp predates software testing rather than the first run of the study’s check.  
+  Proposed fix: Trước khi chạy phép kiểm tra lần đầu

@@ -80,3 +80,11 @@ Only after the fixes below. The standalone description loses the Bitcoin context
   Proposed fix: En los 235 períodos que probamos, los tiempos de los bloques, promediados para toda la red, no mostraron una desaceleración económicamente relevante en la llegada de los bloques ni un desplazamiento económicamente relevante de las horas registradas.
 - **F26** (major, segment 286): «Desplazamiento hacia horas registradas más tardías» explicitly limits the statement to shifts towards later times. This English sentence does not specify a direction for «timestamp push», and the reviewed passage uses «desplazamiento de las horas registradas» for the same term.  
   Proposed fix: En toda la red, en promedio, este estudio no encontró ninguna desaceleración en la llegada de los bloques ni ningún desplazamiento de las horas registradas que fueran lo bastante grandes como para importar.
+
+## Minimal-diff review, 2027-01-01
+
+Segments [296, 297] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Sí. Los segmentos 296 y 297 son suficientemente fieles para publicarse como traducción etiquetada. No requieren correcciones críticas ni mayores.
+
+None.

@@ -1,8 +1,8 @@
 {
  "page": "/research/which-currencies-do-bitcoin-amounts-round-to/",
  "lang": "ko",
- "translation_sha256": "6095a2f4fdc8367b53ce5d629ffb35d769652a6ccd1408430f854de1ca0c7cb7",
- "source_sha256": "ec6216933d79878d4d11f0b42579389eb160eb599483db702611c2674406564e",
+ "translation_sha256": "371f9b52701706bc585b9be14ed8ca6c840b914c59405275697fe6803007ddcc",
+ "source_sha256": "09ae245348781d501771dafe2d3d987b116bd9062b9413ce968566b9e782c3b3",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -257,6 +257,14 @@
    "problem": "“맥락을 제공하는 연구:” labels the linked study as the one that provides context. “Gives context to:” means the current study provides context for the linked study.",
    "fix": "<b>이 연구는 다음 연구에 맥락을 제공합니다:</b>",
    "delta_review": "2026-12-29"
+  },
+  {
+   "id": "F31",
+   "severity": "critical",
+   "segment": 107,
+   "problem": "The bracketed Korean title omits “In 2014–25.” It also renders “were spent more” as “작은 코인보다 더 자주 지출되었지만,” explicitly making the claim about frequency and naming small coins as the comparison group. The English title specifies neither.",
+   "fix": "Replace only the bracketed Korean title with: [2014–25년에 큰 비트코인 코인이 더 많이 지출되었지만, 최근에는 그 차이가 줄었습니다]",
+   "delta_review": "2027-01-01"
   }
  ],
  "could_not_verify": [],
@@ -395,6 +403,19 @@
    ],
    "reason": "review findings on the release 13 lines answered",
    "numbers_kept": true
+  },
+  {
+   "from_translation_sha256": "6095a2f4fdc8367b53ce5d629ffb35d769652a6ccd1408430f854de1ca0c7cb7",
+   "date": "2027-01-01",
+   "segments": 3,
+   "delta": [
+    107,
+    380,
+    381
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2027-01-01",
+   "english": true
   }
  ],
  "read_segments": [
@@ -777,6 +798,8 @@
   "c0a6ffcda2fc",
   "1d719b318d2e",
   "eecb66cf0a5e",
+  "ffa4879f288f",
+  "103a62089be6",
   "8978d90012d2",
   "ba8fc99313f6",
   "0c905962b7eb",
@@ -893,6 +916,22 @@
    "verdict": "Only after the fix below. Segment 103 reverses which study provides context for the other.",
    "findings": [
     "F30"
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "segments": [
+    107,
+    380,
+    381
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12033,
+   "tokens_out": 937,
+   "cost_usd": 0.0167,
+   "verdict": "Only after the fix below. The Korean rendering of the linked study title in segment 107 omits the study period and specifies a comparison and a measure that the English title leaves implicit. Segments 380 and 381 need no changes.",
+   "findings": [
+    "F31"
    ]
   }
  ]

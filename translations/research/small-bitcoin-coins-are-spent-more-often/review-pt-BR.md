@@ -77,3 +77,18 @@ Only after the fixes below. The description can be read as saying that more bitc
   Proposed fix: Gráfico de pontos: três formas de agrupar as moedas de bitcoin por idade, com nove cálculos para cada forma. Todos os pontos ficam entre 37% e 60%: a parcela da queda na quantidade de bitcoin gasto que o maior tempo sem movimentação das moedas poderia explicar.
 - **F27** (major, segment 300): “O que as moedas mais velhas teriam produzido” can suggest that older coins generated bitcoin or a return. The dashed line instead shows the hypothetical spending rate when coin ages change but spending frequency at each age stays at its 2013–16 level.  
   Proposed fix: A linha cinza tracejada mostra a primeira comparação, em que só mudam as idades das moedas: é a taxa de gasto que resultaria se as moedas de cada idade tivessem sido gastas com a mesma frequência de 2013–16.
+
+## Minimal-diff review, 2027-01-01
+
+Segments [101, 105, 316, 317] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. Segments 101 and 105 blur the distinction between the share of bitcoin value moved and how often coins were spent. Both also omit the study period from the Portuguese rendering of the cited title.
+
+- **F28** (critical, segment 101): The bracketed title, “As moedas grandes de bitcoin foram gastas com mais frequência, mas a diferença diminuiu nos últimos anos,” turns “were spent more” into a claim about frequency rather than the share of value spent. It also omits “In 2014–25” from the Portuguese title.  
+  Proposed fix: [Em 2014–25, foi gasta uma parcela maior do valor das moedas grandes de bitcoin, mas a diferença foi menor nos últimos anos]
+- **F29** (major, segment 101): “Mede quanto se movem as moedas de cada tamanho” does not identify value as what is measured. After the translated title, readers could take this to mean how often coins move, missing the distinction between the two studies.  
+  Proposed fix: Aquele estudo mede qual parcela do valor das moedas de cada faixa de tamanho é movimentada
+- **F30** (critical, segment 105): The bracketed title again uses “gast as com mais frequência” to describe a larger share of value spent, and leaves “In 2014–25” untranslated.  
+  Proposed fix: [Em 2014–25, foi gasta uma parcela maior do valor das moedas grandes de bitcoin, mas a diferença foi menor nos últimos anos]
+- **F31** (major, segment 105): “O aumento, depois de 2022, de quanto se movem as moedas de menor tamanho” leaves it unclear what increased. The question compares an increase in the share of value moved with a higher-than-expected frequency of spending, not one frequency measure with another.  
+  Proposed fix: O aumento, depois de 2022, na parcela do valor movimentada nas menores faixas de tamanho das moedas de bitcoin

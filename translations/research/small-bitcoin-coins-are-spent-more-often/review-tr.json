@@ -1,8 +1,8 @@
 {
  "page": "/research/small-bitcoin-coins-are-spent-more-often/",
  "lang": "tr",
- "translation_sha256": "4ad80c6f711a4f7aa0db6c6ef9754972e25f5120ac27c1fa10d9828f3b7a61f8",
- "source_sha256": "f80c120d55de9b5926275ac73f36799f067de24bfd3162ee9824cdb45d0c778d",
+ "translation_sha256": "c99a6e689ae6e192ea0899887fb4894b239808af990da39a22f6569c1c811597",
+ "source_sha256": "97317572f000b2d357abc12fb265f6f76c2bf4fa3a9a3c56fda9a2e096cdfb40",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -976,6 +976,38 @@
    "problem": "“Yalnızca yaşlı coin'ler … açıklardı” and “yaşlı coin'lerin ortaya çıkaracağı değer” make the comparison sound like a result for a subset of old coins. The counterfactual changes only the age distribution and keeps spending frequency at each age fixed.",
    "fix": "Her yaştaki coin 2013–16'daki kadar sık harcansaydı, coin yaşlarının dağılımındaki değişim tek başına düşüşün yaklaşık yarısını açıklardı (aralık %39 ile %96). Turuncu çizgi gözlenen değerleri gösterir. Kesikli gri çizgi, yalnızca coin yaşlarının dağılımı değişseydi elde edilecek değerleri gösterir.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F131",
+   "severity": "critical",
+   "segment": 101,
+   "problem": "The bracketed title, “Büyük Bitcoin coin'leri daha sık harcandı, ancak son dönemde fark azaldı,” omits the 2014–25 period and translates “were spent more” as “were spent more often,” changing the measure to frequency.",
+   "fix": "[2014–25 döneminde büyük Bitcoin coin'leri daha fazla harcandı, ancak son dönemde fark daraldı]",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F132",
+   "severity": "major",
+   "segment": 101,
+   "problem": "“Her coin boyutunun ne kadar hareket ettiğini” makes the size itself what moves. “Her yaştaki harcamadan” can read as expenditure by people of each age rather than the movement of coins at each coin age.",
+   "fix": "O çalışma, her boyut grubundaki coin'lerin ne ölçüde hareket ettiğini ölçer. Bu çalışma ise var olan coin'lerin yaşını ve coin'lerin her yaşta nasıl harcandığını ayrı ayrı inceler. Aynı yaştaki coin'ler karşılaştırıldığında küçük coin'lerin daha sık harcandığını bulur.",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F133",
+   "severity": "critical",
+   "segment": 105,
+   "problem": "The bracketed title, “Büyük Bitcoin coin'leri daha sık harcandı, ancak son dönemde fark azaldı,” omits 2014–25 and substitutes frequency for how much moved. That blurs the distinction the question asks readers to consider.",
+   "fix": "[2014–25 döneminde büyük Bitcoin coin'leri daha fazla harcandı, ancak son dönemde fark daraldı]",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F134",
+   "severity": "major",
+   "segment": 105,
+   "problem": "“En küçük coin boyutlarının hareket etme miktarındaki artış” makes the sizes themselves appear to move, obscuring what increased after 2022.",
+   "fix": "2022'den sonra en küçük boyut gruplarındaki coin'lerin daha fazla hareket etmesi, küçük coin'lerin yaşlarına göre beklenenden daha sık harcanmasıyla aynı değişim mi?",
+   "delta_review": "2027-01-01"
   }
  ],
  "could_not_verify": [
@@ -1140,8 +1172,8 @@
     286,
     304,
     306,
-    335,
-    354
+    337,
+    356
    ],
    "reason": "fix review findings (number/hedge/claim)"
   },
@@ -1230,6 +1262,20 @@
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
    "numbers_kept": true
+  },
+  {
+   "from_translation_sha256": "4ad80c6f711a4f7aa0db6c6ef9754972e25f5120ac27c1fa10d9828f3b7a61f8",
+   "date": "2027-01-01",
+   "segments": 4,
+   "delta": [
+    101,
+    105,
+    316,
+    317
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2027-01-01",
+   "english": true
   }
  ],
  "read_segments": [
@@ -1548,6 +1594,8 @@
   "c0a6ffcda2fc",
   "1d719b318d2e",
   "eecb66cf0a5e",
+  "ffa4879f288f",
+  "29926761d1fb",
   "262a1d2c474f",
   "8978d90012d2",
   "ba8fc99313f6",
@@ -1691,6 +1739,26 @@
     "F128",
     "F129",
     "F130"
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "segments": [
+    101,
+    105,
+    316,
+    317
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12920,
+   "tokens_out": 2304,
+   "cost_usd": 0.0244,
+   "verdict": "Only after the fixes below. Both translated citations omit the study period and turn a comparison of how much moved into a comparison of how often coins moved. The surrounding prose also needs to identify what moved and keep coin movement distinct from payments.",
+   "findings": [
+    "F131",
+    "F132",
+    "F133",
+    "F134"
    ]
   }
  ]

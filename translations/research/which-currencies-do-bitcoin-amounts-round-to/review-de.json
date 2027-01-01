@@ -1,8 +1,8 @@
 {
  "page": "/research/which-currencies-do-bitcoin-amounts-round-to/",
  "lang": "de",
- "translation_sha256": "1527a52585eb11602c00a3d2c44ad891872cee8dbf9ac5f46dc28c1e54168fee",
- "source_sha256": "ec6216933d79878d4d11f0b42579389eb160eb599483db702611c2674406564e",
+ "translation_sha256": "59314b7361fc4ead2eb49e5e7a44a10c4a968602128290c8e2f16c553a5ddc5e",
+ "source_sha256": "09ae245348781d501771dafe2d3d987b116bd9062b9413ce968566b9e782c3b3",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -155,6 +155,14 @@
    "problem": "“Damit vereinbar, dass manche Beträge in Dollar festgelegt worden sein könnten” adds a hedge inside the compatibility claim. The English says the finding is consistent with some amounts having been set in dollars; it does not assert that they were.",
    "fix": "„Der Befund ist damit vereinbar, dass manche Beträge in Dollar festgelegt wurden – sei es vom Sender oder von der Software.“",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 107,
+   "problem": "The bracketed translation, “Große Bitcoin-Coins wurden häufiger ausgegeben, zuletzt war der Unterschied aber geringer”, omits “In 2014–25”. The dates appear in the English link text but not in the German rendering, leaving the scope of the finding unstated in German.",
+   "fix": "[2014–25 wurden große Bitcoin-Coins häufiger ausgegeben, zuletzt war der Unterschied aber geringer]",
+   "delta_review": "2027-01-01"
   }
  ],
  "could_not_verify": [
@@ -268,6 +276,19 @@
    ],
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-29",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "1527a52585eb11602c00a3d2c44ad891872cee8dbf9ac5f46dc28c1e54168fee",
+   "date": "2027-01-01",
+   "segments": 3,
+   "delta": [
+    107,
+    380,
+    381
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2027-01-01",
    "english": true
   }
  ],
@@ -651,6 +672,8 @@
   "c0a6ffcda2fc",
   "1d719b318d2e",
   "eecb66cf0a5e",
+  "ffa4879f288f",
+  "103a62089be6",
   "8978d90012d2",
   "ba8fc99313f6",
   "0c905962b7eb",
@@ -763,6 +786,22 @@
    "cost_usd": 0.0125,
    "verdict": "Yes. Segment 103 is faithful enough to publish as part of the labelled German translation.",
    "findings": []
+  },
+  {
+   "date": "2027-01-01",
+   "segments": [
+    107,
+    380,
+    381
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11942,
+   "tokens_out": 814,
+   "cost_usd": 0.016,
+   "verdict": "Only after the fix below. The German rendering of the linked study title omits the period covered by the finding.",
+   "findings": [
+    "F17"
+   ]
   }
  ]
 }

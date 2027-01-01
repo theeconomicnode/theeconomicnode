@@ -1,8 +1,8 @@
 {
  "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
  "lang": "ko",
- "translation_sha256": "1d82520ffc1d47ce3cfd3809867e5f133f5aee1e08e0f6459159b81f07697aec",
- "source_sha256": "eef87cb081dc21c3b6850f4c17e298ccb6cfb3cc1934f586ceb1172a8f0efc42",
+ "translation_sha256": "667d1774bd2212fd6b83bba5df2e9e8b898109ca360f3a2f657ebefcf3aaa444",
+ "source_sha256": "6b5d96b97413d897f445514286b5a9a5a315e5d013cc8fabfd2562eab5f3a72b",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -250,6 +250,22 @@
    "problem": "“채굴자가 블록 공간의 일부를 트랜잭션에 내주지 않는 것” names miners as the actors in a list where the English specifies no actor and none of the possible mechanisms was observed.",
    "fix": "입찰, 블록에 넣을 트랜잭션의 선별, 블록 공간의 일부를 트랜잭션에 내주지 않는 일은 모두 가능한 메커니즘이지만, 어느 것도 관찰되지 않았습니다.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 125,
+   "problem": "In the standalone question, “가장 작은 코인” can read as the smallest cryptocurrency rather than a separate piece of bitcoin with the smallest amount.",
+   "fix": "비트코인에서 금액이 가장 작은 코인은 수수료율이 더 낮은 기간에 더 자주 옮겨질까요?",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F31",
+   "severity": "critical",
+   "segment": 125,
+   "problem": "The English citation changes “2014–25” to “2014~25” instead of preserving the exact title. The Korean title replaces the date range with “이 기간,” which can point back to the low-fee periods in the preceding question, and “더 많이 지출” can suggest a greater amount of bitcoin rather than more frequent spending.",
+   "fix": "<span class=\"muted\">관련 연구: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25년에는 비트코인에서 금액이 큰 코인이 더 자주 지출되었지만, 최근에는 그 차이가 줄었습니다].</span>",
+   "delta_review": "2027-01-01"
   }
  ],
  "could_not_verify": [
@@ -305,7 +321,7 @@
    "date": "2026-12-27",
    "segments": 1,
    "delta": [
-    127
+    128
    ],
    "reason": "Email promise line reworded (founder pick Dec 27)"
   },
@@ -396,14 +412,27 @@
     38,
     119,
     120,
-    124,
-    125,
-    230,
-    239,
-    249
+    126,
+    231,
+    240,
+    250
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
    "numbers_kept": true
+  },
+  {
+   "from_translation_sha256": "1d82520ffc1d47ce3cfd3809867e5f133f5aee1e08e0f6459159b81f07697aec",
+   "date": "2027-01-01",
+   "segments": 4,
+   "delta": [
+    121,
+    125,
+    294,
+    295
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2027-01-01",
+   "english": true
   }
  ],
  "read_segments": [
@@ -527,10 +556,11 @@
   "88f7a1cd370d",
   "5f29111e08b6",
   "e2a3897e718d",
+  "ba2e061c78a2",
   "b2d3eb65ba78",
   "3aef9222b8ad",
   "735c940c9230",
-  "815ad54d75e6",
+  "9a410f90c2c9",
   "46b34ce6496d",
   "12ea22ec1154",
   "b8cd7e89cf20",
@@ -699,6 +729,8 @@
   "c0a6ffcda2fc",
   "1d719b318d2e",
   "eecb66cf0a5e",
+  "ffa4879f288f",
+  "29926761d1fb",
   "262a1d2c474f",
   "8978d90012d2",
   "ba8fc99313f6",
@@ -829,6 +861,24 @@
     "F27",
     "F28",
     "F29"
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "segments": [
+    121,
+    125,
+    294,
+    295
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13649,
+   "tokens_out": 1414,
+   "cost_usd": 0.0207,
+   "verdict": "Only after the fixes below. Segment 125 loses the cited study’s date range in Korean and leaves unclear what makes a coin small or large.",
+   "findings": [
+    "F30",
+    "F31"
    ]
   }
  ]

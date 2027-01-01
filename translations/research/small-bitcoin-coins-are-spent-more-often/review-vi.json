@@ -1,8 +1,8 @@
 {
  "page": "/research/small-bitcoin-coins-are-spent-more-often/",
  "lang": "vi",
- "translation_sha256": "b9daa7b03f34480821146f6079f9ef163105971df340841e4cbf60d03d91a9e7",
- "source_sha256": "f80c120d55de9b5926275ac73f36799f067de24bfd3162ee9824cdb45d0c778d",
+ "translation_sha256": "5e65d0b899c8182470c3d6b8d34b47d21eaac7990afcb10a6fe09d833da70902",
+ "source_sha256": "97317572f000b2d357abc12fb265f6f76c2bf4fa3a9a3c56fda9a2e096cdfb40",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -286,6 +286,22 @@
    "problem": "The opening “Lượng bitcoin ... được chi tiêu ... ít hơn” can be read as an absolute-volume finding. The caption also introduces “giai đoạn cơ sở” before saying what period it means and drops the plain-language label for the first comparison.",
    "fix": "<b>Tỷ lệ chi tiêu tính trên lượng bitcoin đã có sẵn thấp hơn trong giai đoạn 2023–25 so với giai đoạn 2016–17.</b> Nếu giữ nguyên tần suất chi tiêu ở từng độ tuổi, riêng thay đổi về cơ cấu độ tuổi của các coin sẽ giải thích khoảng một nửa mức giảm (khoảng ước lượng từ 39% đến 96%). Đường màu cam là kết quả quan sát được. Đường xám đứt nét là phép so sánh thứ nhất, chỉ xét thay đổi về cơ cấu độ tuổi: mức chi tiêu dự tính theo cơ cấu độ tuổi thực tế nếu các coin ở từng độ tuổi được chi tiêu với tần suất như trong giai đoạn 2013–16. Đường xám nhạt là phép so sánh thứ hai, giữ nguyên cơ cấu độ tuổi: cơ cấu độ tuổi của các coin vẫn như trong giai đoạn 2013–16, còn mức chi tiêu ở từng độ tuổi có thể thay đổi. Vùng tô bóng: hai giai đoạn chúng tôi đã so sánh. Chấm rỗng: dữ liệu năm 2026 chỉ đến ngày 11 tháng 12, chưa đủ cả năm.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F34",
+   "severity": "critical",
+   "segment": 101,
+   "problem": "The bracketed title omits “In 2014–25,” and “được chi tiêu thường xuyên hơn” changes the measure from the share of value moved to the frequency of coin movements. That also blurs the distinction between the two studies in the next sentence.",
+   "fix": "Replace only the bracketed title with: [Trong giai đoạn 2014–25, tỷ lệ giá trị được chi tiêu cao hơn ở các coin chứa nhiều bitcoin, nhưng gần đây chênh lệch đã thu hẹp]",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F35",
+   "severity": "critical",
+   "segment": 105,
+   "problem": "The bracketed title omits “In 2014–25,” and “được chi tiêu thường xuyên hơn” makes the linked study sound as though it measured the same frequency that the question contrasts with how much bitcoin moved.",
+   "fix": "Replace only the bracketed title with: [Trong giai đoạn 2014–25, tỷ lệ giá trị được chi tiêu cao hơn ở các coin chứa nhiều bitcoin, nhưng gần đây chênh lệch đã thu hẹp]",
+   "delta_review": "2027-01-01"
   }
  ],
  "could_not_verify": [
@@ -431,6 +447,20 @@
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
    "numbers_kept": true
+  },
+  {
+   "from_translation_sha256": "b9daa7b03f34480821146f6079f9ef163105971df340841e4cbf60d03d91a9e7",
+   "date": "2027-01-01",
+   "segments": 4,
+   "delta": [
+    101,
+    105,
+    316,
+    317
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2027-01-01",
+   "english": true
   }
  ],
  "read_segments": [
@@ -749,6 +779,8 @@
   "c0a6ffcda2fc",
   "1d719b318d2e",
   "eecb66cf0a5e",
+  "ffa4879f288f",
+  "29926761d1fb",
   "262a1d2c474f",
   "8978d90012d2",
   "ba8fc99313f6",
@@ -881,6 +913,24 @@
     "F31",
     "F32",
     "F33"
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "segments": [
+    101,
+    105,
+    316,
+    317
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12954,
+   "tokens_out": 1730,
+   "cost_usd": 0.0216,
+   "verdict": "Only after the fixes below. Both Vietnamese citations omit the study period and turn a finding about the share of bitcoin value moved into a finding about how often coins moved.",
+   "findings": [
+    "F34",
+    "F35"
    ]
   }
  ]

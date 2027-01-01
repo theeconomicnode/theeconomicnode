@@ -84,3 +84,11 @@ Publish as a labelled translation only after the fixes below. The main issues ar
   Proposed fix: ビットコインの使用頻度を、コインの金額区分別・年別に示したヒートマップです。行は 2014 年から 2025 年までの各年と 2026 年（12 月 8 日まで）、列はコインの金額区分です。色が濃いほど、その区分にあったビットコインの量に対して、使われたビットコインの量が多かったことを示します。最高額の区分（100 ビットコイン以上）は過半数の年で最も色が濃く、2022 年には使われた量がその区分にあった量の 106.8 倍に達し、ピークとなりました。
 - **F27** (major, segment 383): In 「ビットコインの大きなコインは…2023–25年には大きく減りました」, the subject of 「減りました」 can be read as the coins themselves. The English says that their frequency of use fell.  
   Proposed fix: ビットコインの高額コインは2020–22年にはより頻繁に使われましたが、2023–25年にはその頻度が大幅に下がりました
+
+## Minimal-diff review, 2027-01-01
+
+Segments [435, 436] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segments 435 and 436 are faithful to the English and can be published as part of the labelled translation.
+
+None.

@@ -1,8 +1,8 @@
 {
  "page": "/research/which-currencies-do-bitcoin-amounts-round-to/",
  "lang": "zh-Hans",
- "translation_sha256": "4bbe644e2b907562ed6c4709876b43cca223947a3c7bbab940b8a6b614bcd416",
- "source_sha256": "ec6216933d79878d4d11f0b42579389eb160eb599483db702611c2674406564e",
+ "translation_sha256": "97808f4c66840873518a4d06a869599e8afd5f0eb2d21c2f8ec9500694574490",
+ "source_sha256": "09ae245348781d501771dafe2d3d987b116bd9062b9413ce968566b9e782c3b3",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -249,6 +249,14 @@
    "problem": "“用哪种货币来表示金额” can mean which currency an amount is displayed in after conversion. “Which money people count in” asks which monetary unit people use to work out amounts, as the earlier discussion of the unit of account does.",
    "fix": "人们用哪种货币单位来计算金额，是货币经济学的核心问题之一，也就是记账单位问题。",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F30",
+   "severity": "critical",
+   "segment": 107,
+   "problem": "The Chinese title «比特币中金额较大的币更常被花费，但近来差距缩小了» omits «In 2014–25». The years are present in the English link text, but the Chinese title leaves the finding’s time span unstated.",
+   "fix": "[2014–25 年间，比特币中金额较大的币更常被花费，但近来差距缩小了]",
+   "delta_review": "2027-01-01"
   }
  ],
  "could_not_verify": [],
@@ -380,6 +388,19 @@
    ],
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-29",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "4bbe644e2b907562ed6c4709876b43cca223947a3c7bbab940b8a6b614bcd416",
+   "date": "2027-01-01",
+   "segments": 3,
+   "delta": [
+    107,
+    380,
+    381
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2027-01-01",
    "english": true
   }
  ],
@@ -763,6 +784,8 @@
   "c0a6ffcda2fc",
   "1d719b318d2e",
   "eecb66cf0a5e",
+  "ffa4879f288f",
+  "103a62089be6",
   "8978d90012d2",
   "ba8fc99313f6",
   "0c905962b7eb",
@@ -878,6 +901,22 @@
    "cost_usd": 0.0131,
    "verdict": "Yes. Segment 103 is faithful enough to publish as a labelled translation.",
    "findings": []
+  },
+  {
+   "date": "2027-01-01",
+   "segments": [
+    107,
+    380,
+    381
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12004,
+   "tokens_out": 1113,
+   "cost_usd": 0.0176,
+   "verdict": "Only after the fix below. The Chinese title in segment 107 omits the period covered by the finding. Segments 380 and 381 have no critical or major issues.",
+   "findings": [
+    "F30"
+   ]
   }
  ]
 }

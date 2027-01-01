@@ -208,3 +208,12 @@ Segments [103] only; the rest of the page keeps the review above. gpt-6.2-sol (O
 Yes. Segment 103 is faithful enough to publish as a labelled translation.
 
 None.
+
+## Minimal-diff review, 2027-01-01
+
+Segments [107, 380, 381] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. The Turkish title in segment 107 omits the period covered by the cited finding. Segments 380 and 381 have no critical or major issues.
+
+- **F90** (critical, segment 107): The bracketed Turkish title, “Büyük Bitcoin coin'leri daha sık harcandı, ancak son dönemde fark azaldı”, omits “In 2014–25”. The dates remain in the English link text, but the Turkish title does not state which period the finding covers.  
+  Proposed fix: Replace the bracketed translation with “[2014–25 döneminde yüksek tutarlı bitcoin coin'leri daha sık harcandı, ancak son dönemde fark azaldı]”. Leave the English title and link unchanged.
