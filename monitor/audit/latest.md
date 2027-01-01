@@ -1,10 +1,10 @@
-# Daily audit, 2026-12-31
+# Daily audit, 2027-01-01
 
-**Result: 116 problem(s)** (run 2026-12-31T18:15Z)
+**Result: 26 problem(s)** (run 2027-01-01T10:54Z)
 
 ## Workflows failing on main: problem
-- Open escalation for 0 day(s): "Merge Zenodo DOIs from branch zenodo/doi-52851398206" (issue 1557, https://github.com/theeconomicnode/theeconomicnode/issues/1557)
-- Open escalation for 0 day(s): "Merge Zenodo DOIs from branch zenodo/doi-52814707822" (issue 1550, https://github.com/theeconomicnode/theeconomicnode/issues/1550)
+- Open escalation for 1 day(s): "Merge Zenodo DOIs from branch zenodo/doi-52851398206" (issue 1557, https://github.com/theeconomicnode/theeconomicnode/issues/1557)
+- Open escalation for 1 day(s): "Merge Zenodo DOIs from branch zenodo/doi-52814707822" (issue 1550, https://github.com/theeconomicnode/theeconomicnode/issues/1550)
 - Open escalation for 1 day(s): "Merge Zenodo DOIs from branch zenodo/doi-52741402116" (issue 1539, https://github.com/theeconomicnode/theeconomicnode/issues/1539)
 - Open escalation for 1 day(s): "Merge Zenodo DOIs from branch zenodo/doi-52740919507" (issue 1538, https://github.com/theeconomicnode/theeconomicnode/issues/1538)
 - Open escalation for 1 day(s): "Merge Zenodo DOIs from branch zenodo/doi-52737103131" (issue 1533, https://github.com/theeconomicnode/theeconomicnode/issues/1533)
@@ -44,97 +44,7 @@
 
 ## DOIs on published studies: ok
 
-## Translations: problem
-- Translation not on the site: /es/data/ (incomplete (52 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /pt/data/ (incomplete (52 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /zh/data/ (incomplete (52 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /ja/data/ (incomplete (52 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /ko/data/ (incomplete (52 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /tr/data/ (incomplete (52 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /vi/data/ (incomplete (52 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /hi/data/ (incomplete (52 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /id/data/ (incomplete (52 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /de/data/ (incomplete (52 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /es/glossary/ (incomplete (31 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /pt/glossary/ (incomplete (31 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /zh/glossary/ (incomplete (31 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /ja/glossary/ (incomplete (31 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /ko/glossary/ (incomplete (31 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /tr/glossary/ (incomplete (31 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /vi/glossary/ (incomplete (31 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /hi/glossary/ (incomplete (31 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /id/glossary/ (incomplete (31 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /de/glossary/ (incomplete (31 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /es/media-kit/ (incomplete (23 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /pt/media-kit/ (incomplete (23 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /zh/media-kit/ (incomplete (23 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /ja/media-kit/ (incomplete (23 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /ko/media-kit/ (incomplete (23 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /tr/media-kit/ (incomplete (23 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /vi/media-kit/ (incomplete (23 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /hi/media-kit/ (incomplete (23 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /id/media-kit/ (incomplete (23 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /de/media-kit/ (incomplete (23 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /es/methods/measures/ (incomplete (23 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /pt/methods/measures/ (incomplete (23 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /zh/methods/measures/ (incomplete (23 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /ja/methods/measures/ (incomplete (23 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /ko/methods/measures/ (incomplete (23 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /tr/methods/measures/ (incomplete (23 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /vi/methods/measures/ (incomplete (23 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /hi/methods/measures/ (incomplete (23 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /id/methods/measures/ (incomplete (23 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /de/methods/measures/ (incomplete (23 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /es/methods/timestamps/ (incomplete (8 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /pt/methods/timestamps/ (incomplete (8 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /zh/methods/timestamps/ (incomplete (8 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /ja/methods/timestamps/ (incomplete (8 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /ko/methods/timestamps/ (incomplete (8 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /tr/methods/timestamps/ (incomplete (8 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /vi/methods/timestamps/ (incomplete (8 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /hi/methods/timestamps/ (incomplete (8 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /id/methods/timestamps/ (incomplete (8 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /de/methods/timestamps/ (incomplete (8 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /es/podcast/ (incomplete (1 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /pt/podcast/ (incomplete (1 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /zh/podcast/ (incomplete (1 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /ja/podcast/ (incomplete (1 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /ko/podcast/ (incomplete (1 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /tr/podcast/ (incomplete (1 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /vi/podcast/ (incomplete (1 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /hi/podcast/ (incomplete (1 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /id/podcast/ (incomplete (1 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /de/podcast/ (incomplete (1 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /es/questions/ (incomplete (4 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /pt/questions/ (incomplete (4 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /zh/questions/ (incomplete (4 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /ja/questions/ (incomplete (4 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /ko/questions/ (incomplete (4 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /tr/questions/ (incomplete (4 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /vi/questions/ (incomplete (4 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /hi/questions/ (incomplete (4 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /id/questions/ (incomplete (4 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /de/questions/ (incomplete (4 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /es/reading-paths/ (incomplete (4 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /pt/reading-paths/ (incomplete (4 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /zh/reading-paths/ (incomplete (4 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /ja/reading-paths/ (incomplete (4 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /ko/reading-paths/ (incomplete (4 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /tr/reading-paths/ (incomplete (4 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /vi/reading-paths/ (incomplete (4 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /hi/reading-paths/ (incomplete (4 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /id/reading-paths/ (incomplete (4 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /de/reading-paths/ (incomplete (4 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /es/work-with-us/sample-standard/ (incomplete (2 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /pt/work-with-us/sample-standard/ (incomplete (2 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /zh/work-with-us/sample-standard/ (incomplete (2 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /ja/work-with-us/sample-standard/ (incomplete (2 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /ko/work-with-us/sample-standard/ (incomplete (2 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /tr/work-with-us/sample-standard/ (incomplete (2 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /vi/work-with-us/sample-standard/ (incomplete (2 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /hi/work-with-us/sample-standard/ (incomplete (2 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /id/work-with-us/sample-standard/ (incomplete (2 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
-- Translation not on the site: /de/work-with-us/sample-standard/ (incomplete (2 issues; run tools/translate/translate.py check)); fine for a day while reviews run, a problem if it lasts
+## Translations: ok
 
 ## Notable mentions (weekly mention check): ok
 
