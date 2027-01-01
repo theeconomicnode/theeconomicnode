@@ -40,6 +40,7 @@ import argparse, datetime as dt, json, os, re, shutil, sys, tomllib
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import postqueue as q  # noqa: E402
+import hooks as H  # noqa: E402
 
 BANK = os.path.join(q.ROOT, 'distribution', 'bank')
 TYPES = {   # founder's content types -> post angle label
@@ -257,6 +258,16 @@ def stamp(path):
 def card_values(spec):
     vals = [str(v) for s in spec.get('series', []) for v in s.get('values', [])]
     return ' '.join(vals + [str(x) for x in spec.get('x', [])] + [spec.get('title', ''), spec.get('subtitle', ''), spec.get('note', '')])
+
+
+def opening_variety_warnings(b):
+    """Warning: a bank whose queueable posts all open in the same form teaches the weekly report nothing and settles on one formula
+    (distribution/LEARNINGS.md, "keep exploring"). Four or more posts need at least two forms (hooks.py). Presentation only."""
+    kinds = [H.opening_kind(p.get('text', '')) for p in b.get('post', []) if p.get('type') not in NOT_STANDALONE]
+    if len(kinds) >= 4 and len(set(kinds)) == 1:
+        return [f'{b.get("slug", "")}: all {len(kinds)} supporting posts open as a "{kinds[0]}"; vary at least one opening form '
+                '(an accurate comparison, an expectation and its turn, a plain finding) so the weekly report can compare them (LEARNINGS.md)']
+    return []
 
 
 def chart_warnings(b):
@@ -530,10 +541,12 @@ def write_post(b, p, when, slot, launch, at=None):
     L = [f'# From the content bank distribution/bank/{slug}.toml ({p["type"]}, {p["priority"]}, {p["status"]}). PLAYBOOK.md section 7d.',
          f'id = "{pid}"', 'kind = "study"', f'scheduled = {q.ny_stamp(when, at or POST_TIME)}',
          f'platforms = {json.dumps(platforms)}', f'source = "{url}"', '', '[labels]', 'format = "single"',
-         f'hook = "{"number" if numbers(p["text"]) else "question" if "?" in p["text"] else "finding"}"',
+         f'hook = "{H.opening_kind(p["text"])}"',   # the FIRST sentence's form (hooks.py), not "a number anywhere"
          f'angle = "{TYPES[p["type"]]}"', f'slot = "{slot}"', f'visual = "{"chart" if img else "none"}"', 'link_position = "last"']
     if p.get('reshare_of'):
         L.append(f'reshare_of = "{p["reshare_of"]}"')
+    if p.get('experiment') and p.get('arm'):     # a named presentation test (PLAYBOOK 13): the arms share claims, only form differs
+        L += [f'experiment = "{p["experiment"]}"', f'arm = "{p["arm"]}"']
     L += P.claim_lines([(None, c['claim'], c['support']) for c in p['claims']])
     L += ['', '[[parts]]', f'text = {P.toml_str(p["text"].strip())}']
     if img:
@@ -662,7 +675,7 @@ def main(argv):
         errs, warns = [e for b in banks for e in check(b)], []
         for b in banks:
             e, w = check_rules(b)
-            errs += e; warns += w + chart_warnings(b)
+            errs += e; warns += w + chart_warnings(b) + opening_variety_warnings(b)
         for e in errs:
             print('ERROR', e)
         for w in warns:
