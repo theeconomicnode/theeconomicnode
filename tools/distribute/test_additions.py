@@ -715,6 +715,15 @@ class ReachScorecard(unittest.TestCase):
         self.assertIn('| x | after | 1 (too few) | 3 | 100 | 3.0% |', text)
         self.assertIn('Not connected', text)
 
+    def test_visits_by_post_section(self):
+        import metrics
+        visits = {'this': {'Bluesky': 2}, 'prev': {}, 'campaigns': {'post-a': 3, 'post-b': 1}}
+        text = '\n'.join(metrics.scorecard([self.rec(20, likes=3, impressions=100)], visits))
+        self.assertIn('| post-a | 3 |', text)
+        self.assertLess(text.index('| post-a | 3 |'), text.index('| post-b | 1 |'))
+        none = '\n'.join(metrics.scorecard([self.rec(20, likes=3, impressions=100)], {'this': {}, 'prev': {}}))
+        self.assertIn('No campaign-tagged visits', none)
+
 
 class HookShortTests(unittest.TestCase):
     """Video/audio audit Dec 20, 2026 (rules 1 to 4): a study with a published hook gets comparison-first Shorts, 40 s at most,
