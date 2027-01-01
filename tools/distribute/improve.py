@@ -19,10 +19,10 @@ MIN_GROUP = 8
 RATIO = 1.5          # best group's median must be at least this many times the worst's
 MIN_BEST = 2         # ... and at least this many interactions, so 0.5 vs 0.2 is never a finding
 ALPHA = 0.05         # shared across the comparisons made in one run (Bonferroni), so a lucky split is rare
-DIMENSIONS = ('format', 'hook', 'visual', 'angle', 'link_position', 'kind', 'daypart', 'weekday')
+DIMENSIONS = ('format', 'opening', 'visual', 'angle', 'link_position', 'kind', 'daypart', 'weekday')
 SUGGEST = {
     'format': 'use {best} more often on {pl} and {worst} less',
-    'hook': 'open with a {best} on {pl}',
+    'opening': 'on {pl}, open with the "{best}" form more often than "{worst}" (presentation only; the claim and its strength do not change)',
     'visual': 'on {pl}, prefer posts with {best} over {worst}',
     'angle': 'give {pl} more {best} posts and fewer {worst}',
     'link_position': 'on {pl}, put the link {best}',
@@ -38,6 +38,8 @@ def interactions(c):
 
 def group_labels(labels):
     """[(label, value)]. An arm means something only inside its own experiment, so the two are one group."""
+    # "hook" is the pre-January-2027 label (a figure anywhere in the text counted as a number hook). It stays visible in the report's
+    # label table but is never compared or recommended on: "opening" (hooks.py, from the first sentence) replaces it.
     out = [(k, v) for k, v in labels.items() if k not in ('experiment', 'arm')]
     if labels.get('experiment') and labels.get('arm'):
         out.append((f'experiment {labels["experiment"]}', labels['arm']))

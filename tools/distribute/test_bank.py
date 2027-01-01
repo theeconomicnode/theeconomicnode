@@ -223,3 +223,19 @@ class ChartWarningTests(unittest.TestCase):
     def test_page_only_warns(self):
         W = self.run_w('a.svg', self.BARS, page_only=True)
         self.assertEqual(len(W), 1); self.assertIn('page_only', W[0])
+
+
+class OpeningHookTests(unittest.TestCase):
+    """hooks.opening_kind reads the FIRST sentence (audit of the creative learning loop, Jan 1 2027)."""
+    def test_number_later_is_not_a_number_hook(self):
+        import hooks
+        t = 'With cash, small notes get spent and big ones get saved. Bitcoin did not work that way: 62% of small coins moved.'
+        self.assertEqual(hooks.opening_kind(t), 'comparison')
+        self.assertEqual(hooks.opening_kind('Small coins move more often. In 2025, 62% of them moved.'), 'finding')
+
+    def test_forms(self):
+        import hooks
+        self.assertEqual(hooks.opening_kind('Did anyone price in bitcoin? We counted.'), 'question')
+        self.assertEqual(hooks.opening_kind('You would expect big coins to move slowly. They did not.'), 'expectation')
+        self.assertEqual(hooks.opening_kind('Fees took 12% of small payments in 2025.'), 'number')
+        self.assertEqual(hooks.opening_kind(''), 'finding')
