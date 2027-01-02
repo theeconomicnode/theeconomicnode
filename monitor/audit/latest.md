@@ -1,6 +1,6 @@
-# Daily audit, 2027-01-01
+# Daily audit, 2027-01-02
 
-**Result: 22 problem(s)** (run 2027-01-01T18:34Z)
+**Result: 23 problem(s)** (run 2027-01-02T10:56Z)
 
 ## Workflows failing on main: ok
 
@@ -9,15 +9,16 @@
 ## Posts and releases, next 7 days: problem
 - Tue Jan 05: no social post and no release queued
 - Wed Jan 06: no social post and no release queued
+- Fri Jan 08: no social post and no release queued
 
 ## Posts held past their slot: ok
 
 ## Posts accepted but not delivered: ok
 
 ## Independent archive copies: problem
-- No Internet Archive copy yet: https://theeconomicnode.com/data/does-anyone-price-in-bitcoin/v1/does-anyone-price-in-bitcoin-v1.6.zip
 - No Internet Archive copy yet: https://theeconomicnode.com/data/small-bitcoin-coins-are-spent-more-often/v2/small-bitcoin-coins-are-spent-more-often-v2.5.zip
 - No Internet Archive copy yet: https://theeconomicnode.com/data/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/v1/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-v1.4.zip
+- No Internet Archive copy yet: https://theeconomicnode.com/data/no-sign-of-miners-gaming-bitcoins-difficulty-clock/v1/no-sign-of-miners-gaming-bitcoins-difficulty-clock-v1.2.zip
 - No Internet Archive copy yet: https://theeconomicnode.com/data/which-currencies-do-bitcoin-amounts-round-to/v1/which-currencies-do-bitcoin-amounts-round-to-v1.2.zip
 - No Internet Archive copy yet: https://theeconomicnode.com/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/
 - No Internet Archive copy yet: https://theeconomicnode.com/data/bitcoin-fees-weigh-most-on-small-transactions/v1/bitcoin-fees-weigh-most-on-small-transactions-v1.3.zip
