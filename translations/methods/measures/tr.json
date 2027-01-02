@@ -1029,6 +1029,121 @@
   },
   {
    "kind": "text",
+   "en": "Old-format change share",
+   "tr": "Eski biçimli para üstü payı"
+  },
+  {
+   "kind": "text",
+   "en": "<code>old-format-change-share</code> · version 1, December 31, 2026 · percent",
+   "tr": "<code>old-format-change-share</code> · sürüm 1, 31 Aralık 2026 · yüzde"
+  },
+  {
+   "kind": "text",
+   "en": "In two-output transactions whose inputs all spend legacy single-key (P2PKH) outputs, with change inferred as the single non-round output when exactly one output is an exact multiple of 100,000 sats and at least 100,000: the share of inferred change outputs that are P2PKH, pooled over the weeks of a period.",
+   "tr": "Eski tek anahtarlı (P2PKH) çıktıları harcayan girdilerden oluşan iki çıktılı işlemlerde, çıktılardan yalnızca biri 100.000 sats'ın tam katı ve en az 100.000 sats olduğunda yuvarlak olmayan tek çıktı para üstü olarak çıkarsanır: çıkarsanan para üstü çıktılarının P2PKH olanlarının payı, bir dönemin haftaları birleştirilerek hesaplanır."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> share = sum over weeks of (P2PKH inferred change outputs) / sum over weeks of (inferred change outputs)",
+   "tr": "<b>Formül:</b> share = sum over weeks of (P2PKH inferred change outputs) / sum over weeks of (inferred change outputs)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Inferred change outputs in R-identified leg2 transactions",
+   "tr": "<b>Payda:</b> R ile belirlenen leg2 işlemlerindeki çıkarsanan para üstü çıktıları"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Weekly and by ISO year, 2016-W01 to 2017-W39, 2019-W02 to 2020-W52 and 2023-W01 to 2026-W48, every non-coinbase transaction outside the 1-in-100 discovery sample.",
+   "tr": "<b>Kapsam:</b> Haftalık ve ISO yılına göre; 2016-W01 ile 2017-W39, 2019-W02 ile 2020-W52 ve 2023-W01 ile 2026-W48 arası; 1/100’lük keşif örnekleminin dışında kalan her coinbase dışı işlem."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Change is inferred, not observed; covers 6 to 10% of such transactions in 2019-26 and about a quarter in 2016-17; repeated cross-sections, no wallet followed; P2PKH versus non-P2PKH, not SegWit adoption.",
+   "tr": "<b>Sınırlılıklar:</b> Para üstü gözlenmez, çıkarsanır; bu tür işlemlerin 2019–26'da %6 ila 10'unu, 2016–17'de yaklaşık dörtte birini kapsar; tekrarlanan kesitlerdir, hiçbir cüzdan izlenmez; P2PKH ile P2PKH olmayan karşılaştırılır, SegWit benimsenmesi değildir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>Bilinen hassasiyetler:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "R10: 10,000-sat round rule",
+   "tr": "R10: 10.000 sats'lık yuvarlak kural"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a>",
+   "tr": "<b>Tanıtan:</b> <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a> [Eski tarz Bitcoin işlemleri yeni biçime mi geçti, yoksa yalnızca azaldı mı?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a>",
+   "tr": "Kullanıldığı yer: <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a> [Eski tarz Bitcoin işlemleri yeni biçime mi geçti, yoksa yalnızca azaldı mı?]"
+  },
+  {
+   "kind": "text",
+   "en": "Old-format population ratio",
+   "tr": "Eski biçimli işlem kitlesi oranı"
+  },
+  {
+   "kind": "text",
+   "en": "<code>old-format-population-ratio</code> · version 1, December 31, 2026 · ratio",
+   "tr": "<code>old-format-population-ratio</code> · sürüm 1, 31 Aralık 2026 · oran"
+  },
+  {
+   "kind": "text",
+   "en": "Mean weekly count of two-output transactions spending only legacy single-key (P2PKH) inputs with an inferred change output (round-amount rule) in 2023-W01 to 2025-W52, divided by the same mean weekly count in 2019-W02 to 2020-W52.",
+   "tr": "2023-W01 ile 2025-W52 arasında, yalnızca eski tek anahtarlı (P2PKH) girdileri harcayan ve çıkarsanan bir para üstü çıktısı bulunan (yuvarlak tutar kuralı) iki çıktılı işlemlerin haftalık ortalama sayısı, 2019-W02 ile 2020-W52 arasındaki aynı haftalık ortalama sayıya bölünür."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> ratio = (count 2023-W01..2025-W52 / 156 weeks) / (count 2019-W02..2020-W52 / 103 weeks)",
+   "tr": "<b>Formül:</b> ratio = (count 2023-W01..2025-W52 / 156 weeks) / (count 2019-W02..2020-W52 / 103 weeks)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Mean weekly count in 2019-W02 to 2020-W52",
+   "tr": "<b>Payda:</b> 2019-W02 ile 2020-W52 arasındaki haftalık ortalama sayı"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> 2019-W02 to 2020-W52 against 2023-W01 to 2025-W52, every non-coinbase transaction outside the 1-in-100 discovery sample.",
+   "tr": "<b>Kapsam:</b> 2019-W02 ile 2020-W52, 2023-W01 ile 2025-W52 ile karşılaştırılır; 1/100’lük keşif örnekleminin dışında kalan her coinbase dışı işlem."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> A ratio of weekly rates, not of users or wallets; counts move with demand, batching, fees and the mix of activity; context ratios for all leg2 (0.130) and any legacy input (0.155) are reported beside it.",
+   "tr": "<b>Sınırlılıklar:</b> Haftalık oranların oranıdır, kullanıcıların ya da cüzdanların değil; sayılar talep, toplu işlem, ücretler ve etkinliğin karışımıyla değişir; tüm leg2 işlemleri (0,130) ve herhangi bir eski girdili işlemler (0,155) için bağlam oranları yanında bildirilir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>Alternatif tanımlar:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "all leg2 transactions",
+   "tr": "tüm leg2 işlemleri"
+  },
+  {
+   "kind": "text",
+   "en": "transactions with any legacy input",
+   "tr": "herhangi bir eski girdili işlem"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a>",
+   "tr": "<b>Tanıtan:</b> <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a> [Eski tarz Bitcoin işlemleri yeni biçime mi geçti, yoksa yalnızca azaldı mı?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a>",
+   "tr": "Kullanıldığı yer: <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a> [Eski tarz Bitcoin işlemleri yeni biçime mi geçti, yoksa yalnızca azaldı mı?]"
+  },
+  {
+   "kind": "text",
    "en": "Six-confirmation bunching (W)",
    "tr": "Altı onay yığılması (W)"
   },

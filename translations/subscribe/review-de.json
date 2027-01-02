@@ -1,8 +1,8 @@
 {
  "page": "/subscribe/",
  "lang": "de",
- "translation_sha256": "c1fe5649520146fb4d694081e0eade1c60a67d86d503347f38e87f1d48b43270",
- "source_sha256": "9bdd56f62cfaa1aa61bdc90f9e48343a72489c2de9ac96cc8343bcd7277af9ed",
+ "translation_sha256": "7d86f9fff4d6cf6cd39724dd11c43f612ad82a45c7ebe1a7f740462a73293333",
+ "source_sha256": "2c297a6344beb235a2cc377616933704f728f98c788a19eeb5b1e31a4cf0128c",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -44,12 +44,78 @@
    "problem": "“Nach ihrem veröffentlichten Text” can suggest a narration based on the published text rather than a reading of the text itself.",
    "fix": "Eine KI-generierte Stimme liest den veröffentlichten Wortlaut jeder Studie vor. <a href=\"/podcast/\">Über den Podcast</a>.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Keine Kursprognosen” rules out price forecasts, but “price views” includes other assessments of the price. It also omits the promise never to send trading signals.",
+   "fix": "Wir verschicken weder Einschätzungen zum Bitcoin-Kurs noch Handelssignale.",
+   "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “ausgegeben wird” lacks the required first-use gloss. Readers could take it to mean that the newsletter measures purchases rather than movements of bitcoin.",
+   "fix": "jeden Montag eine kurze E-Mail dazu, wie Bitcoin ausgegeben wird (also weiterbewegt wird, nicht unbedingt als Zahlung) und was Gebühren kosten.",
+   "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Erkenntnis für Erkenntnis” reads as one insight at a time rather than one research finding at a time. The fixed term for a research finding is “Befund”.",
+   "fix": "Geld durch Bitcoin verstehen, Befund für Befund.",
+   "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“seltener ausgegeben” makes frequency the measure, but “spent less” does not specify whether the comparison concerns frequency or how much bitcoin was moved. The first use of “ausgegeben” in the body also needs the movement gloss so that readers do not infer purchases.",
+   "fix": "etwa ob Bitcoin weniger ausgegeben wird als früher (mit „ausgegeben“ ist gemeint, dass Bitcoin weiterbewegt wird, nicht unbedingt als Zahlung).",
+   "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Keine Kursprognosen” rules out only price forecasts, not price views more broadly, and omits the commitment never to send trading signals.",
+   "fix": "Wir verschicken weder Kurseinschätzungen noch Handelssignale.",
+   "delta_review": "2026-12-31"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“wie bitcoin ausgegeben wird” leaves “ausgegeben” unexplained at first use. In a standalone description, readers may take it to mean payments rather than movements on the blockchain.",
+   "fix": "Kostenloser Newsletter zur Bitcoin-Ökonomie: jeden Montag eine kurze E-Mail dazu, wie Bitcoin ausgegeben wird (also auf der Blockchain bewegt wird, nicht unbedingt als Zahlung) und wie hoch die Gebühren sind.",
+   "delta_review": "2026-12-31"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“seltener ausgegeben” specifically means “spent less often.” The English “spent less” does not specify frequency rather than amount or overall extent.",
+   "fix": "etwa ob Bitcoin in geringerem Umfang ausgegeben wird als früher.",
+   "delta_review": "2026-12-31"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“Jede Studie, eine KI-generierte Stimme liest den veröffentlichten Wortlaut jeder Studie vor” begins with a dangling “Jede Studie” and then restarts the sentence, making the German read like a broken fragment.",
+   "fix": "Jede Studie wird in ihrer veröffentlichten Fassung von einer KI-generierten Stimme vorgelesen. <a href=\"/podcast/\">Über den Podcast</a>.",
+   "delta_review": "2026-12-31"
   }
  ],
  "could_not_verify": [],
  "responses": {
   "F1": "rejected: \"die maßgebliche\" is the site-wide German wording for the authoritative English version (also in the language notice); meaning preserved",
-  "F2": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
+  "F2": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F3": "rejected: the page description is 155 of 160 characters; adding price views and trading signals to the tail pushes it past the limit",
+  "F7": "rejected: repeat of F3; the page description is 155 of 160 characters, so adding price views and trading signals would break the limit"
  },
  "carried_over": [
   {
@@ -82,14 +148,27 @@
     17
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
-   "numbers_kept": true
+   "numbers_kept": true,
+   "delta_reviewed": "2026-12-31"
+  },
+  {
+   "from_translation_sha256": "c1fe5649520146fb4d694081e0eade1c60a67d86d503347f38e87f1d48b43270",
+   "date": "2026-12-30",
+   "segments": 2,
+   "delta": [
+    2,
+    4
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-30",
+   "english": true
   }
  ],
  "read_segments": [
   "91b8f82c6601",
-  "2c32176905e2",
+  "d8015d0a4ac5",
   "cea162f76947",
-  "1304970af072",
+  "0fd15a694efa",
   "bfc1e9f926c2",
   "d4ef87dd09f8",
   "c09bb044d72d",
@@ -125,6 +204,43 @@
    "verdict": "Only after the fix below. The podcast description should make clear that the AI-generated voice reads the published text itself.",
    "findings": [
     "F2"
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "segments": [
+    2,
+    4
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11681,
+   "tokens_out": 1787,
+   "cost_usd": 0.0206,
+   "verdict": "Only after the fixes below. The description narrows one promise and omits another, and the body turns an open comparison about Bitcoin spending into a question specifically about frequency.",
+   "findings": [
+    "F3",
+    "F4",
+    "F5",
+    "F6"
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "segments": [
+    2,
+    4,
+    17
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11763,
+   "tokens_out": 1760,
+   "cost_usd": 0.0206,
+   "verdict": "Only after the fixes below. The description omits the commitment not to send trading signals and narrows the commitment about price views. The body also makes the example research question more specific than the English does.",
+   "findings": [
+    "F7",
+    "F8",
+    "F9",
+    "F10"
    ]
   }
  ]

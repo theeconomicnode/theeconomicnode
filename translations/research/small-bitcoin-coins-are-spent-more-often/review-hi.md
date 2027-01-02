@@ -273,3 +273,18 @@ Only after the fixes below. The changed segments need corrections to the time co
   Proposed fix: <b>उतनी ही उम्र के सिक्के पहले जितनी बार खर्च होते थे, बिटकॉइन के छोटे सिक्के उससे अधिक बार खर्च हुए।</b> हर रेखा बिटकॉइन की मात्रा के हिसाब से सिक्कों का एक समूह दिखाती है।
 - **F126** (critical, segment 300): “अकेले पुराने सिक्के … समझाते” leaves the condition implicit in the headline calculation, while “वह जो पुराने सिक्के बनाते” sounds as if older coins would create something. The dashed line shows a counterfactual spending rate with age-specific spending held at the earlier rates.  
   Proposed fix: अगर केवल सिक्कों की उम्र बदली होती, तो उसी से गिरावट का लगभग आधा हिस्सा समझ में आता (दायरा 39% से 96%)। नारंगी रेखा असल दर दिखाती है। टूटी हुई ग्रे रेखा पहली तुलना दिखाती है: अगर हर उम्र के सिक्के 2013–16 में जितनी बार खर्च होते थे, उतनी ही बार खर्च होते रहते, तो केवल सिक्कों के पुराने होने पर खर्च की दर क्या होती। हल्की ग्रे रेखा दूसरी तुलना दिखाती है: अलग-अलग उम्र के सिक्कों का अनुपात 2013–16 जैसा रखा गया, लेकिन हर उम्र के सिक्कों के खर्च होने की दर बदलने दी गई।
+
+## Minimal-diff review, 2027-01-01
+
+Segments [101, 105, 316, 317] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The Hindi rendering of the cited title drops the study period and changes the comparison, and the surrounding text obscures the distinction between how much coins move and how often they are spent at a given age.
+
+- **F127** (critical, segment 101): The bracketed Hindi title omits «2014–25». It also adds «छोटे सिक्कों से» and renders «were spent more» as «ज़्यादा बार खर्च हुए», making the comparison explicitly about frequency and against small coins when the English title specifies neither.  
+  Proposed fix: [2014–25 में बड़े बिटकॉइन सिक्के ज़्यादा खर्च हुए, लेकिन हाल के वर्षों में यह अंतर कम रहा]
+- **F128** (major, segment 101): «हर सिक्का-आकार कितना हिलता है» makes the size itself move, rather than describing how much the coins of each size move. «हर उम्र पर खर्च» can also read as expenditure at each age rather than as coins being spent at that age.  
+  Proposed fix: वह अध्ययन मापता है कि हर आकार के सिक्कों की कितनी आवाजाही होती है। यह अध्ययन पहले से मौजूद सिक्कों की उम्र और हर उम्र में सिक्कों के खर्च होने को अलग-अलग देखता है। इसमें पाया गया कि समान उम्र में छोटे सिक्के अधिक बार खर्च हुए।
+- **F129** (major, segment 105): «सबसे छोटे सिक्का-आकारों के हिलने» makes the sizes themselves move rather than the coins in those size groups. «अपनी उम्र के अनुमान से» reads as an estimate of the coins’ age; the English instead uses their age to predict how often they would be spent.  
+  Proposed fix: क्या 2022 के बाद सबसे छोटे आकार के बिटकॉइन सिक्कों की आवाजाही में हुई बढ़ोतरी और छोटे सिक्कों का उनकी उम्र के आधार पर लगाए गए अनुमान से अधिक बार खर्च होना एक ही बदलाव है?
+- **F130** (critical, segment 105): The bracketed Hindi title omits «2014–25». It also adds «छोटे सिक्कों से» and turns «were spent more» into the explicit frequency claim «ज़्यादा बार खर्च हुए».  
+  Proposed fix: [2014–25 में बड़े बिटकॉइन सिक्के ज़्यादा खर्च हुए, लेकिन हाल के वर्षों में यह अंतर कम रहा]

@@ -195,3 +195,14 @@ Segments [67] only; the rest of the page keeps the review above. gpt-6.2-sol (Op
 Yes. Segment 67 can be published as a labelled translation without changes.
 
 None.
+
+## Minimal-diff review, 2027-01-01
+
+Segments [50, 66] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 66 needs to make clear what the fee study compared and which explanation neither study tested.
+
+- **F76** (major, segment 66): In “uma parcela do seu valor muito maior,” “muito maior” can modify “valor” rather than “parcela.” The finding is that fees took a much larger share of the value of smaller transactions, not that their transaction value was larger.  
+  Proposed fix: O estudo constata que, nas transações de menor valor, as taxas representaram uma parcela muito maior do valor da transação.
+- **F77** (critical, segment 66): In “à medida que as taxas subiam, que nenhum dos dois estudos testa,” the final “que” can be read as referring to “taxas.” The English says neither study tests the hypothesis that small payments moved off Bitcoin as fees rose.  
+  Proposed fix: Isso é relevante para outra possível explicação para o resultado deste estudo: pagamentos de pequeno valor podem ter passado a ser feitos fora do Bitcoin à medida que as taxas subiam. Nenhum dos dois estudos testa essa hipótese.

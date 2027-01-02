@@ -1,8 +1,8 @@
 {
  "page": "/research/small-bitcoin-coins-are-spent-more-often/",
  "lang": "ko",
- "translation_sha256": "712d770784426ac734ebd6bb2ff94b492d116de2f6c7f6f73dbe813ca11050f8",
- "source_sha256": "f80c120d55de9b5926275ac73f36799f067de24bfd3162ee9824cdb45d0c778d",
+ "translation_sha256": "4a2cd4a69a31d1942dc09ee60be3dab975f247ee5050b330f4cf2af40bc0be79",
+ "source_sha256": "97317572f000b2d357abc12fb265f6f76c2bf4fa3a9a3c56fda9a2e096cdfb40",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -226,6 +226,38 @@
    "problem": "The bold heading “지출된 양은 … 적었습니다” casts a decline relative to the existing stock as a decline in absolute volume. It should match the corrected chart title in segment 47.",
    "fix": "<b>이미 존재하던 비트코인 양에 견준 지출량은 2023–25년에 2016–17년보다 적었습니다.</b>",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F26",
+   "severity": "critical",
+   "segment": 101,
+   "problem": "The Korean title «큰 비트코인 코인이 작은 코인보다 더 자주 지출되었지만» omits 2014–25, changes the amount moved to spending frequency («더 자주»), and adds an explicit comparison with small coins («작은 코인보다») that the English title does not state.",
+   "fix": "Replace the bracketed translation with [2014–25년에는 큰 비트코인 코인에 담긴 비트코인이 더 많이 지출됐지만, 최근에는 그 차이가 줄었습니다]. Leave the English link unchanged.",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F27",
+   "severity": "major",
+   "segment": 101,
+   "problem": "«코인 크기별로 얼마나 많이 움직이는지» can be read as how often coins move, while «나이별 지출» can be read as an amount. This obscures the contrast between how much bitcoin moved in each size group and how often coins of a given age were spent.",
+   "fix": "그 연구는 크기 구간별로 코인에 담긴 비트코인이 얼마나 옮겨졌는지를 측정합니다. 이 연구는 이미 존재하던 코인의 나이 구성과 나이별 지출 빈도를 구분해 살펴본 결과, 나이가 같을 때 작은 코인이 더 자주 지출되었다는 점을 발견했습니다.",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F28",
+   "severity": "major",
+   "segment": 105,
+   "problem": "«코인이 움직이는 정도가 늘어난» leaves it unclear whether more bitcoin moved or coins moved more often. The question asks whether the increase in how much moved and the higher-than-expected spending frequency are the same change.",
+   "fix": "2022년 이후 가장 작은 크기 구간들에서 코인에 담긴 비트코인이 더 많이 옮겨진 것은, 작은 코인이 나이에 비추어 예상되는 빈도보다 더 자주 지출된 것과 같은 변화일까요?",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F29",
+   "severity": "critical",
+   "segment": 105,
+   "problem": "The Korean title «큰 비트코인 코인이 작은 코인보다 더 자주 지출되었지만» again omits 2014–25, substitutes frequency for the amount moved, and makes small coins an explicit comparator not stated in the English title.",
+   "fix": "Replace the bracketed translation with [2014–25년에는 큰 비트코인 코인에 담긴 비트코인이 더 많이 지출됐지만, 최근에는 그 차이가 줄었습니다]. Leave the English link and surrounding tags unchanged.",
+   "delta_review": "2027-01-01"
   }
  ],
  "could_not_verify": [
@@ -257,7 +289,9 @@
   "F22": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
   "F23": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
   "F24": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
-  "F25": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
+  "F25": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F26": "fixed: bracketed title now states 2014–25 and drops the small-coin comparison",
+  "F29": "fixed: bracketed title now states 2014–25 and drops the small-coin comparison"
  },
  "scope_segments": [
   70,
@@ -362,6 +396,20 @@
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
    "numbers_kept": true
+  },
+  {
+   "from_translation_sha256": "712d770784426ac734ebd6bb2ff94b492d116de2f6c7f6f73dbe813ca11050f8",
+   "date": "2027-01-01",
+   "segments": 4,
+   "delta": [
+    101,
+    105,
+    316,
+    317
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2027-01-01",
+   "english": true
   }
  ],
  "read_segments": [
@@ -680,6 +728,8 @@
   "c0a6ffcda2fc",
   "1d719b318d2e",
   "eecb66cf0a5e",
+  "ffa4879f288f",
+  "29926761d1fb",
   "262a1d2c474f",
   "8978d90012d2",
   "ba8fc99313f6",
@@ -808,6 +858,26 @@
     "F23",
     "F24",
     "F25"
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "segments": [
+    101,
+    105,
+    316,
+    317
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13621,
+   "tokens_out": 2715,
+   "cost_usd": 0.0272,
+   "verdict": "Only after the fixes below. The Korean title in both citations omits the study period and turns a finding about how much bitcoin moved into one about how often coins moved. The surrounding text also needs to keep those two measures distinct.",
+   "findings": [
+    "F26",
+    "F27",
+    "F28",
+    "F29"
    ]
   }
  ]

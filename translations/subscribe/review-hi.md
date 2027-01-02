@@ -24,3 +24,16 @@ Only after the fixes below. The Hindi should make clear that each study must pas
   Proposed fix: हर नया अध्ययन अपनी सभी जाँचों में सफल होने के बाद ही तय दिनों पर जारी किया जाता है।
 - **F2** (major, segment 4): In “हम भेजते और पोस्ट केवल अंग्रेज़ी में करते हैं”, the placement of “केवल अंग्रेज़ी में” can make the restriction sound as though it applies only to posting. The English applies it to both sending and posting.  
   Proposed fix: हम जो भी भेजते या पोस्ट करते हैं, वह केवल अंग्रेज़ी में होता है।
+
+## Minimal-diff review, 2026-12-30
+
+Segments [2, 4] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The standalone description and the page text need to distinguish moving bitcoin from making a payment, and the description should state the no-trading-signals promise explicitly.
+
+- **F3** (major, segment 2): In the standalone description, “bitcoin कैसे खर्च होता है” can read as how people pay for things with bitcoin. It lacks the required first-use gloss: “spent” means moved on the blockchain, not necessarily paid to anyone.  
+  Proposed fix: Bitcoin के अर्थशास्त्र पर मुफ़्त न्यूज़लेटर: हर सोमवार एक छोटा ईमेल, जिसमें बताया जाता है कि bitcoin कैसे खर्च होता है (यानी ब्लॉकचेन पर आगे भेजा जाता है, ज़रूरी नहीं कि भुगतान के तौर पर) और कितना शुल्क लगता है।
+- **F4** (major, segment 2): “कीमत की राय या ट्रेडिंग सिग्नल नहीं” is an unclear fragment. It leaves implicit the English's explicit promise that the publisher never sends either.  
+  Proposed fix: हम कीमतों पर राय या ट्रेडिंग सिग्नल कभी नहीं भेजते।
+- **F5** (major, segment 4): “bitcoin पहले से कम खर्च होता है” can be read as a question about whether people make fewer purchases with bitcoin. The page text needs its own first-use gloss; readers may not see the separate description.  
+  Proposed fix: हर अध्ययन Bitcoin की अर्थव्यवस्था से जुड़े एक सीधे सवाल की जाँच करता है, जैसे कि क्या bitcoin अब पहले की तुलना में कम खर्च होता है (यानी ब्लॉकचेन पर कम भेजा जाता है, ज़रूरी नहीं कि भुगतान के तौर पर)।

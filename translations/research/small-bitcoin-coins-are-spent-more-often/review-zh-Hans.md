@@ -104,3 +104,16 @@ Only after the fixes below. The translation sometimes makes a share of existing 
   Proposed fix: <b>比特币中，小额币比过去同样久未被转移的币更常被花费（也就是被转移）。</b>每条线代表一组按每枚币所含比特币数额划分的币。与 2013–16 年币龄相同的币相比，高于零表示该组的币更常被花费，低于零表示该组的币较少被花费。
 - **F41** (critical, segment 300): “已经存在的比特币被花费得比 2016–17 年少” makes the finding sound like a drop in absolute spending. It is a drop in the share of existing bitcoin spent, which is also the decline referred to in the next sentence.  
   Proposed fix: <b>2023–25 年，已有比特币中被花费的比例低于 2016–17 年。</b>
+
+## Minimal-diff review, 2027-01-01
+
+Segments [101, 105, 316, 317] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The translated link title confuses how much bitcoin moved with how often coins were spent, and omits the study period. Segment 105 also needs to distinguish those two measures in the question itself.
+
+- **F42** (critical, segment 101): The bracketed title says “更常被花费,” which reports how often coins were spent rather than how much of the bitcoin in large coins was spent. It also leaves “2014–25” out of the Chinese title.  
+  Proposed fix: Replace only the bracketed translation with [2014–25年，大额币所含的比特币中，被花费的部分较大，但近来差距缩小了]。
+- **F43** (major, segment 105): “在链上转移得更多” can mean that the smallest coins moved more often. The question instead compares a rise in how much bitcoin moved with a higher-than-expected frequency of spending.  
+  Proposed fix: Replace the text before the <span> with: 2022年后，金额最小的几组币所含的比特币中，被转移的部分变大了。这与小额币被花费的频率高于按币龄推算的频率，是同一种变化吗？
+- **F44** (critical, segment 105): The bracketed title repeats “更常被花费,” changing the measure to spending frequency, and again omits “2014–25” from the Chinese title.  
+  Proposed fix: Replace only the bracketed translation with [2014–25年，大额币所含的比特币中，被花费的部分较大，但近来差距缩小了]。

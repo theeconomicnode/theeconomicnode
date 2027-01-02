@@ -61,3 +61,12 @@ Segments [103] only; the rest of the page keeps the review above. gpt-6.2-sol (O
 Yes. Segment 103 is faithful enough to publish as part of the labelled German translation.
 
 None.
+
+## Minimal-diff review, 2027-01-01
+
+Segments [107, 380, 381] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. The German rendering of the linked study title omits the period covered by the finding.
+
+- **F17** (critical, segment 107): The bracketed translation, “Große Bitcoin-Coins wurden häufiger ausgegeben, zuletzt war der Unterschied aber geringer”, omits “In 2014–25”. The dates appear in the English link text but not in the German rendering, leaving the scope of the finding unstated in German.  
+  Proposed fix: [2014–25 wurden große Bitcoin-Coins häufiger ausgegeben, zuletzt war der Unterschied aber geringer]

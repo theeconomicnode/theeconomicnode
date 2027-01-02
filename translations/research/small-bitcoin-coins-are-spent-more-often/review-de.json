@@ -1,8 +1,8 @@
 {
  "page": "/research/small-bitcoin-coins-are-spent-more-often/",
  "lang": "de",
- "translation_sha256": "77337a6027444f0d484a63edf6d8b6ffa953db9ac7f723cdb911945518acb3c4",
- "source_sha256": "f80c120d55de9b5926275ac73f36799f067de24bfd3162ee9824cdb45d0c778d",
+ "translation_sha256": "af582208d022c4313ff3ba0eeca2e5b2aea392eae9bcb30dfa0d3aff5ed9985f",
+ "source_sha256": "97317572f000b2d357abc12fb265f6f76c2bf4fa3a9a3c56fda9a2e096cdfb40",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -158,6 +158,38 @@
    "problem": "„Dieselben Alter“ does not clearly identify the fixed age distribution, and „das Ausgeben in jedem Alter ändern darf“ obscures what varies: how often Coins of each age are spent. A reader using the caption on its own could miss the distinction between the two comparisons.",
    "fix": "Die gestrichelte graue Linie zeigt den ersten Vergleich, die Alterung allein: welche Rate sich allein aus der veränderten Altersverteilung ergeben hätte, wenn Coins jedes Alters so häufig ausgegeben worden wären wie in den Jahren 2013–16. Die hellgraue Linie zeigt den zweiten Vergleich: Die Altersverteilung der Coins bleibt auf dem Stand von 2013–16, während sich ändern darf, wie häufig Coins jedes Alters ausgegeben werden.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 101,
+   "problem": "The German title in brackets omits “2014–25” and renders “were spent more” as “wurden häufiger ausgegeben,” which describes how often coins were spent rather than the share of value spent.",
+   "fix": "Replace the bracketed title with: [2014–25 wurde bei großen Bitcoin-Coins ein größerer Anteil des Werts ausgegeben, zuletzt war der Unterschied aber geringer].",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 101,
+   "problem": "“wie viel Bitcoin in jeder Coin-Größenklasse bewegt wird” describes an absolute bitcoin amount. The movement measure described in the supplied context is relative to the value of the existing coins.",
+   "fix": "Die verlinkte Studie misst für jede Coin-Größenklasse, welcher Anteil ihres Werts bewegt wird;",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 105,
+   "problem": "“Anstieg der bewegten Bitcoin-Menge” makes the question about an increase in absolute bitcoin volume rather than an increase in the share of value moved.",
+   "fix": "Replace “der Anstieg der bewegten Bitcoin-Menge in den kleinsten Coin-Größenklassen nach 2022” with “der Anstieg des bewegten Wertanteils in den kleinsten Größenklassen von Bitcoin-Coins nach 2022”.",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 105,
+   "problem": "The German title in brackets again omits “2014–25” and substitutes spending frequency (“häufiger”) for the share of value spent.",
+   "fix": "Replace the bracketed title with: [2014–25 wurde bei großen Bitcoin-Coins ein größerer Anteil des Werts ausgegeben, zuletzt war der Unterschied aber geringer].",
+   "delta_review": "2027-01-01"
   }
  ],
  "could_not_verify": [
@@ -182,7 +214,11 @@
   "F14": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
   "F15": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
   "F16": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
-  "F17": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
+  "F17": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F18": "fixed: added the period to the bracketed title: \"Im Zeitraum 2014–25\"; \"häufiger\" kept, the English study says more often",
+  "F21": "fixed: added the period to the bracketed title: \"Im Zeitraum 2014–25\"; \"häufiger\" kept",
+  "F19": "rejected: the English says only \"how much each coin size moves\"; \"wie viel Bitcoin ... bewegt wird\" keeps that; the relative-to-value reading comes from outside the English",
+  "F20": "rejected: the English says \"the rise in how much the smallest coin sizes move\"; the German keeps that scope; a share-of-value reading is not in the English"
  },
  "scope_segments": [
   2,
@@ -216,7 +252,8 @@
     101,
     105
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2027-01-01"
   },
   {
    "from_translation_sha256": "8da22cffe98a5bfba30a22544d10f7987735878057a5b3877552c1342812609d",
@@ -292,6 +329,20 @@
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
    "numbers_kept": true
+  },
+  {
+   "from_translation_sha256": "77337a6027444f0d484a63edf6d8b6ffa953db9ac7f723cdb911945518acb3c4",
+   "date": "2027-01-01",
+   "segments": 4,
+   "delta": [
+    101,
+    105,
+    316,
+    317
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2027-01-01",
+   "english": true
   }
  ],
  "read_segments": [
@@ -610,6 +661,8 @@
   "c0a6ffcda2fc",
   "1d719b318d2e",
   "eecb66cf0a5e",
+  "ffa4879f288f",
+  "29926761d1fb",
   "262a1d2c474f",
   "8978d90012d2",
   "ba8fc99313f6",
@@ -726,6 +779,26 @@
     "F15",
     "F16",
     "F17"
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "segments": [
+    101,
+    105,
+    316,
+    317
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12836,
+   "tokens_out": 2252,
+   "cost_usd": 0.0241,
+   "verdict": "Only after the fixes below. Segments 101 and 105 confuse the share of value moved with either an absolute bitcoin amount or how often coins were spent. The German rendering of the linked title also omits the study period.",
+   "findings": [
+    "F18",
+    "F19",
+    "F20",
+    "F21"
    ]
   }
  ]

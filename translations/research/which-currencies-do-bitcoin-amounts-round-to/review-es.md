@@ -61,3 +61,16 @@ Segments [103] only; the rest of the page keeps the review above. gpt-6.2-sol (O
 Yes. Segment 103 is faithful enough to publish as a labelled translation.
 
 None.
+
+## Minimal-diff review, 2027-01-01
+
+Segments [107, 380, 381] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The Spanish rendering of the cited title omits the study period and names a comparison group the English leaves implicit. Both timestamp labels should preserve the English reference to the first test run without specifying a set of tests.
+
+- **F17** (critical, segment 107): The bracketed Spanish title omits “In 2014–25.” The dates remain in the English link text, but a reader relying on the Spanish title loses the period covered by the finding. The phrase “que las pequeñas” also specifies a comparison group that the English title does not name.  
+  Proposed fix: Replace only the bracketed title with: [En el periodo 2014–25, las monedas grandes de bitcoin se gastaron más, pero la diferencia fue menor en el tramo más reciente].
+- **F18** (major, segment 380): “La primera ejecución de las pruebas” suggests the first run of a defined set of tests. “The first test run” does not specify which or how many tests were run.  
+  Proposed fix: Sello de tiempo comparado con la primera ejecución de prueba
+- **F19** (major, segment 381): “Antes de la primera ejecución de las pruebas” can make the cutoff sound like the first run of a test suite rather than the first test run, whatever it included.  
+  Proposed fix: Antes de la primera ejecución de prueba

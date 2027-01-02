@@ -264,3 +264,20 @@ Only after the fix below. The translated title should make clear that it compare
 
 - **F118** (major, segment 103): “Apakah nilai dolar AS-nya cocok?” can read as a question about the value of the US dollar itself rather than whether the two amounts of bitcoin received had the same value in dollars. It also changes “dolar” to “dolar AS” where the English uses the same term as in segment 102.  
   Proposed fix: [Satu alamat menerima bitcoin dua kali: apakah kedua jumlah bitcoin yang diterima itu bernilai sama dalam dolar?]
+
+## Minimal-diff review, 2027-01-01
+
+Segments [107, 380, 381] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The translated study title drops its date range, the question should make clear that roundness refers to the coins’ dollar value at creation, and both timing labels should distinguish the first run of the test from the first test in a series.
+
+- **F119** (critical, segment 107): The bracketed Indonesian title, “Koin bitcoin besar lebih sering dibelanjakan, tetapi belakangan selisihnya mengecil”, omits “In 2014–25”. Readers relying on the translation lose the period of the finding.  
+  Proposed fix: [Pada 2014–25, koin bitcoin bernilai besar lebih sering dibelanjakan, tetapi belakangan selisihnya mengecil]
+- **F120** (major, segment 107): “Dibuat pada jumlah dolar bulat” can suggest that the coins were created in dollar denominations. The comparison with “koin pada jumlah yang tidak bulat” also leaves the currency and timing implicit. Both groups are defined by their dollar value at creation.  
+  Proposed fix: Apakah koin (sepotong bitcoin yang terpisah) yang nilainya dalam dolar berupa angka bulat saat dibuat dibelanjakan (dipindahkan, belum tentu dibayarkan kepada seseorang) lebih cepat setelah dibuat daripada koin yang nilai dolarnya tidak bulat saat dibuat?
+- **F121** (major, segment 107): “Bersama” can suggest that the question was investigated jointly with the linked study, rather than identifying it as a related earlier study.  
+  Proposed fix: Replace “Bersama” with “Studi terkait:” inside the existing span, leaving the link unchanged.
+- **F122** (critical, segment 380): “Pengujian pertama” can mean the first test in a series. The timestamp is compared with when the test was first run.  
+  Proposed fix: Cap waktu dibandingkan dengan saat pengujian pertama kali dijalankan
+- **F123** (critical, segment 381): “Sebelum pengujian pertama” can mean before the first test in a series. The label refers to the time before the test was first run.  
+  Proposed fix: Sebelum pengujian pertama kali dijalankan

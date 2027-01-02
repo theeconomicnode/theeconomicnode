@@ -1,8 +1,8 @@
 {
  "page": "/research/small-bitcoin-coins-are-spent-more-often/",
  "lang": "pt-BR",
- "translation_sha256": "fe83720cab8d6f0fcb905fab11e60ed10682e03daeac2aa7922ec5eac2503133",
- "source_sha256": "f80c120d55de9b5926275ac73f36799f067de24bfd3162ee9824cdb45d0c778d",
+ "translation_sha256": "518606cd817d7c1f881c0a3ac067b931468654c52ebbda2985ca7a3e91befcf5",
+ "source_sha256": "97317572f000b2d357abc12fb265f6f76c2bf4fa3a9a3c56fda9a2e096cdfb40",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -240,6 +240,38 @@
    "problem": "“O que as moedas mais velhas teriam produzido” can suggest that older coins generated bitcoin or a return. The dashed line instead shows the hypothetical spending rate when coin ages change but spending frequency at each age stays at its 2013–16 level.",
    "fix": "A linha cinza tracejada mostra a primeira comparação, em que só mudam as idades das moedas: é a taxa de gasto que resultaria se as moedas de cada idade tivessem sido gastas com a mesma frequência de 2013–16.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F28",
+   "severity": "critical",
+   "segment": 101,
+   "problem": "The bracketed title, “As moedas grandes de bitcoin foram gastas com mais frequência, mas a diferença diminuiu nos últimos anos,” turns “were spent more” into a claim about frequency rather than the share of value spent. It also omits “In 2014–25” from the Portuguese title.",
+   "fix": "[Em 2014–25, foi gasta uma parcela maior do valor das moedas grandes de bitcoin, mas a diferença foi menor nos últimos anos]",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F29",
+   "severity": "major",
+   "segment": 101,
+   "problem": "“Mede quanto se movem as moedas de cada tamanho” does not identify value as what is measured. After the translated title, readers could take this to mean how often coins move, missing the distinction between the two studies.",
+   "fix": "Aquele estudo mede qual parcela do valor das moedas de cada faixa de tamanho é movimentada",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F30",
+   "severity": "critical",
+   "segment": 105,
+   "problem": "The bracketed title again uses “gast as com mais frequência” to describe a larger share of value spent, and leaves “In 2014–25” untranslated.",
+   "fix": "[Em 2014–25, foi gasta uma parcela maior do valor das moedas grandes de bitcoin, mas a diferença foi menor nos últimos anos]",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F31",
+   "severity": "major",
+   "segment": 105,
+   "problem": "“O aumento, depois de 2022, de quanto se movem as moedas de menor tamanho” leaves it unclear what increased. The question compares an increase in the share of value moved with a higher-than-expected frequency of spending, not one frequency measure with another.",
+   "fix": "O aumento, depois de 2022, na parcela do valor movimentada nas menores faixas de tamanho das moedas de bitcoin",
+   "delta_review": "2027-01-01"
   }
  ],
  "could_not_verify": [
@@ -274,7 +306,9 @@
   "F24": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
   "F25": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
   "F26": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
-  "F27": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
+  "F27": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F28": "fixed: bracketed title now starts “Em 2014–25” and matches the study's own Portuguese title; kept “com mais frequência” because the English says “spent more” and the study title uses frequency, not share of value",
+  "F30": "fixed: same bracketed title as F28 (adds “Em 2014–25”, matches the study's own title); “share of value” rejected since English says “spent more”"
  },
  "scope_segments": [
   2,
@@ -375,6 +409,20 @@
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
    "numbers_kept": true
+  },
+  {
+   "from_translation_sha256": "fe83720cab8d6f0fcb905fab11e60ed10682e03daeac2aa7922ec5eac2503133",
+   "date": "2027-01-01",
+   "segments": 4,
+   "delta": [
+    101,
+    105,
+    316,
+    317
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2027-01-01",
+   "english": true
   }
  ],
  "read_segments": [
@@ -693,6 +741,8 @@
   "c0a6ffcda2fc",
   "1d719b318d2e",
   "eecb66cf0a5e",
+  "ffa4879f288f",
+  "29926761d1fb",
   "262a1d2c474f",
   "8978d90012d2",
   "ba8fc99313f6",
@@ -821,6 +871,26 @@
     "F25",
     "F26",
     "F27"
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "segments": [
+    101,
+    105,
+    316,
+    317
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12803,
+   "tokens_out": 3124,
+   "cost_usd": 0.0284,
+   "verdict": "Only after the fixes below. Segments 101 and 105 blur the distinction between the share of bitcoin value moved and how often coins were spent. Both also omit the study period from the Portuguese rendering of the cited title.",
+   "findings": [
+    "F28",
+    "F29",
+    "F30",
+    "F31"
    ]
   }
  ]

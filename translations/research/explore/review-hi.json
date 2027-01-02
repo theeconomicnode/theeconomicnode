@@ -1,0 +1,296 @@
+{
+ "page": "/research/explore/",
+ "lang": "hi",
+ "translation_sha256": "d1c8bf5798ad2323f750d3cbb7c7702b2a6dbec3b5c93547c3fdc04bbafe2833",
+ "source_sha256": "12b0f1946d6149d2b5881c7f49d868d9fc8ce7eed776445f1ed9fe2a563c44e8",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-31",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 78385,
+ "tokens_in": 16071,
+ "tokens_out": 8998,
+ "cost_usd": 0.0611,
+ "usage": {
+  "prompt_tokens": 16071,
+  "completion_tokens": 8998,
+  "total_tokens": 25069,
+  "prompt_tokens_details": {
+   "cached_tokens": 11072,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5831,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to preserve the twelve-year comparison, make the two-week periods unambiguous, and distinguish counts of on-chain activity from amounts paid or spent.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 5,
+   "problem": "In “देखें कि उसने क्या पाया,” the pronoun can point to the dot rather than the study. “उन दो अध्ययनों” also omits that these are the two studies the dotted line joins.",
+   "fix": "किसी बिंदु पर टैप करके उस अध्ययन के निष्कर्ष देखें। बिना टूट वाली रेखाएँ ऐसे दो अध्ययनों को जोड़ती हैं जिनमें से एक बताता है कि वह दूसरे से कैसे जुड़ता है। हर बिंदीदार रेखा जिन दो अध्ययनों को जोड़ती है, उनके बारे में वह एक ऐसा सवाल दिखाती है जिसकी जाँच नहीं हुई है।"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 11,
+   "problem": "“यह पट्टी कोई संबंध नहीं है” can be read as denying a relationship between the studies. The English explains how to read the map: a color band is not a link.",
+   "fix": "एक ही विषय वाले अध्ययनों के लिए एक ही रंग की पट्टी है। यह पट्टी अध्ययनों के बीच की कड़ी नहीं दिखाती।"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 27,
+   "problem": "“कोई संबंध नहीं है” can imply that no relationship exists, rather than that no link has been recorded yet.",
+   "fix": "अभी इस अध्ययन का किसी दूसरे अध्ययन से कोई संबंध मानचित्र में दर्ज नहीं है।"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 37,
+   "problem": "“क़दम-आकार” and “बारीक क़दम” do not tell a standalone Hindi reader that the comparison uses two different intervals for identifying round amounts.",
+   "fix": "2025 में, गोल राशियाँ पहचानने के लिए एक अंतराल लेने पर डॉलर में गोल राशियाँ बिटकॉइन में गोल राशियों से ज़्यादा आम थीं। उससे छोटा अंतराल लेने पर डॉलर में गोल राशियाँ कम आम थीं।"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 39,
+   "problem": "The first use of “खर्च होता है” lacks the required gloss, so the question can be read as asking about purchases rather than movements on the blockchain.",
+   "fix": "क्या बिटकॉइन पहले की तुलना में ज़्यादा या कम खर्च होता है (यानी चेन, या ब्लॉकचेन, पर आगे भेजा जाता है, ज़रूरी नहीं कि भुगतान के तौर पर)?"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 40,
+   "problem": "The first use of “छोटे सिक्के” lacks the glossary definition. Readers may take these to be ordinary coins or whole bitcoins rather than separate pieces of bitcoin that contain small amounts.",
+   "fix": "2023–25 में कम राशि वाले बिटकॉइन सिक्के (बिटकॉइन के अलग-अलग टुकड़े) 2013–16 में उसी उम्र के सिक्कों की तुलना में अधिक बार खर्च हुए, जबकि पहले से मौजूद बिटकॉइन का कम हिस्सा खर्च हुआ; इसका कारण तय नहीं है।"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 42,
+   "problem": "“बारह वर्षों की तुलना में” makes twelve years sound like a comparison benchmark. Twelve years is the period over which the comparison between large and small coins was made.",
+   "fix": "हाल में अंतर घटा है, लेकिन बारह वर्षों की अवधि में, बिटकॉइन की बराबर मात्रा के हिसाब से, बड़े सिक्के छोटे सिक्कों से ज़्यादा बार खर्च हुए।"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 48,
+   "problem": "“दो-साप्ताहिक” can mean twice a week rather than lasting two weeks. “ब्लॉक समयों” also obscures the distinction between when blocks came and the times written on them.",
+   "fix": "बिटकॉइन की 235 दो हफ़्ते वाली अवधियों में, पूरे नेटवर्क के औसत में न तो ब्लॉक आने के समय में, न ही ब्लॉकों पर दर्ज समय में कोई ऐसा पैटर्न दिखा जो मायने रखने के लिए पर्याप्त बड़ा हो।"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 49,
+   "problem": "“राउंड डॉलर आँकड़ों पर बैठती हैं” makes a question about matching dollar values sound like a reference to dollar statistics.",
+   "fix": "क्या बिटकॉइन की राशियाँ डॉलर में $50 जैसी गोल राशियों से मेल खाती हैं?"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 50,
+   "problem": "“अतिरिक्त राशियाँ कहीं कम थीं” can mean that the amounts themselves were smaller. The finding is about how often amounts matched round figures compared with nearby figures, and how much smaller that excess frequency was for the other currencies.",
+   "fix": "2020 से नवंबर 2026 तक, $10,000 से कम की बिटकॉइन राशियाँ डॉलर में आस-पास की राशियों की तुलना में गोल राशियों से ज़्यादा बार मेल खाती थीं। यूरो, येन, पाउंड और युआन में गोल राशियों के लिए यह बढ़त कहीं कम थी।"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 53,
+   "problem": "“बिटकॉइन की चेन पर” introduces blockchain jargon into a standalone finding where the English simply says “on Bitcoin.”",
+   "fix": "2015 से शुरू हुए चार वर्षों में, बिटकॉइन नेटवर्क पर आने के लगभग एक घंटे बाद अपेक्षा से ज़्यादा सिक्के खर्च हुए। 2025 तक इस बढ़त का केवल एक छोटा हिस्सा बचा था।"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 55,
+   "problem": "“ज़्यादा मूल्य वाले” can suggest a higher market value rather than a larger amount of bitcoin in the coin.",
+   "fix": "क्या बिटकॉइन की ज़्यादा राशि वाले सिक्कों के ताले में ज़्यादा चाबियाँ होती हैं?"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 56,
+   "problem": "“कई चाबियाँ दर्ज करने वाला ताला” describes a lock that records keys, rather than a lock in which several keys are listed.",
+   "fix": "2017–25 में बिटकॉइन पर जिन लेनदेनों में एक ही सिक्का खर्च हुआ, उनमें ऐसा ताला दिखने की दर, जिसमें कई चाबियाँ दर्ज थीं, मध्यम राशि वाले सिक्कों के लिए बहुत कम राशि वाले सिक्कों की दर के चार गुने से ज़्यादा थी। ऐसे कुछ ताले छिपे हो सकते हैं।"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 65,
+   "problem": "“डॉलर के वही आकार-वर्ग” obscures that the bands are ranges of transaction values expressed in dollars. “बिटकॉइन से बाहर चले जाना” can suggest that small payments stopped using bitcoin, rather than that they moved off the Bitcoin network.",
+   "fix": "शुल्क वाला अध्ययन पूरे लेनदेनों के लिए डॉलर में राशि की वही श्रेणियाँ इस्तेमाल करता है। उसमें पाया गया कि छोटे लेनदेनों के मूल्य का कहीं बड़ा हिस्सा शुल्क में गया। यह बात इस अध्ययन के नतीजे की एक और संभावित वजह से जुड़ी है: हो सकता है कि शुल्क बढ़ने पर छोटे भुगतान बिटकॉइन नेटवर्क से बाहर होने लगे हों। दोनों में से किसी अध्ययन ने इस संभावना की जाँच नहीं की।"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 67,
+   "problem": "“दो-साप्ताहिक अवधियों” does not unambiguously mean periods lasting two weeks. “उम्र का असर” can also imply a causal effect rather than an adjustment for output age.",
+   "fix": "आउटपुट की उम्र को ध्यान में रखने पर, क्या 0.01 BTC से कम राशि वाले आउटपुट उन दो हफ़्ते वाली अवधियों में ज़्यादा बार खर्च हुए जब शुल्क दरें सबसे कम थीं?"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 68,
+   "problem": "“दो-साप्ताहिक कठिनाई अवधियाँ” leaves the length of the difficulty periods ambiguous. “धीमेपन” also fails to identify what was tested for slowing.",
+   "fix": "यह उसी ब्लॉक तालिका का फिर से इस्तेमाल करता है जो पहले शुल्क और ब्लॉक आपूर्ति वाले अध्ययन के लिए जुटाई गई थी: वही ब्लॉक और कठिनाई की वही दो हफ़्ते वाली अवधियाँ। यहाँ जाँचा गया कि कठिनाई के दोबारा तय होने के समय ब्लॉक आने की रफ़्तार घटी या नहीं और टाइमस्टैम्प खिसके या नहीं।"
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 69,
+   "problem": "“अतिरिक्त खर्च” reads as extra expenditure rather than a higher count of coins spent. “यानी छह ब्लॉक” equates six blocks with an hour, even though the question asks what happens when the two timings differ.",
+   "fix": "पहले बिटकॉइन पर, सिक्कों के आने के लगभग एक घंटे या छह ब्लॉक बाद, सामान्य से ज़्यादा सिक्के खर्च होते दिखे थे। जब छह ब्लॉक आने में एक घंटे से ज़्यादा समय लगता है, तो क्या यह बढ़त फिर भी दिखती है? अगर हाँ, तो छह ब्लॉक बाद, एक घंटे बाद, या दोनों में से किसी भी समय नहीं?"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 70,
+   "problem": "“बिना गोल राशियों वाले सिक्के” is unclear about what the comparison group contains. The English means coins whose amounts were not round in dollars when created.",
+   "fix": "जिन सिक्कों की राशि बनते समय डॉलर में गोल थी, क्या वे उन सिक्कों से जल्दी खर्च होते हैं जिनकी राशि बनते समय डॉलर में गोल नहीं थी?"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 72,
+   "problem": "“सबसे हल्के नए हस्ताक्षर” does not tell readers what makes the signature light and loses the meaning made explicit in segment 60: it takes up the least space.",
+   "fix": "सबसे हल्के नए हस्ताक्षर के साथ → अगर सबसे कम जगह लेने वाला नया हस्ताक्षर इस्तेमाल किया जाए, तो"
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 73,
+   "problem": "“पहले के उसी उम्र के सिक्कों” can put the historical comparison on when the coins were from, rather than on how often coins of the same age used to be spent.",
+   "fix": "अगर नए हस्ताक्षर इस्तेमाल किए जाएँ, तो जिन सिक्कों को लेनदेन में जोड़ने की लागत उनमें मौजूद मूल्य से ज़्यादा होगी, क्या वे उन छोटे सिक्कों में शामिल हैं जो पहले उतनी ही उम्र के सिक्कों के खर्च होने की तुलना में ज़्यादा बार खर्च हुए?"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 74,
+   "problem": "“अलग-अलग राशियों” can mean distinct values rather than amounts examined individually. “दोहराई गई राशियों” can imply the values were already known to be identical, which is what the second study tests.",
+   "fix": "पहले अध्ययन ने हर राशि को अलग से देखा और तुलना की कि 2025 में राशियाँ कितनी बार डॉलर में गोल थीं और कितनी बार बिटकॉइन में। यह अध्ययन एक अलग सवाल पूछता है: यह एक ही पते पर अलग-अलग बार आई राशियों को देखता है, ताकि पता चले कि कीमत के उतार-चढ़ाव के दौरान उनका डॉलर मूल्य समान रहता है या बिटकॉइन की मात्रा।"
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 75,
+   "problem": "“अलग-अलग राशियाँ” can mean distinct values, and “दोहराई गई राशि” can imply that the value already matched. The contrast is between examining amounts individually and testing whether amounts arriving at the same address at different times match in dollars.",
+   "fix": "उस अध्ययन ने $10,000 से कम की हर राशि को अलग से देखा और पाया कि वे आस-पास की राशियों की तुलना में डॉलर में गोल राशियों से ज़्यादा बार मेल खाती थीं। यह अध्ययन उस बात की जाँच करता है जो किसी एक राशि से पता नहीं चल सकती: क्या कीमत में उतार-चढ़ाव के बाद उसी पते पर फिर आई राशि का डॉलर मूल्य पहले जैसा रहता है? दोनों में से कोई नतीजा दूसरे की पुष्टि नहीं करता।"
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 76,
+   "problem": "“नियमित भुगतान” suggests a regular schedule, which “recurring payments” does not require. “उसी पते पर आई दोहराई गई राशियाँ” can suggest an already identified address and amounts already known to match.",
+   "fix": "पहले अध्ययन ने यह सवाल खुला छोड़ा था कि कीमत बदलने पर बार-बार होने वाले भुगतानों की राशि डॉलर में स्थिर रहती है या बिटकॉइन में। यह अध्ययन एक ही पते पर अलग-अलग बार आई राशियों की जाँच करके इस सवाल को परोक्ष रूप से परखता है। इससे यह स्थापित नहीं होता कि वे भुगतान थे।"
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 77,
+   "problem": "“डॉलर के वही आकार-वर्ग” can sound like categories of dollars rather than ranges of amounts expressed in dollars.",
+   "fix": "यह दैनिक बंद भाव पर डॉलर में राशि की वही श्रेणियाँ इस्तेमाल करता है जो गोल राशियों वाले अध्ययन में इस्तेमाल हुई थीं। यहाँ ये श्रेणियाँ पूरे लेनदेनों पर लागू की गई हैं, ताकि मापा जा सके कि हर लेनदेन के मूल्य का कितना हिस्सा शुल्क में जाता है।"
+  }
+ ],
+ "could_not_verify": [
+  "The rendered map and which generic text labels are reused outside it were not provided."
+ ],
+ "responses": {
+  "F7": "fixed: बारह वर्षों की तुलना में -> बारह वर्षों में",
+  "F8": "fixed: दो-साप्ताहिक -> दो हफ़्ते की अवधियों; rejected part on ब्लॉक समयों (matches English \"block times\")",
+  "F10": "fixed: अतिरिक्त राशियाँ कहीं कम थीं -> अतिरिक्त मेल कहीं कम थे",
+  "F15": "fixed: दो-साप्ताहिक -> दो हफ़्ते की; उम्र का असर -> उम्र को",
+  "F16": "fixed: दो-साप्ताहिक -> दो हफ़्ते की; धीमेपन -> ब्लॉकों के धीमे आने",
+  "F17": "fixed: अतिरिक्त खर्च -> अतिरिक्त सिक्के खर्च होते दिखे थे; यानी छह ब्लॉक -> या छह ब्लॉक",
+  "F20": "fixed: पहले के उसी उम्र के सिक्कों से -> पहले उसी उम्र के सिक्कों की तुलना में"
+ },
+ "read_segments": [
+  "e0e073ab24a9",
+  "e215c3e59aa2",
+  "1c4ef9e395d3",
+  "1f7a3230eabd",
+  "2a99aea9bc98",
+  "160bcbe02bee",
+  "261f7f3a3228",
+  "95406fd404b9",
+  "0b8b6fae22bf",
+  "d377fcd44cbf",
+  "98f36ad496d9",
+  "0a589ebadf29",
+  "e3b1e96eede0",
+  "8ee1106ac710",
+  "518fffc28b6e",
+  "1ceaeca49815",
+  "50bf06d217ea",
+  "a4114d1a13cb",
+  "a2c1a83e31d9",
+  "89e1354c085f",
+  "f3fa5f311e92",
+  "82338a984c63",
+  "d79c4dae7532",
+  "34312d966a86",
+  "f0688deaa3b0",
+  "9d137e2007d0",
+  "c51d17e64707",
+  "21c20ebb2a93",
+  "3f34fdd1dfa2",
+  "fa85c790f6c7",
+  "c31c8fdb1d66",
+  "a2623526d512",
+  "49d002f67bda",
+  "2963826db7ba",
+  "55a06dfad577",
+  "4cb6d6d5cd39",
+  "bb330c352891",
+  "5cefe8179e71",
+  "55f77386d28a",
+  "56edf8c34b43",
+  "8b6eb8f157bf",
+  "4cd7174362bd",
+  "3796db0b8f95",
+  "ca21458e4e74",
+  "cfe270bf9fe4",
+  "bcd6d163352f",
+  "5a9a11d49099",
+  "826b8584fdf2",
+  "0991c603c653",
+  "e078f4209ede",
+  "83a26d09103f",
+  "d4b4d7841f46",
+  "f2519042f53e",
+  "e8b5c331b2c2",
+  "91647d379019",
+  "a56e1c048216",
+  "065e5b7c33f5",
+  "2e1ea762d6c2",
+  "c6416e9f7c20",
+  "1c8fecfd4f26",
+  "45170e5ac29f",
+  "e11f93283397",
+  "e00a48951bae",
+  "59829e01c666",
+  "8dc4044214d2",
+  "ce0b29f51b82",
+  "14630e223c67",
+  "31f9bbe62866",
+  "0b8f10dfa7f2",
+  "4d5288299805",
+  "de778572e871",
+  "60f82cf0a329",
+  "1bbef29c41aa",
+  "fc44cf1398ec",
+  "4df711d9881a",
+  "254f5f697a5d",
+  "c1a5ed2b09c5",
+  "b1fb194ca375",
+  "d7b17aaaff66",
+  "0c3d6e43d270"
+ ]
+}

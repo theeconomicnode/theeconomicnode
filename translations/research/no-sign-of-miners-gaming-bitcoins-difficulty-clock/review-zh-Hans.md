@@ -91,3 +91,14 @@ Only after the fixes below. The main publication blockers are wording that blurs
   Proposed fix: 以具有实质影响的门槛为 100%，分别显示两半数据中的各项结果有多接近这一门槛
 - **F31** (major, segment 269): “重置之前没有有意义的变慢” reads like a calque. In particular, “有意义的变慢” can mean that the slowdown was not meaningful in a general sense, rather than that block production did not slow enough to have a material effect.  
   Proposed fix: 比特币难度重置前，出块没有放缓到足以产生实质影响的程度
+
+## Minimal-diff review, 2027-01-01
+
+Segments [296, 297] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Both labels should make clear that the reference point is the first time the test was run, not the first in a series of operational checks.
+
+- **F32** (major, segment 296): “首次运行检验” can read as “the first operational check,” obscuring that the timestamp is compared with the time when the test was first run.  
+  Proposed fix: 时间戳与检验首次执行时间的比较
+- **F33** (major, segment 297): “在首次运行检验之前” can read as “before the first operational check” rather than “before the test was first run.”  
+  Proposed fix: 在检验首次执行之前

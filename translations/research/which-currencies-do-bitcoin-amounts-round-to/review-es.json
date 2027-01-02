@@ -1,8 +1,8 @@
 {
  "page": "/research/which-currencies-do-bitcoin-amounts-round-to/",
  "lang": "es",
- "translation_sha256": "c13175feebad98de15bb1d6845a7f5c23fe6925e92350619c418b5c2438c11f6",
- "source_sha256": "ec6216933d79878d4d11f0b42579389eb160eb599483db702611c2674406564e",
+ "translation_sha256": "dec30b6beda91222128b9d59eae4b0f1e7940cf3a20fdcb7b108b82cb77f3f6d",
+ "source_sha256": "09ae245348781d501771dafe2d3d987b116bd9062b9413ce968566b9e782c3b3",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -152,6 +152,30 @@
    "problem": "«Superó a sus 16 tipos inventados» compares the observed excess with the rates themselves rather than with the results obtained using them. «No superaron a los suyos» can also imply that the yuan and yen did not beat any of their controls, rather than that they did not beat them all.",
    "fix": "El exceso del euro, de 0.19 por cada 100 importes, superó el resultado obtenido con cada uno de sus 16 tipos de cambio inventados. Ni el resultado del yuan ni el del yen superaron todos los resultados de sus respectivos controles, y el de la libra quedó por debajo de los de su control.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 107,
+   "problem": "The bracketed Spanish title omits “In 2014–25.” The dates remain in the English link text, but a reader relying on the Spanish title loses the period covered by the finding. The phrase “que las pequeñas” also specifies a comparison group that the English title does not name.",
+   "fix": "Replace only the bracketed title with: [En el periodo 2014–25, las monedas grandes de bitcoin se gastaron más, pero la diferencia fue menor en el tramo más reciente].",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 380,
+   "problem": "“La primera ejecución de las pruebas” suggests the first run of a defined set of tests. “The first test run” does not specify which or how many tests were run.",
+   "fix": "Sello de tiempo comparado con la primera ejecución de prueba",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 381,
+   "problem": "“Antes de la primera ejecución de las pruebas” can make the cutoff sound like the first run of a test suite rather than the first test run, whatever it included.",
+   "fix": "Antes de la primera ejecución de prueba",
+   "delta_review": "2027-01-01"
   }
  ],
  "could_not_verify": [
@@ -173,7 +197,8 @@
   "F3": "rejected: the suggested bracket repeats «2014–25», which is already in the linked English title, and the number check fails on the extra digits",
   "F1": "fixed: applied to the Spanish text (round 1)",
   "F4": "fixed: applied to the Spanish text (round 1)",
-  "F5": "fixed: applied to the Spanish text (round 1)"
+  "F5": "fixed: applied to the Spanish text (round 1)",
+  "F17": "fixed: bracketed title now includes 'En 2014–25' and drops the added 'que las pequeñas' comparison"
  },
  "scope_segments": [
   1,
@@ -267,6 +292,19 @@
    ],
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-29",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "c13175feebad98de15bb1d6845a7f5c23fe6925e92350619c418b5c2438c11f6",
+   "date": "2027-01-01",
+   "segments": 3,
+   "delta": [
+    107,
+    380,
+    381
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2027-01-01",
    "english": true
   }
  ],
@@ -650,6 +688,8 @@
   "c0a6ffcda2fc",
   "1d719b318d2e",
   "eecb66cf0a5e",
+  "ffa4879f288f",
+  "103a62089be6",
   "8978d90012d2",
   "ba8fc99313f6",
   "0c905962b7eb",
@@ -759,6 +799,24 @@
    "cost_usd": 0.0127,
    "verdict": "Yes. Segment 103 is faithful enough to publish as a labelled translation.",
    "findings": []
+  },
+  {
+   "date": "2027-01-01",
+   "segments": [
+    107,
+    380,
+    381
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11968,
+   "tokens_out": 2092,
+   "cost_usd": 0.0224,
+   "verdict": "Only after the fixes below. The Spanish rendering of the cited title omits the study period and names a comparison group the English leaves implicit. Both timestamp labels should preserve the English reference to the first test run without specifying a set of tests.",
+   "findings": [
+    "F17",
+    "F18",
+    "F19"
+   ]
   }
  ]
 }

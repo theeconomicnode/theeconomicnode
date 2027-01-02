@@ -262,3 +262,16 @@ Segments [67] only; the rest of the page keeps the review above. gpt-6.2-sol (Op
 Yes. Segment 67 is faithful enough to publish as a labelled translation.
 
 None.
+
+## Minimal-diff review, 2027-01-01
+
+Segments [50, 66] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 66 misstates the unit of analysis in the fee study and makes the proposed explanation for the result less clear.
+
+- **F118** (critical, segment 66): “Ancak tüm işlemler için” means “for all transactions,” which describes sample coverage. “For whole transactions” means that each transaction was measured as a whole. “Dolar boyut aralıkları” also obscures that the bands are based on dollar amounts.  
+  Proposed fix: Ücretleri inceleyen çalışma, dolar cinsinden aynı tutar aralıklarını kullanır, ancak bu aralıkları her işlemin toplam tutarına uygular.
+- **F119** (major, segment 66): “Küçük işlemlerin değerinin çok daha büyük bir payını ücretlere verdiğini” makes the transactions sound as though they actively gave up value. The finding compares fees as a share of transaction value.  
+  Proposed fix: Çalışmanın bulgusuna göre, küçük işlemlerde ücretlerin işlem değerine oranı çok daha yüksekti.
+- **F120** (major, segment 66): “Küçük ödemelerin Bitcoin'den çıkması” can be read as small payments ceasing to use bitcoin as a currency. The hypothesis is that they may have moved off the Bitcoin network as fees rose.  
+  Proposed fix: Bu bulgu, bu çalışmanın sonucuna ilişkin başka bir olası açıklamayla ilgilidir: Ücretler yükseldikçe küçük ödemeler Bitcoin ağı dışına kaymış olabilir. İki çalışma da bu olasılığı sınamaz.

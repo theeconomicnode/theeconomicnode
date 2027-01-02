@@ -75,3 +75,18 @@ Only after the fixes below. Several reusable texts blur the distinction between 
   Proposed fix: <b>Las monedas pequeñas de bitcoin se gastaron con más frecuencia de lo que solían gastarse las monedas de la misma antigüedad.</b> Cada línea muestra un grupo de monedas de bitcoin según su importe.
 - **F26** (major, segment 300): «Solo las monedas más viejas explicarían» can read as excluding other explanations. The English gives a counterfactual estimate in which the age distribution is the only thing allowed to change.  
   Proposed fix: Si solo hubiera cambiado la distribución de las monedas por antigüedad, ese cambio explicaría alrededor de la mitad de la caída (intervalo del 39 % al 96 %).
+
+## Minimal-diff review, 2027-01-01
+
+Segments [101, 105, 316, 317] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The Spanish rendering of the cited title omits the study period and changes the measure to spending frequency. The two timestamp labels also introduce multiple tests where the English identifies only the first test run.
+
+- **F27** (critical, segment 101): The Spanish title omits «2014–25». «Se gastaron con más frecuencia que las pequeñas» turns the broader «were spent more» into a claim specifically about frequency and adds an explicit comparison with small coins. The next sentence distinguishes how much coins move from how often they are spent.  
+  Proposed fix: Replace the bracketed title with [En 2014–25, las monedas grandes de bitcoin se gastaron más, pero la diferencia fue menor en los últimos años].
+- **F28** (critical, segment 105): The Spanish title omits «2014–25» and uses «con más frecuencia que las pequeñas» for «were spent more». This makes the cited study appear to measure the same frequency outcome that the question asks whether it should be distinguished from.  
+  Proposed fix: Replace the bracketed title with [En 2014–25, las monedas grandes de bitcoin se gastaron más, pero la diferencia fue menor en los últimos años].
+- **F29** (major, segment 316): «La primera ejecución de las pruebas» implies that a set of tests was run. «The first test run» identifies the reference event without specifying how many tests it involved.  
+  Proposed fix: Sello de tiempo en relación con la primera ejecución de prueba
+- **F30** (major, segment 317): «La primera ejecución de las pruebas» again implies a set of tests rather than referring neutrally to the first test run.  
+  Proposed fix: Después de la primera ejecución de prueba

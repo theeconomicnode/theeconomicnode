@@ -117,7 +117,7 @@ MAX_IMAGES = 4
 ANNOUNCEMENT_RULE_FROM = dt.datetime(2026, 12, 11, tzinfo=dt.timezone.utc)   # earlier announcements were already sent
 MAX_ANNOUNCEMENT_PARTS = 3          # founder standard, Dec 10, 2026: a publication's announcement is at most three posts
 # Labels describe presentation only (PLAYBOOK.md section 13): they feed the metrics report, never topic choice.
-LABEL_KEYS = {'format', 'hook', 'visual', 'link_position', 'experiment', 'arm', 'slot', 'angle', 'reshare_of'}
+LABEL_KEYS = {'format', 'hook', 'visual', 'link_position', 'experiment', 'arm', 'slot', 'angle', 'reshare_of', 'approach'}  # approach: free text (a short name for a storytelling or presentation idea a writer is trying; LEARNINGS.md)
 # Slots (founder decisions, December 10 and 11, 2026): one slot post a day. A post labelled slot = "launch" (a
 # publication's first post), "follow-up" (a later angle on a published study) or "update" (an older study brought back
 # because something real changed) takes that day. Follow-ups and updates use only days left free, so they never crowd
@@ -129,8 +129,22 @@ MAX_SLOT_DAYS_PER_WEEK = 4          # publications (launches) a week; follow-ups
 # weekdays plus Bluesky's strongest day). Studies and methods notes all count as releases. The launch
 # thread goes out at 9 to 10 AM New York (14:00 to 15:00 UTC in winter; the check allows 13:00 to 16:00 UTC for summer). Smaller posts (follow-ups, bank posts, updates) fill the other
 # days, one a day, and never take a day reserved for a release. Approved studies wait in distribution/releases.toml.
-RELEASE_WEEKDAYS = (0, 1, 3, 5)
-RELEASE_DAY_NAMES = "Monday, Tuesday, Thursday and Saturday"
+RELEASE_WEEKDAYS = (0, 1, 3, 5)     # until Jan 3 2027
+# Founder, Jan 1 2027: three releases a week in total from the week of Mon Jan 4 2027 (reviewed early April 2027);
+# Mon, Thu, Sat is the most even spread of the existing days (gaps 3, 2, 2). Earlier dates keep the four-day rule.
+RELEASE_WEEKDAYS_3 = (0, 3, 5)
+THREE_A_WEEK_FROM = dt.date(2027, 1, 4)
+MAX_SLOT_DAYS_PER_WEEK_3 = 3
+
+
+def release_weekdays(d): return RELEASE_WEEKDAYS_3 if d >= THREE_A_WEEK_FROM else RELEASE_WEEKDAYS
+
+
+def max_days_per_week(d): return MAX_SLOT_DAYS_PER_WEEK_3 if d >= THREE_A_WEEK_FROM else MAX_SLOT_DAYS_PER_WEEK
+
+
+def release_day_names(d): return 'Monday, Thursday and Saturday' if d >= THREE_A_WEEK_FROM else 'Monday, Tuesday, Thursday and Saturday'
+RELEASE_DAY_NAMES = "Monday, Tuesday, Thursday and Saturday"   # before Jan 4 2027; see release_day_names()
 RELEASE_WINDOW_UTC = (13, 16)
 # Launches the founder moved outside the usual rules by name (post id -> reason). Exempt from the release window and the
 # one-slot-post-a-day rule only; everything else still applies.
@@ -726,7 +740,7 @@ def next_release_day(posts, after, releases=None, exclude_slugs=()):
     taken = launch_days(posts) | reserved_days(releases, exclude_slugs)
     d = after
     for _ in range(400):
-        if d.weekday() in RELEASE_WEEKDAYS and d not in taken:
+        if d.weekday() in release_weekdays(d) and d not in taken:
             return d
         d += dt.timedelta(days=1)
     raise RuntimeError('no release day within 400 days')
@@ -746,8 +760,8 @@ def check_releases(releases=None, posts=None, today=None):
             E.append(f'releases.toml: {slug}: status must be scheduled or released')
         if r.get('status', 'scheduled') != 'scheduled':
             continue
-        if d.weekday() not in RELEASE_WEEKDAYS and d not in FOUNDER_RELEASE_DAYS:
-            E.append(f'releases.toml: {slug} on {d} ({d:%A}): releases go out on {RELEASE_DAY_NAMES} only')
+        if d.weekday() not in release_weekdays(d) and d not in FOUNDER_RELEASE_DAYS:
+            E.append(f'releases.toml: {slug} on {d} ({d:%A}): releases go out on {release_day_names(d)} only')
         if d < today:
             E.append(f'releases.toml: {slug} was due {d} and is still "scheduled": publish it or move it '
                      '(tools/distribute/release_slot.py assign)')
@@ -772,17 +786,18 @@ def check_slots(posts, releases=None):
         if slot == 'launch':
             weeks.setdefault(week_of(d), set()).add(d)
             if d >= RELEASE_RULE_FROM:
-                if d.weekday() not in RELEASE_WEEKDAYS and d not in FOUNDER_RELEASE_DAYS:
-                    E.append(f'{p.id}: launch on {d} ({d:%A}); publications launch on {RELEASE_DAY_NAMES} only')
+                if d.weekday() not in release_weekdays(d) and d not in FOUNDER_RELEASE_DAYS:
+                    E.append(f'{p.id}: launch on {d} ({d:%A}); publications launch on {release_day_names(d)} only')
                 if not RELEASE_WINDOW_UTC[0] <= p.scheduled.hour < RELEASE_WINDOW_UTC[1] and p.id not in FOUNDER_EXCEPTIONS:
                     E.append(f'{p.id}: launch at {p.scheduled:%H:%M} UTC; the release window is '
                              f'{RELEASE_WINDOW_UTC[0]:02}:00 to {RELEASE_WINDOW_UTC[1]:02}:00 UTC')
         elif d in reserved and p.id not in FOUNDER_EXCEPTIONS and p.scheduled.astimezone(NY).time() < DAILY_POST_TIMES[1]:
             E.append(f'{p.id}: {slot} in the morning slot on {d}, a day reserved for a release (releases.toml); use the midday or 4 PM slot')
     for wk, days in sorted(weeks.items()):
-        if len(days) > MAX_SLOT_DAYS_PER_WEEK:
+        cap = max_days_per_week(min(days))
+        if len(days) > cap:
             E.append(f'week {wk[0]}-W{wk[1]:02}: {len(days)} publication days ({", ".join(str(d) for d in sorted(days))}); '
-                     f'at most {MAX_SLOT_DAYS_PER_WEEK}')
+                     f'at most {cap}')
     return E
 
 

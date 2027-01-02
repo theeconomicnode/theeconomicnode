@@ -1,8 +1,8 @@
 {
  "page": "/subscribe/",
  "lang": "pt-BR",
- "translation_sha256": "6d63dad7411dce2e3196e261ecaf53a079566292902b82977207892be0746df7",
- "source_sha256": "9bdd56f62cfaa1aa61bdc90f9e48343a72489c2de9ac96cc8343bcd7277af9ed",
+ "translation_sha256": "7d777440a5843034b69b595e68eed72eddca6e8de7d8a9b7c01287bba36f708e",
+ "source_sha256": "2c297a6344beb235a2cc377616933704f728f98c788a19eeb5b1e31a4cf0128c",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -29,7 +29,48 @@
   }
  },
  "verdict": "Yes. The Brazilian Portuguese translation is faithful enough to publish as a labelled translation. No critical or major issues require correction.",
- "findings": [],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Sem visões de preço nem sinais” is unclear in Brazilian Portuguese. “Visões de preço” does not plainly mean opinions about prices, and “sinais” omits that these are trading signals.",
+   "fix": "Nunca enviamos opiniões sobre o preço do bitcoin nem sinais de compra ou venda.",
+   "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “o bitcoin é gasto” can be read as bitcoin being used to pay for something. The required first-use gloss is missing.",
+   "fix": "como o bitcoin é gasto (isto é, movimentado, não necessariamente para fazer um pagamento)",
+   "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Uma descoberta de cada vez” suggests a series of discoveries rather than research findings, which need not be discoveries. The glossary fixes “finding” as “achado”.",
+   "fix": "Entender o dinheiro por meio do Bitcoin, um achado de cada vez.",
+   "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Como se o bitcoin é gasto menos do que antes” reads like the start of an “as if” clause rather than an example of a research question.",
+   "fix": "por exemplo, se o bitcoin é gasto menos do que antes",
+   "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 4,
+   "problem": "At its first use in the body, “gasto” lacks the gloss that distinguishes a bitcoin movement from a payment.",
+   "fix": "gasto (isto é, movimentado, não necessariamente para fazer um pagamento)",
+   "delta_review": "2026-12-30"
+  }
+ ],
  "could_not_verify": [],
  "responses": {},
  "carried_over": [
@@ -54,13 +95,25 @@
    ],
    "reason": "Email promise line reworded (founder pick Dec 27)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "6d63dad7411dce2e3196e261ecaf53a079566292902b82977207892be0746df7",
+   "date": "2026-12-30",
+   "segments": 2,
+   "delta": [
+    2,
+    4
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-30",
+   "english": true
   }
  ],
  "read_segments": [
   "91b8f82c6601",
-  "2c32176905e2",
+  "d8015d0a4ac5",
   "cea162f76947",
-  "1304970af072",
+  "0fd15a694efa",
   "bfc1e9f926c2",
   "d4ef87dd09f8",
   "c09bb044d72d",
@@ -95,6 +148,25 @@
    "cost_usd": 0.0138,
    "verdict": "Yes. The four revised segments are faithful enough to publish as a labelled translation.",
    "findings": []
+  },
+  {
+   "date": "2026-12-30",
+   "segments": [
+    2,
+    4
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11679,
+   "tokens_out": 1632,
+   "cost_usd": 0.0198,
+   "verdict": "Only after the fixes below. The description does not clearly say what the newsletter never sends, and both segments risk making readers mistake bitcoin movements for payments.",
+   "findings": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5"
+   ]
   }
  ]
 }

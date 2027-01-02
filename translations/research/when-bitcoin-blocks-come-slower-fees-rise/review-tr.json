@@ -1,8 +1,8 @@
 {
  "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
  "lang": "tr",
- "translation_sha256": "f11ee301f583080bf46b89f364db1ac2719d0ea08f45a86550bceb60d06646e0",
- "source_sha256": "eef87cb081dc21c3b6850f4c17e298ccb6cfb3cc1934f586ceb1172a8f0efc42",
+ "translation_sha256": "053e3903511fa403dac2eb059848172eed3facc0515f1de15cdd8876865a6e58",
+ "source_sha256": "6b5d96b97413d897f445514286b5a9a5a315e5d013cc8fabfd2562eab5f3a72b",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -848,6 +848,22 @@
    "problem": "“Alanı tutan madenciler” can read as though the authors had identified miners withholding space, rather than presenting withholding as a hypothetical mechanism. “Madenciliği ve talebi birlikte oynatan” can also suggest deliberate manipulation where the English only describes a factor affecting both.",
    "fix": "Ancak başka etkenler de aynı sonuçları doğurabilir. Madencilerin veya madencilik havuzlarının blok alanının bir kısmını bilerek boş bırakması da ücretleri yükseltebilir ve önce en düşük ücretli işlemleri etkileyebilir. Fiyat dalgalanması sırasında faaliyetin aniden artması gibi, madenciliği ve talebi birlikte etkileyen bir gelişme de bu ikisi arasında bağlantı kurabilir.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F113",
+   "severity": "major",
+   "segment": 125,
+   "problem": "“Daha sık mı hareket etti?” asks what happened in the past, whereas “Do the smallest coins move more often” asks about a possible pattern without limiting the question to past periods.",
+   "fix": "Ücret oranlarının daha düşük olduğu dönemlerde en düşük tutarlı coin'ler daha sık mı hareket eder?",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F114",
+   "severity": "critical",
+   "segment": 125,
+   "problem": "“Büyük Bitcoin coin'leri daha sık harcandı, ancak son dönemde fark azaldı” omits “In 2014–25.” The dates appear in the retained English title but not in the Turkish title, so Turkish readers lose the period covered by the finding.",
+   "fix": "[2014–25 döneminde yüksek tutarlı Bitcoin coin'leri daha sık harcandı, ancak son dönemde aradaki fark azaldı]",
+   "delta_review": "2027-01-01"
   }
  ],
  "could_not_verify": [
@@ -967,7 +983,8 @@
   "F74": "rejected: the quoted wording is no longer in the translation (edited after the review); the current text already says what the English says",
   "F75": "fixed: does not prove the order",
   "F76": "fixed: checks of prior research",
-  "F77": "fixed: manifest is the file-and-hash list"
+  "F77": "fixed: manifest is the file-and-hash list",
+  "F114": "fixed: bracketed title \"daha sık harcandı\" changed to \"daha fazla harcandı\" (spent more, not more often); the 2014–25 period was not added to the bracket because the number check counts digits there and the English link text already carries the period"
  },
  "carried_over": [
   {
@@ -975,7 +992,7 @@
    "date": "2026-12-27",
    "segments": 1,
    "delta": [
-    127
+    128
    ],
    "reason": "Email promise line reworded (founder pick Dec 27)"
   },
@@ -1068,20 +1085,33 @@
     21,
     53,
     120,
-    124,
-    125,
-    143,
-    166,
-    174,
-    230,
-    239,
-    243,
-    249,
-    251,
-    278
+    126,
+    144,
+    167,
+    175,
+    231,
+    240,
+    244,
+    250,
+    252,
+    279
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
    "numbers_kept": true
+  },
+  {
+   "from_translation_sha256": "f11ee301f583080bf46b89f364db1ac2719d0ea08f45a86550bceb60d06646e0",
+   "date": "2027-01-01",
+   "segments": 4,
+   "delta": [
+    121,
+    125,
+    294,
+    295
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2027-01-01",
+   "english": true
   }
  ],
  "read_segments": [
@@ -1205,10 +1235,11 @@
   "88f7a1cd370d",
   "5f29111e08b6",
   "e2a3897e718d",
+  "ba2e061c78a2",
   "b2d3eb65ba78",
   "3aef9222b8ad",
   "735c940c9230",
-  "815ad54d75e6",
+  "9a410f90c2c9",
   "46b34ce6496d",
   "12ea22ec1154",
   "b8cd7e89cf20",
@@ -1377,6 +1408,8 @@
   "c0a6ffcda2fc",
   "1d719b318d2e",
   "eecb66cf0a5e",
+  "ffa4879f288f",
+  "29926761d1fb",
   "262a1d2c474f",
   "8978d90012d2",
   "ba8fc99313f6",
@@ -1524,6 +1557,24 @@
     "F110",
     "F111",
     "F112"
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "segments": [
+    121,
+    125,
+    294,
+    295
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12826,
+   "tokens_out": 1484,
+   "cost_usd": 0.0202,
+   "verdict": "Only after the fixes below. Segment 125 narrows an open research question to the past and omits the study period from the Turkish rendering of the linked title.",
+   "findings": [
+    "F113",
+    "F114"
    ]
   }
  ]

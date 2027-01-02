@@ -1,0 +1,275 @@
+{
+ "page": "/research/explore/",
+ "lang": "zh-Hans",
+ "translation_sha256": "f9e0d1781bea630fe6e7e424fba7668ea17bfe07872ea383db750e1ae37f125d",
+ "source_sha256": "12b0f1946d6149d2b5881c7f49d868d9fc8ce7eed776445f1ed9fe2a563c44e8",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-31",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 65249,
+ "tokens_in": 15671,
+ "tokens_out": 9379,
+ "cost_usd": 0.0626,
+ "usage": {
+  "prompt_tokens": 15671,
+  "completion_tokens": 9379,
+  "total_tokens": 25050,
+  "prompt_tokens_details": {
+   "cached_tokens": 11072,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6932,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. Several passages change what was measured or what the evidence supports, and some reader-facing questions introduce jargon or imply payments where the English does not.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 37,
+   "problem": "“步长” and “更细的步长” leave a general reader without a clear way to understand how the study decides which amounts count as round.",
+   "fix": "2025 年，按一种金额间隔划定整额时，按美元计恰好落在整额上的情况比按比特币计的更常见；换用更小的金额间隔后，情况则相反。"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 39,
+   "problem": "“被花费” appears here without the required first-use gloss. A reader can take the question to be about purchases rather than movement on the blockchain.",
+   "fix": "与过去相比，被花费（即在链上转移，不一定是支付）的比特币是更多了，还是更少了？"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 40,
+   "problem": "“小额币” is the first use of “币” in the supplied sequence, but it does not explain that each coin is a separate piece of bitcoin, not a whole bitcoin or a type of currency.",
+   "fix": "小额币（这里的“币”指一份独立的比特币，金额不限）"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 40,
+   "problem": "“被花费的比例下降了” specifies a proportional decline. The English says less of the bitcoin that already existed was spent; it does not explicitly identify the measure as a proportion or describe a decline within the period.",
+   "fix": "而在当时已有的比特币中，被花费的部分却更少；原因尚未弄清。"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 53,
+   "problem": "“到账” introduces an account-credit event. The English describes coins arriving on Bitcoin without identifying a deposit or a payment.",
+   "fix": "自 2015 年起的四年间，在比特币链上出现约一小时后被花费的币，枚数超过预期"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 53,
+   "problem": "“这一隆起” reads like a reference to the shape of a chart. On its own, it does not clearly name the excess over the expected number of coins spent.",
+   "fix": "到 2025 年，超出预期的部分只剩下一小部分。"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 55,
+   "problem": "“锁定脚本” introduces specialist jargon into a reader question where the English uses an ordinary word for the lock. “涉及的密钥” also leaves unclear whether the question is about keys listed in the lock or keys actually needed to unlock it.",
+   "fix": "比特币中，金额较大的币，其锁定条件列出的密钥更多吗？"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 56,
+   "problem": "“锁定脚本涉及多个密钥” makes the measured feature sound like general involvement of several keys. The reported comparison is specifically about locks that visibly list several keys.",
+   "fix": "2017–25 年，在比特币链上单独被花费的币中，锁定条件明确列出多个密钥的比例，在金额中等的币中是金额极小的币中的四倍多；不过，有些多密钥的情况可能看不出来。"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 57,
+   "problem": "“小额比特币” can mean small amounts in general rather than separate small coins. “承担了超出其比例的手续费” also makes the bitcoin sound like the fee payer and does not name the share being compared.",
+   "fix": "归到小额币上的手续费份额，是否高于这些币所占的比特币份额？"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 59,
+   "problem": "“小额币” broadens “tiny coins” to small coins generally, whereas the question concerns coins with very small amounts.",
+   "fix": "新的比特币签名所需的手续费，会超过金额极小的币所含的比特币数额吗？"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 65,
+   "problem": "“小额付款转移到比特币之外” can read as a switch away from bitcoin as a currency, rather than a shift in where small payments take place. “付款” also departs from the fixed term “支付”.",
+   "fix": "这关系到本研究结果的另一个可能解释：随着手续费上涨，小额支付转到比特币网络之外进行。两项研究都没有检验这一解释。"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 68,
+   "problem": "“难度重设时是否出现放慢” does not say what might slow down and can be read as a slowdown of the reset itself. The check concerns block production at the reset.",
+   "fix": "沿用最初为手续费与区块供应研究收集的区块表：使用相同的区块和两周难度周期，检验难度重设时出块是否放慢、时间戳是否偏移。"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 69,
+   "problem": "“即六个区块” treats one hour and six blocks as interchangeable. The question depends on those two measures coming apart when blocks take longer.",
+   "fix": "Replace “约一小时（即六个区块）之后” with “之后约一小时（按通常的出块速度算，约为六个区块）”."
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 69,
+   "problem": "“币到账” implies an account credit, “额外的花费” can mean additional costs, and “隆起” does not say what exceeded expectations. The question is whether an above-expected count of coins spent still appears.",
+   "fix": "比特币链上曾出现过这样的现象：币在链上出现约一小时后被花费的枚数高于预期；按通常的出块速度算，这大约是六个区块。当产生六个区块需要超过一小时时，被花费的币是否仍会多于预期？如果会，是在第六个区块时、满一小时时，还是两个时间点都不是？"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 70,
+   "problem": "“以美元整额创建” can imply that the coins were denominated in dollars when created. The question instead classifies them by what their bitcoin amounts were worth in dollars at creation.",
+   "fix": "创建时折合美元恰好为整额的币，是否比创建时折合美元不为整额的币更早被花费？"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 71,
+   "problem": "“区块出现得较少时” can refer to a smaller total number of blocks. The finding concerns how frequently blocks arrived.",
+   "fix": "那项研究考察比特币手续费何时较高，发现出块频率较低时，手续费往往较高。"
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 74,
+   "problem": "“单笔金额” can mean the total amount of a transaction. The English contrasts amounts examined individually with repeated amounts to one address; it does not say the first study measured whole-transaction totals.",
+   "fix": "第一项研究逐个考察金额，比较 2025 年按美元计为整额和按比特币计为整额的情况各有多常见。"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 74,
+   "problem": "“它们保持的是美元价值还是比特币数量” presupposes that one of the two stays fixed. The English asks whether either does. The fixed term here is “比特币数额”.",
+   "fix": "本研究提出的是另一个问题：它追踪发往同一地址的重复金额，考察价格波动时，美元价值是否保持不变，或比特币数额是否保持不变。"
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 75,
+   "problem": "“单笔金额” again suggests whole-transaction totals. That changes what the $10,000 cutoff applies to and obscures the contrast between one amount viewed on its own and repeated amounts.",
+   "fix": "那项研究逐个考察低于 10,000 美元的金额，发现落在美元整额上的比落在相邻数值上的更多。本研究检验仅凭一个金额无法判断的问题：发往同一地址的重复金额，在价格波动后是否保持原有的美元价值。"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 75,
+   "problem": "“两项结果互不印证” can suggest that the results fail to agree or offer no corroboration. The English makes the narrower point that neither result confirms the other.",
+   "fix": "这两项结果都不构成对另一项结果的确认。"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 76,
+   "problem": "“定期付款” adds a regular schedule to “recurring payments,” which need only recur. The fixed term “支付” should also be used consistently in the limitation.",
+   "fix": "第一项研究留下了一个未解答的问题：价格变动时，反复发生的支付是按美元固定，还是按比特币固定？本研究通过检验发往同一地址的重复金额，间接探讨这个问题，但并未确定这些金额对应的是支付。"
+  }
+ ],
+ "could_not_verify": [
+  "The rendered page was not supplied, so the display order and independent reuse of strings labelled only “text” or “attr” could not be verified.",
+  "In segment 56, the English does not specify whether “some may be hidden” refers to keys, locks, or instances of multi-key locking. The proposed wording leaves that referent open."
+ ],
+ "responses": {
+  "F4": "fixed: 被花费的比例下降了 -> 被花费的部分更少 (no decline/proportion claim)",
+  "F8": "fixed: 涉及多个密钥 -> 明确列出多个密钥 (lock naming several keys)",
+  "F13": "fixed: 即六个区块 -> 或六个区块 (English \"or six blocks\"); reviewer wording adds a claim the English lacks",
+  "F16": "fixed: 区块出现得较少时 -> 区块出现得不那么频繁时 (less often)",
+  "F17": "fixed: 单笔金额 -> 单个金额 (single amounts) in both segments",
+  "F19": "fixed: 单笔金额 -> 单个金额 (single amounts) in both segments"
+ },
+ "read_segments": [
+  "e0e073ab24a9",
+  "e215c3e59aa2",
+  "1c4ef9e395d3",
+  "1f7a3230eabd",
+  "2a99aea9bc98",
+  "160bcbe02bee",
+  "261f7f3a3228",
+  "95406fd404b9",
+  "0b8b6fae22bf",
+  "d377fcd44cbf",
+  "98f36ad496d9",
+  "0a589ebadf29",
+  "e3b1e96eede0",
+  "8ee1106ac710",
+  "518fffc28b6e",
+  "1ceaeca49815",
+  "50bf06d217ea",
+  "a4114d1a13cb",
+  "a2c1a83e31d9",
+  "89e1354c085f",
+  "f3fa5f311e92",
+  "82338a984c63",
+  "d79c4dae7532",
+  "34312d966a86",
+  "f0688deaa3b0",
+  "9d137e2007d0",
+  "c51d17e64707",
+  "21c20ebb2a93",
+  "3f34fdd1dfa2",
+  "fa85c790f6c7",
+  "c31c8fdb1d66",
+  "a2623526d512",
+  "49d002f67bda",
+  "2963826db7ba",
+  "55a06dfad577",
+  "4cb6d6d5cd39",
+  "bb330c352891",
+  "5cefe8179e71",
+  "55f77386d28a",
+  "56edf8c34b43",
+  "8b6eb8f157bf",
+  "4cd7174362bd",
+  "3796db0b8f95",
+  "ca21458e4e74",
+  "cfe270bf9fe4",
+  "bcd6d163352f",
+  "5a9a11d49099",
+  "826b8584fdf2",
+  "0991c603c653",
+  "e078f4209ede",
+  "83a26d09103f",
+  "d4b4d7841f46",
+  "f2519042f53e",
+  "e8b5c331b2c2",
+  "91647d379019",
+  "a56e1c048216",
+  "065e5b7c33f5",
+  "2e1ea762d6c2",
+  "c6416e9f7c20",
+  "1c8fecfd4f26",
+  "45170e5ac29f",
+  "e11f93283397",
+  "e00a48951bae",
+  "59829e01c666",
+  "8dc4044214d2",
+  "ce0b29f51b82",
+  "14630e223c67",
+  "31f9bbe62866",
+  "0b8f10dfa7f2",
+  "4d5288299805",
+  "de778572e871",
+  "60f82cf0a329",
+  "1bbef29c41aa",
+  "fc44cf1398ec",
+  "4df711d9881a",
+  "254f5f697a5d",
+  "c1a5ed2b09c5",
+  "b1fb194ca375",
+  "d7b17aaaff66",
+  "0c3d6e43d270"
+ ]
+}

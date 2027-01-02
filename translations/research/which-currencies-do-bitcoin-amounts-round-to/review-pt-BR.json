@@ -1,8 +1,8 @@
 {
  "page": "/research/which-currencies-do-bitcoin-amounts-round-to/",
  "lang": "pt-BR",
- "translation_sha256": "e0c81365230460c35783284965ba122d9019bbae65278b4b63226997e4393ba3",
- "source_sha256": "ec6216933d79878d4d11f0b42579389eb160eb599483db702611c2674406564e",
+ "translation_sha256": "bdbe5ea5314b2ac9fc5ad2c5ac9dba6420d6a62bd62ea9283f3245e92e33dc86",
+ "source_sha256": "09ae245348781d501771dafe2d3d987b116bd9062b9413ce968566b9e782c3b3",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -112,6 +112,14 @@
    "problem": "“O registro não permite saber qual” can point back to the currency rather than to the two possible sources of the choice. The limitation here is that the record cannot distinguish between the sender and the software.",
    "fix": "O registro não permite distinguir entre essas duas possibilidades: a escolha por quem enviou ou pelo software.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 107,
+   "problem": "The bracketed translation starts with “As moedas grandes de bitcoin foram gastas” and omits “In 2014–25”. The years remain in the English link but are missing from the Portuguese statement of the finding.",
+   "fix": "Replace only the bracketed translation with “[Em 2014–25, as moedas de bitcoin de maior valor foram gastas com mais frequência, mas a diferença diminuiu mais recentemente]”.",
+   "delta_review": "2027-01-01"
   }
  ],
  "could_not_verify": [
@@ -129,7 +137,8 @@
   "F8": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
   "F9": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
   "F10": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
-  "F11": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
+  "F11": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F12": "fixed: bracketed title now starts “Em 2014–25”, matches the study's own title; reviewer's “de maior valor” not used"
  },
  "scope_segments": [
   1,
@@ -230,6 +239,19 @@
    ],
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-29",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "e0c81365230460c35783284965ba122d9019bbae65278b4b63226997e4393ba3",
+   "date": "2027-01-01",
+   "segments": 3,
+   "delta": [
+    107,
+    380,
+    381
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2027-01-01",
    "english": true
   }
  ],
@@ -613,6 +635,8 @@
   "c0a6ffcda2fc",
   "1d719b318d2e",
   "eecb66cf0a5e",
+  "ffa4879f288f",
+  "103a62089be6",
   "8978d90012d2",
   "ba8fc99313f6",
   "0c905962b7eb",
@@ -718,6 +742,22 @@
    "cost_usd": 0.0121,
    "verdict": "Yes. Segment 103 is faithful enough to publish as a labelled translation.",
    "findings": []
+  },
+  {
+   "date": "2027-01-01",
+   "segments": [
+    107,
+    380,
+    381
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11950,
+   "tokens_out": 697,
+   "cost_usd": 0.0154,
+   "verdict": "Only after the fix below. The Portuguese version of the linked study title in segment 107 omits the period covered by the finding. Segments 380 and 381 need no changes.",
+   "findings": [
+    "F12"
+   ]
   }
  ]
 }

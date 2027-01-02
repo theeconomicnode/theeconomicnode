@@ -118,3 +118,12 @@ Segments [67] only; the rest of the page keeps the review above. gpt-6.2-sol (Op
 Yes. Segment 67 is faithful enough to publish as a labelled translation.
 
 None.
+
+## Minimal-diff review, 2027-01-01
+
+Segments [50, 66] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. Segment 66 should make clear that the untested hypothesis is about small payments moving off the Bitcoin blockchain, not about people abandoning bitcoin for small payments.
+
+- **F45** (major, segment 66): «Que los pagos pequeños dejaran Bitcoin» can be read as saying that people stopped using bitcoin for small payments. In context, the hypothesis is that those payments moved off the Bitcoin blockchain. The closing «y que ninguno de los dos estudios pone a prueba» also makes it less clear what neither study tests.  
+  Proposed fix: Esto guarda relación con otra posible explicación del resultado de este estudio: que los pagos pequeños pasaran a hacerse fuera de la cadena de Bitcoin a medida que subían las comisiones. Ninguno de los dos estudios pone a prueba esa hipótesis.

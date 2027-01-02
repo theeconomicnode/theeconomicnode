@@ -101,3 +101,20 @@ Only after the fixes below. The translation sometimes turns a comparison of fee 
   Proposed fix: この二年間、ブロックの生成ペースに対する典型的な手数料の反応は、ほぼゼロで不確かなものでした（期間のペア26組。1%の変化につき約0%、おおよそ−1から+1）。
 - **F39** (critical, segment 283): 「ブロックが希少になると手数料率が上がり」 is presented as a separate categorical statement. The English keeps the entire proposed mechanism within one possible interpretation.  
   Proposed fix: 一つの解釈は、単純な供給不足です。ブロックが少ないと手数料率が上がり、パーセントで見ると安い側で上がり幅が最も大きくなる、という見方です。
+
+## Minimal-diff review, 2027-01-01
+
+Segments [121, 125, 294, 295] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The linked titles need to preserve the fee comparison and the study period, and the timing labels should not narrow “test run” to a statistical test.
+
+- **F40** (major, segment 121): 「少額の取引でどれだけの割合を占める」 frames the question around transactions without naming the amount that serves as the denominator. The English asks what fraction of a small bitcoin amount the fee takes.  
+  Proposed fix: ［少額のビットコインを送るとき、手数料は送金額のどれくらいを占めるのでしょうか］
+- **F41** (major, segment 125): 「最も小さなコイン」 does not make clear that ‘smallest’ refers to the amount of bitcoin in each coin, not its physical size.  
+  Proposed fix: ビットコインのコインのうち、金額が最も小さいものは、手数料率が低い時期に、より頻繁に移動するのでしょうか。
+- **F42** (critical, segment 125): The Japanese linked title 「大きなコインのほうがより多く使われたが、最近はその差が小さくなっている」 omits the 2014–25 study period, which appears only in the English link. 「より多く使われた」 can also be read as a greater quantity spent rather than coins being used more frequently.  
+  Proposed fix: ［ビットコインでは、2014–25年に高額のコインのほうが頻繁に使われましたが、近年はその差が小さくなりました］
+- **F43** (major, segment 294): 「最初の検定実行」 specifies a statistical test. The English label only says ‘the first test run’ and does not specify the kind of test.  
+  Proposed fix: タイムスタンプと初回のテスト実行時点の前後関係
+- **F44** (major, segment 295): 「最初の検定実行より後」 narrows the event used for the timing comparison to the running of a statistical test, which the English does not specify.  
+  Proposed fix: 初回のテスト実行より後

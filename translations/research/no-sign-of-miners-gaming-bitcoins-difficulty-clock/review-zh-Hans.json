@@ -1,8 +1,8 @@
 {
  "page": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
  "lang": "zh-Hans",
- "translation_sha256": "73350c3c4fa8af5f2e5b96752c477f3019f204957f238b4d6ed93b5c439abf97",
- "source_sha256": "afe856ec22e134824e606d3e78a8b82e4203d8ee3ee7cd30440c8952aff54d63",
+ "translation_sha256": "886b357363840270c4aa8a22491215005c26c329f631a2821827a7453a610d47",
+ "source_sha256": "c868a8fe3f3a0b685254503ae0fa2ff8bdb887c2e00afabb0b07f4becaaf139f",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -265,6 +265,22 @@
    "problem": "“重置之前没有有意义的变慢” reads like a calque. In particular, “有意义的变慢” can mean that the slowdown was not meaningful in a general sense, rather than that block production did not slow enough to have a material effect.",
    "fix": "比特币难度重置前，出块没有放缓到足以产生实质影响的程度",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F32",
+   "severity": "major",
+   "segment": 296,
+   "problem": "“首次运行检验” can read as “the first operational check,” obscuring that the timestamp is compared with the time when the test was first run.",
+   "fix": "时间戳与检验首次执行时间的比较",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F33",
+   "severity": "major",
+   "segment": 297,
+   "problem": "“在首次运行检验之前” can read as “before the first operational check” rather than “before the test was first run.”",
+   "fix": "在检验首次执行之前",
+   "delta_review": "2027-01-01"
   }
  ],
  "could_not_verify": [
@@ -378,6 +394,18 @@
    ],
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-28",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "73350c3c4fa8af5f2e5b96752c477f3019f204957f238b4d6ed93b5c439abf97",
+   "date": "2027-01-01",
+   "segments": 2,
+   "delta": [
+    296,
+    297
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2027-01-01",
    "english": true
   }
  ],
@@ -677,6 +705,8 @@
   "c0a6ffcda2fc",
   "1d719b318d2e",
   "eecb66cf0a5e",
+  "ffa4879f288f",
+  "103a62089be6",
   "8978d90012d2",
   "ba8fc99313f6",
   "0c905962b7eb",
@@ -795,6 +825,22 @@
     "F29",
     "F30",
     "F31"
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "segments": [
+    296,
+    297
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11873,
+   "tokens_out": 857,
+   "cost_usd": 0.0162,
+   "verdict": "Only after the fixes below. Both labels should make clear that the reference point is the first time the test was run, not the first in a series of operational checks.",
+   "findings": [
+    "F32",
+    "F33"
    ]
   }
  ]

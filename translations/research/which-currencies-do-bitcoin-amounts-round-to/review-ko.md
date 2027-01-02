@@ -88,3 +88,12 @@ Only after the fix below. Segment 103 reverses which study provides context for 
 
 - **F30** (major, segment 103): “맥락을 제공하는 연구:” labels the linked study as the one that provides context. “Gives context to:” means the current study provides context for the linked study.  
   Proposed fix: <b>이 연구는 다음 연구에 맥락을 제공합니다:</b>
+
+## Minimal-diff review, 2027-01-01
+
+Segments [107, 380, 381] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. The Korean rendering of the linked study title in segment 107 omits the study period and specifies a comparison and a measure that the English title leaves implicit. Segments 380 and 381 need no changes.
+
+- **F31** (critical, segment 107): The bracketed Korean title omits “In 2014–25.” It also renders “were spent more” as “작은 코인보다 더 자주 지출되었지만,” explicitly making the claim about frequency and naming small coins as the comparison group. The English title specifies neither.  
+  Proposed fix: Replace only the bracketed Korean title with: [2014–25년에 큰 비트코인 코인이 더 많이 지출되었지만, 최근에는 그 차이가 줄었습니다]

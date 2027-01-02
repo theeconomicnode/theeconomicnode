@@ -1,8 +1,8 @@
 {
  "page": "/subscribe/",
  "lang": "hi",
- "translation_sha256": "226a71502d943eb211081357b6dd35b6be50dfc8c5ecee6da903b058bf059e60",
- "source_sha256": "9bdd56f62cfaa1aa61bdc90f9e48343a72489c2de9ac96cc8343bcd7277af9ed",
+ "translation_sha256": "c7b86c1a33f56183d7ff31d12473a2181b013fcf576b36e1dbbe74ee786a14c4",
+ "source_sha256": "2c297a6344beb235a2cc377616933704f728f98c788a19eeb5b1e31a4cf0128c",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -45,6 +45,30 @@
    "problem": "In “हम भेजते और पोस्ट केवल अंग्रेज़ी में करते हैं”, the placement of “केवल अंग्रेज़ी में” can make the restriction sound as though it applies only to posting. The English applies it to both sending and posting.",
    "fix": "हम जो भी भेजते या पोस्ट करते हैं, वह केवल अंग्रेज़ी में होता है।",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “bitcoin कैसे खर्च होता है” can read as how people pay for things with bitcoin. It lacks the required first-use gloss: “spent” means moved on the blockchain, not necessarily paid to anyone.",
+   "fix": "Bitcoin के अर्थशास्त्र पर मुफ़्त न्यूज़लेटर: हर सोमवार एक छोटा ईमेल, जिसमें बताया जाता है कि bitcoin कैसे खर्च होता है (यानी ब्लॉकचेन पर आगे भेजा जाता है, ज़रूरी नहीं कि भुगतान के तौर पर) और कितना शुल्क लगता है।",
+   "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“कीमत की राय या ट्रेडिंग सिग्नल नहीं” is an unclear fragment. It leaves implicit the English's explicit promise that the publisher never sends either.",
+   "fix": "हम कीमतों पर राय या ट्रेडिंग सिग्नल कभी नहीं भेजते।",
+   "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“bitcoin पहले से कम खर्च होता है” can be read as a question about whether people make fewer purchases with bitcoin. The page text needs its own first-use gloss; readers may not see the separate description.",
+   "fix": "हर अध्ययन Bitcoin की अर्थव्यवस्था से जुड़े एक सीधे सवाल की जाँच करता है, जैसे कि क्या bitcoin अब पहले की तुलना में कम खर्च होता है (यानी ब्लॉकचेन पर कम भेजा जाता है, ज़रूरी नहीं कि भुगतान के तौर पर)।",
+   "delta_review": "2026-12-30"
   }
  ],
  "could_not_verify": [],
@@ -84,14 +108,27 @@
     4
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
-   "numbers_kept": true
+   "numbers_kept": true,
+   "delta_reviewed": "2026-12-30"
+  },
+  {
+   "from_translation_sha256": "226a71502d943eb211081357b6dd35b6be50dfc8c5ecee6da903b058bf059e60",
+   "date": "2026-12-30",
+   "segments": 2,
+   "delta": [
+    2,
+    4
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-30",
+   "english": true
   }
  ],
  "read_segments": [
   "91b8f82c6601",
-  "2c32176905e2",
+  "d8015d0a4ac5",
   "cea162f76947",
-  "1304970af072",
+  "0fd15a694efa",
   "bfc1e9f926c2",
   "d4ef87dd09f8",
   "c09bb044d72d",
@@ -128,6 +165,23 @@
    "findings": [
     "F1",
     "F2"
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "segments": [
+    2,
+    4
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11730,
+   "tokens_out": 1541,
+   "cost_usd": 0.0194,
+   "verdict": "Only after the fixes below. The standalone description and the page text need to distinguish moving bitcoin from making a payment, and the description should state the no-trading-signals promise explicitly.",
+   "findings": [
+    "F3",
+    "F4",
+    "F5"
    ]
   }
  ]

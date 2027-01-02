@@ -74,3 +74,11 @@ Only after the fixes below. The search description drops Bitcoin and changes how
   Proposed fix: Bitcoin: Verlangsamung und Verschiebung der Zeitstempel hin zu späteren Zeiten blieben jeweils weit unter der dafür festgelegten Schwelle
 - **F23** (major, segment 276): “Gerade durch alle vierzehn Tage” and “die Gerade, die diesen Punkt einschließt” can make readers think the line passes through the plotted points. The line is fitted using all fourteen daily values, including the final point; that distinction explains why the line absorbs part of the last day’s rise.  
   Proposed fix: At both occurrences, replace “Gerade durch alle vierzehn Tage” with “an die Werte aller vierzehn Tage angepasste Gerade,” inflected for the sentence. Replace “auch wenn die Gerade, die diesen Punkt einschließt, einen Teil des Anstiegs aufnimmt” with “auch wenn dieser Punkt in die Anpassung der Geraden eingeht und die Gerade dadurch einen Teil des Anstiegs aufnimmt.”
+
+## Minimal-diff review, 2027-01-01
+
+Segments [296, 297] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segments 296 and 297 are faithful to the English and can be published as a labelled translation without changes.
+
+None.

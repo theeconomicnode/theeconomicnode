@@ -72,3 +72,18 @@ Only after the fixes below. The main publication blockers are the confusion betw
   Proposed fix: <b>비트코인을 적게 담은 코인은 예전의 같은 나이 코인보다 더 자주 지출되었습니다(지출은 옮겨졌다는 뜻입니다).</b>
 - **F25** (critical, segment 300): The bold heading “지출된 양은 … 적었습니다” casts a decline relative to the existing stock as a decline in absolute volume. It should match the corrected chart title in segment 47.  
   Proposed fix: <b>이미 존재하던 비트코인 양에 견준 지출량은 2023–25년에 2016–17년보다 적었습니다.</b>
+
+## Minimal-diff review, 2027-01-01
+
+Segments [101, 105, 316, 317] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The Korean title in both citations omits the study period and turns a finding about how much bitcoin moved into one about how often coins moved. The surrounding text also needs to keep those two measures distinct.
+
+- **F26** (critical, segment 101): The Korean title «큰 비트코인 코인이 작은 코인보다 더 자주 지출되었지만» omits 2014–25, changes the amount moved to spending frequency («더 자주»), and adds an explicit comparison with small coins («작은 코인보다») that the English title does not state.  
+  Proposed fix: Replace the bracketed translation with [2014–25년에는 큰 비트코인 코인에 담긴 비트코인이 더 많이 지출됐지만, 최근에는 그 차이가 줄었습니다]. Leave the English link unchanged.
+- **F27** (major, segment 101): «코인 크기별로 얼마나 많이 움직이는지» can be read as how often coins move, while «나이별 지출» can be read as an amount. This obscures the contrast between how much bitcoin moved in each size group and how often coins of a given age were spent.  
+  Proposed fix: 그 연구는 크기 구간별로 코인에 담긴 비트코인이 얼마나 옮겨졌는지를 측정합니다. 이 연구는 이미 존재하던 코인의 나이 구성과 나이별 지출 빈도를 구분해 살펴본 결과, 나이가 같을 때 작은 코인이 더 자주 지출되었다는 점을 발견했습니다.
+- **F28** (major, segment 105): «코인이 움직이는 정도가 늘어난» leaves it unclear whether more bitcoin moved or coins moved more often. The question asks whether the increase in how much moved and the higher-than-expected spending frequency are the same change.  
+  Proposed fix: 2022년 이후 가장 작은 크기 구간들에서 코인에 담긴 비트코인이 더 많이 옮겨진 것은, 작은 코인이 나이에 비추어 예상되는 빈도보다 더 자주 지출된 것과 같은 변화일까요?
+- **F29** (critical, segment 105): The Korean title «큰 비트코인 코인이 작은 코인보다 더 자주 지출되었지만» again omits 2014–25, substitutes frequency for the amount moved, and makes small coins an explicit comparator not stated in the English title.  
+  Proposed fix: Replace the bracketed translation with [2014–25년에는 큰 비트코인 코인에 담긴 비트코인이 더 많이 지출됐지만, 최근에는 그 차이가 줄었습니다]. Leave the English link and surrounding tags unchanged.

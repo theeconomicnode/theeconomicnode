@@ -65,3 +65,11 @@ Only after the fixes below. The translation needs to make clear that the reporte
   Proposed fix: Mapa de calor das moedas de bitcoin, com uma linha por ano de 2014 a 2025, mais uma para 2026 até 8 de dezembro, e uma coluna por faixa de tamanho. Tons mais escuros indicam que as moedas foram gastas (movimentadas) com mais frequência por bitcoin contido na faixa. A faixa das maiores moedas (100 bitcoin ou mais por moeda) foi a mais escura na maioria dos anos, com pico de 106,8 vezes em 2022.
 - **F18** (major, segment 383): “Foram gastas mais vezes [...] e bem menos” can read on its own as a change in the total number of spends. The English compares frequency across the two periods.  
   Proposed fix: As moedas grandes de bitcoin foram gastas com mais frequência em 2020–22 e, depois, com bem menos frequência em 2023–25.
+
+## Minimal-diff review, 2027-01-01
+
+Segments [435, 436] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segments 435 and 436 are faithful enough to publish as a labelled translation. They preserve the timing comparison and use terminology consistent with the supplied context.
+
+None.

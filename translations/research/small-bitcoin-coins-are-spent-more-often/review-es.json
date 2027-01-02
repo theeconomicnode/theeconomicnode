@@ -1,8 +1,8 @@
 {
  "page": "/research/small-bitcoin-coins-are-spent-more-often/",
  "lang": "es",
- "translation_sha256": "ddb9d5b1c84c9c8cca7b70e51276353d03794dd2f205b8cdab1233bb88ad3918",
- "source_sha256": "f80c120d55de9b5926275ac73f36799f067de24bfd3162ee9824cdb45d0c778d",
+ "translation_sha256": "a00bc543ef575eb03cff031fbea8cb160bf7d485d10de750a777a793a25b7006",
+ "source_sha256": "97317572f000b2d357abc12fb265f6f76c2bf4fa3a9a3c56fda9a2e096cdfb40",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -232,6 +232,38 @@
    "problem": "«Solo las monedas más viejas explicarían» can read as excluding other explanations. The English gives a counterfactual estimate in which the age distribution is the only thing allowed to change.",
    "fix": "Si solo hubiera cambiado la distribución de las monedas por antigüedad, ese cambio explicaría alrededor de la mitad de la caída (intervalo del 39 % al 96 %).",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F27",
+   "severity": "critical",
+   "segment": 101,
+   "problem": "The Spanish title omits «2014–25». «Se gastaron con más frecuencia que las pequeñas» turns the broader «were spent more» into a claim specifically about frequency and adds an explicit comparison with small coins. The next sentence distinguishes how much coins move from how often they are spent.",
+   "fix": "Replace the bracketed title with [En 2014–25, las monedas grandes de bitcoin se gastaron más, pero la diferencia fue menor en los últimos años].",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F28",
+   "severity": "critical",
+   "segment": 105,
+   "problem": "The Spanish title omits «2014–25» and uses «con más frecuencia que las pequeñas» for «were spent more». This makes the cited study appear to measure the same frequency outcome that the question asks whether it should be distinguished from.",
+   "fix": "Replace the bracketed title with [En 2014–25, las monedas grandes de bitcoin se gastaron más, pero la diferencia fue menor en los últimos años].",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F29",
+   "severity": "major",
+   "segment": 316,
+   "problem": "«La primera ejecución de las pruebas» implies that a set of tests was run. «The first test run» identifies the reference event without specifying how many tests it involved.",
+   "fix": "Sello de tiempo en relación con la primera ejecución de prueba",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 317,
+   "problem": "«La primera ejecución de las pruebas» again implies a set of tests rather than referring neutrally to the first test run.",
+   "fix": "Después de la primera ejecución de prueba",
+   "delta_review": "2027-01-01"
   }
  ],
  "could_not_verify": [
@@ -265,7 +297,9 @@
   "F23": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
   "F24": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
   "F25": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
-  "F26": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
+  "F26": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F27": "fixed: bracketed title now includes 'En 2014–25' and drops the added 'que las pequeñas' comparison",
+  "F28": "fixed: bracketed title now includes 'En 2014–25' and drops the added 'que las pequeñas' comparison"
  },
  "scope_segments": [
   2,
@@ -379,6 +413,20 @@
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
    "numbers_kept": true
+  },
+  {
+   "from_translation_sha256": "ddb9d5b1c84c9c8cca7b70e51276353d03794dd2f205b8cdab1233bb88ad3918",
+   "date": "2027-01-01",
+   "segments": 4,
+   "delta": [
+    101,
+    105,
+    316,
+    317
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2027-01-01",
+   "english": true
   }
  ],
  "read_segments": [
@@ -697,6 +745,8 @@
   "c0a6ffcda2fc",
   "1d719b318d2e",
   "eecb66cf0a5e",
+  "ffa4879f288f",
+  "29926761d1fb",
   "262a1d2c474f",
   "8978d90012d2",
   "ba8fc99313f6",
@@ -824,6 +874,26 @@
     "F24",
     "F25",
     "F26"
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "segments": [
+    101,
+    105,
+    316,
+    317
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12841,
+   "tokens_out": 1434,
+   "cost_usd": 0.02,
+   "verdict": "Only after the fixes below. The Spanish rendering of the cited title omits the study period and changes the measure to spending frequency. The two timestamp labels also introduce multiple tests where the English identifies only the first test run.",
+   "findings": [
+    "F27",
+    "F28",
+    "F29",
+    "F30"
    ]
   }
  ]

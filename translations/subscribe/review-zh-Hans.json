@@ -1,8 +1,8 @@
 {
  "page": "/subscribe/",
  "lang": "zh-Hans",
- "translation_sha256": "92d29e4e7936297c8600e32aef4fdd1b329537ef800135a6aefff8ab5f55607d",
- "source_sha256": "9bdd56f62cfaa1aa61bdc90f9e48343a72489c2de9ac96cc8343bcd7277af9ed",
+ "translation_sha256": "871925ad2609dab27f88ed335883852820913090073fd28402fbf42977291707",
+ "source_sha256": "2c297a6344beb235a2cc377616933704f728f98c788a19eeb5b1e31a4cf0128c",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -29,7 +29,24 @@
   }
  },
  "verdict": "Yes. The Simplified Chinese text is faithful enough to publish as a labelled translation. No critical or major issues were found.",
- "findings": [],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “讲比特币怎么花” sounds like advice on how to spend bitcoin. The English describes what the newsletter covers: how bitcoin is moved, not how readers should use it.",
+   "fix": "介绍比特币如何被花费（即如何在区块链上转移，不一定是支付），以及手续费是多少。",
+   "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“比特币是否比以前花得更少” can be read as asking whether people use smaller amounts of bitcoin for purchases. The English asks whether bitcoin spending activity has declined, without specifying a metric or implying purchases.",
+   "fix": "例如，与过去相比，比特币的花费活动（即在区块链上的转移，不一定是支付）是否有所减少。",
+   "delta_review": "2026-12-30"
+  }
+ ],
  "could_not_verify": [],
  "responses": {},
  "carried_over": [
@@ -54,13 +71,25 @@
    ],
    "reason": "Email promise line reworded (founder pick Dec 27)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "92d29e4e7936297c8600e32aef4fdd1b329537ef800135a6aefff8ab5f55607d",
+   "date": "2026-12-30",
+   "segments": 2,
+   "delta": [
+    2,
+    4
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-30",
+   "english": true
   }
  ],
  "read_segments": [
   "91b8f82c6601",
-  "2c32176905e2",
+  "d8015d0a4ac5",
   "cea162f76947",
-  "1304970af072",
+  "0fd15a694efa",
   "bfc1e9f926c2",
   "d4ef87dd09f8",
   "c09bb044d72d",
@@ -95,6 +124,22 @@
    "cost_usd": 0.0148,
    "verdict": "Yes. The four changed segments are faithful enough to publish as a labelled translation.",
    "findings": []
+  },
+  {
+   "date": "2026-12-30",
+   "segments": [
+    2,
+    4
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11705,
+   "tokens_out": 1388,
+   "cost_usd": 0.0186,
+   "verdict": "Only after the fixes below. Both changed segments can be read as referring to purchases, whereas the English uses “spent” for bitcoin moved on the blockchain, whether or not it was used for a payment.",
+   "findings": [
+    "F1",
+    "F2"
+   ]
   }
  ]
 }

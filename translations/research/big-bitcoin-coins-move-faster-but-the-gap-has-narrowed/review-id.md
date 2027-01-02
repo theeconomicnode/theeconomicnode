@@ -344,3 +344,14 @@ Only after the fixes below. The translation needs to make the Bitcoin subject an
   Proposed fix: Selesai (12 Desember 2026): gradien tetap ada setelah penyesuaian menurut jenis transaksi
 - **F157** (major, segment 480): “Perputaran jumlah” does not distinguish an output count from an amount of bitcoin, the distinction between this measure and the preceding value-turnover measure.  
   Proposed fix: <a href="/methods/measures/#count-turnover-by-band">Perputaran berdasarkan jumlah output menurut pita ukuran output</a> <span class="muted">(versi 1)</span>
+
+## Minimal-diff review, 2027-01-01
+
+Segments [435, 436] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Only after the fixes below. Both segments must distinguish the first run of a test from the first test so that the timestamp is compared with the correct event.
+
+- **F158** (critical, segment 435): “pengujian pertama” means “the first test.” In the English, “first” refers to the run, not to the test itself. The label therefore changes the reference event for the timestamp comparison.  
+  Proposed fix: Cap waktu dibandingkan dengan pelaksanaan pertama pengujian
+- **F159** (critical, segment 436): “Sebelum pengujian pertama” says the timestamp came before the first test, rather than before the first run of the test. This changes what the timing statement refers to.  
+  Proposed fix: Sebelum pelaksanaan pertama pengujian

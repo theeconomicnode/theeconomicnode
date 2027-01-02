@@ -138,3 +138,18 @@ Segments [67] only; the rest of the page keeps the review above. gpt-6.2-sol (Op
 Yes. Segment 67 is faithful enough to publish as a labelled translation.
 
 None.
+
+## Minimal-diff review, 2027-01-01
+
+Segments [50, 66] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 50 needs no major or critical fix. Segment 66 narrows the linked title from amounts to transactions, obscures what the fee study measured, and makes an untested explanation read like something that happened.
+
+- **F54** (major, segment 66): The translated title says “小额交易” for “small amounts.” That narrows the title to transactions; the English introduces whole transactions separately when it describes the study’s method.  
+  Proposed fix: ［金额较小时，比特币手续费占其中多大比例？］
+- **F55** (major, segment 66): “同样的美元大小档” does not clearly identify the bands as ranges of transaction amounts measured in dollars.  
+  Proposed fix: 手续费研究按整笔交易的金额（以美元计）分组，采用与本研究相同的金额区间。
+- **F56** (major, segment 66): “小额交易拿出去付手续费的价值份额” makes transactions sound like they pay fees. The finding is about the share of each transaction’s value that went to fees.  
+  Proposed fix: 该研究发现，小额交易的手续费占整笔交易金额的比例要高得多。
+- **F57** (critical, segment 66): “小额支付离开了比特币” reads as an event that happened and can imply that the payments stopped using bitcoin altogether. The English presents a possible shift away from on-chain payments that neither study tested.  
+  Proposed fix: 这一发现与本研究结果的另一种可能解释有关：随着手续费上升，小额支付可能转向比特币链上交易以外的渠道。两项研究都没有检验这一解释。
