@@ -1,4 +1,4 @@
-// The research map: every study is a dot on one ring, grouped by theme (founder, December 28, 2026: layout "A, the ring
+// The research map: every study is a dot on one ring, grouped by theme (research director, December 28, 2026: layout "A, the ring
 // that opens"). While the names fit (FIT studies) they stand beside the dots; above that the ring shows dots and theme
 // names, and a theme opens into a named view. DATA comes from tools/explorer.py.
 const FIT=26,$=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
