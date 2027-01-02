@@ -2724,7 +2724,7 @@ MEDIA_KIT_BIO = ('The Economic Node is an independent research project in Bitcoi
 MEDIA_KIT_BOILERPLATE = ('The Economic Node is an independent research project that studies Bitcoin as an economic system. '
                          'It works from the public Bitcoin record, in aggregate, and each study\'s test plan is written down before the test is run, and a public dated record shows which plans also have a Bitcoin timestamp from before the run. '
                          'Studies that found nothing are published too, with what they can and cannot rule out, and every correction is listed. '
-                         'Data are free to reuse (CC0), code is MIT-licensed, and text and charts are CC BY 4.0. The project is self-funded, and the founder holds bitcoin, which we say openly. '
+                         'Data are free to reuse (CC0), code is MIT-licensed, and text and charts are CC BY 4.0. The project is self-funded, and the research director holds bitcoin, which we say openly. '
                          'It does not sell the financial, exchange, custody or analytics products it studies, and it has no token. theeconomicnode.com/independence/')
 
 def media_kit_body():
@@ -3394,7 +3394,7 @@ def who_answers_block(entry, sj=None):
     # the negative only while it is true: study.json reviews marked `human` (the same record study_trust reads)
     checked = WHO_ANSWERS_CHECKED + (' AI review is not peer review.' if any(r.get('human') for r in sj.get('reviews') or [])
                                      else ' No outside human expert has reviewed it, and AI review is not peer review.')
-    rows = [('Author of record', f'{e(S["name"])}, an independent research project. Its founder chose this question, approved this page '
+    rows = [('Author of record', f'{e(S["name"])}, an independent research project. Its research director chose this question, approved this page '
                                  'and is accountable for it. <a href="/about/">About us</a>'),
             ('Checked by', e(checked) + f' Anyone can download the <a href="/research/{e(entry["slug"])}/materials/">data and code</a> and check or repeat this work.'),
             ('If it is wrong', '<a href="/challenge/">Challenge it</a>. A substantive challenge gets a published response, and a material '
