@@ -117,7 +117,7 @@ ul.register .muted{font-size:14px;margin-left:6px}ul.register .rsum{margin:6px 0
 .tr-kept{border-left:3px solid var(--line);padding-left:14px;margin:0 0 16px}.tr-kept>p.muted{font-size:var(--t-small);margin:0 0 4px}
 .tr-label p{margin:0}
 .listen{margin:-6px 0 24px;font-size:var(--t-small);color:var(--ink2)}.listen summary{cursor:pointer;width:fit-content}.listen summary:hover{color:var(--ink)}.listen audio,.episodes audio{display:block;width:100%;max-width:560px;margin:10px 0 6px}.listen p{margin:0;color:var(--ink3)}
-/* Site UI/UX audit (founder decision, Dec 13, 2026). Header Subscribe: same restraint as the other links, set apart
+/* Site UI/UX audit (research director decision, Dec 13, 2026). Header Subscribe: same restraint as the other links, set apart
    only by the accent colour. Five links fit one row at 390px. */
 .site nav a.nav-sub{color:var(--acc)}
 @media (max-width:420px){.site nav{gap:8px;font-size:14.5px}}
@@ -146,7 +146,7 @@ main a,main h2,main h3{overflow-wrap:break-word}
 nav.sections{margin:-6px 0 28px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-family:var(--sans);font-size:var(--t-small);line-height:1.9;color:var(--ink3)}nav.sections b{font-weight:550;color:var(--ink2);margin-right:4px}nav.sections a{text-decoration:none}
 
 
-/* Reading paths (/reading-paths/, .rp) and TEN operational definitions (/glossary/, .gl): founder decision, December 17,
+/* Reading paths (/reading-paths/, .rp) and TEN operational definitions (/glossary/, .gl): research director decision, December 17,
    2026; tools/reading_paths.py and tools/glossary.py. Built for dozens of paths and hundreds of entries. */
 .rp .kicker-top,.gl .kicker-top{font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:0 0 6px}
 .rp .small,.gl .small{font-size:14px}
@@ -162,7 +162,7 @@ nav.sections{margin:-6px 0 28px;padding:10px 0;border-top:1px solid var(--line);
 .rp .count,.gl .count{font-size:14px;margin:10px 0 0}
 .rp .none,.gl .none{display:none}
 .rp .more,.gl .more{display:block;font:600 14px var(--sans);color:var(--acc);background:none;border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:40px;margin:8px 0 4px;cursor:pointer}
-/* Open questions (/research/open-questions/, .oq): founder, December 18, 2026, moved off the register onto its own page */
+/* Open questions (/research/open-questions/, .oq): research director, December 18, 2026, moved off the register onto its own page */
 .oq .tools{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 6px}
 .oq .tools input{flex:1 1 240px;font:16px var(--sans);padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .oq .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;align-items:center}
@@ -182,7 +182,7 @@ nav.sections{margin:-6px 0 28px;padding:10px 0;border-top:1px solid var(--line);
 .oq-st.oq-connection::before{content:"";display:inline-block;width:14px;border-top:2px dashed currentColor;vertical-align:middle;margin-right:6px}
 .oq-st.oq-taken-up{color:var(--ink2)}
 .openq-link{margin:20px 0;font-family:var(--sans);font-size:var(--t-small)}
-/* Topics wrap onto new lines on /reading-paths/, never a sideways scroll (founder, December 17, 2026: design B) */
+/* Topics wrap onto new lines on /reading-paths/, never a sideways scroll (research director, December 17, 2026: design B) */
 .rp .chips{flex-wrap:wrap;overflow:visible;align-items:center}
 .rp .chips .clab{font:600 14px var(--sans);color:var(--ink3);margin-right:2px}
 .rp .chips button{min-height:36px;padding:5px 12px}
@@ -310,7 +310,7 @@ main.wide{max-width:1100px}
 @media(max-width:600px){.rx .lede{font-size:17.5px;margin-bottom:14px}
 }
 
-/* map card: a small picture of the map beside the words (founder, December 29, 2026). Study pages do not load this file:
+/* map card: a small picture of the map beside the words (research director, December 29, 2026). Study pages do not load this file:
    explorer.py card_css copies this block, up to the blank line, into them, so it must not lean on rules elsewhere. */
 a.card.mapcard{display:flex;gap:24px;align-items:center;margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-family:var(--sans);color:inherit;text-decoration:none}a.card.mapcard:hover{border-color:var(--acc)}.mapcard p{margin:0;font-size:var(--t-small);color:var(--ink2);line-height:1.5}a.card.mapcard .go{margin-top:8px;color:var(--acc);font-weight:550}.mapcard svg{flex:0 0 230px;width:230px;height:auto;background:var(--soft);border-radius:8px}
 .mapcard path{fill:none;stroke:var(--ink3);stroke-width:1.4;opacity:.75}.mapcard path.o{stroke-dasharray:.5 4.5;stroke-linecap:round;stroke-width:2}.mapcard h2,.mapcard h3{font:600 16px/1.35 var(--sans);margin:0 0 4px}.mapcard path.off{opacity:.25}.mapcard path.on{stroke:var(--ink);opacity:1}.mapcard .me{fill:none;stroke:var(--ink);stroke-width:2.5}
@@ -394,7 +394,7 @@ ul.rr-record{padding-left:34px}.rr-record h3{font:600 14px var(--sans);color:var
 .rr-t:has(tr.main) tr:not(.main) td{color:var(--ink2)}
 @media print{.rr-warn,.rr-t tr.main td{background:#fff!important}.rr-warn{border:1px solid #000;border-left-width:4px}.rr-appendix{break-before:page}}
 .rv .card.std{border:2px solid var(--acc);padding:20px 20px}
-/* Work With Us size cards (founder, Dec 24, 2026): one full-width row per size, what you get on the left and three example
+/* Work With Us size cards (research director, Dec 24, 2026): one full-width row per size, what you get on the left and three example
    questions on the right, so no card is a narrow column with empty space under it. Stacks on a phone. */
 .rv .tiers{display:grid;gap:14px;margin:16px 0}
 .rv .tiers .tier{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 32px;margin:0;padding:22px 24px}
