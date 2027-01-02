@@ -778,7 +778,7 @@ def podcast_links():
 def podcast_follow():
     if not EPISODES: return ''
     items = ''.join(f'<li><a href="{html.escape(u)}">{t}</a></li>' for t, u in podcast_links())
-    return ('<h2>As a podcast</h2><p>Each study, read aloud by an AI-generated voice from its published text. '
+    return ('<h2>As a podcast</h2><p>Each study, read aloud from its published text. '
             f'<a href="/podcast/">About the podcast</a>.</p><ul>{items}</ul>')
 
 def podcast_body():
