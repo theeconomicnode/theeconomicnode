@@ -1,8 +1,8 @@
 {
  "page": "/subscribe/",
  "lang": "tr",
- "translation_sha256": "13c3b3409c93eef19027d45cdf8e944720b329948d4d5da399f3b1fe3981c768",
- "source_sha256": "9bdd56f62cfaa1aa61bdc90f9e48343a72489c2de9ac96cc8343bcd7277af9ed",
+ "translation_sha256": "9e27ec21cd347990ade9abb57ec3af38c7b62fb75b9f2b5f6d818fbfbfe5d793",
+ "source_sha256": "2c297a6344beb235a2cc377616933704f728f98c788a19eeb5b1e31a4cf0128c",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -53,13 +53,71 @@
    "problem": "“Yayımlanmış metninden yapay zekâ tarafından üretilmiş bir sesle” can make the published text sound like the source used to generate the voice. In English, it is the text that the AI-generated voice reads aloud.",
    "fix": "Her çalışmanın yayımlanmış metni, yapay zekânın ürettiği bir sesle okunur. <a href=\"/podcast/\">Podcast hakkında</a>.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Fiyat görüşü yok” omits trading signals and replaces “We never send” with a statement of absence rather than an explicit commitment about what the newsletter sends.",
+   "fix": "Fiyatlara ilişkin görüş veya alım satım sinyali asla göndermeyiz.",
+   "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In this standalone description, “bitcoin'in nasıl harcandığı” can be read as referring only to payments. The required first-use gloss is missing.",
+   "fix": "bitcoin'in nasıl harcandığı (yani, ödeme olsun ya da olmasın, blokzincir üzerinde nasıl aktarıldığı)",
+   "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Ücretlerin maliyeti” can suggest a separate cost associated with the fees rather than how much the fees themselves are.",
+   "fix": "ücretlerin ne kadar tuttuğu",
+   "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 4,
+   "problem": "At the first use in the page body, “daha az harcanıp harcanmadığı” lacks the gloss distinguishing movement on the blockchain from payment. Readers who do not see the standalone description could infer that the study measures payments.",
+   "fix": "After the sentence ending “tek bir sade soruyu sınar,” add: Burada “harcanmak”, bitcoin'in blokzincir üzerinde aktarılması demektir; bu aktarımın bir ödeme olması gerekmez.",
+   "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Fiyat görüşü yok” omits trading signals and does not preserve the explicit promise never to send either kind of content.",
+   "fix": "Fiyata ilişkin görüş ya da alım satım sinyali hiçbir zaman göndermeyiz.",
+   "delta_review": "2026-12-31"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“bitcoin'in nasıl harcandığı” can suggest purchases or payments. The standalone description omits the required first-use gloss that explains what is measured.",
+   "fix": "Replace “bitcoin'in nasıl harcandığı” with “bitcoin'in nasıl harcandığı (yani ödeme olsun ya da olmasın, Bitcoin ağında nasıl aktarıldığı)”.",
+   "delta_review": "2026-12-31"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“bitcoin'in eskisinden daha az harcanıp harcanmadığı” lacks the first-use gloss in the body, so readers may take the example to be about payments rather than movements of bitcoin.",
+   "fix": "After the sentence ending in “sınar”, add: “Burada harcanmak, Bitcoin ağında aktarılmak demektir; bu aktarımın ödeme olması gerekmez.”",
+   "delta_review": "2026-12-31"
   }
  ],
  "could_not_verify": [],
  "responses": {
   "F1": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
   "F2": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
-  "F3": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
+  "F3": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F4": "fixed: \"Fiyat görüşü yok.\" changed to \"Fiyat görüşü ya da alım satım sinyali asla göndermeyiz.\" (commitment and trading signals added; shortened to fit 160 characters)",
+  "F8": "fixed: same edit as F4"
  },
  "carried_over": [
   {
@@ -89,18 +147,30 @@
    "date": "2026-12-28",
    "segments": 2,
    "delta": [
-    4,
     17
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
-   "numbers_kept": true
+   "numbers_kept": true,
+   "delta_reviewed": "2026-12-31"
+  },
+  {
+   "from_translation_sha256": "13c3b3409c93eef19027d45cdf8e944720b329948d4d5da399f3b1fe3981c768",
+   "date": "2026-12-30",
+   "segments": 2,
+   "delta": [
+    2,
+    4
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-30",
+   "english": true
   }
  ],
  "read_segments": [
   "91b8f82c6601",
-  "2c32176905e2",
+  "d8015d0a4ac5",
   "cea162f76947",
-  "1304970af072",
+  "0fd15a694efa",
   "bfc1e9f926c2",
   "d4ef87dd09f8",
   "c09bb044d72d",
@@ -138,6 +208,42 @@
     "F1",
     "F2",
     "F3"
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "segments": [
+    2,
+    4
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11729,
+   "tokens_out": 1771,
+   "cost_usd": 0.0206,
+   "verdict": "Only after the fixes below. The description drops the promise never to send trading signals, and both the description and the body need to distinguish bitcoin moved on the blockchain from bitcoin used for a payment.",
+   "findings": [
+    "F4",
+    "F5",
+    "F6",
+    "F7"
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "segments": [
+    2,
+    4,
+    17
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11811,
+   "tokens_out": 1530,
+   "cost_usd": 0.0195,
+   "verdict": "Only after the fixes below. The description omits the promise never to send trading signals, and both the standalone description and the body need to clarify that spending means moving bitcoin, not necessarily making a payment.",
+   "findings": [
+    "F8",
+    "F9",
+    "F10"
    ]
   }
  ]

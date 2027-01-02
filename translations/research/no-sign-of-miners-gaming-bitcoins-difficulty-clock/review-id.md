@@ -269,3 +269,11 @@ Only after the fixes below. The description changes the strength and scope of th
   Proposed fix: Bukti itu diatestasi di blok Bitcoin 980.194 sebelum analisis atas paruh konfirmasi dijalankan.
 - **F121** (major, segment 321): “Cap waktu disahkan melalui blok” implies formal approval, whereas “attested in block” records an attestation.  
   Proposed fix: Selesai (14 Desember 2026; diatestasi di blok 980.194)
+
+## Minimal-diff review, 2027-01-01
+
+Segments [296, 297] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segments 296 and 297 are faithful enough to publish as a labelled translation. Neither requires a critical or major fix.
+
+None.

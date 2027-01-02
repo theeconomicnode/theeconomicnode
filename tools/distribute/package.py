@@ -685,8 +685,8 @@ def main(argv):
     slug = st['slug']
     url = f'{SITE}/research/{slug}/'
     day = dt.date.fromisoformat(a.date or st['date'])
-    if day >= q.RELEASE_RULE_FROM and day.weekday() not in q.RELEASE_WEEKDAYS and day not in q.FOUNDER_RELEASE_DAYS:
-        sys.exit(f'{day} is a {day:%A}: publications launch on {q.RELEASE_DAY_NAMES} only (PLAYBOOK section 10). '
+    if day >= q.RELEASE_RULE_FROM and day.weekday() not in q.release_weekdays(day) and day not in q.FOUNDER_RELEASE_DAYS:
+        sys.exit(f'{day} is a {day:%A}: publications launch on {q.release_day_names(day)} only (PLAYBOOK section 10). '
                  f'Next release day: python3 tools/distribute/release_slot.py next')
     at = lambda d, t: q.ny_stamp(day + dt.timedelta(days=d), t)   # New York time, written in UTC (daylight saving safe)
     made = []

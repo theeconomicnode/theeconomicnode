@@ -80,3 +80,14 @@ Only after the fixes below. The most consequential changes concern what was meas
   Proposed fix: 점과 함께 데이터가 뒷받침하는 불확실성의 범위를 표시했습니다(2016–2024년). 비트코인의 블록(트랜잭션 묶음)이 뜸하게 나왔을 때, 블록이 더 꽉 찼거나 몇몇 대규모 채굴자 집단이 만든 블록의 비중이 더 컸다고 해서 수수료가 더 많이 올랐는지는 분명하지 않았습니다.
 - **F29** (major, segment 283): “채굴자가 블록 공간의 일부를 트랜잭션에 내주지 않는 것” names miners as the actors in a list where the English specifies no actor and none of the possible mechanisms was observed.  
   Proposed fix: 입찰, 블록에 넣을 트랜잭션의 선별, 블록 공간의 일부를 트랜잭션에 내주지 않는 일은 모두 가능한 메커니즘이지만, 어느 것도 관찰되지 않았습니다.
+
+## Minimal-diff review, 2027-01-01
+
+Segments [121, 125, 294, 295] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 125 loses the cited study’s date range in Korean and leaves unclear what makes a coin small or large.
+
+- **F30** (major, segment 125): In the standalone question, “가장 작은 코인” can read as the smallest cryptocurrency rather than a separate piece of bitcoin with the smallest amount.  
+  Proposed fix: 비트코인에서 금액이 가장 작은 코인은 수수료율이 더 낮은 기간에 더 자주 옮겨질까요?
+- **F31** (critical, segment 125): The English citation changes “2014–25” to “2014~25” instead of preserving the exact title. The Korean title replaces the date range with “이 기간,” which can point back to the low-fee periods in the preceding question, and “더 많이 지출” can suggest a greater amount of bitcoin rather than more frequent spending.  
+  Proposed fix: <span class="muted">관련 연구: <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [2014–25년에는 비트코인에서 금액이 큰 코인이 더 자주 지출되었지만, 최근에는 그 차이가 줄었습니다].</span>

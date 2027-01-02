@@ -1029,6 +1029,121 @@
   },
   {
    "kind": "text",
+   "en": "Old-format change share",
+   "tr": "旧形式のおつりの割合"
+  },
+  {
+   "kind": "text",
+   "en": "<code>old-format-change-share</code> · version 1, December 31, 2026 · percent",
+   "tr": "<code>old-format-change-share</code> · バージョン1、2026年12月31日 · パーセント"
+  },
+  {
+   "kind": "text",
+   "en": "In two-output transactions whose inputs all spend legacy single-key (P2PKH) outputs, with change inferred as the single non-round output when exactly one output is an exact multiple of 100,000 sats and at least 100,000: the share of inferred change outputs that are P2PKH, pooled over the weeks of a period.",
+   "tr": "入力がすべて従来型の単一鍵（P2PKH）の出力を使う、出力が二つのトランザクションで、出力の一つだけが 100,000 sats 以上かつ 100,000 sats ちょうどの倍数であるとき、きりのよくないもう一方の出力をおつりと推定します。推定したおつりの出力のうち P2PKH であるものの割合を、ある期間の各週にわたってまとめて求めたものです。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> share = sum over weeks of (P2PKH inferred change outputs) / sum over weeks of (inferred change outputs)",
+   "tr": "<b>計算式：</b>share = sum over weeks of (P2PKH inferred change outputs) / sum over weeks of (inferred change outputs)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Inferred change outputs in R-identified leg2 transactions",
+   "tr": "<b>分母：</b>R で特定された leg2（出力が二つ）のトランザクションの、推定したおつりの出力"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Weekly and by ISO year, 2016-W01 to 2017-W39, 2019-W02 to 2020-W52 and 2023-W01 to 2026-W48, every non-coinbase transaction outside the 1-in-100 discovery sample.",
+   "tr": "<b>対象範囲：</b>週ごとと ISO 年ごと、2016-W01 から 2017-W39、2019-W02 から 2020-W52、2023-W01 から 2026-W48。100分の1の探索用標本の外にある、コインベース以外のすべてのトランザクション。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Change is inferred, not observed; covers 6 to 10% of such transactions in 2019-26 and about a quarter in 2016-17; repeated cross-sections, no wallet followed; P2PKH versus non-P2PKH, not SegWit adoption.",
+   "tr": "<b>限界：</b>おつりは観察したものではなく推定したものです。対象になるのは、2019〜26年ではそのようなトランザクションの6〜10%、2016〜17年では約四分の一です。繰り返しの横断面であり、ウォレットは追跡していません。比べているのは P2PKH とそれ以外であり、SegWit の普及ではありません。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>既知の感度：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "R10: 10,000-sat round rule",
+   "tr": "R10：10,000 sats のきりのよい金額のルール"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a>",
+   "tr": "<b>導入した研究：</b><a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a>［旧形式のビットコインのトランザクションは、新しい形式に切り替わったのでしょうか。それとも、単に減っただけなのでしょうか。］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a>",
+   "tr": "使用している研究：<a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a>［旧形式のビットコインのトランザクションは、新しい形式に切り替わったのでしょうか。それとも、単に減っただけなのでしょうか。］"
+  },
+  {
+   "kind": "text",
+   "en": "Old-format population ratio",
+   "tr": "旧形式のトランザクション数の比"
+  },
+  {
+   "kind": "text",
+   "en": "<code>old-format-population-ratio</code> · version 1, December 31, 2026 · ratio",
+   "tr": "<code>old-format-population-ratio</code> · バージョン1、2026年12月31日 · 比"
+  },
+  {
+   "kind": "text",
+   "en": "Mean weekly count of two-output transactions spending only legacy single-key (P2PKH) inputs with an inferred change output (round-amount rule) in 2023-W01 to 2025-W52, divided by the same mean weekly count in 2019-W02 to 2020-W52.",
+   "tr": "2023-W01 から 2025-W52 の期間について、従来型の単一鍵（P2PKH）の入力だけを使い、おつりの出力を推定できた（きりのよい金額のルール）出力が二つのトランザクションの週平均件数を、2019-W02 から 2020-W52 の同じ週平均件数で割ったものです。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> ratio = (count 2023-W01..2025-W52 / 156 weeks) / (count 2019-W02..2020-W52 / 103 weeks)",
+   "tr": "<b>計算式：</b>ratio = (count 2023-W01..2025-W52 / 156 weeks) / (count 2019-W02..2020-W52 / 103 weeks)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Mean weekly count in 2019-W02 to 2020-W52",
+   "tr": "<b>分母：</b>2019-W02 から 2020-W52 の週平均件数"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> 2019-W02 to 2020-W52 against 2023-W01 to 2025-W52, every non-coinbase transaction outside the 1-in-100 discovery sample.",
+   "tr": "<b>対象範囲：</b>2019-W02 から 2020-W52 と 2023-W01 から 2025-W52 の比較。100分の1の探索用標本の外にある、コインベース以外のすべてのトランザクション。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> A ratio of weekly rates, not of users or wallets; counts move with demand, batching, fees and the mix of activity; context ratios for all leg2 (0.130) and any legacy input (0.155) are reported beside it.",
+   "tr": "<b>限界：</b>週ごとの発生率の比であり、利用者やウォレットの比ではありません。件数は、需要、バッチ、手数料、活動の構成によって変わります。比較の参考として、leg2（出力が二つ）のすべてのトランザクション（0.130）と、従来型の入力を一つでも含むトランザクション（0.155）の比を併記しています。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>代替の定義：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "all leg2 transactions",
+   "tr": "leg2（出力が二つ）のすべてのトランザクション"
+  },
+  {
+   "kind": "text",
+   "en": "transactions with any legacy input",
+   "tr": "従来型の入力を一つでも含むトランザクション"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a>",
+   "tr": "<b>導入した研究：</b><a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a>［旧形式のビットコインのトランザクションは、新しい形式に切り替わったのでしょうか。それとも、単に減っただけなのでしょうか。］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a>",
+   "tr": "使用している研究：<a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a>［旧形式のビットコインのトランザクションは、新しい形式に切り替わったのでしょうか。それとも、単に減っただけなのでしょうか。］"
+  },
+  {
+   "kind": "text",
    "en": "Six-confirmation bunching (W)",
    "tr": "六回承認前後の集中（W）"
   },

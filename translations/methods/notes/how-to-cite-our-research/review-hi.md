@@ -54,3 +54,23 @@ Only after the fixes below. The Hindi needs to make clear who can cite the resea
   Proposed fix: किसी व्याख्या को ऐसे उद्धृत करना मानो वह जाँचा हुआ परिणाम हो, सावधानी से किए गए किसी अध्ययन को ग़लत ढंग से उद्धृत करने का सबसे आम तरीका है।
 - **F17** (major, segment 35): “राशियों के डॉलर में गोल होने की दर” can sound like a rate at which amounts become round in dollars. The study counts observed amounts that are round in dollars and compares how often they occur with amounts at each sat increment.  
   Proposed fix: अध्ययन में पाया गया कि छोटे आउटपुट में डॉलर के हिसाब से गोल राशियाँ उन राशियों से ज़्यादा बार मिलीं जो 10,000 sat के गुणज थीं, लेकिन उन राशियों से ज़्यादा बार नहीं मिलीं जो 1,000 sat के गुणज थीं।
+
+## Minimal-diff review, 2026-12-30
+
+Segments [19] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+The translation is faithful enough to publish as a labelled translation only after the fix below.
+
+- **F18** (critical, segment 19): “अध्ययन की संख्या” reads as the number of studies. Here, 1 is the identifier assigned to this study, not a count.  
+  Proposed fix: कुंजी में अध्ययन का क्रमांक और संस्करण का संकेत होता है (इस अध्ययन का क्रमांक 1 है और संस्करण 1.6 का संकेत v16 है)।
+
+## Minimal-diff review, 2026-12-31
+
+Segments [10, 19, 26, 35] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The citation key must identify the study by its assigned number, and the definition of a confirmatory finding must make clear that the finding was tested against the prediction and decision rules.
+
+- **F19** (critical, segment 19): “अध्ययन की संख्या” reads as a count of studies, not the assigned number of the study being cited. The 1 in the example identifies the study.  
+  Proposed fix: कुंजी में अध्ययन का क्रमांक और उसका संस्करण, दोनों होते हैं (संस्करण 1.6 के लिए क्रमशः 1 और v16)
+- **F20** (major, segment 26): “एक भविष्यवाणी और निर्णय-नियमों के आधार पर” says what the check was based on, but does not clearly say that the prediction and decision rules were the criteria against which the finding was tested.  
+  Proposed fix: एक <b>पुष्टि-परीक्षण वाले</b> निष्कर्ष को एक पूर्वानुमान और निर्णय-नियमों की कसौटी पर परखा गया था। पूर्वानुमान और निर्णय-नियम, दोनों, पुष्टि-परीक्षण चलाने से पहले तय किए गए थे।

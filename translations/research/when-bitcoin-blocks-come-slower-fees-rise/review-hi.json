@@ -1,8 +1,8 @@
 {
  "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
  "lang": "hi",
- "translation_sha256": "320024c7d82a87b3b7aa52b42218938d13f466dfa104b4953ab843a9a0260e91",
- "source_sha256": "eef87cb081dc21c3b6850f4c17e298ccb6cfb3cc1934f586ceb1172a8f0efc42",
+ "translation_sha256": "e6bde48d8583809e0b88644a0291773bb1015b4f99a2d333ba1bd7c812723f4e",
+ "source_sha256": "6b5d96b97413d897f445514286b5a9a5a315e5d013cc8fabfd2562eab5f3a72b",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -769,6 +769,38 @@
    "problem": "“जगह रोकने वाले माइनर या पूल भी शुल्क बढ़ा सकते थे” reads as a claim about miners or pools who withheld space and their ability to raise fees. The English presents withholding itself as a hypothetical mechanism, not an observed action.",
    "fix": "अगर माइनर या माइनिंग पूल ब्लॉक में कुछ जगह रोककर रखें, तो इससे भी शुल्क बढ़ सकते हैं और सबसे पहले सबसे कम शुल्क वाले लेनदेन पर असर पड़ सकता है।",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F102",
+   "severity": "major",
+   "segment": 16,
+   "problem": "In “माइनर, जो Bitcoin के लेनदेन-ब्लॉक जोड़ते हैं, शुल्क बढ़ाने के लिए जगह रोक रखी हो सकती है,” the miners are not grammatically linked to the act of withholding space. The English identifies them as the possible actors, without claiming that anyone did it.",
+   "fix": "माइनर Bitcoin में लेनदेन के ब्लॉक जोड़ते हैं। हो सकता है कि उन्होंने शुल्क बढ़ाने के लिए ब्लॉक में जगह रोक रखी हो।",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F103",
+   "severity": "major",
+   "segment": 121,
+   "problem": "“इस शोध को संदर्भ देता है” can be read as saying that this study cites the linked research. “Gives context to” means that this study provides background for understanding it.",
+   "fix": "<b>यह अध्ययन इस शोध को समझने के लिए पृष्ठभूमि देता है:</b>",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F104",
+   "severity": "major",
+   "segment": 125,
+   "problem": "“सबसे छोटे सिक्के अधिक बार खर्च होते हैं” can be read as asking whether the coins are used for purchases more often. The English asks whether they move more often, regardless of whether there is a payment.",
+   "fix": "क्या कम शुल्क दर वाली अवधियों में बिटकॉइन के सबसे छोटे सिक्के चेन पर अधिक बार आगे भेजे जाते हैं?",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F105",
+   "severity": "critical",
+   "segment": 125,
+   "problem": "The Hindi title “बड़े बिटकॉइन सिक्के छोटे सिक्कों से ज़्यादा बार खर्च हुए, पर हाल में यह अंतर घटा है” leaves out 2014–25, so Hindi readers must rely on the English title for the period. It also adds “छोटे सिक्कों से,” a comparison the English title does not explicitly name.",
+   "fix": "[2014–25 में बिटकॉइन के बड़े सिक्के ज़्यादा बार खर्च हुए, लेकिन हाल में यह अंतर कम रहा]",
+   "delta_review": "2027-01-01"
   }
  ],
  "could_not_verify": [
@@ -876,7 +908,8 @@
   "F65": "fixed: the result of the test is unresolved",
   "F66": "rejected: follows the English label; wording preference",
   "F67": "rejected: the label shown is the data fingerprint; the quoted wording is not in the current Hindi (the price-return phrase is fixed elsewhere)",
-  "F68": "fixed: checks of earlier research, stage A when the study was opened"
+  "F68": "fixed: checks of earlier research, stage A when the study was opened",
+  "F105": "fixed: bracketed gloss now includes 2014–25 and drops \"छोटे सिक्कों से\"/\"बार\" to match the English title"
  },
  "carried_over": [
   {
@@ -884,7 +917,7 @@
    "date": "2026-12-27",
    "segments": 1,
    "delta": [
-    127
+    128
    ],
    "reason": "Email promise line reworded (founder pick Dec 27)"
   },
@@ -978,19 +1011,33 @@
     53,
     87,
     120,
-    124,
-    125,
-    174,
-    230,
-    243,
-    249,
+    126,
+    175,
+    231,
+    244,
     250,
     251,
-    278,
-    284
+    252,
+    279,
+    285
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
    "numbers_kept": true
+  },
+  {
+   "from_translation_sha256": "320024c7d82a87b3b7aa52b42218938d13f466dfa104b4953ab843a9a0260e91",
+   "date": "2027-01-01",
+   "segments": 5,
+   "delta": [
+    16,
+    121,
+    125,
+    294,
+    295
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2027-01-01",
+   "english": true
   }
  ],
  "read_segments": [
@@ -1114,10 +1161,11 @@
   "88f7a1cd370d",
   "5f29111e08b6",
   "e2a3897e718d",
+  "ba2e061c78a2",
   "b2d3eb65ba78",
   "3aef9222b8ad",
   "735c940c9230",
-  "815ad54d75e6",
+  "9a410f90c2c9",
   "46b34ce6496d",
   "12ea22ec1154",
   "b8cd7e89cf20",
@@ -1286,6 +1334,8 @@
   "c0a6ffcda2fc",
   "1d719b318d2e",
   "eecb66cf0a5e",
+  "ffa4879f288f",
+  "29926761d1fb",
   "262a1d2c474f",
   "8978d90012d2",
   "ba8fc99313f6",
@@ -1431,6 +1481,27 @@
     "F99",
     "F100",
     "F101"
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "segments": [
+    16,
+    121,
+    125,
+    294,
+    295
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13108,
+   "tokens_out": 2853,
+   "cost_usd": 0.0274,
+   "verdict": "Only after the fixes below. The translation needs to make clear who might have withheld block space, distinguish coin movement from spending in the research question, and restore the date range in the translated study title.",
+   "findings": [
+    "F102",
+    "F103",
+    "F104",
+    "F105"
    ]
   }
  ]

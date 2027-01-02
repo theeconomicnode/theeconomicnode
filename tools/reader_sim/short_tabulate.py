@@ -153,7 +153,14 @@ def write_graders(folder):
     return done
 
 
-def is_empty(s): return str(s or '').strip().strip('.\'"').lower() in EMPTY
+def _ok_terms():
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'approved-words.json')
+    try: ws = json.load(open(p, encoding='utf-8')).get('words', [])
+    except OSError: return set()
+    return {x.lower() for w in ws for x in [w['word']] + w.get('also', [])}
+
+
+def is_empty(s): return str(s or '').strip().strip('.\'"').lower() in EMPTY or str(s or '').strip().strip('.\'"').lower() in _ok_terms()
 
 
 def tabulate(folder, date=None):

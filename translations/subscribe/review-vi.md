@@ -22,3 +22,16 @@ Segments [2, 4, 7, 17] only; the rest of the page keeps the review above. gpt-6.
 Yes. The changed segments are faithful enough to publish as a labelled translation.
 
 None.
+
+## Minimal-diff review, 2026-12-30
+
+Segments [2, 4] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The standalone description and the body text can both be read as referring only to payments, and the description does not explicitly retain the commitment never to send price views or trading signals.
+
+- **F2** (major, segment 2): In the standalone description, “bitcoin được chi tiêu” can be read as bitcoin used to pay for something. The English refers to movement, not necessarily payment.  
+  Proposed fix: về cách bitcoin được chi tiêu (tức là được di chuyển, không nhất thiết là để thanh toán) và mức phí phải trả
+- **F3** (major, segment 2): “Không có nhận định giá hay tín hiệu giao dịch” describes what is absent but does not explicitly say that the authors never send either.  
+  Proposed fix: Chúng tôi không bao giờ gửi nhận định về giá hay tín hiệu giao dịch.
+- **F4** (major, segment 4): At the first use in the body, “bitcoin có được chi tiêu ít hơn trước hay không” can make the study sound as though it measures payments rather than movement. A reader who has not seen the description needs the distinction here.  
+  Proposed fix: chẳng hạn liệu bitcoin có được chi tiêu (tức là được di chuyển, không nhất thiết là để thanh toán) ít hơn trước đây hay không

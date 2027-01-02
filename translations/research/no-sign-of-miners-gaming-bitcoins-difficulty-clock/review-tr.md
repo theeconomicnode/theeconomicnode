@@ -207,3 +207,11 @@ Only after the fixes below. Several passages blur the difference between when bl
   Proposed fix: Bu, belirsizlik aralığı verilmeyen ve ayrı bir teste tabi tutulmayan betimleyici bir alt grup ortalamasıdır; doğrulayıcı bir sonuç değildir. Protokol yalnızca test edilen yarıdaki dönemlerin birlikte değerlendirilmesiyle elde edilen tahmini test eder. Tek tek yıl aralıklarının tahminleri rastlantısal dalgalanmalara açıktır. Doğrulayıcı sonuç, toplu tahmine uygulanan testin sonucudur. Buradaki yıl aralığı, keşif yarısı ve son 12 blok karşılaştırmaları betimleyicidir; sağlamlık testleri değildir.
 - **F90** (major, segment 286): “Zaman damgası itmesi” is opaque, and “buna yöneliktir … onu test etmez” leaves the reader to infer what the proposal addresses and what the study did not test.  
   Proposed fix: Bu çalışma, ağ genelinde ortalamada önem taşıyacak büyüklükte ne bir yavaşlama ne de zaman damgalarında bir ileri kayma buldu. Bu, kurala yönelik bir saldırının imkânsız olduğu anlamına gelmez. Önerilen <a href="https://bips.dev/54">BIP 54</a> değişikliği time-warp saldırısını önlemeyi amaçlar; bu çalışma önerilen değişikliği test etmez.
+
+## Minimal-diff review, 2027-01-01
+
+Segments [296, 297] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segments 296 and 297 are faithful enough to publish as a labelled translation.
+
+None.

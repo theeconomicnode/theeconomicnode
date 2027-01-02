@@ -1,8 +1,8 @@
 {
  "page": "/research/small-bitcoin-coins-are-spent-more-often/",
  "lang": "id",
- "translation_sha256": "cb7804588265dbb42c064115c884d23824fe66acd97cccd0d3555894a9a52bd8",
- "source_sha256": "f80c120d55de9b5926275ac73f36799f067de24bfd3162ee9824cdb45d0c778d",
+ "translation_sha256": "0d4918174a00475d75615486ac1e56804f84fe9391e728622d03dd5b615a4782",
+ "source_sha256": "97317572f000b2d357abc12fb265f6f76c2bf4fa3a9a3c56fda9a2e096cdfb40",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -893,6 +893,62 @@
    "problem": "“Lebih sedikit dari bitcoin yang sudah ada yang dibelanjakan” obscures the compared amount, “Berbayang” does not clearly identify the shaded areas, and “Titik kosong” can suggest missing values rather than a marker for partial-year data.",
    "fix": "Pembuka: <b>Jumlah bitcoin yang dibelanjakan dari persediaan yang sudah ada lebih kecil pada 2023–25 daripada pada 2016–17.</b> Penutup: Area berarsir menunjukkan dua periode yang kami bandingkan. Penanda berbentuk lingkaran tanpa isian menunjukkan data 2026 yang hanya mencakup periode hingga 11 Desember.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F120",
+   "severity": "critical",
+   "segment": 101,
+   "problem": "The bracketed title omits “In 2014–25” and translates “were spent more” as “lebih sering dibelanjakan,” turning an extent comparison into a frequency comparison.",
+   "fix": "[Pada 2014–25, koin bitcoin besar dibelanjakan lebih banyak, tetapi belakangan selisihnya mengecil]",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F121",
+   "severity": "major",
+   "segment": 101,
+   "problem": "“Seberapa banyak setiap ukuran koin bergerak” makes the sizes themselves sound like what moves. The study measures coin movement within each size group.",
+   "fix": "Studi itu mengukur seberapa besar perpindahan koin pada tiap kelompok ukuran;",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F122",
+   "severity": "major",
+   "segment": 101,
+   "problem": "“Pembelanjaan pada setiap usia” suggests purchases or expenditure. Here “spending” means coins moving at each age, whether or not a payment took place.",
+   "fix": "studi ini memisahkan usia koin yang sudah ada dari perpindahan koin pada tiap usia",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F123",
+   "severity": "major",
+   "segment": 105,
+   "problem": "“Naiknya seberapa banyak ukuran koin terkecil bergerak” obscures what increased: movement of coins in the smallest size groups. “Perubahan yang sama dengan koin kecil yang …” then makes the comparison sound like one between a change and the coins themselves, rather than between two patterns.",
+   "fix": "Apakah peningkatan perpindahan koin pada kelompok-kelompok ukuran terkecil setelah 2022 merupakan perubahan yang sama dengan lebih seringnya koin kecil dibelanjakan daripada yang diperkirakan berdasarkan usianya?",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F124",
+   "severity": "critical",
+   "segment": 105,
+   "problem": "The bracketed title omits “In 2014–25” and translates “were spent more” as “lebih sering dibelanjakan,” turning an extent comparison into a frequency comparison.",
+   "fix": "[Pada 2014–25, koin bitcoin besar dibelanjakan lebih banyak, tetapi belakangan selisihnya mengecil]",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F125",
+   "severity": "major",
+   "segment": 316,
+   "problem": "“Dibandingkan dengan pengujian pertama” can be read as referring to the first of several distinct tests. The timestamp is compared with when the test was first run.",
+   "fix": "Cap waktu dibandingkan dengan waktu pengujian pertama kali dijalankan",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F126",
+   "severity": "major",
+   "segment": 317,
+   "problem": "“Setelah pengujian pertama” can refer to the first of several distinct tests rather than the first time the test was run.",
+   "fix": "Setelah pengujian pertama kali dijalankan",
+   "delta_review": "2027-01-01"
   }
  ],
  "could_not_verify": [
@@ -1019,7 +1075,9 @@
   "F116": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
   "F117": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
   "F118": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
-  "F119": "fixed: answered 2026-12-28 by an edit to the same sentence for another finding (one review round, founder Dec 23, 2026)"
+  "F119": "fixed: answered 2026-12-28 by an edit to the same sentence for another finding (one review round, founder Dec 23, 2026)",
+  "F120": "fixed: added \"Pada 2014–25,\" to the bracketed title; kept \"lebih sering dibelanjakan\" to match the linked study's own translated title",
+  "F124": "fixed: added \"Pada 2014–25,\" to the bracketed title; kept \"lebih sering dibelanjakan\" to match the linked study's own translated title"
  },
  "carried_over": [
   {
@@ -1066,10 +1124,10 @@
     268,
     286,
     302,
-    331,
     333,
     335,
-    354
+    337,
+    356
    ],
    "reason": "fix review findings (number/hedge/claim)"
   },
@@ -1155,6 +1213,20 @@
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
    "numbers_kept": true
+  },
+  {
+   "from_translation_sha256": "cb7804588265dbb42c064115c884d23824fe66acd97cccd0d3555894a9a52bd8",
+   "date": "2027-01-01",
+   "segments": 4,
+   "delta": [
+    101,
+    105,
+    316,
+    317
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2027-01-01",
+   "english": true
   }
  ],
  "read_segments": [
@@ -1473,6 +1545,8 @@
   "c0a6ffcda2fc",
   "1d719b318d2e",
   "eecb66cf0a5e",
+  "ffa4879f288f",
+  "29926761d1fb",
   "262a1d2c474f",
   "8978d90012d2",
   "ba8fc99313f6",
@@ -1610,6 +1684,29 @@
     "F117",
     "F118",
     "F119"
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "segments": [
+    101,
+    105,
+    316,
+    317
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12841,
+   "tokens_out": 3029,
+   "cost_usd": 0.028,
+   "verdict": "Only after the fixes below. The cited title loses its date range and turns a comparison of how much moved into one of how often coins moved. The body also blurs what was measured, and the timestamp labels do not distinguish the first run from the first test.",
+   "findings": [
+    "F120",
+    "F121",
+    "F122",
+    "F123",
+    "F124",
+    "F125",
+    "F126"
    ]
   }
  ]

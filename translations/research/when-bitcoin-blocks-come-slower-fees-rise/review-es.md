@@ -55,3 +55,14 @@ Only after the fixes below. The search description obscures what the study could
   Proposed fix: cuando Bitcoin generó menos bloques al día
 - **F17** (major, segment 283): «En porcentaje más en el extremo barato» gives a comparative, whereas «most in percent» says that the percentage rise would be greatest at the low end under this interpretation.  
   Proposed fix: Una interpretación es la escasez ordinaria: cuando los bloques escasean, las tasas de comisión suben, y la mayor subida porcentual se da en el tramo de comisiones bajas.
+
+## Minimal-diff review, 2027-01-01
+
+Segments [121, 125, 294, 295] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Solo después de aplicar las correcciones indicadas. En el segmento 125, la pregunta no identifica el bitcoin cuando se lee por separado y la traducción del título citado omite el periodo del hallazgo.
+
+- **F18** (major, segment 125): «Las monedas más pequeñas» no identifica el bitcoin: leída por separado, la pregunta puede entenderse como referida a monedas de curso legal.  
+  Proposed fix: ¿Se mueven con más frecuencia las monedas de bitcoin de menor importe en los periodos en que las tasas de comisión son más bajas?
+- **F19** (critical, segment 125): La traducción entre corchetes omite «In 2014–25», que delimita el hallazgo, aunque el periodo sigue visible en el enlace en inglés. Además, «que las pequeñas» explicita una comparación que el título inglés deja implícita.  
+  Proposed fix: [En 2014–25, las monedas grandes de bitcoin se gastaron con más frecuencia, aunque la diferencia fue menor hacia el final del periodo]

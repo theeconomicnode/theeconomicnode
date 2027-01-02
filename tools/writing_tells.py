@@ -34,6 +34,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # (rule id, level, regex, why). Regexes run on one sentence at a time, with curly quotes made straight.
 BANNED = (r"(?:delv(?:e|es|ed|ing)\b|seamless(?:ly)?\b|here's the (?:thing|kicker|catch|deal)\b|the truth is\b|"
           r"to leverage\b|leverage the\b)")
+def _never_rules():
+    # founder, December 31, 2026 18:26Z: phrasings readers misread are never generated (tools/reader_sim/never-phrases.json)
+    try: d = json.load(open(os.path.join(ROOT, 'tools', 'reader_sim', 'never-phrases.json'), encoding='utf-8'))
+    except OSError: return []
+    return [('never-phrase', 'WARN', re.compile(x['pattern'], re.I), x['why'] + '; use: ' + x['use']) for x in d.get('phrases', [])]
+
+
 SENTENCE_RULES = [
     ('banned-word', 'FAIL', re.compile(r"\b" + BANNED, re.I),
      'buzzword or setup phrase from the short banned list: say the plain thing, or cut it'),
@@ -63,6 +70,7 @@ SENTENCE_RULES = [
     ('trailing-modifier', 'WARN', re.compile(r",\s+(?:with (?:examples|details|context|caveats|more)|and (?:why|how)(?! (?:we|they|it|the|a)\b)|plus (?:examples|context)|and what (?:it means|comes next))\s*[.!?:]*\s*$", re.I),
      'a modifier trailing after a comma (", with examples", ", and why"): make it its own sentence or cut it'),
 ]
+SENTENCE_RULES += _never_rules()
 # A short sentence that starts "Not ..." right after a full sentence is the scrap of the flip.
 SCRAP = re.compile(r"^Not\b(?! (?:financial|investment|legal|tax) advice|all\b|every\b|only\b|just\b|yet\b)[^.!?]{0,40}[.!?]?$")
 AUX = re.compile(r"\b(?:is|are|was|were|be|been|has|have|had|do|does|did|can|could|will|would|may|might|must|should|rose|fell|grew|ran|saw|got|went|came|left|held|paid|sent|spent|took|gave|made|kept|won|lost)\b", re.I)

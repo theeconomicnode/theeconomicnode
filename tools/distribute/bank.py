@@ -40,6 +40,7 @@ import argparse, datetime as dt, json, os, re, shutil, sys, tomllib
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import postqueue as q  # noqa: E402
+import hooks as H  # noqa: E402
 
 BANK = os.path.join(q.ROOT, 'distribution', 'bank')
 TYPES = {   # founder's content types -> post angle label
@@ -259,6 +260,16 @@ def card_values(spec):
     return ' '.join(vals + [str(x) for x in spec.get('x', [])] + [spec.get('title', ''), spec.get('subtitle', ''), spec.get('note', '')])
 
 
+def opening_variety_warnings(b):
+    """Warning: a bank whose queueable posts all open in the same form teaches the weekly report nothing and settles on one formula
+    (distribution/LEARNINGS.md, "keep exploring"). Four or more posts need at least two forms (hooks.py). Presentation only."""
+    kinds = [H.opening_kind(p.get('text', '')) for p in b.get('post', []) if p.get('type') not in NOT_STANDALONE]
+    if len(kinds) >= 4 and len(set(kinds)) == 1:
+        return [f'{b.get("slug", "")}: all {len(kinds)} supporting posts open as a "{kinds[0]}"; vary at least one opening form '
+                '(an accurate comparison, an expectation and its turn, a plain finding) so the weekly report can compare them (LEARNINGS.md)']
+    return []
+
+
 def chart_warnings(b):
     """Warnings: a bank post attaches only a chart that passes the picture line (tools/STUDY-PACKAGE.md, chart audit and
     social voice audit, December 20, 2026). A chart in a post is seen with no article beside it, so it must be a simple
@@ -354,13 +365,16 @@ def check(b, page=None, ann=None):
         if p.get('use') in CARRIED:
             continue
         text, xt = p.get('text', ''), p.get('x_text', '')
+        if p.get('link_url'):
+            err = tool_link_error(p['link_url'])
+            if err: E.append(f'{w}: link_url {err}')
         if p.get('link_part'):
             # link_part = true (Dec 23, 2026): the standard two-part layout. The text carries no link, so it has the whole
             # length for the finding; the queued post gets a second part with LINK_LINE and the study link.
             if 'http' in text:
                 E.append(f'{w}: with link_part = true the text carries no link; the link goes in the second part')
-        elif not text.rstrip().endswith(url):
-            E.append(f'{w}: text must end with the study link {url}')
+        elif not text.rstrip().endswith(p.get('link_url') or url):
+            E.append(f'{w}: text must end with the {"tool" if p.get("link_url") else "study"} link {p.get("link_url") or url}')
         if q.text_length('bluesky', text) > q.LIMITS['bluesky']:
             E.append(f'{w}: text is {q.text_length("bluesky", text)} characters on Bluesky (limit {q.LIMITS["bluesky"]})')
         if xt and q.text_length('x', xt) > q.LIMITS['x']:
@@ -448,6 +462,7 @@ def render_graphic(b, p, url, folder):
 
 LINK_LINE = ("This post comes from a study by The Economic Node. You can read all of it for free, with its data and what it "
              "can't show, here:")
+TOOL_LINK_LINE = "Try it yourself, with the study's data and limits:"   # a tool post (PLAYBOOK 12e)
 
 
 _READS = None
@@ -501,6 +516,19 @@ def has_graphic(p):
     return bool(p.get('chart') or p.get('card'))
 
 
+def tool_link_error(link):
+    """A tool post (PLAYBOOK 12e) links the tool page instead of the study page. The page must be a tool page that the
+    founder approved (product-approvals.json) and that exists in the repository. Returns '' when it does, else why not."""
+    m = re.fullmatch(re.escape(q.SITE) + r'/tools/([a-z0-9-]+)/', link or '')
+    if not m: return f'must be {q.SITE}/tools/<name>/'
+    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    page = f'content/tools/{m.group(1)}.html'
+    if not os.path.isfile(os.path.join(root, page)): return f'points at a tool page that does not exist ({page})'
+    appr = json.load(open(os.path.join(root, 'product-approvals.json'), encoding='utf-8')).get('approved', [])
+    if not any(page in a.get('paths', []) for a in appr): return f'points at {page}, which has no founder approval in product-approvals.json'
+    return ''
+
+
 def write_post(b, p, when, slot, launch, at=None):
     import package as P
     slug = b['slug']
@@ -513,16 +541,18 @@ def write_post(b, p, when, slot, launch, at=None):
     L = [f'# From the content bank distribution/bank/{slug}.toml ({p["type"]}, {p["priority"]}, {p["status"]}). PLAYBOOK.md section 7d.',
          f'id = "{pid}"', 'kind = "study"', f'scheduled = {q.ny_stamp(when, at or POST_TIME)}',
          f'platforms = {json.dumps(platforms)}', f'source = "{url}"', '', '[labels]', 'format = "single"',
-         f'hook = "{"number" if numbers(p["text"]) else "question" if "?" in p["text"] else "finding"}"',
+         f'hook = "{H.opening_kind(p["text"])}"',   # the FIRST sentence's form (hooks.py), not "a number anywhere"
          f'angle = "{TYPES[p["type"]]}"', f'slot = "{slot}"', f'visual = "{"chart" if img else "none"}"', 'link_position = "last"']
     if p.get('reshare_of'):
         L.append(f'reshare_of = "{p["reshare_of"]}"')
+    if p.get('experiment') and p.get('arm'):     # a named presentation test (PLAYBOOK 13): the arms share claims, only form differs
+        L += [f'experiment = "{p["experiment"]}"', f'arm = "{p["arm"]}"']
     L += P.claim_lines([(None, c['claim'], c['support']) for c in p['claims']])
     L += ['', '[[parts]]', f'text = {P.toml_str(p["text"].strip())}']
     if img:
         L += img
     if p.get('link_part'):
-        L += ['', '[[parts]]', f'text = {P.toml_str(LINK_LINE + chr(10) + chr(10) + url)}']
+        L += ['', '[[parts]]', f'text = {P.toml_str((TOOL_LINK_LINE if p.get("link_url") else LINK_LINE) + chr(10) + chr(10) + (p.get("link_url") or url))}']
     if p.get('x_text'):
         L += ['', '[[variants.x.parts]]', f'text = {P.toml_str(p["x_text"].strip())}'] + [
             x.replace('[[parts.images]]', '[[variants.x.parts.images]]') for x in (img or [])]
@@ -635,7 +665,7 @@ def main(argv):
     sub = ap.add_subparsers(dest='cmd', required=True)
     c = sub.add_parser('check'); c.add_argument('banks', nargs='*')
     stp = sub.add_parser('stamp'); stp.add_argument('banks', nargs='+')
-    qq = sub.add_parser('queue'); qq.add_argument('bank')
+    qq = sub.add_parser('queue'); qq.add_argument('bank'); qq.add_argument('--after', help='first day to consider (YYYY-MM-DD); default launch + 3 (a tool post, PLAYBOOK 12e, goes on the first free day after its tool page is live)')
     fl = sub.add_parser('fill'); fl.add_argument('--days', type=int, default=14); fl.add_argument('--state')
     r = sub.add_parser('release'); r.add_argument('--count', type=int, default=1); r.add_argument('--after'); r.add_argument('--state')
     pl = sub.add_parser('plan'); pl.add_argument('--state')
@@ -645,7 +675,7 @@ def main(argv):
         errs, warns = [e for b in banks for e in check(b)], []
         for b in banks:
             e, w = check_rules(b)
-            errs += e; warns += w + chart_warnings(b)
+            errs += e; warns += w + chart_warnings(b) + opening_variety_warnings(b)
         for e in errs:
             print('ERROR', e)
         for w in warns:
@@ -660,7 +690,7 @@ def main(argv):
         b = load(a.bank)
         if (errs := check(b)):
             sys.exit('Bank refused:\n  ' + '\n  '.join(errs))
-        for pid, when in queue_initial(b):
+        for pid, when in queue_initial(b, dt.date.fromisoformat(a.after) if a.after else None):
             print(f'queued {pid} for {when}')
         return 0
     if a.cmd == 'fill':

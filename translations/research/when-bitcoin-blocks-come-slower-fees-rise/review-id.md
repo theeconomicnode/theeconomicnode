@@ -206,3 +206,20 @@ Only after the fixes below. The changed segments include errors in what was coun
   Proposed fix: Salah satu penafsirannya adalah kelangkaan biasa: ketika blok langka, tarif biaya naik, dengan kenaikan persentase terbesar di sisi biaya rendah. Pengajuan tawaran biaya, pemilihan transaksi untuk dimasukkan ke blok, dan penahanan ruang blok semuanya mungkin menjadi mekanisme; tidak satu pun teramati.
 - **F93** (major, segment 284): “Memukul transaksi termurah” obscures the proposed effect and does not clearly identify the transactions by their fees.  
   Proposed fix: Jika penambang atau pool penambangan menahan ruang blok, biaya juga bisa naik, dan transaksi dengan biaya terendah bisa terdampak lebih dahulu.
+
+## Minimal-diff review, 2027-01-01
+
+Segments [121, 125, 294, 295] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The Indonesian title in segment 125 omits the study period, and the timing labels in segments 294–295 should distinguish the first run of a test from the first test in a series.
+
+- **F94** (major, segment 121): In the standalone title, “jumlah kecil yang diambil biaya Bitcoin” obscures the comparison: “biaya Bitcoin” can mean the cost of acquiring bitcoin rather than a transaction fee, and “jumlah kecil” leaves the monetary amount implicit.  
+  Proposed fix: Replace the bracketed title with “[Seberapa besar porsi biaya transaksi terhadap jumlah bitcoin yang kecil?]”.
+- **F95** (major, segment 125): “Koin terkecil lebih sering bergerak” does not name Bitcoin in the standalone question and can suggest physical size and movement rather than small bitcoin amounts moving on the network.  
+  Proposed fix: Replace the opening question with “Apakah koin bitcoin bernilai paling kecil lebih sering berpindah pada periode ketika tarif biaya lebih rendah?”
+- **F96** (critical, segment 125): The bracketed Indonesian title omits “In 2014–25,” so it loses the period that bounds the finding. The dates appear only in the English title.  
+  Proposed fix: Replace the bracketed title with “[Pada 2014–25, koin bitcoin bernilai besar lebih sering dibelanjakan, tetapi belakangan selisih frekuensinya mengecil]”.
+- **F97** (major, segment 294): “Pengujian pertama” can mean the first test in a series. The timestamp is compared with the first execution of the test, not with a test's position in a series.  
+  Proposed fix: Cap waktu dibandingkan dengan saat pengujian dijalankan untuk pertama kalinya
+- **F98** (major, segment 295): “Setelah pengujian pertama” can mean after the first test in a series rather than after the test was first run.  
+  Proposed fix: Setelah pengujian dijalankan untuk pertama kalinya

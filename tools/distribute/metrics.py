@@ -68,7 +68,7 @@ def load_records(state):
                 continue
             sent = max(when, dt.datetime.fromisoformat(rec.get('recorded_at') or when.isoformat()))   # late posts are younger
             r = {'post': pid, 'platform': fn[:-5], 'ids': rec['ids'], 'urls': rec.get('urls', []),
-                 'labels': rec.get('labels', {}), 'kind': rec.get('kind'), 'scheduled': when, 'sent': sent}
+                 'labels': rec.get('labels', {}), 'label_version': rec.get('label_version'), 'kind': rec.get('kind'), 'scheduled': when, 'sent': sent}
             if os.path.isfile(os.path.join(state, 'retracted', pid, fn)):     # deleted by us, or marked for deletion by hand
                 r['removed'] = True
             out.append(r)
@@ -272,6 +272,15 @@ def scorecard(recs, visits=None):
         L += ['| Platform | Last 7 days | 7 days before |', '|---|---|---|']
         for ch in SOCIAL:
             L.append(f'| {ch} | {visits["this"].get(ch, 0)} | {visits["prev"].get(ch, 0)} |')
+        camp = visits.get('campaigns') or {}
+        L += ['', 'Visits by post, last 7 days (GoatCounter campaign tag = post id; only links sent with link tagging on). '
+              'Descriptive, a few visits is noise; it feeds no rule by itself.', '']
+        if camp:
+            L += ['| Post (campaign) | Visits |', '|---|---|']
+            L += [f'| {k} | {v} |' for k, v in sorted(camp.items(), key=lambda kv: -kv[1])[:15]]
+        else:
+            L.append('No campaign-tagged visits in the last 7 days. Either link tagging (LINK_TAGGING) is off, or no tagged '
+                     'link was opened.')
     L += ['', 'Profile visits: no free public API reports them, so they are not here.', '']
     return L
 
@@ -292,6 +301,8 @@ def social_visits(env=os.environ, today=None):
         for name, scheme, n in gc['refs']:
             ch = readers.channel(name, scheme)[0]
             tally[ch] = tally.get(ch, 0) + n
+            if key == 'this' and scheme == 'c' and name:   # GoatCounter campaign rows: name = our ?campaign=<post id>
+                out.setdefault('campaigns', {})[name] = out.get('campaigns', {}).get(name, 0) + n
         out[key] = tally
     return out
 

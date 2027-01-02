@@ -1029,6 +1029,121 @@
   },
   {
    "kind": "text",
+   "en": "Old-format change share",
+   "tr": "Porsi kembalian format lama"
+  },
+  {
+   "kind": "text",
+   "en": "<code>old-format-change-share</code> · version 1, December 31, 2026 · percent",
+   "tr": "<code>old-format-change-share</code> · versi 1, 31 Desember 2026 · persen"
+  },
+  {
+   "kind": "text",
+   "en": "In two-output transactions whose inputs all spend legacy single-key (P2PKH) outputs, with change inferred as the single non-round output when exactly one output is an exact multiple of 100,000 sats and at least 100,000: the share of inferred change outputs that are P2PKH, pooled over the weeks of a period.",
+   "tr": "Pada transaksi dua output yang seluruh inputnya membelanjakan output legacy berkunci tunggal (P2PKH), dengan kembalian disimpulkan sebagai satu-satunya output tidak bulat bila tepat satu output merupakan kelipatan persis 100.000 sat dan sedikitnya 100.000: porsi output kembalian hasil simpulan yang berjenis P2PKH, digabungkan sepanjang pekan dalam suatu periode."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> share = sum over weeks of (P2PKH inferred change outputs) / sum over weeks of (inferred change outputs)",
+   "tr": "<b>Rumus:</b> porsi = jumlah atas pekan dari (output kembalian hasil simpulan P2PKH) / jumlah atas pekan dari (output kembalian hasil simpulan)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Inferred change outputs in R-identified leg2 transactions",
+   "tr": "<b>Penyebut:</b> Output kembalian hasil simpulan pada transaksi leg2 yang teridentifikasi R"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Weekly and by ISO year, 2016-W01 to 2017-W39, 2019-W02 to 2020-W52 and 2023-W01 to 2026-W48, every non-coinbase transaction outside the 1-in-100 discovery sample.",
+   "tr": "<b>Cakupan:</b> Mingguan dan menurut tahun ISO, 2016-W01 sampai 2017-W39, 2019-W02 sampai 2020-W52, dan 2023-W01 sampai 2026-W48, setiap transaksi non-coinbase di luar sampel penemuan 1 dari 100."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Change is inferred, not observed; covers 6 to 10% of such transactions in 2019-26 and about a quarter in 2016-17; repeated cross-sections, no wallet followed; P2PKH versus non-P2PKH, not SegWit adoption.",
+   "tr": "<b>Keterbatasan:</b> Kembalian disimpulkan, bukan diamati; mencakup 6 sampai 10% dari transaksi semacam itu pada 2019-26 dan sekitar seperempat pada 2016-17; potret lintas-seksi berulang, tidak ada dompet yang diikuti; P2PKH dibandingkan non-P2PKH, bukan adopsi SegWit."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>Kepekaan yang diketahui:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "R10: 10,000-sat round rule",
+   "tr": "R10: aturan bulat 10.000 sat"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a>",
+   "tr": "<b>Diperkenalkan oleh:</b> <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Apakah transaksi Bitcoin gaya lama beralih, atau hanya memudar?</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a>",
+   "tr": "Dipakai dalam: <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Apakah transaksi Bitcoin gaya lama beralih, atau hanya memudar?</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Old-format population ratio",
+   "tr": "Rasio populasi format lama"
+  },
+  {
+   "kind": "text",
+   "en": "<code>old-format-population-ratio</code> · version 1, December 31, 2026 · ratio",
+   "tr": "<code>old-format-population-ratio</code> · versi 1, 31 Desember 2026 · rasio"
+  },
+  {
+   "kind": "text",
+   "en": "Mean weekly count of two-output transactions spending only legacy single-key (P2PKH) inputs with an inferred change output (round-amount rule) in 2023-W01 to 2025-W52, divided by the same mean weekly count in 2019-W02 to 2020-W52.",
+   "tr": "Rata-rata jumlah per pekan transaksi dua output yang hanya membelanjakan input legacy berkunci tunggal (P2PKH) dengan output kembalian hasil simpulan (aturan jumlah bulat) pada 2023-W01 sampai 2025-W52, dibagi rata-rata jumlah per pekan yang sama pada 2019-W02 sampai 2020-W52."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> ratio = (count 2023-W01..2025-W52 / 156 weeks) / (count 2019-W02..2020-W52 / 103 weeks)",
+   "tr": "<b>Rumus:</b> rasio = (jumlah 2023-W01..2025-W52 / 156 pekan) / (jumlah 2019-W02..2020-W52 / 103 pekan)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Mean weekly count in 2019-W02 to 2020-W52",
+   "tr": "<b>Penyebut:</b> Rata-rata jumlah per pekan pada 2019-W02 sampai 2020-W52"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> 2019-W02 to 2020-W52 against 2023-W01 to 2025-W52, every non-coinbase transaction outside the 1-in-100 discovery sample.",
+   "tr": "<b>Cakupan:</b> 2019-W02 sampai 2020-W52 dibandingkan 2023-W01 sampai 2025-W52, setiap transaksi non-coinbase di luar sampel penemuan 1 dari 100."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> A ratio of weekly rates, not of users or wallets; counts move with demand, batching, fees and the mix of activity; context ratios for all leg2 (0.130) and any legacy input (0.155) are reported beside it.",
+   "tr": "<b>Keterbatasan:</b> Rasio laju mingguan, bukan rasio pengguna atau dompet; jumlah bergerak mengikuti permintaan, batching, biaya, dan campuran aktivitas; rasio konteks untuk semua transaksi leg2 (0,130) dan untuk input legacy apa pun (0,155) dilaporkan di sampingnya."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>Definisi alternatif:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "all leg2 transactions",
+   "tr": "semua transaksi leg2"
+  },
+  {
+   "kind": "text",
+   "en": "transactions with any legacy input",
+   "tr": "transaksi dengan input legacy apa pun"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a>",
+   "tr": "<b>Diperkenalkan oleh:</b> <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Apakah transaksi Bitcoin gaya lama beralih, atau hanya memudar?</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Did old-style Bitcoin transactions switch, or just fade?</a>",
+   "tr": "Dipakai dalam: <a href=\"/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/\">Apakah transaksi Bitcoin gaya lama beralih, atau hanya memudar?</a>"
+  },
+  {
+   "kind": "text",
    "en": "Six-confirmation bunching (W)",
    "tr": "Penumpukan enam konfirmasi (W)"
   },

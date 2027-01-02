@@ -1,8 +1,8 @@
 {
  "page": "/subscribe/",
  "lang": "id",
- "translation_sha256": "a10056a8b27427279b063a1c94f4b91fcc95827f8783da7f15fa3e728f5645a8",
- "source_sha256": "9bdd56f62cfaa1aa61bdc90f9e48343a72489c2de9ac96cc8343bcd7277af9ed",
+ "translation_sha256": "e8396f905de23d0644a42ce0f376a9f7c81254e2b31579fb06a2ce4f5b8cf852",
+ "source_sha256": "2c297a6344beb235a2cc377616933704f728f98c788a19eeb5b1e31a4cf0128c",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -51,13 +51,71 @@
    "problem": "In “suara buatan AI dari teks yang diterbitkan,” the phrase “dari teks yang diterbitkan” can read as describing how the voice was generated. The English instead identifies what is read aloud: each study’s own published text.",
    "fix": "Teks yang diterbitkan untuk setiap studi dibacakan dengan suara yang dihasilkan AI. <a href=\"/podcast/\">Tentang podcast</a>.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Tanpa pandangan harga” omits trading signals and does not clearly state the commitment never to send either price opinions or trading signals.",
+   "fix": "Kami tidak pernah mengirimkan opini tentang harga atau sinyal perdagangan.",
+   "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “bitcoin dibelanjakan” reads as bitcoin used for purchases. The required first-use gloss is missing: “spent” means moved, not necessarily used for payment.",
+   "fix": "cara bitcoin dibelanjakan (artinya dipindahkan, tidak selalu untuk pembayaran)",
+   "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Dibelanjakan lebih jarang dari dulu” makes the example specifically about frequency, which the English “spent less” does not specify. The first use in the page body also lacks the gloss that distinguishes moving bitcoin from paying with it.",
+   "fix": "misalnya apakah aktivitas membelanjakan bitcoin (artinya memindahkannya, tidak selalu untuk pembayaran) kini berkurang dibandingkan dahulu.",
+   "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Tanpa pandangan harga” leaves out trading signals and replaces the explicit commitment “We never send” with a fragment.",
+   "fix": "Kami tidak pernah mengirimkan pendapat tentang harga atau sinyal perdagangan.",
+   "delta_review": "2026-12-31"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Bitcoin dibelanjakan” can suggest purchases. The standalone description does not gloss the term to make clear that it means bitcoin was moved, not necessarily used for a payment.",
+   "fix": "tentang bagaimana bitcoin dibelanjakan (dipindahkan, tidak selalu untuk pembayaran) dan berapa biaya transaksinya.",
+   "delta_review": "2026-12-31"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Dibelanjakan lebih jarang” specifies a drop in frequency. The English “is spent less” does not specify how the reduction is measured.",
+   "fix": "misalnya apakah aktivitas membelanjakan bitcoin (memindahkannya, tidak selalu untuk pembayaran) kini berkurang dibandingkan dahulu.",
+   "delta_review": "2026-12-31"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“Setiap studi, teks yang diterbitkan untuk setiap studi” is grammatically broken and can suggest that a separate text published for each study is read, rather than the study itself being read from its published text.",
+   "fix": "Setiap studi dibacakan dari teksnya yang telah diterbitkan dengan suara yang dihasilkan AI. <a href=\"/podcast/\">Tentang podcast</a>.",
+   "delta_review": "2026-12-31"
   }
  ],
  "could_not_verify": [],
  "responses": {
   "F1": "rejected: quoted Indonesian text is not in the current page; the current text 'terbit hanya setelah ditinjau dan disetujui' keeps the English meaning (the study, not 'we', is reviewed)",
   "F2": "rejected: 'pembaca feed' is the standard term for a feed reader app; meaning preserved, wording preference",
-  "F3": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
+  "F3": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F4": "fixed: \"Tanpa pandangan harga.\" -> \"Kami tidak pernah mengirim opini harga atau sinyal perdagangan.\" (shortened to fit the 160-char limit)",
+  "F7": "fixed: same change as F4 (explicit \"never send\" price opinions or trading signals)"
  },
  "carried_over": [
   {
@@ -90,14 +148,27 @@
     17
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
-   "numbers_kept": true
+   "numbers_kept": true,
+   "delta_reviewed": "2026-12-31"
+  },
+  {
+   "from_translation_sha256": "a10056a8b27427279b063a1c94f4b91fcc95827f8783da7f15fa3e728f5645a8",
+   "date": "2026-12-30",
+   "segments": 2,
+   "delta": [
+    2,
+    4
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-30",
+   "english": true
   }
  ],
  "read_segments": [
   "91b8f82c6601",
-  "2c32176905e2",
+  "d8015d0a4ac5",
   "cea162f76947",
-  "1304970af072",
+  "0fd15a694efa",
   "bfc1e9f926c2",
   "d4ef87dd09f8",
   "c09bb044d72d",
@@ -133,6 +204,42 @@
    "verdict": "Only after the fix below. The podcast description should make clear that the AI-generated voice reads each study’s own published text.",
    "findings": [
     "F3"
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "segments": [
+    2,
+    4
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11703,
+   "tokens_out": 1362,
+   "cost_usd": 0.0185,
+   "verdict": "Only after the fixes below. The description drops the explicit commitment never to send trading signals, and the wording about bitcoin spending can mislead readers about what the newsletter covers.",
+   "findings": [
+    "F4",
+    "F5",
+    "F6"
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "segments": [
+    2,
+    4,
+    17
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11786,
+   "tokens_out": 1795,
+   "cost_usd": 0.0208,
+   "verdict": "Only after the fixes below. The description omits the commitment not to send trading signals and leaves the meaning of “spent” unclear. The body text narrows the example research question to frequency, and the podcast blurb obscures that each study is read from its own published text.",
+   "findings": [
+    "F7",
+    "F8",
+    "F9",
+    "F10"
    ]
   }
  ]

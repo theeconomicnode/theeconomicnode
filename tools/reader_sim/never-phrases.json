@@ -1,0 +1,25 @@
+{
+ "note": "Phrasings that simulated newcomers took to mean something false (coins as people, fees as loss, locks as safety). Founder Dec 31, 2026 18:26Z: never-approved phrasings should not be in generation at all. writing_tells.py warns on each; writers and generators avoid them. Add a phrase only from a recorded misread (comprehension.json misread_words), with the wording that replaced it.",
+ "phrases": [
+  {
+   "pattern": "\\bpeople'?s? (?:small |tiny )?(?:bitcoin|coins|payments)\\b",
+   "why": "coins or payments turned into people (misread in posts)",
+   "use": "say 'coins' and keep owners out unless the study counts owners"
+  },
+  {
+   "pattern": "\\bcost(?:s)? more (?:in fees )?(?:to [a-z ]{2,30} )?than they (?:hold|are worth)\\b",
+   "why": "read as 'lost', 'stuck' or 'worthless' (4 misreads)",
+   "use": "'worth less than the fee to spend them', and say the coin is still there"
+  },
+  {
+   "pattern": "\\b(?:expensive|bigger|large) (?:bitcoins?|coins) (?:have|get|are) (?:a )?(?:better|more|safer)\\b",
+   "why": "larger coins taken as safer (multisig misreads)",
+   "use": "say what is counted: how often a coin's lock names several keys"
+  },
+  {
+   "pattern": "\\ba lock naming several keys\\b",
+   "why": "read as extra safety, not as a count of a format",
+   "use": "'a lock that needs more than one key to spend, counted as a format, not a safety claim'"
+  }
+ ]
+}

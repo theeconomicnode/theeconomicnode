@@ -22,3 +22,7 @@ jobs:
         run: python3 -m unittest tools/test_privacy_check.py -v
       - name: Check every tracked file
         run: python3 tools/privacy_check.py
+      - name: Product guard (no public product or tool page without the founder's approved preview)
+        run: |
+          python3 -m unittest tools/test_product_guard.py -v
+          python3 tools/product_guard.py

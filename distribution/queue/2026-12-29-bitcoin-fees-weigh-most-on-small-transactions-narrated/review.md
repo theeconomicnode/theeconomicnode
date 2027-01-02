@@ -1,10 +1,10 @@
 # Outside review of 2026-12-29-bitcoin-fees-weigh-most-on-small-transactions-narrated
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-29, about $0.04 (one call shared by 2 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-31, about $0.03 (one call shared by 2 posts on the same source).
 
-The description's finding and limit are supported. Its opening lacks the required everyday comparison.
+The description’s finding and limit are supported. The opening needs a small voice adjustment.
 
 ## Findings
 
-- **F1** (minor, rule 0, youtube part 1): “A Bitcoin transaction moves bitcoin” opens with a definition rather than an everyday comparison or an expectation and its turn.  
-  Fix: Precede it with: “For letters of the same weight, a stamp costs the same whatever money is inside.”
+- **F1** (minor, rule 0, YouTube part 1): “A Bitcoin fee pays for room on the blockchain” opens with a definition rather than an everyday comparison or an expectation and its turn.  
+  Fix: Replace the opening with: “A Bitcoin fee is like a stamp: it pays for room on Bitcoin’s public record.”

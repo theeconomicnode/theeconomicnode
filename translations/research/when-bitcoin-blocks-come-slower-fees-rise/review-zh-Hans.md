@@ -104,3 +104,18 @@ Only after the fixes below. The translation changes the meaning of some percenta
   Proposed fix: 图中的点及其附线显示估计值和数据无法排除的范围（2016–2024 年）：比特币出块较慢时，如果区块（成批的交易）更满，或少数大型矿工团体生成的区块占比更高，没有明确迹象表明手续费涨得更多。
 - **F41** (major, segment 284): “交易需求” adds a qualifier to “demand” and can be read as demand to trade bitcoin rather than demand in the fee market. The parallel passage in segment 87 leaves “需求” unqualified.  
   Proposed fix: 某种同时影响挖矿和需求的因素，例如价格波动期间的活动骤增，也可能把两者联系起来。
+
+## Minimal-diff review, 2027-01-01
+
+Segments [121, 125, 252, 258, 294, 295] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The translation needs to distinguish small amounts from small transactions, restore the cited study’s date range in Chinese, and distinguish a greater share of blocks from a greater number of blocks.
+
+- **F42** (major, segment 121): “小额交易” changes “small amounts” into “small transactions.” The title asks what share of a small monetary amount the fee takes, not how fees relate to transaction size.  
+  Proposed fix: [金额较小时，比特币手续费占其中多大比例？]
+- **F43** (major, segment 125): “最小的币” does not say that the coins are pieces of bitcoin ranked by their amount; it can be read as referring to the smallest currencies. “手续费率” also departs from the fixed term “手续费费率.”  
+  Proposed fix: 在手续费费率较低的时期，比特币网络中金额最小的那些币是否更常被转移？
+- **F44** (critical, segment 125): The Chinese title in brackets omits “In 2014–25.” The dates remain in the English link text, but the Chinese rendering leaves the finding’s time scope unstated.  
+  Proposed fix: [2014–25 年，比特币网络中金额较大的币更常被花费，但近来差距缩小了]
+- **F45** (critical, segment 258): “少数大型矿池产出了更多区块” refers to a greater absolute number of blocks. “A few large mining groups made more of them” refers to those groups producing a greater share of the blocks, as the identical source sentence is rendered in segment 252.  
+  Proposed fix: 或少数大型矿工团体生成的区块占比更高

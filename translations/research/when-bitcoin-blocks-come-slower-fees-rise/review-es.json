@@ -1,8 +1,8 @@
 {
  "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
  "lang": "es",
- "translation_sha256": "2824655a5020c9c14e3646979813161861a6efe6ff43cf7704c2226cf09ce785",
- "source_sha256": "eef87cb081dc21c3b6850f4c17e298ccb6cfb3cc1934f586ceb1172a8f0efc42",
+ "translation_sha256": "ce8ca62126cb858484991d41358175919b1cbbe60b1a1fa7016e46f3516a37b9",
+ "source_sha256": "6b5d96b97413d897f445514286b5a9a5a315e5d013cc8fabfd2562eab5f3a72b",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -163,6 +163,22 @@
    "problem": "«En porcentaje más en el extremo barato» gives a comparative, whereas «most in percent» says that the percentage rise would be greatest at the low end under this interpretation.",
    "fix": "Una interpretación es la escasez ordinaria: cuando los bloques escasean, las tasas de comisión suben, y la mayor subida porcentual se da en el tramo de comisiones bajas.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 125,
+   "problem": "«Las monedas más pequeñas» no identifica el bitcoin: leída por separado, la pregunta puede entenderse como referida a monedas de curso legal.",
+   "fix": "¿Se mueven con más frecuencia las monedas de bitcoin de menor importe en los periodos en que las tasas de comisión son más bajas?",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 125,
+   "problem": "La traducción entre corchetes omite «In 2014–25», que delimita el hallazgo, aunque el periodo sigue visible en el enlace en inglés. Además, «que las pequeñas» explicita una comparación que el título inglés deja implícita.",
+   "fix": "[En 2014–25, las monedas grandes de bitcoin se gastaron con más frecuencia, aunque la diferencia fue menor hacia el final del periodo]",
+   "delta_review": "2027-01-01"
   }
  ],
  "could_not_verify": [],
@@ -183,7 +199,8 @@
   "F16": "fixed: answered 2026-12-28 by an edit to the same sentence for another finding (one review round, founder Dec 23, 2026)",
   "F17": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
   "F1": "rejected: the description is already at the 160-character limit; the suggested wording is longer and would fail the check",
-  "F2": "rejected: the suggested description is about 270 characters; the limit is 160"
+  "F2": "rejected: the suggested description is about 270 characters; the limit is 160",
+  "F19": "fixed: bracketed title now includes 'En 2014–25' and drops the added 'que las pequeñas' comparison"
  },
  "scope_segments": [
   2,
@@ -196,7 +213,7 @@
    "date": "2026-12-27",
    "segments": 1,
    "delta": [
-    127
+    128
    ],
    "reason": "Email promise line reworded (founder pick Dec 27)"
   },
@@ -287,13 +304,26 @@
     53,
     87,
     120,
-    124,
-    125,
-    251,
-    283
+    126,
+    252,
+    284
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
    "numbers_kept": true
+  },
+  {
+   "from_translation_sha256": "2824655a5020c9c14e3646979813161861a6efe6ff43cf7704c2226cf09ce785",
+   "date": "2027-01-01",
+   "segments": 4,
+   "delta": [
+    121,
+    125,
+    294,
+    295
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2027-01-01",
+   "english": true
   }
  ],
  "read_segments": [
@@ -417,10 +447,11 @@
   "88f7a1cd370d",
   "5f29111e08b6",
   "e2a3897e718d",
+  "ba2e061c78a2",
   "b2d3eb65ba78",
   "3aef9222b8ad",
   "735c940c9230",
-  "815ad54d75e6",
+  "9a410f90c2c9",
   "46b34ce6496d",
   "12ea22ec1154",
   "b8cd7e89cf20",
@@ -589,6 +620,8 @@
   "c0a6ffcda2fc",
   "1d719b318d2e",
   "eecb66cf0a5e",
+  "ffa4879f288f",
+  "29926761d1fb",
   "262a1d2c474f",
   "8978d90012d2",
   "ba8fc99313f6",
@@ -716,6 +749,24 @@
     "F15",
     "F16",
     "F17"
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "segments": [
+    121,
+    125,
+    294,
+    295
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12779,
+   "tokens_out": 2210,
+   "cost_usd": 0.0238,
+   "verdict": "Solo después de aplicar las correcciones indicadas. En el segmento 125, la pregunta no identifica el bitcoin cuando se lee por separado y la traducción del título citado omite el periodo del hallazgo.",
+   "findings": [
+    "F18",
+    "F19"
    ]
   }
  ]

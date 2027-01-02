@@ -1,8 +1,8 @@
 {
  "page": "/subscribe/",
  "lang": "vi",
- "translation_sha256": "8f7f86b06d61a116c5c6d000adb137ac8431c6d3720891a5c31a5b9bbad6ac89",
- "source_sha256": "9bdd56f62cfaa1aa61bdc90f9e48343a72489c2de9ac96cc8343bcd7277af9ed",
+ "translation_sha256": "087f558cdb7bc44fd60724d4186cccdb9950e5d28ab39534eb2f9c8f47be29b1",
+ "source_sha256": "2c297a6344beb235a2cc377616933704f728f98c788a19eeb5b1e31a4cf0128c",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -36,6 +36,30 @@
    "segment": 7,
    "problem": "“Vào các sáng thứ Hai” tells readers to expect the email on Monday mornings. The English says “on Mondays” without specifying a time of day.",
    "fix": "Một email ngắn vào thứ Hai, chỉ trong những tuần có nghiên cứu mới."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “bitcoin được chi tiêu” can be read as bitcoin used to pay for something. The English refers to movement, not necessarily payment.",
+   "fix": "về cách bitcoin được chi tiêu (tức là được di chuyển, không nhất thiết là để thanh toán) và mức phí phải trả",
+   "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Không có nhận định giá hay tín hiệu giao dịch” describes what is absent but does not explicitly say that the authors never send either.",
+   "fix": "Chúng tôi không bao giờ gửi nhận định về giá hay tín hiệu giao dịch.",
+   "delta_review": "2026-12-30"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 4,
+   "problem": "At the first use in the body, “bitcoin có được chi tiêu ít hơn trước hay không” can make the study sound as though it measures payments rather than movement. A reader who has not seen the description needs the distinction here.",
+   "fix": "chẳng hạn liệu bitcoin có được chi tiêu (tức là được di chuyển, không nhất thiết là để thanh toán) ít hơn trước đây hay không",
+   "delta_review": "2026-12-30"
   }
  ],
  "could_not_verify": [],
@@ -64,13 +88,25 @@
    ],
    "reason": "Email promise line reworded (founder pick Dec 27)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "8f7f86b06d61a116c5c6d000adb137ac8431c6d3720891a5c31a5b9bbad6ac89",
+   "date": "2026-12-30",
+   "segments": 2,
+   "delta": [
+    2,
+    4
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-30",
+   "english": true
   }
  ],
  "read_segments": [
   "91b8f82c6601",
-  "2c32176905e2",
+  "d8015d0a4ac5",
   "cea162f76947",
-  "1304970af072",
+  "0fd15a694efa",
   "bfc1e9f926c2",
   "d4ef87dd09f8",
   "c09bb044d72d",
@@ -105,6 +141,23 @@
    "cost_usd": 0.0174,
    "verdict": "Yes. The changed segments are faithful enough to publish as a labelled translation.",
    "findings": []
+  },
+  {
+   "date": "2026-12-30",
+   "segments": [
+    2,
+    4
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11740,
+   "tokens_out": 1165,
+   "cost_usd": 0.0176,
+   "verdict": "Only after the fixes below. The standalone description and the body text can both be read as referring only to payments, and the description does not explicitly retain the commitment never to send price views or trading signals.",
+   "findings": [
+    "F2",
+    "F3",
+    "F4"
+   ]
   }
  ]
 }

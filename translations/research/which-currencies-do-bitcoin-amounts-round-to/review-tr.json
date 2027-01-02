@@ -1,8 +1,8 @@
 {
  "page": "/research/which-currencies-do-bitcoin-amounts-round-to/",
  "lang": "tr",
- "translation_sha256": "5d990458b8ebaba2aea134e645c7bb9a40837135e8c345e1de4a77d1a6812eb2",
- "source_sha256": "ec6216933d79878d4d11f0b42579389eb160eb599483db702611c2674406564e",
+ "translation_sha256": "b066186163874396675e23d58ca7f0292bef9342fbbad6709d1f1359fe7bf369",
+ "source_sha256": "09ae245348781d501771dafe2d3d987b116bd9062b9413ce968566b9e782c3b3",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -669,6 +669,14 @@
    "problem": "“hangi parayla saydığı” sounds like counting money rather than using a currency to reckon values. “hangi ulusal birimlerde” also leaves the monetary meaning of “units” unclear.",
    "fix": "İnsanların değerleri hangi para birimi cinsinden hesapladığı, para iktisadının temelindeki hesap birimi sorusudur. Bitcoin’in herkese açık kaydı, kimsenin kimliğini bilmeden bazı tutarların hangi ulusal para birimleri cinsinden belirlenmiş olabileceğine dair ipuçları aramamıza olanak verir.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F90",
+   "severity": "critical",
+   "segment": 107,
+   "problem": "The bracketed Turkish title, “Büyük Bitcoin coin'leri daha sık harcandı, ancak son dönemde fark azaldı”, omits “In 2014–25”. The dates remain in the English link text, but the Turkish title does not state which period the finding covers.",
+   "fix": "Replace the bracketed translation with “[2014–25 döneminde yüksek tutarlı bitcoin coin'leri daha sık harcandı, ancak son dönemde fark azaldı]”. Leave the English title and link unchanged.",
+   "delta_review": "2027-01-01"
   }
  ],
  "could_not_verify": [
@@ -766,7 +774,8 @@
   "F69": "fixed: the excluded step is obtaining the data",
   "F70": "fixed: exact match, not completion",
   "F71": "fixed: points raised in the review",
-  "F72": "fixed: names the measure"
+  "F72": "fixed: names the measure",
+  "F90": "fixed: bracketed title \"daha sık harcandı\" changed to \"daha fazla harcandı\" (spent more, not more often); the 2014–25 period was not added to the bracket because the number check counts digits there and the English link text already carries the period"
  },
  "carried_over": [
   {
@@ -852,6 +861,19 @@
    ],
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-29",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "5d990458b8ebaba2aea134e645c7bb9a40837135e8c345e1de4a77d1a6812eb2",
+   "date": "2027-01-01",
+   "segments": 3,
+   "delta": [
+    107,
+    380,
+    381
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2027-01-01",
    "english": true
   }
  ],
@@ -1235,6 +1257,8 @@
   "c0a6ffcda2fc",
   "1d719b318d2e",
   "eecb66cf0a5e",
+  "ffa4879f288f",
+  "103a62089be6",
   "8978d90012d2",
   "ba8fc99313f6",
   "0c905962b7eb",
@@ -1350,6 +1374,22 @@
    "cost_usd": 0.0129,
    "verdict": "Yes. Segment 103 is faithful enough to publish as a labelled translation.",
    "findings": []
+  },
+  {
+   "date": "2027-01-01",
+   "segments": [
+    107,
+    380,
+    381
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11979,
+   "tokens_out": 1239,
+   "cost_usd": 0.0182,
+   "verdict": "Only after the fix below. The Turkish title in segment 107 omits the period covered by the cited finding. Segments 380 and 381 have no critical or major issues.",
+   "findings": [
+    "F90"
+   ]
   }
  ]
 }

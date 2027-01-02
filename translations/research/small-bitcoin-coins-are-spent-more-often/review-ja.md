@@ -131,3 +131,24 @@ Only after the fixes below. Several standalone chart texts obscure what is being
   Proposed fix: 各線は、コインを金額で分けた一つのグループに対応します。
 - **F55** (major, segment 300): 「各年齢での使われ方は変わりうる」 can mean that the manner or purpose of use varies. The second comparison holds the age mix fixed and lets the spending rate at each age vary.  
   Proposed fix: 薄い灰色の線は、2013–16年のコインの年齢構成を固定し、年齢ごとの使用率だけが変わるとした場合の値を示します。
+
+## Minimal-diff review, 2027-01-01
+
+Segments [101, 105, 316, 317] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The Japanese citation title drops the study period and changes how much bitcoin moved into how often coins moved. The summary in segment 101 also specifies a comparison that the English sentence leaves unstated.
+
+- **F56** (critical, segment 101): The Japanese citation title omits 「2014–25年」, even though the dates remain in the English link text. 「頻繁に使われました」 also changes how much bitcoin moved into how often coins moved.  
+  Proposed fix: [2014–25年、金額の大きいコインに含まれるビットコインのほうが多く使われましたが、近年はその差が縮まりました]
+- **F57** (major, segment 101): 「コインの大きさごとにどれだけ動くか」 does not make clear that coins are grouped by the amount of bitcoin they contain and that the study measures how much bitcoin moves in each group.  
+  Proposed fix: その研究は、コインの金額別に、どれだけのビットコインが動くかを測っています。
+- **F58** (critical, segment 101): 「最近の少額のコインが以前の同じ年齢のコインより」 adds an explicit recent-versus-earlier comparison that this English sentence does not state. 「各年齢での使われ方」 can also suggest how coins are used rather than how often they are moved at each age.  
+  Proposed fix: この研究は、すでに存在するコインの年齢と、各年齢でコインが使われる頻度とを切り分け、同じ年齢で比べると少額のコインがより頻繁に使われたことを見いだしています。
+- **F59** (major, segment 105): 「最も小さい大きさのコインで動く量」 obscures both the grouping by bitcoin amount and what moved. The question contrasts how much bitcoin moved in the smallest coin-size groups with how often small coins were spent.  
+  Proposed fix: 2022年より後に、最も少額の区分のコインでビットコインが以前より多く動くようになったことは、少額のコインがその年齢から予測されるよりも頻繁に使われていることと、同じ変化なのでしょうか？
+- **F60** (critical, segment 105): The Japanese citation title omits the 2014–25 period and uses 「頻繁に使われました」, turning the amount moved into frequency. This blurs the distinction the question asks about.  
+  Proposed fix: [2014–25年、金額の大きいコインに含まれるビットコインのほうが多く使われましたが、近年はその差が縮まりました]
+- **F61** (major, segment 316): 「最初の検定実行」 specifies a formal statistical test, whereas “the first test run” identifies the first execution without specifying the type of test.  
+  Proposed fix: タイムスタンプとテストを初めて実行した時点との前後関係
+- **F62** (major, segment 317): 「最初の検定実行より後」 likewise makes the timing refer specifically to a formal statistical test, which the English does not specify.  
+  Proposed fix: テストを初めて実行した時点より後

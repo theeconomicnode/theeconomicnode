@@ -57,3 +57,12 @@ Publish as a labelled German translation only after the fixes below. The current
   Proposed fix: In diesen beiden Jahren wurde die Reaktion der typischen Gebühr auf das Blocktempo auf einen Wert nahe null geschätzt, allerdings mit Unsicherheit (26 Periodenpaare; etwa 0 % je 1 % Änderung, grob −1 bis +1), und 24 der 26 Paare stammen aus 2025.
 - **F17** (major, segment 278): “Keine der beiden Zahlen” leaves readers to pick two values from several counts and percentage estimates. The English refers specifically to the two counts. “Es zeigt nicht” then leaves the subject of the limitation unclear.  
   Proposed fix: Keine der beiden Zählungen zeigt, dass eine Untergrenze bindend war. Aus den Zählungen geht weder hervor, dass die Gebühren nicht hätten reagieren können, noch dass die Untergrenze die geschätzte Reaktion nahe null verursacht hat.
+
+## Minimal-diff review, 2027-01-01
+
+Segments [121, 125, 294, 295] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. The German title in segment 125 omits the period covered by the finding.
+
+- **F18** (critical, segment 125): The German title, “Große Bitcoin-Coins wurden häufiger ausgegeben, zuletzt war der Unterschied aber geringer”, omits “In 2014–25”. The dates appear in the English link text, but the German title does not say which period the comparison covers.  
+  Proposed fix: [Im Zeitraum 2014–25 wurden große Bitcoin-Coins häufiger ausgegeben; zuletzt war der Unterschied aber geringer]

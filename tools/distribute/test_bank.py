@@ -177,6 +177,15 @@ class NoTextOnlyBankTests(unittest.TestCase):
         self.assertTrue(B.has_graphic({'card': {'kind': 'bar'}}))
         self.assertFalse(B.has_graphic({'text': 'words only'}))
 
+class ToolLinkTests(unittest.TestCase):
+    """A tool post (PLAYBOOK 12e) may link only an approved tool page that exists."""
+    def test_approved_tool_page_passes(self):
+        self.assertEqual(B.tool_link_error('https://theeconomicnode.com/tools/bitcoin-dust-and-quantum-signatures/'), '')
+
+    def test_other_urls_fail(self):
+        self.assertIn('must be', B.tool_link_error('https://theeconomicnode.com/research/x/'))
+        self.assertIn('does not exist', B.tool_link_error('https://theeconomicnode.com/tools/no-such-tool/'))
+
 
 if __name__ == '__main__':
     unittest.main()
@@ -214,3 +223,39 @@ class ChartWarningTests(unittest.TestCase):
     def test_page_only_warns(self):
         W = self.run_w('a.svg', self.BARS, page_only=True)
         self.assertEqual(len(W), 1); self.assertIn('page_only', W[0])
+
+
+class OpeningHookTests(unittest.TestCase):
+    """hooks.opening_kind reads the FIRST sentence (audit of the creative learning loop, Jan 1 2027)."""
+    def test_number_later_is_not_a_number_hook(self):
+        import hooks
+        t = 'With cash, small notes get spent and big ones get saved. Bitcoin did not work that way: 62% of small coins moved.'
+        self.assertEqual(hooks.opening_kind(t), 'comparison')
+        self.assertEqual(hooks.opening_kind('Small coins move more often. In 2025, 62% of them moved.'), 'finding')
+
+    def test_forms(self):
+        import hooks
+        self.assertEqual(hooks.opening_kind('Did anyone price in bitcoin? We counted.'), 'question')
+        self.assertEqual(hooks.opening_kind('You would expect big coins to move slowly. They did not.'), 'expectation')
+        self.assertEqual(hooks.opening_kind('Fees took 12% of small payments in 2025.'), 'number')
+        self.assertEqual(hooks.opening_kind(''), 'finding')
+
+
+class FreshConfirmTests(unittest.TestCase):
+    def test_pilot_uses_only_versioned_followup_posts_in_window(self):
+        import datetime as dt, improve
+        d0 = dt.datetime(2027, 1, 6, tzinfo=dt.timezone.utc)
+        mk = lambda v, n, slot='follow-up', ver=1, day=0: {'sent': d0 + dt.timedelta(days=day), 'scheduled': d0, 'label_version': ver,
+                                                            'labels': {'opening': v, 'slot': slot}, 'week1': {'likes': n}}
+        rows = [mk('comparison', 5 + i % 3) for i in range(10)] + [mk('finding', i % 2) for i in range(10)]
+        r = improve.pilot_report(rows, 'bluesky')
+        self.assertEqual((r['n_a'], r['n_b']), (10, 10))
+        self.assertTrue(r['meets_effect'])
+        junk = [mk('comparison', 9, ver=None), mk('comparison', 9, slot='launch'), mk('comparison', 9, day=-10), mk('comparison', 9, day=40)]
+        self.assertEqual(improve.pilot_report(rows + junk, 'bluesky')['n_a'], 10)
+        self.assertIsNone(improve.pilot_report(junk, 'bluesky'))
+
+    def test_length_buckets(self):
+        import hooks
+        self.assertTrue(hooks.length_kind('word ' * 20).startswith('short'))
+        self.assertTrue(hooks.length_kind('word ' * 70).startswith('long'))

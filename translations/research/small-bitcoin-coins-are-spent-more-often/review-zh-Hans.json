@@ -1,8 +1,8 @@
 {
  "page": "/research/small-bitcoin-coins-are-spent-more-often/",
  "lang": "zh-Hans",
- "translation_sha256": "f632881df417813cec443b5233d3c16f240c1bf828c66dbbe23c79919817a0e3",
- "source_sha256": "f80c120d55de9b5926275ac73f36799f067de24bfd3162ee9824cdb45d0c778d",
+ "translation_sha256": "cc50a27aca965f06540659d475d5b4465e630ea4958e51ae98a7038efb35ceb7",
+ "source_sha256": "97317572f000b2d357abc12fb265f6f76c2bf4fa3a9a3c56fda9a2e096cdfb40",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -346,6 +346,30 @@
    "problem": "“已经存在的比特币被花费得比 2016–17 年少” makes the finding sound like a drop in absolute spending. It is a drop in the share of existing bitcoin spent, which is also the decline referred to in the next sentence.",
    "fix": "<b>2023–25 年，已有比特币中被花费的比例低于 2016–17 年。</b>",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F42",
+   "severity": "critical",
+   "segment": 101,
+   "problem": "The bracketed title says “更常被花费,” which reports how often coins were spent rather than how much of the bitcoin in large coins was spent. It also leaves “2014–25” out of the Chinese title.",
+   "fix": "Replace only the bracketed translation with [2014–25年，大额币所含的比特币中，被花费的部分较大，但近来差距缩小了]。",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F43",
+   "severity": "major",
+   "segment": 105,
+   "problem": "“在链上转移得更多” can mean that the smallest coins moved more often. The question instead compares a rise in how much bitcoin moved with a higher-than-expected frequency of spending.",
+   "fix": "Replace the text before the <span> with: 2022年后，金额最小的几组币所含的比特币中，被转移的部分变大了。这与小额币被花费的频率高于按币龄推算的频率，是同一种变化吗？",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F44",
+   "severity": "critical",
+   "segment": 105,
+   "problem": "The bracketed title repeats “更常被花费,” changing the measure to spending frequency, and again omits “2014–25” from the Chinese title.",
+   "fix": "Replace only the bracketed translation with [2014–25年，大额币所含的比特币中，被花费的部分较大，但近来差距缩小了]。",
+   "delta_review": "2027-01-01"
   }
  ],
  "could_not_verify": [
@@ -393,7 +417,9 @@
   "F38": "fixed: answered 2026-12-28 by an edit to the same sentence for another finding (one review round, founder Dec 23, 2026)",
   "F39": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
   "F40": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
-  "F41": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
+  "F41": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F42": "fixed: bracketed title now 大额币被花费得更多 with 2014–25 year span",
+  "F44": "fixed: bracketed title now 大额币被花费得更多 with 2014–25 year span"
  },
  "scope_segments": [
   101,
@@ -525,6 +551,20 @@
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
    "numbers_kept": true
+  },
+  {
+   "from_translation_sha256": "f632881df417813cec443b5233d3c16f240c1bf828c66dbbe23c79919817a0e3",
+   "date": "2027-01-01",
+   "segments": 4,
+   "delta": [
+    101,
+    105,
+    316,
+    317
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2027-01-01",
+   "english": true
   }
  ],
  "read_segments": [
@@ -843,6 +883,8 @@
   "c0a6ffcda2fc",
   "1d719b318d2e",
   "eecb66cf0a5e",
+  "ffa4879f288f",
+  "29926761d1fb",
   "262a1d2c474f",
   "8978d90012d2",
   "ba8fc99313f6",
@@ -979,6 +1021,25 @@
     "F39",
     "F40",
     "F41"
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "segments": [
+    101,
+    105,
+    316,
+    317
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13403,
+   "tokens_out": 2953,
+   "cost_usd": 0.0282,
+   "verdict": "Only after the fixes below. The translated link title confuses how much bitcoin moved with how often coins were spent, and omits the study period. Segment 105 also needs to distinguish those two measures in the question itself.",
+   "findings": [
+    "F42",
+    "F43",
+    "F44"
    ]
   }
  ]

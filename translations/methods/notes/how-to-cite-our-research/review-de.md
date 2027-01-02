@@ -43,3 +43,11 @@ Segments [9, 19, 35] only; the rest of the page keeps the review above. gpt-6.2-
 Yes. Segments 9, 19 and 35 are faithful enough to publish as a labelled translation. No critical or major fixes are needed.
 
 None.
+
+## Minimal-diff review, 2026-12-30
+
+Segments [19] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Ja. Segment 19 kann ohne Korrekturen als Teil der gekennzeichneten Übersetzung veröffentlicht werden.
+
+None.

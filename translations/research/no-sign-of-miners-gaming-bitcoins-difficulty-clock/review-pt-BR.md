@@ -81,3 +81,11 @@ Only after the fixes below. The description needs to name Bitcoin and preserve b
   Proposed fix: as eras são delimitadas pelas alturas de bloco 225.000, 500.000 e 700.000; cada período é agrupado pela altura de seu primeiro bloco, de modo que esta era vai do bloco 501.984 ao 701.567
 - **F26** (critical, segment 211): “Indicou uma desaceleração de 5,1%” can be read as evidence that the pace declined by 5.1% over time. The English reports a descriptive comparison: the last day was 5.1% slower on the H1 measure in that subgroup.  
   Proposed fix: o excesso médio do último dia na metade testada correspondeu, pela medida H1, a um ritmo 5,1% mais lento (49 períodos).
+
+## Minimal-diff review, 2027-01-01
+
+Segments [296, 297] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segments 296 and 297 can be published as part of the labelled translation without changes.
+
+None.

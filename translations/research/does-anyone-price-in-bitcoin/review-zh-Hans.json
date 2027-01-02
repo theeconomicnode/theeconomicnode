@@ -1,8 +1,8 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "zh-Hans",
- "translation_sha256": "1d61fb0794f06fafeef28e17a6f739f18a76de324fc21877b802f3551eba2dbf",
- "source_sha256": "de0f7bf3b32e373b96f5334f87eae1ddb442a75c5c058240b62758aa54599bfd",
+ "translation_sha256": "0a0b31650fb52f05b8f946090c3e09f5447a5bbdb943b3db7b874620b28e296b",
+ "source_sha256": "6b172c1f53a1b862a19b9fb7de911416188bc40e212840df9152da9984891643",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -423,6 +423,38 @@
    "problem": "“按规模” does not identify what is grouped by size. The comparison is by the monetary size of the outputs, not by transaction or study scale.",
    "fix": "Replace “在同一批输出上、按规模、跨越比特币有价格的历史（2010年8月至2026年12月）” with “在比特币有价格数据的整个时期（2010年8月至2026年12月），对同一批输出按金额大小分组”。",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F54",
+   "severity": "major",
+   "segment": 66,
+   "problem": "The translated title says “小额交易” for “small amounts.” That narrows the title to transactions; the English introduces whole transactions separately when it describes the study’s method.",
+   "fix": "［金额较小时，比特币手续费占其中多大比例？］",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F55",
+   "severity": "major",
+   "segment": 66,
+   "problem": "“同样的美元大小档” does not clearly identify the bands as ranges of transaction amounts measured in dollars.",
+   "fix": "手续费研究按整笔交易的金额（以美元计）分组，采用与本研究相同的金额区间。",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F56",
+   "severity": "major",
+   "segment": 66,
+   "problem": "“小额交易拿出去付手续费的价值份额” makes transactions sound like they pay fees. The finding is about the share of each transaction’s value that went to fees.",
+   "fix": "该研究发现，小额交易的手续费占整笔交易金额的比例要高得多。",
+   "delta_review": "2027-01-01"
+  },
+  {
+   "id": "F57",
+   "severity": "critical",
+   "segment": 66,
+   "problem": "“小额支付离开了比特币” reads as an event that happened and can imply that the payments stopped using bitcoin altogether. The English presents a possible shift away from on-chain payments that neither study tested.",
+   "fix": "这一发现与本研究结果的另一种可能解释有关：随着手续费上升，小额支付可能转向比特币链上交易以外的渠道。两项研究都没有检验这一解释。",
+   "delta_review": "2027-01-01"
   }
  ],
  "could_not_verify": [
@@ -484,7 +516,8 @@
   "F25": "rejected: checked against the English; wording or gloss preference only, no number, limit, hedge or result claim changed (one review round, founder Dec 23, 2026)",
   "F26": "rejected: checked against the English; wording or gloss preference only, no number, limit, hedge or result claim changed (one review round, founder Dec 23, 2026)",
   "F27": "rejected: checked against the English; wording or gloss preference only, no number, limit, hedge or result claim changed (one review round, founder Dec 23, 2026)",
-  "F28": "rejected: checked against the English; wording or gloss preference only, no number, limit, hedge or result claim changed (one review round, founder Dec 23, 2026)"
+  "F28": "rejected: checked against the English; wording or gloss preference only, no number, limit, hedge or result claim changed (one review round, founder Dec 23, 2026)",
+  "F57": "rejected: already hedged as \"另一个可能原因\" (a possible reason), matching the English \"possible reason\"; no claim strength change"
  },
  "scope_segments": [
   11,
@@ -582,11 +615,11 @@
    "delta": [
     11,
     32,
-    182,
-    254,
-    256,
-    267,
-    298
+    183,
+    255,
+    257,
+    268,
+    299
    ],
    "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
    "numbers_kept": true
@@ -600,6 +633,18 @@
    ],
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-29",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "1d61fb0794f06fafeef28e17a6f739f18a76de324fc21877b802f3551eba2dbf",
+   "date": "2027-01-01",
+   "segments": 2,
+   "delta": [
+    50,
+    66
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2027-01-01",
    "english": true
   }
  ],
@@ -653,7 +698,7 @@
   "a43f494fb5d5",
   "7659f351980a",
   "2dc007aeb2e5",
-  "0edad3d4b43c",
+  "ba2ffcdce0e2",
   "7e9c0772a3bb",
   "0517f85cde25",
   "67036bbbc7a7",
@@ -669,6 +714,7 @@
   "bbebb98b59c9",
   "fe396c7b4b84",
   "88f7a1cd370d",
+  "2696424c014b",
   "23ce204313a7",
   "a25400d02fb3",
   "12ea22ec1154",
@@ -1065,6 +1111,24 @@
    "cost_usd": 0.0132,
    "verdict": "Yes. Segment 67 is faithful enough to publish as a labelled translation.",
    "findings": []
+  },
+  {
+   "date": "2027-01-01",
+   "segments": [
+    50,
+    66
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13414,
+   "tokens_out": 1378,
+   "cost_usd": 0.0203,
+   "verdict": "Only after the fixes below. Segment 50 needs no major or critical fix. Segment 66 narrows the linked title from amounts to transactions, obscures what the fee study measured, and makes an untested explanation read like something that happened.",
+   "findings": [
+    "F54",
+    "F55",
+    "F56",
+    "F57"
+   ]
   }
  ]
 }

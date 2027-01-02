@@ -259,3 +259,24 @@ Only after the fixes below. The translation sometimes makes on-chain movement so
   Proposed fix: Jika hanya komposisi usia koin yang berubah, perubahan itu akan menjelaskan sekitar separuh penurunan (rentang 39% sampai 96%).
 - **F119** (major, segment 300): “Lebih sedikit dari bitcoin yang sudah ada yang dibelanjakan” obscures the compared amount, “Berbayang” does not clearly identify the shaded areas, and “Titik kosong” can suggest missing values rather than a marker for partial-year data.  
   Proposed fix: Pembuka: <b>Jumlah bitcoin yang dibelanjakan dari persediaan yang sudah ada lebih kecil pada 2023–25 daripada pada 2016–17.</b> Penutup: Area berarsir menunjukkan dua periode yang kami bandingkan. Penanda berbentuk lingkaran tanpa isian menunjukkan data 2026 yang hanya mencakup periode hingga 11 Desember.
+
+## Minimal-diff review, 2027-01-01
+
+Segments [101, 105, 316, 317] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The cited title loses its date range and turns a comparison of how much moved into one of how often coins moved. The body also blurs what was measured, and the timestamp labels do not distinguish the first run from the first test.
+
+- **F120** (critical, segment 101): The bracketed title omits “In 2014–25” and translates “were spent more” as “lebih sering dibelanjakan,” turning an extent comparison into a frequency comparison.  
+  Proposed fix: [Pada 2014–25, koin bitcoin besar dibelanjakan lebih banyak, tetapi belakangan selisihnya mengecil]
+- **F121** (major, segment 101): “Seberapa banyak setiap ukuran koin bergerak” makes the sizes themselves sound like what moves. The study measures coin movement within each size group.  
+  Proposed fix: Studi itu mengukur seberapa besar perpindahan koin pada tiap kelompok ukuran;
+- **F122** (major, segment 101): “Pembelanjaan pada setiap usia” suggests purchases or expenditure. Here “spending” means coins moving at each age, whether or not a payment took place.  
+  Proposed fix: studi ini memisahkan usia koin yang sudah ada dari perpindahan koin pada tiap usia
+- **F123** (major, segment 105): “Naiknya seberapa banyak ukuran koin terkecil bergerak” obscures what increased: movement of coins in the smallest size groups. “Perubahan yang sama dengan koin kecil yang …” then makes the comparison sound like one between a change and the coins themselves, rather than between two patterns.  
+  Proposed fix: Apakah peningkatan perpindahan koin pada kelompok-kelompok ukuran terkecil setelah 2022 merupakan perubahan yang sama dengan lebih seringnya koin kecil dibelanjakan daripada yang diperkirakan berdasarkan usianya?
+- **F124** (critical, segment 105): The bracketed title omits “In 2014–25” and translates “were spent more” as “lebih sering dibelanjakan,” turning an extent comparison into a frequency comparison.  
+  Proposed fix: [Pada 2014–25, koin bitcoin besar dibelanjakan lebih banyak, tetapi belakangan selisihnya mengecil]
+- **F125** (major, segment 316): “Dibandingkan dengan pengujian pertama” can be read as referring to the first of several distinct tests. The timestamp is compared with when the test was first run.  
+  Proposed fix: Cap waktu dibandingkan dengan waktu pengujian pertama kali dijalankan
+- **F126** (major, segment 317): “Setelah pengujian pertama” can refer to the first of several distinct tests rather than the first time the test was run.  
+  Proposed fix: Setelah pengujian pertama kali dijalankan

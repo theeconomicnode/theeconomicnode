@@ -21,3 +21,20 @@ Segments [2, 4, 7, 17] only; the rest of the page keeps the review above. gpt-6.
 Yes. The four revised segments are faithful enough to publish as a labelled translation.
 
 None.
+
+## Minimal-diff review, 2026-12-30
+
+Segments [2, 4] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The description does not clearly say what the newsletter never sends, and both segments risk making readers mistake bitcoin movements for payments.
+
+- **F1** (major, segment 2): “Sem visões de preço nem sinais” is unclear in Brazilian Portuguese. “Visões de preço” does not plainly mean opinions about prices, and “sinais” omits that these are trading signals.  
+  Proposed fix: Nunca enviamos opiniões sobre o preço do bitcoin nem sinais de compra ou venda.
+- **F2** (major, segment 2): In the standalone description, “o bitcoin é gasto” can be read as bitcoin being used to pay for something. The required first-use gloss is missing.  
+  Proposed fix: como o bitcoin é gasto (isto é, movimentado, não necessariamente para fazer um pagamento)
+- **F3** (major, segment 4): “Uma descoberta de cada vez” suggests a series of discoveries rather than research findings, which need not be discoveries. The glossary fixes “finding” as “achado”.  
+  Proposed fix: Entender o dinheiro por meio do Bitcoin, um achado de cada vez.
+- **F4** (major, segment 4): “Como se o bitcoin é gasto menos do que antes” reads like the start of an “as if” clause rather than an example of a research question.  
+  Proposed fix: por exemplo, se o bitcoin é gasto menos do que antes
+- **F5** (major, segment 4): At its first use in the body, “gasto” lacks the gloss that distinguishes a bitcoin movement from a payment.  
+  Proposed fix: gasto (isto é, movimentado, não necessariamente para fazer um pagamento)

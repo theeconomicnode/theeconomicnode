@@ -1,0 +1,273 @@
+{
+ "page": "/research/explore/",
+ "lang": "id",
+ "translation_sha256": "a9981f088abb0a0ed4aab0d3d18e834151c964d65a2c472480bd742c5c8fb26b",
+ "source_sha256": "12b0f1946d6149d2b5881c7f49d868d9fc8ce7eed776445f1ed9fe2a563c44e8",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-31",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 66495,
+ "tokens_in": 15613,
+ "tokens_out": 9134,
+ "cost_usd": 0.0613,
+ "usage": {
+  "prompt_tokens": 15613,
+  "completion_tokens": 9134,
+  "total_tokens": 24747,
+  "prompt_tokens_details": {
+   "cached_tokens": 11072,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6649,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to distinguish on-chain movement from payment, preserve the scope of the fee and timing comparisons, and state the untested explanations and model results with the same qualifications as the English.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 11,
+   "problem": "“Apa yang tidak dapat disampaikannya kepada Anda” sounds like a limit on what the study can communicate. The English means a limit on what can be learned from the study.",
+   "fix": "lalu menjelaskan temuannya dan apa yang tidak dapat diketahui dari studi itu."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 37,
+   "problem": "“Pada satu ukuran langkah” and “pada langkah yang lebih halus” do not tell a standalone reader what varies: the spacing between the round amounts being compared.",
+   "fix": "Pada 2025, dengan satu pilihan jarak antarangka bulat, jumlah yang bulat dalam dolar AS lebih sering muncul daripada jumlah yang bulat dalam bitcoin; dengan jarak yang lebih rapat, kebalikannya."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 39,
+   "problem": "“Kini lebih sering atau jarang” does not explicitly compare both directions with the past and takes the English “more or less” to mean frequency alone. This is also the first use of “dibelanjakan,” without the required gloss distinguishing movement from payment.",
+   "fix": "Apakah aktivitas membelanjakan bitcoin kini lebih tinggi atau lebih rendah daripada dulu? Di sini, “dibelanjakan” berarti dipindahkan di jaringan Bitcoin, tidak harus sebagai pembayaran."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 40,
+   "problem": "The first use of “koin kecil” does not define a coin as a separate piece of bitcoin. Without the gloss, readers can mistake the pieces counted in the first comparison for the quantity of bitcoin in the second.",
+   "fix": "Pada 2023–25, koin bitcoin bernilai kecil (koin adalah potongan bitcoin yang terpisah) lebih sering dibelanjakan daripada koin dengan usia yang sama pada 2013–16, sementara dari jumlah bitcoin yang sudah ada, bagian yang dibelanjakan lebih kecil; alasannya belum jelas."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 42,
+   "problem": "“Untuk jumlah bitcoin yang sama” can be read as saying the individual coins had the same value. The comparison is between groups with equal total amounts of bitcoin.",
+   "fix": "Belakangan selisihnya menyusut, tetapi selama dua belas tahun koin bitcoin bernilai besar lebih sering dibelanjakan daripada koin bernilai kecil jika kedua kelompok dibandingkan dengan jumlah total bitcoin yang sama."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 48,
+   "problem": "“Pola waktu blok, atau pola waktu yang tertulis pada blok” does not clearly distinguish the intervals between blocks from the times written on them. The wording should also make clear that the size qualification applies to both.",
+   "fix": "Dalam 235 periode dua minggu Bitcoin, rata-rata di seluruh jaringan tidak menunjukkan pola yang cukup besar untuk dianggap berarti, baik pada jeda antarblok maupun pada waktu yang tercantum pada blok."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 54,
+   "problem": "“Kepemilikan” means ownership. “Holding” here is possession or control, which does not establish who owns the bitcoin.",
+   "fix": "Penguasaan dan kustodi"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 56,
+   "problem": "“Pengunci” can read as a locking device. The finding is about visible locking rules that list several keys; the same concept is already rendered as “aturan penguncian” in the question.",
+   "fix": "Pada 2017–25 di jaringan Bitcoin, di antara koin yang dibelanjakan tanpa koin lain dalam transaksi yang sama, aturan penguncian yang mencantumkan beberapa kunci terlihat lebih dari empat kali sesering pada koin bernilai menengah dibandingkan pada koin bernilai sangat kecil; sebagian aturan semacam itu mungkin tidak terlihat."
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 57,
+   "problem": "“Porsi biaya yang tidak sebanding” can mean a disproportionately small or large share; “outsized” specifies a larger share. “Menanggung” also suggests the bitcoin itself bears the expense rather than having fees assigned to it.",
+   "fix": "Apakah porsi biaya yang dialokasikan ke potongan kecil bitcoin jauh lebih besar daripada porsi potongan itu dari seluruh bitcoin?"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 59,
+   "problem": "“Apakah biayanya” can be read as asking about a charge for the signatures themselves. The question compares the fee cost of spending the tiny coins under new signatures with the value those coins contain.",
+   "fix": "Jika tanda tangan baru digunakan di Bitcoin, apakah biaya untuk membelanjakan koin bernilai sangat kecil akan melebihi nilai bitcoin yang termuat di dalamnya?"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 65,
+   "problem": "“Kelompok ukuran dolar” obscures the basis for grouping: ranges of monetary value in dollars, applied here to entire transactions.",
+   "fix": "Studi tentang biaya menggunakan rentang nilai dalam dolar yang sama, tetapi menerapkannya pada transaksi utuh."
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 65,
+   "problem": "“Yang tidak diuji oleh kedua studi” can mean that the two studies did not both test the explanation, leaving open whether one did. The English explicitly says neither did.",
+   "fix": "Hal itu berkaitan dengan kemungkinan penjelasan lain atas hasil studi ini: pembayaran bernilai kecil mungkin beralih ke luar jaringan Bitcoin ketika biaya naik. Tak satu pun dari kedua studi itu menguji kemungkinan tersebut."
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 68,
+   "problem": "“Periode kesulitan” and “pada saat penyetelan ulang” leave unclear what is reset: Bitcoin's mining difficulty, not the blocks or the table. “Stempel waktu” also departs from the fixed term “cap waktu.”",
+   "fix": "Menggunakan kembali tabel blok yang mula-mula dikumpulkan untuk studi tentang biaya dan pasokan blok: blok dan periode dua minggu yang sama, kali ini diperiksa untuk melihat apakah terjadi perlambatan dan pergeseran cap waktu saat tingkat kesulitan penambangan disetel ulang."
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 69,
+   "problem": "“Pembelanjaan tambahan” sounds like additional expenditure, rather than a count of spends above the expected count. “Tidak pada keduanya” can also mean “not at both,” whereas “at neither” rules out each of the two timings.",
+   "fix": "Dulu, di jaringan Bitcoin, jumlah koin yang dibelanjakan sekitar satu jam, atau enam blok, setelah koin itu tercatat masuk melebihi perkiraan. Ketika enam blok membutuhkan waktu lebih dari satu jam, apakah jumlah koin yang dibelanjakan masih melebihi perkiraan? Jika ya, apakah kelebihan itu muncul setelah enam blok, setelah satu jam, atau tidak pada salah satu pun dari kedua patokan itu?"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 70,
+   "problem": "“Dibelanjakan lebih cepat” can be read as faster transaction processing. “Spent sooner” asks whether less time elapses between creation and spending.",
+   "fix": "Apakah selang waktu dari pembuatan hingga pembelanjaan lebih singkat untuk koin yang nilainya saat dibuat bulat dalam dolar AS daripada untuk koin yang nilainya tidak bulat?"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 72,
+   "problem": "“Tanda tangan baru yang paling ringan akan membuat” leaves the condition implicit and can read as a forecast. The English gives a conditional result under the fixed-fee model, and compares the cost of spending each coin with what it contains.",
+   "fix": "Jika tanda tangan baru yang paling ringan digunakan dalam model dengan satu tarif biaya tetap, biaya untuk membelanjakan masing-masing dari hampir separuh koin Bitcoin—semuanya bernilai sangat kecil—akan melebihi nilai bitcoin yang termuat di dalamnya."
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 75,
+   "problem": "“Lebih banyak jatuh pada angka dolar AS bulat daripada pada jumlah di sebelahnya” obscures the comparison: the observed dollar values occurred more often at round figures than at nearby dollar values.",
+   "fix": "Studi itu menemukan bahwa jumlah bitcoin yang diamati secara terpisah dan bernilai di bawah $10.000 lebih sering bernilai tepat pada angka bulat dalam dolar AS daripada pada nilai dolar di sekitarnya."
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 76,
+   "problem": "“Pembayaran rutin tetap dalam dolar atau dalam bitcoin” can mean that payments continue to be made in one currency. The open question is whether the amount stays unchanged when expressed in dollars or in bitcoin as the price moves.",
+   "fix": "Studi pertama belum menjawab apakah, ketika harga berubah, jumlah pembayaran berulang tetap sama jika dinyatakan dalam dolar atau jika dinyatakan dalam bitcoin."
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 77,
+   "problem": "“Kelas ukuran dolar pada penutupan harian yang sama dengan studi” can attach “yang sama” to the daily close rather than the value bands, and “ukuran dolar” does not clearly denote ranges of monetary value.",
+   "fix": "Menggunakan rentang nilai dalam dolar yang sama dengan studi tentang jumlah bulat, berdasarkan harga penutupan harian. Di sini, rentang itu diterapkan pada transaksi utuh untuk mengukur bagian nilai setiap transaksi yang terserap oleh biaya."
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 79,
+   "problem": "“Jumlah dolar bulat berada dalam transaksi” can imply that the transactions contain dollars. The English asks about amounts whose values in dollars are round.",
+   "fix": "Apakah jumlah yang nilainya bulat dalam dolar terdapat dalam transaksi yang porsi biayanya terhadap nilai total lebih besar daripada pada transaksi lain dengan nilai total yang sama?"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 80,
+   "problem": "In “aktivitas di rantai bernilai dolar kecil,” the value descriptor can attach to the chain rather than the activity. The bare first use of “rantai” also lacks the required blockchain gloss.",
+   "fix": "Ketika blok datang lebih lambat dan biaya lebih tinggi, apakah tingkat aktivitas bernilai kecil dalam dolar di rantai blok (blockchain) lebih rendah setahun kemudian dibandingkan pada saat itu?"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: \"apa yang tidak dapat disampaikannya kepada Anda\" is a direct rendering of \"what it can't tell you\"; the English has the same framing",
+  "F5": "rejected: \"untuk jumlah bitcoin yang sama\" renders \"for equal amounts of bitcoin\" literally; it already refers to equal amounts of bitcoin, not coin values",
+  "F9": "fixed: \"menanggung porsi biaya yang tidak sebanding\" -> \"mendapat alokasi porsi biaya yang jauh lebih besar dari semestinya\" (larger share, fees assigned)",
+  "F12": "fixed: \"yang tidak diuji oleh kedua studi\" -> \"yang tidak diuji oleh satu pun dari kedua studi\" (neither)",
+  "F14": "fixed: \"tidak pada keduanya\" -> \"tidak pada salah satu pun dari keduanya\" (at neither). \"pembelanjaan tambahan\" kept: literal \"extra spends\", glossary spent = dibelanjakan",
+  "F16": "rejected: the Indonesian already opens with \"Dalam model dengan satu tarif biaya tetap\", so the condition is explicit and \"akan\" matches \"would\"",
+  "F18": "fixed: \"pembayaran rutin tetap dalam dolar atau dalam bitcoin\" -> \"jumlah pembayaran rutin tetap sama, baik dinyatakan dalam dolar maupun dalam bitcoin\""
+ },
+ "read_segments": [
+  "e0e073ab24a9",
+  "e215c3e59aa2",
+  "1c4ef9e395d3",
+  "1f7a3230eabd",
+  "2a99aea9bc98",
+  "160bcbe02bee",
+  "261f7f3a3228",
+  "95406fd404b9",
+  "0b8b6fae22bf",
+  "d377fcd44cbf",
+  "98f36ad496d9",
+  "0a589ebadf29",
+  "e3b1e96eede0",
+  "8ee1106ac710",
+  "518fffc28b6e",
+  "1ceaeca49815",
+  "50bf06d217ea",
+  "a4114d1a13cb",
+  "a2c1a83e31d9",
+  "89e1354c085f",
+  "f3fa5f311e92",
+  "82338a984c63",
+  "d79c4dae7532",
+  "34312d966a86",
+  "f0688deaa3b0",
+  "9d137e2007d0",
+  "c51d17e64707",
+  "21c20ebb2a93",
+  "3f34fdd1dfa2",
+  "fa85c790f6c7",
+  "c31c8fdb1d66",
+  "a2623526d512",
+  "49d002f67bda",
+  "2963826db7ba",
+  "55a06dfad577",
+  "4cb6d6d5cd39",
+  "bb330c352891",
+  "5cefe8179e71",
+  "55f77386d28a",
+  "56edf8c34b43",
+  "8b6eb8f157bf",
+  "4cd7174362bd",
+  "3796db0b8f95",
+  "ca21458e4e74",
+  "cfe270bf9fe4",
+  "bcd6d163352f",
+  "5a9a11d49099",
+  "826b8584fdf2",
+  "0991c603c653",
+  "e078f4209ede",
+  "83a26d09103f",
+  "d4b4d7841f46",
+  "f2519042f53e",
+  "e8b5c331b2c2",
+  "91647d379019",
+  "a56e1c048216",
+  "065e5b7c33f5",
+  "2e1ea762d6c2",
+  "c6416e9f7c20",
+  "1c8fecfd4f26",
+  "45170e5ac29f",
+  "e11f93283397",
+  "e00a48951bae",
+  "59829e01c666",
+  "8dc4044214d2",
+  "ce0b29f51b82",
+  "14630e223c67",
+  "31f9bbe62866",
+  "0b8f10dfa7f2",
+  "4d5288299805",
+  "de778572e871",
+  "60f82cf0a329",
+  "1bbef29c41aa",
+  "fc44cf1398ec",
+  "4df711d9881a",
+  "254f5f697a5d",
+  "c1a5ed2b09c5",
+  "b1fb194ca375",
+  "d7b17aaaff66",
+  "0c3d6e43d270"
+ ]
+}

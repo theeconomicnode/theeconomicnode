@@ -237,3 +237,11 @@ Only after the fixes below. Several passages blur the difference between block a
   Proposed fix: इनसे यह पता नहीं चलता कि माइनरों ने मिलकर कार्रवाई की या नहीं, उनका कोई इरादा था या नहीं, या उन्होंने किसी घड़ी का समय बदला या नहीं। इन नतीजों से इक्का-दुक्का हेरफेर या पहले से तय सीमाओं से छोटे प्रभावों की संभावना से इनकार नहीं किया जा सकता।
 - **F105** (major, segment 287): “पीछे हटें” can mean withdrawing from the group or backing away from a position, not curbing one’s activity. “दबाव” leaves out that the tested shift concerns recorded block times, and “प्रमाण नहीं” can be read as denying proof rather than denying evidence about other markets.  
   Proposed fix: इसके पीछे का सवाल बिटकॉइन से बहुत पुराना है: अगर किसी समूह को तब फ़ायदा हो जब उसके सभी सदस्य अपनी गतिविधि सीमित रखें, लेकिन हर सदस्य को ऐसा न करने में ज़्यादा फ़ायदा हो, तो क्या वे फिर भी अपनी गतिविधि सीमित रखते हैं? जिन अवधियों का हमने परीक्षण किया, उनमें पूरे नेटवर्क के औसत आँकड़ों में न तो ब्लॉक आने में मायने रखने लायक धीमापन दिखा, न ही ब्लॉकों पर दर्ज समय में मायने रखने लायक देरी। इस अध्ययन ने सिर्फ़ पूरे नेटवर्क के आँकड़े देखे, अलग-अलग माइनरों या उनके समूहों के नहीं। इसलिए हम नहीं कह सकते कि किसी ने अपनी गतिविधि सीमित रखी या नहीं, या ऐसा करने की वजह क्या रही होगी। यह एक मामला है, दूसरे बाज़ारों के बारे में साक्ष्य नहीं।
+
+## Minimal-diff review, 2027-01-01
+
+Segments [296, 297] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Yes. Segments 296 and 297 are faithful enough to publish as part of the labelled Hindi translation. Neither requires a critical or major fix.
+
+None.

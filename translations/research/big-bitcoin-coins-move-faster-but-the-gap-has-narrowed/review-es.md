@@ -67,3 +67,14 @@ Only after the fixes below. The translation changes the title’s historical cla
   Proposed fix: Mapa de calor de la frecuencia con que se gastaron las monedas de bitcoin. Hay una fila por año de 2014 a 2025, más una para 2026 hasta el 8 de diciembre, y una columna por tamaño de moneda. Cuanto más oscura es una casilla, más alta fue la frecuencia de gasto en relación con la cantidad de bitcoin contenida en las monedas de ese tamaño. La franja de las monedas más grandes (100 bitcoin o más) tuvo las casillas más oscuras en la mayoría de los años. Alcanzó su máximo en 2022: se gastó el equivalente a 106.8 veces la cantidad de bitcoin contenida en esas monedas.
 - **F19** (major, segment 422): «Los pasos de la escala son multiplicativos, no aditivos» adds technical terminology to a standalone caption where the English explains the scale with an ordinary verb.  
   Proposed fix: En la escala, cada paso multiplica el valor anterior: 1, 3, 10, 30, 100.
+
+## Minimal-diff review, 2027-01-01
+
+Segments [435, 436] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Both segments should refer to the first run of the test in question, not to the first run of the tests as a group.
+
+- **F20** (major, segment 435): “La primera ejecución de las pruebas” makes the label sound as though it compares the timestamp with the first run of the whole set of tests, rather than with the first run of the test in question.  
+  Proposed fix: Sello de tiempo respecto de la primera ejecución de la prueba
+- **F21** (major, segment 436): “Antes de la primera ejecución de las pruebas” can be read as saying that the timestamp preceded all the tests. The English refers to the first run of the test in question.  
+  Proposed fix: Antes de la primera ejecución de la prueba

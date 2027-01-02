@@ -52,3 +52,12 @@ Segments [103] only; the rest of the page keeps the review above. gpt-6.2-sol (O
 Yes. Segment 103 is faithful enough to publish as a labelled translation.
 
 None.
+
+## Minimal-diff review, 2027-01-01
+
+Segments [107, 380, 381] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. The Portuguese version of the linked study title in segment 107 omits the period covered by the finding. Segments 380 and 381 need no changes.
+
+- **F12** (critical, segment 107): The bracketed translation starts with “As moedas grandes de bitcoin foram gastas” and omits “In 2014–25”. The years remain in the English link but are missing from the Portuguese statement of the finding.  
+  Proposed fix: Replace only the bracketed translation with “[Em 2014–25, as moedas de bitcoin de maior valor foram gastas com mais frequência, mas a diferença diminuiu mais recentemente]”.
